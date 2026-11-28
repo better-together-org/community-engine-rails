@@ -82,10 +82,9 @@ RSpec.describe 'Documentation screenshots for billing plans', # rubocop:disable 
       'billing_plans_new_create',
       device: :both,
       metadata: screenshot_metadata(flow: 'billing_plans_new_create'),
-      callouts: [{ id: 'mode', selector: '#billing-plan-mode-tabs', title: 'Create or link',
-                   bullets: ['Create a new price at the processor, or link one that exists.'] },
-                 { id: 'product', selector: '#billing-plan-product-select', title: 'Product',
-                   bullets: ['Options come live from the processor as you type.'] }],
+      # One callout: the tabs and the field are about 1300px apart on a phone, too far to frame together.
+      callouts: [{ id: 'product', selector: '#billing-plan-product-select', title: 'Product',
+                   bullets: ['Options come live from the processor as you type.'], avoid_selectors: ['.ss-content'] }],
       narrative: {
         title: 'Create a plan in the processor',
         audience: %w[platform_organizer],
