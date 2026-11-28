@@ -48,11 +48,19 @@ Seeds: the billing demo packet plants a "[Demo] Storage top-up" product with a p
 
 ## Not yet built
 
-Nothing for the processor mirror; see below. A steward screen for choosing a product's processor is not built yet (set `processor` on the product).
+A steward screen for choosing a product's processor is not built yet (set `processor` on the product).
 
 ## Processor mirror (PS-7)
 
 A product with a `processor` is held by that processor like a plan: `SyncProductJob` calls `CatalogSync`, which gives an adapter at contract version 2 the whole product and its prices, and stores the processor product id and each price id (`ProductMirror`, columns `sync_status`, `sync_error`, `sync_attempted_at`, `synced_to_processor_at`). A product is offered through an online processor only when it names that processor, and a price the processor does not hold yet is sent inline. A product with no processor is sold by the offline methods only. See [processor-adapters.md](processor-adapters.md#contract-versions).
+
+### Processor and sync status on the product page
+
+The product page shows the processor, the sync status, the last attempt and any error. A steward (anyone who may manage billing, `ProductPolicy#sync?`) can press **Sync with processor** to retry; it is a `POST` to `/billing/products/:id/sync`.
+
+- Supported: the product names a processor whose adapter can sync products. The sync state is reset, `SyncProductJob` is queued, and the steward sees "Syncing with the payment processor has been requested." The page then shows the new status once the job has run.
+- Not supported: the product has no processor, or the processor cannot sync products. Nothing is queued and the steward sees "This payment processor does not support syncing products."
+- Buyers and non-stewards cannot reach the action. Checkout also shows a short hint above Continue telling the buyer to choose how to pay first.
 
 ## Extras and the move from plans (PS-6)
 

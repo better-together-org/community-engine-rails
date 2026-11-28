@@ -25,7 +25,7 @@ What was a plan (one-time and add-on plans) is now a product with prices. Plan i
 | Processor contract | PS-7: contract version 2 holds a catalog item with all its prices, takes checkout `mode:` and `lines:`, and sends inline price data for items the processor does not hold. Version 1 adapters keep working through a shim. No processor gem is checked against it yet. |
 | Cleanup | PS-8: unused add-on locale keys removed, docs and MVP wording updated. The `billing-checkout-add-ons` ids and the `add_on_ids[]` parameter keep their old names on purpose. |
 
-Open: a steward screen for a product's processor and sync status; Stripe extension work against contract version 2;
+Built (billing stack 3.1): a steward screen for a product's processor and sync status, with a retry. Open: Stripe extension work against contract version 2;
 a browser acceptance pass of product checkout (top-ups, extras) on a configured instance.
 
 ## Earlier findings: status at the tip
