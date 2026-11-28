@@ -73,4 +73,12 @@ RSpec.describe 'Billing at phone width', :js, :no_auth, :skip_host_setup, retry:
     find('#billing-checkout-method-cash').click
     expect(page).to have_button('billing-checkout-continue-btn')
   end
+
+  it 'fits the buyer screens at the narrowest phone width', :aggregate_failures do
+    page.driver.browser.manage.window.resize_to(320, 700)
+    capybara_login_as_user
+
+    ['/billing/catalog', "/billing/catalog/#{listed_plan.id}", '/billing/orders', "/billing/orders/#{order.id}",
+     "/billing/checkout/new?plan_id=#{listed_plan.id}&payment_method=cash"].each { |path| expect_fits_phone(path) }
+  end
 end
