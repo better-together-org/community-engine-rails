@@ -4354,6 +4354,49 @@ resources:
           - record_owner
           - blocked_user
           outcome: na
+      resend_receipt:
+        states:
+        - own
+        - someone_elses
+        rows:
+        - states:
+          - own
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          - blocked_user
+          outcome: na
+        - states:
+          - own
+          personas:
+          - record_owner
+          outcome: deny
+          rule: default_deny
+          reason: Only a paid order has a receipt; the probe's own order awaits payment (the paid case is pinned in order_receipts_controller_spec).
+        - states:
+          - someone_elses
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: Belongs to another person.
+          rule: default_deny
+        - states:
+          - someone_elses
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
       add_payment:
         states:
         - own

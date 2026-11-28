@@ -1573,6 +1573,9 @@ fr:
         plan_sync_failed:
           body: La synchronisation d’un plan a échoué. Ouvrez le plan pour réessayer.
           title: Un plan n’a pas pu être envoyé au processeur de paiement
+        receipt_resent:
+          body: Le reçu que vous avez demandé est joint.
+          title: Votre reçu pour la commande %{number}
         refund_failed:
           body: Le processeur n’a pas pu effectuer un remboursement pour la commande
             %{number}. L’acheteur attend toujours son argent; veuillez vérifier.
@@ -1770,6 +1773,9 @@ fr:
         paid: Le paiement a été effectué.
         refused: Ce paiement n'a pas pu être ajouté. Vérifiez le montant et le mode
           de paiement, puis réessayez.
+      order_receipts:
+        resend_btn: M'envoyer ce reçu de nouveau
+        sent: Nous envoyons le reçu de cette commande à votre adresse courriel.
       order_summary:
         included: incluse dans le prix
         registration: "%{labels}: %{number}"

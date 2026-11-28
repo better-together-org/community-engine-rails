@@ -26,7 +26,7 @@ module BetterTogether
       # (and the invoice) when it is paid, the receipt when money is returned.
       DOCUMENTS = {
         'order_placed' => %i[invoice], 'order_paid' => %i[receipt invoice],
-        'refund_issued' => %i[receipt], 'refund_recorded' => %i[receipt]
+        'refund_issued' => %i[receipt], 'refund_recorded' => %i[receipt], 'receipt_resent' => %i[receipt]
       }.freeze
 
       required_param :kind, :audience

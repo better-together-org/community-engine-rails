@@ -220,6 +220,10 @@ classDiagram
       <<Controller>>
       concerns: Billing::OwnerScoped, Billing::TabFrameLayout, ConsentCookieSync, InvitationSessionManagement +4
     }
+    class BetterTogether__Billing__OrderReceiptsController["Billing::OrderReceiptsController"] {
+      <<Controller>>
+      concerns: Billing::OwnerScoped, Billing::TabFrameLayout, ConsentCookieSync, InvitationSessionManagement +4
+    }
     class BetterTogether__Billing__PeopleController["Billing::PeopleController"] {
       <<Controller>>
       concerns: Billing::OwnerScoped, Billing::PersonLookup, Billing::TabFrameLayout, ConsentCookieSync +5
@@ -972,6 +976,7 @@ classDiagram
   BetterTogether__Billing__OrderDocumentsController ..> BetterTogether__Billing__OrderDocument : manages
   BetterTogether__Billing__OrderDocumentsController --|> BetterTogether__ApplicationController
   BetterTogether__Billing__OrderPaymentsController --|> BetterTogether__ApplicationController
+  BetterTogether__Billing__OrderReceiptsController --|> BetterTogether__ApplicationController
   BetterTogether__Billing__PeopleController --|> BetterTogether__ApplicationController
   BetterTogether__Billing__PricesController ..> BetterTogether__Billing__Price : manages
   BetterTogether__Billing__PricesController --|> BetterTogether__ApplicationController

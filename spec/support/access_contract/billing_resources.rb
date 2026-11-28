@@ -410,6 +410,7 @@ module AccessContractProbe
         'destroy' => %i[destroy? subject],
         'claim' => %i[claim? subject],
         'cancel_own' => %i[cancel_own? subject],
+        'resend_receipt' => %i[resend_receipt? subject],
         'add_payment' => %i[add_payment? subject],
         'pay' => %i[pay? subject],
         'checkout_return' => %i[checkout_return? subject],

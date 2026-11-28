@@ -58,6 +58,13 @@ RSpec.describe 'Billing orders DOM contract', :as_platform_manager, type: :reque
     expect_ids('billing-order-cancel', 'billing-order-cancel-btn')
   end
 
+  it 'exposes the buyer\'s resend receipt button on a paid order' do
+    order.update_columns(status: 'paid')
+    get "/#{locale}/billing/orders/#{order.id}"
+
+    expect_ids('billing-order-resend-receipt', 'billing-order-resend-receipt-btn')
+  end
+
   context 'when the order carries tax' do
     let!(:order) do
       create(:better_together_billing_tax_registration, platform: host_platform, country_iso: 'CA')

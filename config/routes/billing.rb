@@ -65,6 +65,8 @@ concern :billing_plans do # rubocop:disable Metrics/BlockLength
       resources :payments, only: :create, controller: 'order_payments'
       # Make the invoice and receipt again in another language.
       resource :documents, only: :create, controller: 'order_documents'
+      # Email the buyer their receipt again.
+      resource :receipt, only: :create, controller: 'order_receipts'
       # The buyer asks for money back, and can withdraw the request while it waits.
       resources :refund_requests, only: %i[new create] do
         post :cancel, on: :member

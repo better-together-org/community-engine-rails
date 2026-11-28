@@ -1549,6 +1549,9 @@ es:
         plan_sync_failed:
           body: Falló la sincronización de un plan. Abra el plan para reintentar.
           title: No se pudo enviar un plan al procesador de pagos
+        receipt_resent:
+          body: Adjuntamos el recibo que pediste.
+          title: Tu recibo del pedido %{number}
         refund_failed:
           body: El procesador no pudo completar un reembolso del pedido %{number}.
             Al comprador aún se le debe el dinero; revíselo.
@@ -1735,6 +1738,9 @@ es:
         paid: Se realizó el pago.
         refused: No se pudo añadir ese pago. Revise el importe y la forma de pago,
           e inténtelo de nuevo.
+      order_receipts:
+        resend_btn: Enviarme este recibo otra vez
+        sent: Estamos enviando el recibo de este pedido a tu correo.
       order_summary:
         included: incluido en el precio
         registration: "%{labels}: %{number}"

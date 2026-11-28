@@ -1,0 +1,48 @@
+{
+  "name": "billing_order_resend_receipt",
+  "device": "mobile",
+  "url": "/en/billing/orders/244af445-e9f6-47fa-add4-23d424f53f4c",
+  "title": "Order BT-4YDMLXQL | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_orders",
+  "flow": "billing_order_resend_receipt",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_orders_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-order-resend-receipt-btn",
+      "title": "Email me this receipt again",
+      "bullets": [
+        "Sends the receipt to the address the order was placed with. Asking again within ten minutes sends nothing more."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 949.390625,
+        "width": 245.296875,
+        "height": 38.0,
+        "right": 257.296875,
+        "bottom": 987.390625,
+        "center_x": 134.6484375,
+        "center_y": 968.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 949.390625,
+        "width": 245.296875,
+        "height": 38.0,
+        "right": 257.296875,
+        "bottom": 987.390625,
+        "center_x": 134.6484375,
+        "center_y": 968.390625
+      },
+      "placement": {
+        "side": "above",
+        "x": 24,
+        "y": 661.39,
+        "width": 270.0,
+        "height": 268,
+        "score": 949.390625
+      }
+    }
+  ]
+}

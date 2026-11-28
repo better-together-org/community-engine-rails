@@ -29,6 +29,9 @@ module BetterTogether
         bought_by_user? && record.try(:open?) == true && record.net_paid_cents.zero? && record.offline_payments.received.none?
       end
 
+      # The buyer asks for the receipt of an order that has been paid to be emailed to them again.
+      def resend_receipt? = bought_by_user? && %w[paid partially_refunded refunded].include?(record.try(:status))
+
       # The buyer pays their own order through a processor, and returns from it.
       def pay? = bought_by_user?
       def checkout_return? = bought_by_user?
