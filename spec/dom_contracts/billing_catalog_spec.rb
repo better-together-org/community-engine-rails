@@ -24,6 +24,21 @@ RSpec.describe 'Billing catalog DOM contract', type: :request do # rubocop:disab
                dom_id(sub_plan, :catalog_price), dom_id(sub_plan, :buy))
   end
 
+  it 'exposes the comparison table once there are two plans to compare', :aggregate_failures do
+    other = create(:better_together_billing_plan, listed: true)
+
+    get "/#{locale}/billing/catalog"
+
+    expect_ids('billing-catalog-compare', dom_id(sub_plan, :compare_name), dom_id(sub_plan, :compare_price),
+               dom_id(sub_plan, :compare_details), dom_id(other, :compare_buy))
+  end
+
+  it 'shows no comparison for a single plan' do
+    get "/#{locale}/billing/catalog"
+
+    expect(response.body).not_to include('billing-catalog-compare')
+  end
+
   it 'exposes the empty note' do
     sub_plan.update!(listed: false)
 

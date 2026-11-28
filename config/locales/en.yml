@@ -1002,6 +1002,9 @@ en:
         back: All plans
         buy: Buy
         choose_price: Choose a price
+        compare_caption: Plans side by side
+        compare_heading: Compare plans
+        compare_price: Price
         details: What you get
         free: Free
         get_free: Get it free

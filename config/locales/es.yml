@@ -996,6 +996,9 @@ es:
         back: Todos los planes
         buy: Comprar
         choose_price: Elige un precio
+        compare_caption: Planes lado a lado
+        compare_heading: Comparar planes
+        compare_price: Precio
         details: Qué incluye
         free: Gratis
         get_free: Obtener gratis

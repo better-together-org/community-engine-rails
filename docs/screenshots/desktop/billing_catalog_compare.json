@@ -1,0 +1,48 @@
+{
+  "name": "billing_catalog_compare",
+  "device": "desktop",
+  "url": "/en/billing/catalog",
+  "title": "Plans | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "billing_catalog",
+  "flow": "billing_catalog_compare",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_catalog_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-catalog-compare",
+      "title": "Compare plans",
+      "bullets": [
+        "One column per plan: price, what it gives, and the way in."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 462.796875,
+        "width": 1296.0,
+        "height": 293.796875,
+        "right": 1368.0,
+        "bottom": 756.59375,
+        "center_x": 720.0,
+        "center_y": 609.6953125
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 462.796875,
+        "width": 1296.0,
+        "height": 293.796875,
+        "right": 1368.0,
+        "bottom": 756.59375,
+        "center_x": 720.0,
+        "center_y": 609.6953125
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 776.59,
+        "width": 380,
+        "height": 158,
+        "score": 700.40625
+      }
+    }
+  ]
+}

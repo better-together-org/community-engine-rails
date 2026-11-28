@@ -8,6 +8,7 @@
 
   <% if @plans.any? %>
     <%= render 'better_together/billing/catalog/plans', plans: @plans %>
+    <%= render 'better_together/billing/catalog/compare', plans: @plans.to_a if @plans.size > 1 %>
   <% end %>
 
   <% if @products.any? %>
