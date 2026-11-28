@@ -50,9 +50,19 @@ module BetterTogether
         @platform = platform
       end
 
+      # Planting is a system operation, not a person publishing: a steward who has not accepted the content publishing
+      # agreement can still plant these drafts (the public visibility gate allows an agent-less write).
       def call
         # The method terms below name the built-in methods, so they must be installed.
         Billing.ensure_builtin_processors!
+        PublicVisibilityGate.as_system { plant }
+      end
+
+      private
+
+      attr_reader :platform
+
+      def plant
         ::ActiveRecord::Base.transaction do
           Seed.import_or_update!(self.class.packet)
           agreements = self.class.data.fetch(:agreements).to_h { |entry| [entry.fetch(:identifier), agreement(entry)] }
@@ -60,10 +70,6 @@ module BetterTogether
           agreements
         end
       end
-
-      private
-
-      attr_reader :platform
 
       def plant_requirements(agreements)
         self.class.data.fetch(:requirements).each do |entry|

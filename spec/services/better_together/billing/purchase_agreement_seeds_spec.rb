@@ -22,6 +22,16 @@ RSpec.describe BetterTogether::Billing::PurchaseAgreementSeeds do
     end
   end
 
+  it 'plants for a steward who has not accepted the content publishing agreement' do
+    BetterTogether::AgreementBuilder.clear_existing
+    steward = create(:better_together_person)
+
+    agreements = Current.set(agent: steward) { described_class.call(host_platform) }
+
+    expect(agreements.size).to eq(4)
+    expect(described_class.planted?(host_platform)).to be(true)
+  end
+
   it 'ties them to the purchases they cover' do
     described_class.call(host_platform)
     rows = host_platform.billing_agreement_requirements.includes(:agreement).map { |r| [r.agreement.identifier, r.purpose, r.payment_method] }

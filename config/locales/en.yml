@@ -8429,6 +8429,7 @@ en:
       status: Status
       title: Seed Catalog
     plant:
+      failed: 'Planting failed: %{reason}'
       missing_prerequisites: "%{category} requires %{prerequisites} to be planted
         first."
       success: "%{category} planted."

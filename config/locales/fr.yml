@@ -8690,6 +8690,7 @@ fr:
       status: Statut
       title: Catalogue de semences
     plant:
+      failed: 'La plantation a échoué : %{reason}'
       missing_prerequisites: "%{category} nécessite que %{prerequisites} soit planté
         au préalable."
       success: "%{category} planté."
