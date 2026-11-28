@@ -101,4 +101,32 @@ RSpec.describe 'Merge plans into products migration' do # rubocop:disable RSpec/
       expect(kinds.values_at(plan_ids[:once], plan_ids[:monthly])).to eq(%w[one_time recurring])
     end
   end
+
+  # An entitlement tied to a plan: the old "exactly one of plan or product" check must go before plan_id is copied to product_id.
+  describe 'an entitlement that named a plan' do
+    let!(:host_platform) { configure_host_platform }
+    let(:table) { :better_together_billing_entitlements }
+    let(:plan_id) { create(:better_together_billing_product, platform: host_platform).id }
+
+    before do
+      connection.add_column(table, :plan_id, :uuid)
+      connection.change_column_null(table, :product_id, true)
+      connection.remove_check_constraint(table, name: 'chk_bt_billing_entitlements_one_source') # not under test
+      connection.add_check_constraint(table, '(plan_id IS NOT NULL) <> (product_id IS NOT NULL)', name: 'chk_bt_billing_entitlements_one_item')
+      connection.add_foreign_key(table, :better_together_billing_products, column: %i[plan_id platform_id], primary_key: %i[id platform_id],
+                                                                           name: 'fk_bt_billing_entitlements_plan_platform')
+      connection.execute(<<~SQL.squish)
+        INSERT INTO better_together_billing_entitlements (id, created_at, updated_at, platform_id, plan_id, beneficiary_type, beneficiary_id, status, starts_at)
+        VALUES (gen_random_uuid(), now(), now(), '#{host_platform.id}', '#{plan_id}', 'BetterTogether::Person', gen_random_uuid(), 'active', now())
+      SQL
+    end
+
+    it 'moves the plan id to the product id without tripping the old check' do
+      migration = MergePlansIntoProducts.new
+      migration.instance_variable_set(:@connection, connection)
+      migration.suppress_messages { migration.send(:rewire_item_keys, table, 'entitlements') }
+
+      expect(connection.select_value("SELECT product_id::text FROM #{table} LIMIT 1")).to eq(plan_id)
+    end
+  end
 end
