@@ -21,12 +21,17 @@ module BetterTogether
       belongs_to :price, class_name: 'BetterTogether::Billing::Price', optional: false
       # The plan the subscriber chose to move to when the next period starts (see Subscriptions::ChangePlan).
       belongs_to :pending_plan, class_name: 'BetterTogether::Billing::Plan', optional: true
+      belongs_to :pending_price, class_name: 'BetterTogether::Billing::Price', optional: true
       belongs_to :pending_plan_order, class_name: 'BetterTogether::Billing::Order', optional: true
       belongs_to :beneficiary, polymorphic: true, optional: true
       has_many :periods, -> { order(:sequence) }, class_name: 'BetterTogether::Billing::SubscriptionPeriod', inverse_of: :term,
                                                   foreign_key: :subscription_term_id, dependent: :restrict_with_error
 
       attr_readonly :pay_subscription_id, :payment_method
+
+      # The price the pending change will move to. A change requested before prices were recorded has only its plan, so the plan's
+      # current price stands in for it.
+      def pending_target_price = pending_price || pending_plan&.current_price
 
       validates :payment_method, presence: true
       validates :currency, inclusion: { in: Pricing::SUPPORTED_CURRENCY_CODES }
