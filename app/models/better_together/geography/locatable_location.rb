@@ -54,6 +54,8 @@ module BetterTogether
       validates :name, presence: true, if: -> { simple_location? && !marked_for_destruction? }
       validate :at_least_one_location_source, unless: :marked_for_destruction?
 
+      after_commit :notify_event_location_changed, on: %i[create update]
+
       def self.permitted_attributes(id: false, destroy: false)
         super + %i[
           name locatable_id locatable_type location_id location_type
@@ -274,6 +276,14 @@ module BetterTogether
       end
 
       private
+
+      # An event's place is stored here, so attendees are told about it from this record.
+      def notify_event_location_changed
+        return unless locatable.is_a?(BetterTogether::Event)
+        return unless previously_new_record? || saved_changes.keys.intersect?(%w[location_id location_type name])
+
+        locatable.notify_location_changed
+      end
 
       # If an id is provided, prefer reusing the existing record — look it up across every
       # allowed type, matching the prior Address-or-Building-only behavior.

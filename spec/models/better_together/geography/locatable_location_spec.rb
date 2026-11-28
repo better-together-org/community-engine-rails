@@ -10,6 +10,38 @@ RSpec.describe BetterTogether::Geography::LocatableLocation do
     it { is_expected.to belong_to(:location).optional }
   end
 
+  describe 'event location change notifications' do
+    let(:event) { create(:event, :upcoming) }
+
+    before { create(:event_attendance, event: event) }
+
+    it 'notifies attendees when an event gains a location' do
+      expect do
+        create(:locatable_location, :simple, locatable: event, name: 'Town Hall')
+      end.to have_enqueued_job(Noticed::EventJob)
+    end
+
+    it 'notifies attendees when the event location changes' do
+      place = create(:locatable_location, :simple, locatable: event, name: 'Town Hall')
+
+      expect { place.update!(name: 'Library') }.to have_enqueued_job(Noticed::EventJob)
+    end
+
+    it 'does not notify when the location is saved without a change' do
+      place = create(:locatable_location, :simple, locatable: event, name: 'Town Hall')
+
+      expect { place.update!(name: 'Town Hall') }.not_to have_enqueued_job(Noticed::EventJob)
+    end
+
+    it 'does not notify when the event has no attendees' do
+      empty_event = create(:event, :upcoming)
+
+      expect do
+        create(:locatable_location, :simple, locatable: empty_event, name: 'Town Hall')
+      end.not_to have_enqueued_job(Noticed::EventJob)
+    end
+  end
+
   describe 'validations' do
     context 'when simple location' do
       subject(:simple_location) { build(:locatable_location, :simple) }
