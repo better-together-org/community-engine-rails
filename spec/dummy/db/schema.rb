@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_120000) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_28_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -610,10 +610,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_120000) do
     t.uuid "tax_registration_id"
     t.uuid "billing_address_id"
     t.index ["billing_address_id"], name: "idx_bt_billing_orders_billing_address"
+    t.index ["buyer_id", "created_at"], name: "idx_bt_billing_orders_buyer_created", order: { created_at: :desc }
     t.index ["buyer_id"], name: "idx_bt_billing_orders_buyer"
     t.index ["id", "platform_id"], name: "idx_bt_billing_orders_id_platform", unique: true
     t.index ["on_behalf_of_type", "on_behalf_of_id"], name: "idx_bt_billing_orders_on_behalf_of"
     t.index ["pay_subscription_id"], name: "idx_bt_billing_orders_pay_subscription"
+    t.index ["platform_id", "created_at"], name: "idx_bt_billing_orders_platform_created", order: { created_at: :desc }
     t.index ["platform_id", "number"], name: "idx_bt_billing_orders_number", unique: true
     t.index ["platform_id"], name: "idx_bt_billing_orders_platform"
     t.index ["seller_type", "seller_id"], name: "idx_bt_billing_orders_seller"
@@ -886,6 +888,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_120000) do
     t.index ["pending_plan_order_id"], name: "idx_bt_billing_terms_pending_order"
     t.index ["pending_price_id"], name: "idx_bt_billing_terms_pending_price"
     t.index ["plan_id"], name: "idx_bt_billing_sub_terms_plan"
+    t.index ["platform_id", "created_at"], name: "idx_bt_billing_sub_terms_platform_created", order: { created_at: :desc }
     t.index ["platform_id"], name: "idx_bt_billing_sub_terms_platform"
     t.index ["price_id"], name: "idx_bt_billing_sub_terms_price"
     t.check_constraint "unit_amount_cents >= 0 AND anchor_sequence >= 0", name: "chk_bt_billing_sub_terms_amounts"

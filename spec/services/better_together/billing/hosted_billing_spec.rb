@@ -95,6 +95,14 @@ RSpec.describe BetterTogether::Billing::HostedBilling do
       expect(described_class.permits?(hosted, :billing)).to be true
     end
 
+    it 'leaves the platform unsuspended when the audit record cannot be written' do
+      allow(described_class).to receive(:audit).and_raise(ActiveRecord::RecordInvalid)
+
+      expect { described_class.suspend!(platform: hosted, by: person, reason: 'Unpaid hosting') }.to raise_error(ActiveRecord::RecordInvalid)
+
+      expect(described_class.permits?(hosted.reload, :billing)).to be true
+    end
+
     it 'does not store the reason in the event payload' do
       described_class.suspend!(platform: hosted, by: person, reason: 'Private note')
 

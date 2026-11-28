@@ -1765,7 +1765,8 @@ fr:
           quand il aura reçu votre paiement.
       order_documents:
         already_in_language: Cette commande est déjà dans cette langue.
-        regenerated: La facture et le reçu ont été refaits en %{language}.
+        regenerated: La facture et le reçu sont en cours de refonte en %{language}.
+          Ils apparaîtront ici sous peu.
         unknown_locale: Cette langue n'est pas disponible.
       order_payments:
         added: Le paiement a été ajouté. Suivez les instructions ci-dessous pour le

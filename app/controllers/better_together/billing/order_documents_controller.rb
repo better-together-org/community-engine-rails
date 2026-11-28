@@ -2,10 +2,10 @@
 
 module BetterTogether
   module Billing
-    # Makes the invoice and receipt of an order again in another language. A steward who placed an order for someone
-    # who does not read the language it was made in, or the buyer, picks one of the supported languages; the order
-    # remembers it, so documents made later (after a payment or a refund) stay in it. The documents already made are
-    # kept, marked superseded, like any document that is replaced.
+    # Asks for the invoice and receipt of an order to be made again in another language (see RegenerateOrderDocumentsJob).
+    # A steward who placed an order for someone who does not read the language it was made in, or the buyer, picks one of
+    # the supported languages; the order remembers it once they are made, so documents made later stay in it. The documents
+    # already made are kept, marked superseded, like any document that is replaced.
     #
     # Reached through the buyer's own order, or through a sale the platform's stewards manage.
     class OrderDocumentsController < ApplicationController
@@ -43,15 +43,8 @@ module BetterTogether
 
       def already_in?(locale) = @order.documents_locale == locale.to_s
 
-      def regenerate(locale)
-        # All or nothing: a failure part way leaves the order in its old language with its old documents.
-        ActiveRecord::Base.transaction do
-          @order.update!(document_locale: locale.to_s)
-          kinds = [@order.invoice_document, @order.receipt_document].compact.map { |document| document.kind.to_sym }
-          kinds = [nil] if kinds.empty?
-          kinds.each { |kind| Orders::GenerateDocument.call(@order, kind:, locale:) }
-        end
-      end
+      # Rendering is slow, so it happens on the billing queue; the page says so and the documents appear when it is done.
+      def regenerate(locale) = RegenerateOrderDocumentsJob.perform_later(@order.id, locale.to_s)
 
       def language_name(locale) = I18n.t("locales.#{locale}", default: locale.to_s)
 

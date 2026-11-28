@@ -213,6 +213,19 @@ module Rack
       req.post? && req.path.match?(%r{/billing/subscriptions/[^/]+/accept_agreements/?\z})
     end
 
+    # Changing a plan now can invoice or credit; cancelling an order releases stock; a refund request tells the seller.
+    billing_write_throttle('subscription_plan_change', ip_limit: 20, user_limit: 10) do |req|
+      req.post? && req.path.match?(%r{/billing/subscriptions/[^/]+/change_plan/?\z})
+    end
+
+    billing_write_throttle('order_cancel', ip_limit: 20, user_limit: 10) do |req|
+      req.post? && req.path.match?(%r{/billing/orders/[^/]+/cancel/?\z})
+    end
+
+    billing_write_throttle('refund_request', ip_limit: 10, user_limit: 5) do |req|
+      req.post? && req.path.match?(%r{/billing/orders/[^/]+/refund_requests/?\z})
+    end
+
     billing_write_throttle('checkout_return', ip_limit: 30, user_limit: 15) do |req|
       req.get? && req.path.match?(%r{/billing/orders/[^/]+/checkout_return/?\z})
     end

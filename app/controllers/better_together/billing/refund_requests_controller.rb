@@ -28,7 +28,8 @@ module BetterTogether
       def cancel
         request = @order.refund_requests.find(params[:id])
         authorize request
-        request.update!(status: 'cancelled', decided_at: Time.current) if request.pending?
+        # Under the lock, so a steward deciding at the same moment is not overwritten.
+        request.with_lock { request.update!(status: 'cancelled', decided_at: Time.current) if request.pending? }
         redirect_to billing_order_path(@order, locale: I18n.locale), notice: t('better_together.billing.refund_requests.withdrawn')
       end
 

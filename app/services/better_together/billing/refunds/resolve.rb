@@ -23,7 +23,8 @@ module BetterTogether
         end
 
         def call
-          refund.payment.with_lock { resolve }
+          # Order first, then the payment (see DeadlockRetry).
+          DeadlockRetry.run { refund.payment.order.with_lock { refund.payment.with_lock { resolve } } }
           refund
         end
 

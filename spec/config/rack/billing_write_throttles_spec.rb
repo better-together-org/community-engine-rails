@@ -45,6 +45,9 @@ RSpec.describe 'Billing write throttles', :skip_host_setup do # rubocop:disable 
     'agreement requirement destroy' => ['/en/billing/agreement_requirements/abc', 'DELETE', 20, 10],
     'plan sync' => ['/en/billing/plans/abc/sync', 'POST', 10, 5],
     'subscription agreements' => ['/en/billing/subscriptions/abc/accept_agreements', 'POST', 20, 10],
+    'subscription plan change' => ['/en/billing/subscriptions/abc/change_plan', 'POST', 20, 10],
+    'order cancel' => ['/en/billing/orders/abc/cancel', 'POST', 20, 10],
+    'refund request' => ['/en/billing/orders/abc/refund_requests', 'POST', 10, 5],
     'checkout return' => ['/en/billing/orders/abc/checkout_return', 'GET', 30, 15]
   }
 
