@@ -58,6 +58,22 @@ RSpec.describe 'Billing subscription plan change', type: :request do # rubocop:d
     expect { service.now(term:, plan: yearly) }.to raise_error(service::Refused) { |e| expect(e.code).to eq(:different_schedule) }
   end
 
+  it 'refuses a move from the next period to another plan on a different schedule' do
+    yearly = create(:better_together_billing_plan, processor: nil, processor_price_id: nil, processor_product_id: nil, billing_interval: 'year',
+                                                   amount_cents: 30_000, currency: 'USD', accepted_payment_methods: %w[cash], listed: true)
+
+    expect { service.request(term:, plan: yearly) }.to raise_error(service::Refused) { |e| expect(e.code).to eq(:different_schedule) }
+    expect(service.options(term).map(&:product_id)).not_to include(yearly.id)
+  end
+
+  it 'still moves a change that was requested before prices were recorded' do
+    term.update!(pending_plan: bigger, pending_price: nil, pending_plan_requested_at: Time.current)
+
+    generate_renewal(term, at: start_time + 20.days)
+
+    expect(term.reload).to have_attributes(plan: bigger, unit_amount_cents: 5000, pending_plan: nil)
+  end
+
   it 'refuses a price in another currency' do
     euro = create(:better_together_billing_price, product: sub_plan, platform: sub_plan.platform, kind: 'recurring', interval: 'month',
                                                   amount_cents: 3000, currency: 'EUR')

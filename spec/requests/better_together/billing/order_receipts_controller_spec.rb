@@ -51,6 +51,16 @@ RSpec.describe BetterTogether::Billing::OrderReceiptsController do
       expect(kinds_sent).to eq(1)
     end
 
+    it 'counts the ten minutes from the last send, not from a clock boundary, and sends again after them' do
+      pay!
+      travel_to(Time.zone.parse('2026-11-28 12:09:59')) { post receipt_path }
+      travel_to(Time.zone.parse('2026-11-28 12:10:01')) { post receipt_path }
+      expect(kinds_sent).to eq(1)
+
+      travel_to(Time.zone.parse('2026-11-28 12:20:00')) { post receipt_path }
+      expect(kinds_sent).to eq(2)
+    end
+
     it 'is a 404 for someone else\'s order' do
       pay!
       order.update_columns(buyer_id: create(:better_together_person).id)

@@ -22,7 +22,8 @@ module BetterTogether
           @term = term
         end
 
-        # Why a move to this price is not possible, or nil. A move now must keep the interval; from the next period it need not.
+        # Why a move to this price is not possible, or nil. A move now must keep the interval; from the next period only a move to
+        # another interval of the plan the subscriber is already on may change it.
         def refusal(price, now: false)
           return :not_running unless running?
           return :same_price if price.id == term.price_id
@@ -52,7 +53,9 @@ module BetterTogether
         def same_schedule?(price, now:)
           return false unless price.currency == term.currency
 
-          !now || (price.interval == term.price.interval && price.interval_count == term.price.interval_count)
+          return true if !now && price.product_id == term.plan_id
+
+          price.interval == term.price.interval && price.interval_count == term.price.interval_count
         end
 
         def over_limit?(plan)
