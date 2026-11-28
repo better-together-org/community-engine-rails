@@ -23,7 +23,7 @@ A change that was requested before the chosen price was recorded (it has a plan 
 
 The rest of the paid period is prorated by the time left: `(new price - price sold at) x time left / period length`, using the subscription's current period.
 
-- **Dearer plan.** An invoice for the difference is made (taxed like a renewal, an ordinary order for the payer, with its own line for the new plan). The subscriber keeps the plan they have, and the term remembers the invoice in `pending_plan_order`. When the invoice is paid, `Subscriptions::OrderPaid` calls `ChangePlan.paid`, which changes the plan and re-syncs the entitlement. Withdrawing the change cancels the unpaid invoice.
+- **More expensive plan.** An invoice for the difference is made (taxed like a renewal, an ordinary order for the payer, with its own line for the new plan). The subscriber keeps the plan they have, and the term remembers the invoice in `pending_plan_order`. When the invoice is paid, `Subscriptions::OrderPaid` calls `ChangePlan.paid`, which changes the plan and re-syncs the entitlement. Withdrawing the change cancels the unpaid invoice.
 - **Cheaper plan.** The plan changes at once and the difference is granted back as store credit (origin `adjustment`, keyed by subscription, period and plan so repeating it grants nothing twice).
 - **Same price.** The plan changes at once and nothing is charged.
 
