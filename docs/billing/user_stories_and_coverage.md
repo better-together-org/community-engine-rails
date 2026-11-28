@@ -194,6 +194,20 @@ included, more storage and features. Tier C: a separate app and database, the pl
 - As P1 I preview what a visitor sees before publishing a plan.
 - As P9 I export members, shares, donations and registrations as CSV.
 
+## Scenario 5: service work, quotes and invoices (later)
+
+A seller who does service work wants to quote a prospective client, have the client accept, and then
+invoice for payment, the way accounting software does today. Not part of MVP 1 or the stages after it that are
+already planned. Recorded so the design of orders and prices does not close it off.
+
+| # | Story | Cov | Today / needs |
+|---|---|---|---|
+| 5.1 | As a seller I write a quote for a prospect (lines, prices, tax, expiry, terms) and send it. | M | A quote record that is not an order, with line items from products or free text, and an expiry. |
+| 5.2 | As a prospect, with or without an account, I open the quote from a link, read it and accept or decline it. | M | A public signed link, an acceptance record with who and when, the agreements shown. |
+| 5.3 | As a seller an accepted quote becomes an order and an invoice with no re-typing. | P | Orders, lines, tax and PDF invoices exist. Needs a conversion from an accepted quote and a seller-chosen price per line. |
+| 5.4 | As a seller I send an invoice for payment, with a due date, and the client pays by an offered method. | P | Offline methods and online methods pay an order. Needs due dates, payment terms and overdue reminders. |
+| 5.5 | As a seller I see quotes and invoices by status (draft, sent, accepted, paid, overdue). | M | A status list and filters. |
+
 ## Gap register
 
 | ID | Gap | Needed by | Size |
@@ -222,6 +236,7 @@ included, more storage and features. Tier C: a separate app and database, the pl
 | G22 | Hosted billing enablement: three agreements, per mode gates, steward status page | 2, 3 | L |
 | G23 | Project and task system for BTS operators (design, then minimal implementation) | 1 | L |
 | G24 | Future spec only: charitable receipt donations | 3 | S (doc) |
+| G25 | Quotes and invoices for service work: quote, acceptance, conversion to an order, due dates and overdue reminders | 5 | L |
 
 ### Gap status at `536cbd5db`
 
@@ -288,6 +303,7 @@ diagrams, four locales and DOM contracts.
 | D9 | Merchant of record mode, after accounting and legal review. | G18, G22 |
 | D10 | Community sold plans with seller entitlements and renewals. | G12 |
 | D11 | Charitable donations spec (document only). | G24 |
+| D12 | Quotes and invoices for service work (later, not scheduled). | G25 |
 
 D1a, D1b and D2 unblock every scenario and do not depend on how hosted platforms collect money. Provisioning
 (D4) needs D1b to be reachable. Scenarios 2 and 3 need D3a first and D8 for remote methods.
