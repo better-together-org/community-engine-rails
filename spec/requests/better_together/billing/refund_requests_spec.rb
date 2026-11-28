@@ -100,6 +100,16 @@ RSpec.describe 'Billing refund requests', type: :request do # rubocop:disable RS
       expect(req.reload.status).to eq('cancelled')
     end
 
+    it 'leaves a request the steward already decided as it was' do
+      ask
+      req = request_model.last
+      req.update_columns(status: 'declined', decided_at: Time.current)
+
+      post better_together.cancel_billing_order_refund_request_path(order, req, locale:)
+
+      expect(req.reload.status).to eq('declined')
+    end
+
     it 'does not show the steward queue' do
       get queue_path
 
