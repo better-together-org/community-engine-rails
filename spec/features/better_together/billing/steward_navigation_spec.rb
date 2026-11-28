@@ -6,6 +6,7 @@ require 'rails_helper'
 # free of axe violations. The menu is built for the signed-in steward only while billing is on.
 RSpec.describe 'Billing steward navigation', :accessibility, :js, :no_auth, :skip_host_setup, retry: 0 do # rubocop:disable RSpec/DescribeClass
   include BetterTogether::CapybaraFeatureHelpers
+  include BetterTogether::ColourContrastHelpers
 
   include_context 'with clean billing processors'
   include_context 'with billing switched on'
@@ -45,5 +46,20 @@ RSpec.describe 'Billing steward navigation', :accessibility, :js, :no_auth, :ski
     expect(page).to be_axe_clean
       .within('#host-nav-item')
       .according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa, :wcag22aa)
+  end
+
+  # The theme sweep measures the Host menu; this reads the billing entries in the same open menu, in both colour modes.
+  %w[light dark].each do |mode|
+    it "keeps every billing entry readable at AA contrast in #{mode} mode" do
+      open_host_menu
+      page.execute_script("document.documentElement.setAttribute('data-bs-theme', '#{mode}')")
+      page.execute_script(<<~JS)
+        const s = document.createElement('style'); s.textContent = '* { transition: none !important; }'; document.head.appendChild(s);
+      JS
+
+      expect(page).to have_css(entry)
+      problems = page.evaluate_script("(function(){ #{contrast_script('#host-nav-item .dropdown-menu')} })()")
+      expect(problems).to be_empty, "#{problems.size} contrast problems in #{mode} mode:\n#{problems.join("\n")}"
+    end
   end
 end

@@ -114,8 +114,14 @@ the wrong ids, so screen readers announced no name (axe critical: label, select-
    which is a signal worth checking for keyboard and screen reader flow in the browser pass.
 4. **Billing menu has two dropdowns in the host area.** The contrast sweep could only measure the Host one
    (opening Billing while Host is open is intercepted). Billing menu colours are not contrast checked.
+   Update (billing stack 6.1): the billing entries sit in the open Host menu. `steward_navigation_spec.rb` now
+   measures them at AA contrast in light and dark mode, and both pass. It uses the engine's own styles, not the
+   host app's header stylesheet, so a host app that repaints the menu still needs its own check.
 
 ## Not re-checked
 
-Line level confirmation of the earlier fixes, performance, concurrency, the processor gem track (B0 to B7),
-and the four translations beyond key presence.
+Line level confirmation of the earlier fixes, performance, concurrency and the processor gem track (B0 to B7).
+
+Translations (billing stack 6.1): all 1,237 billing keys exist in es, fr and uk, with matching placeholders
+(`bin/i18n`), and none is left identical to English apart from two strings that are only placeholders. Whether the
+wording reads well to a native speaker is not checked and needs a person for each language.
