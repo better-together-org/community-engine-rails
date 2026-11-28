@@ -1553,6 +1553,9 @@ en:
         plan_sync_failed:
           body: Syncing a plan failed. Open the plan to retry.
           title: A plan could not be sent to the payment processor
+        receipt_resent:
+          body: The receipt you asked for is attached.
+          title: Your receipt for order %{number}
         refund_failed:
           body: The processor could not complete a refund for order %{number}. The
             buyer is still owed the money; please check it.
@@ -1738,6 +1741,9 @@ en:
         paid: The payment was made.
         refused: That payment could not be added. Check the amount and the way of
           paying, and try again.
+      order_receipts:
+        resend_btn: Email me this receipt again
+        sent: We are sending the receipt for this order to your email address.
       order_summary:
         included: included in the price
         registration: "%{labels}: %{number}"

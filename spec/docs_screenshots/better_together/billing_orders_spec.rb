@@ -103,4 +103,21 @@ RSpec.describe 'Documentation screenshots for billing orders', # rubocop:disable
       page.execute_script('document.getElementById("billing-order-cancel-btn").scrollIntoView({block: "center", behavior: "instant"})')
     end
   end
+
+  it 'captures emailing a paid order\'s receipt again' do
+    BetterTogether::Billing::Payment.where(order:).delete_all
+    order.update_columns(status: 'paid')
+
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'billing_order_resend_receipt',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'billing_order_resend_receipt'),
+      callouts: [{ id: 'resend', selector: '#billing-order-resend-receipt-btn', title: 'Email me this receipt again',
+                   bullets: ['Sends it to the address the order was placed with. Asking again within ten minutes sends nothing more.'] }]
+    ) do
+      visit_page("orders/#{order.id}", as: :buyer)
+      expect(page).to have_css('#billing-order-resend-receipt-btn')
+      page.execute_script('document.getElementById("billing-order-resend-receipt-btn").scrollIntoView({block: "center"})')
+    end
+  end
 end

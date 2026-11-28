@@ -1,0 +1,7 @@
+<%# The buyer asks for the receipt of a paid order to be emailed to them again. %>
+<% if policy(order).resend_receipt? %>
+  <div id="billing-order-resend-receipt" class="mb-4">
+    <%= button_to t('better_together.billing.order_receipts.resend_btn'), billing_order_receipt_path(order, locale: I18n.locale), method: :post,
+                  id: 'billing-order-resend-receipt-btn', class: 'btn btn-outline-secondary' %>
+  </div>
+<% end %>

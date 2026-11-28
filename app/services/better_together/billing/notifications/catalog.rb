@@ -21,6 +21,7 @@ module BetterTogether
           'order_partial_stalled' => { audiences: %i[buyer seller] },
           'order_cancelled' => { audiences: %i[buyer seller] },
           'order_expired' => { audiences: %i[buyer seller] },
+          'receipt_resent' => { audiences: %i[buyer], critical: true },
           'payment_succeeded' => { audiences: %i[buyer] },
           'payment_failed' => { audiences: %i[buyer], critical: true },
           'payment_action_required' => { audiences: %i[buyer], critical: true },

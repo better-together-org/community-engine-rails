@@ -2182,6 +2182,44 @@
           "someone_elses": "deny"
         }
       },
+      "resend_receipt": {
+        "anonymous": {
+          "own": "na",
+          "someone_elses": "deny"
+        },
+        "blocked_user": {
+          "own": "na",
+          "someone_elses": "na"
+        },
+        "community_contributor": {
+          "own": "na",
+          "someone_elses": "deny"
+        },
+        "community_member": {
+          "own": "na",
+          "someone_elses": "deny"
+        },
+        "community_organizer": {
+          "own": "na",
+          "someone_elses": "deny"
+        },
+        "platform_manager": {
+          "own": "na",
+          "someone_elses": "deny"
+        },
+        "platform_steward": {
+          "own": "na",
+          "someone_elses": "deny"
+        },
+        "record_owner": {
+          "own": "deny",
+          "someone_elses": "na"
+        },
+        "signed_in_non_member": {
+          "own": "na",
+          "someone_elses": "deny"
+        }
+      },
       "return_payments": {
         "anonymous": {
           "own": "na",
