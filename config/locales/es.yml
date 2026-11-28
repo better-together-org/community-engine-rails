@@ -8578,6 +8578,7 @@ es:
       status: Estado
       title: Catálogo de siembra
     plant:
+      failed: 'No se pudo plantar: %{reason}'
       missing_prerequisites: "%{category} requiere sembrar %{prerequisites} primero."
       success: "%{category} sembrado."
       unknown_category: Categoría desconocida.

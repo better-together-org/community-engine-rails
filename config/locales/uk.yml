@@ -8575,6 +8575,7 @@ uk:
       status: Статус
       title: Каталог початкових даних
     plant:
+      failed: 'Не вдалося посадити: %{reason}'
       missing_prerequisites: "%{category} потребує спочатку встановити %{prerequisites}."
       success: "%{category}: встановлено."
       unknown_category: Невідома категорія.
