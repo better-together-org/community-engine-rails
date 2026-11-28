@@ -56,6 +56,8 @@ concern :billing_plans do # rubocop:disable Metrics/BlockLength
         # Send the buyer to pay through a processor, and take them back (signed in, checked against the order).
         post :pay
         get :checkout_return
+        # The buyer gives up an order nothing has been paid toward.
+        post :cancel
       end
       # The buyer says they sent a payment made outside the platform. Optional: the seller can confirm without it.
       resource :claim, only: :create, controller: 'order_claims'

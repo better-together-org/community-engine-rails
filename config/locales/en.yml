@@ -1754,6 +1754,11 @@ en:
           of it now and the rest another way."
         add_payment_method: Pay by
         agreements_heading: Agreements accepted
+        cancel_btn: Cancel this order
+        cancel_confirm: Cancel this order? What it held will be released.
+        cancel_refused: The order cannot be cancelled while money is held against
+          it. Ask the seller to return it first.
+        cancelled: The order was cancelled.
         document_details: PDF, %{size}, generated %{date}
         document_language: Document language
         download_invoice: Download invoice

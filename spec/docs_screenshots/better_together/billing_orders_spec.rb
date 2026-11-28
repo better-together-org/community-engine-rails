@@ -85,4 +85,22 @@ RSpec.describe 'Documentation screenshots for billing orders', # rubocop:disable
       expect(page).to have_css('.billing-order-status-badge')
     end
   end
+
+  it 'captures cancelling an order nothing has been paid toward' do
+    BetterTogether::Billing::Payment.where(order:).delete_all
+    order.update_columns(status: 'awaiting_payment')
+
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'billing_order_cancel',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'billing_order_cancel'),
+      callouts: [{ id: 'cancel', selector: '#billing-order-cancel-btn', title: 'Cancel this order',
+                   bullets: ['Offered only while nothing is paid toward the order. It asks first, then releases what the order held.'] }]
+    ) do
+      visit_page("orders/#{order.id}", as: :buyer)
+      expect(page).to have_css('#billing-order-cancel-btn')
+      # Instant, not smooth: the page's smooth scrolling would still be moving when the capture measures the button.
+      page.execute_script('document.getElementById("billing-order-cancel-btn").scrollIntoView({block: "center", behavior: "instant"})')
+    end
+  end
 end

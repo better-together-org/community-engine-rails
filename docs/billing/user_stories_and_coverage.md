@@ -180,7 +180,7 @@ included, more storage and features. Tier C: a separate app and database, the pl
 | 4.7 | As a buyer I request a refund on an order or payment, give a reason and track its status. | B | `RefundRequest`, buyer form on the order page, status. See [refund requests](refund_requests.md). |
 | 4.8 | As a steward I review, approve, partly approve or decline refund requests, see the refund policy and reply to the buyer. | B | Queue at `/billing/refund_requests`, notifications, reuses `Refunds::Record`. The refund policy text is not shown yet. |
 | 4.9 | As a buyer I see refund status, amount and tax on my order page. | B | Request state, approved amount and the reply show on the order page. |
-| 4.10 | As a buyer I cancel an unpaid order or an offline payment claim. | P | Claim exists; buyer cancel of an awaiting payment order unconfirmed. |
+| 4.10 | As a buyer I cancel an unpaid order or an offline payment claim. | Y | `POST billing/orders/:id/cancel`, offered only while nothing is paid toward the order (`order_cancel_by_buyer_spec`). Once money is held, a steward returns it first. |
 | 4.11 | As a buyer I see my store credit, lots and expiry and redeem a promotion code. | B | `/billing/credit`. |
 | 4.12 | As a buyer I accept changed agreements when terms change. | B | `needs_agreement` flow. |
 | 4.13 | As a buyer I update my billing address and tax id for future invoices. | P | Captured at checkout; no standalone editor. |

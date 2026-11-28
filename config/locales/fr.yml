@@ -1786,6 +1786,11 @@ fr:
           une partie maintenant et le reste autrement.
         add_payment_method: Payer par
         agreements_heading: Ententes acceptées
+        cancel_btn: Annuler cette commande
+        cancel_confirm: Annuler cette commande ? Ce qu'elle retenait sera libéré.
+        cancel_refused: La commande ne peut pas être annulée tant que de l'argent
+          est retenu. Demandez d'abord au vendeur de le rembourser.
+        cancelled: La commande a été annulée.
         document_details: PDF, %{size}, généré le %{date}
         document_language: Langue des documents
         download_invoice: Télécharger la facture

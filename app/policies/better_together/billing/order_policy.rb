@@ -24,6 +24,11 @@ module BetterTogether
       # The buyer adds a payment, or the rest, to their own order while something is left to pay.
       def add_payment? = bought_by_user? && record.try(:balance_cents).to_i.positive? && (record.open? || record.expired?)
 
+      # The buyer gives up their own order while nothing is paid toward it; once money is held, a steward returns it first.
+      def cancel_own?
+        bought_by_user? && record.try(:open?) == true && record.net_paid_cents.zero? && record.offline_payments.received.none?
+      end
+
       # The buyer pays their own order through a processor, and returns from it.
       def pay? = bought_by_user?
       def checkout_return? = bought_by_user?
