@@ -140,20 +140,20 @@ RSpec.describe 'Billing subscription plan change', type: :request do # rubocop:d
                                             amount_cents: 1000, currency: 'USD', accepted_payment_methods: %w[cash store_credit], listed: true)
     end
 
-    it 'prorates a dearer plan by the days left' do
+    it 'prorates a more expensive plan by the days left' do
       travel_to(halfway) do
         expect(service.prorated_cents(term, bigger)).to be_within(100).of(1000)
       end
     end
 
-    it 'invoices the difference for a dearer plan and keeps the old plan until it is paid' do
+    it 'invoices the difference for a more expensive plan and keeps the old plan until it is paid' do
       outcome = travel_to(halfway) { service.now(term:, plan: bigger) }
 
       expect(outcome).to have_attributes(mode: :invoiced, order: be_present)
       expect(term.reload).to have_attributes(plan: sub_plan, pending_plan: bigger, pending_plan_order: outcome.order)
     end
 
-    it 'moves to the dearer plan once that invoice is paid' do
+    it 'moves to the more expensive plan once that invoice is paid' do
       outcome = travel_to(halfway) { service.now(term:, plan: bigger) }
 
       travel_to(halfway) do

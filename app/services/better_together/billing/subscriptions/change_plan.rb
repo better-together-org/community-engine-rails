@@ -9,7 +9,7 @@ module BetterTogether
       # * **From the next period** (`request`): no money moves now. The next invoice is made for the new plan at its price, and
       #   what the plan includes is brought in line then (see `apply`). Until then nothing changes, and it can be withdrawn.
       # * **Now** (`now`): the rest of the paid period is prorated by the days left. A cheaper plan changes at once and the
-      #   difference comes back as store credit. A dearer plan is invoiced for the difference and changes when that is paid
+      #   difference comes back as store credit. A more expensive plan is invoiced for the difference and changes when that is paid
       #   (see `paid`); until then the subscriber keeps the plan they have, and can withdraw.
       #
       # A move now needs the same schedule (interval and count) and currency, so the period anchor stays valid. A move from the next
@@ -138,7 +138,7 @@ module BetterTogether
                              note: I18n.t('better_together.billing.subscriptions.plan_change_credit_note'))
         end
 
-        # A dearer plan: the difference is invoiced, and the plan changes when it is paid.
+        # A more expensive plan: the difference is invoiced, and the plan changes when it is paid.
         def invoice(price, cents)
           order = Orders::Place.call(**invoice_attributes(price, cents))
           term.update!(pending_plan: price.product, pending_price: price, pending_plan_requested_at: Time.current, pending_plan_order: order)
