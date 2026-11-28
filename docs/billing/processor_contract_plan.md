@@ -105,6 +105,8 @@ Braintree does not fit the contract as it stands. Gaps, most serious first:
 Things that already fit: webhook signature checking is done by Pay, the platform context applies,
 and `process_event` as a reconcile step works the same way.
 
+The fuller comparison of direct PayPal and Braintree is in [paypal_braintree_design_note.md](paypal_braintree_design_note.md).
+
 ## Contract changes this plan proposes (not built yet)
 
 These come from the gaps above and should be agreed before the Stripe gem starts, so Stripe does not
