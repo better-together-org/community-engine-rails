@@ -47,6 +47,17 @@ module BetterTogether
         expect(described_class.default_country(env)).to eq('US')
       end
 
+      it 'enables the default currency and the currency of every price on sale, and no other' do
+        platform = create(:better_together_platform)
+        create(:better_together_billing_price, platform:, currency: 'EUR', product: create(:better_together_billing_product, platform:))
+        create(:better_together_billing_price, platform:, currency: 'GBP', active: false,
+                                               product: create(:better_together_billing_product, platform:))
+
+        expect(described_class.enabled_currencies(platform, { 'BT_BILLING_DEFAULT_CURRENCY' => 'cad' })).to eq(%w[CAD EUR])
+        expect(described_class.enabled_currencies(platform, {})).to eq(%w[EUR])
+        expect(described_class.enabled_currencies(create(:better_together_platform), {})).to eq([])
+      end
+
       it 'caps one steward credit grant, 1000 in major units unless configured' do
         expect(described_class.max_credit_grant_minor('USD', {})).to eq(100_000)
         expect(described_class.max_credit_grant_minor('JPY', { 'BT_BILLING_MAX_CREDIT_GRANT' => '5000' })).to eq(5000)
