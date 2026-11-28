@@ -26,9 +26,9 @@ module BetterTogether
       end
 
       def recently_sent?
-        sent = NotificationReceipt.arel_table
-        NotificationReceipt.where(kind: 'receipt_resent', platform_id: @order.platform_id, recipient_id: current_user.person.id)
-                           .where(sent[:dedupe_key].matches("#{receipt_key_prefix}%")).where(sent[:created_at].gt(WINDOW.ago)).exists?
+        sent = Billing::NotificationReceipt.arel_table
+        @order.platform.billing_notification_receipts.where(kind: 'receipt_resent', recipient_id: current_user.person.id)
+              .where(sent[:dedupe_key].matches("#{receipt_key_prefix}%")).where(sent[:created_at].gt(WINDOW.ago)).exists?
       end
 
       def receipt_key_prefix = "resend:#{@order.id}:"
