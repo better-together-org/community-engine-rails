@@ -1,8 +1,8 @@
 {
   "name": "billing_order_cancel",
   "device": "mobile",
-  "url": "/en/billing/orders/94582888-4f58-46e8-91c1-c44b7caf42db",
-  "title": "Order BT-POIFUSXD | Test Host Community",
+  "url": "/en/billing/orders/a40dc411-17b8-4cb0-acc4-222ad4390d8e",
+  "title": "Order BT-FCHYYRPA | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "billing_orders",

@@ -99,7 +99,8 @@ RSpec.describe 'Documentation screenshots for billing orders', # rubocop:disable
     ) do
       visit_page("orders/#{order.id}", as: :buyer)
       expect(page).to have_css('#billing-order-cancel-btn')
-      page.execute_script('document.getElementById("billing-order-cancel-btn").scrollIntoView({block: "center"})')
+      # Instant, not smooth: the page's smooth scrolling would still be moving when the capture measures the button.
+      page.execute_script('document.getElementById("billing-order-cancel-btn").scrollIntoView({block: "center", behavior: "instant"})')
     end
   end
 end
