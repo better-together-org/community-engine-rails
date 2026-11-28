@@ -37,11 +37,11 @@
         <%= fields_for :billing_address, @new_address do |address_form| %>
           <div class="row">
             <div class="col-md-8 mb-3">
-              <%= address_form.label :line1, t('better_together.billing.checkout.address.line1'), class: 'form-label' %>
+              <%= address_form.label :line1, t('better_together.billing.checkout.address.line1'), class: 'form-label', for: 'billing-addresses-line1' %>
               <%= address_form.text_field :line1, class: 'form-control', id: 'billing-addresses-line1', autocomplete: 'address-line1' %>
             </div>
             <div class="col-md-4 mb-3">
-              <%= address_form.label :postal_code, t('better_together.billing.checkout.address.postal_code'), class: 'form-label' %>
+              <%= address_form.label :postal_code, t('better_together.billing.checkout.address.postal_code'), class: 'form-label', for: 'billing-addresses-postal-code' %>
               <%= address_form.text_field :postal_code, class: 'form-control', id: 'billing-addresses-postal-code', autocomplete: 'postal-code' %>
             </div>
           </div>
