@@ -1,7 +1,7 @@
 {
   "name": "feature_access_grants_index",
   "device": "mobile",
-  "url": "/en/host/platforms/docs-feature-gate-platform-77f09735/feature_access_grants",
+  "url": "/en/host/platforms/docs-feature-gate-platform-d92235a2/feature_access_grants",
   "title": "Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -42,7 +42,7 @@
         "y": 464.55,
         "width": 270.0,
         "height": 372,
-        "score": 816.453125
+        "score": 812.453125
       }
     }
   ]

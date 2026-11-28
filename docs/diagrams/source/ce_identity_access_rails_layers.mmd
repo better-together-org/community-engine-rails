@@ -6,86 +6,86 @@ classDiagram
     class BetterTogether__InvitationsController["InvitationsController"] {
       <<Controller>>
       models: Invitation
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__OauthApplicationsController["OauthApplicationsController"] {
       <<Controller>>
       models: OauthApplication
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PeopleController["PeopleController"] {
       <<Controller>>
       models: Person
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: AppearancePreferenceParams, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +3
     }
     class BetterTogether__PersonAccessGrantsController["PersonAccessGrantsController"] {
       <<Controller>>
       models: PersonAccessGrant
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PersonBlocksController["PersonBlocksController"] {
       <<Controller>>
       models: PersonBlock
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PersonChecklistItemsController["PersonChecklistItemsController"] {
       <<Controller>>
       models: PersonChecklistItem
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PersonCommunityMembershipsController["PersonCommunityMembershipsController"] {
       <<Controller>>
       models: PersonCommunityMembership
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PersonDataExportsController["PersonDataExportsController"] {
       <<Controller>>
       models: PersonDataExport
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PersonDeletionRequestsController["PersonDeletionRequestsController"] {
       <<Controller>>
       models: PersonDeletionRequest
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PersonLinkedSeedsController["PersonLinkedSeedsController"] {
       <<Controller>>
       models: PersonLinkedSeed
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PersonLinksController["PersonLinksController"] {
       <<Controller>>
       models: PersonLink
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PersonPlatformIntegrationsController["PersonPlatformIntegrationsController"] {
       <<Controller>>
       models: PersonPlatformIntegration
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__PersonPlatformMembershipsController["PersonPlatformMembershipsController"] {
       <<Controller>>
       models: PersonPlatformMembership
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PersonSeedsController["PersonSeedsController"] {
       <<Controller>>
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__ResourcePermissionsController["ResourcePermissionsController"] {
       <<Controller>>
       models: ResourcePermission
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__RolesController["RolesController"] {
       <<Controller>>
       models: Role
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__UsersController["UsersController"] {
       <<Controller>>
       models: User
-      concerns: InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
   }
 
@@ -93,7 +93,7 @@ classDiagram
     class BetterTogether__GuestAccess["GuestAccess"] {
       <<Model>>
       table: better_together_platform_invitations
-      concerns: BetterTogetherId, Seedable
+      concerns: BetterTogetherId, BlockAwareInvitation, Seedable
       weak refs: owner: seeds, owner: rich_text_greeting
     }
     class BetterTogether__Identification["Identification"] {
@@ -105,7 +105,7 @@ classDiagram
     class BetterTogether__Invitation["Invitation"] {
       <<Model>>
       table: better_together_invitations
-      concerns: BetterTogetherId, Creatable, PlatformScoped, Seedable
+      concerns: BetterTogetherId, BlockAwareInvitation, Creatable, PlatformScoped +1
       weak refs: target: invitable, target: inviter, target: invitee, owner: seeds
     }
     class BetterTogether__OauthAccessGrant["OauthAccessGrant"] {
@@ -130,8 +130,8 @@ classDiagram
       <<Model>>
       table: better_together_people
       translates: description, name, slug
-      concerns: Agentic, Author, BetterTogetherId, Communicator +20
-      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: page_contributions +24
+      concerns: Agentic, Author, BetterTogetherId, Communicator +21
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: page_contributions +25
     }
     class BetterTogether__PersonAccessGrant["PersonAccessGrant"] {
       <<Model>>
@@ -154,8 +154,8 @@ classDiagram
     class BetterTogether__PersonCommunityMembership["PersonCommunityMembership"] {
       <<Model>>
       table: better_together_person_community_memberships
-      concerns: BetterTogetherId, Membership, PlatformScoped, Seedable
-      weak refs: owner: seeds
+      concerns: BetterTogetherId, Membership, MembershipLifecycle, PlatformScoped +1
+      weak refs: owner: seeds, owner: membership_events
     }
     class BetterTogether__PersonDataExport["PersonDataExport"] {
       <<Model>>
@@ -190,8 +190,8 @@ classDiagram
     class BetterTogether__PersonPlatformMembership["PersonPlatformMembership"] {
       <<Model>>
       table: better_together_person_platform_memberships
-      concerns: BetterTogetherId, Membership, Seedable
-      weak refs: owner: seeds
+      concerns: BetterTogetherId, Membership, MembershipLifecycle, Seedable
+      weak refs: owner: seeds, owner: membership_events
     }
     class BetterTogether__PersonPurgeAudit["PersonPurgeAudit"] {
       <<Model>>
@@ -277,6 +277,8 @@ classDiagram
   BetterTogether__OauthAccessToken --> BetterTogether__OauthApplication : application
   BetterTogether__OauthApplication --> BetterTogether__Person : owner
   BetterTogether__OauthApplication --> BetterTogether__Platform : platform
+  BetterTogether__OauthApplication --> BetterTogether__Robot : robot
+  BetterTogether__OauthApplication --> BetterTogether__Community : community
   BetterTogether__Person --> BetterTogether__Platform : platform
   BetterTogether__Person --> BetterTogether__Community : community
   BetterTogether__PersonAccessGrant --> BetterTogether__PersonLink : person_link
@@ -307,6 +309,7 @@ classDiagram
   BetterTogether__PersonLinkedSeed --> BetterTogether__Platform : source_platform
   BetterTogether__PersonPlatformIntegration --> BetterTogether__Person : person
   BetterTogether__PersonPlatformIntegration --> BetterTogether__Platform : platform
+  BetterTogether__PersonPlatformIntegration --> BetterTogether__Platform : local_platform
   BetterTogether__PersonPlatformIntegration --> BetterTogether__User : user
   BetterTogether__PersonPlatformMembership --> BetterTogether__Platform : joinable
   BetterTogether__PersonPlatformMembership --> BetterTogether__Person : member

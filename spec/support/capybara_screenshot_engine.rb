@@ -8,7 +8,7 @@ require 'yaml'
 
 module BetterTogether # :nodoc:
   # Captures deterministic desktop and mobile screenshots for documentation specs.
-  # rubocop:disable Metrics/ModuleLength
+  # rubocop:disable-next Metrics/ModuleLength
   module CapybaraScreenshotEngine # :nodoc:
     extend self
 
@@ -26,7 +26,7 @@ module BetterTogether # :nodoc:
 
     private
 
-    # rubocop:disable Metrics/MethodLength
+    # rubocop:disable-next Metrics/MethodLength, Metrics/AbcSize
     def register_drivers
       return if @registered
 
@@ -37,6 +37,7 @@ module BetterTogether # :nodoc:
         options.add_argument('--no-sandbox')
         options.add_argument('--disable-dev-shm-usage')
         options.add_argument('--window-size=1440,1600')
+        options.add_argument(capybara_host_resolver_rule) if capybara_host_resolver_rule
 
         Capybara::Selenium::Driver.new(app, browser: :chrome, options:)
       end
@@ -48,13 +49,13 @@ module BetterTogether # :nodoc:
         options.add_argument('--no-sandbox')
         options.add_argument('--disable-dev-shm-usage')
         options.add_argument('--window-size=430,1400')
+        options.add_argument(capybara_host_resolver_rule) if capybara_host_resolver_rule
 
         Capybara::Selenium::Driver.new(app, browser: :chrome, options:)
       end
 
       @registered = true
     end
-    # rubocop:enable Metrics/MethodLength
 
     def devices_for(device)
       return %i[desktop mobile] if device.nil? || device.to_sym == :both
@@ -62,7 +63,7 @@ module BetterTogether # :nodoc:
       [device.to_sym]
     end
 
-    # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
     def capture_single(name, device, metadata:, callouts:, narrative: nil)
       directory = SCREENSHOT_ROOT.join(device.to_s)
       FileUtils.mkdir_p(directory)
@@ -108,7 +109,6 @@ module BetterTogether # :nodoc:
 
       image_path.to_s
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
     def default_metadata(name, device)
       {
@@ -133,11 +133,12 @@ module BetterTogether # :nodoc:
       nil
     end
 
-    # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+    # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
     def collect_callout_targets(callouts)
       normalized = Array(callouts).map { |callout| normalize_callout(callout) }.reject { |callout| callout[:selector].blank? }
       return [] if normalized.empty?
 
+      scroll_callout_targets_into_view(normalized.map { |callout| callout[:selector] })
       geometry_by_selector = fetch_callout_geometry(normalized)
       missing_selectors = normalized.map { |callout| callout[:selector] } - geometry_by_selector.keys
       if missing_selectors.any?
@@ -152,7 +153,6 @@ module BetterTogether # :nodoc:
         callout.merge(target: geometry[:target], avoid: geometry[:avoid])
       end
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
     def normalize_callout(callout)
       {
@@ -169,6 +169,28 @@ module BetterTogether # :nodoc:
     end
 
     # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
+    # Geometry and the screenshot are both viewport-relative, so a target below the
+    # fold would be missed. Centre the targets in the viewport first when needed.
+    def scroll_callout_targets_into_view(selectors)
+      Capybara.page.execute_script(<<~JS, selectors)
+        (function(selectors) {
+          const rects = selectors
+            .map((selector) => document.querySelector(selector))
+            .filter(Boolean)
+            .map((element) => element.getBoundingClientRect());
+          if (!rects.length) return;
+
+          const top = Math.min(...rects.map((rect) => rect.top));
+          const bottom = Math.max(...rects.map((rect) => rect.bottom));
+          if (top >= 0 && bottom <= window.innerHeight) return;
+
+          const fits = (bottom - top) < window.innerHeight;
+          const focus = fits ? (top + bottom) / 2 : (rects[0].top + rects[0].bottom) / 2;
+          window.scrollBy({ top: focus - window.innerHeight / 2, behavior: 'instant' });
+        })(arguments[0]);
+      JS
+    end
+
     def fetch_callout_geometry(callouts)
       results = Capybara.page.evaluate_script(<<~JS, callouts)
         (function(targetCallouts) {
@@ -279,7 +301,7 @@ module BetterTogether # :nodoc:
       nil
     end
 
-    # rubocop:disable Metrics/MethodLength
+    # rubocop:disable-next Metrics/MethodLength
     def hide_sticky_elements
       Capybara.page.execute_script(<<~JS)
         (function() {
@@ -309,7 +331,6 @@ module BetterTogether # :nodoc:
     rescue StandardError
       nil
     end
-    # rubocop:enable Metrics/MethodLength
 
     def restore_sticky_elements
       Capybara.page.execute_script(<<~JS)
@@ -329,5 +350,4 @@ module BetterTogether # :nodoc:
       nil
     end
   end
-  # rubocop:enable Metrics/ModuleLength
 end

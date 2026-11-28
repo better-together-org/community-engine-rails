@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-# rubocop:disable Metrics/ModuleLength
+# rubocop:disable-next Metrics/ModuleLength
 module BetterTogether # :nodoc:
   RSpec.describe NavigationBuilder, type: :builder do
     before do
@@ -493,7 +493,7 @@ module BetterTogether # :nodoc:
           described_class.build_better_together
 
           what_is_page = Page.find_by(identifier: 'better-together')
-          engine_page = Page.find_by(identifier: 'better-together-community-engine')
+          engine_page = Page.find_by(identifier: 'better-together/community-engine')
 
           expect(what_is_page).to be_present
           expect(what_is_page.title_en).to eq('What is Better Together?')
@@ -596,4 +596,3 @@ module BetterTogether # :nodoc:
     end
   end
 end
-# rubocop:enable Metrics/ModuleLength

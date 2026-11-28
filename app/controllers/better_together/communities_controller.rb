@@ -10,9 +10,8 @@ module BetterTogether
 
     # Prepend resource instance setting for privacy check
     # rubocop:todo Metrics/ClassLength
-    # rubocop:todo Lint/CopDirectiveSyntax
+    # rubocop:todo-next Lint/CopDirectiveSyntax
     prepend_before_action :set_resource_instance, only: %i[show edit update destroy]
-    # rubocop:enable Lint/CopDirectiveSyntax
     # rubocop:enable Metrics/ClassLength
     prepend_before_action :set_community_for_privacy_check, only: [:show]
     prepend_before_action :process_community_invitation_token, only: %i[show]
@@ -39,14 +38,11 @@ module BetterTogether
                            :contributions,
                            blocks: { background_image_file_attachment: :blob }
                          )
-      load_community_posts
       set_current_person_community_membership
       set_membership_request_review_state
       load_community_roles_data
       load_community_memberships
-
-      # Categorize events for display
-      categorize_community_events
+      load_community_quotas
 
       mark_match_notifications_read_for(resource_instance)
     end
@@ -169,6 +165,12 @@ module BetterTogether
       ::BetterTogether::Community
     end
 
+    # Two platforms can share a community slug: this platform's community wins. A slug that only
+    # another platform owns still resolves, as it did before.
+    def find_by_translatable(**)
+      super(**, collection: resource_collection.in_current_platform) || super
+    end
+
     def resource_collection
       # Set invitation token for policy scope
       invitation_token = params[:invitation_token] || session[:community_invitation_token]
@@ -214,7 +216,7 @@ module BetterTogether
     end
 
     def find_community_invitation(token)
-      BetterTogether::CommunityInvitation.pending.not_expired.find_by(token: token)
+      BetterTogether::CommunityInvitation.redeemable_on(Current.platform).pending.not_expired.find_by(token: token)
     end
 
     def store_valid_community_invitation(token, invitation)
@@ -267,7 +269,7 @@ module BetterTogether
     end
 
     def handle_valid_invitation_token(token)
-      invitation = ::BetterTogether::CommunityInvitation.pending.not_expired.find_by(token: token)
+      invitation = ::BetterTogether::CommunityInvitation.redeemable_on(Current.platform).pending.not_expired.find_by(token: token)
       unless invitation&.invitable.present?
         render_not_found
         return true # Return true to stop further processing
@@ -285,7 +287,7 @@ module BetterTogether
     end
 
     def load_community_safely
-      @community || resource_class.friendly.find(params[:id])
+      @community || resource_class.friendly_find_in_platform(params[:id])
     rescue ActiveRecord::RecordNotFound
       nil
     end
@@ -307,15 +309,9 @@ module BetterTogether
       @community = @resource if @resource.is_a?(BetterTogether::Community)
     end
 
-    def categorize_community_events
-      @draft_events = policy_scope(@community.hosted_events).draft
-      @upcoming_events = policy_scope(@community.hosted_events).upcoming
-      @ongoing_events = policy_scope(@community.hosted_events).ongoing
-      @past_events = policy_scope(@community.hosted_events).past
-    end
-
     def load_community_roles_data
       @community_roles = BetterTogether::Role
+                         .for_platform(@community.platform)
                          .where(resource_type: 'BetterTogether::Community')
                          .includes(:string_translations, :resource_permissions)
                          .order(:position)
@@ -333,13 +329,27 @@ module BetterTogether
       ]
     end
 
+    def load_community_quotas
+      return unless policy(@resource).view_quota_usage?
+
+      @community_quotas = @community.quotas.includes(:quota_balances)
+    end
+
+    # Ended and suspended memberships are history, shown only to people who manage members.
+    def visible_community_memberships
+      memberships = @community.person_community_memberships
+      return memberships if policy(BetterTogether::PersonCommunityMembership.new(joinable: @community)).edit?
+
+      memberships.current
+    end
+
     def load_community_memberships
-      @community_memberships = @community.person_community_memberships
-                                         .includes(
-                                           :joinable,
-                                           { role: [:string_translations] },
-                                           community_role_member_includes
-                                         )
+      @community_memberships = visible_community_memberships
+                               .includes(
+                                 :joinable,
+                                 { role: [:string_translations] },
+                                 community_role_member_includes
+                               )
     end
 
     def community_role_member_includes
@@ -352,14 +362,6 @@ module BetterTogether
           }
         } }
       ] }
-    end
-
-    def load_community_posts
-      @community_posts = PostsSearchFilter.call(
-        relation: policy_scope(BetterTogether::Post).where(community: @community),
-        params: { community_ids: [@community.id] }
-      ).with_translations
-       .includes(BetterTogether::Post.card_render_includes)
     end
   end
 end

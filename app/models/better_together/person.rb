@@ -23,6 +23,7 @@ module BetterTogether
     include Member
     include PrimaryCommunity
     include Privacy
+    include Quotas::Owner
     include Reportable
     include Seedable
     include TimezoneAttributeAliasing
@@ -35,6 +36,12 @@ module BetterTogether
     # Set up membership associations for platforms and communities
     member joinable_type: 'platform', member_type: 'person', dependent: :destroy
     member joinable_type: 'community', member_type: 'person', dependent: :destroy
+
+    # Membership history is about the person, so it goes with them; events they only acted on keep their row.
+    has_many :membership_events, foreign_key: :member_id, class_name: 'BetterTogether::MembershipEvent',
+                                 inverse_of: :member, dependent: :delete_all
+    has_many :acted_membership_events, foreign_key: :actor_id, class_name: 'BetterTogether::MembershipEvent',
+                                       inverse_of: :actor, dependent: :nullify
 
     has_many :conversation_participants, dependent: :destroy
     has_many :conversations, through: :conversation_participants
@@ -51,6 +58,26 @@ module BetterTogether
     has_many :blocked_people, through: :person_blocks, source: :blocked
     has_many :blocked_by_person_blocks, foreign_key: :blocked_id, dependent: :destroy, class_name: 'BetterTogether::PersonBlock'
     has_many :blockers, through: :blocked_by_person_blocks, source: :blocker
+
+    # Ids of people this person has blocked or who have blocked them.
+    # The platform this person's account belongs to (accounts are per platform).
+    def account_platform
+      BetterTogether::Platform.find_by(id: platform_id)
+    end
+
+    # True when removing this person would leave their platform without a steward.
+    def last_platform_steward?
+      account_platform&.last_steward?(self) || false
+    end
+
+    def block_related_person_ids
+      person_blocks.pluck(:blocked_id) | blocked_by_person_blocks.pluck(:blocker_id)
+    end
+
+    # True when either person has blocked the other.
+    def block_between?(other)
+      other.present? && block_related_person_ids.include?(other.id)
+    end
 
     has_many :reports_made, foreign_key: :reporter_id, class_name: 'BetterTogether::Report', dependent: :destroy
     # Overrides Reportable's default (no dependent:) to preserve this model's pre-existing
@@ -100,6 +127,16 @@ module BetterTogether
              foreign_key: :owner_id,
              dependent: :destroy,
              inverse_of: :owner
+    has_many :agent_grants,
+             class_name: 'BetterTogether::AgentGrant',
+             foreign_key: :operator_id,
+             dependent: :destroy,
+             inverse_of: :operator
+    has_many :granted_agent_grants,
+             class_name: 'BetterTogether::AgentGrant',
+             foreign_key: :granted_by_id,
+             dependent: :nullify,
+             inverse_of: :granted_by
     has_many :calendars, foreign_key: :creator_id, class_name: 'BetterTogether::Calendar', dependent: :destroy
 
     has_many :event_attendances, class_name: 'BetterTogether::EventAttendance', dependent: :destroy
@@ -128,6 +165,11 @@ module BetterTogether
 
     has_many :person_data_exports, class_name: 'BetterTogether::PersonDataExport', dependent: :destroy, inverse_of: :person
     has_many :person_deletion_requests, class_name: 'BetterTogether::PersonDeletionRequest', dependent: :destroy, inverse_of: :person
+    has_many :platform_deletion_requests, class_name: 'BetterTogether::PlatformDeletionRequest',
+                                          foreign_key: :requested_by_id, dependent: :destroy, inverse_of: :requested_by
+    has_many :reviewed_platform_deletion_requests, class_name: 'BetterTogether::PlatformDeletionRequest',
+                                                   foreign_key: :reviewed_by_id, dependent: :nullify,
+                                                   inverse_of: :reviewed_by
     has_many :person_purge_audits,
              class_name: 'BetterTogether::PersonPurgeAudit',
              dependent: :nullify,
@@ -178,6 +220,14 @@ module BetterTogether
             source: :agent,
             source_type: 'BetterTogether::User'
 
+    # True only when a user account with a confirmed email is linked. An unclaimed person (for example an
+    # elected official's profile) has no one who can edit it as themself; staff with update rights do.
+    def claimed?
+      user.present? && user.confirmed_at.present?
+    end
+
+    def unclaimed? = !claimed?
+
     member member_type: 'person',
            joinable_type: 'community'
 
@@ -190,6 +240,10 @@ module BetterTogether
       time_zone String, default: ENV.fetch('APP_TIME_ZONE', 'America/St_Johns')
       receive_messages_from_members Boolean, default: false
       federate_content Boolean, default: false
+      # Personal appearance: a theme id from PlatformThemeConfig.themes (blank = the platform's theme) and a
+      # colour mode (auto, light or dark; blank = the platform default).
+      theme String
+      color_mode String
     end
 
     store_attributes :notification_preferences do
@@ -208,6 +262,18 @@ module BetterTogether
     def time_zone=(value)
       prefs = (preferences || {}).dup
       prefs['time_zone'] = value&.to_s
+      self.preferences = prefs
+    end
+
+    def theme=(value)
+      prefs = (preferences || {}).dup
+      prefs['theme'] = value.to_s.strip.presence
+      self.preferences = prefs
+    end
+
+    def color_mode=(value)
+      prefs = (preferences || {}).dup
+      prefs['color_mode'] = value.to_s.strip.downcase.presence
       self.preferences = prefs
     end
 
@@ -247,6 +313,8 @@ module BetterTogether
     validates :locale,
               inclusion: { in: -> { I18n.available_locales.map(&:to_s) } },
               allow_nil: true
+    validates :theme, inclusion: { in: -> { BetterTogether::PlatformThemeConfig.themes.keys } }, allow_blank: true
+    validates :color_mode, inclusion: { in: BetterTogether::PlatformThemeConfig::COLOR_MODES }, allow_blank: true
 
     # Return email from user if available, otherwise from contact details
     def email
@@ -305,7 +373,7 @@ module BetterTogether
     end
 
     def valid_event_host_ids
-      [id] + member_communities.pluck(:id)
+      [id] + person_community_memberships.current.pluck(:joinable_id)
     end
 
     def github_integrations

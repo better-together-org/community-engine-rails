@@ -3,9 +3,12 @@
 module BetterTogether
   # CRUD for BetterTogether::Event
   class EventsController < FriendlyResourceController # rubocop:todo Metrics/ClassLength
+    include EventSeriesActions
     include InvitationTokenAuthorization
     include NotificationReadable
     include ChecksRequiredAgreements
+    include FramedIndex
+    prepend PlaceScopedIndex # ?settlement=<identifier> lists only what is located in that place
 
     # Prepended so this runs before the inherited :authorize_resource
     # before_action — otherwise Pundit's denial (via #authorize_resource,
@@ -16,9 +19,8 @@ module BetterTogether
     # rubocop:todo Metrics/PerceivedComplexity
     # rubocop:todo Metrics/MethodLength
     # rubocop:todo Metrics/AbcSize
-    # rubocop:todo Lint/CopDirectiveSyntax
+    # rubocop:todo-next Lint/CopDirectiveSyntax
     prepend_before_action :set_resource_instance, only: %i[show edit update destroy ics]
-    # rubocop:enable Lint/CopDirectiveSyntax
     # rubocop:enable Metrics/AbcSize
     # rubocop:enable Metrics/MethodLength
     # rubocop:enable Metrics/PerceivedComplexity
@@ -46,6 +48,7 @@ module BetterTogether
     before_action :process_recurrence_attributes, only: %i[create update]
 
     skip_before_action :resource_collection, only: :index
+    before_action :require_scoped_community, only: :index
 
     def index
       load_events
@@ -109,43 +112,6 @@ module BetterTogether
       end
 
       render json: options
-    end
-
-    # Number of results returned per Placeable type when no location_type is
-    # given (the mixed-search path) - keeps the merged result set scannable
-    # rather than one type crowding out the others.
-    MIXED_LOCATION_RESULTS_PER_TYPE = 5
-
-    # Returns available locations for the event location picker. With
-    # location_type given, returns bare-id options scoped to that one
-    # Placeable type (the original single-type picker). Without it, searches
-    # every Placeable type at once and returns composite "ClassName:id"
-    # values so a single field can hold results across types - see
-    # #location_attributes_for_picker in location_selector_controller.js for
-    # how the composite value gets split back into location_type/location_id
-    # before submit.
-    def available_locations # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
-      authorize BetterTogether::Event, :available_locations?
-
-      return render(json: mixed_location_options) if params[:location_type].blank?
-
-      klass = BetterTogether::Geography::Placeable.included_in_models.find do |allowed_klass|
-        allowed_klass.name == params[:location_type]
-      end
-
-      unless klass
-        render json: { error: 'Invalid location type' }, status: :unprocessable_entity
-        return
-      end
-
-      scope = location_scope_for(klass)
-
-      unless scope
-        render json: { error: 'Invalid location type' }, status: :unprocessable_entity
-        return
-      end
-
-      render json: location_options(scope)
     end
 
     # Renders a preview of the next few occurrences for the recurrence fields
@@ -213,7 +179,7 @@ module BetterTogether
       @invitations = BetterTogether::EventInvitation.where(invitable: @event).order(:status, :created_at)
     end
 
-    # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+    # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
     def build_event_hosts
       # Build from params if host_id and host_type are provided (e.g., from community/partner/venue)
       if params[:host_id].present? && params[:host_type].present? && event_host_class
@@ -234,7 +200,6 @@ module BetterTogether
       person.reload if person&.persisted?
       resource_instance.event_hosts.build(host: person)
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
     def event_host_class
       param_type = params[:host_type]
@@ -279,51 +244,15 @@ module BetterTogether
 
     private
 
+    def require_scoped_community
+      raise ActiveRecord::RecordNotFound if params[:community_id].present? && scoped_community.nil?
+    end
+
     def filter_params
       # :status is permitted both as a scalar (?status=draft) and as an
       # array (?status[]=draft&status[]=confirmed) for union filtering.
       params.permit(:q, :order_by, :per_page, :page, :past, :status, :recurring,
                     category_ids: [], status: [])
-    end
-
-    # Dispatches to the existing, already-scoped LocatableLocation lookup methods —
-    # Address/Building are Pundit-policy-scoped to current_person; Settlement/Region
-    # are unscoped curated reference data (see LocatableLocation.available_*_for).
-    #
-    # Derives the method name from klass itself (matching the same
-    # klass.name.demodulize.underscore convention the view's location_type_map already
-    # uses) instead of a hardcoded case/when, so a future Geography::Placeable includer
-    # only needs a matching LocatableLocation.available_<type>_for method defined —
-    # no controller change required. Returns nil (handled by the caller) rather than
-    # raising when that scope method doesn't exist yet.
-    def location_scope_for(klass)
-      method_name = "available_#{klass.name.demodulize.underscore.pluralize}_for"
-      return unless BetterTogether::Geography::LocatableLocation.respond_to?(method_name)
-
-      BetterTogether::Geography::LocatableLocation.public_send(method_name, helpers.current_person, search: params[:search])
-    end
-
-    def location_options(scope)
-      scope.map do |record|
-        text = record.respond_to?(:to_formatted_s) ? record.to_formatted_s : record.to_s
-        { value: record.id, text: text }
-      end
-    end
-
-    # Searches every Placeable type via the same location_scope_for each
-    # single-type request already uses (so search/privacy scoping never
-    # drifts between the two modes), capping each type's contribution so no
-    # single type crowds out the rest of the merged list.
-    def mixed_location_options
-      BetterTogether::Geography::Placeable.included_in_models.flat_map do |klass|
-        scope = location_scope_for(klass)
-        next [] unless scope
-
-        scope.limit(MIXED_LOCATION_RESULTS_PER_TYPE).map do |record|
-          text = record.respond_to?(:to_formatted_s) ? record.to_formatted_s : record.to_s
-          { value: "#{klass.name}:#{record.id}", text: "#{text} (#{klass.model_name.human})" }
-        end
-      end
     end
 
     # index skips the :resource_collection before_action (see
@@ -351,8 +280,12 @@ module BetterTogether
     # Memoized so load_categories reuses load_events' policy_scope(resource_class)
     # call instead of re-running EventPolicy::Scope's host/attendance/invitation
     # OR-branch subqueries a second time on every index request.
+    # With ?community_id= the index lists the events that community hosts; the policy scope still applies.
     def policy_scoped_resources
-      @policy_scoped_resources ||= policy_scope(resource_class)
+      @policy_scoped_resources ||= begin
+        scope = policy_scope(resource_class)
+        scoped_community ? scope.where(id: scoped_community.hosted_events.select(:id)) : scope
+      end
     end
 
     def restore_invitation_token_context
@@ -404,7 +337,7 @@ module BetterTogether
     end
 
     def handle_valid_invitation_token(token)
-      invitation = ::BetterTogether::EventInvitation.pending.not_expired.find_by(token: token)
+      invitation = ::BetterTogether::EventInvitation.redeemable_on(Current.platform).pending.not_expired.find_by(token: token)
       return render_not_found_for_mismatched_invitation unless invitation&.invitable.present?
 
       event = load_event_safely
@@ -419,7 +352,7 @@ module BetterTogether
     end
 
     def load_event_safely
-      @event || resource_class.friendly.find(params[:id])
+      @event || resource_class.friendly_find_in_platform(params[:id])
     rescue ActiveRecord::RecordNotFound
       nil
     end
@@ -447,11 +380,21 @@ module BetterTogether
     # events / events on another platform).
     def handle_resource_not_found
       return super if current_user.present? || current_robot.present?
+      return super if unknown_invitation_token_present?
 
       event = platform_scoped_event_ignoring_privacy
       return super unless event
 
       redirect_to new_user_session_path(locale: I18n.locale)
+    end
+
+    # On a private platform a token that matches no invitation gets the plain 404, not a sign-in prompt.
+    def unknown_invitation_token_present?
+      platform = Current.platform || Current.host_platform
+      return false if platform.nil? || platform.privacy_public?
+
+      token = extract_invitation_token_for_privacy
+      token.present? && find_any_invitation_by_token(token).blank?
     end
 
     def platform_scoped_event_ignoring_privacy
@@ -463,7 +406,7 @@ module BetterTogether
       nil
     end
 
-    # rubocop:todo Metrics/MethodLength
+    # rubocop:todo-next Metrics/MethodLength
     def rsvp_update(status) # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
       set_resource_instance
       return if performed? # Exit early if 404 was already rendered
@@ -499,7 +442,6 @@ module BetterTogether
         redirect_to @event, alert: attendance.errors.full_messages.to_sentence
       end
     end
-    # rubocop:enable Metrics/MethodLength
 
     # Override base controller method to add performance optimizations
     def set_resource_instance
@@ -514,7 +456,7 @@ module BetterTogether
     end
 
     # rubocop:todo Metrics/AbcSize
-    # rubocop:todo Metrics/MethodLength
+    # rubocop:todo-next Metrics/MethodLength
     def preload_event_associations! # rubocop:todo Metrics/CyclomaticComplexity, Metrics/AbcSize
       return unless @event
 
@@ -546,7 +488,6 @@ module BetterTogether
 
       self
     end
-    # rubocop:enable Metrics/MethodLength
     # rubocop:enable Metrics/AbcSize
 
     # Process recurrence_attributes from form and convert to IceCube rule

@@ -8,11 +8,39 @@ module BetterTogether # :nodoc:
       it 'creates a valid category' do
         category = build(:category)
         expect(category).to be_valid
+        expect(category.effective_privacy).to eq('public')
       end
 
       it 'creates categories with custom icons' do
         category = create(:category, :with_custom_icon)
         expect(category.icon).to eq('fas fa-star')
+      end
+    end
+
+    describe 'color' do
+      it 'is optional' do
+        expect(build(:category, color: nil)).to be_valid
+      end
+
+      it 'accepts a six digit hex value' do
+        expect(build(:category, color: '#0072B2')).to be_valid
+      end
+
+      it 'rejects anything else' do
+        %w[red #fff #0072B2ff url(x)].each do |value|
+          expect(build(:category, color: value)).not_to be_valid, value
+        end
+      end
+
+      it 'gives readable text for any background' do
+        %w[#ffffff #000000 #0072B2 #E69F00 #6b6b6b].each do |value|
+          text = build(:category, color: value).color_text
+          expect(ColorContrast.contrast_ratio(value, text)).to be >= 4.5
+        end
+      end
+
+      it 'has no text colour without a colour' do
+        expect(build(:category, color: nil).color_text).to be_nil
       end
     end
 
@@ -27,12 +55,8 @@ module BetterTogether # :nodoc:
       end
 
       it 'stays public even under a private platform, reproducing CategoryBuilder seeding' do
-        # db/seeds.rb always creates the host platform with privacy: 'private'.
-        # Without the ceiling exemption, a freshly seeded public-by-default
-        # Category fails PrivacyCeilingValidatable on every db:seed. The suite's
-        # global seed_helper before-hook already creates the host platform for
-        # every example, so reuse it rather than creating a second :host record
-        # (Platform/Community both enforce only one host row).
+        # db/seeds.rb creates the host platform private; categories are shared taxonomy.
+        # Reuse the host platform from the global seed helper (only one host row allowed).
         host_platform = BetterTogether::Platform.find_by!(host: true)
         host_platform.update_column(:privacy, 'private')
         category = build(:category, platform: host_platform, privacy: 'public')

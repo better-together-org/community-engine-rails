@@ -43,8 +43,11 @@ module BetterTogether
     # Returns the people that the agent is permitted to message.
     # Includes platform stewards, people who opted in globally, and people who
     # have explicitly granted the current agent a messaging permission.
+    # People who have blocked the agent, or whom the agent has blocked, are excluded.
     def permitted_participants
-      admin_and_opted_in_participants.or(explicitly_granted_participants)
+      permitted = admin_and_opted_in_participants.or(explicitly_granted_participants)
+      blocked_ids = agent.block_related_person_ids
+      blocked_ids.empty? ? permitted : permitted.where.not(id: blocked_ids)
     end
 
     def new?
@@ -53,12 +56,18 @@ module BetterTogether
 
     # Authorization scope for conversations — scoped to current platform.
     class Scope < PlatformRecordPolicy::Scope # rubocop:todo Style/Documentation
+      # Only conversations the agent takes part in; being a platform manager does not
+      # open anyone else's conversations.
       def resolve
-        platform_scoped.includes(participants: [
-                                   :string_translations,
-                                   :contact_detail,
-                                   { profile_image_attachment: :blob }
-                                 ])
+        return scope.none unless agent
+
+        own_conversation_ids = BetterTogether::ConversationParticipant.where(person_id: agent.id)
+                                                                      .select(:conversation_id)
+        platform_scoped.where(id: own_conversation_ids).includes(participants: [
+                                                                   :string_translations,
+                                                                   :contact_detail,
+                                                                   { profile_image_attachment: :blob }
+                                                                 ])
       end
     end
 
@@ -76,7 +85,11 @@ module BetterTogether
         .pluck(:member_id)
     end
 
+    # Opted-in members only hear from people who are themselves current members here. A person
+    # with no current membership can still reach stewards. A support request channel for them is planned.
     def opted_in_participants
+      return platform_people.none unless current_platform_person_ids.include?(agent.id)
+
       platform_people.where(
         'preferences @> ?', { receive_messages_from_members: true }.to_json
       )

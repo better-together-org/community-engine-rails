@@ -3,8 +3,10 @@
 module BetterTogether
   # Allows for CRUD operations for Person Platform Memberships
   class PersonPlatformMembershipsController < ApplicationController # rubocop:todo Metrics/ClassLength
+    include MembershipLifecycleActions
+
     before_action :set_platform
-    before_action :set_person_platform_membership, only: %i[show edit update destroy]
+    before_action :set_person_platform_membership, only: %i[show edit update destroy end_membership suspend reinstate]
     before_action :authorize_person_platform_membership, only: %i[show edit update destroy]
     before_action :authorize_index, only: %i[index]
     before_action :authorize_new_action, only: %i[new]
@@ -152,6 +154,10 @@ module BetterTogether
 
     private
 
+    def lifecycle_membership = @person_platform_membership
+
+    def lifecycle_redirect_path = @platform
+
     # Set the platform for scoped operations
     def set_platform
       @platform = ::BetterTogether::Platform.friendly.find(params[:platform_id])
@@ -165,7 +171,28 @@ module BetterTogether
 
     # Only allow a list of trusted parameters through.
     def person_platform_membership_params
-      params.require(:person_platform_membership).permit(:member_id, :role_id, :joinable_id)
+      permitted = params.require(:person_platform_membership).permit(:member_id, :role_id, :joinable_id)
+      ensure_assignable!(permitted)
+      permitted
+    end
+
+    # Only people of this platform and roles meant for platforms can be assigned, by id. A foreign
+    # member id or a role from another resource type is treated as not found.
+    def ensure_assignable!(permitted)
+      if permitted[:member_id].present? && !assignable_people.exists?(id: permitted[:member_id])
+        raise ActiveRecord::RecordNotFound
+      end
+      return if permitted[:role_id].blank? || assignable_roles.exists?(id: permitted[:role_id])
+
+      raise ActiveRecord::RecordNotFound
+    end
+
+    def assignable_people
+      @platform.community.person_members.where(platform_id: @platform.id)
+    end
+
+    def assignable_roles
+      ::BetterTogether::Role.for_platform(@platform).where(resource_type: 'BetterTogether::Platform')
     end
 
     # Adds a policy check for the person platform membership
@@ -185,8 +212,8 @@ module BetterTogether
 
     # Sets up data needed for the form
     def set_form_data
-      @available_people = @platform.community.person_members.distinct
-      @available_roles = ::BetterTogether::Role.where(resource_type: 'BetterTogether::Platform')
+      @available_people = assignable_people.distinct
+      @available_roles = assignable_roles
     end
   end
 end

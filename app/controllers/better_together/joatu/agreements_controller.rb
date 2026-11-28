@@ -8,6 +8,8 @@ module BetterTogether
       def create # rubocop:todo Metrics/MethodLength
         resource_instance(resource_params)
         authorize_resource
+        return if performed?
+
         # Support both nested params (joatu_agreement[offer_id]/[request_id])
         # and top-level params (offer_id/request_id) from UI buttons.
         @resource.offer_id ||= params[:offer_id]
@@ -22,7 +24,7 @@ module BetterTogether
         end
       end
 
-      # rubocop:todo Metrics/MethodLength
+      # rubocop:todo-next Metrics/MethodLength
       def respond_to_create_success(format) # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
         format.html do
           redirect_to url_for(@resource.becomes(resource_class)),
@@ -36,7 +38,6 @@ module BetterTogether
           redirect_to url_for(@resource.becomes(resource_class))
         end
       end
-      # rubocop:enable Metrics/MethodLength
 
       def respond_to_create_failure(format) # rubocop:todo Metrics/MethodLength
         format.turbo_stream do
@@ -49,8 +50,9 @@ module BetterTogether
                                 locals: { object: @resource })
           ]
         end
+        # There is no agreements#new template, so send the person back with the reason.
         format.html do
-          render :new, status: :unprocessable_entity
+          redirect_back fallback_location: joatu_hub_path, alert: @resource.errors.full_messages.to_sentence
         end
       end
 

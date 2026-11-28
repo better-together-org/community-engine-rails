@@ -7,12 +7,12 @@ RSpec.describe BetterTogether::PersonPolicy do
     user = create(:better_together_user, :confirmed)
     BetterTogether::PersonPlatformMembership.create!(
       joinable: platform, member: user.person,
-      role: BetterTogether::Role.find_by(identifier: 'platform_steward'), status: 'active'
+      role: BetterTogether::Role.find_default('platform_steward', platform:), status: 'active'
     )
     user
   end
 
-  # rubocop:disable Metrics/AbcSize
+  # rubocop:disable-next Metrics/AbcSize
   def grant_platform_permission(user, permission_identifier)
     BetterTogether::AccessControlBuilder.seed_data
 
@@ -27,7 +27,6 @@ RSpec.describe BetterTogether::PersonPolicy do
     membership.save!
     user.person.touch
   end
-  # rubocop:enable Metrics/AbcSize
 
   let(:platform_manager) { create(:better_together_user, :confirmed, :platform_manager) }
   let(:people_reviewer) { create(:better_together_user, :confirmed) }
@@ -57,8 +56,8 @@ RSpec.describe BetterTogether::PersonPolicy do
   end
 
   describe '#create?' do
-    it 'allows platform managers' do
-      expect(described_class.new(platform_manager, BetterTogether::Person).create?).to be true
+    it 'denies platform managers without the opt-in create_person grant (PD-2)' do
+      expect(described_class.new(platform_manager, BetterTogether::Person).create?).to be false
     end
 
     it 'allows an explicit create_person permission holder' do
@@ -135,6 +134,25 @@ RSpec.describe BetterTogether::PersonPolicy do
       resolved = described_class::Scope.new(people_reviewer, scope).resolve
 
       expect(resolved).to include(people_reviewer.person, public_person, private_person)
+    end
+
+    context 'with blocks between a directory reviewer and other people' do
+      let(:blocked_person) { create(:better_together_person, privacy: 'public') }
+      let(:blocker_person) { create(:better_together_person, privacy: 'public') }
+
+      before do
+        public_person && private_person
+        grant_platform_permission(people_reviewer, 'list_person')
+        create(:person_block, blocker: people_reviewer.person, blocked: blocked_person)
+        create(:person_block, blocker: blocker_person, blocked: people_reviewer.person)
+      end
+
+      it 'omits people the reviewer blocked and people who blocked the reviewer', :aggregate_failures do
+        resolved = described_class::Scope.new(people_reviewer, scope).resolve
+
+        expect(resolved).not_to include(blocked_person, blocker_person)
+        expect(resolved).to include(public_person, private_person)
+      end
     end
   end
 

@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-# rubocop:disable RSpec/DescribeClass
+# rubocop:disable-next RSpec/DescribeClass
 RSpec.describe 'Sidekiq Scheduler Configuration' do
   let(:engine_schedule_path) { BetterTogether::Engine.root.join('config', 'sidekiq_scheduler.yml') }
   let(:host_schedule_path) do
@@ -242,7 +242,7 @@ RSpec.describe 'Sidekiq Scheduler Configuration' do
       end
 
       it 'ensures queue names are valid' do
-        valid_queues = %w[default metrics notifications events maintenance platform_sync]
+        valid_queues = %w[default metrics notifications events maintenance platform_sync weather]
         engine_schedule.each do |job_name, job_config|
           expect(valid_queues).to include(job_config['queue']),
                                   "Job #{job_name} uses invalid queue: #{job_config['queue']}"
@@ -287,4 +287,3 @@ RSpec.describe 'Sidekiq Scheduler Configuration' do
     end
   end
 end
-# rubocop:enable RSpec/DescribeClass

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_25_005637) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -104,10 +104,36 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "contact_detail_id"
     t.boolean "primary_flag", default: false, null: false
     t.uuid "platform_id"
+    t.uuid "country_id"
+    t.uuid "state_id"
+    t.uuid "settlement_id"
     t.index ["contact_detail_id", "primary_flag"], name: "index_bt_addresses_on_contact_detail_id_and_primary", unique: true, where: "(primary_flag IS TRUE)"
     t.index ["contact_detail_id"], name: "index_better_together_addresses_on_contact_detail_id"
+    t.index ["country_id"], name: "index_bt_addresses_on_country_id"
     t.index ["platform_id"], name: "index_better_together_addresses_on_platform_id"
     t.index ["privacy"], name: "by_better_together_addresses_privacy"
+    t.index ["settlement_id"], name: "index_bt_addresses_on_settlement_id"
+    t.index ["state_id"], name: "index_bt_addresses_on_state_id"
+  end
+
+  create_table "better_together_agent_grants", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "robot_id", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "operator_id", null: false
+    t.uuid "community_id"
+    t.uuid "granted_by_id"
+    t.string "scopes", default: [], null: false, array: true
+    t.datetime "expires_at"
+    t.datetime "revoked_at"
+    t.index "robot_id, platform_id, COALESCE(community_id, '00000000-0000-0000-0000-000000000000'::uuid)", name: "idx_bt_agent_grants_one_open", unique: true, where: "(revoked_at IS NULL)"
+    t.index ["community_id"], name: "idx_bt_agent_grants_community"
+    t.index ["granted_by_id"], name: "idx_bt_agent_grants_granted_by"
+    t.index ["operator_id"], name: "idx_bt_agent_grants_operator"
+    t.index ["platform_id"], name: "idx_bt_agent_grants_platform"
+    t.index ["robot_id"], name: "idx_bt_agent_grants_robot"
   end
 
   create_table "better_together_agreement_participants", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -145,7 +171,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "agreement_id", null: false
     t.uuid "platform_id"
     t.index ["agreement_id"], name: "index_better_together_agreement_terms_on_agreement_id"
-    t.index ["identifier"], name: "index_better_together_agreement_terms_on_identifier", unique: true
+    t.index ["platform_id", "agreement_id", "identifier"], name: "idx_bt_agreement_terms_on_platform_parent_identifier", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_agreement_terms_on_platform_id"
   end
 
@@ -258,7 +284,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "platform_id"
     t.index ["community_id"], name: "by_better_together_calendars_community"
     t.index ["creator_id"], name: "by_better_together_calendars_creator"
-    t.index ["identifier"], name: "index_better_together_calendars_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_calendars_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["locale"], name: "by_better_together_calendars_locale"
     t.index ["platform_id"], name: "index_better_together_calendars_on_platform_id"
     t.index ["privacy"], name: "by_better_together_calendars_privacy"
@@ -298,6 +324,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "icon", default: "fas fa-icons", null: false
     t.uuid "platform_id"
     t.string "privacy", limit: 50, default: "public", null: false
+    t.string "color"
     t.index ["identifier", "type", "platform_id"], name: "idx_bt_categories_on_identifier_type_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_categories_on_platform_id"
     t.index ["privacy"], name: "by_better_together_categories_privacy"
@@ -334,8 +361,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["checklist_id"], name: "by_checklist_item_checklist"
     t.index ["children_count"], name: "index_better_together_checklist_items_on_children_count"
     t.index ["creator_id"], name: "by_better_together_checklist_items_creator"
-    t.index ["identifier"], name: "index_better_together_checklist_items_on_identifier", unique: true
     t.index ["parent_id"], name: "index_better_together_checklist_items_on_parent_id"
+    t.index ["platform_id", "checklist_id", "identifier"], name: "idx_bt_checklist_items_on_platform_parent_identifier", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_checklist_items_on_platform_id"
     t.index ["privacy"], name: "by_better_together_checklist_items_privacy"
   end
@@ -397,7 +424,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "platform_id"
     t.index ["creator_id"], name: "by_creator"
     t.index ["host"], name: "index_better_together_communities_on_host", unique: true, where: "(host IS TRUE)"
-    t.index ["identifier"], name: "index_better_together_communities_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_communities_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_communities_on_platform_id"
     t.index ["privacy"], name: "by_community_privacy"
   end
@@ -531,7 +558,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.text "last_error_summary"
     t.jsonb "metadata", default: {}, null: false
     t.uuid "platform_id"
-    t.index ["attachable_type", "attachable_id", "attachment_name"], name: "index_bt_content_security_items_on_attachment", unique: true
+    t.index ["attachable_type", "attachable_id", "attachment_name"], name: "index_bt_content_security_items_on_attachment"
     t.index ["blob_id", "attachable_type", "attachable_id", "attachment_name"], name: "index_bt_content_security_items_on_blob_attachment", unique: true
     t.index ["lifecycle_state"], name: "idx_on_lifecycle_state_3c2bac98be"
     t.index ["platform_id"], name: "index_better_together_content_security_items_on_platform_id"
@@ -668,6 +695,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["event_id"], name: "bt_event_occurrences_by_event"
   end
 
+  create_table "better_together_event_series_sessions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "series_id", null: false
+    t.uuid "session_id", null: false
+    t.integer "position", default: 0, null: false
+    t.index ["series_id"], name: "bt_event_series_sessions_by_series"
+    t.index ["session_id"], name: "bt_event_series_sessions_by_session", unique: true
+  end
+
   create_table "better_together_events", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -688,14 +726,16 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "status", default: "draft", null: false
     t.string "federation_visibility", limit: 50, default: "platform_default", null: false
     t.datetime "next_occurrence_at"
+    t.boolean "series", default: false, null: false
     t.index ["creator_id"], name: "by_better_together_events_creator"
     t.index ["ends_at"], name: "bt_events_by_ends_at"
     t.index ["federation_visibility"], name: "by_better_together_events_federation_visibility"
-    t.index ["identifier"], name: "index_better_together_events_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_events_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["next_occurrence_at"], name: "bt_events_by_next_occurrence_at"
     t.index ["platform_id", "source_id"], name: "index_bt_events_on_platform_and_source_id", unique: true, where: "(source_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_events_on_platform_id"
     t.index ["privacy"], name: "by_better_together_events_privacy"
+    t.index ["series"], name: "bt_events_by_series"
     t.index ["starts_at"], name: "bt_events_by_starts_at"
     t.index ["status"], name: "by_better_together_events_status"
     t.index ["timezone"], name: "index_better_together_events_on_timezone"
@@ -842,7 +882,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "type", default: "BetterTogether::Geography::Map", null: false
     t.uuid "platform_id"
     t.index ["creator_id"], name: "by_better_together_geography_maps_creator"
-    t.index ["identifier"], name: "index_better_together_geography_maps_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_geography_maps_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["locale"], name: "by_better_together_geography_maps_locale"
     t.index ["mappable_type", "mappable_id"], name: "index_better_together_geography_maps_on_mappable"
     t.index ["platform_id"], name: "index_better_together_geography_maps_on_platform_id"
@@ -1027,7 +1067,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["address_id"], name: "index_better_together_infrastructure_buildings_on_address_id"
     t.index ["community_id"], name: "by_better_together_infrastructure_buildings_community"
     t.index ["creator_id"], name: "by_better_together_infrastructure_buildings_creator"
-    t.index ["identifier"], name: "index_better_together_infrastructure_buildings_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_infra_buildings_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_infrastructure_buildings_on_platform_id"
     t.index ["privacy"], name: "by_better_together_infrastructure_buildings_privacy"
   end
@@ -1048,7 +1088,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["building_id"], name: "index_better_together_infrastructure_floors_on_building_id"
     t.index ["community_id"], name: "by_better_together_infrastructure_floors_community"
     t.index ["creator_id"], name: "by_better_together_infrastructure_floors_creator"
-    t.index ["identifier"], name: "index_better_together_infrastructure_floors_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_infra_floors_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_infrastructure_floors_on_platform_id"
     t.index ["privacy"], name: "by_better_together_infrastructure_floors_privacy"
   end
@@ -1066,7 +1106,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["community_id"], name: "by_better_together_infrastructure_rooms_community"
     t.index ["creator_id"], name: "by_better_together_infrastructure_rooms_creator"
     t.index ["floor_id"], name: "index_better_together_infrastructure_rooms_on_floor_id"
-    t.index ["identifier"], name: "index_better_together_infrastructure_rooms_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_infra_rooms_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_infrastructure_rooms_on_platform_id"
     t.index ["privacy"], name: "by_better_together_infrastructure_rooms_privacy"
   end
@@ -1200,6 +1240,31 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "platform_id"
     t.index ["jti"], name: "index_better_together_jwt_denylists_on_jti"
     t.index ["platform_id"], name: "index_better_together_jwt_denylists_on_platform_id"
+  end
+
+  create_table "better_together_membership_events", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "membership_type", null: false
+    t.uuid "membership_id", null: false
+    t.string "joinable_type", null: false
+    t.uuid "joinable_id", null: false
+    t.uuid "member_id", null: false
+    t.uuid "actor_id"
+    t.uuid "platform_id"
+    t.string "event_type", null: false
+    t.string "from_status"
+    t.string "to_status"
+    t.uuid "from_role_id"
+    t.uuid "to_role_id"
+    t.string "reason"
+    t.jsonb "metadata", default: {}, null: false
+    t.index ["actor_id"], name: "index_bt_membership_events_on_actor"
+    t.index ["joinable_type", "joinable_id", "created_at"], name: "index_bt_membership_events_on_joinable"
+    t.index ["member_id"], name: "index_bt_membership_events_on_member"
+    t.index ["membership_type", "membership_id", "created_at"], name: "index_bt_membership_events_on_membership"
+    t.index ["platform_id"], name: "index_bt_membership_events_on_platform"
   end
 
   create_table "better_together_message_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -1503,8 +1568,14 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.boolean "confidential", default: true, null: false
     t.uuid "owner_id"
     t.uuid "platform_id"
+    t.uuid "robot_id"
+    t.uuid "community_id"
+    t.datetime "last_used_at"
+    t.datetime "rotated_at"
+    t.index ["community_id"], name: "index_better_together_oauth_applications_on_community_id"
     t.index ["owner_id"], name: "index_bt_oauth_apps_on_owner_id"
     t.index ["platform_id"], name: "index_better_together_oauth_applications_on_platform_id"
+    t.index ["robot_id"], name: "index_better_together_oauth_applications_on_robot_id"
     t.index ["uid"], name: "index_bt_oauth_apps_on_uid", unique: true
   end
 
@@ -1553,7 +1624,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.datetime "anonymized_at"
     t.uuid "platform_id"
     t.index ["community_id"], name: "by_person_community"
-    t.index ["identifier"], name: "index_better_together_people_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_people_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_people_on_platform_id"
     t.index ["privacy"], name: "by_better_together_people_privacy"
   end
@@ -1623,7 +1694,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "role_id", null: false
     t.string "status", default: "pending", null: false
     t.uuid "platform_id"
-    t.index ["joinable_id", "member_id", "role_id"], name: "unique_person_community_membership_member_role", unique: true
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.string "ended_reason"
+    t.string "source", default: "direct", null: false
+    t.index ["ends_at"], name: "index_better_together_person_community_memberships_on_ends_at"
+    t.index ["joinable_id", "member_id", "role_id"], name: "unique_person_community_membership_member_role", unique: true, where: "((status)::text <> 'ended'::text)"
     t.index ["joinable_id"], name: "person_community_membership_by_joinable"
     t.index ["member_id"], name: "person_community_membership_by_member"
     t.index ["platform_id"], name: "idx_on_platform_id_5fd57e5d06"
@@ -1728,7 +1804,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "provider", limit: 50, default: "", null: false
-    t.string "uid", limit: 50, default: "", null: false
+    t.string "uid", limit: 255, default: "", null: false
     t.string "name"
     t.string "handle"
     t.string "profile_url"
@@ -1741,8 +1817,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "person_id"
     t.uuid "platform_id"
     t.uuid "user_id"
+    t.uuid "local_platform_id"
+    t.index ["local_platform_id"], name: "idx_on_local_platform_id_3d4656d5f0"
     t.index ["person_id"], name: "bt_person_platform_conections_by_person"
     t.index ["platform_id"], name: "bt_person_platform_conections_by_platform"
+    t.index ["provider", "platform_id", "uid", "local_platform_id"], name: "idx_bt_ppi_provider_platform_uid_local", unique: true
     t.index ["user_id"], name: "bt_person_platform_conections_by_user"
   end
 
@@ -1754,7 +1833,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "joinable_id", null: false
     t.uuid "role_id", null: false
     t.string "status", default: "pending", null: false
-    t.index ["joinable_id", "member_id", "role_id"], name: "unique_person_platform_membership_member_role", unique: true
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.string "ended_reason"
+    t.string "source", default: "direct", null: false
+    t.index ["ends_at"], name: "index_better_together_person_platform_memberships_on_ends_at"
+    t.index ["joinable_id", "member_id", "role_id"], name: "unique_person_platform_membership_member_role", unique: true, where: "((status)::text <> 'ended'::text)"
     t.index ["joinable_id"], name: "person_platform_membership_by_joinable"
     t.index ["member_id"], name: "person_platform_membership_by_member"
     t.index ["role_id"], name: "person_platform_membership_by_role"
@@ -1818,10 +1902,37 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "platform_id"
     t.index ["community_id"], name: "by_better_together_places_community"
     t.index ["creator_id"], name: "by_better_together_places_creator"
-    t.index ["identifier"], name: "index_better_together_places_on_identifier", unique: true
+    t.index ["identifier", "platform_id"], name: "idx_bt_places_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_places_on_platform_id"
     t.index ["privacy"], name: "by_better_together_places_privacy"
     t.index ["space_id"], name: "index_better_together_places_on_space_id"
+  end
+
+  create_table "better_together_platform_associations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "operator_platform_id", null: false
+    t.uuid "managed_platform_id", null: false
+    t.uuid "delegated_from_id"
+    t.uuid "requested_by_id"
+    t.uuid "accepted_by_id"
+    t.uuid "status_changed_by_id"
+    t.string "status", default: "requested", null: false
+    t.string "relation", default: "manages", null: false
+    t.string "transport", default: "direct", null: false
+    t.jsonb "granted_scopes", default: [], null: false
+    t.datetime "expires_at"
+    t.datetime "accepted_at"
+    t.datetime "status_changed_at"
+    t.index ["accepted_by_id"], name: "idx_bt_plat_assoc_accepted_by"
+    t.index ["delegated_from_id"], name: "idx_bt_plat_assoc_parent"
+    t.index ["managed_platform_id"], name: "idx_bt_plat_assoc_managed"
+    t.index ["operator_platform_id", "managed_platform_id", "relation"], name: "idx_bt_plat_assoc_edge", unique: true
+    t.index ["operator_platform_id"], name: "idx_bt_plat_assoc_operator"
+    t.index ["requested_by_id"], name: "idx_bt_plat_assoc_requested_by"
+    t.index ["status"], name: "idx_bt_plat_assoc_status"
+    t.index ["status_changed_by_id"], name: "idx_bt_plat_assoc_changed_by"
   end
 
   create_table "better_together_platform_connections", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -1850,6 +1961,24 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["target_platform_id"], name: "idx_on_target_platform_id_24cfb3a8bf"
   end
 
+  create_table "better_together_platform_deletion_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "platform_id", null: false
+    t.uuid "requested_by_id", null: false
+    t.uuid "reviewed_by_id"
+    t.string "status", default: "pending", null: false
+    t.datetime "requested_at", null: false
+    t.datetime "resolved_at"
+    t.text "requested_reason"
+    t.text "reviewer_notes"
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["platform_id"], name: "idx_bt_platform_deletion_requests_pending", unique: true, where: "((status)::text = 'pending'::text)"
+    t.index ["platform_id"], name: "idx_bt_platform_deletion_requests_platform"
+    t.index ["requested_by_id"], name: "idx_bt_platform_deletion_requests_requester"
+    t.index ["reviewed_by_id"], name: "idx_bt_platform_deletion_requests_reviewer"
+  end
+
   create_table "better_together_platform_domains", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -1863,6 +1992,35 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["platform_id", "primary_flag"], name: "index_better_together_platform_domains_on_primary_flag", unique: true, where: "(primary_flag IS TRUE)"
     t.index ["platform_id", "share_domain"], name: "index_better_together_platform_domains_on_share_domain", unique: true, where: "(share_domain IS TRUE)"
     t.index ["platform_id"], name: "index_better_together_platform_domains_on_platform_id"
+  end
+
+  create_table "better_together_platform_identity_provider_domains", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_identity_provider_id"
+    t.uuid "platform_domain_id"
+    t.index ["platform_domain_id"], name: "idx_bt_idp_domains_on_domain_id"
+    t.index ["platform_identity_provider_id", "platform_domain_id"], name: "idx_bt_idp_domains_unique", unique: true
+    t.index ["platform_identity_provider_id"], name: "idx_bt_idp_domains_on_idp_id"
+  end
+
+  create_table "better_together_platform_identity_providers", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id"
+    t.uuid "provider_platform_id"
+    t.string "strategy", null: false
+    t.boolean "enabled", default: true, null: false
+    t.string "client_id"
+    t.text "client_secret"
+    t.string "scopes"
+    t.jsonb "options", default: {}, null: false
+    t.integer "position", default: 0, null: false
+    t.index ["platform_id", "provider_platform_id"], name: "idx_bt_platform_idps_unique", unique: true
+    t.index ["platform_id"], name: "idx_bt_platform_idps_on_platform_id"
+    t.index ["provider_platform_id"], name: "idx_bt_platform_idps_on_provider_platform_id"
   end
 
   create_table "better_together_platform_invitations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -1900,6 +2058,61 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["valid_until"], name: "platform_invitations_by_valid_until"
   end
 
+  create_table "better_together_platform_snippet_audits", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "snippet_id", null: false
+    t.uuid "actor_id"
+    t.string "action", null: false
+    t.string "snippet_name"
+    t.jsonb "change_set", default: {}, null: false
+    t.index ["actor_id"], name: "index_better_together_platform_snippet_audits_on_actor_id"
+    t.index ["platform_id"], name: "index_better_together_platform_snippet_audits_on_platform_id"
+    t.index ["snippet_id"], name: "index_better_together_platform_snippet_audits_on_snippet_id"
+  end
+
+  create_table "better_together_platform_snippets", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.string "name", null: false
+    t.string "location", null: false
+    t.string "kind", null: false
+    t.text "content"
+    t.string "src"
+    t.boolean "enabled", default: false, null: false
+    t.integer "position", null: false
+    t.string "consent_category", default: "none", null: false
+    t.string "applies_to", default: "all", null: false
+    t.text "notes"
+    t.uuid "updated_by_id"
+    t.index ["platform_id", "location", "position"], name: "index_bt_platform_snippets_on_platform_location_position"
+    t.index ["platform_id"], name: "index_better_together_platform_snippets_on_platform_id"
+    t.index ["updated_by_id"], name: "index_better_together_platform_snippets_on_updated_by_id"
+  end
+
+  create_table "better_together_platform_trusted_domains", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "role_id", null: false
+    t.uuid "created_by_id"
+    t.string "domain", null: false
+    t.boolean "enabled", default: true, null: false
+    t.boolean "include_subdomains", default: false, null: false
+    t.boolean "public_domain_confirmed", default: false, null: false
+    t.boolean "role_ceiling_confirmed", default: false, null: false
+    t.text "note"
+    t.index ["created_by_id"], name: "idx_bt_trusted_domains_on_created_by_id"
+    t.index ["platform_id", "domain"], name: "idx_bt_trusted_domains_unique", unique: true
+    t.index ["platform_id"], name: "idx_bt_trusted_domains_on_platform_id"
+    t.index ["role_id"], name: "idx_bt_trusted_domains_on_role_id"
+  end
+
   create_table "better_together_platforms", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -1912,16 +2125,18 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "url", null: false
     t.string "time_zone", null: false
     t.jsonb "settings", default: {}, null: false
-    t.boolean "external", default: false, null: false
     t.uuid "creator_id"
     t.uuid "storage_configuration_id"
+    t.string "type", null: false
+    t.string "locality", default: "local", null: false
     t.index ["community_id"], name: "by_platform_community"
     t.index ["creator_id"], name: "by_better_together_platforms_creator"
-    t.index ["external"], name: "index_better_together_platforms_on_external"
     t.index ["host"], name: "index_better_together_platforms_on_host", unique: true, where: "(host IS TRUE)"
     t.index ["identifier"], name: "index_better_together_platforms_on_identifier", unique: true
+    t.index ["locality"], name: "index_better_together_platforms_on_locality"
     t.index ["privacy"], name: "by_platform_privacy"
     t.index ["storage_configuration_id"], name: "index_better_together_platforms_on_storage_configuration_id"
+    t.index ["type"], name: "index_better_together_platforms_on_type"
     t.index ["url"], name: "index_better_together_platforms_on_url", unique: true
   end
 
@@ -1952,6 +2167,117 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["published_at"], name: "by_post_publication_date"
   end
 
+  create_table "better_together_quota_balances", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "quota_id", null: false
+    t.string "period_key", null: false
+    t.bigint "consumed", default: 0, null: false
+    t.bigint "reserved", default: 0, null: false
+    t.datetime "recalculated_at"
+    t.uuid "platform_id"
+    t.index ["platform_id"], name: "index_better_together_quota_balances_on_platform_id"
+    t.index ["quota_id", "period_key"], name: "index_bt_quota_balances_on_quota_and_period", unique: true
+    t.index ["quota_id"], name: "index_bt_quota_balances_on_quota"
+  end
+
+  create_table "better_together_quota_grants", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "owner_type", null: false
+    t.uuid "owner_id", null: false
+    t.string "quota_type", null: false
+    t.bigint "limit", null: false
+    t.string "granted_by_type"
+    t.uuid "granted_by_id"
+    t.text "reason"
+    t.datetime "expires_at"
+    t.uuid "platform_id"
+    t.index ["granted_by_type", "granted_by_id"], name: "index_bt_quota_grants_on_granted_by"
+    t.index ["owner_type", "owner_id", "quota_type"], name: "index_bt_quota_grants_on_owner_and_type"
+    t.index ["owner_type", "owner_id"], name: "index_bt_quota_grants_on_owner"
+    t.index ["platform_id"], name: "index_bt_quota_grants_on_platform"
+  end
+
+  create_table "better_together_quota_reservations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "quota_id", null: false
+    t.string "quota_type", null: false
+    t.bigint "amount", null: false
+    t.string "period_key", null: false
+    t.string "subject_type"
+    t.uuid "subject_id"
+    t.string "actor_type"
+    t.uuid "actor_id"
+    t.string "owner_type", null: false
+    t.uuid "owner_id", null: false
+    t.string "status", default: "held", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "settled_at"
+    t.datetime "released_at"
+    t.string "idempotency_key", null: false
+    t.jsonb "context", default: {}, null: false
+    t.uuid "platform_id"
+    t.index ["actor_type", "actor_id"], name: "index_bt_quota_reservations_on_actor"
+    t.index ["idempotency_key"], name: "index_bt_quota_reservations_on_idempotency_key", unique: true
+    t.index ["owner_type", "owner_id"], name: "index_bt_quota_reservations_on_owner"
+    t.index ["platform_id"], name: "index_better_together_quota_reservations_on_platform_id"
+    t.index ["quota_id"], name: "index_bt_quota_reservations_on_quota"
+    t.index ["status", "expires_at"], name: "index_bt_quota_reservations_on_status_and_expiry"
+    t.index ["subject_type", "subject_id"], name: "index_bt_quota_reservations_on_subject"
+  end
+
+  create_table "better_together_quota_usages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "quota_id", null: false
+    t.string "quota_type", null: false
+    t.bigint "amount", null: false
+    t.string "period_key", null: false
+    t.string "subject_type"
+    t.uuid "subject_id"
+    t.string "actor_type"
+    t.uuid "actor_id"
+    t.string "owner_type", null: false
+    t.uuid "owner_id", null: false
+    t.uuid "platform_id"
+    t.jsonb "context", default: {}, null: false
+    t.string "idempotency_key", null: false
+    t.string "event", null: false
+    t.index ["actor_type", "actor_id"], name: "index_bt_quota_usages_on_actor"
+    t.index ["idempotency_key"], name: "index_bt_quota_usages_on_idempotency_key", unique: true
+    t.index ["owner_type", "owner_id"], name: "index_bt_quota_usages_on_owner"
+    t.index ["period_key"], name: "index_better_together_quota_usages_on_period_key"
+    t.index ["platform_id"], name: "index_better_together_quota_usages_on_platform_id"
+    t.index ["quota_id"], name: "index_bt_quota_usages_on_quota"
+    t.index ["subject_type", "subject_id", "event"], name: "index_bt_quota_usages_on_subject_and_event", unique: true
+    t.index ["subject_type", "subject_id"], name: "index_bt_quota_usages_on_subject"
+  end
+
+  create_table "better_together_quotas", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "owner_type", null: false
+    t.uuid "owner_id", null: false
+    t.string "quota_type", null: false
+    t.bigint "limit", null: false
+    t.bigint "soft_limit"
+    t.string "period", default: "cumulative", null: false
+    t.string "status", default: "active", null: false
+    t.string "enforcement_mode", default: "shadow", null: false
+    t.jsonb "metadata", default: {}, null: false
+    t.uuid "platform_id"
+    t.index ["owner_type", "owner_id", "quota_type"], name: "index_bt_quota_on_owner_and_type", unique: true
+    t.index ["owner_type", "owner_id"], name: "index_bt_quota_on_owner"
+    t.index ["platform_id"], name: "index_bt_quota_on_platform"
+  end
+
   create_table "better_together_recurrences", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "schedulable_type", null: false
     t.uuid "schedulable_id", null: false
@@ -1966,6 +2292,24 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["frequency"], name: "index_better_together_recurrences_on_frequency"
     t.index ["schedulable_type", "schedulable_id"], name: "index_better_together_recurrences_on_schedulable"
     t.index ["schedulable_type", "schedulable_id"], name: "index_recurrences_on_schedulable"
+  end
+
+  create_table "better_together_redirects", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.string "from_path", null: false
+    t.text "to_path"
+    t.integer "status", default: 301, null: false
+    t.boolean "active", default: true, null: false
+    t.boolean "preserve_query", default: true, null: false
+    t.string "source", default: "manual", null: false
+    t.text "note"
+    t.integer "hit_count", default: 0, null: false
+    t.datetime "last_hit_at"
+    t.index "platform_id, lower((from_path)::text)", name: "index_bt_redirects_on_platform_and_lower_from_path", unique: true
+    t.index ["platform_id"], name: "index_bt_redirects_on_platform_id"
   end
 
   create_table "better_together_reports", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2002,9 +2346,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "action", null: false
     t.string "target", null: false
     t.uuid "platform_id"
-    t.index ["identifier"], name: "index_better_together_resource_permissions_on_identifier", unique: true
+    t.index ["platform_id", "identifier"], name: "idx_bt_resource_permissions_on_platform_identifier", unique: true
+    t.index ["platform_id", "resource_type", "position"], name: "idx_bt_resource_permissions_on_platform_resource_type_position", unique: true
     t.index ["platform_id"], name: "index_better_together_resource_permissions_on_platform_id"
-    t.index ["resource_type", "position"], name: "index_resource_permissions_on_resource_type_and_position", unique: true
   end
 
   create_table "better_together_robots", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2052,9 +2396,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "resource_type", null: false
     t.string "type", default: "BetterTogether::Role", null: false
     t.uuid "platform_id"
-    t.index ["identifier"], name: "index_better_together_roles_on_identifier", unique: true
+    t.index ["platform_id", "identifier"], name: "idx_bt_roles_on_platform_identifier", unique: true
+    t.index ["platform_id", "resource_type", "position"], name: "idx_bt_roles_on_platform_resource_type_position", unique: true
     t.index ["platform_id"], name: "index_better_together_roles_on_platform_id"
-    t.index ["resource_type", "position"], name: "index_roles_on_resource_type_and_position", unique: true
   end
 
   create_table "better_together_safety_actions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2174,6 +2518,28 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.index ["status"], name: "index_better_together_seed_plantings_on_status"
   end
 
+  create_table "better_together_seed_provenances", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "seed_id"
+    t.uuid "seed_planting_id"
+    t.string "packet_id", null: false
+    t.string "packet_version"
+    t.string "record_type", null: false
+    t.string "record_key", null: false
+    t.string "record_class", null: false
+    t.uuid "record_id", null: false
+    t.string "fingerprint", null: false
+    t.jsonb "snapshot", default: {}, null: false
+    t.index ["platform_id", "packet_id", "record_type", "record_key"], name: "index_bt_seed_provenances_on_platform_packet_record", unique: true
+    t.index ["platform_id"], name: "index_better_together_seed_provenances_on_platform_id"
+    t.index ["record_class", "record_id"], name: "index_bt_seed_provenances_on_record"
+    t.index ["seed_id"], name: "index_better_together_seed_provenances_on_seed_id"
+    t.index ["seed_planting_id"], name: "index_better_together_seed_provenances_on_seed_planting_id"
+  end
+
   create_table "better_together_seeds", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.string "type", default: "BetterTogether::Seed", null: false
@@ -2190,13 +2556,15 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.jsonb "payload", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "platform_id"
     t.index ["creator_id"], name: "by_better_together_seeds_creator"
-    t.index ["identifier"], name: "index_better_together_seeds_on_identifier", unique: true
     t.index ["origin"], name: "index_better_together_seeds_on_origin", using: :gin
     t.index ["payload"], name: "index_better_together_seeds_on_payload", using: :gin
+    t.index ["platform_id"], name: "index_better_together_seeds_on_platform_id"
     t.index ["privacy"], name: "by_better_together_seeds_privacy"
     t.index ["seedable_type", "seedable_id"], name: "index_better_together_seeds_on_seedable"
-    t.index ["type", "identifier"], name: "index_better_together_seeds_on_type_and_identifier", unique: true
+    t.index ["type", "identifier", "platform_id"], name: "index_better_together_seeds_platform_type_and_identifier", unique: true, where: "(platform_id IS NOT NULL)"
+    t.index ["type", "identifier"], name: "index_better_together_seeds_global_type_and_identifier", unique: true, where: "(platform_id IS NULL)"
   end
 
   create_table "better_together_short_links", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2255,8 +2623,31 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "region"
     t.string "access_key_id"
     t.string "secret_access_key"
+    t.string "health_status"
+    t.string "health_message"
+    t.datetime "health_checked_at"
     t.index ["platform_id"], name: "index_better_together_storage_configurations_on_platform_id"
     t.index ["service_type"], name: "index_better_together_storage_configurations_on_service_type"
+  end
+
+  create_table "better_together_trusted_domain_events", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "platform_trusted_domain_id"
+    t.uuid "actor_id"
+    t.uuid "subject_id"
+    t.string "event_type", null: false
+    t.string "domain", null: false
+    t.string "role_identifier"
+    t.string "via"
+    t.jsonb "details", default: {}, null: false
+    t.index ["actor_id"], name: "idx_bt_td_events_on_actor_id"
+    t.index ["platform_id", "event_type", "created_at"], name: "idx_bt_td_events_timeline"
+    t.index ["platform_id"], name: "idx_bt_td_events_on_platform_id"
+    t.index ["platform_trusted_domain_id"], name: "idx_bt_td_events_on_domain_id"
+    t.index ["subject_id"], name: "idx_bt_td_events_on_subject_id"
   end
 
   create_table "better_together_uploads", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2296,13 +2687,101 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.string "unlock_token"
     t.datetime "locked_at"
     t.string "type"
-    t.uuid "platform_id"
+    t.uuid "platform_id", null: false
+    t.index "platform_id, lower((email)::text)", name: "index_bt_users_on_platform_and_lower_email", unique: true
     t.index ["confirmation_token"], name: "index_better_together_users_on_confirmation_token", unique: true
-    t.index ["email"], name: "index_better_together_users_on_email", unique: true
     t.index ["platform_id"], name: "index_better_together_users_on_platform_id"
     t.index ["reset_password_token"], name: "index_better_together_users_on_reset_password_token", unique: true
     t.index ["type"], name: "index_better_together_users_on_type"
     t.index ["unlock_token"], name: "index_better_together_users_on_unlock_token", unique: true
+  end
+
+  create_table "better_together_weather_current_conditions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "location_id"
+    t.datetime "observed_at"
+    t.datetime "fetched_at", null: false
+    t.jsonb "payload", default: {}, null: false
+    t.index ["location_id"], name: "bt_weather_current_by_location", unique: true
+  end
+
+  create_table "better_together_weather_forecasts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "location_id"
+    t.string "kind", limit: 20, null: false
+    t.datetime "issued_at", null: false
+    t.datetime "fetched_at", null: false
+    t.jsonb "payload", default: {}, null: false
+    t.index ["location_id", "kind", "fetched_at"], name: "bt_weather_forecast_latest_fetch"
+    t.index ["location_id", "kind", "issued_at"], name: "bt_weather_forecast_unique_issue", unique: true
+    t.index ["location_id"], name: "bt_weather_forecast_by_location"
+  end
+
+  create_table "better_together_weather_locations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "settlement_id"
+    t.uuid "source_id"
+    t.string "external_ref", null: false
+    t.string "observation_station_ref"
+    t.string "precip_station_ref"
+    t.float "latitude"
+    t.float "longitude"
+    t.string "time_zone", default: "UTC", null: false
+    t.boolean "enabled", default: true, null: false
+    t.datetime "last_current_fetched_at"
+    t.datetime "last_forecast_fetched_at"
+    t.datetime "last_observations_backfilled_at"
+    t.datetime "last_error_at"
+    t.text "last_error"
+    t.datetime "last_refreshed_at"
+    t.index ["settlement_id", "source_id"], name: "bt_weather_location_unique_settlement_source", unique: true
+    t.index ["settlement_id"], name: "bt_weather_location_by_settlement"
+    t.index ["source_id"], name: "bt_weather_location_by_source"
+  end
+
+  create_table "better_together_weather_observations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "location_id"
+    t.string "granularity", limit: 10, null: false
+    t.datetime "observed_at", null: false
+    t.string "origin", limit: 20, null: false
+    t.float "temperature_c"
+    t.float "temperature_min_c"
+    t.float "temperature_max_c"
+    t.float "dew_point_c"
+    t.float "humidex"
+    t.float "wind_chill"
+    t.float "humidity_pct"
+    t.float "pressure_kpa"
+    t.float "wind_speed_kmh"
+    t.float "wind_gust_kmh"
+    t.float "wind_direction_deg"
+    t.float "visibility_km"
+    t.float "precip_mm"
+    t.float "snow_cm"
+    t.string "condition"
+    t.jsonb "source_flags", default: {}, null: false
+    t.index ["location_id", "granularity", "observed_at"], name: "bt_weather_observation_unique_reading", unique: true
+    t.index ["location_id"], name: "bt_weather_observation_by_location"
+  end
+
+  create_table "better_together_weather_sources", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "identifier", limit: 100, null: false
+    t.string "adapter_key", null: false
+    t.jsonb "config", default: {}, null: false
+    t.boolean "enabled", default: true, null: false
+    t.index ["identifier"], name: "index_better_together_weather_sources_on_identifier", unique: true
   end
 
   create_table "better_together_webhook_deliveries", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2392,8 +2871,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.uuid "platform_id"
     t.index ["creator_id"], name: "by_step_creator"
     t.index ["identifier"], name: "by_step_identifier"
+    t.index ["platform_id", "wizard_id", "identifier", "creator_id"], name: "idx_bt_wizard_steps_unique_open_per_platform", unique: true, where: "((completed IS FALSE) AND (platform_id IS NOT NULL))"
     t.index ["platform_id"], name: "index_better_together_wizard_steps_on_platform_id"
-    t.index ["wizard_id", "identifier", "creator_id"], name: "index_unique_wizard_steps", unique: true, where: "(completed IS FALSE)"
+    t.index ["wizard_id", "identifier", "creator_id"], name: "index_unique_wizard_steps", unique: true, where: "((completed IS FALSE) AND (platform_id IS NULL))"
     t.index ["wizard_id", "step_number"], name: "index_wizard_steps_on_wizard_id_and_step_number"
     t.index ["wizard_id"], name: "by_step_wizard"
     t.index ["wizard_step_definition_id"], name: "by_step_wizard_step_definition"
@@ -2425,9 +2905,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "locale", null: false
+    t.uuid "platform_id"
+    t.index "COALESCE(platform_id, '00000000-0000-0000-0000-000000000000'::uuid), sluggable_type, slug, locale", name: "idx_friendly_id_slugs_unique_per_platform", unique: true
     t.index ["locale"], name: "index_friendly_id_slugs_on_locale"
+    t.index ["platform_id"], name: "index_friendly_id_slugs_on_platform_id"
     t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
-    t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_unique", unique: true
     t.index ["sluggable_type", "sluggable_id"], name: "by_sluggable"
   end
 
@@ -2487,7 +2969,15 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "better_together_activities", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_addresses", "better_together_contact_details", column: "contact_detail_id"
+  add_foreign_key "better_together_addresses", "better_together_geography_countries", column: "country_id", on_delete: :nullify
+  add_foreign_key "better_together_addresses", "better_together_geography_settlements", column: "settlement_id", on_delete: :nullify
+  add_foreign_key "better_together_addresses", "better_together_geography_states", column: "state_id", on_delete: :nullify
   add_foreign_key "better_together_addresses", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_agent_grants", "better_together_communities", column: "community_id", on_delete: :cascade
+  add_foreign_key "better_together_agent_grants", "better_together_people", column: "granted_by_id", on_delete: :nullify
+  add_foreign_key "better_together_agent_grants", "better_together_people", column: "operator_id", on_delete: :cascade
+  add_foreign_key "better_together_agent_grants", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_agent_grants", "better_together_robots", column: "robot_id"
   add_foreign_key "better_together_agreement_participants", "better_together_agreements", column: "agreement_id"
   add_foreign_key "better_together_agreement_participants", "better_together_people", column: "person_id"
   add_foreign_key "better_together_agreement_participants", "better_together_platforms", column: "platform_id"
@@ -2551,6 +3041,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
   add_foreign_key "better_together_event_hosts", "better_together_events", column: "event_id"
   add_foreign_key "better_together_event_hosts", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_event_occurrences", "better_together_events", column: "event_id"
+  add_foreign_key "better_together_event_series_sessions", "better_together_events", column: "series_id"
+  add_foreign_key "better_together_event_series_sessions", "better_together_events", column: "session_id"
   add_foreign_key "better_together_events", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_events", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_feature_access_grants", "better_together_people", column: "granted_by_person_id"
@@ -2610,6 +3102,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
   add_foreign_key "better_together_joatu_response_links", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_joatu_response_links", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_jwt_denylists", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_membership_events", "better_together_people", column: "actor_id"
+  add_foreign_key "better_together_membership_events", "better_together_people", column: "member_id"
+  add_foreign_key "better_together_membership_events", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_message_requests", "better_together_people", column: "recipient_id", on_delete: :cascade
   add_foreign_key "better_together_message_requests", "better_together_people", column: "sender_id", on_delete: :cascade
   add_foreign_key "better_together_message_requests", "better_together_platforms", column: "platform_id", on_delete: :cascade
@@ -2644,8 +3139,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
   add_foreign_key "better_together_oauth_access_tokens", "better_together_oauth_applications", column: "application_id"
   add_foreign_key "better_together_oauth_access_tokens", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_oauth_access_tokens", "better_together_users", column: "resource_owner_id"
+  add_foreign_key "better_together_oauth_applications", "better_together_communities", column: "community_id", on_delete: :cascade
   add_foreign_key "better_together_oauth_applications", "better_together_people", column: "owner_id"
   add_foreign_key "better_together_oauth_applications", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_oauth_applications", "better_together_robots", column: "robot_id", on_delete: :cascade
   add_foreign_key "better_together_pages", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_pages", "better_together_navigation_areas", column: "sidebar_nav_id"
   add_foreign_key "better_together_pages", "better_together_people", column: "creator_id"
@@ -2681,6 +3178,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
   add_foreign_key "better_together_person_messaging_grants", "better_together_people", column: "grantor_id", on_delete: :cascade
   add_foreign_key "better_together_person_messaging_grants", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_person_platform_integrations", "better_together_people", column: "person_id"
+  add_foreign_key "better_together_person_platform_integrations", "better_together_platforms", column: "local_platform_id"
   add_foreign_key "better_together_person_platform_integrations", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_person_platform_integrations", "better_together_users", column: "user_id"
   add_foreign_key "better_together_person_platform_memberships", "better_together_people", column: "member_id"
@@ -2696,20 +3194,48 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
   add_foreign_key "better_together_places", "better_together_geography_spaces", column: "space_id"
   add_foreign_key "better_together_places", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_places", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_platform_associations", "better_together_people", column: "accepted_by_id"
+  add_foreign_key "better_together_platform_associations", "better_together_people", column: "requested_by_id"
+  add_foreign_key "better_together_platform_associations", "better_together_people", column: "status_changed_by_id"
+  add_foreign_key "better_together_platform_associations", "better_together_platform_associations", column: "delegated_from_id"
+  add_foreign_key "better_together_platform_associations", "better_together_platforms", column: "managed_platform_id"
+  add_foreign_key "better_together_platform_associations", "better_together_platforms", column: "operator_platform_id"
   add_foreign_key "better_together_platform_connections", "better_together_platforms", column: "source_platform_id"
   add_foreign_key "better_together_platform_connections", "better_together_platforms", column: "target_platform_id"
+  add_foreign_key "better_together_platform_deletion_requests", "better_together_people", column: "requested_by_id"
+  add_foreign_key "better_together_platform_deletion_requests", "better_together_people", column: "reviewed_by_id"
+  add_foreign_key "better_together_platform_deletion_requests", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_platform_domains", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_platform_identity_provider_domains", "better_together_platform_domains", column: "platform_domain_id"
+  add_foreign_key "better_together_platform_identity_provider_domains", "better_together_platform_identity_providers", column: "platform_identity_provider_id"
+  add_foreign_key "better_together_platform_identity_providers", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_platform_identity_providers", "better_together_platforms", column: "provider_platform_id"
   add_foreign_key "better_together_platform_invitations", "better_together_people", column: "invitee_id"
   add_foreign_key "better_together_platform_invitations", "better_together_people", column: "inviter_id"
   add_foreign_key "better_together_platform_invitations", "better_together_platforms", column: "invitable_id"
   add_foreign_key "better_together_platform_invitations", "better_together_roles", column: "community_role_id"
   add_foreign_key "better_together_platform_invitations", "better_together_roles", column: "platform_role_id"
+  add_foreign_key "better_together_platform_snippet_audits", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_platform_snippets", "better_together_people", column: "updated_by_id"
+  add_foreign_key "better_together_platform_snippets", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_platform_trusted_domains", "better_together_people", column: "created_by_id"
+  add_foreign_key "better_together_platform_trusted_domains", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_platform_trusted_domains", "better_together_roles", column: "role_id"
   add_foreign_key "better_together_platforms", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_platforms", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_platforms", "better_together_storage_configurations", column: "storage_configuration_id", deferrable: :deferred
   add_foreign_key "better_together_posts", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_posts", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_posts", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_quota_balances", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_quota_balances", "better_together_quotas", column: "quota_id"
+  add_foreign_key "better_together_quota_grants", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_quota_reservations", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_quota_reservations", "better_together_quotas", column: "quota_id"
+  add_foreign_key "better_together_quota_usages", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_quota_usages", "better_together_quotas", column: "quota_id"
+  add_foreign_key "better_together_quotas", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_redirects", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_reports", "better_together_people", column: "reporter_id"
   add_foreign_key "better_together_reports", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_resource_permissions", "better_together_platforms", column: "platform_id"
@@ -2732,14 +3258,27 @@ ActiveRecord::Schema[7.2].define(version: 2026_10_09_210000) do
   add_foreign_key "better_together_safety_notes", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_safety_notes", "better_together_safety_cases", column: "safety_case_id"
   add_foreign_key "better_together_seed_plantings", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_seed_provenances", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_seed_provenances", "better_together_seed_plantings", column: "seed_planting_id"
+  add_foreign_key "better_together_seed_provenances", "better_together_seeds", column: "seed_id"
+  add_foreign_key "better_together_seeds", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_short_links", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_sitemaps", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_social_media_accounts", "better_together_contact_details", column: "contact_detail_id"
   add_foreign_key "better_together_social_media_accounts", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_storage_configurations", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_trusted_domain_events", "better_together_people", column: "actor_id", on_delete: :nullify
+  add_foreign_key "better_together_trusted_domain_events", "better_together_people", column: "subject_id", on_delete: :nullify
+  add_foreign_key "better_together_trusted_domain_events", "better_together_platform_trusted_domains", column: "platform_trusted_domain_id", on_delete: :nullify
+  add_foreign_key "better_together_trusted_domain_events", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_uploads", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_uploads", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_users", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_weather_current_conditions", "better_together_weather_locations", column: "location_id"
+  add_foreign_key "better_together_weather_forecasts", "better_together_weather_locations", column: "location_id"
+  add_foreign_key "better_together_weather_locations", "better_together_geography_settlements", column: "settlement_id"
+  add_foreign_key "better_together_weather_locations", "better_together_weather_sources", column: "source_id"
+  add_foreign_key "better_together_weather_observations", "better_together_weather_locations", column: "location_id"
   add_foreign_key "better_together_webhook_deliveries", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_webhook_deliveries", "better_together_webhook_endpoints", column: "webhook_endpoint_id"
   add_foreign_key "better_together_webhook_endpoints", "better_together_communities", column: "community_id"

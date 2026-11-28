@@ -8,6 +8,9 @@ module BetterTogether
   # - Notification preferences
   # - Messaging privacy settings
   class SettingsController < ApplicationController
+    include AppearancePreferenceParams
+
+    skip_third_party_tracking
     before_action :authenticate_user!
     before_action :set_person
     before_action :set_feature_gate_visibility
@@ -38,6 +41,12 @@ module BetterTogether
       end
 
       render json: { success: true, marked_read: count }
+    end
+
+    def usage
+      @quotas = @person.quotas.includes(:quota_balances)
+
+      render 'better_together/settings/usage', layout: false
     end
 
     def my_data
@@ -93,7 +102,7 @@ module BetterTogether
         :notify_by_email,
         :show_conversation_details,
         :notify_on_comments
-      )
+      ).merge(appearance_params(@person))
     end
   end
 end

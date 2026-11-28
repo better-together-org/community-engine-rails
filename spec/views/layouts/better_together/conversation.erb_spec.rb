@@ -13,6 +13,7 @@ RSpec.describe 'layouts/better_together/conversation' do
       persisted?: false
     )
 
+    view.extend(BetterTogether::PlatformSnippetsHelper)
     allow(view).to receive(:metrics_body_tag).and_yield
     allow(view).to receive(:render).and_call_original
     allow(view).to receive(:render).with('layouts/better_together/custom_head_javascript').and_return('')
@@ -35,7 +36,7 @@ RSpec.describe 'layouts/better_together/conversation' do
       request: double(original_url: 'http://test.host/current', path: '/current')
     )
     allow(view).to receive(:url_for).with(only_path: false).and_return('http://test.host/current')
-    allow(view).to receive(:base_url).and_return('http://test.host')
+    allow(view).to receive_messages(render_platform_snippets: '', base_url: 'http://test.host')
     allow(view).to receive_messages(stimulus_debug_enabled?: false, robots_meta_tag: '', sitemap_index_path: '/sitemap.xml',
                                     sitemap_path: '/sitemap.xml')
   end
@@ -46,5 +47,16 @@ RSpec.describe 'layouts/better_together/conversation' do
     expect(rendered).not_to include('https://unpkg.com/trix')
     expect(rendered).not_to include('https://cdnjs.cloudflare.com/ajax/libs/slim-select')
     expect(rendered).not_to include('https://unpkg.com/leaflet')
+  end
+
+  it 'renders the platform css block when the controller sits outside the engine namespace' do
+    css_block = BetterTogether::Content::Css.new(content: '.brand { color: red; }')
+    allow(view.host_platform).to receive(:css_block).and_return(css_block)
+    view.extend BetterTogether::Content::BlocksHelper
+    view.lookup_context.prefixes = ['host_app/things']
+
+    render template: 'layouts/better_together/conversation'
+
+    expect(rendered).to include('.brand')
   end
 end

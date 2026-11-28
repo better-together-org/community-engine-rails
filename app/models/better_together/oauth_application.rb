@@ -19,19 +19,36 @@ module BetterTogether
     belongs_to :platform,
                class_name: 'BetterTogether::Platform',
                optional: true
+    belongs_to :robot, class_name: 'BetterTogether::Robot', optional: true
+    belongs_to :community, class_name: 'BetterTogether::Community', optional: true
 
     scope :for_platform, ->(platform) { where(platform: platform) }
 
     validates :name, presence: true
     validate :validate_scopes_for_owner
+    validate :agent_credential_bound_to_platform
 
     TRUSTED_ONLY_SCOPES = %w[admin mcp_access].freeze
 
-    # Check if this application is trusted (owned by a platform manager).
-    # Trusted applications skip the OAuth authorization screen.
+    # Trusted (skips the consent screen) only when the application belongs to the host
+    # platform and is owned by a manager of it. Tenant owned apps always get consent.
     # @return [Boolean]
     def trusted?
-      !!owner&.permitted_to?('manage_platform')
+      !!(platform&.host? && owner&.platform_manager?(platform))
+    end
+
+    # A token is only valid on the platform its application was registered for.
+    # Legacy applications without a platform are treated as host platform only.
+    def usable_on?(request_platform)
+      return false if request_platform.blank?
+
+      (platform || BetterTogether::Platform.find_by(host: true))&.id == request_platform.id
+    end
+
+    # An agent credential authenticates as a Robot instead of its owner.
+    # @return [Boolean]
+    def agent?
+      robot_id.present?
     end
 
     # List of all available OAuth scopes for documentation
@@ -55,8 +72,14 @@ module BetterTogether
 
     private
 
+    def agent_credential_bound_to_platform
+      return unless agent? && platform_id.blank?
+
+      errors.add(:platform, 'is required for agent credentials')
+    end
+
     def validate_scopes_for_owner
-      return if trusted?
+      return if trusted? || owner&.platform_manager?(platform || Current.platform)
 
       invalid_scopes = untrusted_scopes
       return if invalid_scopes.empty?

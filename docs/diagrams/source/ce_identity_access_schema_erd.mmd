@@ -15,6 +15,8 @@ erDiagram
   OAUTH_APPLICATIONS o|--o{ OAUTH_ACCESS_TOKENS : "application / application_id"
   PEOPLE o|--o{ OAUTH_APPLICATIONS : "owner / owner_id"
   EXT_PLATFORM o|--o{ OAUTH_APPLICATIONS : "platform / platform_id"
+  EXT_ROBOT o|--o{ OAUTH_APPLICATIONS : "robot / robot_id"
+  EXT_COMMUNITY o|--o{ OAUTH_APPLICATIONS : "community / community_id"
   EXT_PLATFORM o|--o{ USERS : "platform / platform_id"
   EXT_PLATFORM o|--o{ PEOPLE : "platform / platform_id"
   EXT_COMMUNITY ||--o{ PEOPLE : "community / community_id"
@@ -46,6 +48,7 @@ erDiagram
   EXT_PLATFORM ||--o{ PERSON_LINKED_SEEDS : "source_platform / source_platform_id"
   PEOPLE ||--o{ PERSON_PLATFORM_INTEGRATIONS : "person / person_id"
   EXT_PLATFORM ||--o{ PERSON_PLATFORM_INTEGRATIONS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ PERSON_PLATFORM_INTEGRATIONS : "local_platform / local_platform_id"
   USERS ||--o{ PERSON_PLATFORM_INTEGRATIONS : "user / user_id"
   EXT_PLATFORM ||--o{ PERSON_PLATFORM_MEMBERSHIPS : "joinable / joinable_id"
   PEOPLE ||--o{ PERSON_PLATFORM_MEMBERSHIPS : "member / member_id"
@@ -119,8 +122,10 @@ erDiagram
   }
 
   OAUTH_APPLICATIONS {
+    community_id uuid
     owner_id uuid
     platform_id uuid
+    robot_id uuid
     name string
     scopes string
     secret string
@@ -186,7 +191,11 @@ erDiagram
     member_id uuid
     platform_id uuid
     role_id uuid
+    ended_reason string
+    source string
     status string
+    ends_at datetime
+    starts_at datetime
   }
 
   PERSON_DATA_EXPORTS {
@@ -237,6 +246,7 @@ erDiagram
   }
 
   PERSON_PLATFORM_INTEGRATIONS {
+    local_platform_id uuid
     person_id uuid
     platform_id uuid
     user_id uuid
@@ -246,14 +256,17 @@ erDiagram
     image_url string
     name string
     profile_url string
-    provider string
   }
 
   PERSON_PLATFORM_MEMBERSHIPS {
     joinable_id uuid
     member_id uuid
     role_id uuid
+    ended_reason string
+    source string
     status string
+    ends_at datetime
+    starts_at datetime
   }
 
   PERSON_PURGE_AUDITS {
@@ -298,7 +311,11 @@ erDiagram
     string export_ref
   }
 
-  EXT_PLATFORM_CONNECTION {
+  EXT_COMMUNITY {
+    string export_ref
+  }
+
+  EXT_ROBOT {
     string export_ref
   }
 
@@ -310,6 +327,6 @@ erDiagram
     string export_ref
   }
 
-  EXT_COMMUNITY {
+  EXT_PLATFORM_CONNECTION {
     string export_ref
   }

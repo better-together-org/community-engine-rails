@@ -33,13 +33,13 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'active_storage_svg_sanitizer'
   spec.add_dependency 'active_storage_validations'
   spec.add_dependency 'bootstrap', '~> 5.3.2'
-  spec.add_dependency 'css_parser', '>= 3.0.0' # CVE-2026-53727 / GHSA-9pmc-p236-855h SSRF+LFI fix; premailer alone allows 1.19.0+
+  spec.add_dependency 'css_parser', '>= 3.2.0' # CVE-2026-53727 / GHSA-9pmc-p236-855h SSRF+LFI fix; premailer alone allows 1.19.0+
   spec.add_dependency 'dartsass-sprockets', '~> 3.1'
   spec.add_dependency 'devise'
   spec.add_dependency 'devise-i18n'
   spec.add_dependency 'devise-jwt'
   spec.add_dependency 'devise_zxcvbn'
-  spec.add_dependency 'doorkeeper', '>= 5.7', '< 6.0'
+  spec.add_dependency 'doorkeeper', '>= 5.9.9', '< 6.0'
   spec.add_dependency 'fast-mcp', '>= 1.6.0'
   spec.add_dependency 'font-awesome-sass', '~> 6.5'
   spec.add_dependency 'friendly_id', '>= 5.2', '< 5.6'
@@ -59,8 +59,11 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'mobility-actiontext', '~> 1.1'
   spec.add_dependency 'noticed'
   spec.add_dependency 'octokit'
-  spec.add_dependency 'omniauth'
+  spec.add_dependency 'omniauth', '>= 2.2.0' # host header injection fix (GHSA-m27g-v28p-f9fx)
+  spec.add_dependency 'omniauth-facebook', '~> 11.0'
   spec.add_dependency 'omniauth-github', '~> 2.0.0'
+  spec.add_dependency 'omniauth-google-oauth2', '~> 1.2'
+  spec.add_dependency 'omniauth_openid_connect', '~> 0.8'
   spec.add_dependency 'omniauth-rails_csrf_protection'
   spec.add_dependency 'pg_search'
   spec.add_dependency 'premailer-rails'

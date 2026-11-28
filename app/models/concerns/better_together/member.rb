@@ -78,6 +78,11 @@ module BetterTogether
 
       # Permission check against cached resource permissions, with optional record
       def permitted_to?(permission_identifier, record = nil) # rubocop:todo Metrics/MethodLength
+        if credential_limited?
+          record = credential_target_for(record)
+          return false unless record
+        end
+
         Rails.cache.fetch(cache_key_for(:permitted_to, permission_identifier, record), expires_in: 12.hours) do
           permissions_by_identifier = resource_permissions.index_by(&:identifier)
 
@@ -93,7 +98,33 @@ module BetterTogether
         end
       end
 
+      # Manages the platform being served by this request. Use this (or
+      # #host_platform_manager?) instead of a bare permitted_to?('manage_platform'),
+      # which unions the permission across every platform the person belongs to.
+      def platform_manager?(platform = Current.platform)
+        platform.present? && permitted_to?('manage_platform', platform)
+      end
+
+      # Manages the install's host platform (Sidekiq, seeds, OAuth admin, profiling).
+      def host_platform_manager?
+        platform_manager?(Current.host_platform)
+      end
+
       private
+
+      # While an agent credential limited to one community is acting for this
+      # member, every permission is evaluated against that community only.
+      def credential_limited?
+        Current.credential_community.present? && Current.person&.id == id
+      end
+
+      def credential_target_for(record)
+        community = Current.credential_community
+        return community if record.nil?
+
+        resolved = record.is_a?(BetterTogether::Community) ? record : record.try(:community)
+        record if resolved&.id == community.id
+      end
 
       # Global permission check
       def global_permission_granted?(resource_permission)
@@ -145,7 +176,7 @@ module BetterTogether
       def cache_key_for(method, identifier = nil, record = nil)
         base_key = "better_together/member/#{self.class.name}/#{id}/#{cache_version}/#{method}"
         key = identifier ? "#{base_key}/#{identifier}" : base_key
-        record ? "#{key}/#{record.class.name}/#{record.identifier}" : key
+        record ? "#{key}/#{record.class.name}/#{record.try(:id) || record.try(:identifier)}" : key
       end
 
       public

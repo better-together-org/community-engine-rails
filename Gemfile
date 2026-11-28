@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.4.10'
+ruby '3.4.13'
 
 gemspec
 
@@ -30,11 +30,14 @@ gem 'pundit-resources', '~> 1.1.4', github: 'better-together-org/pundit-resource
 gem 'rack-protection'
 
 # SSRF protection for outbound HTTP requests
-gem 'rails', ENV.fetch('RAILS_VERSION', '8.1.4')
+gem 'rails', "~> #{ENV.fetch('RAILS_VERSION', '8.1.4')}"
 gem 'ssrf_filter', '~> 1.1'
 
-# Redis for ActionCable and background jobs
-gem 'redis', '~> 5.4'
+# Redis for ActionCable and background jobs.
+# The allowed redis range comes from Rails' actioncable (subscription_adapter/redis.rb):
+# Rails <= 8.0 and 8.1.0-8.1.3 require redis < 6; Rails >= 8.1.4 allows < 7. Re-check it
+# when Rails changes (bundle exec gem contents actioncable | grep adapter/redis.rb).
+gem 'redis', Gem::Version.new(ENV.fetch('RAILS_VERSION', '8.1.4')) >= Gem::Version.new('8.1') ? '~> 6.0' : '~> 5.4'
 
 gem 'rswag'
 
