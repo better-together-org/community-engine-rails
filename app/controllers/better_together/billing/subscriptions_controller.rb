@@ -80,7 +80,7 @@ module BetterTogether
       # The screen this one was opened from rides along, so the back button still goes there after an action.
       def show_path = billing_subscription_path(@term, locale: I18n.locale, back_to: back_to_path(nil))
 
-      # Moves now: a cheaper plan at once (with credit back), a dearer one once the invoice for the difference is paid.
+      # Moves now: a cheaper plan at once (with credit back), a more expensive one once the invoice for the difference is paid.
       def change_next(price)
         Subscriptions::ChangePlan.request(term: @term, price:)
         redirect_to show_path, notice: t('better_together.billing.subscriptions.plan_change_saved')

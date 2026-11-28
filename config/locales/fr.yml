@@ -2477,8 +2477,8 @@ fr:
           à votre crédit de magasin.
         plan_change_done: Vous êtes sur le nouveau forfait.
         plan_change_intro: Choisissez un autre forfait et le moment du changement.
-          À partir de la prochaine période, rien ne change d'ici là. Maintenant, le
-          reste de la période est calculé au prorata.
+          Si vous choisissez la prochaine période, rien ne change d'ici là. Si vous
+          choisissez maintenant, le reste de la période est calculé au prorata.
         plan_change_invoiced: Facture de %{amount} établie. Votre forfait change dès
           qu'elle est payée.
         plan_change_label: Nouveau forfait
@@ -2499,7 +2499,7 @@ fr:
           over_limit: Vous utilisez plus que ce que permet ce forfait. Libérez d'abord
             de l'espace, puis réessayez.
           same_plan: Vous avez déjà ce forfait.
-          same_price: Vous avez déjà ce tarif.
+          same_price: Vous payez déjà ce tarif.
         plan_change_saved: Enregistré. Votre forfait change au début de la prochaine
           période.
         plan_change_submit: Changer de forfait

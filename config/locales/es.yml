@@ -2421,8 +2421,8 @@ es:
         plan_change_credited: Ya está en el nuevo plan. Se añadieron %{amount} a su
           crédito de tienda.
         plan_change_done: Ya está en el nuevo plan.
-        plan_change_intro: Elija otro plan y cuándo cambia. Desde su próximo periodo,
-          nada cambia hasta entonces. Ahora, el resto del periodo se prorratea.
+        plan_change_intro: Elija otro plan y cuándo cambia. Si elige su próximo periodo,
+          nada cambia hasta entonces. Si elige ahora, el resto del periodo se prorratea.
         plan_change_invoiced: Se emitió una factura por %{amount}. Su plan cambia
           cuando se pague.
         plan_change_label: Nuevo plan
@@ -2443,7 +2443,7 @@ es:
           over_limit: Está usando más de lo que permite ese plan. Libere espacio primero
             y vuelva a intentarlo.
           same_plan: Ya tiene ese plan.
-          same_price: Ya tienes ese precio.
+          same_price: Ya paga ese precio.
         plan_change_saved: Guardado. Su plan cambia cuando empiece el próximo periodo.
         plan_change_submit: Cambiar de plan
         plan_change_title: Cambiar de plan
@@ -2457,9 +2457,9 @@ es:
         resume: Mantener mi suscripción
         resume_confirm: "¿Mantener su suscripción? Se renovará de nuevo al final de
           este periodo."
-        resumed: Tu suscripción continuará.
-        review_intro: Los términos de esta suscripción cambiaron. Acéptalos y haremos
-          tu próxima factura de renovación.
+        resumed: Su suscripción continuará.
+        review_intro: Los términos de esta suscripción cambiaron. Acéptelos y haremos
+          su próxima factura de renovación.
         review_title: Revisar y aceptar
         state_active: Activa
         state_canceled: Terminada
