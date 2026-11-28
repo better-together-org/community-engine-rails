@@ -1,0 +1,31 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Keeps docs/billing/browser_coverage_matrix.md honest. Fails when
+#   - a row names a spec file that does not exist,
+#   - a spec in spec/features/better_together/billing/ is named by no row,
+#   - a billing route in config/routes/billing.rb is not named by any row's "Routes" note (see the Routes section).
+# Rows that still say `TODO <area>` are allowed; they are the work list.
+root = File.expand_path('..', __dir__)
+matrix = File.read(File.join(root, 'docs/billing/browser_coverage_matrix.md'))
+specs_dir = File.join(root, 'spec/features/better_together/billing')
+on_disk = Dir.children(specs_dir).grep(/_spec\.rb\z/).map { |name| name.delete_suffix('.rb') }
+named = matrix.scan(/\b[a-z0-9_]+_spec\b/).uniq
+errors = []
+
+(named - on_disk).each do |name|
+  errors << "matrix names #{name}.rb but spec/features/better_together/billing/#{name}.rb does not exist" unless
+    Dir.glob(File.join(root, "spec/**/#{name}.rb")).any?
+end
+(on_disk - named).each { |name| errors << "#{name}.rb is named by no matrix row" }
+
+routes = File.read(File.join(root, 'config/routes/billing.rb')).scan(/^\s*(?:resources|resource)\s+:([a-z_]+)/).flatten.uniq
+section = matrix[/^## Routes.*?(?=^## |\z)/m].to_s
+routes.each { |route| errors << "route :#{route} is named by no row (add it under Routes)" unless section.include?("`#{route}`") }
+
+if errors.empty?
+  puts "billing matrix ok (#{named.size} specs named, #{routes.size} routes covered)"
+else
+  warn errors
+  exit 1
+end

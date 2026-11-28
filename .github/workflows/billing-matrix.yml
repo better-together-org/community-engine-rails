@@ -1,0 +1,21 @@
+name: Billing coverage matrix
+
+on:
+  pull_request:
+    branches:
+      - "**"
+    paths:
+      - "docs/billing/browser_coverage_matrix.md"
+      - "spec/features/better_together/billing/**"
+      - "config/routes/billing.rb"
+      - "bin/check_billing_matrix"
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: bin/check_billing_matrix
