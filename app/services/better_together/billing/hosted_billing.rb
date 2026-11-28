@@ -63,8 +63,11 @@ module BetterTogether
 
         def suspend!(platform:, by:, reason:)
           account = platform.billing_hosted_account || platform.build_billing_hosted_account
-          account.update!(status: 'suspended', suspended_at: Time.current, suspended_by: by, suspension_reason: reason)
-          audit(platform, 'hosted_billing.suspended', by, reason:)
+          # One unit: a suspension is never left without its audit record.
+          ActiveRecord::Base.transaction do
+            account.update!(status: 'suspended', suspended_at: Time.current, suspended_by: by, suspension_reason: reason)
+            audit(platform, 'hosted_billing.suspended', by, reason:)
+          end
           forget(platform)
         end
 
@@ -72,8 +75,10 @@ module BetterTogether
           account = platform.billing_hosted_account
           return if account.nil? || !account.suspended?
 
-          account.update!(status: 'active', suspended_at: nil, suspended_by: nil, suspension_reason: nil)
-          audit(platform, 'hosted_billing.resumed', by)
+          ActiveRecord::Base.transaction do
+            account.update!(status: 'active', suspended_at: nil, suspended_by: nil, suspension_reason: nil)
+            audit(platform, 'hosted_billing.resumed', by)
+          end
           forget(platform)
         end
 
