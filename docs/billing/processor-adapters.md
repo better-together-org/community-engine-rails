@@ -188,6 +188,15 @@ flowchart TD
 - [PNG export](../diagrams/exports/png/billing_event_pipeline_flow.png) - high-resolution image
 - [SVG export](../diagrams/exports/svg/billing_event_pipeline_flow.svg) - vector graphics
 
+## Checking an adapter against the contract
+
+A processor gem runs the shared suite from `lib/better_together/billing/rspec.rb` against its own
+adapter (`require 'better_together/billing/rspec'`, then `it_behaves_like 'a conforming processor adapter'`,
+plus the webhook and event examples with a vendor event fixture). Core runs the same suite against the
+fake adapter. A method that is switched on or an item that is listed for a processor with no installed
+adapter shows on the readiness checklist as "processor installed". The plan for the Stripe gem and a
+first look at PayPal are in [processor_contract_plan.md](processor_contract_plan.md).
+
 ## Plan catalog
 
 Plans, and the processor-backed fields of the plan form (async option lists, fields the

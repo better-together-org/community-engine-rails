@@ -222,6 +222,17 @@ RSpec.describe 'Checkout services' do # rubocop:disable RSpec/DescribeClass
       expect(described_class.call(host_platform).pending.map(&:key)).to include(:method_enabled)
     end
 
+    it 'flags a listed item whose processor is not installed, and clears when it is' do
+      item = create(:better_together_billing_product, platform: host_platform, listed: true, processor: nil)
+      item.update_column(:processor, 'stripe') # rubocop:disable Rails/SkipsModelValidations
+      check = -> { described_class.call(host_platform).checks.find { |c| c.key == :processor_installed } }
+
+      expect(check.call).to have_attributes(ok: false, detail: [:processor_not_installed])
+
+      BetterTogether::Billing.register_processor(:stripe, -> { BetterTogether::Billing::FakeAdapter.new(processor: :stripe) })
+      expect(check.call).to have_attributes(ok: true, detail: [])
+    end
+
     it 'is ready once billing is configured, a method is on and the agreements are in force' do
       activate_all
       host_platform.billing_processor_settings.create!(processor: 'cash', enabled: true, acknowledge: true,

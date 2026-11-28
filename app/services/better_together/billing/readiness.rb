@@ -35,13 +35,27 @@ module BetterTogether
       attr_reader :platform
 
       def checks
-        [configured, method_enabled, worker, *PURPOSES.map { |purpose| agreements_for(purpose) }]
+        [configured, method_enabled, processor_installed, worker, *PURPOSES.map { |purpose| agreements_for(purpose) }]
       end
 
       def configured = Check.new(key: :configured, ok: Billing.configurable?(platform), purpose: nil, detail: nil)
 
       def method_enabled
         Check.new(key: :method_enabled, ok: Configuration.processors_for(platform).any?, purpose: nil, detail: nil)
+      end
+
+      # An enabled method, or a plan or product that is on sale, can name a processor no adapter is registered for
+      # (its extension gem was removed or never installed). Buyers would meet it only at checkout, so say it here.
+      def processor_installed
+        missing = missing_processors
+        Check.new(key: :processor_installed, ok: missing.empty?, purpose: nil, detail: missing.empty? ? [] : [:processor_not_installed])
+      end
+
+      def missing_processors
+        installed = Billing.processor_names.map(&:to_s)
+        named = ProcessorSetting.enabled.where(platform:).pluck(:processor) +
+                Product.where(platform:, active: true, listed: true).where.not(processor: nil).pluck(:processor)
+        named.map(&:to_s).uniq - installed
       end
 
       # Whether a background worker is taking jobs from the billing queue. Without one, a paid order never turns
