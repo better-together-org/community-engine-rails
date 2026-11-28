@@ -10,6 +10,7 @@ module BetterTogether
       def create? = manage_billing?
       def edit?   = manage_billing?
       def update? = manage_billing?
+      def sync? = manage_billing?
       def destroy? = false
 
       # The public catalog: shown when billing is on and the product is listed and has a price on offer.

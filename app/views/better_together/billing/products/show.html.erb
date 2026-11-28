@@ -32,6 +32,31 @@
           </dl>
         </div>
       </div>
+
+      <div id="<%= dom_id(@product, :processor_card) %>" class="card mt-3">
+        <div class="card-header"><strong><%= t('better_together.billing.plans.field_processor') %></strong></div>
+        <div class="card-body">
+          <dl id="<%= dom_id(@product, :processor_details) %>" class="row mb-0">
+            <dt class="col-sm-5"><%= t('better_together.billing.plans.field_processor') %></dt>
+            <dd id="<%= dom_id(@product, :processor) %>" class="col-sm-7"><%= @product.processor.presence || t('better_together.billing.plans.processor_none') %></dd>
+            <dt class="col-sm-5"><%= t('better_together.billing.plans.field_processor_product_id') %></dt>
+            <dd id="<%= dom_id(@product, :processor_product_id) %>" class="col-sm-7"><code><%= @product.processor_product_id.presence || '—' %></code></dd>
+            <dt class="col-sm-5"><%= t('better_together.billing.plans.sync_status_heading') %></dt>
+            <dd id="<%= dom_id(@product, :sync_status) %>" class="col-sm-7">
+              <%= billing_sync_badge(@product) %>
+              <% if billing_sync_error(@product) %>
+                <span class="text-danger small ms-2 billing-plan-sync-error"><%= billing_sync_error(@product) %></span>
+              <% end %>
+            </dd>
+          </dl>
+        </div>
+        <% if policy(@product).sync? && !@product.sync_synced? && @product.sync_supported? %>
+          <div class="card-footer" id="<%= dom_id(@product, :actions) %>">
+            <%= button_to t('better_together.billing.plans.retry_sync'), sync_billing_product_path(@product, locale: I18n.locale),
+                          method: :post, class: 'btn btn-outline-primary btn-sm', id: 'billing-product-retry-sync-btn' %>
+          </div>
+        <% end %>
+      </div>
     </div>
 
     <div class="col-lg-6">

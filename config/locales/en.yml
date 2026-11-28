@@ -1039,6 +1039,8 @@ en:
           title: Billing address
         already_accepted: You have already accepted the current version.
         continue: Continue
+        continue_hint: Choose how to pay, then press Continue. Your address and the
+          agreements come next.
         error_accept_all: Accept every agreement to continue.
         error_address_incomplete: The billing address needs a country and a state
           or province chosen from the lists.
@@ -2118,6 +2120,8 @@ en:
         requirements_hint: Leave all unticked to sell it on its own. A buyer needs
           one of the ticked plans, either held already or in the same order.
         requirements_legend: Sold with a plan
+        sync_requested: Syncing with the payment processor has been requested.
+        sync_unsupported: This payment processor does not support syncing products.
         table_caption: Products this platform sells
         tax_standard: Standard
         'true': 'Yes'

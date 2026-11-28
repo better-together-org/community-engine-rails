@@ -1034,6 +1034,8 @@ es:
           title: Dirección de facturación
         already_accepted: Ya aceptó la versión actual.
         continue: Continuar
+        continue_hint: Elija cómo pagar y pulse Continuar. A continuación irán su
+          dirección y los acuerdos.
         error_accept_all: Acepte todos los acuerdos para continuar.
         error_address_incomplete: La dirección de facturación necesita un país y un
           estado o provincia elegidos de las listas.
@@ -2122,6 +2124,8 @@ es:
           necesita uno de los planes marcados, ya sea que lo tenga o que esté en el
           mismo pedido.
         requirements_legend: Se vende con un plan
+        sync_requested: Se solicitó la sincronización con el procesador de pagos.
+        sync_unsupported: Este procesador de pagos no permite sincronizar productos.
         table_caption: Productos que vende esta plataforma
         tax_standard: Estándar
         'true': Sí

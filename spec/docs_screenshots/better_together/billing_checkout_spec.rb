@@ -50,7 +50,9 @@ RSpec.describe 'Documentation screenshots for checkout and purchase terms', # ru
       metadata: screenshot_metadata(flow: 'billing_checkout_methods'),
       callouts: [{ id: 'summary', selector: '#billing-checkout-summary', title: 'What you are buying', bullets: ['The plan and its price.'] },
                  { id: 'methods', selector: '#billing-checkout-methods', title: 'Ways to pay',
-                   bullets: ['A method that is not available says why.'] }],
+                   bullets: ['A method that is not available says why.'] },
+                 { id: 'hint', selector: '#billing-checkout-continue-hint', title: 'What comes next',
+                   bullets: ['Until a way is chosen, a hint says Continue leads to the address and agreements.'] }],
       narrative: {
         title: 'Checkout: how to pay',
         audience: %w[member],
@@ -61,6 +63,7 @@ RSpec.describe 'Documentation screenshots for checkout and purchase terms', # ru
     ) do
       visit_billing("checkout/new?price_id=#{cash_plan.id}")
       expect(page).to have_css('#billing-checkout-methods')
+      scroll_to('#billing-checkout-continue-hint')
     end
   end
 

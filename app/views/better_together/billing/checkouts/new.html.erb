@@ -158,7 +158,11 @@
       <% if @choices.none?(&:available?) %>
         <p id="billing-checkout-no-methods" class="text-body-secondary"><%= t('better_together.billing.checkout.no_methods') %></p>
       <% else %>
-        <%= submit_tag t('better_together.billing.checkout.continue'), class: 'btn btn-outline-primary', id: 'billing-checkout-continue-btn', name: nil %>
+        <% if @method.blank? %>
+          <p id="billing-checkout-continue-hint" class="small text-body-secondary"><%= t('better_together.billing.checkout.continue_hint') %></p>
+        <% end %>
+        <%= submit_tag t('better_together.billing.checkout.continue'), class: 'btn btn-outline-primary', id: 'billing-checkout-continue-btn', name: nil,
+                                                                       'aria-describedby': (@method.blank? ? 'billing-checkout-continue-hint' : nil) %>
       <% end %>
     </fieldset>
   <% end %>

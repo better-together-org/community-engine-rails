@@ -44,6 +44,7 @@ concern :billing_plans do # rubocop:disable Metrics/BlockLength
     # What a platform sells once (a storage top-up, a one-off add-on): products, their prices (made and archived, never edited)
     # and what each product includes.
     resources :products, except: :destroy do
+      post :sync, on: :member
       resources :prices, only: %i[new create] do
         patch :archive, on: :member
       end

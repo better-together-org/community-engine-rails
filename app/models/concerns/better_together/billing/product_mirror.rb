@@ -50,6 +50,11 @@ module BetterTogether
         "bt-product-#{id}-#{lock_version}-#{Digest::SHA256.hexdigest(unsynced_prices.map(&:id).sort.join(','))[0, 8]}"
       end
 
+      # Marks the product as waiting to be pushed again, clearing the last error.
+      def restart_sync!
+        update_columns(sync_status: 'pending', sync_error: nil, updated_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
+      end
+
       # Pushes the product and its prices now, in the background. Used when a price is added too.
       def queue_processor_sync
         return if skip_processor_sync || !sync_supported?
