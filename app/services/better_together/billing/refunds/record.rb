@@ -39,17 +39,21 @@ module BetterTogether
         private
 
         def record
-          payment.with_lock do
-            existing = already_recorded
-            next existing if existing
-
-            refund = payment.refunds.create!(refund_attributes)
-            give_back_credit(refund)
-            settle(refund)
-            refund
+          # Order first, then the payment (see DeadlockRetry), so this cannot cross a cancel or a settle.
+          payment.order.with_lock do
+            payment.with_lock do
+              already_recorded || make_refund
+            end
           end
         rescue ActiveRecord::RecordInvalid => e
           raise Refused, e.record.errors.full_messages.to_sentence
+        end
+
+        def make_refund
+          payment.refunds.create!(refund_attributes).tap do |refund|
+            give_back_credit(refund)
+            settle(refund)
+          end
         end
 
         attr_reader :payment, :amount_cents, :idempotency_key, :status, :reason, :recorded_by, :processor_reference, :notify

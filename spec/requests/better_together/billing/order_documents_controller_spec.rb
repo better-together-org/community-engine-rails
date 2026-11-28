@@ -5,6 +5,7 @@ require 'rails_helper'
 RSpec.describe BetterTogether::Billing::OrderDocumentsController do
   include_context 'with orders fixtures'
   include_context 'with billing switched on'
+  include ActiveJob::TestHelper
 
   let(:locale) { :en }
   let(:password) { 'SecureTest123!@#' }
@@ -24,7 +25,7 @@ RSpec.describe BetterTogether::Billing::OrderDocumentsController do
 
     it 'makes the documents again in the chosen language and keeps it for the ones made later', :aggregate_failures do
       expect do
-        post sale_documents_path, params: { document_locale: 'fr' }
+        perform_enqueued_jobs { post sale_documents_path, params: { document_locale: 'fr' } }
       end.to change { order.documents.count }.by(1)
 
       expect(response).to redirect_to_billing_screen(better_together.billing_sale_path(order, locale:))
@@ -36,10 +37,21 @@ RSpec.describe BetterTogether::Billing::OrderDocumentsController do
     it 'leaves the language and the documents as they were when making them again fails part way', :aggregate_failures do
       allow(BetterTogether::Billing::Orders::GenerateDocument).to receive(:call).and_raise(StandardError, 'boom')
 
-      expect { post sale_documents_path, params: { document_locale: 'fr' } }.to raise_error(StandardError, 'boom')
+      expect { BetterTogether::Billing::RegenerateOrderDocumentsJob.perform_now(order.id, 'fr') }.to raise_error(StandardError, 'boom')
 
       expect(order.reload.document_locale).to be_nil
       expect(order.documents.current.count).to eq(1)
+    end
+
+    it 'only queues the work in the request, and the job does it', :aggregate_failures do
+      expect { post sale_documents_path, params: { document_locale: 'fr' } }
+        .to have_enqueued_job(BetterTogether::Billing::RegenerateOrderDocumentsJob).on_queue('billing')
+      expect(order.reload.document_locale).to be_nil
+      expect(order.documents.count).to eq(1)
+
+      expect do
+        2.times { BetterTogether::Billing::RegenerateOrderDocumentsJob.perform_now(order.id, 'fr') }
+      end.to change { order.documents.count }.by(1)
     end
 
     it 'refuses a language the app does not support and changes nothing', :aggregate_failures do
@@ -62,8 +74,8 @@ RSpec.describe BetterTogether::Billing::OrderDocumentsController do
       get better_together.billing_sale_path(order, locale: :fr)
       expect(response.body).to include(ActionView::RecordIdentifier.dom_id(order, :regenerate_documents))
 
-      expect { post sale_documents_path, params: { document_locale: 'fr' } }.to change { order.documents.current.pluck(:locale).uniq }
-        .from(['en']).to(['fr'])
+      expect { perform_enqueued_jobs { post sale_documents_path, params: { document_locale: 'fr' } } }
+        .to change { order.documents.current.pluck(:locale).uniq }.from(['en']).to(['fr'])
     end
 
     it 'shows the language form on the sale when read in another language' do
@@ -78,7 +90,7 @@ RSpec.describe BetterTogether::Billing::OrderDocumentsController do
     before { sign_in member }
 
     it 'makes their own documents again in another language', :aggregate_failures do
-      post order_documents_path, params: { document_locale: 'es' }
+      perform_enqueued_jobs { post order_documents_path, params: { document_locale: 'es' } }
 
       expect(response).to redirect_to_billing_screen(better_together.billing_order_path(order, locale:))
       expect(order.reload.document_locale).to eq('es')
