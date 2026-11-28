@@ -172,7 +172,7 @@ included, more storage and features. Tier C: a separate app and database, the pl
 | # | Story | Cov | Today / needs |
 |---|---|---|---|
 | 4.1 | As a buyer I find Billing in my account menu and land on one page with active plans, renewals, recent orders, credit and access. | B | Billing link in the account menu and the `/billing` page (D1a). Verified on the dev app. |
-| 4.2 | As a buyer I see my order history with status, date, amount, tax and receipt download, and filter by status or year. | P | `/billing/orders` and documents exist; no filters, no cross order receipts, no menu link. |
+| 4.2 | As a buyer I see my order history with status, date, amount, tax and receipt download, and filter by status or year. | Y | `/billing/orders` filters by status and year (request spec, browser spec `billing_account_settings_spec.rb`); receipts download per order. Cross order receipts are not built. |
 | 4.3 | As a buyer I see my active plans, who each one covers (me, my community, my platform), the next renewal and the amount. | P | Subscriptions and entitlements pages exist; beneficiary and renewal detail need checking. |
 | 4.4 | As a buyer I cancel at period end and resume before it ends. | B | CE renewed subscriptions. Processor renewed ones have no payer screen in core. |
 | 4.5 | As a buyer I upgrade, downgrade or switch interval. | B | Same as 1.9. A switch of interval takes effect from the next period and the periods count from the end of the current one; a move now needs the same schedule. |
@@ -183,8 +183,8 @@ included, more storage and features. Tier C: a separate app and database, the pl
 | 4.10 | As a buyer I cancel an unpaid order or an offline payment claim. | Y | `POST billing/orders/:id/cancel`, offered only while nothing is paid toward the order (`order_cancel_by_buyer_spec`). Once money is held, a steward returns it first. |
 | 4.11 | As a buyer I see my store credit, lots and expiry and redeem a promotion code. | B | `/billing/credit`. |
 | 4.12 | As a buyer I accept changed agreements when terms change. | B | `needs_agreement` flow. |
-| 4.13 | As a buyer I update my billing address and tax id for future invoices. | P | Captured at checkout; no standalone editor. |
-| 4.14 | As a buyer I am notified of renewals, failures, refunds and access changes, and manage preferences. | P | Notifications exist; preference control unconfirmed. |
+| 4.13 | As a buyer I update my billing address and tax id for future invoices. | P | Addresses: a standalone editor at `/billing/billing_addresses` adds one and picks the default (request and browser specs). A buyer tax id is not built: it needs a decision on invoices and tax rules. |
+| 4.14 | As a buyer I am notified of renewals, failures, refunds and access changes, and manage preferences. | Y | Billing emails switch off and on from `/billing/notification_preferences` (request and browser specs); the notices that need attention are always sent. |
 
 ## Cross cutting stories
 
