@@ -50,6 +50,14 @@ RSpec.describe 'Billing orders DOM contract', :as_platform_manager, type: :reque
                'billing-order-payments', dom_id.dom_id(order.payments.first))
   end
 
+  it 'exposes the buyer\'s cancel button only on an order nothing is paid toward' do
+    BetterTogether::Billing::Payment.where(order:).delete_all
+    order.update_columns(status: 'awaiting_payment')
+    get "/#{locale}/billing/orders/#{order.id}"
+
+    expect_ids('billing-order-cancel', 'billing-order-cancel-btn')
+  end
+
   context 'when the order carries tax' do
     let!(:order) do
       create(:better_together_billing_tax_registration, platform: host_platform, country_iso: 'CA')

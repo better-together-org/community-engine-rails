@@ -1,0 +1,48 @@
+{
+  "name": "billing_order_cancel",
+  "device": "mobile",
+  "url": "/en/billing/orders/94582888-4f58-46e8-91c1-c44b7caf42db",
+  "title": "Order BT-POIFUSXD | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_orders",
+  "flow": "billing_order_cancel",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_orders_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-order-cancel-btn",
+      "title": "Cancel this order",
+      "bullets": [
+        "Offered only while nothing is paid toward the order. It asks first, then releases what the order held."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 805.390625,
+        "width": 162.234375,
+        "height": 38.0,
+        "right": 174.234375,
+        "bottom": 843.390625,
+        "center_x": 93.1171875,
+        "center_y": 824.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 805.390625,
+        "width": 162.234375,
+        "height": 38.0,
+        "right": 174.234375,
+        "bottom": 843.390625,
+        "center_x": 93.1171875,
+        "center_y": 824.390625
+      },
+      "placement": {
+        "side": "above",
+        "x": 24,
+        "y": 549.39,
+        "width": 270.0,
+        "height": 236,
+        "score": 805.390625
+      }
+    }
+  ]
+}

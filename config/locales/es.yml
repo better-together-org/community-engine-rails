@@ -1751,6 +1751,11 @@ es:
           una parte ahora y el resto de otra.
         add_payment_method: Pagar con
         agreements_heading: Acuerdos aceptados
+        cancel_btn: Cancelar este pedido
+        cancel_confirm: "¿Cancelar este pedido? Se liberará lo que reservaba."
+        cancel_refused: El pedido no se puede cancelar mientras haya dinero retenido.
+          Pide al vendedor que lo devuelva primero.
+        cancelled: El pedido se canceló.
         document_details: PDF, %{size}, generado el %{date}
         document_language: Idioma de los documentos
         download_invoice: Descargar factura

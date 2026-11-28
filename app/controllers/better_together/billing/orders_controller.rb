@@ -11,7 +11,7 @@ module BetterTogether
 
       PER_PAGE = 25
 
-      before_action :set_order, only: %i[show pay checkout_return]
+      before_action :set_order, only: %i[show pay checkout_return cancel]
       after_action :verify_authorized
 
       def index # rubocop:disable Metrics/AbcSize
@@ -47,6 +47,15 @@ module BetterTogether
         redirect_to billing_order_path(@order, locale: I18n.locale), notice: t("better_together.billing.orders.#{key}")
       rescue Checkout::Return::Unrecognised
         redirect_to billing_order_path(@order, locale: I18n.locale), alert: t('better_together.billing.orders.pay_unavailable')
+      end
+
+      # The buyer gives up an unpaid order; what it held is released. Refused once money is against it.
+      def cancel
+        authorize @order, :cancel_own?
+        Orders::Cancel.call(@order)
+        redirect_to billing_orders_path(locale: I18n.locale), notice: t('better_together.billing.orders.cancelled')
+      rescue Orders::Cancel::Refused
+        redirect_to billing_order_path(@order, locale: I18n.locale), alert: t('better_together.billing.orders.cancel_refused')
       end
 
       private
