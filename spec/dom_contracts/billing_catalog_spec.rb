@@ -29,7 +29,8 @@ RSpec.describe 'Billing catalog DOM contract', type: :request do # rubocop:disab
 
     get "/#{locale}/billing/catalog"
 
-    expect_ids('billing-catalog-compare', dom_id(sub_plan, :compare_name), dom_id(sub_plan, :compare_price),
+    expect_ids('billing-catalog-compare', 'billing-catalog-compare-price-label', 'billing-catalog-compare-details-label',
+               dom_id(sub_plan, :compare_name), dom_id(sub_plan, :compare_price),
                dom_id(sub_plan, :compare_details), dom_id(other, :compare_buy))
   end
 
