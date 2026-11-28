@@ -57,7 +57,7 @@ But it is missing or incomplete on:
 - ❌ **Geographic filters** — no lat/lng/radius search on any endpoint
 - ❌ **Infrastructure UI** — Building/Floor/Room models exist but have no standalone CRUD flows
 - ❌ **Dead Event geocoding code** — `geocoded_by` commented out; methods reference non-existent associations
-- ❌ **v0.12.0 implementation** — all 13 sub-issues are OPEN; no work has started
+- ❌ **v0.12.0 implementation** — sub-issues #1426 to #1436 were all open at the June 3 audit; see the reassessment above for work that has since landed
 
 **Gap count:** 17 documented gaps (4 critical, 5 high, 5 medium, 3 low); 13 open GitHub issues blocking v0.12.0 milestone.
 
@@ -572,7 +572,7 @@ Planned **8 models**, completion checklist at 6/8 checked:
 | **12** | **API: MCP Geography Search** | MCP tool supports spatial queries; can search by proximity | MCP `search_geography` is text-only (ILIKE on identifier) | Cannot query geography by spatial proximity | **LOW** |
 | **13** | **Geocoding: PostGIS Storage** | Geocoding job writes coordinates to PostGIS geometry column for spatial operations | Geocoding writes to Space floats; PostGIS columns remain unused for coordinates | Geocoded data cannot participate in spatial queries | **CRITICAL** |
 | **14** | **Geocoding: Map Update** | Geocoding job updates linked Map#center PostGIS column after success | No job to update Map#center even when address geocoding succeeds | Maps do not reflect address location unless manually updated | **LOW** |
-| **15** | **v0.12.0: Implementation Status** | v0.12.0 requires completion of #1426–#1436 as acceptance gates | All 13 sub-issues are OPEN; no implementation work has started on any | v0.12.0 is blocked; release cannot ship until these are addressed | **BLOCKING** |
+| **15** | **v0.12.0: Implementation Status** | v0.12.0 requires completion of #1426–#1436 as acceptance gates | Sub-issues were all open at the June 3 audit; several related fixes have since landed on `main` (see reassessment) | v0.12.0 is blocked; release cannot ship until these are addressed | **BLOCKING** |
 | **16** | **Docs: Assessment Doc** | Dedicated `geography_location_system_assessment.md` in `docs/assessments/` | This file (gap filled) | Historical gap; system docs existed but no assessment | **INFORMATIONAL** |
 | **17** | **Docs: Aspiration vs Reality** | `geography_system.md` and diagrams describe "Spatial Indexing / Proximity Search" as implemented | Diagrams show the flow; code does not implement it; GiST indexes absent | Docs are aspirational, not descriptive | **INFORMATIONAL** |
 

@@ -597,7 +597,7 @@ The events and geography system serves **7 distinct stakeholder groups**, each w
 - May not have resources to pay for translation; need community translations
 
 **Improvement priorities (grounded in geography system):**
-- **Platform i18n** — events & geography accessible in Spanish, French, Arabic, Chinese (common in NL communities)
+- **Platform i18n** — events & geography accessible in the shipped locales (English, Spanish, French, Ukrainian); further languages common in NL communities are future work
 - **Crowdsourced translation** — community members can translate event descriptions; not relying on paid services
 - **Audio & visual descriptions** — venue photos, video walkthroughs of buildings (not text-only)
 - **Plain-language event info** — simple descriptions, not jargon ("3rd floor, south wing" vs visual map)

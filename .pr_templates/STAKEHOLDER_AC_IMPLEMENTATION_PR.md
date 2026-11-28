@@ -42,11 +42,11 @@ This PR adds **three new documentation/spec files**:
 **Key takeaway:** Success isn't "feature shipped." Success is "stakeholders say it works as promised."
 
 ### 4. **RSpec Spec Plan** (`spec/acceptance_criteria/stakeholder_acceptance_criteria_spec.rb`)
-**What it is:** 250+ pending RSpec specs that map each acceptance criterion to concrete test cases.
+**What it is:** 116 pending RSpec specs that map each acceptance criterion to concrete test cases.
 
 **Why you need to read it:** This is your implementation roadmap. Each `pending` spec is a task.
 
-**How long to read:** Pick one stakeholder + one criterion. Read those specs. Don't try to read all 250 at once.
+**How long to read:** Pick one stakeholder + one criterion. Read those specs. Don't try to read all 116 at once.
 
 **Key takeaway:** Specs are written. Not implemented yet. Your job is to implement code to make them pass.
 
@@ -203,8 +203,8 @@ git commit -m "add: geometry column to Space for PostGIS proximity (AC1)
 
 ## Common Questions & Answers
 
-### Q: "Do I have to implement all 250 specs?"
-**A:** No! This PR is the *plan* for v0.12.0. We'll assign you a specific subset. You might implement 5-10 specs over a month, not all 250.
+### Q: "Do I have to implement all 116 specs?"
+**A:** No! This PR is the *plan* for v0.12.0. We'll assign you a specific subset. You might implement 5-10 specs over a month, not all 116.
 
 ### Q: "Which spec should I start with?"
 **A:** Start with Stakeholder 1 (Community Members), AC1 (Proximity Search), first spec (usually model-layer). It's the simplest and will teach you the pattern.
@@ -330,7 +330,7 @@ Start here:
 
 ### Medium (Days 3-7)
 - Service specs: business logic, notifications, calculations
-- Examples: `EventDiscoveryService.find_nearby`, `LocationChangeNotificationService.notify`
+- Examples: service specs for proximity discovery and location-change notification (these service classes do not exist yet; names are not decided)
 - Time: 30-90 min each
 - Teaches: Service objects, dependency injection, testing logic
 

@@ -755,7 +755,7 @@
 **What we're tested:** Can non-English-speaking community members use the system?
 
 **Acceptance Criteria:**
-- Major UI languages supported: Spanish, French, Arabic, Chinese (priority based on NL demographics)
+- Major UI languages supported: English, Spanish, French and Ukrainian are shipped today; any further languages (priority based on NL demographics) are future work and need translator capacity
 - Event descriptions translated by communities: volunteers translate event info; organizers approve
 - Key docs available: how to RSVP, accessibility info, community guidelines (in multiple languages)
 - Platform is usable, not just translated: navigation works in all languages; no broken UI elements

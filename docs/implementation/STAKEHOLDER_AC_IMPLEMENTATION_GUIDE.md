@@ -2,7 +2,9 @@
 
 **File:** `spec/acceptance_criteria/stakeholder_acceptance_criteria_spec.rb`
 
-**Purpose:** Comprehensive RSpec test plan for v0.12.0 "balanced spacetime foundation" that maps all 32 stakeholder acceptance criteria into executable test suites across model, service, and request layers.
+> **Status note (2026-11-28).** This guide was written on 2026-06-03, before roughly 255 commits landed on `main` after v0.11.0. Of the 34 acceptance criteria, none are fully done, about 14 are partly met and about 19 are not started. Shipped work the plan does not credit includes `LocationQueries` (#2019), the location picker (#2021), settlement hooks (#2026), address-geography links (#2114), map work, weather, event series, platform types (#2286) and multi-domain support (#2368). Code samples below are illustrative: `Space` has no geometry column today, and the service class names in the onboarding material are placeholders, not existing classes. N-AC3 asks for Arabic and Chinese, which CE does not ship (en, es, fr, uk). Event location-change notifications are currently broken because `Event#significant_changes_for_notifications` lists a `location_id` that is not an `events` column. Whether coordinates are stored as plaintext PostGIS points or encrypted (#1790, #1881) is settled as a two-tier design: public places keep a plaintext point; private places get a roughly 1 km fuzzed public point plus an encrypted exact point shown only to the creator or owner.
+
+**Purpose:** Comprehensive RSpec test plan for v0.12.0 "balanced spacetime foundation" that maps all 34 stakeholder acceptance criteria into executable test suites across model, service, and request layers.
 
 ---
 
@@ -104,6 +106,8 @@ Stakeholder: [Group Name]
 **Current State:**
 ```ruby
 pending 'Space.near(lat, lng) returns closest spaces first (ordered by distance)' do
+  # Illustrative. `Space` currently stores `latitude`/`longitude` floats; there is no
+  # `location` geometry column yet (that is the first thing this spec drives out).
   cornbrook = create(:space, latitude: 48.9517, longitude: -57.9474, identifier: 'cornbrook')
   foleys = create(:space, latitude: 48.6667, longitude: -57.5, identifier: 'foleys')
   gander = create(:space, latitude: 48.9539, longitude: -54.5839, identifier: 'gander')
@@ -126,11 +130,12 @@ end
 2. **Implement the model method:**
    ```ruby
    # app/models/better_together/geography/space.rb
-   scope :near, ->(lat, lng) do
-     where(
-       'ST_DWithin(location, ST_Point(?, ?), ?) = true',
-       lng, lat, 100000  # 100km radius
-     ).order('ST_Distance(location, ST_Point(?, ?)) ASC', lng, lat)
+   # Requires a geography point column first (a migration, which is part of the work).
+   # Use sanitized SQL for ordering; bind arguments are not accepted by `order`.
+   scope :near, ->(lat, lng, meters = 100_000) do
+     point = sanitize_sql_array(['ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography', lng, lat])
+     where("ST_DWithin(location::geography, #{point}, ?)", meters)
+       .order(Arel.sql("ST_Distance(location::geography, #{point}) ASC"))
    end
    ```
 
@@ -189,7 +194,7 @@ end
 - **Stakeholder 7 (Newcomers):** ~35 specs (4 AC, focused on i18n & cultural accessibility)
 - **Stakeholder 8 (Movement):** ~30 specs (4 AC, federation & resource sharing)
 
-**Total: ~250+ pending specs covering v0.12.0 acceptance criteria**
+**Total: 116 pending specs covering the v0.12.0 acceptance criteria (the per-stakeholder counts above are original estimates)**
 
 ---
 
@@ -251,7 +256,7 @@ Create a dashboard showing:
 
 ### Monthly Implementation Goals
 
-**Example v0.12.0 Sprint:**
+**Example sprint shape (illustrative only; months are not commitments, see the status note at the top of this guide):**
 
 | Month | Sprint | Target | Focus | Stakeholders |
 |-------|--------|--------|-------|--------------|
@@ -268,7 +273,7 @@ Create a dashboard showing:
 **Track progress:**
 ```bash
 # Weekly check
-rspec spec/acceptance_criteria/stakeholder_acceptance_criteria_spec.rb --tag acceptance_criteria --dry-run | grep "250 examples"
+rspec spec/acceptance_criteria/stakeholder_acceptance_criteria_spec.rb --tag acceptance_criteria --dry-run | grep "examples"
 
 # Mark specs as "in progress" by changing pending to xit (skip)
 # Mark specs as "done" by removing pending/xit and keeping test active
@@ -375,7 +380,7 @@ end
 
 # In app/models/better_together/geography/space.rb:
 scope :within_radius, ->(lat, lng, km) do
-  where('ST_DWithin(location::geography, ST_Point(?, ?)::geography, ?) = true', lng, lat, km * 1000)
+  where('ST_DWithin(location::geography, ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography, ?)', lng, lat, km * 1000)
 end
 ```
 
@@ -420,7 +425,7 @@ All 8 AC1 specs for Members group pass locally, in CI, and with stakeholder feed
 ## Success Metrics
 
 **By end of v0.12.0:**
-- [ ] 250+ specs implemented (0 pending, 0 xit)
+- [ ] All 116 specs implemented (0 pending, 0 xit)
 - [ ] All specs passing locally and in CI
 - [ ] All specs validated with at least one stakeholder representative
 - [ ] All 8 stakeholder groups sign off: "This system serves our needs"
