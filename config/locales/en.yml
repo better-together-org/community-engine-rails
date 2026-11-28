@@ -2196,6 +2196,7 @@ en:
         check_configured: Billing is switched on and your organisation details are
           set.
         check_method_enabled: At least one payment method is turned on.
+        check_processor_installed: Every payment method in use has its processor installed.
         check_worker: A background worker is taking billing jobs.
         detail_backlog: Billing jobs are waiting and none is being taken. Check that
           the worker is running.
@@ -2204,6 +2205,9 @@ en:
           order will not start its subscription until one is.
         detail_not_in_force: An agreement is still a draft or retired. Review its
           text and set it to active.
+        detail_processor_not_installed: A payment method or listed item names a processor
+          that is not installed. Install it, or turn the method off and unlist the
+          item.
         detail_unreachable: The job queue could not be reached, so the worker could
           not be checked.
         done: 'Done:'

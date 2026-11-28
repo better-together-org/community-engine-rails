@@ -2201,6 +2201,8 @@ es:
         check_configured: La facturación está activada y los datos de su organización
           están definidos.
         check_method_enabled: Al menos un método de pago está activado.
+        check_processor_installed: Cada método de pago en uso tiene su procesador
+          instalado.
         check_worker: Un proceso en segundo plano atiende los trabajos de facturación.
         detail_backlog: Hay trabajos de facturación esperando y nadie los atiende.
           Compruebe que el proceso esté en marcha.
@@ -2210,6 +2212,9 @@ es:
           Un pedido pagado no iniciará su suscripción hasta que haya uno.
         detail_not_in_force: Un acuerdo sigue siendo un borrador o está retirado.
           Revise su texto y póngalo en activo.
+        detail_processor_not_installed: Un método de pago o un artículo listado nombra
+          un procesador que no está instalado. Instálelo, o desactive el método y
+          deje de listar el artículo.
         detail_unreachable: No se pudo contactar con la cola de trabajos, así que
           no se pudo comprobar el proceso.
         done: 'Hecho:'
