@@ -50,6 +50,42 @@ RSpec.describe 'Documentation screenshots for the public plan catalog', # ruboco
     end
   end
 
+  it 'captures the plans side by side' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'billing_catalog_compare',
+      device: :both,
+      metadata: { locale: I18n.default_locale, role: 'visitor', feature_set: 'billing_catalog', flow: 'billing_catalog_compare',
+                  source_spec: self.class.metadata[:file_path] },
+      callouts: [{ id: 'compare', selector: '#billing-catalog-compare', title: 'Compare plans',
+                   bullets: ['One column per plan: price, what it gives, and the way in.'] }],
+      narrative: {
+        title: 'Compare plans',
+        audience: %w[end_user],
+        journey_step: 'As a visitor, I read the plans next to each other before choosing.',
+        callouts: [{ id: 'compare', title: 'Comparison table',
+                     description: 'Each plan is a column; a row each for price, details and the button.' }],
+        accessibility_notes: 'A real table with a hidden caption, column headers for each plan and row headers for each fact.'
+      }
+    ) do
+      visit "/#{I18n.default_locale}/billing/catalog"
+      expect(page).to have_css('#billing-catalog-compare')
+      page.execute_script("document.querySelector('#billing-catalog-compare').scrollIntoView({block: 'start'})")
+    end
+  end
+
+  it 'captures the comparison without annotations' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'billing_catalog_compare_plain',
+      device: :both,
+      metadata: { locale: I18n.default_locale, role: 'visitor', feature_set: 'billing_catalog', flow: 'billing_catalog_compare_plain',
+                  source_spec: self.class.metadata[:file_path] }
+    ) do
+      visit "/#{I18n.default_locale}/billing/catalog"
+      expect(page).to have_css('#billing-catalog-compare')
+      page.execute_script("document.querySelector('#billing-catalog-compare').scrollIntoView({block: 'start'})")
+    end
+  end
+
   it 'captures one plan page' do
     BetterTogether::CapybaraScreenshotEngine.capture(
       'billing_catalog_plan',

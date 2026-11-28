@@ -1,0 +1,41 @@
+<%# locals: (plans:) -%>
+<%# Plans side by side: price, what each gives, and the way in. One column per plan, so a screen reader reads each plan down its column. %>
+<section id="billing-catalog-compare" class="mt-5" aria-labelledby="billing-catalog-compare-heading">
+  <h2 id="billing-catalog-compare-heading" class="h4 mb-3"><%= t('better_together.billing.catalog.compare_heading') %></h2>
+  <div class="table-responsive">
+    <table class="table align-top">
+      <caption class="visually-hidden"><%= t('better_together.billing.catalog.compare_caption') %></caption>
+      <thead>
+        <tr>
+          <td></td>
+          <% plans.each do |plan| %><th scope="col" id="<%= dom_id(plan, :compare_name) %>"><%= plan.name %></th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><%= t('better_together.billing.catalog.compare_price') %></th>
+          <% plans.each do |plan| %>
+            <td id="<%= dom_id(plan, :compare_price) %>"><%= render 'better_together/billing/catalog/price', plan: %></td>
+          <% end %>
+        </tr>
+        <tr>
+          <th scope="row"><%= t('better_together.billing.catalog.details') %></th>
+          <% plans.each do |plan| %>
+            <td id="<%= dom_id(plan, :compare_details) %>">
+              <% if plan.display_participant_summary.present? %><p class="mb-2"><%= plan.display_participant_summary %></p><% end %>
+              <% if plan.participant_benefit_list.any? %>
+                <ul class="mb-0 ps-3"><% plan.participant_benefit_list.each do |benefit| %><li><%= benefit %></li><% end %></ul>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+        <tr>
+          <td></td>
+          <% plans.each do |plan| %>
+            <td><%= render 'better_together/billing/catalog/buy_button', plan:, prefix: :compare %></td>
+          <% end %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

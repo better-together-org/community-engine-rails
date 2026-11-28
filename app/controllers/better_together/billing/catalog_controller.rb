@@ -28,6 +28,7 @@ module BetterTogether
         authorize @product, :catalog_show?
         @price = @product.current_price
         @prices = @product.prices.active.to_a
+        @refund_policy = refund_policy
       end
 
       def show
@@ -36,6 +37,7 @@ module BetterTogether
 
         authorize @plan, :catalog_show?
         @prices = @plan.prices.active.select(&:recurring?)
+        @refund_policy = refund_policy
       end
 
       private
@@ -47,6 +49,12 @@ module BetterTogether
 
       def catalog_products
         policy_scope(BetterTogether::Billing::Product, policy_scope_class: BetterTogether::Billing::ProductPolicy::CatalogScope)
+      end
+
+      # The refund policy, only once the platform has written it and set it active; a draft is never shown.
+      def refund_policy
+        gate = RefundRequests::PolicyGate.new(platform: Current.platform, signer: current_user&.person)
+        gate.agreement if gate.required?
       end
 
       def skip_authorization_and_not_found

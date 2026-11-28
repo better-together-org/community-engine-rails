@@ -1004,6 +1004,9 @@ fr:
         back: Tous les forfaits
         buy: Acheter
         choose_price: Choisissez un prix
+        compare_caption: Forfaits côte à côte
+        compare_heading: Comparer les forfaits
+        compare_price: Prix
         details: Ce que vous obtenez
         free: Gratuit
         get_free: Obtenir gratuitement
@@ -1018,6 +1021,7 @@ fr:
         products_heading: Aussi disponible
         subscribe: S’abonner
         title: Forfaits
+        until_cancelled: Il se renouvelle à chaque période jusqu’à votre annulation.
       checkout:
         accept: J’ai lu et j’accepte %{title}
         add_on_line: Complément
@@ -2442,6 +2446,8 @@ fr:
         cancel_confirm: Annuler cet abonnement à la fin de la période payée ?
         cancelled: Votre abonnement prendra fin à la fin de la période payée.
         cannot_resume: Cet abonnement ne peut pas être repris.
+        ends_on: Se termine le %{date}
+        field_continues: Se poursuit
         field_grace: Délai supplémentaire jusqu’au
         field_method: Payé par
         field_period: Période
@@ -2529,6 +2535,7 @@ fr:
         state_past_due: En retard
         state_unpaid: Expiré
         terms_accepted: Merci. Votre facture de renouvellement est prête.
+        until_cancelled: Jusqu’à votre annulation
       tables:
         agreement_requirements: Accords exigés pour les achats
         allowances: Allocations et ce qui a été utilisé

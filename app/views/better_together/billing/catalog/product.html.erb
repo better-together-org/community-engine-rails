@@ -15,5 +15,6 @@
     <p id="<%= dom_id(@product, :catalog_lifetime) %>" class="text-body-secondary"><%= billing_product_lifetime(@product) %></p>
     <%= render 'better_together/billing/catalog/product_buy_button', product: @product, price: @price %>
     <%= render 'better_together/billing/catalog/price_options', product: @product, prices: @prices %>
+    <%= render 'better_together/billing/catalog/refund_policy', refund_policy: @refund_policy %>
   </article>
 </div>

@@ -37,6 +37,15 @@ module BetterTogether
     # Cancel and resume are for a subscription that is running; a lapsed or ended one is paid for again instead.
     def billing_subscription_cancelable?(subscription) = subscription.status == 'active' && subscription.ends_at.blank?
 
+    # When a subscription stops: on the date it was set to end, or "until you cancel" for one that just keeps renewing.
+    def billing_subscription_continuation(subscription)
+      if billing_subscription_resumable?(subscription)
+        t('better_together.billing.subscriptions.ends_on', date: billing_time_text(subscription.ends_at, date_only: true))
+      elsif billing_subscription_cancelable?(subscription)
+        t('better_together.billing.subscriptions.until_cancelled')
+      end
+    end
+
     def billing_subscription_resumable?(subscription)
       subscription.status == 'active' && subscription.ends_at.present? && subscription.ends_at > Time.current
     end

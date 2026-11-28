@@ -1002,6 +1002,9 @@ en:
         back: All plans
         buy: Buy
         choose_price: Choose a price
+        compare_caption: Plans side by side
+        compare_heading: Compare plans
+        compare_price: Price
         details: What you get
         free: Free
         get_free: Get it free
@@ -1016,6 +1019,7 @@ en:
         products_heading: Also on offer
         subscribe: Subscribe
         title: Plans
+        until_cancelled: It renews each period until you cancel.
       checkout:
         accept: I have read and accept %{title}
         add_on_line: Add-on
@@ -2380,6 +2384,8 @@ en:
           paid for?
         cancelled: Your subscription will end when the period you paid for ends.
         cannot_resume: That subscription cannot be resumed.
+        ends_on: Ends on %{date}
+        field_continues: Continues
         field_grace: Extra time until
         field_method: Paid by
         field_period: Period
@@ -2463,6 +2469,7 @@ en:
         state_past_due: Past due
         state_unpaid: Lapsed
         terms_accepted: Thank you. Your renewal invoice is ready.
+        until_cancelled: Until you cancel
       tables:
         agreement_requirements: Agreements required for purchases
         allowances: Allowances and what has been used
