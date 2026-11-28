@@ -4,7 +4,7 @@ A payer can move a subscription that Community Engine renews to another of the p
 
 ## Behaviour
 
-- On the subscription page, "Change plan" lists the platform's other active, listed, paid plans on the same schedule (interval, interval count) and currency.
+- On the subscription page, "Change plan" lists the platform's other active, listed, paid plans on the same schedule (interval, interval count) and currency, and the other intervals (for example yearly instead of monthly) of the plan the subscriber is already on.
 - The payer picks **from my next period** or **now**.
 
 ### From the next period
@@ -12,6 +12,12 @@ A payer can move a subscription that Community Engine renews to another of the p
 - `pending_plan` is saved on the subscription term. Nothing else changes: the current period, price and access stay as they are, and the choice can be taken back.
 - When the next period is made (`Subscriptions::GenerateRenewal`), `Subscriptions::ChangePlan.apply` makes the chosen plan the term's plan at its price, moves the entitlement to it and re-syncs what it includes. The next invoice is for the new plan. Purchase agreements the new plan needs are asked for the usual way (the period waits as `needs_agreement`).
 - No money moves when the request is made.
+
+#### Changing the interval of the current plan
+
+A subscriber can move to another interval of the plan they are on (monthly to yearly, or the other way) from the next period only, never now, and in the same currency. The current period is paid for and runs to its end; the next invoice is for the new price, and the periods then count in the new interval from where this one ended (the term's anchor is moved to that date, so the dates of later periods stay right). Another plan's price on a different schedule is still refused: a change of plan keeps the schedule, and a change of interval keeps the plan.
+
+A change that was requested before the chosen price was recorded (it has a plan but no price) moves to the plan's current price when the next period starts or the invoice is paid.
 
 ### Now, prorated
 
@@ -29,4 +35,4 @@ A move is refused while what the holder uses of a quota (storage, AI tokens) is 
 
 ## Not covered
 
-Moves between schedules (monthly to yearly), and subscriptions renewed by a payment vendor.
+Moving to another plan on a different schedule, changing the interval now (rather than from the next period), and subscriptions renewed by a payment vendor.
