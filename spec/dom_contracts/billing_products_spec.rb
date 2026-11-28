@@ -42,6 +42,13 @@ RSpec.describe 'Billing products DOM contract', type: :request do # rubocop:disa
                  dom_id(product, :grants), 'billing-grant-storage-form')
     end
 
+    it 'exposes the processor and sync status card' do
+      get "/#{locale}/billing/products/#{product.id}"
+
+      expect_ids(dom_id(product, :processor_card), dom_id(product, :processor_details), dom_id(product, :processor),
+                 dom_id(product, :processor_product_id), dom_id(product, :sync_status), dom_id(product, :sync_status_badge))
+    end
+
     it 'exposes the price form' do
       get "/#{locale}/billing/products/#{product.id}/prices/new"
 

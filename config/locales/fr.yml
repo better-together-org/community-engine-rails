@@ -1042,6 +1042,8 @@ fr:
           title: Adresse de facturation
         already_accepted: Vous avez déjà accepté la version actuelle.
         continue: Continuer
+        continue_hint: Choisissez comment payer, puis appuyez sur Continuer. Votre
+          adresse et les accords viennent ensuite.
         error_accept_all: Acceptez chaque entente pour continuer.
         error_address_incomplete: L’adresse de facturation doit avoir un pays et une
           province ou un État choisis dans les listes.
@@ -2166,6 +2168,9 @@ fr:
         requirements_hint: Laissez tout décoché pour le vendre seul. L'acheteur doit
           avoir l'un des forfaits cochés, déjà ou dans la même commande.
         requirements_legend: Vendu avec un forfait
+        sync_requested: La synchronisation avec le processeur de paiement a été demandée.
+        sync_unsupported: Ce processeur de paiement ne permet pas de synchroniser
+          les produits.
         table_caption: Produits vendus par cette plateforme
         tax_standard: Standard
         'true': Oui

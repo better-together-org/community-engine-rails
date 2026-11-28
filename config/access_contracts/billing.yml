@@ -3696,6 +3696,67 @@ resources:
           - record_owner
           - blocked_user
           outcome: na
+      sync:
+        states:
+        - public
+        - hidden
+        - draft
+        - members_only
+        - other_platform
+        rows:
+        - states:
+          - public
+          - hidden
+          - draft
+          - members_only
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          outcome: deny
+          reason: 'Not offered to this person: unlisted, retired or limited to qualifying members.'
+          rule: default_deny
+        - states:
+          - public
+          - hidden
+          - draft
+          - members_only
+          personas:
+          - platform_manager
+          - platform_steward
+          outcome: allow
+          rule: platform_operate
+          reason: Managers and stewards operate the product of their own platform.
+        - states:
+          - public
+          - hidden
+          - draft
+          - members_only
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - other_platform
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: Records of another platform are out of reach; tenant isolation.
+          rule: default_deny
+        - states:
+          - other_platform
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
   billing_price:
     model: BetterTogether::Billing::Price
     policy: BetterTogether::Billing::PricePolicy

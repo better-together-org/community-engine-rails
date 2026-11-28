@@ -72,6 +72,17 @@ RSpec.describe 'Documentation screenshots for products and prices', # rubocop:di
     end
   end
 
+  it 'captures the processor and sync status of a product' do
+    card = "##{ActionView::RecordIdentifier.dom_id(product, :processor_card)}"
+    capture('billing_product_processor', role: 'platform_manager', title: 'Processor and sync', journey: 'As a steward I see which processor holds a product and whether it is in step.',
+                                         callouts: [['processor', card, 'The processor, its product id and the sync status']]) do
+      capybara_login_as_platform_manager
+      visit "/#{I18n.default_locale}/billing/products/#{product.id}"
+      expect(page).to have_css(card)
+      scroll_to(card)
+    end
+  end
+
   it 'captures the product form with its lifetime' do
     capture('billing_product_form', role: 'platform_manager', title: 'Product form', journey: 'As a steward I say how long what a product gives lasts.',
                                     callouts: [['lifetime', '#billing-product-lifetime', 'Until used, or for a set time after it is paid']]) do

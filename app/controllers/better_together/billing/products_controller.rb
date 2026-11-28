@@ -8,7 +8,7 @@ module BetterTogether
     class ProductsController < ApplicationController
       include OwnerScoped
 
-      before_action :set_product, only: %i[show edit update]
+      before_action :set_product, only: %i[show edit update sync]
       after_action :verify_authorized
 
       def index
@@ -47,6 +47,18 @@ module BetterTogether
           redirect_to billing_product_path(@product, locale: I18n.locale), notice: t('better_together.billing.products.updated')
         else
           render :edit, status: :unprocessable_content
+        end
+      end
+
+      def sync
+        authorize @product
+
+        if @product.sync_supported?
+          @product.restart_sync!
+          BetterTogether::Billing::SyncProductJob.perform_later(@product.id)
+          redirect_to billing_product_path(@product, locale: I18n.locale), notice: t('better_together.billing.products.sync_requested')
+        else
+          redirect_to billing_product_path(@product, locale: I18n.locale), alert: t('better_together.billing.products.sync_unsupported')
         end
       end
 

@@ -1,0 +1,13 @@
+---
+title: Processor and sync
+audience:
+- platform_organizer
+journey_step: As a steward I see which processor holds a product and whether it is
+  in step.
+callouts:
+- :id: processor
+  :title: The processor, its product id and the sync status
+  :description: The processor, its product id and the sync status
+accessibility_notes: Every field has a label; each section is labelled by its heading.
+slug: billing_product_processor
+device: desktop

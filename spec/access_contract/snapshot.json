@@ -4378,6 +4378,71 @@
           "public": "deny"
         }
       },
+      "sync": {
+        "anonymous": {
+          "draft": "deny",
+          "hidden": "deny",
+          "members_only": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "blocked_user": {
+          "draft": "na",
+          "hidden": "na",
+          "members_only": "na",
+          "other_platform": "na",
+          "public": "na"
+        },
+        "community_contributor": {
+          "draft": "deny",
+          "hidden": "deny",
+          "members_only": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "community_member": {
+          "draft": "deny",
+          "hidden": "deny",
+          "members_only": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "community_organizer": {
+          "draft": "deny",
+          "hidden": "deny",
+          "members_only": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "platform_manager": {
+          "draft": "allow",
+          "hidden": "allow",
+          "members_only": "allow",
+          "other_platform": "deny",
+          "public": "allow"
+        },
+        "platform_steward": {
+          "draft": "allow",
+          "hidden": "allow",
+          "members_only": "allow",
+          "other_platform": "deny",
+          "public": "allow"
+        },
+        "record_owner": {
+          "draft": "na",
+          "hidden": "na",
+          "members_only": "na",
+          "other_platform": "na",
+          "public": "na"
+        },
+        "signed_in_non_member": {
+          "draft": "deny",
+          "hidden": "deny",
+          "members_only": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        }
+      },
       "update": {
         "anonymous": {
           "draft": "deny",

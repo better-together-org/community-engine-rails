@@ -64,6 +64,7 @@ RSpec.describe 'Billing product checkout with an extra', :js, :no_auth, :skip_ho
     expect(page).to have_css('#billing-checkout-summary', text: '$15.00', wait: 10)
     expect(page).to be_axe_clean.within('main').according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa).skipping('region')
 
+    expect(page).to have_css('#billing-checkout-continue-hint', text: 'press Continue')
     find('#billing-checkout-method-cash').click
     click_button 'billing-checkout-continue-btn'
     expect(page).to have_css('#billing-checkout-address-select', visible: :all, wait: 10)

@@ -309,6 +309,7 @@ module AccessContractProbe
         'edit' => %i[edit? subject],
         'update' => %i[update? subject],
         'destroy' => %i[destroy? subject],
+        'sync' => %i[sync? subject],
         'catalog' => %i[catalog? class],
         'catalog_show' => %i[catalog_show? subject],
         'purchase' => %i[purchase? subject]
