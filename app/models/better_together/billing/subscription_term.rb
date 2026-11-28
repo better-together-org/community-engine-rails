@@ -29,6 +29,10 @@ module BetterTogether
 
       attr_readonly :pay_subscription_id, :payment_method
 
+      # The price the pending change will move to. A change requested before prices were recorded has only its plan, so the plan's
+      # current price stands in for it.
+      def pending_target_price = pending_price || pending_plan&.current_price
+
       validates :payment_method, presence: true
       validates :currency, inclusion: { in: Pricing::SUPPORTED_CURRENCY_CODES }
       validates :unit_amount_cents, numericality: { only_integer: true, greater_than_or_equal_to: 0 }

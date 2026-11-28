@@ -43,9 +43,10 @@ module BetterTogether
 
         # The invoice for a move now was paid: the plan changes.
         def self.paid(term:, order:)
-          return term unless term.pending_plan_order_id == order.id && term.pending_price
+          price = term.pending_target_price
+          return term unless term.pending_plan_order_id == order.id && price
 
-          term.with_lock { switch(term, term.pending_price) }
+          term.with_lock { switch(term, price) }
           Entitlements::Sync.subscription(term)
           term
         end
@@ -67,7 +68,7 @@ module BetterTogether
 
         # Called when the next period is about to start: makes the chosen plan the subscription's plan.
         def self.apply(term)
-          price = term.pending_price
+          price = term.pending_target_price
           return term unless price
 
           term.with_lock { switch(term, price, next_sequence: (term.periods.last&.sequence || -1) + 1) }
