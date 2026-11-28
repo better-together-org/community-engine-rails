@@ -17,7 +17,7 @@ module BetterTogether
       private
 
       def regenerate(order, locale)
-        Order.transaction do
+        ActiveRecord::Base.transaction do
           order.update!(document_locale: locale.to_s)
           kinds_of(order).each { |kind| Orders::GenerateDocument.call(order, kind:, locale:) }
         end
