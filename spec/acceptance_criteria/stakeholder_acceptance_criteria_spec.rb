@@ -21,6 +21,9 @@
 #   rspec spec/acceptance_criteria/stakeholder_acceptance_criteria_spec.rb --tag stakeholder_members
 #   rspec spec/acceptance_criteria/stakeholder_acceptance_criteria_spec.rb -fd  # Full details
 
+# These are unimplemented stubs: examples are intentionally empty and repeat until built,
+# and the top-level describe names a feature set rather than a class.
+# rubocop:disable RSpec/DescribeClass, RSpec/RepeatedExample, Naming/VariableNumber
 require 'rails_helper'
 
 RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :acceptance_criteria do
@@ -41,12 +44,13 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
     describe 'AC1: Event Discovery Works for Real Members in Real Geography', :ac_members_1 do
       describe 'Proximity Search Model' do
         context 'Model: Space (proximity storage)' do
-          pending 'Space has geometry column for PostGIS proximity queries (currently has float only)' do
+          it 'Space has geometry column for PostGIS proximity queries (currently has float only)',
+             skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             space = create(:space, latitude: 48.9517, longitude: -57.9474)
             expect(space.columns.find { |c| c.name == 'geometry' }).to be_present
           end
 
-          pending 'Space#within_radius(lat, lng, km) returns events within distance' do
+          it 'Space#within_radius(lat, lng, km) returns events within distance', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             cornbrook = create(:space, latitude: 48.9517, longitude: -57.9474, identifier: 'cornbrook')
             foleys = create(:space, latitude: 48.6667, longitude: -57.5, identifier: 'foleys')
 
@@ -58,7 +62,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(nearby).to include(foleys)
           end
 
-          pending 'Space.near(lat, lng) returns closest spaces first (ordered by distance)' do
+          it 'Space.near(lat, lng) returns closest spaces first (ordered by distance)',
+             skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             create(:space, latitude: 48.9517, longitude: -57.9474, identifier: 'cornbrook')
             create(:space, latitude: 48.6667, longitude: -57.5, identifier: 'foleys')
             create(:space, latitude: 48.9539, longitude: -54.5839, identifier: 'gander')
@@ -71,14 +76,14 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
         end
 
         context 'Model: Event (proximity to member)' do
-          pending 'Event is associated with Space via Geospatial::One concern' do
+          it 'Event is associated with Space via Geospatial::One concern', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             event = create(:event)
             expect(event).to respond_to(:space)
             expect(event).to respond_to(:latitude)
             expect(event).to respond_to(:longitude)
           end
 
-          pending 'Event#to_leaflet_point returns coordinates for map rendering' do
+          it 'Event#to_leaflet_point returns coordinates for map rendering', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             space = create(:space, latitude: 48.9517, longitude: -57.9474, elevation: 10.0)
             event = create(:event)
             event.space = space
@@ -93,7 +98,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
         end
 
         context 'Service: EventDiscoveryService' do
-          pending 'EventDiscoveryService.find_nearby(lat, lng, distance_km) returns events in order' do
+          it 'EventDiscoveryService.find_nearby(lat, lng, distance_km) returns events in order',
+             skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             # Create events at different locations
             cornbrook_event = create(:event, name: 'Cornbrook Meeting')
             cornbrook_space = create(:space, latitude: 48.9517, longitude: -57.9474)
@@ -115,7 +121,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(nearby.first).to eq(cornbrook_event) # Closest first
           end
 
-          pending 'EventDiscoveryService handles pagination (limit, offset)' do
+          it 'EventDiscoveryService handles pagination (limit, offset)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             5.times do |i|
               event = create(:event, name: "Event #{i}")
               space = create(:space, latitude: 48.9517 + (i * 0.01), longitude: -57.9474)
@@ -135,7 +141,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(first_page.map(&:id)).not_to include(*second_page.map(&:id))
           end
 
-          pending 'EventDiscoveryService includes travel time estimate' do
+          it 'EventDiscoveryService includes travel time estimate', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             event = create(:event)
             space = create(:space, latitude: 48.9517, longitude: -57.9474)
             event.space = space
@@ -153,7 +159,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
       describe 'Event Filtering' do
         context 'Model: EventFilterService' do
-          pending 'Filter by distance (radius)' do
+          it 'Filter by distance (radius)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             # Create service with filter parameters
             events = [create(:event), create(:event)]
             events.each_with_index do |event, i|
@@ -171,7 +177,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(filtered.first).to eq(events.first)
           end
 
-          pending 'Filter by accessibility (wheelchair, ASL, quiet space, etc.)' do
+          it 'Filter by accessibility (wheelchair, ASL, quiet space, etc.)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             wheelchair_event = create(:event, name: 'Wheelchair Accessible')
             wheelchair_event.accessibility_metadata = { wheelchair_accessible: true }
             wheelchair_event.save!
@@ -189,7 +195,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(filtered).not_to include(non_accessible)
           end
 
-          pending 'Filter by date range' do
+          it 'Filter by date range', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             past_event = create(:event, starts_at: 1.week.ago)
             upcoming_event = create(:event, starts_at: 1.week.from_now)
 
@@ -202,7 +208,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(filtered).not_to include(past_event)
           end
 
-          pending 'Filter by language (i18n)' do
+          it 'Filter by language (i18n)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             english_event = create(:event, name_en: 'English Event', name_es: nil)
             bilingual_event = create(:event, name_en: 'Bilingual', name_es: 'Bilingüe')
 
@@ -219,7 +225,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
       describe 'Request/API: Events Controller' do
         context 'Request: GET /api/v1/events (with proximity filter)', :as_user do
-          pending 'Returns events within radius with distance info' do
+          it 'Returns events within radius with distance info', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             get better_together.api_v1_events_path(
               locale:,
               filter: {
@@ -236,7 +242,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(json['data'].first['attributes']).to have_key('distance_km')
           end
 
-          pending 'Includes accessibility metadata in response' do
+          it 'Includes accessibility metadata in response', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             event = create(:event)
             event.update!(accessibility_metadata: { wheelchair_accessible: true, asl_available: false })
 
@@ -249,7 +255,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
         end
 
         context 'Request: GET /events (HTML proximity discovery)', :as_user do
-          pending 'Proximity search form shows on events index' do
+          it 'Proximity search form shows on events index', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             get better_together.events_path(locale:)
 
             expect(response).to have_http_status(:ok)
@@ -259,14 +265,14 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
             expect(response.body).to include('radius')
           end
 
-          pending 'Geolocation button uses browser location' do
+          it 'Geolocation button uses browser location', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             get better_together.events_path(locale:)
 
             expect(response.body).to include('Use my location')
             expect(response.body).to include('geolocation')
           end
 
-          pending 'Search results show distance and travel time' do
+          it 'Search results show distance and travel time', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
             event = create(:event, name: 'Test Event')
             space = create(:space, latitude: 48.9517, longitude: -57.9474)
             event.space = space
@@ -285,7 +291,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       describe 'Feature: Member discovers event via proximity' do
-        pending 'Newcomer opens events page, searches near their address, finds nearby events' do
+        it 'Newcomer opens events page, searches near their address, finds nearby events',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           # This would be a Capybara feature test
           # visit events_path
           # click 'Use my location'
@@ -293,7 +300,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           skip 'Feature test requires browser automation; see feature specs'
         end
 
-        pending 'Member filters events by accessibility; sees only accessible events' do
+        it 'Member filters events by accessibility; sees only accessible events', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test requires browser automation; see feature specs'
         end
       end
@@ -305,7 +312,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
     describe 'AC2: Event Information Is Accurate & Trustworthy', :ac_members_2 do
       context 'Model: Event (location & time accuracy)' do
-        pending 'Event#location returns current location (not replaced if changed)' do
+        it 'Event#location returns current location (not replaced if changed)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           location1 = create(:address, line1: '123 Old St')
           location2 = create(:address, line1: '456 New St')
@@ -321,7 +328,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(event.reload.location.line1).to eq('456 New St')
         end
 
-        pending 'Event#location_changed? detects location changes' do
+        it 'Event#location_changed? detects location changes', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           location1 = create(:address, line1: '123 Old St')
           event.location = location1
@@ -334,7 +341,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(event.location_changed?).to be true
         end
 
-        pending 'Event#starts_at matches actual event time (not drifting)' do
+        it 'Event#starts_at matches actual event time (not drifting)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           time = 1.day.from_now
           event = create(:event, starts_at: time)
 
@@ -343,7 +350,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Model: LocationChangeHistory (audit trail)' do
-        pending 'LocationChangeHistory logs all location changes' do
+        it 'LocationChangeHistory logs all location changes', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           location1 = create(:address, line1: '123 Old St')
           event.location = location1
@@ -357,7 +364,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(histories.count).to be >= 1
         end
 
-        pending 'LocationChangeHistory shows old location, new location, changed_by, changed_at' do
+        it 'LocationChangeHistory shows old location, new location, changed_by, changed_at',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, creator: person)
           location1 = create(:address, line1: '123 Old St')
           location2 = create(:address, line1: '456 New St')
@@ -377,7 +385,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Service: LocationChangeNotificationService' do
-        pending 'Notification is sent to all RSVPs when location changes' do
+        it 'Notification is sent to all RSVPs when location changes', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           attendee = create(:person)
           create(:event_attendance, event:, person: attendee, status: 'confirmed')
@@ -398,7 +406,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(notification.message).to include('location')
         end
 
-        pending 'Notification includes old location, new location, and new accessibility info' do
+        it 'Notification includes old location, new location, and new accessibility info',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           attendee = create(:person)
           create(:event_attendance, event:, person: attendee, status: 'confirmed')
@@ -420,7 +429,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(notification.message).to include('wheelchair')
         end
 
-        pending 'Notification is sent within 1 hour of location change' do
+        it 'Notification is sent within 1 hour of location change', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           attendee = create(:person)
           create(:event_attendance, event:, person: attendee, status: 'confirmed')
@@ -443,7 +452,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Model: AccessibilityVerification' do
-        pending 'AccessibilityVerification stores venue accessibility audit results' do
+        it 'AccessibilityVerification stores venue accessibility audit results', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           address = create(:address)
           verification = BetterTogether::AccessibilityVerification.create!(
             location: address,
@@ -459,7 +468,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(verification.wheelchair_accessible).to be true
         end
 
-        pending 'Address#accessibility_verified? returns true only if recent verification exists' do
+        it 'Address#accessibility_verified? returns true only if recent verification exists',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           address = create(:address)
           expect(address.accessibility_verified?).to be false
 
@@ -479,7 +489,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Request: Accuracy Audit & Reporting' do
-        pending 'Monthly accuracy audit samples X events and verifies location/time' do
+        it 'Monthly accuracy audit samples X events and verifies location/time', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           # This would be an automated job or admin endpoint
           # Sample 50 random events
           # Verify address exists
@@ -488,7 +498,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           skip 'Automated audit job; test via job specs'
         end
 
-        pending 'Monthly report shows accuracy % by community' do
+        it 'Monthly report shows accuracy % by community', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Admin report endpoint; test via request specs'
         end
       end
@@ -500,7 +510,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
     describe 'AC3: Accessibility Info Prevents Disappointment & Exclusion', :ac_members_3 do
       context 'Model: AccessibilityMetadata (event-level)' do
-        pending 'Event#accessibility_metadata stores all accessibility claims' do
+        it 'Event#accessibility_metadata stores all accessibility claims', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           event.accessibility_metadata = {
             wheelchair_accessible: true,
@@ -516,7 +526,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(event.reload.accessibility_metadata['asl_available']).to be false
         end
 
-        pending 'Event#accessibility_claims_verified? returns false unless all claims verified' do
+        it 'Event#accessibility_claims_verified? returns false unless all claims verified',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           event.accessibility_metadata = {
             wheelchair_accessible: true,
@@ -540,7 +551,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Service: AccessibilityMetadataService' do
-        pending 'AccessibilityMetadataService.verify_claims(event) marks unverified claims' do
+        it 'AccessibilityMetadataService.verify_claims(event) marks unverified claims',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           event.accessibility_metadata = {
             wheelchair_accessible: true,
@@ -553,7 +565,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(result[:unverified]).to include('wheelchair_accessible', 'asl_available')
         end
 
-        pending 'Service highlights which claims need on-site verification' do
+        it 'Service highlights which claims need on-site verification', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           event.accessibility_metadata = {
             wheelchair_accessible: true,
@@ -569,7 +581,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Model: AccessibilityReview (organizer self-report vs verified)' do
-        pending 'AccessibilityReview tracks source of claim (organizer-reported or verified)' do
+        it 'AccessibilityReview tracks source of claim (organizer-reported or verified)',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           address = create(:address)
           event.location = address
@@ -588,7 +601,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(review.verification_badge).to be_nil
         end
 
-        pending 'AccessibilityReview shows "verified" badge if audit confirms claim' do
+        it 'AccessibilityReview shows "verified" badge if audit confirms claim', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           address = create(:address)
           event.location = address
@@ -614,7 +627,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Request: Event#show includes accessibility info' do
-        pending 'Event detail page shows full accessibility metadata' do
+        it 'Event detail page shows full accessibility metadata', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           event.accessibility_metadata = {
             wheelchair_accessible: true,
@@ -631,7 +644,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(response.body).to include('Quiet Space')
         end
 
-        pending 'Shows "verified" badge only for verified claims' do
+        it 'Shows "verified" badge only for verified claims', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           address = create(:address)
           event.location = address
@@ -654,11 +667,12 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       describe 'Feature: Member with disability checks accessibility before attending' do
-        pending 'Wheelchair user views event; sees accessibility info; finds venue is accessible' do
+        it 'Wheelchair user views event; sees accessibility info; finds venue is accessible',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test; see feature specs'
         end
 
-        pending 'Deaf person checks for ASL availability; books interpreter if needed' do
+        it 'Deaf person checks for ASL availability; books interpreter if needed', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test; see feature specs'
         end
       end
@@ -670,7 +684,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
     describe 'AC4: Time Zone Clarity Prevents Schedule Confusion', :ac_members_4 do
       context 'Model: Event (timezone handling)' do
-        pending 'Event#starts_at_in_timezone(tz) converts to member timezone' do
+        it 'Event#starts_at_in_timezone(tz) converts to member timezone', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, starts_at: Time.zone.parse('2026-06-15 19:00:00'))
 
           # NL is -3:30 (NDT, daylight time)
@@ -682,7 +696,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(eastern_time.hour).to be < nl_time.hour # Eastern is 1 hour behind NL
         end
 
-        pending 'Event shows timezone clearly in all displays' do
+        it 'Event shows timezone clearly in all displays', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, starts_at: Time.zone.parse('2026-06-15 19:00:00'))
           event.timezone = 'America/St_Johns'
           event.save!
@@ -692,19 +706,19 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Service: TimezoneService' do
-        pending 'TimezoneService.preferred_timezone(user) returns user\'s timezone' do
+        it 'TimezoneService.preferred_timezone(user) returns user\'s timezone', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           user.update!(timezone: 'America/St_Johns')
 
           tz = BetterTogether::TimezoneService.preferred_timezone(user)
           expect(tz).to eq('America/St_Johns')
         end
 
-        pending 'Service handles NL timezone special case (30-min offset)' do
+        it 'Service handles NL timezone special case (30-min offset)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           tz = BetterTogether::TimezoneService.timezone_offset('America/St_Johns')
           expect(tz).to include('-03:30') # NDT (or -02:30 in NST)
         end
 
-        pending 'Service converts event time to member timezone' do
+        it 'Service converts event time to member timezone', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, starts_at: Time.utc(2026, 6, 15, 23, 0, 0))
           event.timezone = 'UTC'
           event.save!
@@ -716,7 +730,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Model: CalendarExport (ICS with timezone)' do
-        pending 'Event#to_ics includes TZID (timezone ID) in DTSTART' do
+        it 'Event#to_ics includes TZID (timezone ID) in DTSTART', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, starts_at: Time.zone.parse('2026-06-15 19:00:00'))
           event.timezone = 'America/St_Johns'
           event.save!
@@ -725,7 +739,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(ics).to include('TZID=America/St_Johns')
         end
 
-        pending 'ICS export includes VTIMEZONE component for Newfoundland' do
+        it 'ICS export includes VTIMEZONE component for Newfoundland', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           event.timezone = 'America/St_Johns'
           event.save!
@@ -735,17 +749,17 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(ics).to include('America/St_Johns')
         end
 
-        pending 'Calendar import to Google Calendar shows correct time' do
+        it 'Calendar import to Google Calendar shows correct time', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Integration test; requires calendar provider'
         end
 
-        pending 'Calendar import to Apple Calendar shows correct time' do
+        it 'Calendar import to Apple Calendar shows correct time', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Integration test; requires calendar provider'
         end
       end
 
       context 'Request: Events API includes timezone' do
-        pending 'Event resource shows starts_at in UTC and in event timezone' do
+        it 'Event resource shows starts_at in UTC and in event timezone', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, starts_at: Time.utc(2026, 6, 15, 23, 0, 0))
           event.timezone = 'America/St_Johns'
           event.save!
@@ -760,7 +774,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Request: Event#show displays timezone prominently' do
-        pending 'Event detail page shows timezone' do
+        it 'Event detail page shows timezone', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, starts_at: 1.day.from_now)
           event.timezone = 'America/St_Johns'
           event.save!
@@ -771,7 +785,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(response.body).to include('NDT') # Newfoundland Daylight Time (in June)
         end
 
-        pending 'Shows time in member\'s timezone if they are logged in' do
+        it 'Shows time in member\'s timezone if they are logged in', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           user.update!(timezone: 'America/New_York')
           sign_in user
 
@@ -788,15 +802,15 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       describe 'Feature: Member in different timezone understands when event happens' do
-        pending 'User in Eastern timezone sees event converted to their time' do
+        it 'User in Eastern timezone sees event converted to their time', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'User adds event to calendar; time appears correctly in their timezone' do
+        it 'User adds event to calendar; time appears correctly in their timezone', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test with calendar integration'
         end
 
-        pending 'No member reports "I missed the event because of timezone confusion"' do
+        it 'No member reports "I missed the event because of timezone confusion"', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Incident tracking; measure post-launch'
         end
       end
@@ -808,7 +822,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
     describe 'AC5: Private Attendance Tracking Doesn\'t Feel Surveilled', :ac_members_5 do
       context 'Model: EventAttendance (privacy controls)' do
-        pending 'EventAttendance has visibility setting (private/visible)' do
+        it 'EventAttendance has visibility setting (private/visible)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           attendance = BetterTogether::EventAttendance.create!(
             event:,
@@ -819,7 +833,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(attendance.visibility).to eq('private')
         end
 
-        pending 'EventAttendance.private returns only member-visible attendances' do
+        it 'EventAttendance.private returns only member-visible attendances', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           public_attendance = create(:event_attendance, event:, visibility: 'public')
           private_attendance = create(:event_attendance, event:, visibility: 'private')
@@ -829,7 +843,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(private_list).not_to include(public_attendance)
         end
 
-        pending 'Default visibility is private (opt-in to share)' do
+        it 'Default visibility is private (opt-in to share)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           attendance = BetterTogether::EventAttendance.create!(event:, person:)
 
@@ -838,7 +852,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Service: AttendancePrivacyService' do
-        pending 'Service can show organizer full attendance list (for planning)' do
+        it 'Service can show organizer full attendance list (for planning)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, creator: person)
           attendee1 = create(:person)
           attendee2 = create(:person)
@@ -850,7 +864,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(list.count).to eq(2) # Organizer sees all
         end
 
-        pending 'Service can show non-organizers only public attendances' do
+        it 'Service can show non-organizers only public attendances', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           person
           guest = create(:person)
@@ -866,7 +880,8 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(list.first.person_id).to eq(attendee2.id)
         end
 
-        pending 'Service prevents data mining (attendance list not exposable via API without permission)' do
+        it 'Service prevents data mining (attendance list not exposable via API without permission)',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           create(:event_attendance, event:, person: create(:person))
 
@@ -881,7 +896,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Request: Event#attendees endpoint privacy' do
-        pending 'Organizer can view full attendance list' do
+        it 'Organizer can view full attendance list', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, creator: person)
           attendee = create(:person)
           create(:event_attendance, event:, person: attendee)
@@ -894,7 +909,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(json['data'].count).to eq(1)
         end
 
-        pending 'Non-organizer guest can see only public attendees' do
+        it 'Non-organizer guest can see only public attendees', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           public_attendee = create(:person)
           private_attendee = create(:person)
@@ -911,7 +926,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(json['data'].count).to eq(1)
         end
 
-        pending 'Logged-out user sees attendance count, not individual names' do
+        it 'Logged-out user sees attendance count, not individual names', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           5.times { create(:event_attendance, event:) }
 
@@ -925,30 +940,30 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Request: RSVP data not used for marketing/algorithms' do
-        pending 'RSVP data is not exported to third-party marketing tools' do
+        it 'RSVP data is not exported to third-party marketing tools', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Audit trail; verify no integrations send RSVP data'
         end
 
-        pending 'Recommendation algorithm does not use RSVP history' do
+        it 'Recommendation algorithm does not use RSVP history', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Algorithm audit; verify events not recommended based on attendance'
         end
 
-        pending 'Privacy policy explicitly states: "RSVP data is used for X only"' do
+        it 'Privacy policy explicitly states: "RSVP data is used for X only"', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           # Verify in CE privacy policy
           skip 'Policy audit'
         end
       end
 
       describe 'Feature: Member controls who sees their attendance' do
-        pending 'Member RSVPs with privacy set to "Only organizer can see"' do
+        it 'Member RSVPs with privacy set to "Only organizer can see"', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'Member later changes privacy to "Everyone can see"' do
+        it 'Member later changes privacy to "Everyone can see"', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'Organizer sees member\'s attendance for planning; other members don\'t' do
+        it 'Organizer sees member\'s attendance for planning; other members don\'t', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
       end
@@ -971,7 +986,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
     describe 'AC1: Building/Room Management Is Self-Service', :ac_organizers_1 do
       context 'Model: Infrastructure::Building' do
-        pending 'Building can be created via web form (self-service, not API only)' do
+        it 'Building can be created via web form (self-service, not API only)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           building = BetterTogether::Infrastructure::Building.new(
             community:,
             creator: organizer,
@@ -985,17 +1000,18 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(building.name).to eq('Community House')
         end
 
-        pending 'Building form has clear fields: name, address, floors, rooms, accessibility' do
+        it 'Building form has clear fields: name, address, floors, rooms, accessibility',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Form testing; see feature specs'
         end
 
-        pending 'Building creation takes < 5 minutes for non-technical organizer' do
+        it 'Building creation takes < 5 minutes for non-technical organizer', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'UX testing; measure form completion time'
         end
       end
 
       context 'Model: Infrastructure::Room' do
-        pending 'Room can be created nested within Building' do
+        it 'Room can be created nested within Building', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           building = create(:infrastructure_building, community:, creator: organizer)
 
           expect do
@@ -1010,7 +1026,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           end.to change(BetterTogether::Infrastructure::Room, :count).by(1)
         end
 
-        pending 'Room can be marked unavailable (temporarily or permanently)' do
+        it 'Room can be marked unavailable (temporarily or permanently)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           room = create(:infrastructure_room, community:)
 
           room.update!(available: false, unavailable_reason: 'Renovation')
@@ -1019,7 +1035,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Service: BuildingManagementService' do
-        pending 'Service validates all required fields before save' do
+        it 'Service validates all required fields before save', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           service = BetterTogether::BuildingManagementService.new(
             community:,
             creator: organizer,
@@ -1031,7 +1047,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(service.errors[:address]).to be_present
         end
 
-        pending 'Service handles address geocoding after building creation' do
+        it 'Service handles address geocoding after building creation', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           service = BetterTogether::BuildingManagementService.new(
             community:,
             creator: organizer,
@@ -1050,7 +1066,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Request: Building management form' do
-        pending 'POST /buildings creates building and shows success message' do
+        it 'POST /buildings creates building and shows success message', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           sign_in organizer_user
 
           post better_together.infrastructure_buildings_path(locale:), params: {
@@ -1071,7 +1087,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(BetterTogether::Infrastructure::Building.count).to eq(1)
         end
 
-        pending 'GET /buildings shows all community buildings' do
+        it 'GET /buildings shows all community buildings', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           sign_in organizer_user
           create(:infrastructure_building, community:, creator: organizer)
           create(:infrastructure_building, community:, creator: organizer)
@@ -1083,7 +1099,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(response.body).to have_selector('table tr', count: 3) # header + 2 buildings
         end
 
-        pending 'PUT /buildings/:id updates building' do
+        it 'PUT /buildings/:id updates building', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           sign_in organizer_user
           building = create(:infrastructure_building, community:, creator: organizer)
 
@@ -1097,29 +1113,31 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Feature: Organizer creates building' do
-        pending 'Organizer clicks "Add Building", fills form, hits Save' do
+        it 'Organizer clicks "Add Building", fills form, hits Save', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'System shows "Building created successfully"' do
+        it 'System shows "Building created successfully"', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'Organizer is not asked for technical details (coordinates, zones, etc.)' do
+        it 'Organizer is not asked for technical details (coordinates, zones, etc.)',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'UX review'
         end
       end
 
       describe 'Metrics: Building creation' do
-        pending 'Monthly: number of buildings created by organizer (> 0 means UI works)' do
+        it 'Monthly: number of buildings created by organizer (> 0 means UI works)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Usage analytics'
         end
 
-        pending 'Monthly: support tickets about building creation (target: 0)' do
+        it 'Monthly: support tickets about building creation (target: 0)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Support ticket analysis'
         end
 
-        pending 'Quarterly: organizer feedback ("Can you create buildings?") target: 95% yes' do
+        it 'Quarterly: organizer feedback ("Can you create buildings?") target: 95% yes',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Organizer survey'
         end
       end
@@ -1131,7 +1149,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
 
     describe 'AC2: Event Location Changes Notify Members & Are Transparent', :ac_organizers_2 do
       context 'Model: Event (location change workflow)' do
-        pending 'Event can have location changed without losing other data' do
+        it 'Event can have location changed without losing other data', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, name: 'Test Event')
           location1 = create(:address)
           event.location = location1
@@ -1147,7 +1165,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Service: LocationChangeNotification' do
-        pending 'Notification is sent to all RSVPs within 1 hour of location change' do
+        it 'Notification is sent to all RSVPs within 1 hour of location change', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, creator: organizer)
           attendee = create(:person)
           create(:event_attendance, event:, person: attendee, status: 'confirmed')
@@ -1164,7 +1182,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           end.to change(BetterTogether::Notification, :count).by(1)
         end
 
-        pending 'Notification includes: old location, new location, new address details' do
+        it 'Notification includes: old location, new location, new address details', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           attendee = create(:person)
           create(:event_attendance, event:, person: attendee)
@@ -1185,7 +1203,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Model: LocationChangeHistory (transparency)' do
-        pending 'All location changes are logged (who, what, when)' do
+        it 'All location changes are logged (who, what, when)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event, creator: organizer)
           location1 = create(:address, line1: '123 Old St')
           location2 = create(:address, line1: '456 New St')
@@ -1201,7 +1219,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(histories.last.changed_by_person_id).to eq(organizer.id)
         end
 
-        pending 'Event#location_history shows members all past locations' do
+        it 'Event#location_history shows members all past locations', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           event = create(:event)
           location1 = create(:address, line1: '123 St')
           location2 = create(:address, line1: '456 Ave')
@@ -1218,7 +1236,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       context 'Request: Event edit form (location change)' do
-        pending 'Organizer can edit event; location change is one field' do
+        it 'Organizer can edit event; location change is one field', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           sign_in organizer_user
           event = create(:event, creator: organizer)
           location1 = create(:address)
@@ -1238,7 +1256,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(event.reload.location.id).to eq(location2.id)
         end
 
-        pending 'Form shows current location clearly' do
+        it 'Form shows current location clearly', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           sign_in organizer_user
           event = create(:event, creator: organizer)
           location = create(:address, line1: '123 Current St')
@@ -1251,7 +1269,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
           expect(response.body).to include('Change location')
         end
 
-        pending 'Notification checkbox lets organizer confirm notification will be sent' do
+        it 'Notification checkbox lets organizer confirm notification will be sent', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           sign_in organizer_user
           event = create(:event, creator: organizer)
           location1 = create(:address)
@@ -1266,33 +1284,35 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
       end
 
       describe 'Feature: Organizer changes location; members notified' do
-        pending 'Organizer views event, sees "Change Location" button' do
+        it 'Organizer views event, sees "Change Location" button', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'Organizer selects new location, confirms notification will be sent' do
+        it 'Organizer selects new location, confirms notification will be sent', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'Members receive notification with old and new location' do
+        it 'Members receive notification with old and new location', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
 
-        pending 'Event history page shows location changed when' do
+        it 'Event history page shows location changed when', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Feature test'
         end
       end
 
       describe 'Metrics: Location change notifications' do
-        pending 'Monthly: how many location changes? How many notifications sent?' do
+        it 'Monthly: how many location changes? How many notifications sent?', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Usage analytics'
         end
 
-        pending 'Member survey post-event: "Did you know the location before attending?"' do
+        it 'Member survey post-event: "Did you know the location before attending?"',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Post-event survey'
         end
 
-        pending 'Zero member reports: "I didn\'t know location changed; went to old place"' do
+        it 'Zero member reports: "I didn\'t know location changed; went to old place"',
+           skip: 'v0.12.0 acceptance criterion, not yet implemented' do
           skip 'Incident tracking'
         end
       end
@@ -1303,7 +1323,7 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
     # AC4: Community Place Inventory & Resource Understanding
     # AC5: Cross-Community Coordination (Federation)
 
-    pending 'AC3, AC4, AC5 - Similar structure as above; see full spec for organizers' do
+    it 'AC3, AC4, AC5 - Similar structure as above; see full spec for organizers', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Full spec would have 15-20 more describe blocks following same pattern'
     end
   end
@@ -1316,37 +1336,39 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
   # as above, with describe blocks for each stakeholder and AC#.
 
   describe 'Stakeholder: Members with Accessibility Needs', :stakeholder_accessibility do
-    pending 'AC1-4: Full spec structure as above; ~40-50 specs' do
+    it 'AC1-4: Full spec structure as above; ~40-50 specs', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'See full spec file for complete coverage'
     end
   end
 
   describe 'Stakeholder: Historians & Accountability Stewards', :stakeholder_historians do
-    pending 'AC1-4: Full spec structure as above; ~40-50 specs' do
+    it 'AC1-4: Full spec structure as above; ~40-50 specs', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'See full spec file for complete coverage'
     end
   end
 
   describe 'Stakeholder: Developers & Maintainers', :stakeholder_developers do
-    pending 'AC1-4: Full spec structure; model specs, service specs, integration tests' do
+    it 'AC1-4: Full spec structure; model specs, service specs, integration tests', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'See full spec file for complete coverage'
     end
   end
 
   describe 'Stakeholder: Platform Organizers & Governance', :stakeholder_governance do
-    pending 'AC1-4: Full spec structure; admin endpoints, reporting, audit trails' do
+    it 'AC1-4: Full spec structure; admin endpoints, reporting, audit trails', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'See full spec file for complete coverage'
     end
   end
 
   describe 'Stakeholder: Newcomers & Immigrant Communities', :stakeholder_newcomers do
-    pending 'AC1-4: Full spec structure; i18n, geolocation, accessibility, digital literacy' do
+    it 'AC1-4: Full spec structure; i18n, geolocation, accessibility, digital literacy',
+       skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'See full spec file for complete coverage'
     end
   end
 
   describe 'Stakeholder: Movement Partners & Larger Ecosystem', :stakeholder_movement do
-    pending 'AC1-4: Full spec structure; federation, resources, data sharing, governance' do
+    it 'AC1-4: Full spec structure; federation, resources, data sharing, governance',
+       skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'See full spec file for complete coverage'
     end
   end
@@ -1356,32 +1378,34 @@ RSpec.describe 'Stakeholder Acceptance Criteria: Events & Geography System', :ac
   # =============================================================================
 
   describe 'Cross-Stakeholder Success Metrics', :cross_stakeholder do
-    pending 'No stakeholder is sacrificed for another (trade-offs are mutual)' do
+    it 'No stakeholder is sacrificed for another (trade-offs are mutual)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Quarterly review of trade-offs made'
     end
 
-    pending 'Values alignment improves over time (BTS Four Pre-Action Tests)' do
+    it 'Values alignment improves over time (BTS Four Pre-Action Tests)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Monthly assessment using Four Pre-Action Tests'
     end
 
-    pending 'Movement partners stay and deepen commitment' do
+    it 'Movement partners stay and deepen commitment', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Track partnership engagement and retention'
     end
 
-    pending 'Members feel heard (feedback incorporated into product)' do
+    it 'Members feel heard (feedback incorporated into product)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Survey: "When I give feedback, does the platform improve?"'
     end
 
-    pending 'Community autonomy increases (self-service tasks)' do
+    it 'Community autonomy increases (self-service tasks)', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Track % of organizer requests that can be self-served'
     end
 
-    pending 'Accessibility becomes default, not afterthought' do
+    it 'Accessibility becomes default, not afterthought', skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Audit: % of new features accessible from initial release'
     end
 
-    pending 'Ultimate success: Would stakeholders use this system again? Recommend to others?' do
+    it 'Ultimate success: Would stakeholders use this system again? Recommend to others?',
+       skip: 'v0.12.0 acceptance criterion, not yet implemented' do
       skip 'Annual stakeholder satisfaction survey'
     end
   end
 end
+# rubocop:enable RSpec/DescribeClass, RSpec/RepeatedExample, Naming/VariableNumber
