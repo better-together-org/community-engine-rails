@@ -114,8 +114,8 @@ class MergePlansIntoProducts < ActiveRecord::Migration[7.2] # rubocop:disable Me
   def rewire_item_keys(table, label)
     return unless table_exists?(table) && column_exists?(table, :plan_id)
 
-    execute("UPDATE #{table} SET product_id = plan_id WHERE plan_id IS NOT NULL AND product_id IS NULL")
     remove_check_constraints(table)
+    execute("UPDATE #{table} SET product_id = plan_id WHERE plan_id IS NOT NULL AND product_id IS NULL")
     remove_foreign_key table, name: "fk_bt_billing_#{label}_plan_platform", if_exists: true
     remove_index table, name: "idx_bt_billing_#{label}_plan", if_exists: true
     remove_index table, name: 'idx_bt_billing_entitlements_order_plan', if_exists: true
