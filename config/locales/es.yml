@@ -1010,6 +1010,7 @@ es:
         products_heading: También disponible
         subscribe: Suscribirse
         title: Planes
+        until_cancelled: Se renueva cada periodo hasta que la cancele.
       checkout:
         accept: He leído y acepto %{title}
         add_on_line: Complemento
@@ -2389,6 +2390,8 @@ es:
         cancel_confirm: "¿Cancelar esta suscripción al final del periodo pagado?"
         cancelled: Tu suscripción terminará cuando termine el periodo pagado.
         cannot_resume: Esa suscripción no se puede reanudar.
+        ends_on: Termina el %{date}
+        field_continues: Continúa
         field_grace: Tiempo adicional hasta
         field_method: Pagado con
         field_period: Periodo
@@ -2471,6 +2474,7 @@ es:
         state_past_due: Vencida
         state_unpaid: Caducada
         terms_accepted: Gracias. Tu factura de renovación está lista.
+        until_cancelled: Hasta que la cancele
       tables:
         agreement_requirements: Acuerdos exigidos para las compras
         allowances: Asignaciones y lo que se ha usado

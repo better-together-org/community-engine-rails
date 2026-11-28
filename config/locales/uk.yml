@@ -996,6 +996,7 @@ uk:
         products_heading: Також у продажу
         subscribe: Підписатися
         title: Плани
+        until_cancelled: Поновлюється щоперіоду, доки ви його не скасуєте.
       checkout:
         accept: Я прочитав(ла) і приймаю «%{title}»
         add_on_line: Додаток
@@ -2367,6 +2368,8 @@ uk:
         cancel_confirm: Скасувати цю підписку наприкінці оплаченого періоду?
         cancelled: Вашу підписку буде завершено після закінчення оплаченого періоду.
         cannot_resume: Цю підписку не можна відновити.
+        ends_on: Завершується %{date}
+        field_continues: Триває
         field_grace: Додатковий час до
         field_method: Спосіб оплати
         field_period: Період
@@ -2451,6 +2454,7 @@ uk:
         state_past_due: Прострочена
         state_unpaid: Спливла
         terms_accepted: Дякуємо. Ваш рахунок на продовження готовий.
+        until_cancelled: Доки ви не скасуєте
       tables:
         agreement_requirements: Угоди, потрібні для покупок
         allowances: Ліміти та використане
