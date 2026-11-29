@@ -1,47 +1,46 @@
 {
   "name": "billing_order_documents",
   "device": "desktop",
-  "url": "/en/billing/orders/170e82d9-bf93-49c3-830b-006e0d05bf33",
-  "title": "Order BT-HG1VDAKH | Test Host Community",
+  "url": "/en/billing/orders/a392853a-389c-4e1a-a004-107206a59dcd",
+  "title": "Order BT-Q9YBHEQF | Test Host Community",
   "locale": "en",
-  "role": "platform_manager",
-  "feature_set": "billing_documents",
-  "source_spec": "./spec/docs_screenshots/better_together/billing_order_documents_spec.rb",
+  "feature_set": "billing",
   "flow": "billing_order_documents",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_documents_journeys_spec.rb",
+  "role": "buyer",
   "callouts": [
     {
-      "selector": "#documents_billing_order_170e82d9-bf93-49c3-830b-006e0d05bf33",
+      "selector": "#documents_billing_order_a392853a-389c-4e1a-a004-107206a59dcd",
       "title": "Invoice and receipt",
       "bullets": [
-        "Each stored PDF downloads from its own button."
+        "Download as PDF."
       ],
       "target": {
-        "x": 73.0,
-        "y": 623.0,
+        "x": 65.5,
+        "y": 696.0,
         "width": 1294.0,
         "height": 64.0,
-        "right": 1367.0,
-        "bottom": 687.0,
-        "center_x": 720.0,
-        "center_y": 655.0
+        "right": 1359.5,
+        "bottom": 760.0,
+        "center_x": 712.5,
+        "center_y": 728.0
       },
       "avoid": {
         "x": 0.0,
-        "y": 104.0,
-        "width": 1440.0,
-        "height": 1141.0,
-        "right": 1440.0,
-        "bottom": 1245.0,
-        "center_x": 720.0,
-        "center_y": 674.5
+        "y": 37.0,
+        "width": 1425.0,
+        "height": 1362.0,
+        "right": 1425.0,
+        "bottom": 1399.0,
+        "center_x": 712.5,
+        "center_y": 718.0
       },
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 1265.0,
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
         "width": 380,
-        "height": 132,
-        "score": 212.0
+        "height": 106
       }
     }
   ]
