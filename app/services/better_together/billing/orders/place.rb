@@ -34,6 +34,16 @@ module BetterTogether
           end
         end
 
+        # The buyer already has this subscription, or an order for it still waiting for payment; `existing` is that term or order.
+        class AlreadySubscribed < Refused
+          attr_reader :existing
+
+          def initialize(existing)
+            @existing = existing
+            super('the buyer already has a subscription to that plan')
+          end
+        end
+
         def self.call(...) = new(...).call
 
         # `billing_address:` is the buyer's Address; the order keeps a snapshot of it and, without a `tax_address`, is taxed for its place.
@@ -71,7 +81,10 @@ module BetterTogether
           check_lines!
           raise AgreementsRequired, gate unless gate.satisfied?
 
-          Order.transaction { open_for_payment(record_acceptances(build_order.tap(&:save!))) }
+          Order.transaction do
+            one_subscription_per_plan!
+            open_for_payment(record_acceptances(build_order.tap(&:save!)))
+          end
         rescue ActiveRecord::RecordInvalid => e
           raise Refused, e.record.errors.full_messages.to_sentence
         end
@@ -182,6 +195,27 @@ module BetterTogether
             raise Refused, result.reason unless result.met?
           end
         end
+
+        # A person keeps one subscription per plan. The check runs inside the placing transaction, behind a lock per person and
+        # plan, so two requests sent together cannot both pass it.
+        def one_subscription_per_plan!
+          return if renewal || purpose != 'subscription'
+
+          subscribed_plans.each do |plan|
+            Order.connection.execute("SELECT pg_advisory_xact_lock(#{advisory_key(plan)})")
+            existing = Subscriptions::Existing.call(platform:, person: recipient, plan:)
+            raise AlreadySubscribed, existing if existing
+          end
+        end
+
+        def subscribed_plans
+          purchasables.filter_map { |purchasable| purchasable.product if purchasable.respond_to?(:recurring?) && purchasable.recurring? }
+        end
+
+        # Who the subscription would be for: the person named, else the buyer. Buying one for someone else is not built yet.
+        def recipient = on_behalf_of.is_a?(BetterTogether::Person) ? on_behalf_of : buyer
+
+        def advisory_key(plan) = Zlib.crc32("#{recipient.id}:#{plan.id}")
 
         def check_purchasables!
           problem = LineItemProblem.new(platform:, seller:, renewal:).for(purchasables)

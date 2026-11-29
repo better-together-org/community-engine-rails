@@ -1037,6 +1037,9 @@ es:
           postal_code: Código postal
           title: Dirección de facturación
         already_accepted: Ya aceptó la versión actual.
+        already_ordered: Ya tienes un pedido de %{plan} a la espera de pago. Termínalo
+          o cancélalo antes de volver a pedir.
+        already_subscribed: Ya tienes una suscripción a %{plan}. Aquí está.
         continue: Continuar
         continue_hint: Elija cómo pagar y pulse Continuar. A continuación irán su
           dirección y los acuerdos.

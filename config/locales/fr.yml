@@ -1045,6 +1045,9 @@ fr:
           postal_code: Code postal
           title: Adresse de facturation
         already_accepted: Vous avez déjà accepté la version actuelle.
+        already_ordered: Vous avez déjà une commande de %{plan} en attente de paiement.
+          Terminez-la ou annulez-la avant de commander à nouveau.
+        already_subscribed: Vous avez déjà un abonnement à %{plan}. Le voici.
         continue: Continuer
         continue_hint: Choisissez comment payer, puis appuyez sur Continuer. Votre
           adresse et les accords viennent ensuite.
