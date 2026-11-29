@@ -33,8 +33,9 @@ RSpec.describe 'Billing documents and receipt emails', :js, :no_auth, :skip_host
   it 'makes the documents again in another language', :aggregate_failures do
     capybara_login_as_user
     visit "/fr#{billing_path("orders/#{order.id}").delete_prefix("/#{I18n.default_locale}")}"
-    find("##{ActionView::RecordIdentifier.dom_id(order, :regenerate_documents_submit)}").click
+    click_and_run_jobs("##{ActionView::RecordIdentifier.dom_id(order, :regenerate_documents_submit)}", confirm: false)
     expect(page).to have_css('.alert', wait: 15)
+    expect(order.reload.documents_locale).to eq('fr')
   end
 
   it 'emails the receipt again on request', :aggregate_failures do

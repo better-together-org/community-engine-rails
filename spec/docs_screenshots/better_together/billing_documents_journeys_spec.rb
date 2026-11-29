@@ -23,9 +23,10 @@ RSpec.describe 'Documentation screenshots for billing documents', # rubocop:disa
       BetterTogether::Billing::OfflinePayments::Transition.receive(order.offline_payments.first, by: steward)
       4.times { perform_enqueued_jobs }
     end
-    { 'billing_order_documents' => ["##{ActionView::RecordIdentifier.dom_id(order, :documents)}", 'Invoice and receipt', 'Download as PDF.'],
-      'billing_order_resend_receipt' => ['#billing-order-resend-receipt', 'Email the receipt again',
-                                         'Sent only to the buyer.'] }.each do |name, (target, title, bullet)|
+    { 'billing_journey_order_documents' => ["##{ActionView::RecordIdentifier.dom_id(order, :documents)}", 'Invoice and receipt',
+                                            'Download as PDF.'],
+      'billing_journey_order_resend_receipt' => ['#billing-order-resend-receipt', 'Email the receipt again',
+                                                 'Sent only to the buyer.'] }.each do |name, (target, title, bullet)|
       capture_billing_shot(name, target:, title:, bullet:, metadata: { role: :buyer }) do
         capybara_login_as_user
         visit billing_path("orders/#{order.id}")
