@@ -124,10 +124,11 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
         expect(response.body).to include('billing-checkout-tax-note')
       end
 
-      it 'says why a method that is not switched on is not available' do
+      it 'offers a buyer nothing, and says so, when no way to pay is switched on' do
         get new_checkout_path
 
-        expect(response.body).to include('billing-checkout-method-cash-reason', 'billing-checkout-no-methods')
+        expect(response.body).to include('billing-checkout-no-methods')
+        expect(response.body).not_to include('billing-checkout-method-cash')
       end
 
       it 'shows the agreements to accept once a method is chosen' do
@@ -331,6 +332,66 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
         end.not_to change(BetterTogether::Billing::Order, :count)
         expect(response).to have_http_status(:not_found)
       end
+    end
+  end
+
+  describe 'the ways to pay on offer' do
+    include_context 'with billing notifications'
+
+    # Cash is switched on; store credit is accepted by the plan but not switched on for the platform.
+    let(:two_way_plan) do
+      create(:better_together_billing_price, product: create(:better_together_billing_product, platform: host_platform,
+                                                                                               accepted_payment_methods: %w[cash store_credit]),
+                                             currency: 'USD', amount_cents: 2500)
+    end
+
+    before { enable_cash }
+
+    context 'when a buyer is signed in' do
+      before do
+        sign_in member
+        get better_together.new_billing_checkout_path(locale:, price_id: two_way_plan.id)
+      end
+
+      it 'shows only the ways that can be used now', :aggregate_failures do
+        expect(response.body).to include('billing-checkout-method-cash')
+        expect(response.body).not_to include('billing-checkout-method-store_credit')
+        expect(response.body).not_to include(I18n.t('better_together.billing.checkout.unavailable_not_enabled'))
+      end
+    end
+
+    context 'when a steward is signed in' do
+      before do
+        sign_in steward_user
+        get better_together.new_billing_checkout_path(locale:, price_id: two_way_plan.id)
+      end
+
+      it 'also sees the ways that are not available, with the reason', :aggregate_failures do
+        expect(response.body).to include('billing-checkout-method-cash', 'billing-checkout-method-store_credit-reason')
+        expect_html_content(I18n.t('better_together.billing.checkout.unavailable_not_enabled'))
+      end
+    end
+  end
+
+  describe 'store credit a buyer has none of yet, on a subscription' do
+    let(:recurring_price) do
+      product = create(:better_together_billing_product, platform: host_platform, accepted_payment_methods: %w[cash store_credit])
+      create(:better_together_billing_price, product:, platform: host_platform, kind: 'recurring', interval: 'month', currency: 'USD',
+                                             amount_cents: 1500)
+    end
+
+    before do
+      enable_cash
+      host_platform.billing_processor_settings.create!(processor: 'store_credit', enabled: true, acknowledge: true,
+                                                       purposes: %w[subscription one_time])
+      sign_in member
+      get better_together.new_billing_checkout_path(locale:, price_id: recurring_price.id)
+    end
+
+    it 'is not a way to pay now, but stays a way to renew later', :aggregate_failures do
+      expect(response.body).not_to include('id="billing-checkout-method-store_credit"')
+      option = Nokogiri::HTML(response.body).css('#billing-checkout-renew-with-select option').map { |node| node['value'] }
+      expect(option).to include('store_credit')
     end
   end
 end

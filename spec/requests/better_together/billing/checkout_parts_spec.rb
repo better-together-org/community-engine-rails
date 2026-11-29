@@ -72,10 +72,10 @@ RSpec.describe 'Paying in parts at checkout' do # rubocop:disable RSpec/Describe
       expect_html_content('up to US$15.00')
     end
 
-    it 'lists credit with the reason when the buyer has none, and offers no amounts' do
+    it 'does not offer credit to a buyer who has none, and offers no amounts' do
       get new_path
 
-      expect(response.body).to include('billing-checkout-method-store_credit-reason')
+      expect(response.body).not_to include('billing-checkout-method-store_credit')
       expect(response.body).not_to include('billing-checkout-parts')
     end
 
@@ -143,6 +143,13 @@ RSpec.describe 'Paying in parts at checkout' do # rubocop:disable RSpec/Describe
     end
 
     it 'stores what a subscription renews with, from the ways the platform settles itself' do
+      give_credit(1500)
+      post_checkout(chosen: monthly, purpose: 'subscription', renew_with: 'store_credit')
+
+      expect(BetterTogether::Billing::Order.last.renewal_payment_method).to eq('store_credit')
+    end
+
+    it 'keeps store credit as a renewal way for a buyer who has none yet' do
       post_checkout(chosen: monthly, purpose: 'subscription', renew_with: 'store_credit')
 
       expect(BetterTogether::Billing::Order.last.renewal_payment_method).to eq('store_credit')

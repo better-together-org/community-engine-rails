@@ -108,7 +108,7 @@ included, more storage and features. Tier C: a separate app and database, the pl
 | # | Story | Cov | Today / needs |
 |---|---|---|---|
 | 1.1 | As P2 I compare tiers A, B and C on a public page (price, domain, storage, AI, features). | P | Public `/billing/catalog` with plan detail and a plan catalog content block (D1b, D1c). A plan or product sold at several prices lists each with its own button (MVP1-S1.1). No side by side comparison. |
-| 1.2 | As P2 I start checkout from a tier card without typing a URL. | B | Subscribe and Get it free buttons on each card go to checkout (D1b). Verified on the dev app. |
+| 1.2 | As P2 I start checkout from a tier card without typing a URL. | B | Subscribe and Get it free buttons on each card go to checkout (D1b). Verified on the dev app. Checkout lists only the ways to pay a buyer can use now (set up, allowed for the purchase, store credit only when they hold some); stewards with billing access also see the rest with the reason. |
 | 1.3 | As P2 I sign in or sign up in the middle of checkout and keep my selection. | P | Checkout needs sign in; no return to plan. |
 | 1.4 | As P4 I check out as a member of a community and the new platform's community is my community. | M | Checkout lacks `on_behalf_of`; provisioning must link the existing community as primary (the service currently creates one). |
 | 1.5 | As P2 I choose my subdomain at checkout and see that it is available. | M | Subdomain picker with validation, reserved names and uniqueness. |
