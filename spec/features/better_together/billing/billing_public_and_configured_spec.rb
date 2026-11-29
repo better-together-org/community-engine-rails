@@ -36,6 +36,11 @@ RSpec.describe 'Billing on a public platform and a freshly configured one', :js,
     purchase_agreements_for(host_platform)
   end
 
+  # The test database is not reset between examples, so tax set up here is removed again.
+  def clear_tax_setup
+    [host_platform.billing_tax_registrations, host_platform.billing_tax_rates, host_platform.billing_tax_zones].each(&:destroy_all)
+  end
+
   # Each activation sends the steward back to the billing page, so start from the requirements list every time.
   def activate_every_agreement
     10.times do
@@ -110,6 +115,23 @@ RSpec.describe 'Billing on a public platform and a freshly configured one', :js,
       page.driver.browser.manage.delete_all_cookies
       visit "/#{locale}/billing/catalog"
       expect(page).to have_content('Public plan')
+    end
+  end
+
+  describe 'the readiness checklist and tax' do
+    before { enable_cash_and_agreements }
+
+    after { clear_tax_setup }
+
+    it 'warns about a missing tax registration, links to it, and still says Ready', :aggregate_failures do
+      create(:better_together_billing_tax_rate, platform: host_platform)
+      capybara_login_as_platform_manager
+      visit "/#{locale}/billing/agreement_requirements"
+
+      expect(page).to have_css('#billing-readiness-status', text: 'Ready', wait: 10)
+      expect(page).to have_css('#billing-readiness-tax_registration', text: 'tax registration')
+      click_link 'billing-readiness-tax_registration-link'
+      expect(page).to have_current_path(%r{/billing/tax_registrations}, wait: 10)
     end
   end
 end

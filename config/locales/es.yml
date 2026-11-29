@@ -2207,11 +2207,15 @@ es:
         check_method_enabled: Al menos un método de pago está activado.
         check_processor_installed: Cada método de pago en uso tiene su procesador
           instalado.
+        check_tax_registration: Un registro fiscal indica quién cobra el impuesto.
         check_worker: Un proceso en segundo plano atiende los trabajos de facturación.
         detail_backlog: Hay trabajos de facturación esperando y nadie los atiende.
           Compruebe que el proceso esté en marcha.
         detail_no_agreement: Todavía no se exige ningún acuerdo para este tipo de
           compra.
+        detail_no_tax_registration: Hay tasas de impuesto configuradas pero no existe
+          ningún registro fiscal, así que los pedidos no mostrarán impuesto. Añada
+          el registro o elimine las tasas si no cobra impuestos.
         detail_no_worker: Ningún proceso en segundo plano atiende la cola de facturación.
           Un pedido pagado no iniciará su suscripción hasta que haya uno.
         detail_not_in_force: Un acuerdo sigue siendo un borrador o está retirado.
@@ -2227,6 +2231,7 @@ es:
         ready: Listo
         title: "¿Listo para vender?"
         todo: 'Pendiente:'
+        warning: 'Conviene revisar:'
       refund_requests:
         accept_policy: Lea y acepte la política de reembolsos antes de enviar su solicitud.
         all: Todas
