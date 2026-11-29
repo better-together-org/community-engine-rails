@@ -1042,6 +1042,9 @@ en:
           postal_code: Postal code
           title: Billing address
         already_accepted: You have already accepted the current version.
+        already_ordered: You already have an order for %{plan} waiting for payment.
+          Finish or cancel it before ordering again.
+        already_subscribed: You already have a subscription to %{plan}. Here it is.
         continue: Continue
         continue_hint: Choose how to pay, then press Continue. Your address and the
           agreements come next.
