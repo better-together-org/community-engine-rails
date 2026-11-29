@@ -32,9 +32,9 @@ its own catalog, agreements, geography or tax by hand.
 
 | ID | Role | Action | Spec | Walk | Shots |
 |---|---|---|---|---|---|
-| B1 | buyer | pay by cash, place order, see instructions | TODO offline_purchases | W | - |
-| B2 | buyer | pay by cheque | TODO offline_purchases | W | - |
-| B3 | buyer | pay by e-Transfer | TODO offline_purchases | W | - |
+| B1 | buyer | pay by cash, place order, see instructions | billing_offline_purchases_spec | W | P: screenshots pending |
+| B2 | buyer | pay by cheque | billing_offline_purchases_spec | W | P: screenshots pending |
+| B3 | buyer | pay by e-Transfer | billing_offline_purchases_spec | W | P: screenshots pending |
 | B4 | buyer | pay in full by store credit | TODO credit_purchases | W | - |
 | B5 | buyer | pay part by one method, the rest by another | TODO partial_payments | - | - |
 | B6 | buyer | free ($0) plan checks out with no method | TODO free_plan | - | - |
@@ -53,9 +53,9 @@ its own catalog, agreements, geography or tax by hand.
 |---|---|---|---|---|---|
 | C1 | buyer | billing hub: plans, renewals, orders, credit, access | billing_pages_accessibility_spec (A11y) | W | - |
 | C2 | buyer | order list, filter by year | billing_account_settings_spec | - | - |
-| C3 | buyer | order detail: lines, payments, agreements | TODO offline_purchases | W | - |
-| C4 | buyer | cancel an unpaid order | TODO buyer_cancel | W | - |
-| C5 | buyer | say "I sent it" on an offline payment | TODO offline_purchases | - | - |
+| C3 | buyer | order detail: lines, payments, agreements | billing_offline_purchases_spec | W | P: screenshots pending |
+| C4 | buyer | cancel an unpaid order | billing_offline_purchases_spec | W | P: screenshots pending |
+| C5 | buyer | say "I sent it" on an offline payment | billing_offline_purchases_spec | - | P: screenshots pending |
 | C6 | buyer | add a payment to an unpaid order | TODO partial_payments | - | - |
 | C7 | buyer | download invoice and receipt PDFs | TODO documents | - | - |
 | C8 | buyer | email me this receipt again | TODO documents | - | - |
@@ -81,13 +81,13 @@ its own catalog, agreements, geography or tax by hand.
 | ID | Role | Action | Spec | Walk | Shots |
 |---|---|---|---|---|---|
 | D1 | steward | payments queue lists what waits for a human | billing_confirmations_spec (A11y) | W | - |
-| D2 | steward | mark cash received (confirm prompt) | TODO offline_purchases | W | - |
-| D3 | steward | mark cheque received, then cleared | TODO offline_purchases | W | - |
-| D4 | steward | mark cheque bounced | TODO offline_purchases | - | - |
-| D5 | steward | reject an e-Transfer with a reason the buyer sees | TODO offline_purchases | W | - |
-| D6 | steward | mark e-Transfer received | TODO offline_purchases | - | - |
-| D7 | steward | cancel an order | TODO steward_cancel | W | - |
-| D8 | steward | cancel after the buyer said "I sent it" | TODO steward_cancel | - | - |
+| D2 | steward | mark cash received (confirm prompt) | billing_offline_purchases_spec | W | P: screenshots pending |
+| D3 | steward | mark cheque received, then cleared | billing_offline_purchases_spec | W | P: screenshots pending |
+| D4 | steward | mark cheque bounced | billing_offline_purchases_spec | - | P: screenshots pending |
+| D5 | steward | reject an e-Transfer with a reason the buyer sees | billing_offline_purchases_spec | W | P: screenshots pending |
+| D6 | steward | mark e-Transfer received | billing_offline_purchases_spec | - | P: screenshots pending |
+| D7 | steward | cancel an order | billing_offline_purchases_spec | W | P: screenshots pending |
+| D8 | steward | cancel after the buyer said "I sent it" | billing_offline_purchases_spec | - | P: screenshots pending |
 | D9 | steward | return payments on a sale | TODO sales | - | - |
 | D10 | steward | sales list and sale detail | TODO sales | W | - |
 | D11 | steward | record a refund on a sale (amount, confirm) | billing_confirmations_spec | - | - |
@@ -95,7 +95,7 @@ its own catalog, agreements, geography or tax by hand.
 | D13 | steward | walk-up sale for someone not on the platform | walk_up_buyer_lookup_spec (lookup only) | - | - |
 | D14 | steward | approve a refund request | TODO refund_requests | W | - |
 | D15 | steward | decline a refund request with a note | TODO refund_requests | - | - |
-| D16 | steward | pending cash expires after its hold | TODO offline_expiry | - | - |
+| D16 | steward | pending cash expires after its hold | billing_offline_purchases_spec | - | P: screenshots pending |
 
 ## E. Steward: setup and catalog
 
