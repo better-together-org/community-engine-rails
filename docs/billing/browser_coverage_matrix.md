@@ -43,9 +43,10 @@ its own catalog, agreements, geography or tax by hand.
 | B9 | buyer | read and tick each agreement; box stays locked until read | checkout_agreement_modal_spec, checkout_agreement_ticks_spec, checkout_agreement_keyboard_spec, billing_buyer_journey_spec | W | - |
 | B10 | buyer | add extras at checkout and see the total change | billing_product_checkout_spec | - | - |
 | B11 | buyer | buy a product (one-off, top-up) | billing_product_checkout_spec | - | - |
-| B12 | buyer | blocked from buying a plan already held | TODO duplicate_subscription | - | - |
-| B13 | buyer | see only methods available to buyers | TODO buyer_methods | - | - |
+| B12 | buyer | blocked from buying a plan already held | TODO duplicate_subscription (BF3, blocked on #2412) | - | - |
+| B13 | buyer | see only methods available to buyers | TODO buyer_methods (BF4, blocked on #2413) | - | - |
 | B14 | buyer | mixed order: recurring plan plus one-time product | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
+| B15 | steward | price entry offers only enabled currencies, defaulting to the primary | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
 
 ## C. Buyer account
 
@@ -88,13 +89,13 @@ its own catalog, agreements, geography or tax by hand.
 | D6 | steward | mark e-Transfer received | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | D7 | steward | cancel an order | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | D8 | steward | cancel after the buyer said "I sent it" | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
-| D9 | steward | return payments on a sale | TODO sales | - | - |
-| D10 | steward | sales list and sale detail | TODO sales | W | - |
+| D9 | steward | return payments on a sale | billing_sales_spec | W | docs_screenshots billing_sales_journeys |
+| D10 | steward | sales list and sale detail | billing_sales_spec | W | docs_screenshots billing_sales_journeys |
 | D11 | steward | record a refund on a sale (amount, confirm) | billing_confirmations_spec | - | - |
-| D12 | steward | walk-up sale for a member | TODO walk_up_sale | - | - |
-| D13 | steward | walk-up sale for someone not on the platform | walk_up_buyer_lookup_spec (lookup only) | - | - |
-| D14 | steward | approve a refund request | TODO refund_requests | W | - |
-| D15 | steward | decline a refund request with a note | TODO refund_requests | - | - |
+| D12 | steward | walk-up sale for a member | billing_sales_spec | W | docs_screenshots billing_sales_journeys |
+| D13 | steward | walk-up sale for someone not on the platform | billing_sales_spec, walk_up_buyer_lookup_spec | W | docs_screenshots billing_sales_journeys |
+| D14 | steward | approve a refund request | billing_sales_spec | W | docs_screenshots billing_sales_journeys |
+| D15 | steward | decline a refund request with a note | billing_sales_spec | W | docs_screenshots billing_sales_journeys |
 | D16 | steward | pending cash expires after its hold | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
 
 ## E. Steward: setup and catalog
@@ -105,6 +106,7 @@ its own catalog, agreements, geography or tax by hand.
 | E2 | steward | enable billing payment methods (cash, cheque, e-Transfer, store credit) | TODO payment_methods | W | - |
 | E3 | steward | edit a method's instructions; disable it | TODO payment_methods | - | - |
 | E4 | steward | seed catalog: plant demo plans, agreements, tax, geography | TODO seed_catalog | W | - |
+| BF1 | steward | plant draft agreements without the content agreement; a failure shows a visible flash (extends E4, E10) | TODO seed_catalog (blocked on #2408) | - | - |
 | E5 | steward | create a free plan; create a paid plan | TODO plan_setup | - | - |
 | E6 | steward | edit a plan; list and unlist it | TODO plan_setup | - | - |
 | E7 | steward | add and edit a price; archive a price | billing_plan_price_entry_spec (edit only) | - | - |
@@ -115,6 +117,11 @@ its own catalog, agreements, geography or tax by hand.
 | E12 | steward | tax registrations: add, edit | TODO tax_registrations | - | - |
 | E13 | steward | create a promotion; activate and deactivate | TODO promotions | - | - |
 | E14 | steward | store credit lookup and grant (platform currency) | credit_person_lookup_spec, billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
+| BF2 | steward | credit grant defaults to the platform currency and offers only enabled ones (extends E14, C17) | TODO credit_currency (blocked on #2410) | - | - |
+| E17 | steward | enable currencies: multi-select of enabled currencies | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| E18 | steward | choose the primary currency | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| E19 | steward | removing a currency is refused while it is in use | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| E20 | steward | readiness checklist warns when no tax registration exists | TODO readiness_tax_registration (planned, Stage 2, not built; expect a checklist item with a link to Tax Registrations, shots desktop and mobile) | - | - |
 | E15 | steward | allowances: view and edit | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | E16 | steward | notification and event log; replay an event | TODO events | - | - |
 
@@ -129,6 +136,7 @@ its own catalog, agreements, geography or tax by hand.
 | F5 | steward | revenue and tax-by-rate charts render | TODO reports | - | - |
 | F6 | steward | hosted billing: agree, enable | TODO hosted | - | - |
 | F7 | steward | hosting plan page; hosted platforms suspend and resume | TODO hosted | - | - |
+| F8 | buyer, steward | household or seat memberships and fixed-date terms (Stage 4 item 1a) | TODO household_memberships (planned only, not built) | - | - |
 
 ## G. Cross-cutting (each applies to every screen above)
 
