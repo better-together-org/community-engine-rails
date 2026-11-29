@@ -1,0 +1,47 @@
+{
+  "name": "billing_checkout_store_credit",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?plan_id=c4b3e99d-fb9d-43dc-a194-bb88b9a704ad",
+  "title": "Get Supporter | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_checkout_store_credit",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_credit_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-checkout-method-store_credit",
+      "title": "Pay with store credit",
+      "bullets": [
+        "Offered when the credit covers the order."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 572.390625,
+        "width": 16.0,
+        "height": 16.0,
+        "right": 28.0,
+        "bottom": 588.390625,
+        "center_x": 20.0,
+        "center_y": 580.390625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 485.0,
+        "height": 1151.0,
+        "right": 485.0,
+        "bottom": 1257.0,
+        "center_x": 242.5,
+        "center_y": 681.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 190
+      }
+    }
+  ]
+}
