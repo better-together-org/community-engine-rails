@@ -73,7 +73,7 @@ RSpec.describe 'Buying a product', :request do # rubocop:disable RSpec/DescribeC
     end
 
     it 'shows the product, its quantity and how to pay', :aggregate_failures do
-      get better_together.new_billing_checkout_path(price_id: price.id, quantity: 3, locale:)
+      get better_together.new_billing_checkout_path(price_id: price.id, quantity: 3, locale:, billing_address_id: buyer_address.id)
 
       expect(response).to have_http_status(:ok)
       expect_html_contents('Storage top-up', 'US$15.00')

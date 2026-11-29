@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_agreements",
   "device": "mobile",
-  "url": "/en/billing/checkout/new?plan_id=c0c05bde-3d95-47d9-8a3c-94225e271b24&payment_method=cash",
+  "url": "/en/billing/checkout/new?price_id=870f5ec2-47ce-473c-8e31-f379024efba5&payment_method=cash&billing_address_id=ac677c0e-92a8-4d13-bf09-7f983dd87ce6",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 344.390625,
+        "y": 313.578125,
         "width": 461.0,
         "height": 567.375,
         "right": 473.0,
-        "bottom": 911.765625,
+        "bottom": 880.953125,
         "center_x": 242.5,
-        "center_y": 628.078125
+        "center_y": 597.265625
       },
       "avoid": {
         "x": 12.0,
-        "y": 344.390625,
+        "y": 313.578125,
         "width": 461.0,
         "height": 567.375,
         "right": 473.0,
-        "bottom": 911.765625,
+        "bottom": 880.953125,
         "center_x": 242.5,
-        "center_y": 628.078125
+        "center_y": 597.265625
       },
       "placement": {
         "side": "below",
         "x": 107.5,
-        "y": 931.77,
+        "y": 900.95,
         "width": 270.0,
         "height": 184,
-        "score": 345.234375
+        "score": 376.046875
       }
     },
     {
@@ -52,23 +52,23 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 935.765625,
+        "y": 904.953125,
         "width": 116.296875,
         "height": 38.0,
         "right": 128.296875,
-        "bottom": 973.765625,
+        "bottom": 942.953125,
         "center_x": 70.1484375,
-        "center_y": 954.765625
+        "center_y": 923.953125
       },
       "avoid": {
         "x": 12.0,
-        "y": 935.765625,
+        "y": 904.953125,
         "width": 116.296875,
         "height": 38.0,
         "right": 128.296875,
-        "bottom": 973.765625,
+        "bottom": 942.953125,
         "center_x": 70.1484375,
-        "center_y": 954.765625
+        "center_y": 923.953125
       },
       "placement": {
         "side": "right",

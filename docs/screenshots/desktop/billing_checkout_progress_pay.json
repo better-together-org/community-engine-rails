@@ -1,0 +1,48 @@
+{
+  "name": "billing_checkout_progress_pay",
+  "device": "desktop",
+  "url": "/en/billing/orders/a91c5f6a-6860-410f-9c3d-a2afb6ac3d2e",
+  "title": "Order BT-KKUOEHR4 | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_checkout",
+  "flow": "billing_checkout_progress_pay",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_progress_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-checkout-progress",
+      "title": "Where you are",
+      "bullets": [
+        "The order is placed; paying is the last step."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 231.0,
+        "width": 1296.0,
+        "height": 45.0,
+        "right": 1360.5,
+        "bottom": 276.0,
+        "center_x": 712.5,
+        "center_y": 253.5
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 231.0,
+        "width": 1296.0,
+        "height": 45.0,
+        "right": 1360.5,
+        "bottom": 276.0,
+        "center_x": 712.5,
+        "center_y": 253.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 522.5,
+        "y": 296.0,
+        "width": 380,
+        "height": 132,
+        "score": 1181.0
+      }
+    }
+  ]
+}

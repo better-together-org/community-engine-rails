@@ -6,6 +6,8 @@ require 'rails_helper'
 # documentation screenshots (spec/docs_screenshots/better_together/billing_checkout_spec.rb) and
 # downstream tooling target. Runs in normal CI (no RUN_DOCS_SCREENSHOTS gate).
 RSpec.describe 'Billing checkout DOM contract', :as_platform_manager, type: :request do # rubocop:disable RSpec/DescribeClass
+  include BetterTogether::BillingAddressHelpers
+
   include_context 'with orders fixtures'
   include_context 'with builtin billing processors'
   include_context 'with billing switched on'
@@ -15,6 +17,8 @@ RSpec.describe 'Billing checkout DOM contract', :as_platform_manager, type: :req
     create(:better_together_billing_price, product: create(:better_together_billing_product, platform: host_platform),
                                            currency: 'USD', amount_cents: 2500)
   end
+
+  def manager_address = create_billing_address_for(BetterTogether::User.find_by!(email: 'manager@example.test').person)
 
   def one_time_agreement = BetterTogether::Agreement.billing_record('one_time_purchase_agreement', platform: host_platform)
 
@@ -29,14 +33,15 @@ RSpec.describe 'Billing checkout DOM contract', :as_platform_manager, type: :req
   end
 
   it 'exposes the method choice' do
-    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id }
+    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, billing_address_id: manager_address.id }
 
-    expect_ids('billing-checkout-page', 'billing-checkout-summary', 'billing-checkout-method-form', 'billing-checkout-methods',
+    expect_ids('billing-checkout-page', 'billing-checkout-summary', 'billing-checkout-progress', 'billing-checkout-address-form',
+               'billing-checkout-address-btn', 'billing-checkout-method-form', 'billing-checkout-methods',
                'billing-checkout-method-cash', 'billing-checkout-continue-btn')
   end
 
   it 'exposes the review and accept step' do
-    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, payment_method: 'cash' }
+    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, payment_method: 'cash', billing_address_id: manager_address.id }
 
     expect_ids('billing-checkout-form', 'billing-agreement-review', 'billing-agreement-accept-one_time_purchase_agreement',
                'billing-agreement-accept-offline_payment_terms', 'billing-agreement-view-one_time_purchase_agreement',
@@ -58,7 +63,7 @@ RSpec.describe 'Billing checkout DOM contract', :as_platform_manager, type: :req
   it 'exposes the reason a method is unavailable' do
     host_platform.billing_processor_settings.find_by(processor: 'cash').update!(purposes: %w[ticket])
 
-    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id }
+    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, billing_address_id: manager_address.id }
 
     expect_ids('billing-checkout-method-cash-reason', 'billing-checkout-no-methods')
   end
@@ -66,7 +71,7 @@ RSpec.describe 'Billing checkout DOM contract', :as_platform_manager, type: :req
   it 'exposes the not-ready message instead of the form when the agreements are drafts' do
     BetterTogether::Billing::PurchaseAgreementSeeds.call(host_platform).each_value { |agreement| agreement.update!(lifecycle_state: 'draft') }
 
-    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, payment_method: 'cash' }
+    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, payment_method: 'cash', billing_address_id: manager_address.id }
 
     expect_ids('billing-checkout-not-ready')
   end

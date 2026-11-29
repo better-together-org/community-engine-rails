@@ -72,6 +72,17 @@ Because the processor, not our hold, is the authority on whether money arrived, 
 
 For a **trialing or active** Pay subscription an order that began it needs no payment: `Orders::Settle` marks it paid. Stripe renewals are not mirrored into orders: they stay the processor's invoices and `Pay::Charge` rows.
 
+## Checkout steps and the progress bar
+
+Checkout is one GET-driven page (`billing/checkouts/new`) that moves through its steps as the buyer's choices arrive in the query string, then the order page for paying. The order is **Review, Billing address, Payment method, Agreements, Pay, Done**. The address comes before the payment method because tax is worked out from where the buyer is billed, so the total is known when they choose how to pay. A free order has only Review and Agreements.
+
+Nothing is saved before the order is placed: the chosen address travels in hidden fields, and a new address is stored only when `Orders::Place` runs. If the order is refused at that point (a changed total, or an address the buyer is not allowed to use), the buyer returns to the step that needs fixing.
+
+The bar is `billing_checkout_progress(current:, free:, offline:)` (`BillingCheckoutProgressHelper`), a thin layer over the generic `step_progress` helper (`StepProgressHelper`), which any multi-step flow can reuse. `billing_checkout_steps` is the one place the order is defined. On the order page the bar shows Pay while the order is open and Done once it is paid; it is hidden for cancelled and expired orders. Which payment methods a given buyer may use is a separate rule set, not part of this change.
+
+![Progress bar on the payment method step](../screenshots/desktop/billing_checkout_progress_method.png)
+![Progress bar on a phone, order awaiting payment](../screenshots/mobile/billing_checkout_progress_pay.png)
+
 ## What can be bought
 
 A model opts in with `Billing::Purchasable` and describes itself: `purchasable_description`, `purchasable_amount_cents`, `purchasable_currency`, and `purchasable?` (can it be bought now). It may also hold something back while an order waits: `reserve!(quantity:)` when the order is placed and `release!(quantity:)` when it is cancelled or expires. A plan holds nothing. A ticket type will hold a place. The registry means a line item never resolves a type from a string.

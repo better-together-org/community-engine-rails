@@ -54,8 +54,10 @@ RSpec.describe 'Billing credit and part payments', :js, :no_auth, :skip_host_set
 
   it 'offers store credit only when it covers the order' do
     capybara_login_as_user
-    visit(checkout_path(monthly_plan, 'cash'))
-    expect(page).to have_content('You do not have enough store credit for this.')
+    visit(checkout_path(monthly_plan, nil))
+    choose_billing_address
+    expect(page).to have_css('#billing-checkout-method-cash', wait: 10)
+    expect(page).to have_no_css('#billing-checkout-method-store_credit')
   end
 
   it 'splits an order across two ways of paying at checkout', :aggregate_failures do

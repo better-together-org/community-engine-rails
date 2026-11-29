@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_methods",
   "device": "desktop",
-  "url": "/en/billing/checkout/new?price_id=f3794276-e494-4fef-a123-fbb032c84815",
+  "url": "/en/billing/checkout/new?price_id=a660b1bf-77ff-40b9-bcff-166c2dce7075&billing_address_id=e13e1516-5b1f-47c4-9929-0ae938d57912",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,100 +10,65 @@
   "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_spec.rb",
   "callouts": [
     {
-      "selector": "#billing-checkout-summary",
-      "title": "What you are buying",
-      "bullets": [
-        "The plan and its price."
-      ],
-      "target": {
-        "x": 72.0,
-        "y": 192.0,
-        "width": 1296.0,
-        "height": 120.0,
-        "right": 1368.0,
-        "bottom": 312.0,
-        "center_x": 720.0,
-        "center_y": 252.0
-      },
-      "avoid": {
-        "x": 72.0,
-        "y": 192.0,
-        "width": 1296.0,
-        "height": 120.0,
-        "right": 1368.0,
-        "bottom": 312.0,
-        "center_x": 720.0,
-        "center_y": 252.0
-      },
-      "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 332.0,
-        "width": 380,
-        "height": 106,
-        "score": 1145.0
-      }
-    },
-    {
       "selector": "#billing-checkout-methods",
       "title": "Ways to pay",
       "bullets": [
         "A method that is not available says why."
       ],
       "target": {
-        "x": 72.0,
-        "y": 430.0,
+        "x": 64.5,
+        "y": 920.1875,
         "width": 1296.0,
         "height": 301.0,
-        "right": 1368.0,
-        "bottom": 731.0,
-        "center_x": 720.0,
-        "center_y": 580.5
+        "right": 1360.5,
+        "bottom": 1221.1875,
+        "center_x": 712.5,
+        "center_y": 1070.6875
       },
       "avoid": {
-        "x": 72.0,
-        "y": 430.0,
+        "x": 64.5,
+        "y": 920.1875,
         "width": 1296.0,
         "height": 301.0,
-        "right": 1368.0,
-        "bottom": 731.0,
-        "center_x": 720.0,
-        "center_y": 580.5
+        "right": 1360.5,
+        "bottom": 1221.1875,
+        "center_x": 712.5,
+        "center_y": 1070.6875
       },
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 751.0,
+        "side": "above",
+        "x": 522.5,
+        "y": 768.19,
         "width": 380,
         "height": 132,
-        "score": 726.0
+        "score": 920.1875
       }
     },
     {
       "selector": "#billing-checkout-continue-hint",
       "title": "What comes next",
       "bullets": [
-        "Until a way is chosen, a hint says Continue leads to the address and agreements."
+        "Until a way is chosen, a hint says Continue leads to the agreements."
       ],
       "target": {
-        "x": 72.0,
-        "y": 656.0,
+        "x": 64.5,
+        "y": 1146.1875,
         "width": 1296.0,
         "height": 21.0,
-        "right": 1368.0,
-        "bottom": 677.0,
-        "center_x": 720.0,
-        "center_y": 666.5
+        "right": 1360.5,
+        "bottom": 1167.1875,
+        "center_x": 712.5,
+        "center_y": 1156.6875
       },
       "avoid": {
-        "x": 72.0,
-        "y": 656.0,
+        "x": 64.5,
+        "y": 1146.1875,
         "width": 1296.0,
         "height": 21.0,
-        "right": 1368.0,
-        "bottom": 677.0,
-        "center_x": 720.0,
-        "center_y": 666.5
+        "right": 1360.5,
+        "bottom": 1167.1875,
+        "center_x": 712.5,
+        "center_y": 1156.6875
       },
       "placement": {
         "side": "right",

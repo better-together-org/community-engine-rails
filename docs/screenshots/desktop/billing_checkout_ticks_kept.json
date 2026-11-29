@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_ticks_kept",
   "device": "desktop",
-  "url": "/en/billing/checkout/new?plan_id=6b3c916d-5a4a-420e-b234-d69edb897963&payment_method=cash",
+  "url": "/en/billing/checkout/new?price_id=c3d87780-abf3-4338-918d-22d41b1ae3a2&payment_method=cash&billing_address_id=2ab1a021-5937-4862-9a2c-66bf52afb1db",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "user",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 81.5,
-        "y": 1086.5625,
+        "y": 1129.5625,
         "width": 16.0,
         "height": 16.0,
         "right": 97.5,
-        "bottom": 1102.5625,
+        "bottom": 1145.5625,
         "center_x": 89.5,
-        "center_y": 1094.5625
+        "center_y": 1137.5625
       },
       "avoid": {
         "x": 64.5,
-        "y": 727.1875,
+        "y": 770.1875,
         "width": 1296.0,
         "height": 431.375,
         "right": 1360.5,
-        "bottom": 1158.5625,
+        "bottom": 1201.5625,
         "center_x": 712.5,
-        "center_y": 942.875
+        "center_y": 985.875
       },
       "placement": {
         "side": "above",
         "x": 522.5,
-        "y": 575.19,
+        "y": 618.19,
         "width": 380,
         "height": 132,
-        "score": 727.1875
+        "score": 770.1875
       }
     }
   ]

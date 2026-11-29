@@ -67,10 +67,10 @@ RSpec.describe 'Billing buyer journey', :js, :no_auth, :skip_host_setup, retry: 
 
     click_link 'Subscribe Journey supporter'
     expect(page).to have_current_path(%r{/billing/checkout/new}, wait: 10)
-    find('#billing-checkout-method-cash').click
+    click_button 'billing-checkout-address-btn'
+    find('#billing-checkout-method-cash', wait: 10).click
     click_button 'billing-checkout-continue-btn'
-    expect(page).to have_css('#billing-checkout-address-select', visible: :all, wait: 10)
-    page.execute_script("document.getElementById('billing-checkout-address-select').value = '#{buyer_address.id}'")
+    expect(page).to have_css('#billing-checkout-form', wait: 10)
     read_and_tick_all_agreements
     click_button 'billing-checkout-place-btn'
     expect(page).to have_current_path(%r{/billing/orders/}, wait: 15)

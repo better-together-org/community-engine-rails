@@ -27,6 +27,7 @@ RSpec.describe 'Paying in parts at checkout' do # rubocop:disable RSpec/Describe
   let(:agreements) { BetterTogether::Billing::PurchaseAgreementSeeds.call(host_platform) }
 
   def new_path(chosen = plan, **params)
+    params = { billing_address_id: buyer_address.id }.merge(params)
     better_together.new_billing_checkout_path(locale:, (chosen.is_a?(BetterTogether::Billing::Price) ? :price_id : :plan_id) => chosen.id,
                                               **params)
   end

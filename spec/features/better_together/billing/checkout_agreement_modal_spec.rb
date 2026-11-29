@@ -7,6 +7,7 @@ require 'rails_helper'
 # .claude/skills/agreement-mechanism/SKILL.md.
 RSpec.describe 'Checkout uses the shared agreement modal', :js, :skip_host_setup, retry: 0 do # rubocop:disable RSpec/DescribeClass
   include BetterTogether::CapybaraFeatureHelpers
+  include BetterTogether::BillingAddressHelpers
 
   include_context 'with orders fixtures'
   include_context 'with builtin billing processors'
@@ -26,7 +27,8 @@ RSpec.describe 'Checkout uses the shared agreement modal', :js, :skip_host_setup
     end
     purchase_agreements_for(host_platform)
     capybara_login_as_platform_manager
-    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash"
+    address = create_billing_address_for(BetterTogether::User.find_by!(email: 'manager@example.test').person)
+    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash&billing_address_id=#{address.id}"
   end
 
   after { Current.platform = nil }

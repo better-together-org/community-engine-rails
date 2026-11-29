@@ -25,11 +25,12 @@ RSpec.describe 'Billing checkout address DOM', type: :request do # rubocop:disab
     sign_in member
   end
 
-  it 'shows the address section and its fields once a way to pay is chosen', :aggregate_failures do
+  it 'shows the address section and its fields as the first step, before a way to pay is chosen', :aggregate_failures do
     create_billing_address_for(member.person)
-    get better_together.new_billing_checkout_path(locale:, price_id: plan.id, payment_method: 'cash')
+    get better_together.new_billing_checkout_path(locale:, price_id: plan.id)
 
-    %w[billing-checkout-address billing-checkout-address-select billing-checkout-new-address billing-checkout-address-line1
+    %w[billing-checkout-address-form billing-checkout-address billing-checkout-address-select billing-checkout-new-address
+       billing-checkout-address-line1
        billing-checkout-address-postal-code billing-checkout-make-default].each do |id|
       expect(page.at_css("##{id}")).to be_present, "missing ##{id}"
     end

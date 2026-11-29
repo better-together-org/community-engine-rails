@@ -63,7 +63,7 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
       it 'lists the ways to pay and says why one is not available' do
         enable_cash
 
-        get new_checkout_path
+        get new_checkout_path(billing_address_id: buyer_address.id)
 
         expect(response).to have_http_status(:ok)
         expect(response.body).to include('billing-checkout-page', 'billing-checkout-summary', 'billing-checkout-methods',
@@ -125,7 +125,7 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
       end
 
       it 'offers a buyer nothing, and says so, when no way to pay is switched on' do
-        get new_checkout_path
+        get new_checkout_path(billing_address_id: buyer_address.id)
 
         expect(response.body).to include('billing-checkout-no-methods')
         expect(response.body).not_to include('billing-checkout-method-cash')
@@ -135,7 +135,7 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
         enable_cash
         activate_agreements
 
-        get new_checkout_path(payment_method: 'cash')
+        get new_checkout_path(payment_method: 'cash', billing_address_id: buyer_address.id)
 
         expect(response.body).to include('billing-checkout-form', 'billing-agreement-review',
                                          'billing-agreement-accept-one_time_purchase_agreement',
@@ -146,7 +146,7 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
         enable_cash
         agreements
 
-        get new_checkout_path(payment_method: 'cash')
+        get new_checkout_path(payment_method: 'cash', billing_address_id: buyer_address.id)
 
         expect(response.body).to include('billing-checkout-not-ready')
         expect(response.body).not_to include('billing-checkout-place-btn', 'billing-agreement-accept-')
@@ -155,7 +155,7 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
       it 'ignores a method that is not available' do
         activate_agreements
 
-        get new_checkout_path(payment_method: 'cash')
+        get new_checkout_path(payment_method: 'cash', billing_address_id: buyer_address.id)
 
         expect(response.body).not_to include('billing-agreement-review')
       end
@@ -270,9 +270,10 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
 
         let(:tick_param) { ->(identifier) { BetterTogether::ApplicationController.helpers.agreement_acceptance_param_name(identifier) } }
 
-        it 'keeps both boxes ticked, and unlocked, when the billing address is refused' do
-          post checkout_path, params: { price_id: cash_plan.id, payment_method: 'cash', tick_param.call('one_time_purchase_agreement') => '1',
-                                        tick_param.call('offline_payment_terms') => '1' }
+        it 'keeps both boxes ticked, and unlocked, when the order is refused for another reason' do
+          post checkout_path, params: { price_id: cash_plan.id, payment_method: 'cash', expected_total_cents: 1,
+                                        tick_param.call('one_time_purchase_agreement') => '1',
+                                        tick_param.call('offline_payment_terms') => '1', **billing_address_params(buyer_address) }
 
           expect(response).to have_http_status(:unprocessable_content)
           expect(page.at_css('#billing-checkout-form')).to be_present
@@ -294,7 +295,8 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
         end
 
         it 'starts every box unticked and locked on a first visit, whatever the query says' do
-          get new_checkout_path(payment_method: 'cash', tick_param.call('one_time_purchase_agreement') => '1')
+          get new_checkout_path(payment_method: 'cash', billing_address_id: buyer_address.id,
+                                tick_param.call('one_time_purchase_agreement') => '1')
 
           expect(page.at_css(purchase_box)['checked']).to be_nil
           expect(page.at_css(purchase_box)['aria-disabled']).to eq('true')
@@ -350,7 +352,8 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
     context 'when a buyer is signed in' do
       before do
         sign_in member
-        get better_together.new_billing_checkout_path(locale:, price_id: two_way_plan.id)
+        get better_together.new_billing_checkout_path(locale:, price_id: two_way_plan.id,
+                                                      billing_address_id: create_billing_address_for(member.person).id)
       end
 
       it 'shows only the ways that can be used now', :aggregate_failures do
@@ -363,7 +366,8 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
     context 'when a steward is signed in' do
       before do
         sign_in steward_user
-        get better_together.new_billing_checkout_path(locale:, price_id: two_way_plan.id)
+        get better_together.new_billing_checkout_path(locale:, price_id: two_way_plan.id,
+                                                      billing_address_id: create_billing_address_for(steward_user.person).id)
       end
 
       it 'also sees the ways that are not available, with the reason', :aggregate_failures do
@@ -385,7 +389,8 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
       host_platform.billing_processor_settings.create!(processor: 'store_credit', enabled: true, acknowledge: true,
                                                        purposes: %w[subscription one_time])
       sign_in member
-      get better_together.new_billing_checkout_path(locale:, price_id: recurring_price.id)
+      get better_together.new_billing_checkout_path(locale:, price_id: recurring_price.id,
+                                                    billing_address_id: create_billing_address_for(member.person).id)
     end
 
     it 'is not a way to pay now, but stays a way to renew later', :aggregate_failures do

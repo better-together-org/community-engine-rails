@@ -1036,6 +1036,7 @@ fr:
           zero: Commande mise à jour. Aucun complément sélectionné. Total %{total}.
         address:
           choose: Adresse de facturation
+          continue: Continuer
           hint: La taxe est calculée selon le lieu de facturation ; choisissez donc
             votre pays et votre province ou État dans les listes.
           line1: Adresse
@@ -1049,8 +1050,8 @@ fr:
           Terminez-la ou annulez-la avant de commander à nouveau.
         already_subscribed: Vous avez déjà un abonnement à %{plan}. Le voici.
         continue: Continuer
-        continue_hint: Choisissez comment payer, puis appuyez sur Continuer. Votre
-          adresse et les accords viennent ensuite.
+        continue_hint: Choisissez comment payer, puis appuyez sur Continuer. Les accords
+          viennent ensuite.
         error_accept_all: Acceptez chaque entente pour continuer.
         error_address_incomplete: L’adresse de facturation doit avoir un pays et une
           province ou un État choisis dans les listes.
@@ -1079,6 +1080,15 @@ fr:
           pour payer cette somme maintenant. Le mode choisi ci-dessus paie le reste.
         place_order: Passer la commande
         placed: Votre commande a été passée.
+        progress:
+          nav_label: Étapes de la commande
+          step_address: Adresse de facturation
+          step_agreements: Ententes
+          step_done: Terminé
+          step_method: Mode de paiement
+          step_pay: Payer
+          step_pay_offline: Envoyer le paiement
+          step_review: Vérifier
         quantity: Combien
         quantity_line:
           one: "%{count} article"
@@ -6795,6 +6805,9 @@ fr:
           need to accept the content publishing agreement first.
       recurring_badge_aria_label: 'Se répète : %{summary}'
       recurring_badge_label: Se répète
+      step_progress:
+        completed: terminée
+        step: Étape %{current} sur %{total}
       translated_field_hints:
         description: Description courte (au moins une langue doit être remplie)
         description_html: Description enrichie (mise en forme possible); au moins
