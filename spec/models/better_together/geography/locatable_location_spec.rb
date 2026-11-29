@@ -18,19 +18,31 @@ RSpec.describe BetterTogether::Geography::LocatableLocation do
     it 'notifies attendees when an event gains a location' do
       expect do
         create(:locatable_location, :simple, locatable: event, name: 'Town Hall')
-      end.to have_enqueued_job(Noticed::EventJob)
+      end.to have_enqueued_job(BetterTogether::EventLocationChangeNotificationJob)
     end
 
     it 'notifies attendees when the event location changes' do
       place = create(:locatable_location, :simple, locatable: event, name: 'Town Hall')
 
-      expect { place.update!(name: 'Library') }.to have_enqueued_job(Noticed::EventJob)
+      expect { place.update!(name: 'Library') }.to have_enqueued_job(BetterTogether::EventLocationChangeNotificationJob)
+    end
+
+    it 'schedules the notice a cooldown later, not immediately' do
+      expect { create(:locatable_location, :simple, locatable: event, name: 'Town Hall') }
+        .to have_enqueued_job(BetterTogether::EventLocationChangeNotificationJob)
+        .at(a_value_within(5.seconds).of(15.minutes.from_now))
+    end
+
+    it 'notifies attendees when the event location is removed' do
+      place = create(:locatable_location, :simple, locatable: event, name: 'Town Hall')
+
+      expect { place.destroy! }.to have_enqueued_job(BetterTogether::EventLocationChangeNotificationJob)
     end
 
     it 'does not notify when the location is saved without a change' do
       place = create(:locatable_location, :simple, locatable: event, name: 'Town Hall')
 
-      expect { place.update!(name: 'Town Hall') }.not_to have_enqueued_job(Noticed::EventJob)
+      expect { place.update!(name: 'Town Hall') }.not_to have_enqueued_job(BetterTogether::EventLocationChangeNotificationJob)
     end
 
     it 'does not notify when the event has no attendees' do
@@ -38,7 +50,7 @@ RSpec.describe BetterTogether::Geography::LocatableLocation do
 
       expect do
         create(:locatable_location, :simple, locatable: empty_event, name: 'Town Hall')
-      end.not_to have_enqueued_job(Noticed::EventJob)
+      end.not_to have_enqueued_job(BetterTogether::EventLocationChangeNotificationJob)
     end
   end
 

@@ -360,11 +360,12 @@ module BetterTogether
     end
 
     # Location lives on a LocatableLocation join record, not on `events`, so a location change never
-    # shows up in this record's saved_changes. Locatable hook, called when the place changes.
+    # shows up in this record's saved_changes. Locatable hook, called when the place is added,
+    # changed or removed. Delivery is debounced (see EventLocationChangeNotificationJob).
     def location_changed(_locatable_location)
       return unless persisted? && attendees.reload.any?
 
-      BetterTogether::EventUpdateNotifier.with(event: self, changed_attributes: %w[location]).deliver_later
+      BetterTogether::EventLocationChangeNotificationJob.schedule(self)
     end
 
     def start_time
