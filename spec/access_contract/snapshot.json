@@ -3544,6 +3544,53 @@
           "any": "deny"
         }
       },
+      "make_primary": {
+        "anonymous": {
+          "archived": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "blocked_user": {
+          "archived": "na",
+          "other_platform": "na",
+          "public": "na"
+        },
+        "community_contributor": {
+          "archived": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "community_member": {
+          "archived": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "community_organizer": {
+          "archived": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        },
+        "platform_manager": {
+          "archived": "deny",
+          "other_platform": "deny",
+          "public": "allow"
+        },
+        "platform_steward": {
+          "archived": "deny",
+          "other_platform": "deny",
+          "public": "allow"
+        },
+        "record_owner": {
+          "archived": "na",
+          "other_platform": "na",
+          "public": "na"
+        },
+        "signed_in_non_member": {
+          "archived": "deny",
+          "other_platform": "deny",
+          "public": "deny"
+        }
+      },
       "new": {
         "anonymous": {
           "new": "deny"

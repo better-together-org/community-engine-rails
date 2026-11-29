@@ -27,6 +27,7 @@ its own catalog, agreements, geography or tax by hand.
 | A5 | buyer | choose between a plan's prices (monthly, yearly) | billing_price_choice_spec | - | - |
 | A6 | visitor | read a product page and its prices | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | A7 | visitor | billing off: plain 404; steward sees the not-enabled page | billing_public_and_configured_spec | - | - |
+| A8 | steward | mark a plan's or product's price primary (Make primary, Primary badge) | billing_primary_price_spec | - | docs_screenshots billing_primary_price (desktop, mobile) |
 
 ## B. Checkout
 
@@ -47,6 +48,7 @@ its own catalog, agreements, geography or tax by hand.
 | B13 | buyer | see only methods available to buyers | TODO buyer_methods (BF4, blocked on #2413) | - | - |
 | B14 | buyer | mixed order: recurring plan plus one-time product | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | B15 | steward | price entry offers only enabled currencies, defaulting to the primary | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| B16 | buyer | checkout sells the steward's primary price, not the oldest | billing_primary_price_spec | - | - |
 
 ## C. Buyer account
 
@@ -121,6 +123,7 @@ its own catalog, agreements, geography or tax by hand.
 | E17 | steward | enable currencies: multi-select of enabled currencies | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
 | E18 | steward | choose the primary currency | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
 | E19 | steward | removing a currency is refused while it is in use | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| E21 | steward | enable currencies, set the default, see them on the payment methods page | billing_currencies_spec | - | docs_screenshots billing_currencies |
 | E20 | steward | readiness checklist warns when no tax registration exists | TODO readiness_tax_registration (planned, Stage 2, not built; expect a checklist item with a link to Tax Registrations, shots desktop and mobile) | - | - |
 | E15 | steward | allowances: view and edit | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | E16 | steward | notification and event log; replay an event | TODO events | - | - |
@@ -155,7 +158,8 @@ Every resource in `config/routes/billing.rb` and the rows that drive it. `bin/ch
 
 | Route | Rows |
 |---|---|
-| `plans`, `prices` | E5, E6, E7, A1, A5 |
+| `plans`, `prices` | E5, E6, E7, A1, A5, A8, B16 |
+| `currencies` | E21 |
 | `products`, `grants` | E8, E9, A6 |
 | `processor_options`, `processor_settings` | E2, E3, E11 |
 | `orders`, `payments`, `claim`, `receipt`, `documents` | B1 to B3, C2 to C8 |

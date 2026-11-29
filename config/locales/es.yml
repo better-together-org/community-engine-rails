@@ -2035,12 +2035,16 @@ es:
           tiene varios precios.
         immutable_note: Un precio nunca cambia una vez añadido. Para cobrar otro importe,
           añada un precio nuevo y retire el anterior de la venta.
-        intro: El precio que paga quien compra es el más reciente a la venta.
+        intro: A quien compra se le ofrece el precio marcado como principal. Si no
+          hay ninguno, se ofrece el precio más antiguo a la venta.
+        made_primary: Este es ahora el precio principal.
+        make_primary: Hacer principal
         new_price: Añadir un precio
         new_title: Añadir un precio
         none: Aún no hay precios. Añada uno para poner a la venta este producto.
         plan_intro: 'Un plan se vende mediante sus precios recurrentes. Un precio
           nunca cambia: use Cambiar precio para reemplazarlo.'
+        primary_badge: Principal
         status_archived: Fuera de venta
         status_on_sale: A la venta
         title: Precios
@@ -7735,6 +7739,7 @@ es:
       lookup_failed: no se pudo verificar con el procesador de pagos
       model_invalid: 'La validación falló: %{errors}'
       must_be_a_primary_plan: debe ser un plan que no sea un complemento
+      must_be_on_sale: debe estar a la venta
       no_payment_method: necesita un procesador en línea o al menos otra forma de
         pago
       not_a_community_role: debe ser un rol de comunidad

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_130000) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_29_190812) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -667,9 +667,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_130000) do
     t.string "interval"
     t.integer "interval_count", default: 1, null: false
     t.string "lookup_key"
+    t.boolean "primary", default: false, null: false
     t.index ["id", "platform_id"], name: "idx_bt_billing_prices_id_platform", unique: true
     t.index ["platform_id", "lookup_key"], name: "idx_bt_billing_prices_lookup_key", unique: true, where: "(lookup_key IS NOT NULL)"
     t.index ["platform_id"], name: "idx_bt_billing_prices_platform"
+    t.index ["product_id", "kind"], name: "idx_bt_billing_prices_one_primary", unique: true, where: "\"primary\""
     t.index ["product_id"], name: "idx_bt_billing_prices_product"
   end
 

@@ -3959,6 +3959,66 @@ resources:
           - record_owner
           - blocked_user
           outcome: na
+      make_primary:
+        states:
+        - public
+        - archived
+        - other_platform
+        rows:
+        - states:
+          - public
+          - archived
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          outcome: deny
+          reason: Needs platform billing authority, an account or ownership this person does not hold.
+          rule: default_deny
+        - states:
+          - public
+          personas:
+          - platform_manager
+          - platform_steward
+          outcome: allow
+          rule: platform_operate
+          reason: Managers and stewards operate the price of their own platform.
+        - states:
+          - archived
+          personas:
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: A price that is off sale cannot be made primary.
+          rule: default_deny
+        - states:
+          - public
+          - archived
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - other_platform
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: Records of another platform are out of reach; tenant isolation.
+          rule: default_deny
+        - states:
+          - other_platform
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
       edit:
         states:
         - public

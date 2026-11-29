@@ -95,8 +95,8 @@ module BetterTogether
         where(arel_table[:type].eq(nil).or(arel_table[:type].not_eq(BetterTogether::Billing::Plan.sti_name)))
       }
 
-      # The price a buyer is offered now: the newest active one.
-      def current_price = prices.active.order(created_at: :desc).first
+      # The price a buyer is offered now: the one the steward made primary, else the oldest one in sale.
+      def current_price = prices.active.reorder(primary: :desc, created_at: :asc).first
 
       private
 

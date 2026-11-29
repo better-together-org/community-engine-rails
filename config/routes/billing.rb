@@ -45,8 +45,10 @@ concern :billing_plans do # rubocop:disable Metrics/BlockLength
     # and what each product includes.
     resources :products, except: :destroy do
       post :sync, on: :member
+      # One price per kind can be made primary: the one a buyer is offered first.
       resources :prices, only: %i[new create] do
         patch :archive, on: :member
+        patch :make_primary, on: :member
       end
       resources :grants, only: %i[create update destroy]
     end

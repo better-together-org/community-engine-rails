@@ -27,7 +27,7 @@ module BetterTogether
 
         authorize @product, :catalog_show?
         @price = @product.current_price
-        @prices = @product.prices.active.to_a
+        @prices = @product.prices.active.reorder(primary: :desc, created_at: :asc).to_a
         @refund_policy = refund_policy
       end
 
@@ -36,7 +36,7 @@ module BetterTogether
         return skip_authorization_and_not_found unless @plan
 
         authorize @plan, :catalog_show?
-        @prices = @plan.prices.active.select(&:recurring?)
+        @prices = @plan.prices.active.reorder(primary: :desc, created_at: :asc).select(&:recurring?)
         @refund_policy = refund_policy
       end
 

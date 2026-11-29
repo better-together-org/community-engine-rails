@@ -42,6 +42,7 @@ erDiagram
   BILLING_SUBSCRIPTION_TERMS ||--o{ BILLING_SUBSCRIPTION_PERIODS : "(subscription_term_id, platform_id) composite FK"
   BILLING_ORDERS o|--o| BILLING_SUBSCRIPTION_PERIODS : "(order_id, platform_id) composite FK, invoices one period"
   EXT_PLATFORM ||--o{ BILLING_PLAN_GRANTS : "platform / platform_id"
+  BILLING_PLANS ||--o{ BILLING_PRICES : "product_id; a plan is a product"
   BILLING_PLANS ||--o{ BILLING_PLAN_GRANTS : "(plan_id, platform_id) composite FK"
   EXT_PLATFORM ||--o{ BILLING_ENTITLEMENTS : "platform / platform_id"
   BILLING_PLANS ||--o{ BILLING_ENTITLEMENTS : "(plan_id, platform_id) composite FK"
@@ -199,6 +200,18 @@ erDiagram
     datetime synced_to_processor_at
     string latest_processor_event_id
     jsonb metadata "participant text, owner-type allow-list"
+  }
+
+  BILLING_PRICES {
+    uuid id PK
+    uuid platform_id FK "NOT NULL, same platform as the product"
+    uuid product_id FK "read-only after create"
+    string kind "one_time | recurring"
+    integer amount_cents "never changed once made"
+    string currency
+    boolean active "false once archived"
+    datetime archived_at
+    boolean primary "the steward's choice of price to offer; false when none is chosen, then the oldest price in sale is offered"
   }
 
   BILLING_PROCESSOR_SETTINGS {

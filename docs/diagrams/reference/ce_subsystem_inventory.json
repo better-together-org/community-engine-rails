@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:22:49Z",
+  "generated_at": "2026-11-29T20:24:44Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -31358,11 +31358,11 @@
               "boolean"
             ],
             [
-              "amount_cents",
-              "integer"
+              "primary",
+              "boolean"
             ],
             [
-              "interval_count",
+              "amount_cents",
               "integer"
             ]
           ],

@@ -32,6 +32,18 @@ RSpec.describe 'Checkout add-ons' do # rubocop:disable RSpec/DescribeClass
     expect(response.body).to include('billing-checkout-add-ons', "id=\"#{ActionView::RecordIdentifier.dom_id(add_on, :add_on)}\"")
   end
 
+  it 'offers the price the steward made primary, not the newest, and the newest when none is primary', :aggregate_failures do
+    add_on
+    newer = create(:better_together_billing_price, product: add_on.product, amount_cents: 900, currency: 'USD')
+    get new_path
+    expect(response.body).to include("id=\"#{ActionView::RecordIdentifier.dom_id(newer, :add_on)}\"")
+
+    add_on.make_primary!
+    get new_path
+    expect(response.body).to include("id=\"#{ActionView::RecordIdentifier.dom_id(add_on, :add_on)}\"")
+    expect(response.body).not_to include("id=\"#{ActionView::RecordIdentifier.dom_id(newer, :add_on)}\"")
+  end
+
   it 'adds a ticked add-on to the order summary' do
     get new_path(add_on_ids: [add_on.id])
 

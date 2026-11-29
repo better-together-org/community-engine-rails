@@ -27,6 +27,8 @@ RSpec.shared_context 'with a fully configured billing platform' do
     create(:better_together_billing_price, product: monthly_plan, platform: host_platform, kind: 'recurring', interval: 'year',
                                            currency: 'CAD', amount_cents: 10_000)
   end
+  # The steward's choice, made explicit: the plan is offered monthly, with the yearly price as the other option.
+  let!(:monthly_price) { monthly_plan.current_price.tap(&:make_primary!) }
   let!(:guide_product) do
     create(:better_together_billing_product, platform: host_platform, processor: nil, name: 'Printed guide', listed: true)
   end
