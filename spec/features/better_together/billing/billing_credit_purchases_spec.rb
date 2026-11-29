@@ -19,7 +19,8 @@ RSpec.describe 'Billing credit and part payments', :js, :no_auth, :skip_host_set
   def grant_in_browser(amount) # rubocop:disable Metrics/AbcSize
     sign_in_as(:steward)
     visit_billing('credit_accounts')
-    expect(page).to have_css('#billing-credit-lookup-form .ss-main', wait: 10)
+    expect(page).to have_css('#billing-credit-lookup-person', visible: :all, wait: 10)
+    expect(page).to have_css('#billing-credit-lookup-form .ss-main', wait: 5)
     find('#billing-credit-lookup-form .ss-main').click
     find('.ss-content .ss-search input').set(buyer.name.first(4))
     find('.ss-content .ss-option', text: buyer.name, wait: 10).click
