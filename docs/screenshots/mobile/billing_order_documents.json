@@ -1,19 +1,19 @@
 {
   "name": "billing_order_documents",
   "device": "mobile",
-  "url": "/en/billing/orders/170e82d9-bf93-49c3-830b-006e0d05bf33",
-  "title": "Order BT-HG1VDAKH | Test Host Community",
+  "url": "/en/billing/orders/a392853a-389c-4e1a-a004-107206a59dcd",
+  "title": "Order BT-Q9YBHEQF | Test Host Community",
   "locale": "en",
-  "role": "platform_manager",
-  "feature_set": "billing_documents",
-  "source_spec": "./spec/docs_screenshots/better_together/billing_order_documents_spec.rb",
+  "feature_set": "billing",
   "flow": "billing_order_documents",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_documents_journeys_spec.rb",
+  "role": "buyer",
   "callouts": [
     {
-      "selector": "#documents_billing_order_170e82d9-bf93-49c3-830b-006e0d05bf33",
+      "selector": "#documents_billing_order_a392853a-389c-4e1a-a004-107206a59dcd",
       "title": "Invoice and receipt",
       "bullets": [
-        "Each stored PDF downloads from its own button."
+        "Download as PDF."
       ],
       "target": {
         "x": 13.0,
@@ -27,21 +27,20 @@
       },
       "avoid": {
         "x": 0.0,
-        "y": 10.0,
+        "y": 0,
         "width": 485.0,
-        "height": 957.390625,
+        "height": 1257,
         "right": 485.0,
-        "bottom": 967.390625,
+        "bottom": 1257,
         "center_x": 242.5,
-        "center_y": 488.6953125
+        "center_y": 628.5
       },
       "placement": {
-        "side": "below",
-        "x": 107.5,
-        "y": 987.39,
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
         "width": 270.0,
-        "height": 190,
-        "score": 289.609375
+        "height": 138
       }
     }
   ]

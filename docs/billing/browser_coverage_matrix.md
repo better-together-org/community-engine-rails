@@ -58,8 +58,8 @@ its own catalog, agreements, geography or tax by hand.
 | C4 | buyer | cancel an unpaid order | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | C5 | buyer | say "I sent it" on an offline payment | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | C6 | buyer | add a payment to an unpaid order | billing_credit_purchases_spec | - | docs_screenshots billing_credit_journeys |
-| C7 | buyer | download invoice and receipt PDFs | TODO documents | - | - |
-| C8 | buyer | email me this receipt again | TODO documents | - | - |
+| C7 | buyer | download invoice and receipt PDFs (also regenerated in French) | billing_documents_spec | W | docs_screenshots billing_documents_journeys |
+| C8 | buyer | email me this receipt again | billing_documents_spec | W | docs_screenshots billing_documents_journeys |
 | C9 | buyer | subscriptions list and detail | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | C10 | buyer | cancel at period end, then resume | billing_buyer_account_spec | - | - |
 | C11 | buyer | change plan from the next period; withdraw it | billing_buyer_account_spec | - | - |
@@ -75,7 +75,7 @@ its own catalog, agreements, geography or tax by hand.
 | C21 | buyer | ask for a refund; withdraw the request | billing_buyer_refunds_spec, billing_buyer_account_spec | W | - |
 | C22 | buyer | read the refund policy in the modal before ticking | refund_policy_agreement_modal_spec | - | - |
 | C23 | buyer | see what was refunded on the order and billing page | billing_buyer_refunds_spec | W | - |
-| C24 | buyer | renewal reminder and receipt emails arrive | TODO notifications | - | - |
+| C24 | buyer | renewal reminder and receipt emails arrive | billing_documents_spec (receipt email only) | W | - (renewal reminder email not yet driven) |
 
 ## D. Steward: offline payments and orders
 
