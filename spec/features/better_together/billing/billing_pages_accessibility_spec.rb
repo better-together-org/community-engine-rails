@@ -15,6 +15,11 @@ RSpec.describe 'Billing pages accessibility', :accessibility, :js, :skip_host_se
   let(:locale) { I18n.default_locale }
   let!(:term) { start_subscription }
   let!(:order) { term.periods.first.order }
+  # The buyer already holds sub_plan, so its checkout sends them to their subscription; scan a plan they can still buy.
+  let(:other_plan) do
+    create(:better_together_billing_plan, processor: nil, processor_price_id: nil, processor_product_id: nil, billing_interval: 'month',
+                                          amount_cents: 1000, currency: 'USD', accepted_payment_methods: %w[cash], listed: true)
+  end
 
   before do
     configure_host_platform
@@ -34,7 +39,7 @@ RSpec.describe 'Billing pages accessibility', :accessibility, :js, :skip_host_se
 
   it 'passes for the buyer', :aggregate_failures do # rubocop:disable RSpec/NoExpectationExample
     capybara_login_as_user
-    plan_id = sub_plan.id
+    plan_id = other_plan.id
     %W[/billing /billing/catalog /billing/catalog/#{sub_plan.id} /billing/checkout/new?plan_id=#{plan_id}&payment_method=cash
        /billing/orders /billing/orders/#{order.id} /billing/subscriptions /billing/subscriptions/#{term.id}
        /billing/credit /billing/entitlements].each { |path| scan(path) }

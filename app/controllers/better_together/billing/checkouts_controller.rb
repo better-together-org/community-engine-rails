@@ -22,6 +22,8 @@ module BetterTogether
 
       def new
         authorize BetterTogether::Billing::Order, :checkout?
+        return if already_subscribed?
+
         load_choice
         @gate = build_gate if @method || @free_order
         load_billing_details
@@ -29,6 +31,8 @@ module BetterTogether
 
       def create
         authorize BetterTogether::Billing::Order, :checkout?
+        return if already_subscribed?
+
         load_choice
         return redirect_to billing_order_path(placed_order_id, locale: I18n.locale) if placed_order_id
 
@@ -218,8 +222,33 @@ module BetterTogether
                                    renewal_payment_method: @renew_with, billing_address: @address, **how_to_pay)
         redirect_after_place(order)
       rescue Orders::Place::Refused, Checkout::AgreementGate::NotReady => e
-        Rails.logger.warn("[billing] checkout refused: #{e.class}")
+        refused_checkout(e)
+      end
+
+      def refused_checkout(error)
+        return redirect_to_existing(error.existing) if error.is_a?(Orders::Place::AlreadySubscribed)
+
+        Rails.logger.warn("[billing] checkout refused: #{error.class}")
         render_again(:refused)
+      end
+
+      # A person keeps one subscription per plan: asking for it again goes to the one they have, or to the order waiting for payment.
+      def already_subscribed?
+        return false unless @plan.recurring?
+
+        existing = Subscriptions::Existing.call(platform: billing_owner, person: current_user.person, plan: @plan.product)
+        redirect_to_existing(existing) if existing
+        existing.present?
+      end
+
+      def redirect_to_existing(existing)
+        key = existing.is_a?(Order) ? 'already_ordered' : 'already_subscribed'
+        path = if existing.is_a?(Order)
+                 billing_order_path(existing, locale: I18n.locale)
+               else
+                 billing_subscription_path(existing, locale: I18n.locale)
+               end
+        redirect_to path, alert: t("better_together.billing.checkout.#{key}", plan: @plan.product.name)
       end
 
       def redirect_after_place(order)
