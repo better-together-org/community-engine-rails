@@ -136,6 +136,8 @@ module BetterTogether
         @purpose = Checkout::Methods.new(platform: billing_owner, plan: @plan).purpose
         choices = Checkout::Methods.call(platform: billing_owner, plan: @plan, buyer: current_user.person, add_ons: @add_ons)
         @choices = billing_manager? ? choices : choices.select(&:available?)
+        # Store credit the buyer has none of yet stays a choice for future renewals, though it cannot pay now.
+        @renewal_choices = choices.select(&:renewable?)
       end
 
       # A buyer is offered only the ways they can pay by now, so a method that is not set up, not allowed for this purchase, or
@@ -176,7 +178,7 @@ module BetterTogether
       def chosen_renewal_method
         return unless @purpose == 'subscription'
 
-        @choices.find { |choice| choice.renewable? && choice.name == params[:renew_with].to_s }&.name
+        @renewal_choices.find { |choice| choice.name == params[:renew_with].to_s }&.name
       end
 
       # Every agreement still missing has its box ticked. Anything the buyer already accepted in its

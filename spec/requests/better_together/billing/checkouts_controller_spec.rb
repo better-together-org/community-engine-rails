@@ -372,4 +372,26 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
       end
     end
   end
+
+  describe 'store credit a buyer has none of yet, on a subscription' do
+    let(:recurring_price) do
+      product = create(:better_together_billing_product, platform: host_platform, accepted_payment_methods: %w[cash store_credit])
+      create(:better_together_billing_price, product:, platform: host_platform, kind: 'recurring', interval: 'month', currency: 'USD',
+                                             amount_cents: 1500)
+    end
+
+    before do
+      enable_cash
+      host_platform.billing_processor_settings.create!(processor: 'store_credit', enabled: true, acknowledge: true,
+                                                       purposes: %w[subscription one_time])
+      sign_in member
+      get better_together.new_billing_checkout_path(locale:, price_id: recurring_price.id)
+    end
+
+    it 'is not a way to pay now, but stays a way to renew later', :aggregate_failures do
+      expect(response.body).not_to include('id="billing-checkout-method-store_credit"')
+      option = Nokogiri::HTML(response.body).css('#billing-checkout-renew-with-select option').map { |node| node['value'] }
+      expect(option).to include('store_credit')
+    end
+  end
 end
