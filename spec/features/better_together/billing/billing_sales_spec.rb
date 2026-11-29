@@ -56,6 +56,9 @@ RSpec.describe 'Billing sales, walk-up sales and refund requests', :js, :no_auth
     expect(page).to have_css('#billing-sale-return-parts')
     click_button 'billing-sale-return-credit-btn'
     expect(page).to have_css('.alert', wait: 15)
+    credit_payment = order.payments.find_by!(processor: 'store_credit')
+    expect(credit_payment.reload.refunded_cents).to eq(300)
+    expect(credit_payment.refundable_cents).to eq(0)
   end
 
   it 'records a walk-up sale for a member', :aggregate_failures do
@@ -99,6 +102,8 @@ RSpec.describe 'Billing sales, walk-up sales and refund requests', :js, :no_auth
     click_button 'billing-refund-approve-btn'
     wait_for_status(request, 'approved')
     expect(request.reload.status).to eq('approved')
+    expect(request.approved_amount_cents).to eq(500)
+    expect(request.order.payments.sum(&:refunded_cents)).to eq(500)
   end
 
   it 'declines a refund request with a note', :aggregate_failures do
