@@ -51,6 +51,27 @@ RSpec.describe BetterTogether::Billing::Subscriptions::Existing do
     expect(host_platform.billing_orders.bought_by(buyer).to_a).to eq([first])
   end
 
+  it 'still finds an order that is paid but whose subscription has not started yet' do
+    order = subscribe_again
+    order.update_columns(status: 'paid') # rubocop:disable Rails/SkipsModelValidations
+
+    expect(find_existing).to eq(order)
+  end
+
+  it 'still finds an expired hold, because a late payment can start the subscription' do
+    order = subscribe_again
+    order.update_columns(status: 'expired') # rubocop:disable Rails/SkipsModelValidations
+
+    expect(find_existing).to eq(order)
+  end
+
+  it 'finds a gift order for the person it names, and not for the payer' do
+    order = subscribe_again(buyer: other_buyer, on_behalf_of: buyer)
+
+    expect(find_existing).to eq(order)
+    expect(find_existing(person: other_buyer)).to be_nil
+  end
+
   it 'lets someone else subscribe to the same plan, and the same person buy a different plan' do
     start_subscription
     other_plan = create(:better_together_billing_plan, processor: nil, processor_price_id: nil, processor_product_id: nil,
