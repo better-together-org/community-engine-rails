@@ -1,47 +1,47 @@
 {
   "name": "billing_catalog_product",
   "device": "desktop",
-  "url": "/en/billing/catalog",
-  "title": "Plans | Test Host Community",
+  "url": "/en/billing/catalog/products/fb120443-67b6-4918-ab9d-753a85af38b4",
+  "title": "Printed guide | Test Host Community",
   "locale": "en",
-  "role": "visitor",
-  "feature_set": "billing_products",
+  "feature_set": "billing",
   "flow": "billing_catalog_product",
-  "source_spec": "./spec/docs_screenshots/better_together/billing_products_spec.rb",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_lifecycle_journeys_spec.rb",
+  "role": "buyer",
   "callouts": [
     {
-      "selector": "#catalog_billing_product_8f144d25-5b8c-423e-8387-5737a2b9a202",
-      "title": "Price and a button that starts checkout",
+      "selector": "#billing-catalog-product-page",
+      "title": "A product",
       "bullets": [
-        "Price and a button that starts checkout"
+        "What it is and what it costs."
       ],
       "target": {
-        "x": 72.0,
-        "y": 256.796875,
-        "width": 416.0,
-        "height": 188.796875,
-        "right": 488.0,
-        "bottom": 445.59375,
-        "center_x": 280.0,
-        "center_y": 351.1953125
+        "x": 60.0,
+        "y": 128.0,
+        "width": 1320.0,
+        "height": 263.59375,
+        "right": 1380.0,
+        "bottom": 391.59375,
+        "center_x": 720.0,
+        "center_y": 259.796875
       },
       "avoid": {
-        "x": 72.0,
-        "y": 256.796875,
-        "width": 416.0,
-        "height": 188.796875,
-        "right": 488.0,
-        "bottom": 445.59375,
-        "center_x": 280.0,
-        "center_y": 351.1953125
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
       },
       "placement": {
         "side": "below",
-        "x": 90.0,
-        "y": 465.59,
+        "x": 530.0,
+        "y": 1265.0,
         "width": 380,
-        "height": 164,
-        "score": 1011.40625
+        "height": 132,
+        "score": 212.0
       }
     }
   ]

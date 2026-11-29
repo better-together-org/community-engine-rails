@@ -1,47 +1,47 @@
 {
   "name": "billing_catalog_product",
   "device": "mobile",
-  "url": "/en/billing/catalog",
-  "title": "Plans | Test Host Community",
+  "url": "/en/billing/catalog/products/fb120443-67b6-4918-ab9d-753a85af38b4",
+  "title": "Printed guide | Test Host Community",
   "locale": "en",
-  "role": "visitor",
-  "feature_set": "billing_products",
+  "feature_set": "billing",
   "flow": "billing_catalog_product",
-  "source_spec": "./spec/docs_screenshots/better_together/billing_products_spec.rb",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_lifecycle_journeys_spec.rb",
+  "role": "buyer",
   "callouts": [
     {
-      "selector": "#catalog_billing_product_8f144d25-5b8c-423e-8387-5737a2b9a202",
-      "title": "Price and a button that starts checkout",
+      "selector": "#billing-catalog-product-page",
+      "title": "A product",
       "bullets": [
-        "Price and a button that starts checkout"
+        "What it is and what it costs."
       ],
       "target": {
-        "x": 12.0,
-        "y": 281.671875,
-        "width": 476.0,
-        "height": 186.28125,
-        "right": 488.0,
-        "bottom": 467.953125,
+        "x": 0.0,
+        "y": 130.0,
+        "width": 500.0,
+        "height": 245.9375,
+        "right": 500.0,
+        "bottom": 375.9375,
         "center_x": 250.0,
-        "center_y": 374.8125
+        "center_y": 252.96875
       },
       "avoid": {
-        "x": 12.0,
-        "y": 281.671875,
-        "width": 476.0,
-        "height": 186.28125,
-        "right": 488.0,
-        "bottom": 467.953125,
+        "x": 0.0,
+        "y": 106.0,
+        "width": 500.0,
+        "height": 761.0,
+        "right": 500.0,
+        "bottom": 867.0,
         "center_x": 250.0,
-        "center_y": 374.8125
+        "center_y": 486.5
       },
       "placement": {
         "side": "below",
         "x": 115.0,
-        "y": 487.95,
+        "y": 887.0,
         "width": 270.0,
-        "height": 196,
-        "score": 789.046875
+        "height": 132,
+        "score": 390.0
       }
     }
   ]

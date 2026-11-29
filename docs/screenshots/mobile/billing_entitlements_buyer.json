@@ -1,0 +1,48 @@
+{
+  "name": "billing_entitlements_buyer",
+  "device": "mobile",
+  "url": "/en/billing/entitlements",
+  "title": "My access | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_entitlements_buyer",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_lifecycle_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-entitlements-page",
+      "title": "My access",
+      "bullets": [
+        "What the subscription gives you."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 130.0,
+        "width": 500.0,
+        "height": 256.390625,
+        "right": 500.0,
+        "bottom": 386.390625,
+        "center_x": 250.0,
+        "center_y": 258.1953125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 500.0,
+        "height": 761.0,
+        "right": 500.0,
+        "bottom": 867.0,
+        "center_x": 250.0,
+        "center_y": 486.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 887.0,
+        "width": 270.0,
+        "height": 158,
+        "score": 390.0
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ its own catalog, agreements, geography or tax by hand.
 | A3 | visitor | pick a plan and be sent to sign in, then return to checkout | billing_buyer_account_spec | - | - |
 | A4 | visitor | compare plans in one table (desktop, phone) | billing_catalog_compare_spec | - | - |
 | A5 | buyer | choose between a plan's prices (monthly, yearly) | billing_price_choice_spec | - | - |
-| A6 | visitor | read a product page and its prices | TODO storefront | - | - |
+| A6 | visitor | read a product page and its prices | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | A7 | visitor | billing off: plain 404; steward sees the not-enabled page | billing_public_and_configured_spec | - | - |
 
 ## B. Checkout
@@ -37,7 +37,7 @@ its own catalog, agreements, geography or tax by hand.
 | B3 | buyer | pay by e-Transfer | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | B4 | buyer | pay in full by store credit | billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
 | B5 | buyer | pay part by one method, the rest by another | billing_credit_purchases_spec | - | docs_screenshots billing_credit_journeys |
-| B6 | buyer | free ($0) plan checks out with no method | TODO free_plan | - | - |
+| B6 | buyer | free ($0) plan checks out with no method | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | B7 | buyer | type a new address, pick country and province | billing_buyer_account_spec, billing_typed_address_spec | W | - |
 | B8 | buyer | see tax lines for the address (NL, QC, none) | billing_tax_display_spec | W | docs_screenshots billing_offline_journeys (nl, qc, none) |
 | B9 | buyer | read and tick each agreement; box stays locked until read | checkout_agreement_modal_spec, checkout_agreement_ticks_spec, checkout_agreement_keyboard_spec, billing_buyer_journey_spec | W | - |
@@ -45,7 +45,7 @@ its own catalog, agreements, geography or tax by hand.
 | B11 | buyer | buy a product (one-off, top-up) | billing_product_checkout_spec | - | - |
 | B12 | buyer | blocked from buying a plan already held | TODO duplicate_subscription | - | - |
 | B13 | buyer | see only methods available to buyers | TODO buyer_methods | - | - |
-| B14 | buyer | mixed order: recurring plan plus one-time product | TODO mixed_order | - | - |
+| B14 | buyer | mixed order: recurring plan plus one-time product | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 
 ## C. Buyer account
 
@@ -59,14 +59,14 @@ its own catalog, agreements, geography or tax by hand.
 | C6 | buyer | add a payment to an unpaid order | billing_credit_purchases_spec | - | docs_screenshots billing_credit_journeys |
 | C7 | buyer | download invoice and receipt PDFs | TODO documents | - | - |
 | C8 | buyer | email me this receipt again | TODO documents | - | - |
-| C9 | buyer | subscriptions list and detail | TODO subscription_lifecycle | W | - |
+| C9 | buyer | subscriptions list and detail | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | C10 | buyer | cancel at period end, then resume | billing_buyer_account_spec | - | - |
 | C11 | buyer | change plan from the next period; withdraw it | billing_buyer_account_spec | - | - |
 | C12 | buyer | switch monthly to yearly on the same plan | billing_buyer_account_spec | - | - |
-| C13 | buyer | change the renewal method | TODO subscription_lifecycle | - | - |
-| C14 | buyer | accept new agreements on a live subscription | TODO subscription_lifecycle | - | - |
+| C13 | buyer | change the renewal method | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
+| C14 | buyer | accept new agreements on a live subscription | TODO subscription_lifecycle (agreement re-acceptance not yet driven; needs a reacceptance setup) | - | - |
 | C15 | buyer | pay a renewal invoice; steward records it | billing_renewal_spec | - | - |
-| C16 | buyer | my access: entitlements and allowance use | TODO entitlements | W | - |
+| C16 | buyer | my access: entitlements and allowance use | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | C17 | buyer | store credit: lots, expiry, history | billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
 | C18 | buyer | redeem a promotion code | TODO promotions | - | - |
 | C19 | buyer | billing addresses: add, make default | billing_account_settings_spec | - | - |
@@ -115,7 +115,7 @@ its own catalog, agreements, geography or tax by hand.
 | E12 | steward | tax registrations: add, edit | TODO tax_registrations | - | - |
 | E13 | steward | create a promotion; activate and deactivate | TODO promotions | - | - |
 | E14 | steward | store credit lookup and grant (platform currency) | credit_person_lookup_spec, billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
-| E15 | steward | allowances: view and edit | TODO entitlements | - | - |
+| E15 | steward | allowances: view and edit | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | E16 | steward | notification and event log; replay an event | TODO events | - | - |
 
 ## F. Steward: subscribers, reports, hosted
