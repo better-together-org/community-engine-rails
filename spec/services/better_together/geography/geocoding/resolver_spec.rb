@@ -137,4 +137,29 @@ RSpec.describe BetterTogether::Geography::Geocoding::Resolver do
       expect { described_class.call(address, config: config) }.to raise_error(Errno::ECONNREFUSED)
     end
   end
+
+  describe 'where the query text comes from' do
+    before { stub_request(:get, regional_url).to_return(body: '[]') }
+
+    it 'treats a public building with a private address as non-public and does not fall back' do
+      Geocoder::Lookup::Test.add_stub(query, [{ 'coordinates' => [49.0, -58.0] }])
+      address.update!(privacy: 'private')
+      building = create(:building, address: address, privacy: 'public')
+
+      resolution = described_class.call(building, config: config)
+
+      expect(resolution).to have_attributes(coordinates: nil, geocoder: 'atlantic')
+    end
+
+    it 'matches an event to an override through its located address' do
+      event = create(:event, :upcoming)
+      create(:locatable_location, locatable: event, location: address)
+      request = stub_request(:get, regional_url).to_return(body: regional_body)
+
+      resolution = described_class.call(event.reload, config: config)
+
+      expect(request).to have_been_requested
+      expect(resolution.geocoder).to eq('atlantic')
+    end
+  end
 end

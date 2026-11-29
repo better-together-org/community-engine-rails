@@ -2,6 +2,10 @@
 
 `GeocodingJob` asks `BetterTogether::Geography::Geocoding::Resolver` which geocoder answers for a record. With no configuration the behaviour is unchanged: `geocodable.geocode`, then one `Geocoder.search` for the raw result. Stage 0 specs (`geocoding_job_baseline_spec.rb`) pin that and pass unchanged.
 
+## Flow
+
+The geocoding step of the [geography system flow](../../diagrams/source/geography_system_flow.mmd) ([PNG](../../diagrams/exports/png/geography_system_flow.png), [SVG](../../diagrams/exports/svg/geography_system_flow.svg)) shows regional selection, the HMAC cache and the fallback decision.
+
 ## Configuring a regional override
 
 ```ruby
@@ -14,7 +18,7 @@ BetterTogether.geocoding.regional_override(
 )
 ```
 
-- A record matches when its address country or state/province equals an entry (accents, case and punctuation ignored). Events use their location's address.
+- A record matches when its address country or state/province equals an entry (accents, case and punctuation ignored). Events use their located place and its address. A record counts as public only if every record its query text comes from (itself, its address, its located place) is public.
 - Settings live on an instance of `RegionalNominatim`, a `Geocoder::Lookup::Nominatim` subclass. Nothing global changes and the gem's own cache is not used. `ca_file` is applied through `configure_ssl!`.
 - Results are cached in `Rails.cache` under an HMAC of the query, so keys never hold address text.
 

@@ -70,7 +70,7 @@ module BetterTogether
         def fallback_allowed?(override)
           return false unless override.fallback == :default
 
-          public_record? || override.fallback_non_public
+          sources.public? || override.fallback_non_public
         end
 
         def regional_search(override)
@@ -96,12 +96,12 @@ module BetterTogether
           Resolution.new(coordinates: coords, result: data, geocoder: label, outcome: outcome)
         end
 
-        def public_record?
-          !@geocodable.respond_to?(:privacy) || @geocodable.privacy.to_s == 'public'
+        def sources
+          @sources ||= QuerySources.new(@geocodable)
         end
 
         def matching_override
-          country, region = place
+          country, region = sources.place
           @config.overrides.find { |o| matches?(o, country, region) }
         end
 
@@ -109,13 +109,6 @@ module BetterTogether
           return true if country && override.countries.any? { |c| same?(c, country) }
 
           region.present? && override.regions.any? { |r| same?(r, region) }
-        end
-
-        def place
-          source = [@geocodable, @geocodable.try(:address)].compact.find { |s| s.respond_to?(:country_name) }
-          return [nil, nil] unless source
-
-          [source.country_name.presence, source.try(:state_province_name).presence]
         end
 
         def same?(left, right)
@@ -130,7 +123,7 @@ module BetterTogether
         def instrument(resolution)
           ActiveSupport::Notifications.instrument(
             EVENT, geocoder: resolution.geocoder, outcome: resolution.outcome,
-                   geocodable_type: @geocodable.class.name, public: public_record?
+                   geocodable_type: @geocodable.class.name, public: sources.public?
           )
         end
       end
