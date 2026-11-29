@@ -58,7 +58,7 @@ RSpec.describe 'Documentation screenshots for checkout and purchase terms', # ru
         audience: %w[member],
         journey_step: 'As a member, I choose how I want to pay.',
         callouts: [{ id: 'methods', title: 'Choose a method', description: 'Only ways the seller has switched on can be chosen.' }],
-        accessibility_notes: 'Options are radio buttons with labels; unavailable ones are disabled and explained in text.'
+        accessibility_notes: 'Options are radio buttons with labels. A buyer sees only usable ways; stewards also see the rest, explained.'
       }
     ) do
       visit_billing("checkout/new?price_id=#{cash_plan.id}")
