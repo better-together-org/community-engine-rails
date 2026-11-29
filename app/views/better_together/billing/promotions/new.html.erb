@@ -28,7 +28,7 @@
       </div>
       <div class="col-md-3">
         <%= label_tag 'billing-promotion-currency', t('better_together.billing.credit.field_currency'), class: 'form-label' %>
-        <%= select_tag :currency, options_for_select(BetterTogether::Billing::Plan::SUPPORTED_CURRENCY_CODES, params[:currency]), id: 'billing-promotion-currency', class: 'form-select' %>
+        <%= select_tag :currency, options_for_select(BetterTogether::Billing::Configuration.enabled_currencies(billing_owner), params[:currency].presence || BetterTogether::Billing::Configuration.primary_currency(billing_owner)), id: 'billing-promotion-currency', class: 'form-select' %>
       </div>
       <div class="col-md-4">
         <%= label_tag 'billing-promotion-credit-days', t('better_together.billing.promotions.field_credit_days'), class: 'form-label' %>

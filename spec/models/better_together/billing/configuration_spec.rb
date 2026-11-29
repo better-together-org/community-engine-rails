@@ -58,6 +58,26 @@ module BetterTogether
         expect(described_class.enabled_currencies(create(:better_together_platform), {})).to eq([])
       end
 
+      it 'uses the steward\'s choice once made, ignoring the host default and prices on sale' do
+        platform = create(:better_together_platform)
+        create(:better_together_billing_price, platform:, currency: 'GBP', product: create(:better_together_billing_product, platform:))
+        platform.update!(billing_currency_settings: { 'enabled' => %w[usd eur], 'primary' => 'eur' })
+
+        expect(described_class.currencies_chosen?(platform)).to be(true)
+        expect(described_class.enabled_currencies(platform, { 'BT_BILLING_DEFAULT_CURRENCY' => 'CAD' })).to eq(%w[EUR USD])
+        expect(described_class.primary_currency(platform, {})).to eq('EUR')
+      end
+
+      it 'falls back to the host default, then the first enabled currency, for the primary currency' do
+        platform = create(:better_together_platform)
+        expect(described_class.primary_currency(platform, {})).to be_nil
+        expect(described_class.primary_currency(platform, { 'BT_BILLING_DEFAULT_CURRENCY' => 'cad' })).to eq('CAD')
+
+        platform.update!(billing_currency_settings: { 'enabled' => %w[EUR USD], 'primary' => 'GBP' })
+        expect(described_class.primary_currency(platform, { 'BT_BILLING_DEFAULT_CURRENCY' => 'USD' })).to eq('USD')
+        expect(described_class.primary_currency(platform, {})).to eq('EUR')
+      end
+
       it 'caps one steward credit grant, 1000 in major units unless configured' do
         expect(described_class.max_credit_grant_minor('USD', {})).to eq(100_000)
         expect(described_class.max_credit_grant_minor('JPY', { 'BT_BILLING_MAX_CREDIT_GRANT' => '5000' })).to eq(5000)

@@ -22,6 +22,7 @@ module BetterTogether
 
         after_initialize :read_price, if: :persisted?
         after_save :write_price
+        validate :currency_is_enabled, if: -> { currency.present? && (new_record? || currency_changed?) }
       end
 
       # The recurring price a new subscription starts on: the newest one in sale.
@@ -37,6 +38,14 @@ module BetterTogether
       end
 
       private
+
+      # Once a steward has chosen the platform's currencies, a plan is priced in one of them.
+      def currency_is_enabled
+        owner = platform
+        return unless owner && Configuration.currencies_chosen?(owner)
+
+        errors.add(:currency, :not_enabled) unless Configuration.enabled_currencies(owner).include?(currency)
+      end
 
       def read_price
         price = current_price

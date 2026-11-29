@@ -29,6 +29,25 @@ RSpec.describe BetterTogether::Billing::PricesController do
       expect(response.body).to include('billing-price-form', 'billing-price-immutable-note')
     end
 
+    it 'limits the price form to the enabled currencies, starting with the default' do
+      host_platform.update!(billing_currency_settings: { 'enabled' => %w[CAD EUR], 'primary' => 'EUR' })
+
+      get better_together.new_billing_product_price_path(product, locale:)
+
+      expect(response.body).to include('<option selected="selected" value="EUR">')
+      expect(response.body).to include('value="CAD"')
+      expect(response.body).not_to include('value="USD"')
+    end
+
+    it 'refuses a price in a currency that is not enabled' do
+      host_platform.update!(billing_currency_settings: { 'enabled' => %w[CAD], 'primary' => 'CAD' })
+
+      expect do
+        post better_together.billing_product_prices_path(product, locale:), params: { billing_price: { amount: '5.00', currency: 'USD' } }
+      end.not_to change(BetterTogether::Billing::Price, :count)
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+
     it 'adds a price from an amount typed in major units', :aggregate_failures do
       post prices_path, params: { billing_price: { amount: '7.50', currency: 'USD', label_en: 'Early bird' } }
 

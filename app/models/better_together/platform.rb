@@ -315,6 +315,17 @@ module BetterTogether
       self.settings = settings.merge('feature_gate_rollouts' => sanitized)
     end
 
+    # What the steward chose for billing currencies: { 'enabled' => ['CAD'], 'primary' => 'CAD' }. Blank means not chosen yet
+    # (see Billing::Configuration.enabled_currencies for what applies then).
+    def billing_currency_settings
+      raw = settings&.fetch('billing_currencies', {})
+      raw.is_a?(Hash) ? raw.stringify_keys : {}
+    end
+
+    def billing_currency_settings=(value)
+      self.settings = settings.merge('billing_currencies' => value.to_h.stringify_keys.slice('enabled', 'primary'))
+    end
+
     # Per-platform override of the initial quota limits, { 'media_storage' =>
     # { 'person' => bytes, ... } }. Blank/absent means "inherit" (see Quotas::Defaults).
     def quota_default_limits

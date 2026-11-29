@@ -3,7 +3,7 @@
 <% persisted = billing_plan.persisted? %>
 <% linked = billing_plan.linked? %>
 <% link_mode = billing_plan.link_existing && !persisted %>
-<% selected_currency = billing_plan.currency.presence || BetterTogether::Billing::Configuration.default_currency %>
+<% selected_currency = billing_plan.currency.presence || BetterTogether::Billing::Configuration.primary_currency(billing_owner) %>
 <%= form_with(
       model: billing_plan,
       url: persisted ? billing_plan_path(billing_plan) : billing_plans_path,

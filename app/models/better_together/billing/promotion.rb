@@ -35,6 +35,7 @@ module BetterTogether
       validates :redemptions_count, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
       validate :window_in_order
       validate :purposes_known
+      validate :currency_is_enabled, on: :create
 
       scope :active, -> { where(active: true) }
 
@@ -63,6 +64,13 @@ module BetterTogether
       def redeemable?(now = Time.current) = active? && started?(now) && !ended?(now) && !exhausted?
 
       private
+
+      # Once a steward has chosen the platform's currencies, a promotion gives credit in one of them.
+      def currency_is_enabled
+        return unless platform && currency.present? && Configuration.currencies_chosen?(platform)
+
+        errors.add(:currency, :not_enabled) unless Configuration.enabled_currencies(platform).include?(currency)
+      end
 
       def window_in_order
         errors.add(:ends_at, :after_start) if starts_at && ends_at && ends_at <= starts_at
