@@ -43,6 +43,17 @@ RSpec.describe 'Billing store credit DOM contract', type: :request do # rubocop:
                dom_id(account))
   end
 
+  it 'says so when the platform has no currency to grant credit in' do
+    sign_in steward_user
+    create(:better_together_person_platform_membership, joinable: host_platform, member: buyer)
+    allow(BetterTogether::Billing::Configuration).to receive(:enabled_currencies).and_return([])
+
+    get "/#{locale}/billing/credit_accounts?person_id=#{buyer.id}"
+
+    expect_ids('billing-credit-holder', 'billing-credit-no-currencies')
+    expect(response.body).not_to include('id="billing-credit-grant-form"')
+  end
+
   it 'exposes the steward\'s view of one account' do
     sign_in steward_user
 

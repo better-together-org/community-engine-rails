@@ -15,11 +15,12 @@ end
 # spec/support/better_together/billing_configuration.rb.
 RSpec.shared_context 'with billing switched on' do
   around do |example|
-    previous = ENV.fetch('BT_BILLING_ENABLED', nil)
+    previous = ENV.values_at('BT_BILLING_ENABLED', 'BT_BILLING_DEFAULT_CURRENCY')
     ENV['BT_BILLING_ENABLED'] = 'true'
+    ENV['BT_BILLING_DEFAULT_CURRENCY'] ||= 'USD'
     example.run
   ensure
-    previous.nil? ? ENV.delete('BT_BILLING_ENABLED') : ENV['BT_BILLING_ENABLED'] = previous
+    %w[BT_BILLING_ENABLED BT_BILLING_DEFAULT_CURRENCY].zip(previous) { |key, value| value.nil? ? ENV.delete(key) : ENV[key] = value }
   end
 end
 

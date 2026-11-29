@@ -21,6 +21,7 @@ RSpec.describe BetterTogether::Billing::Credit::Grant do
   end
 
   it 'keeps one account per person and currency, adding to it' do
+    allow(BetterTogether::Billing::Configuration).to receive(:enabled_currencies).and_return(%w[CAD USD])
     grant
     grant(idempotency_key: 'grant-2', amount_cents: 500)
     grant(idempotency_key: 'grant-3', currency: 'CAD')
@@ -34,6 +35,10 @@ RSpec.describe BetterTogether::Billing::Credit::Grant do
 
     expect { expect(grant).to eq(first) }.not_to change(BetterTogether::Billing::CreditEntry, :count)
     expect(account_of.balance_cents).to eq(2500)
+  end
+
+  it 'refuses a steward grant in a currency the platform has not enabled' do
+    expect { grant(currency: 'GBP') }.to raise_error(BetterTogether::Billing::Credit::Refused, /not enabled/)
   end
 
   it 'never lets a steward give themselves credit' do

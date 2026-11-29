@@ -40,10 +40,10 @@ module BetterTogether
           value('BT_BILLING_DEFAULT_CURRENCY', env)&.upcase
         end
 
-        # The currencies `platform` has enabled: the one the host set as its default and every currency of a price it has on sale.
+        # The currencies `platform` has enabled: the host default and every currency of a price the platform itself has on sale.
         # Store credit is only given in these, so a steward cannot issue money the platform has no way to spend.
         def enabled_currencies(platform, env = ENV)
-          sold = platform.billing_prices.active.distinct.pluck(:currency)
+          sold = platform.billing_prices.active.sold_by_platform.distinct.pluck(:currency)
           [default_currency(env), *sold].compact.uniq.sort
         end
 

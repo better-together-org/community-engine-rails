@@ -108,6 +108,7 @@ RSpec.describe BetterTogether::Billing::CreditAccountsController do
 
       it 'offers no grant form, and says why, when the platform has no currency enabled' do
         host_platform.billing_prices.destroy_all
+        ENV.delete('BT_BILLING_DEFAULT_CURRENCY')
 
         get accounts_path(person_id: buyer.id)
 
