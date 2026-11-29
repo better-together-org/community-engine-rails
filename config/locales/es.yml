@@ -1154,6 +1154,7 @@ es:
         enabled_label: Monedas en uso
         errors:
           in_use_credit: "%{currency} todavía tiene crédito de tienda sin gastar."
+          in_use_orders: "%{currency} todavía tiene pedidos pendientes de pago."
           in_use_prices: "%{currency} todavía tiene precios a la venta. Archívelos
             primero."
           in_use_subscriptions: "%{currency} todavía tiene suscripciones activas."

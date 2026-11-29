@@ -6,7 +6,7 @@ A platform's stewards choose which currencies it sells and gives store credit in
 
 - Screen: `/billing/currencies/edit`, linked from the payment methods page (`#billing-currencies-summary`). A multi-select (SlimSelect) lists the currencies in use; a select sets the default, and only offers what is picked.
 - Storage: the platform's `settings` (`billing_currency_settings`: `enabled` list and `primary`). No table or migration.
-- Rules: `Billing::Currencies::Update`. The default must be among the currencies in use, codes must be billable, and a currency cannot be dropped while a price on sale, a live subscription or unspent credit uses it. The screen says which.
+- Rules: `Billing::Currencies::Update`. The default must be among the currencies in use, codes must be billable, and a currency cannot be dropped while a price on sale, a live subscription, an order waiting for payment or unspent credit uses it. The screen says which.
 
 ## What it controls
 

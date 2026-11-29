@@ -30,13 +30,25 @@ module BetterTogether
         def self.uses_of(platform, code)
           { prices: platform.billing_prices.active.exists?(currency: code),
             subscriptions: live_subscriptions(platform, code).exists?,
+            orders: platform.billing_orders.unpaid.exists?(currency: code),
             credit: platform.billing_credit_accounts.where(currency: code).exists?(['balance_cents > 0']) }
             .select { |_, used| used }.keys
         end
 
+        # Every currency something on the platform still uses, whether or not the fallback list would have named it: a live
+        # subscription can sit on an archived price, and credit or an open order outlives the price it came from.
+        def self.currencies_in_play(platform)
+          held = platform.billing_credit_accounts.where(CreditAccount.arel_table[:balance_cents].gt(0))
+          [Configuration.enabled_currencies(platform), *[live_terms(platform), platform.billing_orders.unpaid, held]
+            .map { |records| records.distinct.pluck(:currency) }].flatten.uniq
+        end
+
+        def self.live_terms(platform)
+          platform.billing_subscription_terms.joins(:pay_subscription).where(pay_subscriptions: { status: LIVE_STATUSES })
+        end
+
         def self.live_subscriptions(platform, code)
-          platform.billing_subscription_terms.joins(:pay_subscription)
-                  .where(currency: code, pay_subscriptions: { status: LIVE_STATUSES })
+          live_terms(platform).where(currency: code)
         end
 
         private
@@ -52,7 +64,7 @@ module BetterTogether
         end
 
         def in_use
-          (Configuration.enabled_currencies(platform) - enabled).flat_map do |code|
+          (self.class.currencies_in_play(platform) - enabled).flat_map do |code|
             self.class.uses_of(platform, code).map { |use| [:"in_use_#{use}", code] }
           end
         end

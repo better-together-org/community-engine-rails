@@ -1159,6 +1159,7 @@ en:
         enabled_label: Currencies in use
         errors:
           in_use_credit: "%{currency} still has store credit that has not been spent."
+          in_use_orders: "%{currency} still has orders waiting for payment."
           in_use_prices: "%{currency} still has prices on sale. Archive them first."
           in_use_subscriptions: "%{currency} still has live subscriptions."
           none_enabled: Choose at least one currency.

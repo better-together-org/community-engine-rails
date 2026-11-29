@@ -1166,6 +1166,7 @@ fr:
         enabled_label: Devises utilisées
         errors:
           in_use_credit: "%{currency} a encore du crédit en magasin non dépensé."
+          in_use_orders: "%{currency} a encore des commandes en attente de paiement."
           in_use_prices: "%{currency} a encore des prix en vente. Archivez-les d'abord."
           in_use_subscriptions: "%{currency} a encore des abonnements actifs."
           none_enabled: Choisissez au moins une devise.

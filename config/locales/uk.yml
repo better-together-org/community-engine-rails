@@ -1144,6 +1144,7 @@ uk:
         enabled_label: Валюти, що використовуються
         errors:
           in_use_credit: "%{currency} усе ще має невитрачений кредит магазину."
+          in_use_orders: "%{currency} усе ще має замовлення, що очікують оплати."
           in_use_prices: "%{currency} усе ще має ціни в продажу. Спочатку архівуйте
             їх."
           in_use_subscriptions: "%{currency} усе ще має активні підписки."
