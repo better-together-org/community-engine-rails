@@ -27,12 +27,15 @@ module BetterTogether
 
       # The same message for a non-member and an unknown id, so a refusal never says whether the person exists.
       def lot_refusal
+        return t('better_together.billing.credit.grant_currency_not_enabled', currency:) unless currency_enabled?
         return t('better_together.billing.credit.grant_refused') unless over_maximum?
 
         t('better_together.billing.credit.grant_too_large', maximum: helpers.billing_amount(maximum_minor, currency))
       end
 
       def over_maximum? = amount_minor.to_i > maximum_minor
+
+      def currency_enabled? = Configuration.enabled_currencies(billing_owner).include?(currency)
 
       def currency = params[:currency].to_s.upcase
 
@@ -44,7 +47,7 @@ module BetterTogether
         return if params[:token].to_s.strip.blank?
 
         cents = amount_minor
-        return unless cents&.positive? && Plan::SUPPORTED_CURRENCY_CODES.include?(currency)
+        return unless cents&.positive? && currency_enabled?
 
         Credit::Grant.call(**grant_attributes(holder, currency, cents))
       rescue Credit::Refused

@@ -11,6 +11,15 @@ RSpec.shared_context 'with store credit fixtures' do
   let(:steward) { create(:better_together_person) }
   let(:credit) { BetterTogether::Billing::Credit }
 
+  # Stewards can only grant in an enabled currency; USD is the host's default here.
+  around do |example|
+    previous = ENV.fetch('BT_BILLING_DEFAULT_CURRENCY', nil)
+    ENV['BT_BILLING_DEFAULT_CURRENCY'] ||= 'USD'
+    example.run
+  ensure
+    previous.nil? ? ENV.delete('BT_BILLING_DEFAULT_CURRENCY') : ENV['BT_BILLING_DEFAULT_CURRENCY'] = previous
+  end
+
   before do
     host_platform.billing_processor_settings.create!(processor: 'store_credit', enabled: true, acknowledge: true,
                                                      purposes: %w[subscription one_time ticket exchange])

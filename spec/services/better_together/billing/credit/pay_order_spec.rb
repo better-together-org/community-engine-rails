@@ -76,6 +76,7 @@ RSpec.describe BetterTogether::Billing::Credit::PayOrder do # rubocop:disable RS
     end
 
     it 'does not spend credit in another currency' do
+      allow(BetterTogether::Billing::Configuration).to receive(:enabled_currencies).and_return(%w[CAD USD])
       grant_credit(9000, currency: 'CAD')
 
       expect { place_with_credit }.to raise_error(refused)
