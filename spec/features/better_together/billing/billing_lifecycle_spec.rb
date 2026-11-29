@@ -19,6 +19,7 @@ RSpec.describe 'Billing storefront and subscription lifecycle', :js, :no_auth, :
   def activate_subscription
     capybara_login_as_user
     order = place_checkout('cash', target: monthly_plan)
+    yield if block_given?
     sign_in_as(:steward)
     visit_billing("sales/#{order.id}")
     click_and_run_jobs("#billing-offline-confirm-btn-#{order.offline_payments.first.id}")
@@ -62,6 +63,23 @@ RSpec.describe 'Billing storefront and subscription lifecycle', :js, :no_auth, :
     find('#subscription-method-change-select').find('option', text: 'Cheque').select_option
     click_and_confirm('#subscription-method-change-btn')
     expect(page).to have_css('.alert', wait: 15)
+  end
+
+  # No person triggers this: the renewal job finds the terms changed and parks the invoice until the payer accepts.
+  it 'asks the payer to accept changed agreements before a renewal', :aggregate_failures do
+    # Changed after checkout and before the payment lands, so the first renewal finds the terms changed.
+    activate_subscription do
+      BetterTogether::Agreement.find_by!(platform: host_platform, identifier: 'subscription_agreement')
+                               .update!(title: 'Changed terms', requires_reacceptance: true)
+    end
+    term = BetterTogether::Billing::SubscriptionTerm.order(:created_at).last
+    expect(term.periods.order(:ends_at).last).to be_needs_agreement
+    visit_billing("subscriptions/#{term.id}")
+    expect(page).to have_css('#subscription-agreements-form', wait: 10)
+    all('#subscription-agreements-form input[type=checkbox]').each(&:check)
+    click_button 'subscription-accept-btn'
+    expect(page).to have_no_css('#subscription-agreements-form', wait: 15)
+    expect_axe_clean
   end
 
   it 'lists what the subscription gives access to', :aggregate_failures do

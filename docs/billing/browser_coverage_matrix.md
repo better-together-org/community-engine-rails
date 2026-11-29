@@ -64,7 +64,7 @@ its own catalog, agreements, geography or tax by hand.
 | C11 | buyer | change plan from the next period; withdraw it | billing_buyer_account_spec | - | - |
 | C12 | buyer | switch monthly to yearly on the same plan | billing_buyer_account_spec | - | - |
 | C13 | buyer | change the renewal method | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
-| C14 | buyer | accept new agreements on a live subscription | TODO subscription_lifecycle (agreement re-acceptance not yet driven; needs a reacceptance setup) | - | - |
+| C14 | buyer | accept new agreements on a live subscription | billing_lifecycle_spec | W | - (form is a plain checkbox list) |
 | C15 | buyer | pay a renewal invoice; steward records it | billing_renewal_spec | - | - |
 | C16 | buyer | my access: entitlements and allowance use | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | C17 | buyer | store credit: lots, expiry, history | billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
