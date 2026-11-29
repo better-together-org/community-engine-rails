@@ -35,8 +35,8 @@ its own catalog, agreements, geography or tax by hand.
 | B1 | buyer | pay by cash, place order, see instructions | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | B2 | buyer | pay by cheque | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | B3 | buyer | pay by e-Transfer | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
-| B4 | buyer | pay in full by store credit | TODO credit_purchases | W | - |
-| B5 | buyer | pay part by one method, the rest by another | TODO partial_payments | - | - |
+| B4 | buyer | pay in full by store credit | billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
+| B5 | buyer | pay part by one method, the rest by another | billing_credit_purchases_spec | - | docs_screenshots billing_credit_journeys |
 | B6 | buyer | free ($0) plan checks out with no method | TODO free_plan | - | - |
 | B7 | buyer | type a new address, pick country and province | billing_buyer_account_spec, billing_typed_address_spec | W | - |
 | B8 | buyer | see tax lines for the address (NL, QC, none) | billing_tax_display_spec | W | docs_screenshots billing_offline_journeys (nl, qc, none) |
@@ -56,7 +56,7 @@ its own catalog, agreements, geography or tax by hand.
 | C3 | buyer | order detail: lines, payments, agreements | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | C4 | buyer | cancel an unpaid order | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | C5 | buyer | say "I sent it" on an offline payment | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
-| C6 | buyer | add a payment to an unpaid order | TODO partial_payments | - | - |
+| C6 | buyer | add a payment to an unpaid order | billing_credit_purchases_spec | - | docs_screenshots billing_credit_journeys |
 | C7 | buyer | download invoice and receipt PDFs | TODO documents | - | - |
 | C8 | buyer | email me this receipt again | TODO documents | - | - |
 | C9 | buyer | subscriptions list and detail | TODO subscription_lifecycle | W | - |
@@ -67,7 +67,7 @@ its own catalog, agreements, geography or tax by hand.
 | C14 | buyer | accept new agreements on a live subscription | TODO subscription_lifecycle | - | - |
 | C15 | buyer | pay a renewal invoice; steward records it | billing_renewal_spec | - | - |
 | C16 | buyer | my access: entitlements and allowance use | TODO entitlements | W | - |
-| C17 | buyer | store credit: lots, expiry, history | TODO credit_purchases | W | - |
+| C17 | buyer | store credit: lots, expiry, history | billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
 | C18 | buyer | redeem a promotion code | TODO promotions | - | - |
 | C19 | buyer | billing addresses: add, make default | billing_account_settings_spec | - | - |
 | C20 | buyer | notification preferences on and off | billing_account_settings_spec | - | - |
@@ -114,7 +114,7 @@ its own catalog, agreements, geography or tax by hand.
 | E11 | steward | plan or product sync with a processor | plan_form_lookups_spec | - | - |
 | E12 | steward | tax registrations: add, edit | TODO tax_registrations | - | - |
 | E13 | steward | create a promotion; activate and deactivate | TODO promotions | - | - |
-| E14 | steward | store credit lookup and grant (platform currency) | credit_person_lookup_spec, TODO credit_purchases | W | - |
+| E14 | steward | store credit lookup and grant (platform currency) | credit_person_lookup_spec, billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
 | E15 | steward | allowances: view and edit | TODO entitlements | - | - |
 | E16 | steward | notification and event log; replay an event | TODO events | - | - |
 

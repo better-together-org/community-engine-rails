@@ -77,9 +77,10 @@ module BetterTogether
 
     # Drives checkout as the signed-in buyer: the way of paying, the address (a saved one, or typed when none is
     # saved), the agreements, then Place order. Returns the order it made.
-    def place_checkout(method, target: nil, **address) # rubocop:disable Metrics/AbcSize
+    def place_checkout(method, target: nil, parts: {}, **address) # rubocop:disable Metrics/AbcSize
       visit(checkout_path(target, method))
       find("#billing-checkout-method-#{method}").click
+      parts.each { |part, amount| fill_in "billing-checkout-part-#{part}", with: amount }
       click_button 'billing-checkout-continue-btn'
       expect(page).to have_css('#billing-checkout-address-select, #billing-checkout-new-address', visible: :all, wait: 10)
       type_billing_address(**address) if page.has_css?('#billing-checkout-new-address', wait: 1)
