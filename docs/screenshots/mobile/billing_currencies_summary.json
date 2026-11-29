@@ -1,0 +1,47 @@
+{
+  "name": "billing_currencies_summary",
+  "device": "mobile",
+  "url": "/en/billing/processor_settings",
+  "title": "Payment methods | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_currencies",
+  "flow": "billing_currencies_summary",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_currencies_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-currencies-summary",
+      "title": "Currencies",
+      "bullets": [
+        "The currencies in use and the default, with a link to change them."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 801.390625,
+        "width": 461.0,
+        "height": 120.1875,
+        "right": 473.0,
+        "bottom": 921.578125,
+        "center_x": 242.5,
+        "center_y": 861.484375
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 485.0,
+        "height": 1151.0,
+        "right": 485.0,
+        "bottom": 1257.0,
+        "center_x": 242.5,
+        "center_y": 681.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 184
+      }
+    }
+  ]
+}

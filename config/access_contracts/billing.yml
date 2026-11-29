@@ -13,6 +13,7 @@ controllers:
 - better_together/billing/credit_accounts
 - better_together/billing/credit_grants
 - better_together/billing/credits
+- better_together/billing/currency_settings
 - better_together/billing/entitlements
 - better_together/billing/events
 - better_together/billing/grants

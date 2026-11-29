@@ -32,6 +32,7 @@ module BetterTogether
       validates :interval_count, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 36 }
       validates :lookup_key, uniqueness: { scope: :platform_id }, allow_nil: true
       validate :same_platform_as_product
+      validate :currency_is_enabled, on: :create
       validate :terms_unchanged, on: :update
 
       before_validation :take_platform_from_product, on: :create
@@ -113,6 +114,14 @@ module BetterTogether
         return unless amount_cents_changed? || currency_changed? || kind_changed? || interval_changed? || interval_count_changed?
 
         errors.add(:base, :price_is_immutable)
+      end
+
+      # Once a steward has chosen the platform's currencies, a new price is in one of them.
+      def currency_is_enabled
+        owner = product&.platform
+        return unless owner && currency.present? && Configuration.currencies_chosen?(owner)
+
+        errors.add(:currency, :not_enabled) unless Configuration.enabled_currencies(owner).include?(currency)
       end
 
       def same_platform_as_product

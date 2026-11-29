@@ -40,11 +40,29 @@ module BetterTogether
           value('BT_BILLING_DEFAULT_CURRENCY', env)&.upcase
         end
 
-        # The currencies `platform` has enabled: the host default and every currency of a price the platform itself has on sale.
-        # Store credit is only given in these, so a steward cannot issue money the platform has no way to spend.
+        # The currencies `platform` has enabled. A steward's choice wins; until one is made, the host's default currency and every
+        # currency of a price on sale count, so nothing stops working on upgrade. Store credit and prices use only these.
         def enabled_currencies(platform, env = ENV)
+          return chosen_currencies(platform) if currencies_chosen?(platform)
+
           sold = platform.billing_prices.active.sold_by_platform.distinct.pluck(:currency)
           [default_currency(env), *sold].compact.uniq.sort
+        end
+
+        def chosen_currencies(platform)
+          Array(platform.billing_currency_settings['enabled']).map { |code| code.to_s.upcase }.compact_blank.uniq.sort
+        end
+
+        # Whether a steward has chosen the currencies; until then nothing is refused for its currency.
+        def currencies_chosen?(platform)
+          Array(platform.billing_currency_settings['enabled']).compact_blank.any?
+        end
+
+        # The currency a new price or credit grant starts with: the steward's choice, else the host's default, else the first enabled.
+        def primary_currency(platform, env = ENV)
+          enabled = enabled_currencies(platform, env)
+          wanted = [platform.billing_currency_settings['primary'].to_s.upcase.presence, default_currency(env)].compact
+          wanted.find { |code| enabled.include?(code) } || enabled.first
         end
 
         # The most one steward grant may give, in minor units of `code`. BT_BILLING_MAX_CREDIT_GRANT is

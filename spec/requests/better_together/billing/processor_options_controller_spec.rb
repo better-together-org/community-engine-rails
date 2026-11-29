@@ -52,6 +52,14 @@ RSpec.describe BetterTogether::Billing::ProcessorOptionsController do
       expect(rows.pluck('value')).to all(satisfy { |code| BetterTogether::Billing::Plan::SUPPORTED_CURRENCY_CODES.include?(code) })
     end
 
+    it 'offers only the platform\'s enabled currencies once a steward has chosen them' do
+      BetterTogether::Platform.find_by(host: true).update!(billing_currency_settings: { 'enabled' => %w[CAD EUR], 'primary' => 'CAD' })
+
+      lookup(kind: 'currencies')
+
+      expect(rows.pluck('value')).to match_array(%w[CAD EUR])
+    end
+
     it 'falls back to core\'s own lists when the processor has no lookups' do
       BetterTogether.clear_adapters!(BetterTogether::Billing::ADAPTER_GROUP)
       BetterTogether::Billing.register_processor(:fake, -> { BetterTogether::Billing::FakeAdapter.new(capabilities: %i[catalog_sync]) })

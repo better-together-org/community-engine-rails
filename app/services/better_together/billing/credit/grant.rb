@@ -63,15 +63,17 @@ module BetterTogether
           origin == 'steward_grant' && amount_cents > Configuration.max_credit_grant_minor(currency)
         end
 
+        # Credit a steward gives is in a currency the platform has enabled. A promotion's currency is checked when it is made, and a
+        # refund or an adjustment hands back money already paid, so those are never refused for their currency.
         def currency_not_enabled?
           origin == 'steward_grant' && Configuration.enabled_currencies(platform).exclude?(currency)
         end
 
         def problems
-          [[idempotency_key.blank?, 'a grant needs a key'],
+          [[currency_not_enabled?, 'a steward cannot grant credit in a currency the platform has not enabled'],
+           [idempotency_key.blank?, 'a grant needs a key'],
            [!amount_cents.positive?, 'a grant must be more than nothing'],
            [actor.present? && actor == holder, 'nobody can give themselves credit'],
-           [currency_not_enabled?, 'a steward cannot grant credit in a currency the platform has not enabled'],
            [over_steward_maximum?, 'a grant is over the maximum a steward may give'],
            [CreditLot::ORIGINS.exclude?(origin), 'that is not a way credit is granted'],
            [origin == 'steward_grant' && actor.nil?, 'a steward grant needs the steward who made it']]

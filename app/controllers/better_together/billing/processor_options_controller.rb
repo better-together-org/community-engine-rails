@@ -100,7 +100,16 @@ module BetterTogether
       # Currencies and intervals are checked by Plan's own validations, so offer only those.
       def limit_to_what_core_accepts(rows)
         accepted = { 'currencies' => Plan::SUPPORTED_CURRENCY_CODES, 'intervals' => Plan::BILLING_INTERVALS }[kind]
-        accepted ? rows.select { |row| accepted.include?(row.value.to_s) } : rows
+        rows = rows.select { |row| accepted.include?(row.value.to_s) } if accepted
+        kind == 'currencies' ? limit_to_enabled_currencies(rows) : rows
+      end
+
+      # Once a steward has chosen the currencies, only those are offered.
+      def limit_to_enabled_currencies(rows)
+        return rows unless Configuration.currencies_chosen?(billing_owner)
+
+        enabled = Configuration.enabled_currencies(billing_owner)
+        rows.select { |row| enabled.include?(row.value.to_s) }
       end
 
       # The fallback list when the processor has no lookup of its own for the kind.
@@ -111,7 +120,8 @@ module BetterTogether
       end
 
       def cache_key
-        ['billing-lookup', billing_owner.id, processor, kind, scope.sort.to_h, search.downcase, limit]
+        ['billing-lookup', billing_owner.id, processor, kind, scope.sort.to_h, search.downcase, limit,
+         Configuration.enabled_currencies(billing_owner)]
       end
 
       # The steward's picker shows a message; the cause is logged, never sent.

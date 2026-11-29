@@ -52,6 +52,8 @@ concern :billing_plans do # rubocop:disable Metrics/BlockLength
     end
     resources :processor_options, only: :index
     resources :processor_settings, only: %i[index edit update]
+    # Which currencies the platform sells and gives credit in, and the default one.
+    resource :currencies, only: %i[edit update], controller: 'currency_settings'
     resources :orders, only: %i[index show] do
       member do
         # Send the buyer to pay through a processor, and take them back (signed in, checked against the order).
