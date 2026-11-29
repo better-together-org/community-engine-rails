@@ -67,12 +67,14 @@ RSpec.describe 'Billing storefront and subscription lifecycle', :js, :no_auth, :
 
   # No person triggers this: the renewal job finds the terms changed and parks the invoice until the payer accepts.
   it 'asks the payer to accept changed agreements before a renewal', :aggregate_failures do
-    # Changed after checkout and before the payment lands, so the first renewal finds the terms changed.
-    activate_subscription do
-      BetterTogether::Agreement.find_by!(platform: host_platform, identifier: 'subscription_agreement')
-                               .update!(title: 'Changed terms', requires_reacceptance: true)
-    end
+    # Changed after checkout, so the first renewal finds the terms changed.
+    agreement = BetterTogether::Agreement.find_by!(platform: host_platform, identifier: 'subscription_agreement')
+    original = { title: 'Subscription Agreement', requires_reacceptance: false }
+    agreement.update!(original) # a run that was cut short may have left it changed
+    activate_subscription { agreement.update!(title: 'Changed terms', requires_reacceptance: true) }
     term = BetterTogether::Billing::SubscriptionTerm.order(:created_at).last
+    # The daily renewal job, run once the first renewal is inside its lead time.
+    BetterTogether::Billing::Subscriptions::GenerateRenewal.call(term:, now: term.period_end(0) - 5.days)
     expect(term.periods.order(:ends_at).last).to be_needs_agreement
     visit_billing("subscriptions/#{term.id}")
     expect(page).to have_css('#subscription-agreements-form', wait: 10)
@@ -80,6 +82,8 @@ RSpec.describe 'Billing storefront and subscription lifecycle', :js, :no_auth, :
     click_button 'subscription-accept-btn'
     expect(page).to have_no_css('#subscription-agreements-form', wait: 15)
     expect_axe_clean
+  ensure
+    agreement&.update!(original) # the test database is not reset between runs
   end
 
   it 'lists what the subscription gives access to', :aggregate_failures do
