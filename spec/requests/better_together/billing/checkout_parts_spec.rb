@@ -149,10 +149,10 @@ RSpec.describe 'Paying in parts at checkout' do # rubocop:disable RSpec/Describe
       expect(BetterTogether::Billing::Order.last.renewal_payment_method).to eq('store_credit')
     end
 
-    it 'ignores store credit as a renewal way for a buyer who has none' do
+    it 'keeps store credit as a renewal way for a buyer who has none yet' do
       post_checkout(chosen: monthly, purpose: 'subscription', renew_with: 'store_credit')
 
-      expect(BetterTogether::Billing::Order.last.renewal_payment_method).to be_nil
+      expect(BetterTogether::Billing::Order.last.renewal_payment_method).to eq('store_credit')
     end
 
     it 'ignores a renewal way it does not offer' do
