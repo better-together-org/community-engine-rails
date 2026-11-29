@@ -11,6 +11,7 @@ module BetterTogether
       #   Subscriptions::Existing.call(platform:, person:, plan:)  # => a SubscriptionTerm, an Order or nil
       class Existing
         LIVE_STATUSES = %w[trialing active past_due].freeze
+        PENDING_STATUSES = (Order::OPEN_STATUSES + %w[expired paid]).freeze
 
         def self.call(...) = new(...).call
 
@@ -37,12 +38,23 @@ module BetterTogether
                   .where(pay_subscriptions: { status: LIVE_STATUSES }).merge(not_ended)
         end
 
-        # An order for the plan still waiting for payment would start a second subscription when it is paid.
+        # An order for the plan that can still start a subscription: waiting for payment, late (an expired hold can still be
+        # paid), or paid with its term not started yet. It belongs to whoever receives the plan, the buyer or the person named.
         def open_order
-          platform.billing_orders.unpaid.bought_by(person).where(purpose: 'subscription').detect do |order|
-            order.line_items.any? { |line| line.purchasable.respond_to?(:product_id) && line.purchasable.product_id == plan.id }
-          end
+          pending_orders.detect { |order| recipient(order) == person && for_plan?(order) }
         end
+
+        def for_plan?(order)
+          order.line_items.any? { |line| line.purchasable.respond_to?(:product_id) && line.purchasable.product_id == plan.id }
+        end
+
+        def pending_orders
+          base = platform.billing_orders.where(purpose: 'subscription', status: PENDING_STATUSES)
+                         .where.not(id: SubscriptionPeriod.where.not(order_id: nil).select(:order_id))
+          base.where(buyer_id: person.id).or(base.where(on_behalf_of: person))
+        end
+
+        def recipient(order) = order.on_behalf_of.is_a?(BetterTogether::Person) ? order.on_behalf_of : order.buyer
       end
     end
   end
