@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-11-28T04:12:54Z`.
+Generated from live Rails reflections at `2026-11-29T19:22:49Z`.
 
 ## Identity, access, and memberships
 
@@ -885,6 +885,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | ApplicationController | `ActionController::Base` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | Billing::BillingAddressesController | `BetterTogether::ApplicationController` | — | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::CatalogController | `BetterTogether::ApplicationController` | — | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
+| Billing::CurrencySettingsController | `BetterTogether::ApplicationController` | — | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::EventsController | `BetterTogether::ApplicationController` | `Billing::Event` | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::GrantsController | `BetterTogether::ApplicationController` | `Billing::Grant` | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::HostedBillingsController | `BetterTogether::ApplicationController` | `Billing::HostedBilling` | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
@@ -894,6 +895,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | Billing::NotificationPreferencesController | `BetterTogether::ApplicationController` | — | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::OrderDocumentsController | `BetterTogether::ApplicationController` | `Billing::OrderDocument` | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::OrderPaymentsController | `BetterTogether::ApplicationController` | — | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
+| Billing::OrderReceiptsController | `BetterTogether::ApplicationController` | — | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::PeopleController | `BetterTogether::ApplicationController` | — | `Billing::OwnerScoped`<br>`Billing::PersonLookup`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession` |
 | Billing::PricesController | `BetterTogether::ApplicationController` | `Billing::Price` | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
 | Billing::ProductsController | `BetterTogether::ApplicationController` | `Billing::Product` | `Billing::OwnerScoped`<br>`Billing::TabFrameLayout`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |

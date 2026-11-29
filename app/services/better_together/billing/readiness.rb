@@ -5,10 +5,15 @@ module BetterTogether
     # What a steward still has to do before the platform can sell: billing configured, a payment
     # method switched on, and in-force purchase agreements for each kind of purchase.
     #
+    # A warning is a check that advises and never blocks: it shows in the list but does not stop the platform
+    # being ready.
+    #
     # It is a checklist for people. Checkout does not rely on it: each purchase runs its own
     # AgreementGate, which fails closed on the same facts.
     class Readiness
-      Check = Data.define(:key, :ok, :purpose, :detail)
+      Check = Data.define(:key, :ok, :purpose, :detail, :warning) do
+        def initialize(**attributes) = super(warning: false, **attributes)
+      end
 
       PURPOSES = %w[subscription one_time].freeze
 
@@ -26,8 +31,9 @@ module BetterTogether
       def call = Result.new(checks:)
 
       Result = Data.define(:checks) do
-        def ready? = checks.all?(&:ok)
-        def pending = checks.reject(&:ok)
+        def ready? = checks.reject(&:warning).all?(&:ok)
+        def pending = checks.reject { |check| check.ok || check.warning }
+        def warnings = checks.select { |check| check.warning && !check.ok }
       end
 
       private
@@ -35,7 +41,8 @@ module BetterTogether
       attr_reader :platform
 
       def checks
-        [configured, method_enabled, processor_installed, worker, *PURPOSES.map { |purpose| agreements_for(purpose) }]
+        [configured, method_enabled, processor_installed, worker, *PURPOSES.map { |purpose| agreements_for(purpose) },
+         tax_registration]
       end
 
       def configured = Check.new(key: :configured, ok: Billing.configurable?(platform), purpose: nil, detail: nil)
@@ -74,6 +81,13 @@ module BetterTogether
         :backlog if Sidekiq::Queue.new(queue).latency > BACKLOG_AFTER
       rescue *REDIS_ERRORS
         :unreachable
+      end
+
+      # Tax rates are set up but no registration says who collects them, so orders show no tax at all.
+      # A warning only: a platform may be exempt or not selling taxed goods yet.
+      def tax_registration
+        gap = platform.billing_tax_rates.kept.exists? && !platform.billing_tax_registrations.exists?
+        Check.new(key: :tax_registration, ok: !gap, purpose: nil, detail: gap ? [:no_tax_registration] : [], warning: true)
       end
 
       def agreements_for(purpose)

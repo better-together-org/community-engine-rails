@@ -2224,10 +2224,14 @@ en:
           set.
         check_method_enabled: At least one payment method is turned on.
         check_processor_installed: Every payment method in use has its processor installed.
+        check_tax_registration: A tax registration says who collects the tax.
         check_worker: A background worker is taking billing jobs.
         detail_backlog: Billing jobs are waiting and none is being taken. Check that
           the worker is running.
         detail_no_agreement: No agreement is required for this kind of purchase yet.
+        detail_no_tax_registration: Tax rates are set up but no tax registration exists,
+          so orders will show no tax. Add the registration, or remove the rates if
+          you do not collect tax.
         detail_no_worker: No background worker is running the billing queue. A paid
           order will not start its subscription until one is.
         detail_not_in_force: An agreement is still a draft or retired. Review its
@@ -2243,6 +2247,7 @@ en:
         ready: Ready
         title: Ready to sell?
         todo: 'Still to do:'
+        warning: 'Worth a look:'
       refund_requests:
         accept_policy: Read and accept the refund policy before sending your request.
         all: All
