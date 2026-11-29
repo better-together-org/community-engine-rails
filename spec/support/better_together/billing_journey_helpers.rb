@@ -1,0 +1,135 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  # The browser steps every billing journey spec repeats: who is signed in, the agreement reader, the address
+  # pickers, the checkout form, confirm prompts and screenshots. A spec calls these, never its own copy.
+  # Needs Capybara and BetterTogether::CapybaraFeatureHelpers; pairs with 'with a fully configured billing platform'.
+  module BillingJourneyHelpers
+    BUYER_EMAIL = 'user@example.test'
+    STEWARD_EMAIL = 'manager@example.test'
+
+    def billing_locale = I18n.default_locale
+
+    def billing_path(tail = nil) = ['', billing_locale, 'billing', tail].compact.join('/')
+
+    def visit_billing(tail = nil) = visit(billing_path(tail))
+
+    # Ends the current session and signs in as :buyer or :steward.
+    def sign_in_as(role)
+      Capybara.reset_session!
+      page.driver.browser.manage.delete_all_cookies
+      @capybara_signed_in_user_email = nil
+      role == :steward ? capybara_login_as_platform_manager : capybara_login_as_user
+    end
+
+    # Clicks a button that asks "are you sure?" and accepts the prompt.
+    def click_and_confirm(selector)
+      accept_confirm { find(selector).click }
+    end
+
+    # Runs the jobs a click queues (a paid order starts its subscription), then waits for the page to settle.
+    def click_and_run_jobs(selector, confirm: true)
+      perform_enqueued_jobs do
+        confirm ? click_and_confirm(selector) : find(selector).click
+        expect(page).to have_css('.alert', wait: 15)
+        sleep 1
+      end
+    end
+
+    # Picks a country or state from a SlimSelect that sits above a hidden id field.
+    def pick_geography(level, name, prefix: 'billing_address')
+      select = find("##{prefix}_#{level}_select", visible: :all, wait: 10)
+      expect(select['data-id'].to_s).not_to be_empty
+      select.find(:xpath, '..').find('.ss-main', wait: 10).click
+      content = "div.ss-content[data-id='#{select['data-id']}']"
+      find("#{content} .ss-search input", visible: :all, wait: 10).set(name)
+      find("#{content} .ss-option", text: /#{Regexp.escape(name)}/i, match: :first, wait: 10).click
+    end
+
+    def type_billing_address(line1: '1 Water St', postal_code: 'A1C 1A1', country: 'Canada', state: 'Newfoundland and Labrador')
+      fill_in 'billing-checkout-address-line1', with: line1
+      fill_in 'billing-checkout-address-postal-code', with: postal_code
+      pick_geography(:country, country)
+      pick_geography(:state, state)
+    end
+
+    def agreement_identifiers
+      page.all('#billing-agreement-review .agreement-modal-link').map { |link| link[:id].delete_prefix('billing-agreement-view-') }
+    end
+
+    def read_and_tick_all_agreements # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+      agreement_identifiers.each do |identifier|
+        find("#billing-agreement-view-#{identifier}").click
+        expect(page).to have_css('#agreementModal.show #agreement_modal_frame', wait: 10)
+        page.execute_script(<<~JS)
+          const body = document.getElementById('agreement_modal_frame').closest('.modal-body');
+          body.scrollTop = body.scrollHeight;
+          body.dispatchEvent(new Event('scroll', { bubbles: true }));
+        JS
+        box = "#billing-agreement-accept-#{identifier}"
+        expect(page).to have_css("#{box}[data-better-together-agreement-enabled='true']", visible: :all, wait: 10)
+        sleep 0.5
+        find('#agreementModal .modal-footer [data-bs-dismiss="modal"]').click
+        expect(page).to have_no_css('#agreementModal.show', wait: 10)
+        find(box).click
+      end
+    end
+
+    # Drives checkout as the signed-in buyer: the way of paying, the address (a saved one, or typed when none is
+    # saved), the agreements, then Place order. Returns the order it made.
+    def place_checkout(method, target: nil, **address) # rubocop:disable Metrics/AbcSize
+      visit(checkout_path(target, method))
+      find("#billing-checkout-method-#{method}").click
+      click_button 'billing-checkout-continue-btn'
+      expect(page).to have_css('#billing-checkout-address-select, #billing-checkout-new-address', visible: :all, wait: 10)
+      type_billing_address(**address) if page.has_css?('#billing-checkout-new-address', wait: 1)
+      read_and_tick_all_agreements
+      before = BetterTogether::Billing::Order.maximum(:created_at)
+      click_button 'billing-checkout-place-btn'
+      expect(page).to have_current_path(%r{/billing/orders/}, wait: 15), -> { page.find('main').text.first(900) }
+      orders = BetterTogether::Billing::Order.order(:created_at)
+      before ? orders.where(created_at: (before + 1.microsecond)..).last : orders.last
+    end
+
+    def checkout_path(target, method)
+      key = target.is_a?(BetterTogether::Billing::Price) ? "price_id=#{target.id}" : "plan_id=#{target&.id}"
+      "#{billing_path('checkout/new')}?#{key}&payment_method=#{method}"
+    end
+
+    # Nothing runs off the screen: the page does not scroll sideways at the current width.
+    def expect_fits_viewport(selector = 'main') # rubocop:disable Metrics/AbcSize
+      result = page.evaluate_script(<<~JS)
+        (function () {
+          var edge = document.documentElement.clientWidth + 0.5;
+          var wide = Array.prototype.filter.call(document.querySelectorAll(#{selector.to_json} + ', ' + #{selector.to_json} + ' *'), function (el) {
+            return el.getBoundingClientRect().right > edge && !el.closest('.table-responsive');
+          }).slice(0, 5).map(function (el) { return el.tagName + (el.id ? '#' + el.id : ''); });
+          return { scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth, wide: wide };
+        })()
+      JS
+      expect(result['scroll']).to be <= result['client'], "page scrolls sideways (#{result['scroll']} > #{result['client']})"
+      expect(result['wide']).to be_empty, "past the right edge: #{result['wide'].join(', ')}"
+    end
+
+    def expect_axe_clean(within: 'main')
+      expect(page).to be_axe_clean.within(within).according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa).skipping('region')
+    end
+
+    # One documentation screenshot, desktop and phone, plain and annotated, with the target scrolled into frame.
+    # The block signs in and visits the page; the target is checked to be on the page before the shot.
+    def capture_billing_shot(name, target:, title:, bullet:, metadata: {}, &setup)
+      BetterTogether::CapybaraScreenshotEngine.capture(
+        name, device: :both, metadata: { locale: billing_locale, feature_set: 'billing', flow: name,
+                                         source_spec: self.class.metadata[:file_path] }.merge(metadata),
+              callouts: [{ id: name, selector: target, title:, avoid_container_selector: 'main', bullets: [bullet] }]
+      ) do
+        instance_exec(&setup)
+        expect(page).to have_css(target)
+        scroll_to(find(target), align: :center)
+        expect_fits_viewport(target)
+      end
+    end
+  end
+end
+
+RSpec.configure { |config| config.include BetterTogether::BillingJourneyHelpers, type: :feature }

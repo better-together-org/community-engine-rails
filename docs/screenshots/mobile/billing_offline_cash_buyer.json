@@ -1,0 +1,47 @@
+{
+  "name": "billing_offline_cash_buyer",
+  "device": "mobile",
+  "url": "/en/billing/orders/74b6be78-de2f-4e5f-92a3-32282d96b7cd",
+  "title": "Order BT-VTG0AMC1 | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_offline_cash_buyer",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-offline-instructions-ef88bf09-b027-4c4d-b421-d15dcbed082d",
+      "title": "How to pay",
+      "bullets": [
+        "The instructions for this way of paying, and what the hold is."
+      ],
+      "target": {
+        "x": 17.0,
+        "y": 592.578125,
+        "width": 451.0,
+        "height": 72.0,
+        "right": 468.0,
+        "bottom": 664.578125,
+        "center_x": 242.5,
+        "center_y": 628.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 485.0,
+        "height": 1257,
+        "right": 485.0,
+        "bottom": 1257,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 184
+      }
+    }
+  ]
+}
