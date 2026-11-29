@@ -1,0 +1,48 @@
+{
+  "name": "billing_subscription_change_method",
+  "device": "desktop",
+  "url": "/en/billing/subscriptions/ca2b8175-303e-443f-a09a-f6624a34e59c",
+  "title": "Supporter | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_subscription_change_method",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_lifecycle_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#subscription-method-change-form",
+      "title": "Change it",
+      "bullets": [
+        "Takes effect from the next renewal."
+      ],
+      "target": {
+        "x": 85.0,
+        "y": 563.0,
+        "width": 1270.0,
+        "height": 78.0,
+        "right": 1355.0,
+        "bottom": 641.0,
+        "center_x": 720.0,
+        "center_y": 602.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 1265.0,
+        "width": 380,
+        "height": 132,
+        "score": 212.0
+      }
+    }
+  ]
+}

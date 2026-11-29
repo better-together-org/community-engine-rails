@@ -1,0 +1,48 @@
+{
+  "name": "billing_checkout_free",
+  "device": "desktop",
+  "url": "/en/billing/checkout/new?plan_id=839f2ada-41ee-4132-b431-1eb93ca514f0",
+  "title": "Get Free supporter | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_checkout_free",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_lifecycle_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-checkout-place-btn",
+      "title": "A free plan",
+      "bullets": [
+        "No way of paying to choose: read the agreements and place the order."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 689.1875,
+        "width": 106.953125,
+        "height": 38.0,
+        "right": 178.953125,
+        "bottom": 727.1875,
+        "center_x": 125.4765625,
+        "center_y": 708.1875
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 1265.0,
+        "width": 380,
+        "height": 158,
+        "score": 212.0
+      }
+    }
+  ]
+}

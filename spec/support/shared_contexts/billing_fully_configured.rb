@@ -75,7 +75,8 @@ RSpec.shared_context 'with a fully configured billing platform' do
 
   def activate_membership_for(person)
     membership = host_platform.person_platform_memberships.find_or_initialize_by(member: person)
-    membership.role ||= BetterTogether::Role.find_by(identifier: 'platform_community_member') || BetterTogether::Role.first
+    membership.role ||= BetterTogether::Role.find_by(identifier: 'community_member') ||
+                        create(:better_together_role, :platform_role, identifier: 'community_member', name: 'Community member')
     membership.update!(status: 'active')
   end
 

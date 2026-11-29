@@ -79,11 +79,7 @@ module BetterTogether
     # saved), the agreements, then Place order. Returns the order it made.
     def place_checkout(method, target: nil, parts: {}, **address) # rubocop:disable Metrics/AbcSize
       visit(checkout_path(target, method))
-      find("#billing-checkout-method-#{method}").click
-      parts.each { |part, amount| fill_in "billing-checkout-part-#{part}", with: amount }
-      click_button 'billing-checkout-continue-btn'
-      expect(page).to have_css('#billing-checkout-address-select, #billing-checkout-new-address', visible: :all, wait: 10)
-      type_billing_address(**address) if page.has_css?('#billing-checkout-new-address', wait: 1)
+      choose_way_of_paying(method, parts, address) if method
       read_and_tick_all_agreements
       before = BetterTogether::Billing::Order.maximum(:created_at)
       click_button 'billing-checkout-place-btn'
@@ -92,9 +88,17 @@ module BetterTogether
       before ? orders.where(created_at: (before + 1.microsecond)..).last : orders.last
     end
 
+    def choose_way_of_paying(method, parts, address)
+      find("#billing-checkout-method-#{method}").click
+      parts.each { |part, amount| fill_in "billing-checkout-part-#{part}", with: amount }
+      click_button 'billing-checkout-continue-btn'
+      expect(page).to have_css('#billing-checkout-address-select, #billing-checkout-new-address', visible: :all, wait: 10)
+      type_billing_address(**address) if page.has_css?('#billing-checkout-new-address', wait: 1)
+    end
+
     def checkout_path(target, method)
       key = target.is_a?(BetterTogether::Billing::Price) ? "price_id=#{target.id}" : "plan_id=#{target&.id}"
-      "#{billing_path('checkout/new')}?#{key}&payment_method=#{method}"
+      ["#{billing_path('checkout/new')}?#{key}", method && "payment_method=#{method}"].compact.join('&')
     end
 
     # Nothing runs off the screen: the page does not scroll sideways at the current width.
