@@ -1,0 +1,48 @@
+{
+  "name": "billing_readiness_tax_registration",
+  "device": "mobile",
+  "url": "/en/billing/agreement_requirements",
+  "title": "Purchase terms | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_readiness",
+  "flow": "billing_readiness_tax_registration",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_readiness_tax_registration_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-readiness-tax_registration",
+      "title": "Tax registration warning",
+      "bullets": [
+        "A warning only: it does not stop the platform being ready.",
+        "Links to the tax registrations screen."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 577.390625,
+        "width": 459.0,
+        "height": 103.0,
+        "right": 472.0,
+        "bottom": 680.390625,
+        "center_x": 242.5,
+        "center_y": 628.890625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 485.0,
+        "height": 1257,
+        "right": 485.0,
+        "bottom": 1257,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 294
+      }
+    }
+  ]
+}

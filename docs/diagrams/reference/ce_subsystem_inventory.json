@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T04:12:54Z",
+  "generated_at": "2026-11-29T19:22:49Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -40772,6 +40772,23 @@
           ]
         },
         {
+          "name": "BetterTogether::Billing::CurrencySettingsController",
+          "label": "Billing::CurrencySettingsController",
+          "source_path": "app/controllers/better_together/billing/currency_settings_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Billing::OwnerScoped",
+            "BetterTogether::Billing::TabFrameLayout",
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::Billing::EventsController",
           "label": "Billing::EventsController",
           "source_path": "app/controllers/better_together/billing/events_controller.rb",
@@ -40919,6 +40936,23 @@
           "name": "BetterTogether::Billing::OrderPaymentsController",
           "label": "Billing::OrderPaymentsController",
           "source_path": "app/controllers/better_together/billing/order_payments_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Billing::OwnerScoped",
+            "BetterTogether::Billing::TabFrameLayout",
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::Billing::OrderReceiptsController",
+          "label": "Billing::OrderReceiptsController",
+          "source_path": "app/controllers/better_together/billing/order_receipts_controller.rb",
           "superclass": "BetterTogether::ApplicationController",
           "inferred_models": [],
           "concerns": [
@@ -42352,6 +42386,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -42361,6 +42396,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController"
           ]
@@ -42479,6 +42515,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -42488,6 +42525,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController"
           ]
@@ -42555,6 +42593,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -42564,6 +42603,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController",
             "WeatherManagementController",
@@ -42798,6 +42838,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -42807,6 +42848,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController",
             "WeatherManagementController",
@@ -42891,6 +42933,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -42900,6 +42943,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController",
             "WeatherManagementController",
@@ -42984,6 +43028,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -42993,6 +43038,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController",
             "WeatherManagementController",
@@ -43100,6 +43146,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -43109,6 +43156,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController",
             "WeatherManagementController",
@@ -43616,6 +43664,7 @@
             "Billing::ProductsController",
             "Billing::PricesController",
             "Billing::PeopleController",
+            "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
             "Billing::OrderDocumentsController",
             "Billing::NotificationPreferencesController",
@@ -43625,6 +43674,7 @@
             "Billing::HostedBillingsController",
             "Billing::GrantsController",
             "Billing::EventsController",
+            "Billing::CurrencySettingsController",
             "Billing::CatalogController",
             "Billing::BillingAddressesController",
             "WeatherManagementController",

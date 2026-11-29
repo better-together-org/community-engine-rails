@@ -64,4 +64,41 @@ RSpec.describe BetterTogether::Billing::Readiness do
       expect(problems.find { |problem| problem.key == :identity }.detail).to eq(%w[PAY_BUSINESS_NAME])
     end
   end
+
+  describe 'the tax registration warning' do
+    let(:tax_check) { described_class.call(host_platform).checks.find { |check| check.key == :tax_registration } }
+    let(:clear_tax_setup) do
+      -> { [host_platform.billing_tax_registrations, host_platform.billing_tax_rates, host_platform.billing_tax_zones].each(&:destroy_all) }
+    end
+
+    before { clear_tax_setup.call }
+
+    after { clear_tax_setup.call }
+
+    it 'is fine while no tax rate is set up' do
+      expect(tax_check).to have_attributes(ok: true, warning: true)
+    end
+
+    it 'warns, without blocking, when rates exist and no registration does', :aggregate_failures do
+      create(:better_together_billing_tax_rate, platform: host_platform)
+
+      expect(tax_check).to have_attributes(ok: false, detail: [:no_tax_registration])
+      expect(described_class.call(host_platform).warnings.map(&:key)).to eq([:tax_registration])
+      expect(described_class.call(host_platform).pending.map(&:key)).not_to include(:tax_registration)
+    end
+
+    it 'does not hold back readiness' do
+      create(:better_together_billing_tax_rate, platform: host_platform)
+      blockers = described_class.call(host_platform).checks.reject { |check| check.ok || check.warning }
+
+      expect(described_class.call(host_platform).ready?).to eq(blockers.empty?)
+    end
+
+    it 'clears once a registration exists' do
+      create(:better_together_billing_tax_rate, platform: host_platform)
+      create(:better_together_billing_tax_registration, platform: host_platform)
+
+      expect(tax_check).to have_attributes(ok: true)
+    end
+  end
 end

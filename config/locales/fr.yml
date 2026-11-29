@@ -2277,10 +2277,14 @@ fr:
         check_method_enabled: Au moins un mode de paiement est activé.
         check_processor_installed: Chaque mode de paiement utilisé a son processeur
           installé.
+        check_tax_registration: Un enregistrement fiscal indique qui perçoit la taxe.
         check_worker: Un processus en arrière-plan traite les tâches de facturation.
         detail_backlog: Des tâches de facturation attendent et personne ne les prend.
           Vérifiez que le processus fonctionne.
         detail_no_agreement: Aucune entente n’est encore exigée pour ce type d’achat.
+        detail_no_tax_registration: Des taux de taxe sont configurés mais aucun enregistrement
+          fiscal n’existe, donc les commandes n’afficheront aucune taxe. Ajoutez l’enregistrement,
+          ou retirez les taux si vous ne percevez pas de taxe.
         detail_no_worker: Aucun processus en arrière-plan ne traite la file de facturation.
           Une commande payée ne démarrera pas son abonnement tant qu’il n’y en a pas.
         detail_not_in_force: Une entente est encore un brouillon ou retirée. Relisez
@@ -2296,6 +2300,7 @@ fr:
         ready: Prêt
         title: Prêt à vendre ?
         todo: 'Reste à faire :'
+        warning: 'À vérifier :'
       refund_requests:
         accept_policy: Lisez et acceptez la politique de remboursement avant d'envoyer
           votre demande.
