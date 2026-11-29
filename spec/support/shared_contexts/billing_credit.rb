@@ -21,6 +21,7 @@ RSpec.shared_context 'with store credit fixtures' do
   end
 
   before do
+    host_platform.update!(billing_currency_settings: { 'enabled' => %w[CAD EUR USD], 'primary' => 'USD' })
     host_platform.billing_processor_settings.create!(processor: 'store_credit', enabled: true, acknowledge: true,
                                                      purposes: %w[subscription one_time ticket exchange])
   end

@@ -1154,6 +1154,26 @@ en:
         steward_title: Store credit accounts
         title: Store credit
         usable: You can spend %{amount}
+      currencies:
+        enabled_hint: Prices, plans, promotions and store credit can only use these.
+        enabled_label: Currencies in use
+        errors:
+          in_use_credit: "%{currency} still has store credit that has not been spent."
+          in_use_orders: "%{currency} still has orders waiting for payment."
+          in_use_prices: "%{currency} still has prices on sale. Archive them first."
+          in_use_subscriptions: "%{currency} still has live subscriptions."
+          none_enabled: Choose at least one currency.
+          primary_not_enabled: The default currency must be one of the currencies
+            in use.
+          unknown: "%{currency} is not a currency that can be billed."
+        intro: Choose the currencies this platform sells and gives store credit in,
+          and the one new prices and credit start with.
+        none: none yet
+        primary_hint: New prices and credit grants start with this currency.
+        primary_label: Default currency
+        saved: Currencies saved.
+        summary: 'In use: %{enabled}. Default: %{primary}.'
+        title: Currencies
       document:
         generated: Generated
         net_paid: Paid after refunds
@@ -7591,6 +7611,7 @@ en:
       not_an_offline_method: "%{method} is not an installed payment method outside
         a processor"
       not_configured: is not set up for this platform
+      not_enabled: is not a currency this platform has enabled
       not_for_until_used: only applies to a fixed term
       not_found: not found
       not_found_at_processor: was not found at the payment processor

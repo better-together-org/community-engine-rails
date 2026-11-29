@@ -1148,6 +1148,28 @@ es:
         steward_title: Cuentas de crédito de la tienda
         title: Crédito de la tienda
         usable: Puedes gastar %{amount}
+      currencies:
+        enabled_hint: Los precios, planes, promociones y créditos de tienda solo pueden
+          usar estas.
+        enabled_label: Monedas en uso
+        errors:
+          in_use_credit: "%{currency} todavía tiene crédito de tienda sin gastar."
+          in_use_orders: "%{currency} todavía tiene pedidos pendientes de pago."
+          in_use_prices: "%{currency} todavía tiene precios a la venta. Archívelos
+            primero."
+          in_use_subscriptions: "%{currency} todavía tiene suscripciones activas."
+          none_enabled: Elija al menos una moneda.
+          primary_not_enabled: La moneda predeterminada debe ser una de las monedas
+            en uso.
+          unknown: "%{currency} no es una moneda que se pueda facturar."
+        intro: Elija las monedas en las que esta plataforma vende y da crédito de
+          tienda, y la moneda con la que empiezan los precios y créditos nuevos.
+        none: ninguna todavía
+        primary_hint: Los precios y créditos nuevos empiezan con esta moneda.
+        primary_label: Moneda predeterminada
+        saved: Monedas guardadas.
+        summary: 'En uso: %{enabled}. Predeterminada: %{primary}.'
+        title: Monedas
       document:
         generated: Generado
         net_paid: Pagado tras reembolsos
@@ -7718,6 +7740,7 @@ es:
       not_an_offline_method: "%{method} no es un método de pago instalado fuera de
         un procesador"
       not_configured: no está configurado para esta plataforma
+      not_enabled: no es una moneda habilitada en esta plataforma
       not_for_until_used: solo se aplica a un plazo fijo
       not_found: no se ha encontrado
       not_found_at_processor: no se encontró en el procesador de pagos

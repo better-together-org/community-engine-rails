@@ -37,10 +37,6 @@ RSpec.describe BetterTogether::Billing::Credit::Grant do
     expect(account_of.balance_cents).to eq(2500)
   end
 
-  it 'refuses a steward grant in a currency the platform has not enabled' do
-    expect { grant(currency: 'GBP') }.to raise_error(BetterTogether::Billing::Credit::Refused, /not enabled/)
-  end
-
   it 'never lets a steward give themselves credit' do
     expect { grant(holder: steward) }.to raise_error(BetterTogether::Billing::Credit::Refused, /themselves/)
     expect(host_platform.billing_credit_accounts.where(holder: steward).sum(:balance_cents)).to eq(0)
@@ -55,6 +51,17 @@ RSpec.describe BetterTogether::Billing::Credit::Grant do
     [{ amount_cents: 0 }, { amount_cents: -5 }, { origin: 'gift' }, { actor: nil }, { idempotency_key: '' }].each do |attrs|
       expect { grant(**attrs) }.to raise_error(BetterTogether::Billing::Credit::Refused)
     end
+  end
+
+  it 'refuses a steward grant in a currency the platform has not enabled' do
+    expect { grant(currency: 'GBP') }.to raise_error(BetterTogether::Billing::Credit::Refused, /not enabled/)
+    expect(host_platform.billing_credit_accounts.where(currency: 'GBP')).to be_empty
+  end
+
+  it 'still hands back a refund or an adjustment in a currency that has since been switched off' do
+    lot = grant(currency: 'GBP', origin: 'refund', actor: nil, idempotency_key: 'refund-gbp')
+
+    expect(lot).to have_attributes(origin: 'refund', amount_cents: 2500)
   end
 
   it 'lets the system grant a promotion or refund with no actor' do

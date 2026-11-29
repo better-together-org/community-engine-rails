@@ -11,7 +11,7 @@ module BetterTogether
       after_action :verify_authorized
 
       def new
-        @price = @product.prices.build(currency: BetterTogether::Billing::Configuration.default_currency)
+        @price = @product.prices.build(currency: BetterTogether::Billing::Configuration.primary_currency(billing_owner))
         authorize @price
       end
 

@@ -17,7 +17,7 @@ module BetterTogether
         @lookup_failed = @person_id.present? && @holder.nil?
         @accounts = listed_accounts
         @grant_currencies = Configuration.enabled_currencies(billing_owner)
-        @grant_currency = Configuration.default_currency.presence_in(@grant_currencies) || @grant_currencies.first
+        @grant_currency = Configuration.primary_currency(billing_owner)
       end
 
       def show

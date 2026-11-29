@@ -24,7 +24,7 @@
       </div>
       <div class="col-sm-4">
         <%= form.label :currency, t('better_together.billing.prices.field_currency'), class: 'form-label' %>
-        <%= form.select :currency, BetterTogether::Billing::Pricing::SUPPORTED_CURRENCY_CODES, {}, class: 'form-select' %>
+        <%= form.select :currency, BetterTogether::Billing::Configuration.enabled_currencies(billing_owner) | [@price.currency].compact_blank, {}, class: 'form-select', id: 'billing-price-currency' %>
       </div>
     </div>
     <div class="mb-4" id="billing-price-label-fields">

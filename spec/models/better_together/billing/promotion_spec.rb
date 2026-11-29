@@ -10,6 +10,14 @@ RSpec.describe BetterTogether::Billing::Promotion do
                                              currency: 'USD')
   end
 
+  it 'is in one of the platform\'s enabled currencies' do
+    host_platform.update!(billing_currency_settings: { 'enabled' => %w[CAD], 'primary' => 'CAD' })
+    promo = host_platform.billing_promotions.build(name: 'Spring', code_digest: 'x' * 64, amount_cents: 1000, currency: 'GBP')
+
+    expect(promo).not_to be_valid
+    expect(promo.errors[:currency]).to be_present
+  end
+
   describe 'codes' do
     it 'normalizes what people type: case, spaces and dashes do not matter' do
       expect(described_class.normalize(' abcd-efgh jkmn_pqrs ')).to eq('ABCDEFGHJKMNPQRS')

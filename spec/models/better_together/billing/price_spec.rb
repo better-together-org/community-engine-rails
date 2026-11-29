@@ -14,6 +14,15 @@ RSpec.describe BetterTogether::Billing::Price do
     expect(price.platform_id).to eq(product.platform_id)
   end
 
+  it 'is in one of the platform\'s enabled currencies once a steward has chosen them, and in any until then' do
+    expect(build(:better_together_billing_price, product:, currency: 'GBP')).to be_valid
+
+    product.platform.update!(billing_currency_settings: { 'enabled' => %w[CAD], 'primary' => 'CAD' })
+
+    expect(build(:better_together_billing_price, product:, currency: 'GBP')).not_to be_valid
+    expect(build(:better_together_billing_price, product:, currency: 'CAD')).to be_valid
+  end
+
   it 'is a registered purchasable' do
     expect(BetterTogether::Billing::Purchasable.model_names).to include('BetterTogether::Billing::Price')
   end

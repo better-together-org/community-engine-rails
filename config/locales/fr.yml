@@ -1160,6 +1160,27 @@ fr:
         steward_title: Comptes de crédit en magasin
         title: Crédit en magasin
         usable: Vous pouvez dépenser %{amount}
+      currencies:
+        enabled_hint: Les prix, forfaits, promotions et crédits en magasin ne peuvent
+          utiliser que celles-ci.
+        enabled_label: Devises utilisées
+        errors:
+          in_use_credit: "%{currency} a encore du crédit en magasin non dépensé."
+          in_use_orders: "%{currency} a encore des commandes en attente de paiement."
+          in_use_prices: "%{currency} a encore des prix en vente. Archivez-les d'abord."
+          in_use_subscriptions: "%{currency} a encore des abonnements actifs."
+          none_enabled: Choisissez au moins une devise.
+          primary_not_enabled: La devise par défaut doit être l'une des devises utilisées.
+          unknown: "%{currency} n'est pas une devise facturable."
+        intro: Choisissez les devises dans lesquelles cette plateforme vend et accorde
+          du crédit en magasin, ainsi que celle par défaut pour les nouveaux prix
+          et crédits.
+        none: aucune pour le moment
+        primary_hint: Les nouveaux prix et crédits commencent avec cette devise.
+        primary_label: Devise par défaut
+        saved: Devises enregistrées.
+        summary: 'Utilisées : %{enabled}. Par défaut : %{primary}.'
+        title: Devises
       document:
         generated: Généré le
         net_paid: Payé après remboursements
@@ -7831,6 +7852,7 @@ fr:
       not_an_offline_method: "%{method} n'est pas un mode de paiement installé en
         dehors d'un processeur"
       not_configured: n'est pas configuré pour cette plateforme
+      not_enabled: n'est pas une devise activée sur cette plateforme
       not_for_until_used: ne s'applique qu'à une durée fixe
       not_found: n’a pas été trouvé(e)
       not_found_at_processor: est introuvable chez le processeur de paiement

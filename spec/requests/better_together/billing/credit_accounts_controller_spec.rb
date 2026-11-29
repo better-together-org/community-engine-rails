@@ -131,7 +131,7 @@ RSpec.describe BetterTogether::Billing::CreditAccountsController do
     end
 
     it 'is a 404 for another platform\'s account' do
-      other = create(:better_together_platform)
+      other = create(:better_together_platform, billing_currency_settings: { 'enabled' => %w[USD], 'primary' => 'USD' })
       lot = credit::Grant.call(platform: other, holder: buyer, amount_cents: 100, currency: 'USD', origin: 'steward_grant', actor: steward,
                                idempotency_key: 'x')
 
