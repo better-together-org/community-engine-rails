@@ -9,7 +9,7 @@
 root = File.expand_path('..', __dir__)
 matrix = File.read(File.join(root, 'docs/billing/browser_coverage_matrix.md'))
 specs_dir = File.join(root, 'spec/features/better_together/billing')
-on_disk = Dir.children(specs_dir).grep(/_spec\.rb\z/).map { |name| name.delete_suffix('.rb') }
+on_disk = Dir.glob(File.join(specs_dir, '**', '*_spec.rb')).map { |path| File.basename(path, '.rb') }
 named = matrix.scan(/\b[a-z0-9_]+_spec\b/).uniq
 errors = []
 
