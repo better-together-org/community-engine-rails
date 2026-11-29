@@ -4,17 +4,16 @@
   "url": "/en/billing/offline_payments",
   "title": "Payments waiting for you | Test Host Community",
   "locale": "en",
-  "role": "platform_manager",
-  "feature_set": "billing_offline_payments",
+  "feature_set": "billing",
   "flow": "billing_offline_queue",
-  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_payments_spec.rb",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_journeys_spec.rb",
+  "role": "steward",
   "callouts": [
     {
       "selector": "#billing-offline-queue",
-      "title": "Waiting for you",
+      "title": "Waiting for a steward",
       "bullets": [
-        "Claimed payments come first and are marked.",
-        "Unclaimed ones are here too: mark any of them received when the money arrives."
+        "Every payment a person still has to confirm."
       ],
       "target": {
         "x": 73.0,
@@ -37,11 +36,12 @@
         "center_y": 674.5
       },
       "placement": {
-        "side": "floating",
-        "x": 24.0,
-        "y": 44,
+        "side": "below",
+        "x": 530.0,
+        "y": 1265.0,
         "width": 380,
-        "height": 236
+        "height": 132,
+        "score": 212.0
       }
     }
   ]

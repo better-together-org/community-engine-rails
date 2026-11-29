@@ -143,4 +143,20 @@ RSpec.describe 'Billing offline purchases', :js, :no_auth, :skip_host_setup, ret
     visit_billing('offline_payments')
     expect(page).to have_css("#billing-offline-queue ##{ActionView::RecordIdentifier.dom_id(offline_for(order))}")
   end
+
+  it 'fits a phone: checkout result, the buyer order and the steward sale', :aggregate_failures do
+    order = place_as_buyer('etransfer')
+    page.driver.browser.manage.window.resize_to(390, 844)
+    [billing_path("orders/#{order.id}"), billing_path('offline_payments')].each do |path|
+      visit path
+      expect(page).to have_css('main', wait: 10)
+      expect_fits_viewport
+    end
+    sign_in_as(:steward)
+    visit_billing("sales/#{order.id}")
+    expect_fits_viewport
+    expect_axe_clean
+  ensure
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
 end

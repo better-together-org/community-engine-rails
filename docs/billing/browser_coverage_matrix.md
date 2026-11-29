@@ -32,14 +32,14 @@ its own catalog, agreements, geography or tax by hand.
 
 | ID | Role | Action | Spec | Walk | Shots |
 |---|---|---|---|---|---|
-| B1 | buyer | pay by cash, place order, see instructions | billing_offline_purchases_spec | W | P: screenshots pending |
-| B2 | buyer | pay by cheque | billing_offline_purchases_spec | W | P: screenshots pending |
-| B3 | buyer | pay by e-Transfer | billing_offline_purchases_spec | W | P: screenshots pending |
+| B1 | buyer | pay by cash, place order, see instructions | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| B2 | buyer | pay by cheque | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| B3 | buyer | pay by e-Transfer | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | B4 | buyer | pay in full by store credit | TODO credit_purchases | W | - |
 | B5 | buyer | pay part by one method, the rest by another | TODO partial_payments | - | - |
 | B6 | buyer | free ($0) plan checks out with no method | TODO free_plan | - | - |
 | B7 | buyer | type a new address, pick country and province | billing_buyer_account_spec, billing_typed_address_spec | W | - |
-| B8 | buyer | see tax lines for the address (NL, QC, none) | billing_tax_display_spec | W | docs_screenshots billing_tax_display (NL driven; QC, none: P) |
+| B8 | buyer | see tax lines for the address (NL, QC, none) | billing_tax_display_spec | W | docs_screenshots billing_offline_journeys (nl, qc, none) |
 | B9 | buyer | read and tick each agreement; box stays locked until read | checkout_agreement_modal_spec, checkout_agreement_ticks_spec, checkout_agreement_keyboard_spec, billing_buyer_journey_spec | W | - |
 | B10 | buyer | add extras at checkout and see the total change | billing_product_checkout_spec | - | - |
 | B11 | buyer | buy a product (one-off, top-up) | billing_product_checkout_spec | - | - |
@@ -53,9 +53,9 @@ its own catalog, agreements, geography or tax by hand.
 |---|---|---|---|---|---|
 | C1 | buyer | billing hub: plans, renewals, orders, credit, access | billing_pages_accessibility_spec (A11y) | W | - |
 | C2 | buyer | order list, filter by year | billing_account_settings_spec | - | - |
-| C3 | buyer | order detail: lines, payments, agreements | billing_offline_purchases_spec | W | P: screenshots pending |
-| C4 | buyer | cancel an unpaid order | billing_offline_purchases_spec | W | P: screenshots pending |
-| C5 | buyer | say "I sent it" on an offline payment | billing_offline_purchases_spec | - | P: screenshots pending |
+| C3 | buyer | order detail: lines, payments, agreements | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| C4 | buyer | cancel an unpaid order | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| C5 | buyer | say "I sent it" on an offline payment | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | C6 | buyer | add a payment to an unpaid order | TODO partial_payments | - | - |
 | C7 | buyer | download invoice and receipt PDFs | TODO documents | - | - |
 | C8 | buyer | email me this receipt again | TODO documents | - | - |
@@ -81,13 +81,13 @@ its own catalog, agreements, geography or tax by hand.
 | ID | Role | Action | Spec | Walk | Shots |
 |---|---|---|---|---|---|
 | D1 | steward | payments queue lists what waits for a human | billing_confirmations_spec (A11y) | W | - |
-| D2 | steward | mark cash received (confirm prompt) | billing_offline_purchases_spec | W | P: screenshots pending |
-| D3 | steward | mark cheque received, then cleared | billing_offline_purchases_spec | W | P: screenshots pending |
-| D4 | steward | mark cheque bounced | billing_offline_purchases_spec | - | P: screenshots pending |
-| D5 | steward | reject an e-Transfer with a reason the buyer sees | billing_offline_purchases_spec | W | P: screenshots pending |
-| D6 | steward | mark e-Transfer received | billing_offline_purchases_spec | - | P: screenshots pending |
-| D7 | steward | cancel an order | billing_offline_purchases_spec | W | P: screenshots pending |
-| D8 | steward | cancel after the buyer said "I sent it" | billing_offline_purchases_spec | - | P: screenshots pending |
+| D2 | steward | mark cash received (confirm prompt) | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| D3 | steward | mark cheque received, then cleared | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| D4 | steward | mark cheque bounced | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| D5 | steward | reject an e-Transfer with a reason the buyer sees | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| D6 | steward | mark e-Transfer received | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| D7 | steward | cancel an order | billing_offline_purchases_spec | W | docs_screenshots billing_offline_journeys (desktop, mobile) |
+| D8 | steward | cancel after the buyer said "I sent it" | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
 | D9 | steward | return payments on a sale | TODO sales | - | - |
 | D10 | steward | sales list and sale detail | TODO sales | W | - |
 | D11 | steward | record a refund on a sale (amount, confirm) | billing_confirmations_spec | - | - |
@@ -95,7 +95,7 @@ its own catalog, agreements, geography or tax by hand.
 | D13 | steward | walk-up sale for someone not on the platform | walk_up_buyer_lookup_spec (lookup only) | - | - |
 | D14 | steward | approve a refund request | TODO refund_requests | W | - |
 | D15 | steward | decline a refund request with a note | TODO refund_requests | - | - |
-| D16 | steward | pending cash expires after its hold | billing_offline_purchases_spec | - | P: screenshots pending |
+| D16 | steward | pending cash expires after its hold | billing_offline_purchases_spec | - | docs_screenshots billing_offline_journeys (desktop, mobile) |
 
 ## E. Steward: setup and catalog
 

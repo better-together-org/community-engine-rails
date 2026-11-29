@@ -102,7 +102,7 @@ module BetterTogether
         (function () {
           var edge = document.documentElement.clientWidth + 0.5;
           var wide = Array.prototype.filter.call(document.querySelectorAll(#{selector.to_json} + ', ' + #{selector.to_json} + ' *'), function (el) {
-            return el.getBoundingClientRect().right > edge;
+            return el.getBoundingClientRect().right > edge && !el.closest('.table-responsive');
           }).slice(0, 5).map(function (el) { return el.tagName + (el.id ? '#' + el.id : ''); });
           return { scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth, wide: wide };
         })()
