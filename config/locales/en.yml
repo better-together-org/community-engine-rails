@@ -2031,12 +2031,16 @@ en:
           prices.
         immutable_note: A price never changes once it is added. To charge a different
           amount, add a new price and take the old one off sale.
-        intro: The price a buyer pays is the newest one on sale.
+        intro: A buyer is offered the price marked primary. When none is marked, the
+          oldest price on sale is offered.
+        made_primary: This is now the primary price.
+        make_primary: Make primary
         new_price: Add a price
         new_title: Add a price
         none: No prices yet. Add one to put this product on sale.
         plan_intro: 'A plan is sold through its recurring prices. A price never changes:
           use Change price to replace it.'
+        primary_badge: Primary
         status_archived: Off sale
         status_on_sale: On sale
         title: Prices
@@ -7607,6 +7611,7 @@ en:
       lookup_failed: could not be verified with the payment processor
       model_invalid: 'Validation failed: %{errors}'
       must_be_a_primary_plan: must be a plan that is not an add-on
+      must_be_on_sale: must be on sale
       no_payment_method: needs an online processor or at least one other way to pay
       not_a_community_role: must be a community role
       not_a_number: is not a number

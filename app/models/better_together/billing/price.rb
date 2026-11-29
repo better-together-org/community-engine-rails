@@ -34,6 +34,10 @@ module BetterTogether
       validate :same_platform_as_product
       validate :currency_is_enabled, on: :create
       validate :terms_unchanged, on: :update
+      validates :primary, uniqueness: { scope: %i[product_id kind] }, if: :primary?
+      validate :primary_only_when_on_sale, if: :primary?
+
+      before_validation :drop_primary_when_off_sale
 
       before_validation :take_platform_from_product, on: :create
       # A price added to a product the processor holds is pushed with it.
@@ -51,9 +55,18 @@ module BetterTogether
       # Prices of products sold only with something else, newest first within a product.
       scope :extras, -> { where(product_id: Product.extras.select(:id)) }
 
-      # Takes the price out of sale. History is kept.
+      # Takes the price out of sale. History is kept. A primary price stops being primary, and the product's fallback applies.
       def archive!
-        update!(active: false, archived_at: Time.current)
+        update!(active: false, archived_at: Time.current, primary: false)
+      end
+
+      # The steward's choice of what the product is offered at: the one primary price of its kind, so any other one stops being it.
+      def make_primary!
+        transaction do
+          product.lock!
+          product.prices.where(kind:, primary: true).where.not(id:).find_each { |other| other.update!(primary: false) }
+          update!(primary: true)
+        end
       end
 
       def archived? = archived_at.present?
@@ -122,6 +135,14 @@ module BetterTogether
         return unless owner && currency.present? && Configuration.currencies_chosen?(owner)
 
         errors.add(:currency, :not_enabled) unless Configuration.enabled_currencies(owner).include?(currency)
+      end
+
+      def drop_primary_when_off_sale
+        self.primary = false if primary? && (!active? || archived_at.present?) && (active_changed? || archived_at_changed?)
+      end
+
+      def primary_only_when_on_sale
+        errors.add(:primary, :must_be_on_sale) unless active? && archived_at.blank?
       end
 
       def same_platform_as_product

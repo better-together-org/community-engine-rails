@@ -92,13 +92,38 @@ RSpec.describe BetterTogether::Billing::Product do
   end
 
   describe '#current_price' do
-    it 'is the newest active price' do
-      product = create(:better_together_billing_product)
-      old = create(:better_together_billing_price, product:, amount_cents: 500)
+    let(:product) { create(:better_together_billing_product) }
+
+    it 'is the oldest price in sale when the steward has chosen none, so platforms that never chose are unchanged' do
+      old = create(:better_together_billing_price, product:, amount_cents: 500, created_at: 2.days.ago)
+      create(:better_together_billing_price, product:, amount_cents: 700)
+
+      expect(product.current_price).to eq(old)
+    end
+
+    it 'moves on to the next oldest when the oldest is taken off sale' do
+      old = create(:better_together_billing_price, product:, amount_cents: 500, created_at: 2.days.ago)
       fresh = create(:better_together_billing_price, product:, amount_cents: 700)
       old.archive!
 
       expect(product.current_price).to eq(fresh)
+    end
+
+    it 'is the price the steward made primary, even when it is newer' do
+      create(:better_together_billing_price, product:, amount_cents: 500, created_at: 2.days.ago)
+      chosen = create(:better_together_billing_price, product:, amount_cents: 700)
+      chosen.make_primary!
+
+      expect(product.reload.current_price).to eq(chosen)
+    end
+
+    it 'falls back again once the primary price is archived' do
+      old = create(:better_together_billing_price, product:, amount_cents: 500, created_at: 2.days.ago)
+      chosen = create(:better_together_billing_price, product:, amount_cents: 700)
+      chosen.make_primary!
+      chosen.archive!
+
+      expect(product.reload.current_price).to eq(old)
     end
   end
 

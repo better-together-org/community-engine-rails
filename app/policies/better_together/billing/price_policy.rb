@@ -9,6 +9,8 @@ module BetterTogether
       def new?    = manage_billing?
       def create? = manage_billing?
       def archive? = manage_billing?
+      # Choosing the price a buyer is offered first: only for one that is on sale.
+      def make_primary? = manage_billing? && record.active? && !record.archived?
       def edit? = false
       def update? = false
       def destroy? = false

@@ -635,4 +635,35 @@ RSpec.describe BetterTogether::Billing::Plan do
     expect(plan).not_to be_valid
     expect(plan.errors.added?(:tax_category, :tax_category_other_platform)).to be(true)
   end
+
+  describe '#current_price with several recurring prices' do
+    let(:plan) { create(:better_together_billing_plan, processor: 'fake', amount_cents: 1000, currency: 'CAD', billing_interval: 'month') }
+    let!(:yearly) do
+      plan.prices.create!(platform_id: plan.platform_id, kind: 'recurring', interval: 'year', amount_cents: 10_000, currency: 'CAD')
+    end
+
+    it 'is the oldest one in sale when none is primary, as before' do
+      expect(plan.reload.current_price.interval).to eq('month')
+    end
+
+    it 'is the primary one when the steward chose the yearly price' do
+      yearly.make_primary!
+
+      expect(plan.reload.current_price).to eq(yearly)
+    end
+
+    it 'is never a one-time price' do
+      once = plan.prices.create!(platform_id: plan.platform_id, kind: 'one_time', amount_cents: 1, currency: 'CAD')
+      once.make_primary!
+
+      expect(plan.reload.current_price).not_to eq(once)
+    end
+
+    it 'hands the primary mark to the price that replaces it when the plan terms change' do
+      yearly.make_primary!
+      plan.reload.update!(amount_cents: 12_000)
+
+      expect(plan.reload.current_price).to have_attributes(interval: 'year', amount_cents: 12_000, primary: true)
+    end
+  end
 end

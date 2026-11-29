@@ -2,8 +2,9 @@
 
 module BetterTogether
   module Billing
-    # A steward adds a price to a product and takes one off sale. A price is never edited: a different amount is a new price,
-    # and the old one is archived, so an order always matches a price that existed.
+    # A steward adds a price to a product, takes one off sale and chooses the primary one (the price a buyer is offered first).
+    # A price is never edited: a different amount is a new price, and the old one is archived, so an order always matches
+    # a price that existed.
     class PricesController < ApplicationController
       include OwnerScoped
 
@@ -33,7 +34,21 @@ module BetterTogether
         redirect_to billing_product_path(@product, locale: I18n.locale), notice: t('better_together.billing.prices.archived')
       end
 
+      def make_primary
+        price = @product.prices.find(params[:id])
+        authorize price
+        price.make_primary!
+        redirect_to return_path, notice: t('better_together.billing.prices.made_primary')
+      end
+
       private
+
+      # A plan's prices are shown on the plan's page, a product's on its own.
+      def return_path
+        return billing_plan_path(@product, locale: I18n.locale) if @product.is_a?(BetterTogether::Billing::Plan)
+
+        billing_product_path(@product, locale: I18n.locale)
+      end
 
       def set_product
         @product = billing_owner.billing_products.sold_by_platform.find(params[:product_id])
