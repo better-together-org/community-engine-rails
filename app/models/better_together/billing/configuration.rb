@@ -40,6 +40,13 @@ module BetterTogether
           value('BT_BILLING_DEFAULT_CURRENCY', env)&.upcase
         end
 
+        # The currencies `platform` has enabled: the host default and every currency of a price the platform itself has on sale.
+        # Store credit is only given in these, so a steward cannot issue money the platform has no way to spend.
+        def enabled_currencies(platform, env = ENV)
+          sold = platform.billing_prices.active.sold_by_platform.distinct.pluck(:currency)
+          [default_currency(env), *sold].compact.uniq.sort
+        end
+
         # The most one steward grant may give, in minor units of `code`. BT_BILLING_MAX_CREDIT_GRANT is
         # in major units (default 1000); anything that is not a plain positive amount falls back to it.
         def max_credit_grant_minor(code, env = ENV)

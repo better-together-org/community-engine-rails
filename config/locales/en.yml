@@ -1110,8 +1110,12 @@ en:
         grant_confirm: Give %{amount} of store credit to %{person}?
         grant_confirm_blank: Give store credit to %{person}?
         grant_currency: Currency
+        grant_currency_not_enabled: "%{currency} is not a currency this platform has
+          enabled, so no credit can be given in it."
         grant_expires: Expires after (days)
         grant_expires_hint: Leave empty for credit that does not expire.
+        grant_no_currencies: Credit cannot be given until the platform has a price
+          on sale or a default currency set.
         grant_note: Note (optional)
         grant_refused: That credit could not be given. Check the amount, and note
           that you cannot give credit to yourself.
@@ -8429,6 +8433,7 @@ en:
       status: Status
       title: Seed Catalog
     plant:
+      failed: 'Planting failed: %{reason}'
       missing_prerequisites: "%{category} requires %{prerequisites} to be planted
         first."
       success: "%{category} planted."

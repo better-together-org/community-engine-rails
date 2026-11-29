@@ -89,6 +89,34 @@ RSpec.describe BetterTogether::Billing::CreditAccountsController do
       expect(response.body).not_to include('billing-credit-grant-form', stranger.name)
     end
 
+    context 'with a person found' do
+      before { create(:better_together_person_platform_membership, joinable: host_platform, member: buyer) }
+
+      it 'offers only the currencies the platform has enabled, the platform default first' do
+        product = create(:better_together_billing_product, platform: host_platform)
+        create(:better_together_billing_price, platform: host_platform, currency: 'CAD', product:)
+        ENV['BT_BILLING_DEFAULT_CURRENCY'] = 'CAD'
+
+        get accounts_path(person_id: buyer.id)
+
+        select = Nokogiri::HTML(response.body).at_css('#billing-credit-grant-currency')
+        expect(select.css('option').map(&:text)).to eq(%w[CAD USD])
+        expect(select.at_css('option[selected]').text).to eq('CAD')
+      ensure
+        ENV.delete('BT_BILLING_DEFAULT_CURRENCY')
+      end
+
+      it 'offers no grant form, and says why, when the platform has no currency enabled' do
+        host_platform.billing_prices.destroy_all
+        ENV.delete('BT_BILLING_DEFAULT_CURRENCY')
+
+        get accounts_path(person_id: buyer.id)
+
+        expect(response.body).to include('billing-credit-no-currencies')
+        expect(response.body).not_to include('billing-credit-grant-form')
+      end
+    end
+
     it 'shows an account\'s lots and entries, with who gave it' do
       lot = give(buyer, 1500, note: 'Thanks for volunteering')
       account = lot.account

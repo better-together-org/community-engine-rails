@@ -1,7 +1,7 @@
 {
   "name": "billing_credit_accounts_lookup",
   "device": "desktop",
-  "url": "/en/billing/credit_accounts?person_id=34d7f353-6011-451b-ae0e-3cdffe87c5f0",
+  "url": "/en/billing/credit_accounts?person_id=69d564cf-c44c-4fdc-9295-df0949eb1d72",
   "title": "Store credit accounts | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,66 +17,67 @@
       ],
       "target": {
         "x": 68.0,
-        "y": 278.0,
+        "y": 224.0,
         "width": 1304.0,
         "height": 103.0,
         "right": 1372.0,
-        "bottom": 381.0,
+        "bottom": 327.0,
         "center_x": 720.0,
-        "center_y": 329.5
+        "center_y": 275.5
       },
       "avoid": {
         "x": 68.0,
-        "y": 278.0,
+        "y": 224.0,
         "width": 1304.0,
         "height": 103.0,
         "right": 1372.0,
-        "bottom": 381.0,
+        "bottom": 327.0,
         "center_x": 720.0,
-        "center_y": 329.5
+        "center_y": 275.5
       },
       "placement": {
         "side": "below",
         "x": 530.0,
-        "y": 401.0,
+        "y": 347.0,
         "width": 380,
         "height": 184,
-        "score": 1076.0
+        "score": 1130.0
       }
     },
     {
       "selector": "#billing-credit-grant-form",
       "title": "Give credit",
       "bullets": [
+        "The currency starts as the platform currency; only enabled currencies are listed.",
         "Credit can expire after a number of days. You cannot give it to yourself."
       ],
       "target": {
         "x": 72.0,
-        "y": 437.0,
+        "y": 383.0,
         "width": 1296.0,
         "height": 204.0,
         "right": 1368.0,
-        "bottom": 641.0,
+        "bottom": 587.0,
         "center_x": 720.0,
-        "center_y": 539.0
+        "center_y": 485.0
       },
       "avoid": {
         "x": 72.0,
-        "y": 437.0,
+        "y": 383.0,
         "width": 1296.0,
         "height": 204.0,
         "right": 1368.0,
-        "bottom": 641.0,
+        "bottom": 587.0,
         "center_x": 720.0,
-        "center_y": 539.0
+        "center_y": 485.0
       },
       "placement": {
         "side": "below",
         "x": 530.0,
-        "y": 661.0,
+        "y": 607.0,
         "width": 380,
-        "height": 158,
-        "score": 816.0
+        "height": 262,
+        "score": 870.0
       }
     }
   ]

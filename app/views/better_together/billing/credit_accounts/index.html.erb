@@ -38,6 +38,9 @@
   <% if @holder %>
     <section id="billing-credit-holder" class="mb-4">
       <h2 class="h5"><%= @holder.name %></h2>
+      <% if @grant_currencies.empty? %>
+        <p id="billing-credit-no-currencies" class="alert alert-warning" role="alert"><%= t('better_together.billing.credit.grant_no_currencies') %></p>
+      <% else %>
       <%= form_with url: billing_credit_grants_path(locale: I18n.locale), method: :post, id: 'billing-credit-grant-form', class: 'card card-body mb-4',
                                                                                              data: billing_grant_confirm_data(@holder) do %>
         <%= hidden_field_tag :person_id, @holder.id %>
@@ -50,7 +53,7 @@
           </div>
           <div class="col-md-2">
             <%= label_tag 'billing-credit-grant-currency', t('better_together.billing.credit.grant_currency'), class: 'form-label' %>
-            <%= select_tag :currency, options_for_select(BetterTogether::Billing::Plan::SUPPORTED_CURRENCY_CODES), id: 'billing-credit-grant-currency', class: 'form-select',
+            <%= select_tag :currency, options_for_select(@grant_currencies, @grant_currency), id: 'billing-credit-grant-currency', class: 'form-select',
                                                                       data: { 'better-together--billing-confirm-target': 'currency', action: 'change->better-together--billing-confirm#update' } %>
           </div>
           <div class="col-md-3">
@@ -64,6 +67,7 @@
           </div>
         </div>
         <%= submit_tag t('better_together.billing.credit.grant_submit'), id: 'billing-credit-grant-btn', class: 'btn btn-primary mt-3 align-self-start' %>
+      <% end %>
       <% end %>
     </section>
   <% end %>

@@ -1104,8 +1104,12 @@ es:
         grant_confirm: "¿Otorgar %{amount} de crédito a %{person}?"
         grant_confirm_blank: "¿Otorgar crédito a %{person}?"
         grant_currency: Moneda
+        grant_currency_not_enabled: "%{currency} no es una moneda habilitada en esta
+          plataforma, así que no se puede dar crédito en ella."
         grant_expires: Vence después de (días)
         grant_expires_hint: Déjalo vacío para un crédito que no vence.
+        grant_no_currencies: No se puede dar crédito hasta que la plataforma tenga
+          un precio a la venta o una moneda predeterminada.
         grant_note: Nota (opcional)
         grant_refused: No se pudo otorgar ese crédito. Revisa el importe; no puedes
           otorgarte crédito a ti mismo.
@@ -8578,6 +8582,7 @@ es:
       status: Estado
       title: Catálogo de siembra
     plant:
+      failed: 'No se pudo plantar: %{reason}'
       missing_prerequisites: "%{category} requiere sembrar %{prerequisites} primero."
       success: "%{category} sembrado."
       unknown_category: Categoría desconocida.

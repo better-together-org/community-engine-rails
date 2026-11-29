@@ -27,6 +27,8 @@ RSpec.describe 'Documentation screenshots for store credit', # rubocop:disable R
     create(:better_together_person_platform_membership, joinable: host_platform, member: holder)
     host_platform.billing_processor_settings.create!(processor: 'cash', enabled: true, acknowledge: true,
                                                      settings: { 'instructions' => 'At the hall' })
+    create(:better_together_billing_price, platform: host_platform, currency: 'USD',
+                                           product: create(:better_together_billing_product, platform: host_platform))
     steward = create(:better_together_person)
     credit = BetterTogether::Billing::Credit
     credit::Grant.call(platform: host_platform, holder:, amount_cents: 5000, currency: 'USD', origin: 'steward_grant', actor: steward,
@@ -50,7 +52,8 @@ RSpec.describe 'Documentation screenshots for store credit', # rubocop:disable R
       callouts: [{ id: 'lookup', selector: '#billing-credit-lookup-form', title: 'Find a person',
                    bullets: ['Search by name or handle and pick the person. Only members of this platform are offered.'] },
                  { id: 'grant', selector: '#billing-credit-grant-form', title: 'Give credit',
-                   bullets: ['Credit can expire after a number of days. You cannot give it to yourself.'] }],
+                   bullets: ['The currency starts as the platform currency; only enabled currencies are listed.',
+                             'Credit can expire after a number of days. You cannot give it to yourself.'] }],
       narrative: {
         title: 'Giving store credit',
         audience: %w[platform_organizer],

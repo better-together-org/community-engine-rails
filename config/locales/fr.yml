@@ -1116,8 +1116,12 @@ fr:
         grant_confirm: Accorder %{amount} de crédit à %{person}?
         grant_confirm_blank: Accorder du crédit à %{person}?
         grant_currency: Devise
+        grant_currency_not_enabled: "%{currency} n'est pas une devise activée sur
+          cette plateforme ; aucun crédit ne peut être accordé dans cette devise."
         grant_expires: Expire après (jours)
         grant_expires_hint: Laissez vide pour un crédit qui n'expire pas.
+        grant_no_currencies: Aucun crédit ne peut être accordé tant que la plateforme
+          n'a pas de prix en vente ou de devise par défaut.
         grant_note: Note (facultatif)
         grant_refused: Ce crédit n'a pas pu être accordé. Vérifiez le montant ; vous
           ne pouvez pas vous accorder de crédit.
@@ -8690,6 +8694,7 @@ fr:
       status: Statut
       title: Catalogue de semences
     plant:
+      failed: 'La plantation a échoué : %{reason}'
       missing_prerequisites: "%{category} nécessite que %{prerequisites} soit planté
         au préalable."
       success: "%{category} planté."

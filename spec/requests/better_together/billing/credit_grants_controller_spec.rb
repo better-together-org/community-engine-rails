@@ -50,6 +50,22 @@ RSpec.describe BetterTogether::Billing::CreditGrantsController do
       expect(account.entries.sole).to have_attributes(kind: 'grant', actor: steward)
     end
 
+    it 'refuses a currency the platform has not enabled, and says which' do
+      expect { post grants_path, params: params_for(currency: 'EUR') }.not_to change(BetterTogether::Billing::CreditEntry, :count)
+
+      expect(flash[:alert]).to eq(I18n.t('better_together.billing.credit.grant_currency_not_enabled', currency: 'EUR'))
+    end
+
+    it 'gives credit in a currency that is only the platform default' do
+      allow(ENV).to receive(:fetch).and_call_original
+      ENV['BT_BILLING_DEFAULT_CURRENCY'] = 'GBP'
+      post grants_path, params: params_for(currency: 'GBP')
+
+      expect(host_platform.billing_credit_accounts.find_by(holder: buyer, currency: 'GBP').balance_cents).to eq(2500)
+    ensure
+      ENV.delete('BT_BILLING_DEFAULT_CURRENCY')
+    end
+
     it 'gives credit that does not expire when no days are given' do
       post grants_path, params: params_for
 
