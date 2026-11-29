@@ -134,8 +134,13 @@ module BetterTogether
 
       def set_choices
         @purpose = Checkout::Methods.new(platform: billing_owner, plan: @plan).purpose
-        @choices = Checkout::Methods.call(platform: billing_owner, plan: @plan, buyer: current_user.person, add_ons: @add_ons)
+        choices = Checkout::Methods.call(platform: billing_owner, plan: @plan, buyer: current_user.person, add_ons: @add_ons)
+        @choices = billing_manager? ? choices : choices.select(&:available?)
       end
+
+      # A buyer is offered only the ways they can pay by now, so a method that is not set up, not allowed for this purchase, or
+      # store credit they have none of never shows. Someone who manages billing sees the rest, each with its reason.
+      def billing_manager? = policy(BetterTogether::Billing::ProcessorSetting).index?
 
       # Only a method this plan offers and the platform has switched on.
       def chosen_method
