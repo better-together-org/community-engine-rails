@@ -35,9 +35,21 @@ RSpec.describe 'Billing checkout DOM contract', :as_platform_manager, type: :req
   it 'exposes the method choice' do
     get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, billing_address_id: manager_address.id }
 
-    expect_ids('billing-checkout-page', 'billing-checkout-summary', 'billing-checkout-progress', 'billing-checkout-address-form',
-               'billing-checkout-address-btn', 'billing-checkout-method-form', 'billing-checkout-methods',
-               'billing-checkout-method-cash', 'billing-checkout-continue-btn')
+    expect_ids('billing-checkout-page', 'billing-checkout-summary', 'billing-checkout-progress', 'billing-checkout-change-address',
+               'billing-checkout-method-form', 'billing-checkout-methods', 'billing-checkout-method-cash', 'billing-checkout-continue-btn')
+  end
+
+  it 'exposes the review step, with its way on to the address' do
+    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id }
+
+    expect_ids('billing-checkout-page', 'billing-checkout-summary', 'billing-checkout-progress', 'billing-checkout-review-form',
+               'billing-checkout-review-btn')
+  end
+
+  it 'exposes the address step, with its way on to the way of paying' do
+    get "/#{locale}/billing/checkout/new", params: { price_id: cash_plan.id, step: 'address' }
+
+    expect_ids('billing-checkout-progress', 'billing-checkout-change-order', 'billing-checkout-address-form', 'billing-checkout-address-btn')
   end
 
   it 'exposes the review and accept step' do

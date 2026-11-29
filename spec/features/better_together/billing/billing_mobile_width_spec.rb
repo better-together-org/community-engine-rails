@@ -74,6 +74,8 @@ RSpec.describe 'Billing at phone width', :js, :no_auth, :skip_host_setup, retry:
     visit "/#{locale}/billing/catalog"
     click_link 'Subscribe Phone plan'
 
+    expect(page).to have_css('#billing-checkout-review-btn', wait: 10)
+    click_button 'billing-checkout-review-btn'
     expect(page).to have_css('#billing-checkout-address-btn', wait: 10)
     click_button 'billing-checkout-address-btn'
     expect(page).to have_css('#billing-checkout-method-cash', wait: 10)

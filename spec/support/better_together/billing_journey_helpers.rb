@@ -94,11 +94,17 @@ module BetterTogether
 
     # The first step: a saved address stays selected, or one is typed when none is saved. A free order has no such step.
     def choose_billing_address(**address)
+      continue_from_review
       return unless page.has_css?('#billing-checkout-address-form', wait: 5)
 
       type_billing_address(**address) if page.has_css?('#billing-checkout-new-address', wait: 1)
       click_button 'billing-checkout-address-btn'
       expect(page).to have_css('#billing-checkout-method-form, #billing-checkout-form', wait: 10), -> { page.find('main').text.first(700) }
+    end
+
+    # The review step ends with a button to the billing address step. A free order has none.
+    def continue_from_review
+      click_button 'billing-checkout-review-btn' if page.has_css?('#billing-checkout-review-btn', wait: 3)
     end
 
     def choose_way_of_paying(method, parts)

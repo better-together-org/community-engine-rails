@@ -1,8 +1,8 @@
 {
   "name": "billing_checkout_progress_pay",
   "device": "mobile",
-  "url": "/en/billing/orders/ea2ba8f4-e250-4510-993c-7264d74c71dc",
-  "title": "Order BT-EFKPTTAQ | Test Host Community",
+  "url": "/en/billing/orders/a1b8552d-be35-4b40-b995-57a88821a4f9",
+  "title": "Order BT-U1ZQLUFH | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "billing_checkout",

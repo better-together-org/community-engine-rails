@@ -1046,6 +1046,9 @@ en:
         already_ordered: You already have an order for %{plan} waiting for payment.
           Finish or cancel it before ordering again.
         already_subscribed: You already have a subscription to %{plan}. Here it is.
+        change_address: Change billing address
+        change_method: Change way of paying
+        change_order: Change what I am buying
         continue: Continue
         continue_hint: Choose how to pay, then press Continue. The agreements come
           next.
@@ -1092,6 +1095,7 @@ en:
         renew_with_default: The way I pay the largest share
         renew_with_hint: Each renewal invoice will be paid this way. You can add other
           payments to any invoice.
+        review_continue: Continue to billing address
         review_intro: Read these before you place your order. You have to accept them
           to continue.
         review_title: Review and accept

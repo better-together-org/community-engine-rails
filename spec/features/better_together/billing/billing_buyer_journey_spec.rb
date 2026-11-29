@@ -67,6 +67,7 @@ RSpec.describe 'Billing buyer journey', :js, :no_auth, :skip_host_setup, retry: 
 
     click_link 'Subscribe Journey supporter'
     expect(page).to have_current_path(%r{/billing/checkout/new}, wait: 10)
+    click_button 'billing-checkout-review-btn'
     click_button 'billing-checkout-address-btn'
     find('#billing-checkout-method-cash', wait: 10).click
     click_button 'billing-checkout-continue-btn'

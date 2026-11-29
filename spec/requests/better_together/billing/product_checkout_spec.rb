@@ -72,13 +72,16 @@ RSpec.describe 'Buying a product', :request do # rubocop:disable RSpec/DescribeC
       sign_in member
     end
 
-    it 'shows the product, its quantity and how to pay', :aggregate_failures do
-      get better_together.new_billing_checkout_path(price_id: price.id, quantity: 3, locale:, billing_address_id: buyer_address.id)
-
+    it 'shows the product and its quantity first, then how to pay', :aggregate_failures do
+      get better_together.new_billing_checkout_path(price_id: price.id, quantity: 3, locale:)
       expect(response).to have_http_status(:ok)
       expect_html_contents('Storage top-up', 'US$15.00')
-      expect(response.body).to include('billing-checkout-quantity-form', 'billing-checkout-method-cash')
+      expect(response.body).to include('billing-checkout-quantity-form')
       expect(response.body).not_to include('billing-checkout-add-ons-form')
+
+      get better_together.new_billing_checkout_path(price_id: price.id, quantity: 3, locale:, billing_address_id: buyer_address.id)
+      expect(response.body).to include('billing-checkout-method-cash')
+      expect(response.body).not_to include('billing-checkout-quantity-form')
     end
 
     it 'is a 404 for a price that is off sale' do

@@ -1049,6 +1049,9 @@ fr:
         already_ordered: Vous avez déjà une commande de %{plan} en attente de paiement.
           Terminez-la ou annulez-la avant de commander à nouveau.
         already_subscribed: Vous avez déjà un abonnement à %{plan}. Le voici.
+        change_address: Modifier l’adresse de facturation
+        change_method: Modifier le mode de paiement
+        change_order: Modifier mon achat
         continue: Continuer
         continue_hint: Choisissez comment payer, puis appuyez sur Continuer. Les accords
           viennent ensuite.
@@ -1097,6 +1100,7 @@ fr:
         renew_with_default: Le mode qui paie la plus grande part
         renew_with_hint: Chaque facture de renouvellement sera payée ainsi. Vous pouvez
           ajouter d'autres paiements à toute facture.
+        review_continue: Continuer vers l’adresse de facturation
         review_intro: Lisez ces documents avant de passer votre commande. Vous devez
           les accepter pour continuer.
         review_title: Lire et accepter

@@ -53,9 +53,15 @@ RSpec.describe 'Documentation screenshots for the checkout progress bar', # rubo
 
   def checkout_url(extra = '') = "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}#{extra}"
 
+  it 'captures the progress bar on the review step' do # rubocop:disable RSpec/NoExpectationExample
+    capture('billing_checkout_progress_review', title: 'Where you are', bullet: 'Review what you are buying; the billing address comes next.') do
+      visit checkout_url
+    end
+  end
+
   it 'captures the progress bar on the billing address step' do # rubocop:disable RSpec/NoExpectationExample
-    capture('billing_checkout_progress_address', title: 'Where you are', bullet: 'Review is done; the billing address comes next.') do
-      visit checkout_url('&billing_address_id=new')
+    capture('billing_checkout_progress_address', title: 'Where you are', bullet: 'Review is done; choose where you are billed.') do
+      visit checkout_url('&step=address')
     end
   end
 

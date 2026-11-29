@@ -52,6 +52,7 @@ RSpec.describe 'Billing checkout with a typed address', :js, :no_auth, :skip_hos
   it 'places the order with the address the buyer typed', :aggregate_failures do
     capybara_login_as_user
     visit "/#{locale}/billing/checkout/new?plan_id=#{plan.id}"
+    click_button 'billing-checkout-review-btn'
     expect(page).to have_css('#billing-checkout-new-address', wait: 10)
 
     page.execute_script("document.getElementById('billing-checkout-address-select').value = 'new'")

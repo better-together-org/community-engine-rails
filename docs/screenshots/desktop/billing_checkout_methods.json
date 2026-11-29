@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_methods",
   "device": "desktop",
-  "url": "/en/billing/checkout/new?price_id=a660b1bf-77ff-40b9-bcff-166c2dce7075&billing_address_id=e13e1516-5b1f-47c4-9929-0ae938d57912",
+  "url": "/en/billing/checkout/new?price_id=556984f4-961e-4c3e-ba84-38eb9a6cd2d1&billing_address_id=d42bed72-dea0-489e-9f62-11ac0f0d67aa",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -16,32 +16,32 @@
         "A method that is not available says why."
       ],
       "target": {
-        "x": 64.5,
-        "y": 920.1875,
+        "x": 72.0,
+        "y": 445.0,
         "width": 1296.0,
         "height": 301.0,
-        "right": 1360.5,
-        "bottom": 1221.1875,
-        "center_x": 712.5,
-        "center_y": 1070.6875
+        "right": 1368.0,
+        "bottom": 746.0,
+        "center_x": 720.0,
+        "center_y": 595.5
       },
       "avoid": {
-        "x": 64.5,
-        "y": 920.1875,
+        "x": 72.0,
+        "y": 445.0,
         "width": 1296.0,
         "height": 301.0,
-        "right": 1360.5,
-        "bottom": 1221.1875,
-        "center_x": 712.5,
-        "center_y": 1070.6875
+        "right": 1368.0,
+        "bottom": 746.0,
+        "center_x": 720.0,
+        "center_y": 595.5
       },
       "placement": {
-        "side": "above",
-        "x": 522.5,
-        "y": 768.19,
+        "side": "below",
+        "x": 530.0,
+        "y": 766.0,
         "width": 380,
         "height": 132,
-        "score": 920.1875
+        "score": 711.0
       }
     },
     {
@@ -51,24 +51,24 @@
         "Until a way is chosen, a hint says Continue leads to the agreements."
       ],
       "target": {
-        "x": 64.5,
-        "y": 1146.1875,
+        "x": 72.0,
+        "y": 671.0,
         "width": 1296.0,
         "height": 21.0,
-        "right": 1360.5,
-        "bottom": 1167.1875,
-        "center_x": 712.5,
-        "center_y": 1156.6875
+        "right": 1368.0,
+        "bottom": 692.0,
+        "center_x": 720.0,
+        "center_y": 681.5
       },
       "avoid": {
-        "x": 64.5,
-        "y": 1146.1875,
+        "x": 72.0,
+        "y": 671.0,
         "width": 1296.0,
         "height": 21.0,
-        "right": 1360.5,
-        "bottom": 1167.1875,
-        "center_x": 712.5,
-        "center_y": 1156.6875
+        "right": 1368.0,
+        "bottom": 692.0,
+        "center_x": 720.0,
+        "center_y": 681.5
       },
       "placement": {
         "side": "right",

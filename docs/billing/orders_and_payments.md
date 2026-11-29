@@ -74,7 +74,7 @@ For a **trialing or active** Pay subscription an order that began it needs no pa
 
 ## Checkout steps and the progress bar
 
-Checkout is one GET-driven page (`billing/checkouts/new`) that moves through its steps as the buyer's choices arrive in the query string, then the order page for paying. The order is **Review, Billing address, Payment method, Agreements, Pay, Done**. The address comes before the payment method because tax is worked out from where the buyer is billed, so the total is known when they choose how to pay. A free order has only Review and Agreements.
+Checkout is one GET-driven page (`billing/checkouts/new`) that shows one step at a time, moving on as the buyer's choices arrive in the query string (`step=address` goes back to the address), then the order page for paying. Each later step has a link back to the one before it, and the browser's back button follows the steps. The order is **Review, Billing address, Payment method, Agreements, Pay, Done**. The address comes before the payment method because tax is worked out from where the buyer is billed, so the total is known when they choose how to pay. A free order has only Review and Agreements.
 
 Nothing is saved before the order is placed: the chosen address travels in hidden fields, and a new address is stored only when `Orders::Place` runs. If the order is refused at that point (a changed total, or an address the buyer is not allowed to use), the buyer returns to the step that needs fixing.
 

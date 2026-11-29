@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_progress_method",
   "device": "desktop",
-  "url": "/en/billing/checkout/new?price_id=19965a94-0019-4416-bfdb-d76cebb33b15&billing_address_id=9614ca17-09a6-4f4d-9812-39ec27c04f60",
+  "url": "/en/billing/checkout/new?price_id=597f1651-9261-4274-9fe0-a0307fd62ff7&billing_address_id=68c6922d-d1a6-4468-a92d-03d887843fab",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -16,28 +16,28 @@
         "The address is chosen, so tax is known; choose how to pay."
       ],
       "target": {
-        "x": 64.5,
+        "x": 72.0,
         "y": 192.0,
         "width": 1296.0,
         "height": 45.0,
-        "right": 1360.5,
+        "right": 1368.0,
         "bottom": 237.0,
-        "center_x": 712.5,
+        "center_x": 720.0,
         "center_y": 214.5
       },
       "avoid": {
-        "x": 64.5,
+        "x": 72.0,
         "y": 192.0,
         "width": 1296.0,
         "height": 45.0,
-        "right": 1360.5,
+        "right": 1368.0,
         "bottom": 237.0,
-        "center_x": 712.5,
+        "center_x": 720.0,
         "center_y": 214.5
       },
       "placement": {
         "side": "below",
-        "x": 522.5,
+        "x": 530.0,
         "y": 257.0,
         "width": 380,
         "height": 158,

@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_progress_address",
   "device": "mobile",
-  "url": "/en/billing/checkout/new?price_id=99661203-c64a-424d-82ca-2cb1b8e78362&billing_address_id=new",
+  "url": "/en/billing/checkout/new?price_id=f2442fd4-8726-4fc4-951a-296e3600acf1&step=address",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -13,7 +13,7 @@
       "selector": "#billing-checkout-progress",
       "title": "Where you are",
       "bullets": [
-        "Review is done; the billing address comes next."
+        "Review is done; choose where you are billed."
       ],
       "target": {
         "x": 12.0,

@@ -1041,6 +1041,9 @@ es:
         already_ordered: Ya tienes un pedido de %{plan} a la espera de pago. Termínalo
           o cancélalo antes de volver a pedir.
         already_subscribed: Ya tienes una suscripción a %{plan}. Aquí está.
+        change_address: Cambiar la dirección de facturación
+        change_method: Cambiar la forma de pago
+        change_order: Cambiar lo que compro
         continue: Continuar
         continue_hint: Elija cómo pagar y pulse Continuar. A continuación irán los
           acuerdos.
@@ -1086,6 +1089,7 @@ es:
         renew_with_default: La forma con la que pago la mayor parte
         renew_with_hint: Cada factura de renovación se pagará así. Puede añadir otros
           pagos a cualquier factura.
+        review_continue: Continuar con la dirección de facturación
         review_intro: Lea esto antes de hacer su pedido. Debe aceptarlo para continuar.
         review_title: Revisar y aceptar
         subtotal: Subtotal

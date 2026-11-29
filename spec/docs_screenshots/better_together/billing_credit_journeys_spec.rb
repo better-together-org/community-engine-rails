@@ -9,6 +9,7 @@ require 'rails_helper'
 RSpec.describe 'Documentation screenshots for store credit and part payments', # rubocop:disable RSpec/SpecFilePathSuffix
                :docs_screenshot, :js, :skip_host_setup, retry: 0, type: :feature do
   include BetterTogether::CapybaraFeatureHelpers
+  include BetterTogether::BillingAddressHelpers
 
   include_context 'with a fully configured billing platform'
 
@@ -20,6 +21,9 @@ RSpec.describe 'Documentation screenshots for store credit and part payments', #
       visit path
     end
   end
+
+  # The way-to-pay step comes after the billing address, so the buyer arrives with one chosen.
+  def method_step_path = "#{billing_path('checkout/new')}?plan_id=#{monthly_plan.id}&billing_address_id=#{create_billing_address_for(buyer).id}"
 
   def unpaid_order
     place_order(buyer:, payment_method: 'cash', tax_address: { country_iso: 'CA', region_code: 'NL' },
@@ -35,13 +39,12 @@ RSpec.describe 'Documentation screenshots for store credit and part payments', #
     give_buyer_credit(5000)
     shot('billing_credit_buyer', :buyer, billing_path('credit'), '#billing-credit-page', 'Your store credit',
          'Lots, what is left and when each expires.')
-    checkout = "#{billing_path('checkout/new')}?plan_id=#{monthly_plan.id}"
-    shot('billing_checkout_store_credit', :buyer, checkout, '#billing-checkout-method-store_credit',
+    shot('billing_checkout_store_credit', :buyer, method_step_path, '#billing-checkout-method-store_credit',
          'Pay with store credit', 'Offered when the credit covers the order.')
   end
 
   it 'captures the part payment fields and the add-a-payment card' do
-    shot('billing_checkout_parts', :buyer, "#{billing_path('checkout/new')}?plan_id=#{monthly_plan.id}", '#billing-checkout-parts-hint',
+    shot('billing_checkout_parts', :buyer, method_step_path, '#billing-checkout-parts-hint',
          'Pay part another way', 'An amount beside a method pays that much with it.')
     order = unpaid_order
     shot('billing_order_add_payment', :buyer, billing_path("orders/#{order.id}"), '#billing-order-add-payment', 'Add a payment',

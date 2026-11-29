@@ -31,13 +31,23 @@ RSpec.describe 'Checkout progress and step order' do
   def current_step = page.at_css('#billing-checkout-progress li[aria-current="step"]')&.[]('id')
 
   describe 'before an address is chosen' do
-    it 'asks for the address first, offers no way to pay yet, and is on the review step', :aggregate_failures do
+    it 'starts on the review step, with only a way on to the address', :aggregate_failures do
       checkout
 
-      expect(page.at_css('#billing-checkout-address-form #billing-checkout-address')).to be_present
+      expect(page.at_css('#billing-checkout-review-btn')).to be_present
+      expect(page.at_css('#billing-checkout-address-form')).to be_nil
       expect(page.at_css('#billing-checkout-method-form')).to be_nil
       expect(page.at_css('#billing-checkout-form')).to be_nil
       expect(current_step).to eq('step-progress-review')
+    end
+
+    it 'shows only the address on the address step, with a way back to the order', :aggregate_failures do
+      checkout(step: 'address')
+
+      expect(page.at_css('#billing-checkout-address-form #billing-checkout-address')).to be_present
+      expect(page.at_css('#billing-checkout-change-order')).to be_present
+      expect(page.at_css('#billing-checkout-quantity-form, #billing-checkout-add-ons-form')).to be_nil
+      expect(current_step).to eq('step-progress-address')
     end
 
     it 'ignores a payment method sent without an address' do

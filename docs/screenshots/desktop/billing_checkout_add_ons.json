@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_add_ons",
   "device": "desktop",
-  "url": "/en/billing/checkout/new?plan_id=446e8dd4-b13c-4aea-af7e-a7198a752c0d&add_on_ids[]=be2641ce-3b9e-4942-bf8c-f966b330461c",
+  "url": "/en/billing/checkout/new?plan_id=18c72bda-e947-4a1b-a528-7dfe9307dd1d&add_on_ids[]=52dbecce-cd8f-48f3-963d-05c6c1641b96",
   "title": "Get Annual membership | Test Host Community",
   "locale": "en",
   "role": "user",
@@ -16,28 +16,28 @@
         "Extras sold with this plan. Tick one and update the order to see the new total."
       ],
       "target": {
-        "x": 64.5,
+        "x": 72.0,
         "y": 602.0,
         "width": 1296.0,
         "height": 161.0,
-        "right": 1360.5,
+        "right": 1368.0,
         "bottom": 763.0,
-        "center_x": 712.5,
+        "center_x": 720.0,
         "center_y": 682.5
       },
       "avoid": {
-        "x": 64.5,
+        "x": 72.0,
         "y": 602.0,
         "width": 1296.0,
         "height": 161.0,
-        "right": 1360.5,
+        "right": 1368.0,
         "bottom": 763.0,
-        "center_x": 712.5,
+        "center_x": 720.0,
         "center_y": 682.5
       },
       "placement": {
         "side": "below",
-        "x": 522.5,
+        "x": 530.0,
         "y": 783.0,
         "width": 380,
         "height": 158,
@@ -51,28 +51,28 @@
         "The plan and every ticked extra, before tax."
       ],
       "target": {
-        "x": 65.5,
+        "x": 73.0,
         "y": 404.0,
         "width": 1294.0,
         "height": 41.0,
-        "right": 1359.5,
+        "right": 1367.0,
         "bottom": 445.0,
-        "center_x": 712.5,
+        "center_x": 720.0,
         "center_y": 424.5
       },
       "avoid": {
-        "x": 65.5,
+        "x": 73.0,
         "y": 404.0,
         "width": 1294.0,
         "height": 41.0,
-        "right": 1359.5,
+        "right": 1367.0,
         "bottom": 445.0,
-        "center_x": 712.5,
+        "center_x": 720.0,
         "center_y": 424.5
       },
       "placement": {
         "side": "below",
-        "x": 522.5,
+        "x": 530.0,
         "y": 465.0,
         "width": 380,
         "height": 132,
