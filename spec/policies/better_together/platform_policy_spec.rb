@@ -124,6 +124,10 @@ RSpec.describe BetterTogether::PlatformPolicy do
       expect(described_class.new(user, community_platform).show?).to be false
     end
 
+    it 'denies an anonymous visitor a non-public platform without raising' do
+      expect(described_class.new(nil, community_platform).show?).to be false
+    end
+
     context 'with a private tenant platform' do
       let(:private_tenant) { create(:platform, privacy: 'private') }
 

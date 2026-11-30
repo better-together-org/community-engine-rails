@@ -121,6 +121,8 @@ module BetterTogether
     end
 
     def can_manage_platform_settings?(target = record)
+      return false unless user.present?
+
       user.permitted_to?('manage_platform_settings', target) || user.permitted_to?('manage_platform', target)
     end
   end
