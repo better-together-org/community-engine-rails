@@ -24,10 +24,10 @@ BetterTogether::Billing::Orders::Document.new(order, kind: :invoice)  # the invo
 - **Business details.** The company block reads `Pay.business_name`, `Pay.business_address` and `Pay.support_email`
   (from `PAY_BUSINESS_NAME`, `PAY_BUSINESS_ADDRESS`, `PAY_SUPPORT_EMAIL`), falling back to the platform name. `PAY_SUPPORT_EMAIL` falls back to `DEFAULT_FROM_EMAIL`, the app's from address.
 
-## Pay 12
+## Pay 13
 
-CE needs Pay 12.4 or later and receipts 3. Host apps that use Stripe through Pay also need `stripe ~> 20`, and
-`payment_method_types` becomes `allowed_payment_method_types`; that is a Pay 12 change, not CE code. Pay 12 removed
+CE needs Pay 13.4 or later and receipts 3. Host apps that use Stripe through Pay also need `stripe ~> 21.0`, and
+`payment_method_types` is `allowed_payment_method_types` (a Pay 12 change, not CE code). Pay 12 removed
 `Pay::Subscription::STATUSES`; `Entitlements::State::STATUSES` is CE's own list. A status outside it (a processor can
 report one Pay does not list, such as Braintree `expired`) is treated as lapsed and reported through
 `BetterTogether.report_error`.
