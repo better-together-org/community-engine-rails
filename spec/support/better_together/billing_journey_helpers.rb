@@ -78,8 +78,9 @@ module BetterTogether
       page.all('#billing-agreement-review .agreement-modal-link').map { |link| link[:id].delete_prefix('billing-agreement-view-') }
     end
 
-    def read_and_tick_all_agreements # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-      agreement_identifiers.each do |identifier|
+    # Reads and ticks each agreement named (by default every one on the checkout page).
+    def read_and_tick_all_agreements(identifiers = agreement_identifiers) # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+      identifiers.each do |identifier|
         find("#billing-agreement-view-#{identifier}").click
         expect(page).to have_css('#agreementModal.show #agreement_modal_frame', wait: 10)
         page.execute_script(<<~JS)
