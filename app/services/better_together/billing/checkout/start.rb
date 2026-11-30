@@ -61,16 +61,29 @@ module BetterTogether
           https(adapter.payment_action_url(context:, order:))
         end
 
+        # Paying again after a session has lapsed or been abandoned: the earlier session is let go, and the new one is
+        # asked for under a key that names it, so the processor cannot answer with the same stale session again. Two clicks
+        # on the same earlier session share a key and so share the one new session.
         def start_session
-          session = adapter.create_checkout_session(**session_arguments)
+          earlier = payment.processor_session_reference
+          release(earlier) if earlier.present?
+          session = adapter.create_checkout_session(**session_arguments(earlier))
           payment.update!(processor_session_reference: session.reference)
           flag_session_tax(session)
           https(session.url)
         end
 
-        def session_arguments
-          { context:, order:, payment:, success_url:, cancel_url:, idempotency_key: "checkout:#{payment.id}", metadata:, **tax_input,
-            **line_input }
+        def session_arguments(earlier = nil)
+          key = ["checkout:#{payment.id}", earlier.presence].compact.join(':')
+          { context:, order:, payment:, success_url:, cancel_url:, idempotency_key: key, metadata:, **tax_input, **line_input }
+        end
+
+        # A session that is already gone, or cannot be reached, does not stop the buyer paying again.
+        def release(earlier)
+          adapter.release_payment(context:, payment:, idempotency_key: "release:#{payment.id}:#{earlier}")
+        rescue StandardError => e
+          Rails.logger.warn("[billing] could not release the earlier session for payment #{payment.id}: #{e.class}")
+          BetterTogether.report_error(e, context: { payment: payment.id })
         end
 
         # The tax core worked out for the order, so the processor shows and charges that amount instead of its own.

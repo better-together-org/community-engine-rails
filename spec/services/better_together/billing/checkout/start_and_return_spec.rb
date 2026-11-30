@@ -21,6 +21,23 @@ RSpec.describe 'Starting and returning from a processor checkout' do # rubocop:d
                                    metadata: { bt_order_id: order.id, bt_payment_id: payment.id, bt_platform_id: host_platform.id })
     end
 
+    it 'lets go of the earlier session and asks for a new one under a new key when the buyer pays again' do
+      start
+      earlier = payment.reload.processor_session_reference
+
+      expect(start).to eq("https://fake.test/checkout/checkout:#{payment.id}:#{earlier}")
+
+      expect(adapter.calls.map(&:first)).to include(:release_payment)
+      expect(payment.reload.processor_session_reference).to eq("cs_checkout:#{payment.id}:#{earlier}")
+    end
+
+    it 'still pays again when the earlier session cannot be released' do
+      start
+      allow(adapter).to receive(:release_payment).and_raise(StandardError, 'gone')
+
+      expect(start).to start_with('https://fake.test/checkout/')
+    end
+
     it 'gives the processor the tax core worked out', :aggregate_failures do
       order.update_columns(tax_cents: 300, included_tax_cents: 100, prices_include_tax: false)
       start
