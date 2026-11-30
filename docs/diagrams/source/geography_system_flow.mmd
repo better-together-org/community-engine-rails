@@ -15,8 +15,11 @@ graph TB
     %% Geocoding Pipeline
     GeocodingTrigger{Geocoding<br/>Needed?}
     GeocodingJob[Geocoding Job<br/>Background Processing]
-    GeocodingAPI[External Geocoding API<br/>Google/OpenStreetMap]
-    GeocodingCache[Geocoding Cache<br/>Rails.cache]
+    GeocodingResolver{Geocoding Resolver<br/>Regional override<br/>matches record?}
+    RegionalLookup[Regional Nominatim<br/>instance-scoped lookup]
+    FallbackCheck{Fallback allowed?<br/>Public record or<br/>fallback_non_public}
+    GeocodingAPI[Default Geocoder<br/>Google/OpenStreetMap]
+    GeocodingCache[Geocoding Cache<br/>Rails.cache, HMAC keys]
     
     %% Coordinate Management
     SpaceModel[Geography::Space<br/>Lat, Lng, Elevation]
@@ -71,9 +74,15 @@ graph TB
     GeocodingTrigger -->|Yes| GeocodingJob
     GeocodingTrigger -->|No| LocatableLocation
     
-    GeocodingJob --> GeocodingCache
-    GeocodingCache -->|Cache Miss| GeocodingAPI
+    GeocodingJob --> GeocodingResolver
+    GeocodingResolver -->|No override| GeocodingAPI
+    GeocodingResolver -->|Override| GeocodingCache
+    GeocodingCache -->|Cache Miss| RegionalLookup
     GeocodingCache -->|Cache Hit| SpaceModel
+    RegionalLookup -->|Result| SpaceModel
+    RegionalLookup -->|Error or no match| FallbackCheck
+    FallbackCheck -->|Yes| GeocodingAPI
+    FallbackCheck -->|No| GeocodingError
     GeocodingAPI --> SpaceModel
     GeocodingAPI --> GeocodingError
     GeocodingError --> FallbackLocation
@@ -117,7 +126,7 @@ graph TB
     classDef databaseNode fill:#f1f8e9,stroke:#33691e,stroke-width:3px
     
     class UserInput,ImportData,APIData inputNode
-    class LocationSelector,GeocodingJob,CoordinateValidation,SpatialIndexing processNode
+    class LocationSelector,GeocodingJob,GeocodingResolver,RegionalLookup,FallbackCheck,CoordinateValidation,SpatialIndexing processNode
     class AddressModel,SpaceModel,GeospatialSpace,MapModel,ContinentModel,CountryModel,StateModel,RegionModel,SettlementModel,LocatableLocation dataNode
     class GeocodingError,ValidationError,FallbackLocation errorNode
     class JSONOutput,MapVisualization,LocationDisplay,LeafletOutput outputNode
