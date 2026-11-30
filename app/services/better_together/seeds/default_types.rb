@@ -28,7 +28,8 @@ module BetterTogether
         end
         Registry.register(:content_block) do
           model 'BetterTogether::Content::Block'
-          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.content_block_types }
+          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.content_block_types },
+                     profile: ->(klass) { BetterTogether::Seeds::DefaultTypes.content_block_profile(klass) }
           attributes :privacy, :visible, :css_settings, :html_attributes, :content_data, :media_settings, :template_path
           translated :content
           attachment :background_image_file
@@ -41,6 +42,16 @@ module BetterTogether
           position :position
           export_scope { |platform| BetterTogether::Content::PageBlock.where(page_id: BetterTogether::Page.where(platform_id: platform.id).select(:id)) }
         end
+      end
+
+      # What one block subclass adds to the base block: its own translated fields, attachments (the base
+      # `background_image_file` stays declared on the type) and the records it points at through content_data ids.
+      def self.content_block_profile(klass)
+        {
+          translated: klass.respond_to?(:mobility_attributes) ? klass.mobility_attributes.map(&:to_sym) : [],
+          attachments: klass.reflect_on_all_attachments.map(&:name),
+          references: klass.respond_to?(:seed_references) ? klass.seed_references : {}
+        }
       end
 
       # Block subclasses are autoloaded, so load them before asking for descendants (outside eager-load

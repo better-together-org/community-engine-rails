@@ -100,9 +100,15 @@ module BetterTogether
         entry
       end
 
+      # The record's own subclass for an STI type, so its subclass fields are exported; nil for plain types.
+      def subtype(definition, record)
+        definition.sti_column ? record.class.name : nil
+      end
+
       def attributes_for(definition, record)
-        definition.writable_attributes.each_with_object({}) do |name, out|
-          next if definition.translated_attributes.include?(name) || !record.respond_to?(name)
+        type = subtype(definition, record)
+        definition.writable_attributes_for(type).each_with_object({}) do |name, out|
+          next if definition.translated_attributes_for(type).include?(name) || !record.respond_to?(name)
 
           value = Snapshot.normalise(record.public_send(name))
           out[name.to_s] = value unless value.nil?
@@ -110,7 +116,7 @@ module BetterTogether
       end
 
       def translations_for(definition, record)
-        definition.translated_attributes.each_with_object({}) do |field, out|
+        definition.translated_attributes_for(subtype(definition, record)).each_with_object({}) do |field, out|
           next unless record.respond_to?("#{field}_backend")
 
           backend = record.public_send("#{field}_backend")
@@ -125,7 +131,12 @@ module BetterTogether
       end
 
       def refs_for(definition, record)
-        definition.references.each_with_object({}) do |(slot, ref), out|
+        definition.references_for(subtype(definition, record)).each_with_object({}) do |(slot, ref), out|
+          if ref.many
+            keys = Array(record.public_send(slot)).filter_map { |item| @keys[item.id] }
+            out[slot.to_s] = keys.map { |key| { 'type' => ref.types.first.to_s, 'key' => key } } if keys.any?
+            next
+          end
           target = record.public_send(slot)
           next if target.nil? && ref.optional
           return :incomplete if target.nil?
@@ -146,7 +157,7 @@ module BetterTogether
       end
 
       def files_for(definition, record)
-        definition.attachments.keys.flat_map do |name|
+        definition.attachments_for(subtype(definition, record)).keys.flat_map do |name|
           attachment = record.public_send(name)
           next [] unless attachment.attached?
 

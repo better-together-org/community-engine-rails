@@ -50,8 +50,9 @@ module BetterTogether
           RecordWriter.assign_fields(record, definition, entry)
           RecordWriter.assign_refs(record, entry, resolve_refs(entry))
           definition.hook(:before_save)&.call(record, platform)
-          save(record, entry)
+          # Files go on first: a block such as Image validates that its media is present when it is saved.
           attach(record, entry)
+          save(record, entry)
           @targets[entry.id] = record
           # Read a fresh copy: reloading `record` discards its pending Active Storage uploads.
           @provenance[entry.id] = { 'id' => record.id, 'action' => item.action.to_s,
@@ -100,14 +101,19 @@ module BetterTogether
       end
 
       def resolve_refs(entry)
-        entry.refs.to_h do |slot, ref|
-          id = "#{ref['type']}:#{ref['key']}"
-          target = ref['scope'] == 'platform' ? nil : @targets[id]
-          target ||= find_on_platform(ref)
-          raise KeyError, "#{id} could not be resolved" unless target
-
-          [slot, target]
+        entry.refs.to_h do |slot, value|
+          resolved = Array.wrap(value).map { |ref| resolve_ref(ref) }
+          [slot, value.is_a?(Array) ? resolved : resolved.first]
         end
+      end
+
+      def resolve_ref(ref)
+        id = "#{ref['type']}:#{ref['key']}"
+        target = ref['scope'] == 'platform' ? nil : @targets[id]
+        target ||= find_on_platform(ref)
+        raise KeyError, "#{id} could not be resolved" unless target
+
+        target
       end
 
       # Types keyed by their parents are known only through the packet (planted or located earlier in this run).

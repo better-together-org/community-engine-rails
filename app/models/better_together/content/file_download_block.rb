@@ -24,6 +24,14 @@ module BetterTogether
         open_inline.to_s == 'true'
       end
 
+      def self.seed_references
+        { upload: { to: :upload, many: false } }
+      end
+
+      def upload=(record)
+        self.upload_id = record&.id.to_s
+      end
+
       def upload
         return nil if upload_id.blank?
 
