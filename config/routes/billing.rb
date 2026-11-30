@@ -163,6 +163,8 @@ end
 concern :billing_hub do
   namespace :billing do
     get '/', to: 'hubs#show', as: :hub
+    # Opens the processor's own page for a card and invoices, for people who pay through one.
+    resource :portal, only: :create
     # The public catalog sits under /billing/catalog so it cannot meet the /plans page route.
     get 'catalog', to: 'catalog#index', as: :catalog
     get 'catalog/:id', to: 'catalog#show', as: :catalog_plan

@@ -54,6 +54,33 @@ RSpec.describe 'Documentation screenshots for the buyer billing page', # rubocop
     end
   end
 
+  it 'captures the card and invoices section for a person who pays through a processor' do
+    adapter = BetterTogether::Billing::FakeAdapter.new(capabilities: %i[checkout portal])
+    BetterTogether::Billing.register_processor(:fake, -> { adapter })
+    Pay::Customer.create!(owner: member_person, platform: host_platform, processor: 'fake', processor_id: 'cus_shot', default: true)
+
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'billing_hub_portal',
+      device: :both,
+      metadata: { locale: I18n.default_locale, role: 'user', feature_set: 'billing_hub', flow: 'billing_hub_portal',
+                  source_spec: self.class.metadata[:file_path] },
+      callouts: [{ id: 'portal', selector: '#billing-hub-portal-button', title: 'Card and invoices',
+                   bullets: ['Opens the payment provider page to update the card and read invoices.'] }],
+      narrative: {
+        title: 'Manage payment method and invoices',
+        audience: %w[end_user],
+        journey_step: 'As a member who pays by card, I open my provider page to update my card or read my invoices.',
+        callouts: [{ id: 'portal', title: 'Manage button', description: 'Sends the member to the provider and back to Billing.' }],
+        accessibility_notes: 'A labelled section with a heading, a hint and one button; hidden for people with nothing to manage.'
+      }
+    ) do
+      capybara_login_as_user
+      visit "/#{I18n.default_locale}/billing"
+      expect(page).to have_css('#billing-hub-portal-button')
+      page.execute_script("document.querySelector('#billing-hub-portal').scrollIntoView({block: 'center'})")
+    end
+  end
+
   it 'captures the order list, paged' do
     stub_const('BetterTogether::Billing::OrdersController::PER_PAGE', 2)
     plan = create(:better_together_billing_plan, processor: nil, processor_price_id: nil, processor_product_id: nil,

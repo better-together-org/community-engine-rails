@@ -36,4 +36,15 @@ RSpec.describe 'Billing hub DOM contract', type: :request do # rubocop:disable R
 
     expect_ids('billing-hub-plans-empty', 'billing-hub-orders-empty', 'billing-hub-credit-empty')
   end
+
+  it 'exposes the portal section, hint and button for a person who pays through a processor with a portal' do
+    adapter = BetterTogether::Billing::FakeAdapter.new(capabilities: %i[checkout portal])
+    BetterTogether::Billing.register_processor(:fake, -> { adapter })
+    Pay::Customer.create!(owner: buyer, platform: host_platform, processor: 'fake', processor_id: 'cus_1', default: true)
+    sign_in buyer_user
+
+    get "/#{locale}/billing"
+
+    expect_ids('billing-hub-portal', 'billing-hub-portal-hint', 'billing-hub-portal-button', 'billing-hub-portal-form')
+  end
 end

@@ -1405,6 +1405,10 @@ en:
         orders_none: You have not placed any orders.
         plans_heading: Active plans
         plans_none: You have no active plans.
+        portal_button: Manage payment method and invoices
+        portal_heading: Card and invoices
+        portal_hint: Update your card and see your invoices on the payment provider's
+          own page.
         renews: Renews %{date}
         settings_addresses: Billing addresses
         settings_heading: Billing settings
@@ -2032,6 +2036,9 @@ en:
         toggle_deactivate: Deactivate
         update_submit: Update plan
         updated: Billing plan updated successfully.
+      portal:
+        unavailable: We could not open the payment provider's page. Please try again
+          later.
       prices:
         archive: Take off sale
         archive_confirm: Take this price off sale? Orders already placed keep it.
