@@ -1,34 +1,58 @@
 # Household seats and fixed-date terms: design and implementation plan
 
-Status: proposed 2026-11-30 against `feature/billing` at `5033233f1`. Docs only. Nothing in this change touches code, views, models, policies or the coverage matrix.
+Status: decisions recorded 2026-11-30 against `feature/billing` at `5033233f1`. Docs only. Nothing in this change touches code, views, models, policies or the coverage matrix.
 
-This plan covers the two features the [browser coverage matrix](browser_coverage_matrix.md) lists as planned only: row F8, household or seat memberships (one membership that covers several people), and row F9, fixed-date terms (a term that ends on a set calendar date, such as a season, instead of running a set length). The matrix names both as "Stage 4 item 1a". No document in the repo defines Stage 4 or item 1a, so this plan takes its scope from the two matrix rows and the standing decisions listed in section 10.
+This plan covers the two features the [browser coverage matrix](browser_coverage_matrix.md) lists as planned only: row F8, household or seat memberships (one membership that covers several people), and row F9, fixed-date terms (a term that ends on a set calendar date, such as a season, instead of running a set length). The matrix names both as "Stage 4 item 1a". No document in the repo defines Stage 4 or item 1a, so this plan takes its scope from the two matrix rows and the decisions in section 2.
 
-The plan is written so you can approve it and a later session can build it. Section 2 is the only part that needs your answers. Sections 4 and 5 say who is involved and what they must be able to do. Section 6 is the design, section 7 the access contracts, section 8 the build in reviewable phases, and section 9 the matrix rows that replace the two TODO rows.
+The plan is written so a later session can build it phase by phase. Section 2 records the decisions the design rests on, and what is out of scope. Sections 4 and 5 say who is involved and what they must be able to do. Section 6 is the design, section 7 the access contracts, section 8 the build in reviewable phases, and section 9 the matrix rows that replace the two TODO rows.
 
 ## 1. Summary
 
-**Household and seat memberships.** A person buys one subscription that covers more than themselves. Two shapes are supported by one mechanism. A household plan has a flat price and covers up to a set number of people (for example a family membership for up to four). A per-seat plan charges a price for each seat and the buyer picks how many (for example five seats for a small team of individuals). The buyer, called the household manager in screens, invites people by email, and each person who accepts gets exactly what the plan includes: the same community role, feature access and quota allowances a solo subscriber gets. The buyer stays the payer. Seat holders never see what the buyer paid or how.
+**Household and seat memberships.** A person buys one subscription that covers more than themselves. Two shapes are supported by one mechanism, built in this order. A household plan has a flat price and covers up to a set number of people (for example a family membership for up to four); it comes first. A per-seat plan charges a price for each seat and the buyer picks how many (for example five seats for a small team of individuals); it follows in a later phase on the same mechanism. The buyer, called the household manager in screens, invites people by email, and each person who accepts gets exactly what the plan includes: the same community role, feature access and quota allowances a solo subscriber gets. The buyer stays the payer. Seat holders never see what the buyer paid or how.
 
-**Fixed-date terms.** A price can say that its term ends on a calendar date instead of after a number of months. A season that ends on August 31 is the example. A fixed-date price either runs once (a season pass that never renews) or repeats every year on the same month and day (a yearly membership that always ends on August 31). Someone who joins part way through the term pays a share of the price or the full price, as the steward chose. The date is read in the platform's time zone and means the end of that day.
+**Fixed-date terms.** A price can say that its term ends on a calendar date instead of after a number of months. A season that ends on August 31 is the example. A fixed-date price either runs once (a season pass that never renews) or repeats every year on the same month and day (a yearly membership that always ends on August 31). Someone who joins part way through the term pays a share of the price worked out by days, or the full price when the steward chose that. The date is read in the platform's time zone and means the end of that day.
 
 **One mechanism, not two new subscription systems.** This follows the standing decision that subscriptions are one generalized mechanism and never feature-specific. The existing subscription term, its periods, the entitlement that follows payment, the grants that give roles and quotas, the renewal and grace jobs, plan change with proration and the notification catalog are reused. The plan adds two small things to them: a rule for where a period ends (fixed date or length), and a way for one entitlement to be shared out to several people (seat assignments). Nothing new decides when access starts or stops: it still follows what is paid.
 
 **Privacy.** The household member list and invitees' email addresses are personal data. Only the buyer sees them. Stewards and platform operators see counts and statuses and nothing else. Reading the list for support is a separate audited break-glass grant that does not exist yet, so the contract records it as pending.
 
-**Build order.** Fixed dates first, because they touch the period maths that seats rely on, then seats, in seven small stacked phases, each stopping for your review. Both ship behind feature gates, off by default.
+**Build order.** Fixed dates first, because they touch the period maths that seats rely on, then seats, in seven small stacked phases, each stopping for review. Both ship behind feature gates, off by default.
 
-## 2. Decisions for you
+## 2. Decisions (decided 2026-11-30)
 
-Seven questions. Each has a recommended answer, so replying "all as recommended" is enough.
+Seven decisions, approved by the maintainer on 2026-11-30. The rest of this plan follows from them.
 
-1. **Both seat shapes, or household only first?** Recommended: design both on one mechanism, build the flat household shape first and the per-seat quantity shape in the last seat phase. The seat count lives in Pay's own `quantity` column, so per-seat adds no second subscription record.
-2. **Does the buyer have to take a seat?** Recommended: no. The checkout offers "I take a seat" ticked by default. A buyer who pays for others, such as a parent covering adult children, can untick it. The buyer can always release their own seat later.
-3. **How are people added?** Recommended: by email invitation only, never by searching a directory of people, so a buyer cannot learn who has an account. Invitations last 14 days, can be resent or withdrawn, and a person holds at most one seat per plan. A person who already holds their own subscription to the same plan may still claim a seat (their existing membership is adopted, never removed).
-4. **Fixed-date defaults.** Recommended: a fixed-date price is either a one-time season (never renews, ends on its date) or repeats yearly on the same month and day. A buyer who joins mid-term pays a prorated share by days, with the steward free to choose full price instead. Access begins at purchase, even if the season starts later. Plan change now (prorated) is not offered on a fixed-date term in this version; a move from the next period between repeating prices with the same end date is.
-5. **A renewal invoice left unpaid until after the subscription lapsed.** Recommended: for fixed-date terms the open invoice is cancelled at the lapse, and the person buys again through the catalog, where partial-term pricing applies. This differs from length-based plans, where paying late restarts the subscription, because a late payment of a full season invoice would buy a short term at a wrong price.
-6. **People without their own account (children, dependants).** Recommended: out of scope for this version. Every seat holder is a person with their own account and their own consent. A parent invites the child's own address. A dependant model needs a decision about age and consent that the repo does not make today.
-7. **Where does this work first?** Recommended: plans paid by methods Community Engine settles itself (cash, cheque, e-Transfer, store credit), sold to people (not hosted platform tiers). Seats on processor-renewed subscriptions, and fixed dates or seats on hosting tier plans, come later. This keeps the first release off the hosted platform provisioning work that is not built yet.
+1. **Seat shapes: a flat household plan first, per-seat quantity in a later phase, one mechanism.** The seat count lives in Pay's own `quantity` column, so per-seat adds no second subscription record and the later phase is small.
+2. **The buyer taking a seat is optional and ticked by default.** A buyer who pays for others, such as a parent covering adult children, can untick it, and any buyer can release their own seat later.
+3. **People are added by email invitation only, never a directory search.** A buyer must not be able to learn who has an account. An invitation is valid for 14 days and can be resent or withdrawn. A person holds at most one seat per plan, and a person who already has their own subscription to the same plan may still claim a seat (their existing membership is adopted, never removed).
+4. **Fixed-date defaults.** A fixed-date price is either a one-time season (never renews, ends on its date) or repeats yearly on the same month and day. A buyer who joins mid-term pays a share worked out by days (the steward may choose full price instead). Access begins at purchase, even if the season starts later. There is no plan change "now" on a fixed-date term: to move, cancel and buy again. A move from the next period between repeating prices with the same end date is allowed.
+5. **An unpaid fixed-date renewal invoice is cancelled at the lapse, and the person buys again.** The term is never restarted. A late payment of a full-season invoice would otherwise buy a short term at the wrong price. (Length-based plans keep today's behaviour, where paying late restarts the subscription.)
+6. **Dependants without accounts are out of scope** until the repo defines accounts for minors. Every seat holder has their own account and gives their own consent. A parent invites the child's own address.
+7. **First release: plans paid by locally settled methods (cash, cheque, e-Transfer, store credit) and sold to people only, not hosting tiers.** This keeps the first release off the hosted platform provisioning work that is not built yet.
+
+### Hosting decisions of 2026-11-10
+
+Decision 7 was checked against the billing decisions of 2026-11-10, which still apply unchanged:
+
+- A hosted platform must accept the hosted platform billing agreement before it enables any billing, and local methods also need the hosted local billing agreement that absolves the host of liability for local transactions. The new jobs and screens inherit this: they act only where `HostedBilling.permits?(:billing)` is true.
+- Each hosted platform connects its own processor, and the host acts as merchant of record only after a merchant onboarding agreement. Nothing in this plan uses either, because the first release settles locally.
+- Tier C hosting plans (separate app and database) create a provisioning task for BTS operators, through a task system that does not exist yet. This is why hosting tier plans are excluded.
+
+The design keeps room for organisation and hosting-tier purchasers, so they can be added later without rework: seat and term records are bound to a platform and read the payer through the subscription term's existing buyer reference, never through a person-only column on a new table; the "people only, locally settled, no hosting tier" rule is one guard on the plan (one validation, no schema constraint); and seat settings and term rules sit on the plan and price, which hosting tiers already use.
+
+### Out of scope for this version
+
+Stated once here.
+
+- Dependants and minors without their own account (decision 6).
+- Hosting tier plans, and organisation purchasers (decision 7 and the hosting note above).
+- Plans paid through a processor. `Subscriptions::Adopt` makes terms with no periods for processor-renewed subscriptions; seats and fixed dates on those are not designed here, and Pay's `quantity` is the natural carrier later.
+- Plan change "now" on a fixed-date term (decision 4).
+- Handing the payer role to someone else.
+- A household name beyond "Household of <manager's display name>".
+- Support reading a household list. A future break-glass grant, separate and audited, would allow it; the contract records it as pending.
+- A distinct season report for finance.
+- A limit on rotating people through a seat. If it appears in practice, a per-period change limit is a small addition to `Seats::Invite`.
 
 ## 3. What exists today, and what this builds on
 
@@ -61,7 +85,6 @@ Facts below were read from `feature/billing` at the commit above.
 | Platform operator or host (host platform stewards, for a hosted platform) | Nothing about another platform's seats. Hosted platform stewards act as stewards on their own platform | Reach any seat, invitation or household of a hosted platform (tenant isolation, state `other_platform`) |
 | Tax or finance reader | Read revenue and tax by rate exactly as today; seat lines are ordinary order lines with a quantity | See membership lists. Tax is on the payer's address, never the seat holders' |
 | Support (no standing role) | Nothing by default. A future break-glass grant, separate, audited, expiring and visible to the payer, may read a household's list | Read the list or emails through any standing role. The grant persona is pending in the contract and not built |
-| Minors and dependants | Are out of scope for this version: each seat holder is a person with their own account | Be added without an account of their own |
 | System jobs | Expire invitations, redact ended invitations' emails, converge seat entitlements with the subscription, release seats when the subscription ends, remind of season ends, send notices | Act on a platform whose billing is not permitted (suspended hosted platforms are skipped, as the renewal jobs do) |
 | API and MCP consumers | None exist for billing and none are added | Read seats through any API or MCP tool |
 | Blocked person | Nothing | Be invited by someone who blocked them or who they blocked (existing block-aware invitation validation) |
@@ -74,7 +97,7 @@ Facts below were read from `feature/billing` at the commit above.
 | Buyer | See the end date and what they pay today (prorated or full) before paying, buy until the sale closes, see "ends on" and "renews on" on their subscription, cancel a repeating term at the end, resume it before the end | Buy a one-time season after its end date. Be charged more than the steward's rule yields. Change plan now on a fixed-date term (this version) |
 | Renewing member | Receive a renewal invoice before each season ends, pay it, and keep access through the grace if it is late | Pay an invoice after its season has ended and have it buy a different season (the invoice is cancelled at the lapse; buy again) |
 | Steward | Create a fixed-date price on a plan (date, repeat or not, how late joiners are charged, minimum days left), see the end date and renewal status per subscriber, waive, extend grace or cancel as for any term | Change the date of a price once made (prices are immutable; make a new price and archive the old one). Move a subscriber between prices with different end dates |
-| Platform operator or host | On a hosted platform, nothing beyond what that platform's own stewards do. Fixed dates are not offered on hosting tier plans in this version | Reach another platform's terms |
+| Platform operator or host | On a hosted platform, nothing beyond what that platform's own stewards do. Fixed dates are not offered on hosting tier plans (section 2) | Reach another platform's terms |
 | Tax or finance reader | Read the revenue of a partial first term as an ordinary order line of a lower amount | See a distinct "season" report (none in this version) |
 | Support | As above, nothing standing | |
 | System jobs | Generate the renewal for the next season, move a term to past due and unpaid, end a one-time season on its date, remind buyers before a season ends | Run for a suspended hosted platform |
@@ -83,7 +106,7 @@ Facts below were read from `feature/billing` at the commit above.
 
 ## 5. User stories
 
-The stories use the format of [user stories and coverage](user_stories_and_coverage.md): a numbered story, a coverage mark (all M, missing, today) and here the acceptance criteria in place of "today". Existing scenarios 0 to 5 are unchanged; these are scenarios 6 and 7. Three personas are added to that document's list: P13 household manager (the buyer who pays), P14 seat holder, P15 invitee. P9 is the steward in these stories.
+The stories use the format of [user stories and coverage](user_stories_and_coverage.md): a numbered story, a coverage mark (all M, missing, today) and here the acceptance criteria in place of "today". Existing scenarios 0 to 5 are unchanged; these are scenarios 6 and 7. In scenario 6, stories 6.4, 6.16, 6.17 and the per-seat parts of 6.1, 6.2, 6.18 and 6.24 are built in the per-seat phase (phase 6); the rest are built with the household plan. Three personas are added to that document's list: P13 household manager (the buyer who pays), P14 seat holder, P15 invitee. P9 is the steward in these stories.
 
 ### Scenario 6: household or seat memberships (matrix row F8)
 
@@ -145,7 +168,7 @@ The stories use the format of [user stories and coverage](user_stories_and_cover
 ### 6.1 Principle: extend the subscription term, add no parallel system
 
 - A fixed-date term is a subscription term whose period boundaries come from a rule on the price. `Billing::Periods` learns the rule. Nothing else decides when a period starts or ends.
-- A one-time season is a subscription with `ends_at` set to the end date at the start, exactly the state a payer's "cancel at period end" produces. `GenerateRenewal`, `Advance` and `Entitlements::State` already treat that correctly, so it gets reminders, a subscription page, grace behaviour and plan data for free. The alternative, a one-time price with a fixed-term product lifetime and an order-sourced entitlement, was rejected: it has no subscription page, no cancel and resume, no renewal and no plan change.
+- A one-time season is a subscription with `ends_at` set to the end date at the start, exactly the state a payer's "cancel at period end" produces. `GenerateRenewal`, `Advance` and `Entitlements::State` already treat that correctly, so it gets reminders, a subscription page, grace behaviour and plan data for free.
 - A household is one subscription term with seat assignments. Each seat holder gets an entitlement of their own, derived from the same subscription, so the existing handlers, ownership rules, permission cache expiry and quota syncing apply unchanged.
 - The same `Billing::TermEnd` rule object is used by `Periods` and (later, if wanted) by the product lifetime `fixed_term`, so there is one idea of "ends on a date".
 
@@ -162,7 +185,7 @@ The stories use the format of [user stories and coverage](user_stories_and_cover
 
 A fixed-date price stores `kind: recurring`, `interval: year`, `interval_count: 1` as its nominal schedule, so every place that compares schedules (plan change, catalog labels) keeps working. Catalog text reads the fixed-date fields first. Validations: fixed date needs a processor-free plan (accepted payment methods only); the end date is in the future when made; repeat needs a term of at least 28 days; `next_term` needs repeat.
 
-**Plan (seat settings)** gains three columns on the products table (Plan is an STI subclass): `seat_mode` (`none` default, `household`, `per_seat`), `seats_included` (household capacity, or the per-seat minimum), `seats_max` (per-seat maximum; equal to `seats_included` for household). A plan with a seat mode must be sold to people only, accept only locally settled methods, and have no hosting tier metadata. Mode cannot change, and seats cannot be lowered, while any term exists.
+**Plan (seat settings)** gains three columns on the products table (Plan is an STI subclass): `seat_mode` (`none` default, `household`, `per_seat`), `seats_included` (household capacity, or the per-seat minimum), `seats_max` (per-seat maximum; equal to `seats_included` for household). A plan with a seat mode must be sold to people only, accept only locally settled methods, and have no hosting tier metadata. This is one guard in one place (decision 7), so allowing other purchasers later means changing that guard, not the tables. Mode cannot change, and seats cannot be lowered, while any term exists.
 
 **Subscription term** gains `pending_seat_count` (integer, null) and `pending_seat_order_id` (the invoice of a raise now), mirroring `pending_plan` and `pending_plan_order`. The seat count itself is Pay's `quantity` for a per-seat plan; for a household plan the capacity is the plan's `seats_included`.
 
@@ -253,7 +276,7 @@ flowchart TD
 - **Agreements.** The existing gate is unchanged: the payer accepts the plan's purchase agreements through the shared agreement modal and checkbox (`agreement-mechanism`), enforced in the screen and again in `Orders::Place`. Seat holders accept no purchase agreement, because they buy nothing. A new person signs up through the platform's normal sign-up agreements. The claim page carries a plain-language notice instead, with no acceptance record. If the platform later wants a household terms agreement it is one more targeted agreement through the same mechanism.
 - **Tax.** Tax is on the line total for the payer's billing address. A seat increase invoice and each renewal use the address of the payer's last invoice. A prorated first term is taxed on the prorated amount. Seat holders' addresses play no part. The tax reports need no change: a seat line is an ordinary line with a quantity.
 - **Refunds.** As today, a refund records money returned and does not change access. A steward who wants fewer seats uses a "set seat count" correction on the subscriber page, which applies from the next period and never removes a person who holds a seat. The correction and the refund are in the audit trail.
-- **Hosted billing.** Both features ride the same platform-bound records. A hosted platform that has accepted its billing agreements can sell seat and fixed-date plans to its own people with local methods. The new jobs skip a platform for which `HostedBilling.permits?(:billing)` is false, as the renewal jobs do. Hosting tier plans (those with hosted access metadata) are excluded in this version, so nothing here touches tenant provisioning.
+- **Hosted billing.** Both features ride the same platform-bound records. A hosted platform that has accepted its hosted platform billing agreement and its local billing agreement can sell seat and fixed-date plans to its own people with local methods (section 2). The new jobs skip a platform for which `HostedBilling.permits?(:billing)` is false, as the renewal jobs do. Hosting tier plans (those with hosted access metadata) are excluded, so nothing here touches tenant provisioning.
 
 ### 6.6 Jobs and schedule
 
@@ -519,12 +542,12 @@ The communities contract uses a compact flow style for rows and billing uses exp
 - Add `BillingSeatAssignmentProbe` and `BillingSeatInvitationProbe` to `spec/support/access_contract/billing_resources.rb` and to `BILLING_PROBES`, based on `BillingBuyerBase`. Fixtures: a term with a payer and an active seat, a second household on `other` platform, a pending invitation. Add `household_manager` and `seat_holder` to `world.user_for` in `spec/support/access_contract/world.rb`. Extend `BillingSubscriptionTermProbe` with the three new actions and `BillingEntitlementProbe` with a seat entitlement fixture.
 - Policies: `SeatAssignmentPolicy` and `SeatInvitationPolicy` (both `OwnerPolicy` subclasses), and three new methods on `SubscriptionTermPolicy`. Controller `better_together/billing/seats` and `seat_counts` are added to the contract's `controllers:` list; the token landing is added to the allowlist with its reason.
 - Regenerate: `bin/dc-run env ACCESS_SNAPSHOT=write bundle exec prspec spec/access_contract/probe_spec.rb`, then `bin/dc-run bash -c 'cd spec/dummy && bin/rails better_together:access:docs'`, then `bin/render_diagrams`, then `bin/dc-run bundle exec prspec spec/access_contract` until green. The generated page and the decision-tree diagrams (`access_contract_billing_seat_assignment_decision_tree.mmd` and the invitation one) are committed. Run `better_together:access:check` and `better_together:access:verify`.
-- A red drift spec means the contract or the policy is wrong, and you decide which.
+- A red drift spec means the contract or the policy is wrong, and the maintainer decides which.
 - Surfaces not probed by Pundit (view `if` gating, jobs, mailers) are listed in the PR as unverified until a probe exists.
 
 ## 8. Implementation plan
 
-Seven phases after this one. Each is one pull request stacked on the previous one (the first on `feature/billing`), as one linear chain and as a GitHub native stack with the stack id in the titles, following the billing chain rule. After each phase you review before the next begins. Every phase leaves the branch green and every new screen ships its four locales, DOM contract, screenshots and the diagrams for any new table. Work in a worktree off freshly fetched `github/feature/billing`; run specs with `bin/dc-run`, `prspec` with at most three workers and one run at a time.
+Seven phases after this one. Each is one pull request stacked on the previous one (the first on `feature/billing`), as one linear chain and as a GitHub native stack with the stack id in the titles, following the billing chain rule. Each phase is reviewed before the next begins. Every phase leaves the branch green and every new screen ships its four locales, DOM contract, screenshots and the diagrams for any new table. Work in a worktree off freshly fetched `github/feature/billing`; run specs with `bin/dc-run`, `prspec` with at most three workers and one run at a time.
 
 **Rollout and flags.** Two feature gates are added to `config/feature_gates.yml` in phase 1 and phase 3 (`billing_fixed_date_terms`, `billing_household_seats`), default rollout `alpha`, so the new form fields, checkout controls, routes and screens answer 404 or stay hidden until a platform turns them on. Existing plans and prices behave exactly as today when the columns hold their defaults.
 
@@ -630,14 +653,20 @@ When each phase lands, its rows replace the two TODO rows in section F of the ma
 
 Cross-cutting rows G1 to G4 already cover phone width, axe, four locales and DOM contracts for every new screen, through `billing_screen_sweep_spec` and `billing_mobile_width_spec`, which gain the new routes in phases 2, 5 and 6.
 
-## 10. Risks, and facts not verified
+## 10. Risks, and still to verify in Phase 1
 
-- **"Stage 4 item 1a" is not defined anywhere in the repo.** The only mentions are the two matrix rows. If it refers to another document, send it and the scope here will be checked against it.
-- **Invitation landing.** It is not verified that the existing token landing (`invitations#show`, `accept`, `decline`) and sign-up token session handle a new STI subclass whose invitable is a billing record. Phase 4 starts with a short spike; if it does not, a thin billing route with the same token rules is used.
-- **Email mismatch.** It is not verified what the existing flow does when a signed-in person's account email differs from the invited email. The plan assumes the token plus a signed-in person is enough, as the checkbox-free direct accept for communities does; confirm in the phase 4 spike.
-- **Feature gates.** `config/feature_gates.yml` lists keys with a default rollout; how a platform turns one on and which models read it was not traced. Phase 1 confirms it before adding the two keys.
-- **Person deletion.** `config/person_deletion_inventory.yml` exists and mentions no billing tables. Phase 3 must add the seat tables and decide how the payer and seat holder cases behave; the intended behaviour is in story 6.26.
-- **Age and consent.** Nothing in the repo settles how accounts for minors work. Decision 6 keeps dependants out.
-- **Processor-renewed subscriptions.** `Subscriptions::Adopt` makes terms with no periods. Seats and fixed dates on those are not designed here; Pay's `quantity` is the natural carrier later.
-- **Seat swapping.** A buyer could rotate people through a seat to share one membership among many. No limit is in this version. If it appears in practice, a per-period change limit is a small addition to `Seats::Invite`.
+### Risks
+
+- **Seat swapping and money maths.** Covered above and by table-driven specs (phase 6); the swapping limit is out of scope (section 2).
+- **Privacy in views.** An email or name shown to the wrong person is the main risk in phase 5; the DOM contracts and request specs assert what each persona does and does not see.
+- **Period maths.** Phase 1 touches renewals of every plan, guarded by characterization specs and a price kind that defaults to today's behaviour.
 - **Not run.** No spec, migration or probe was run to write this plan; every reference above was read from the code at the commit named at the top. The YAML in 7.6 was parsed but not run against the drift spec.
+
+### Still to verify in Phase 1
+
+- **"Stage 4 item 1a" is not defined anywhere in the repo.** The only mentions are the two matrix rows. If it refers to another document, the scope here is checked against it.
+- **Hosting decisions.** Confirm in the code that the hosted platform billing agreement and local billing agreement gates (the 2026-11-10 decisions) apply to seat and fixed-date plans as section 2 says, and that nothing in the design blocks adding organisation or hosting-tier purchasers later.
+- **Invitation landing.** Whether the existing token landing (`invitations#show`, `accept`, `decline`) and sign-up token session handle a new STI subclass whose invitable is a billing record. Phase 4 starts with a short spike; if it does not work, a thin billing route with the same token rules is used.
+- **Email mismatch.** What the existing flow does when a signed-in person's account email differs from the invited email. The plan assumes the token plus a signed-in person is enough, as the direct accept for communities does; confirm in the phase 4 spike.
+- **Feature gates.** `config/feature_gates.yml` lists keys with a default rollout; how a platform turns one on and which models read it is not traced. Phase 1 confirms it before adding the two keys.
+- **Person deletion.** `config/person_deletion_inventory.yml` mentions no billing tables. Phase 3 adds the seat tables and settles how the payer and seat holder cases behave; the intended behaviour is in story 6.26.
