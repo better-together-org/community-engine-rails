@@ -2209,8 +2209,8 @@ en:
         redeem: Redeem
         redeemed: Code accepted. Your credit has been added.
         status_ended: Ended
-        status_off: false
-        status_on: true
+        status_off: 'Off'
+        status_on: 'On'
         status_scheduled: Not open yet
         status_used_up: Used up
         switched: Promotion updated.
