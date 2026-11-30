@@ -126,20 +126,21 @@ its own catalog, agreements, geography or tax by hand.
 | E21 | steward | enable currencies, set the default, see them on the payment methods page | billing_currencies_spec | - | docs_screenshots billing_currencies |
 | E20 | steward | readiness checklist warns when tax rates exist but no registration does; the warning does not block Ready; its link opens Tax Registrations | billing_public_and_configured_spec ('warns about a missing tax registration, links to it, and still says Ready') | - | dom contract file billing_readiness_tax_registration; docs/screenshots/{desktop,mobile}/billing_readiness_tax_registration.png |
 | E15 | steward | allowances: view and edit | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
-| E16 | steward | notification and event log; replay an event | TODO events | - | - |
+| E16 | steward | notification and event log; replay an event | billing_events_spec | W | docs_screenshots billing_subscribers_events_journeys (billing_journey_events) |
 
 ## F. Steward: subscribers, reports, hosted
 
 | ID | Role | Action | Spec | Walk | Shots |
 |---|---|---|---|---|---|
 | F1 | steward | subscribers list and detail | billing_pages_accessibility_spec (A11y) | - | - |
-| F2 | steward | waive, extend grace, cancel, resume a subscriber | TODO subscribers | - | - |
-| F3 | steward | move a subscriber to the current price | TODO subscribers | - | - |
-| F4 | steward | billing reports: create, download, delete | TODO reports | - | - |
-| F5 | steward | revenue and tax-by-rate charts render | TODO reports | - | - |
-| F6 | steward | hosted billing: agree, enable | TODO hosted | - | - |
-| F7 | steward | hosting plan page; hosted platforms suspend and resume | TODO hosted | - | - |
-| F8 | buyer, steward | household or seat memberships and fixed-date terms (Stage 4 item 1a) | TODO household_memberships (planned only, not built) | - | - |
+| F2 | steward | waive, extend grace, cancel, resume a subscriber | billing_subscribers_spec | W | docs_screenshots billing_subscribers_events_journeys (billing_journey_subscribers, billing_journey_subscriber) |
+| F3 | steward | move a subscriber to the current price | billing_subscribers_spec | W | docs_screenshots billing_subscribers_events_journeys (billing_journey_subscriber) |
+| F4 | steward | billing reports: create, download, delete | billing_reports_spec | W | docs_screenshots billing_tax_reports (billing_tax_reports_saved, billing_tax_reports_new) |
+| F5 | steward | revenue and tax-by-rate charts render | billing_reports_spec | W | docs_screenshots billing_tax_reports (billing_tax_reports_charts) |
+| F6 | steward | hosted billing: agree, enable | TODO hosted (area 7 follow-up: the spec exists as a draft; it needs the multi-host cleanup hook to remove a platform's roles and memberships) | - | - |
+| F7 | steward | hosting plan page; hosted platforms suspend and resume | TODO hosted (same follow-up; the host steward sometimes meets 'not authorized' on the first attempt) | - | - |
+| F8 | buyer, steward | household or seat memberships (Stage 4 item 1a) | TODO household_memberships (planned only, not built) | - | - |
+| F9 | buyer, steward | fixed-date terms, for example a season that ends on a set date (Stage 4 item 1a) | TODO fixed_date_terms (planned only, not built) | - | - |
 
 ## G. Cross-cutting (each applies to every screen above)
 
