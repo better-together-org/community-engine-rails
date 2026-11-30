@@ -10,24 +10,6 @@ RSpec.describe 'Billing storefront and subscription lifecycle', :js, :no_auth, :
 
   include_context 'with a fully configured billing platform'
 
-  def wait_for_status(record, status)
-    Timeout.timeout(15) { sleep 0.2 until record.reload.status == status }
-  rescue Timeout::Error
-    expect(record.reload.status).to eq(status)
-  end
-
-  def activate_subscription
-    capybara_login_as_user
-    order = place_checkout('cash', target: monthly_plan)
-    yield if block_given?
-    sign_in_as(:steward)
-    visit_billing("sales/#{order.id}")
-    click_and_run_jobs("#billing-offline-confirm-btn-#{order.offline_payments.first.id}")
-    wait_for_status(order, 'paid')
-    sign_in_as(:buyer)
-    order
-  end
-
   it 'shows a product page and its price to a visitor', :aggregate_failures do
     visit_billing('catalog')
     expect(page).to have_css('#billing-catalog-products')
