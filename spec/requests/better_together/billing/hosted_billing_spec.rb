@@ -122,7 +122,7 @@ RSpec.describe 'Hosted billing enablement', :skip_host_setup do
       get status_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('billing-hosted-platforms-table', "hosted_billing_platform_#{hosted.id}")
+      expect(response.body).to include('billing-hosted-platforms-table', "hosted_row_platform_#{hosted.id}")
     end
 
     it 'lists only hosted tenants, never federated peers or OAuth providers' do
@@ -132,8 +132,8 @@ RSpec.describe 'Hosted billing enablement', :skip_host_setup do
 
       get status_path
 
-      expect(response.body).to include("hosted_billing_platform_#{hosted.id}")
-      expect(response.body).not_to include("hosted_billing_platform_#{peer.id}")
+      expect(response.body).to include("hosted_row_platform_#{hosted.id}")
+      expect(response.body).not_to include("hosted_row_platform_#{peer.id}")
     end
 
     it 'suspends and resumes a platform, recording who and why' do

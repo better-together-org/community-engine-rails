@@ -22,6 +22,27 @@ module BetterTogether
       role == :steward ? capybara_login_as_platform_manager : capybara_login_as_user
     end
 
+    # Waits for a record's status to change after a click queued the work.
+    def wait_for_status(record, status)
+      Timeout.timeout(15) { sleep 0.2 until record.reload.status == status }
+    rescue Timeout::Error
+      expect(record.reload.status).to eq(status)
+    end
+
+    # The buyer buys the monthly plan by cash and the steward confirms the payment, which starts the subscription.
+    # Ends signed in as the buyer; a block runs after checkout, before the steward confirms.
+    def activate_subscription
+      capybara_login_as_user
+      order = place_checkout('cash', target: monthly_plan)
+      yield if block_given?
+      sign_in_as(:steward)
+      visit_billing("sales/#{order.id}")
+      click_and_run_jobs("#billing-offline-confirm-btn-#{order.offline_payments.first.id}")
+      wait_for_status(order, 'paid')
+      sign_in_as(:buyer)
+      order
+    end
+
     # Clicks a button that asks "are you sure?" and accepts the prompt.
     def click_and_confirm(selector)
       accept_confirm { find(selector).click }
@@ -60,8 +81,9 @@ module BetterTogether
       page.all('#billing-agreement-review .agreement-modal-link').map { |link| link[:id].delete_prefix('billing-agreement-view-') }
     end
 
-    def read_and_tick_all_agreements # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-      agreement_identifiers.each do |identifier|
+    # Reads and ticks each agreement named (by default every one on the checkout page).
+    def read_and_tick_all_agreements(identifiers = agreement_identifiers) # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+      identifiers.each do |identifier|
         find("#billing-agreement-view-#{identifier}").click
         expect(page).to have_css('#agreementModal.show #agreement_modal_frame', wait: 10)
         page.execute_script(<<~JS)
