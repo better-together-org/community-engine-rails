@@ -138,3 +138,8 @@
   cron: "30 14 * * *" # daily at 14:30 UTC
   class: "BetterTogether::Billing::RemindRenewalsJob"
   description: "Remind payers of unpaid renewal invoices, and warn before the grace runs out"
+
+"better_together:billing:remind_season_ends_daily":
+  cron: "40 14 * * *" # daily at 14:40 UTC
+  class: "BetterTogether::Billing::RemindSeasonEndsJob"
+  description: "Tell buyers a week and a day before a term that does not renew ends"

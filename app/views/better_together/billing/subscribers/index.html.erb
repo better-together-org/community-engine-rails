@@ -35,7 +35,7 @@
                 <th scope="row"><%= term.payer&.name %></th>
                 <td><%= term.plan.name %></td>
                 <td><%= billing_subscription_status_badge(term.pay_subscription) %></td>
-                <td><%= billing_time(term.pay_subscription.current_period_end, date_only: true) %></td>
+                <td><%= billing_time(term.pay_subscription.current_period_end, date_only: true) %><% if term.price&.fixed_date? %> <span id="<%= dom_id(term, :index_term_kind) %>" class="badge bg-light text-dark"><%= t(term.price.one_time_season? ? 'better_together.billing.fixed_terms.badge_season' : 'better_together.billing.fixed_terms.badge_yearly') %></span><% end %></td>
                 <td class="text-end">
                   <%= link_to t('globals.view'), billing_subscriber_path(term, locale: I18n.locale), class: 'btn btn-outline-secondary btn-sm' %>
                 </td>

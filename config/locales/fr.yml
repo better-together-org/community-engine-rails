@@ -1289,6 +1289,39 @@ fr:
           processed: Traité
           replayed: Relancé
         table_caption: Événements de paiement et leur état
+      fixed_terms:
+        badge_season: Saison
+        badge_yearly: Date annuelle
+        closed: 'Plus en vente : il reste moins de %{days} jours'
+        day_format: "%-d %B"
+        ended_on: Terminé le %{date}
+        ends_on: Se termine le %{date}
+        field_ends: Fin
+        field_renews: Renouvellement
+        first_term_full: 'Première période : %{amount}'
+        first_term_share: 'À partir d’aujourd’hui : %{amount} (une part de %{full})'
+        form:
+          ends_on: Date de fin
+          hint: Une période peut durer un certain temps ou se terminer à une date
+            du calendrier, comme la fin d’une saison.
+          kind_date: À une date
+          kind_length: Après une durée
+          leap_note: Une période qui se termine le 29 février se termine le 28 février
+            les autres années.
+          legend: Fin de la période
+          min_days_left: Arrêter la vente quand il reste moins de jours
+          repeats: Répéter chaque année à la même date
+          short_first_term: Qui s’inscrit en cours de période paie
+          short_full: Le prix complet
+          short_next: Rien maintenant ; commence à la période suivante
+          short_prorated: Une part du prix, selon les jours restants
+          starts_on: Date de début
+          starts_on_hint: Nécessaire pour répartir le prix au jour près pour qui arrive
+            en retard.
+          term_end_kind: La période se termine
+        renews_every: Se renouvelle chaque année le %{day}
+        stops_on: S’arrête le %{date}
+        zone_note: Les dates suivent le fuseau horaire de la plateforme (%{zone}).
       grants:
         add: Ajouter
         add_confirm: Ajouter ceci au forfait ?
@@ -1676,6 +1709,10 @@ fr:
             body: Votre renouvellement de %{plan} de %{amount} n’est toujours pas
               payé. Votre période en cours se termine le %{date}.
             title: 'Rappel : le renouvellement %{number} n’est pas payé'
+        season_ending:
+          buyer:
+            body: Votre %{plan} se termine le %{date} et ne sera pas renouvelé.
+            title: Votre %{plan} se termine bientôt
         settings_changed:
           body: Quelqu’un a modifié la façon dont les acheteurs paient (%{method}).
             Si vous ne vous y attendiez pas, vérifiez-le maintenant.

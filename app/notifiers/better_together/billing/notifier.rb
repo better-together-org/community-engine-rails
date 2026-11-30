@@ -146,7 +146,7 @@ module BetterTogether
 
         date = case kind
                when 'renewal_overdue', 'grace_ending' then term.grace_ends_at
-               when 'subscription_canceled' then term.pay_subscription.ends_at
+               when 'subscription_canceled', 'season_ending' then term.pay_subscription.ends_at
                else term.pay_subscription.current_period_end
                end
         date ? I18n.l(date.to_date, format: :long, locale:) : ''

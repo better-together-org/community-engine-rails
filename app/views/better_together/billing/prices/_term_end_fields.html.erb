@@ -1,0 +1,36 @@
+<%# locals: (form:) -%>
+<%# How the term ends: after a length (today's behaviour) or on a calendar date. The server checks every rule; this only offers the fields. %>
+<fieldset id="price-term-end-fields" class="mb-4">
+  <legend class="fs-6"><%= t('better_together.billing.fixed_terms.form.legend') %></legend>
+  <p class="form-text" id="price-term-end-hint"><%= t('better_together.billing.fixed_terms.form.hint') %></p>
+  <div class="mb-3">
+    <%= form.label :term_end_kind, t('better_together.billing.fixed_terms.form.term_end_kind'), for: 'price-term-end-kind', class: 'form-label' %>
+    <%= form.select :term_end_kind, [[t('better_together.billing.fixed_terms.form.kind_length'), 'length'], [t('better_together.billing.fixed_terms.form.kind_date'), 'fixed_date']],
+                    {}, id: 'price-term-end-kind', class: 'form-select' %>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-4">
+      <%= form.label :term_ends_on, t('better_together.billing.fixed_terms.form.ends_on'), for: 'price-term-ends-on', class: 'form-label' %>
+      <%= form.date_field :term_ends_on, id: 'price-term-ends-on', class: 'form-control' %>
+      <div class="form-text"><%= t('better_together.billing.fixed_terms.form.leap_note') %></div>
+    </div>
+    <div class="col-sm-4">
+      <%= form.label :term_starts_on, t('better_together.billing.fixed_terms.form.starts_on'), for: 'price-term-starts-on', class: 'form-label' %>
+      <%= form.date_field :term_starts_on, id: 'price-term-starts-on', class: 'form-control' %>
+      <div class="form-text"><%= t('better_together.billing.fixed_terms.form.starts_on_hint') %></div>
+    </div>
+    <div class="col-sm-4">
+      <%= form.label :min_days_left, t('better_together.billing.fixed_terms.form.min_days_left'), for: 'price-min-days-left', class: 'form-label' %>
+      <%= form.number_field :min_days_left, id: 'price-min-days-left', class: 'form-control', min: 1, max: 366 %>
+    </div>
+  </div>
+  <div class="form-check mb-3">
+    <%= form.check_box :term_repeats, id: 'price-term-repeats', class: 'form-check-input' %>
+    <%= form.label :term_repeats, t('better_together.billing.fixed_terms.form.repeats'), for: 'price-term-repeats', class: 'form-check-label' %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :short_first_term, t('better_together.billing.fixed_terms.form.short_first_term'), for: 'price-short-first-term', class: 'form-label' %>
+    <%= form.select :short_first_term, [[t('better_together.billing.fixed_terms.form.short_prorated'), 'prorated'], [t('better_together.billing.fixed_terms.form.short_full'), 'full'],
+                                        [t('better_together.billing.fixed_terms.form.short_next'), 'next_term']], {}, id: 'price-short-first-term', class: 'form-select' %>
+  </div>
+</fieldset>

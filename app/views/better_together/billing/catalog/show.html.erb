@@ -7,7 +7,8 @@
   <article id="<%= dom_id(@plan, :catalog) %>">
     <h1 class="mb-2"><%= @plan.name %></h1>
     <p id="<%= dom_id(@plan, :catalog_price) %>" class="h3 mb-3"><%= render 'better_together/billing/catalog/price', plan: @plan %></p>
-    <% if @plan.recurring? && !@plan.free? %>
+    <%= render 'better_together/billing/catalog/term_note', price: billing_fixed_date_price(@plan), scope: :term_note_plan %>
+    <% if @plan.recurring? && !@plan.free? && !billing_fixed_date_price(@plan) %>
       <p id="<%= dom_id(@plan, :catalog_until_cancelled) %>" class="text-body-secondary"><%= t('better_together.billing.catalog.until_cancelled') %></p>
     <% end %>
     <% if @plan.description.present? %>

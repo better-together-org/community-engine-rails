@@ -54,6 +54,7 @@ module BetterTogether
           'credit_granted' => { audiences: %i[holder] },
           'renewal_invoice_issued' => { audiences: %i[buyer] },
           'renewal_reminder' => { audiences: %i[buyer] },
+          'season_ending' => { audiences: %i[buyer] },
           'renewal_overdue' => { audiences: %i[buyer seller], critical: true },
           'grace_ending' => { audiences: %i[buyer], critical: true },
           'agreement_reacceptance_needed' => { audiences: %i[buyer] },

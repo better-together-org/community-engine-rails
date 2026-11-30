@@ -16,7 +16,7 @@ module BetterTogether
       def index
         authorize BetterTogether::Billing::SubscriptionTerm, :index?
         @filter = FILTERS.key?(params[:filter]) ? params[:filter] : nil
-        @terms = filtered(terms).includes(:plan, pay_subscription: { customer: :owner })
+        @terms = filtered(terms).includes(:plan, :price, pay_subscription: { customer: :owner })
                                 .order(created_at: :desc).limit(200).load
         preload_payer_names(@terms)
       end
