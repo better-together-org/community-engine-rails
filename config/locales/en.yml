@@ -2150,6 +2150,7 @@ en:
         listing_legend: Where it is on offer
         new_product: New product
         new_title: New product
+        'no': false
         no_price: No price yet
         none: No products yet.
         requirements_hint: Leave all unticked to sell it on its own. A buyer needs
@@ -2174,6 +2175,7 @@ en:
           other: years
         update_submit: Save product
         updated: The product was saved.
+        'yes': true
       promotions:
         activate: Switch on
         always_open: Always
@@ -6597,11 +6599,19 @@ en:
       recurring_badge_aria_label: 'Repeats: %{summary}'
       recurring_badge_label: Repeats
       translated_field_hints:
+        beneficiary_label: Who benefits (at least one locale must be filled)
         description: Short description (at least one locale must be filled)
         description_html: Rich-text description (supports formatting; at least one
           locale must be filled)
         name: Enter a name (at least one locale must be filled)
+        participant_benefits: What participants receive (at least one locale must
+          be filled)
+        participant_summary: Short summary for participants (at least one locale must
+          be filled)
         slug: URL‑friendly identifier (unique across locales)
+        solidarity_description: How this supports others (at least one locale must
+          be filled)
+        summary: Short summary (at least one locale must be filled)
       unpublished: Unpublished
     short_links:
       edit:

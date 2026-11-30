@@ -3,7 +3,7 @@
     <h2 id="<%= dom_id(product, :prices_title) %>" class="h5 mb-0"><%= t('better_together.billing.prices.title') %></h2>
     <% if manage && policy(BetterTogether::Billing::Price.new(product: product)).new? %>
       <%= link_to t('better_together.billing.prices.new_price'), new_billing_product_price_path(product, locale: I18n.locale),
-                  class: 'btn btn-outline-primary btn-sm', id: 'new-billing-price-btn' %>
+                  class: 'btn btn-primary btn-sm', id: 'new-billing-price-btn' %>
     <% end %>
   </div>
   <div class="card-body">

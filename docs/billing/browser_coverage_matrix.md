@@ -146,9 +146,9 @@ its own catalog, agreements, geography or tax by hand.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| G1 | Phone width (320 and 390) fits with no horizontal scroll | billing_mobile_width_spec | P: extend to each new screen |
-| G2 | WCAG 2.1 AA axe scan on every screen | per spec | P |
-| G3 | Four locales render (en, es, fr, uk) | `bin/i18n` plus one locale pass | P |
+| G1 | Phone width (320 and 390) fits with no horizontal scroll | billing_mobile_width_spec, billing_screen_sweep_spec (every steward and buyer screen) | Y |
+| G2 | WCAG 2.1 AA axe scan on every screen | per spec, billing_screen_sweep_spec | Y |
+| G3 | Four locales render (en, es, fr, uk) | `bin/i18n`, billing_screen_sweep_spec (no missing translation, per locale) | Y |
 | G4 | Stable DOM ids contract for each new view | spec/dom_contracts | P |
 | G5 | Screenshots desktop and mobile, plain and annotated | spec/docs_screenshots | - |
 | G6 | Billing off is inert; non-host platforms cannot sell | billing_public_and_configured_spec | Y |
