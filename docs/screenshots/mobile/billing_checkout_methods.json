@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_methods",
   "device": "mobile",
-  "url": "/en/billing/checkout/new?price_id=f3794276-e494-4fef-a123-fbb032c84815",
+  "url": "/en/billing/checkout/new?price_id=556984f4-961e-4c3e-ba84-38eb9a6cd2d1&billing_address_id=9b76ca26-31a2-47f3-b10f-23515545a0f3",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,41 +10,6 @@
   "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_spec.rb",
   "callouts": [
     {
-      "selector": "#billing-checkout-summary",
-      "title": "What you are buying",
-      "bullets": [
-        "The plan and its price."
-      ],
-      "target": {
-        "x": 12.0,
-        "y": 181.390625,
-        "width": 476.0,
-        "height": 141.0,
-        "right": 488.0,
-        "bottom": 322.390625,
-        "center_x": 250.0,
-        "center_y": 251.890625
-      },
-      "avoid": {
-        "x": 12.0,
-        "y": 181.390625,
-        "width": 476.0,
-        "height": 141.0,
-        "right": 488.0,
-        "bottom": 322.390625,
-        "center_x": 250.0,
-        "center_y": 251.890625
-      },
-      "placement": {
-        "side": "below",
-        "x": 115.0,
-        "y": 342.39,
-        "width": 270.0,
-        "height": 164,
-        "score": 934.609375
-      }
-    },
-    {
       "selector": "#billing-checkout-methods",
       "title": "Ways to pay",
       "bullets": [
@@ -52,65 +17,65 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 440.390625,
+        "y": 480.390625,
         "width": 476.0,
         "height": 322.0,
         "right": 488.0,
-        "bottom": 762.390625,
+        "bottom": 802.390625,
         "center_x": 250.0,
-        "center_y": 601.390625
+        "center_y": 641.390625
       },
       "avoid": {
         "x": 12.0,
-        "y": 440.390625,
+        "y": 480.390625,
         "width": 476.0,
         "height": 322.0,
         "right": 488.0,
-        "bottom": 762.390625,
+        "bottom": 802.390625,
         "center_x": 250.0,
-        "center_y": 601.390625
+        "center_y": 641.390625
       },
       "placement": {
-        "side": "below",
+        "side": "above",
         "x": 115.0,
-        "y": 782.39,
+        "y": 302.39,
         "width": 270.0,
         "height": 158,
-        "score": 494.609375
+        "score": 480.390625
       }
     },
     {
       "selector": "#billing-checkout-continue-hint",
       "title": "What comes next",
       "bullets": [
-        "Until a way is chosen, a hint says Continue leads to the address and agreements."
+        "Until a way is chosen, a hint says Continue leads to the agreements."
       ],
       "target": {
         "x": 12.0,
-        "y": 666.390625,
+        "y": 706.390625,
         "width": 476.0,
         "height": 42.0,
         "right": 488.0,
-        "bottom": 708.390625,
+        "bottom": 748.390625,
         "center_x": 250.0,
-        "center_y": 687.390625
+        "center_y": 727.390625
       },
       "avoid": {
         "x": 12.0,
-        "y": 666.390625,
+        "y": 706.390625,
         "width": 476.0,
         "height": 42.0,
         "right": 488.0,
-        "bottom": 708.390625,
+        "bottom": 748.390625,
         "center_x": 250.0,
-        "center_y": 687.390625
+        "center_y": 727.390625
       },
       "placement": {
-        "side": "floating",
-        "x": 24,
-        "y": 969,
+        "side": "right",
+        "x": 206.0,
+        "y": 24,
         "width": 270.0,
-        "height": 210,
+        "height": 184,
         "score": 0
       }
     }

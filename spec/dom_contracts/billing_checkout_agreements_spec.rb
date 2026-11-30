@@ -28,7 +28,8 @@ RSpec.describe 'Billing checkout agreements DOM', type: :request do # rubocop:di
   end
 
   it 'gives each agreement a review block, a viewer link and a box' do
-    get better_together.new_billing_checkout_path(locale:, price_id: plan.id, payment_method: 'cash')
+    get better_together.new_billing_checkout_path(locale:, price_id: plan.id, payment_method: 'cash',
+                                                  billing_address_id: create_billing_address_for(member.person).id)
 
     expect(page.at_css('#billing-agreement-review')).to be_present
     identifiers.each do |identifier|
@@ -39,7 +40,9 @@ RSpec.describe 'Billing checkout agreements DOM', type: :request do # rubocop:di
 
   it 'marks a box ticked and unlocked after an error only when the buyer ticked it', :aggregate_failures do
     ticks = { 'one_time_purchase_agreement' => '1' }
-    post better_together.billing_checkout_path(locale:), params: { price_id: plan.id, payment_method: 'cash' }.merge(ticks)
+    post better_together.billing_checkout_path(locale:), params: { price_id: plan.id, payment_method: 'cash', expected_total_cents: 1,
+                                                                   **billing_address_params(create_billing_address_for(member.person)) }
+                                                                                       .merge(ticks)
 
     ticked = page.at_css('#billing-agreement-accept-one_time_purchase_agreement')
     other = page.at_css('#billing-agreement-accept-offline_payment_terms')
