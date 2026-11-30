@@ -12,6 +12,14 @@ RSpec.describe BetterTogether::Billing::PricesController do
 
   def prices_path = better_together.billing_product_prices_path(product, locale:)
 
+  it 'turns a member away from choosing the primary price' do
+    price = create(:better_together_billing_price, product:)
+    sign_in buyer_user
+    patch better_together.make_primary_billing_product_price_path(product, price, locale:)
+
+    expect(price.reload).not_to be_primary
+  end
+
   it 'turns a member away' do
     sign_in buyer_user
 
@@ -69,6 +77,50 @@ RSpec.describe BetterTogether::Billing::PricesController do
 
       expect(price.reload).to be_archived
       expect(product.current_price).to be_nil
+    end
+
+    describe 'choosing the primary price' do
+      let!(:monthly) { create(:better_together_billing_price, product:, kind: 'recurring', interval: 'month', created_at: 1.day.ago) }
+      let!(:yearly) { create(:better_together_billing_price, product:, kind: 'recurring', interval: 'year', amount_cents: 5000) }
+
+      it 'makes the price primary, so a buyer is offered it, and says so', :aggregate_failures do
+        patch better_together.make_primary_billing_product_price_path(product, yearly, locale:)
+
+        expect(response).to redirect_to_billing_screen(better_together.billing_product_path(product, locale:))
+        expect(yearly.reload).to be_primary
+        expect(product.reload.current_price).to eq(yearly)
+      end
+
+      it 'takes the mark from the price that had it' do
+        monthly.make_primary!
+        patch better_together.make_primary_billing_product_price_path(product, yearly, locale:)
+
+        expect([monthly.reload.primary?, yearly.reload.primary?]).to eq([false, true])
+      end
+
+      it 'refuses a price that is off sale' do
+        yearly.archive!
+        patch better_together.make_primary_billing_product_price_path(product, yearly, locale:)
+
+        expect(yearly.reload).not_to be_primary
+      end
+
+      it 'returns to the plan page for a plan' do
+        plan = create(:better_together_billing_plan, platform: host_platform)
+        price = plan.current_price
+        patch better_together.make_primary_billing_product_price_path(plan, price, locale:)
+
+        expect(response).to redirect_to_billing_screen(better_together.billing_plan_path(plan, locale:))
+      end
+
+      it 'cannot reach a price of another platform\'s product' do
+        other = create(:better_together_billing_product, platform: create(:better_together_platform))
+        foreign = create(:better_together_billing_price, product: other)
+        patch better_together.make_primary_billing_product_price_path(other, foreign, locale:)
+
+        expect(response).to have_http_status(:not_found)
+        expect(foreign.reload).not_to be_primary
+      end
     end
 
     it 'cannot add a price to another platform\'s product' do

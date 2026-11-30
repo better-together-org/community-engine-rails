@@ -335,6 +335,7 @@ module AccessContractProbe
         'new' => %i[new? new],
         'create' => %i[create? new],
         'archive' => %i[archive? subject],
+        'make_primary' => %i[make_primary? subject],
         'edit' => %i[edit? subject],
         'update' => %i[update? subject],
         'destroy' => %i[destroy? subject],

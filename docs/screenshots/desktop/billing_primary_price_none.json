@@ -1,0 +1,47 @@
+{
+  "name": "billing_primary_price_none",
+  "device": "desktop",
+  "url": "/en/billing/plans/12cef19f-80f6-4279-a6c2-f05abef0fae2",
+  "title": "Supporter | Billing Plans | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_primary_price",
+  "flow": "billing_primary_price_none",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_primary_price_spec.rb",
+  "callouts": [
+    {
+      "selector": "#make_primary_btn_billing_price_e5d0eb16-770d-4ac6-8544-20418c058bf7",
+      "title": "Make primary",
+      "bullets": [
+        "Chooses the price a buyer is offered first."
+      ],
+      "target": {
+        "x": 1212.375,
+        "y": 360.0,
+        "width": 114.125,
+        "height": 31.0,
+        "right": 1326.5,
+        "bottom": 391.0,
+        "center_x": 1269.4375,
+        "center_y": 375.5
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1425.0,
+        "height": 1353.0,
+        "right": 1425.0,
+        "bottom": 1457.0,
+        "center_x": 712.5,
+        "center_y": 780.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 132
+      }
+    }
+  ]
+}

@@ -25,8 +25,8 @@ module BetterTogether
         validate :currency_is_enabled, if: -> { currency.present? && (new_record? || currency_changed?) }
       end
 
-      # The recurring price a new subscription starts on: the newest one in sale.
-      def current_price = prices.active.where(kind: 'recurring').order(created_at: :desc).first
+      # The recurring price a new subscription starts on: the one the steward made primary, else the oldest one in sale.
+      def current_price = prices.active.where(kind: 'recurring').reorder(primary: :desc, created_at: :asc).first
 
       def reload(*)
         super.tap { read_price if persisted? }
@@ -66,8 +66,9 @@ module BetterTogether
       def write_price
         price = current_price
         if price.nil? || terms_changed_from?(price)
+          chosen = price&.primary?
           price&.archive!
-          create_recurring_price
+          create_recurring_price(primary: chosen)
         elsif processor_price_id.to_s != price.processor_price_id.to_s
           price.update_columns(processor_price_id: processor_price_id.presence) # rubocop:disable Rails/SkipsModelValidations
         end
@@ -80,9 +81,10 @@ module BetterTogether
           price.interval_count != interval_count
       end
 
-      def create_recurring_price
+      # New terms take over the place of the price they replace, so a steward's choice of primary stays.
+      def create_recurring_price(primary: false)
         prices.create!(skip_product_sync: true, platform_id:, kind: 'recurring', interval: billing_interval, interval_count:,
-                       amount_cents:, currency:,
+                       amount_cents:, currency:, primary: primary || false,
                        processor_price_id: processor_price_id.presence)
       end
     end

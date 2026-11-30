@@ -113,4 +113,55 @@ RSpec.describe BetterTogether::Billing::Price do
       expect(build(:better_together_billing_price, product:, lookup_key: nil)).to be_valid
     end
   end
+
+  describe 'primary' do
+    it 'is not primary until a steward chooses it' do
+      expect(create(:better_together_billing_price, product:)).not_to be_primary
+    end
+
+    it 'is one per product and kind: choosing another takes it from the last' do
+      first = create(:better_together_billing_price, product:)
+      second = create(:better_together_billing_price, product:)
+      first.make_primary!
+      second.make_primary!
+
+      expect([first.reload.primary?, second.reload.primary?]).to eq([false, true])
+    end
+
+    it 'is kept apart per kind, so a recurring and a one-time price can each be primary' do
+      once = create(:better_together_billing_price, product:)
+      monthly = create(:better_together_billing_price, product:, kind: 'recurring', interval: 'month')
+      once.make_primary!
+      monthly.make_primary!
+
+      expect([once.reload.primary?, monthly.reload.primary?]).to eq([true, true])
+    end
+
+    it 'is refused twice for one product and kind, by the model and by the database index' do
+      create(:better_together_billing_price, product:, primary: true)
+      other = build(:better_together_billing_price, product:, primary: true)
+
+      expect(other).not_to be_valid
+      expect { other.save!(validate: false) }.to raise_error(ActiveRecord::RecordNotUnique)
+    end
+
+    it 'cannot be set on a price that is off sale' do
+      price = create(:better_together_billing_price, product:)
+      price.archive!
+
+      expect(price.update(primary: true)).to be(false)
+      expect(price.errors[:primary]).to be_present
+    end
+
+    it 'is cleared when the price is archived or deactivated' do
+      archived = create(:better_together_billing_price, product:, primary: true)
+      archived.archive!
+      expect(archived.reload).not_to be_primary
+
+      other_product = create(:better_together_billing_product)
+      deactivated = create(:better_together_billing_price, product: other_product, primary: true)
+      deactivated.update!(active: false)
+      expect(deactivated.reload).not_to be_primary
+    end
+  end
 end

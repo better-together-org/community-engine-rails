@@ -2091,12 +2091,16 @@ fr:
           plusieurs prix.
         immutable_note: Un prix ne change jamais une fois ajouté. Pour facturer un
           autre montant, ajoutez un nouveau prix et retirez l'ancien de la vente.
-        intro: Le prix payé par l'acheteur est le plus récent en vente.
+        intro: L'acheteur se voit proposer le prix marqué comme principal. Sans prix
+          principal, le plus ancien prix en vente est proposé.
+        made_primary: Ce prix est maintenant le prix principal.
+        make_primary: Rendre principal
         new_price: Ajouter un prix
         new_title: Ajouter un prix
         none: Aucun prix pour l'instant. Ajoutez-en un pour mettre ce produit en vente.
         plan_intro: 'Un forfait est vendu par ses prix récurrents. Un prix ne change
           jamais : utilisez Changer le prix pour le remplacer.'
+        primary_badge: Principal
         status_archived: Hors vente
         status_on_sale: En vente
         title: Prix
@@ -7864,6 +7868,7 @@ fr:
       lookup_failed: n’a pas pu être vérifié auprès du processeur de paiement
       model_invalid: 'Validation échouée : %{errors}'
       must_be_a_primary_plan: doit être un forfait qui n'est pas une option
+      must_be_on_sale: doit être en vente
       no_payment_method: doit avoir un processeur en ligne ou au moins un autre mode
         de paiement
       not_a_community_role: doit être un rôle de communauté
