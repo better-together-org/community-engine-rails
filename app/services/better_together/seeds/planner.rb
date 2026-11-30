@@ -163,7 +163,14 @@ module BetterTogether
         true
       end
 
+      # `platform:self` is the target platform itself, whatever its identifier on the host the packet came from.
+      def self_reference?(target)
+        target['type'] == 'platform' && target['key'] == 'self'
+      end
+
       def resolve_on_platform(target)
+        return platform if self_reference?(target)
+
         definition = Registry.fetch(target['type'])
         return nil if definition.within || definition.by_refs.any?
 

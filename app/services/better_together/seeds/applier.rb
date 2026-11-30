@@ -112,6 +112,8 @@ module BetterTogether
 
       # Types keyed by their parents are known only through the packet (planted or located earlier in this run).
       def find_on_platform(ref)
+        return platform if ref['type'] == 'platform' && ref['key'] == 'self'
+
         definition = Registry.fetch(ref['type'])
         return nil if definition.within || definition.by_refs.any?
 

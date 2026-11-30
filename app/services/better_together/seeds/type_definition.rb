@@ -8,7 +8,7 @@ module BetterTogether
     # record is found again (natural key), what a packet may write, and what it points at.
     # Built through the Registry DSL, frozen once registered.
     class TypeDefinition
-      HOOKS = %i[before_resolve transform before_save after_plant].freeze
+      HOOKS = %i[before_resolve transform before_save after_plant export_scope].freeze
       Reference = Data.define(:name, :types, :optional)
       Attachment = Data.define(:name, :many)
 
