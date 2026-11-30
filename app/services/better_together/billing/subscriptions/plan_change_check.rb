@@ -24,10 +24,12 @@ module BetterTogether
 
         # Why a move to this price is not possible, or nil. A move now must keep the interval; from the next period only a move to
         # another interval of the plan the subscriber is already on may change it.
-        def refusal(price, now: false)
+        def refusal(price, now: false) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
           return :not_running unless running?
           return :same_price if price.id == term.price_id
           return :not_available unless offered?(price)
+          return :fixed_date_term if now && term.price.fixed_date?
+          return :different_term_end unless term.price.same_term_end_as?(price)
           return :different_schedule unless same_schedule?(price, now:)
 
           :over_limit if price.product_id != term.plan_id && over_limit?(price.product)

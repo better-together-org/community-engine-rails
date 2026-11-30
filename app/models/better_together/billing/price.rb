@@ -10,6 +10,7 @@ module BetterTogether
       include Purchasable
       include MajorAmount
       include Pricing
+      include FixedDateTerms
       include Translatable
 
       self.table_name = 'better_together_billing_prices'
@@ -84,7 +85,7 @@ module BetterTogether
       end
 
       def purchasable_tax_category = product.tax_category
-      def purchasable? = active? && !archived? && product.active?
+      def purchasable? = active? && !archived? && product.active? && !sale_closed?
 
       # What the order engine asks. A recurring price starts a subscription and is read as a plan order, and what it includes is given
       # through that subscription, never as a one-off entitlement of the order. A one-time price on a standard product is given
@@ -124,7 +125,8 @@ module BetterTogether
       end
 
       def terms_unchanged
-        return unless amount_cents_changed? || currency_changed? || kind_changed? || interval_changed? || interval_count_changed?
+        return unless amount_cents_changed? || currency_changed? || kind_changed? || interval_changed? || interval_count_changed? ||
+                      changed.intersect?(FixedDateTerms::TERM_COLUMNS)
 
         errors.add(:base, :price_is_immutable)
       end

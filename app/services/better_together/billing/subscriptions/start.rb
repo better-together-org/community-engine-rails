@@ -108,13 +108,20 @@ module BetterTogether
 
         def build_subscription
           customer.subscribe(name: plan.identifier, plan: plan.identifier, current_period_start: anchor, current_period_end: first_period_end,
-                             metadata: { bt_order_id: order.id, bt_plan_id: plan.id })
+                             metadata: { bt_order_id: order.id, bt_plan_id: plan.id }, **season_end)
         end
+
+        # A one-time season never renews: it ends on its date, the state a payer's "cancel at period end" leaves, so no renewal is
+        # made and no grace applies.
+        def season_end = price.one_time_season? ? { ends_at: first_period_end } : {}
+
+        # Renewals charge the full price; only the first order may carry a share of it (a term joined part way through).
+        def term_unit_amount_cents = price.fixed_date? ? price.amount_cents : self.class.plan_line(order).unit_amount_cents
 
         def build_term(subscription)
           order.platform.billing_subscription_terms.create!(
             pay_subscription: subscription, plan:, price:, beneficiary: order.on_behalf_of, payment_method: renewal_method,
-            unit_amount_cents: self.class.plan_line(order).unit_amount_cents, currency: order.currency, anchor_at: anchor
+            unit_amount_cents: term_unit_amount_cents, currency: order.currency, anchor_at: anchor
           )
         end
       end
