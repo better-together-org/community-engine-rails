@@ -6643,6 +6643,21 @@ es:
     actions:
       host_dashboard: Panel de Control del Anfitrión
     confirm_delete: Confirmar eliminación
+    seed_export:
+      description: 'Descarga todo lo que posee esta plataforma como un paquete de
+        semillas: contenido, archivos, navegación, redirecciones, roles, y sus personas
+        y membresías. Las credenciales de acceso nunca se incluyen. Puedes importar
+        el paquete al aprovisionar una plataforma en otro anfitrión.'
+      download: Descargar paquete
+      refresh: Actualizar
+      start: Preparar exportación
+      started: Exportación iniciada. Esto puede tardar unos minutos.
+      status:
+        completed: Exportación lista (%{time}).
+        failed: La exportación no se completó.
+        queued: Preparando la exportación.
+        running: Escribiendo la exportación.
+      title: Exportar esta plataforma
     show:
       about:
         access: 'Acceso:'

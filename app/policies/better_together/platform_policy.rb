@@ -54,6 +54,13 @@ module BetterTogether
       user.present? && can_manage_platform_settings? && !record.protected? && !record.host?
     end
 
+    # A full export carries the platform's content and its people, so it is limited to those who manage
+    # this platform and to whoever runs the host it lives on. It is never a standing read of private records
+    # for anyone else, and the archive is only produced on request, not kept in the background.
+    def export_seed?
+      user.present? && (can_manage_platform_settings? || host_operator?)
+    end
+
     def available_people?
       PersonPlatformMembershipPolicy.new(user, PersonPlatformMembership.new(joinable: record)).create?
     end

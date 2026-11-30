@@ -6692,6 +6692,22 @@ fr:
     actions:
       host_dashboard: Tableau de Bord Hôte
     confirm_delete: Confirmer la suppression
+    seed_export:
+      description: 'Téléchargez tout ce que possède cette plateforme sous forme de
+        paquet de semences : contenu, fichiers, navigation, redirections, rôles, ainsi
+        que ses personnes et adhésions. Les identifiants de connexion ne sont jamais
+        inclus. Vous pouvez importer le paquet lors de la mise en place d’une plateforme
+        sur un autre hôte.'
+      download: Télécharger le paquet
+      refresh: Actualiser
+      start: Préparer l’exportation
+      started: Exportation lancée. Cela peut prendre quelques minutes.
+      status:
+        completed: Exportation prête (%{time}).
+        failed: L’exportation n’a pas abouti.
+        queued: Préparation de l’exportation.
+        running: Écriture de l’exportation.
+      title: Exporter cette plateforme
     show:
       about:
         access: 'Accès :'

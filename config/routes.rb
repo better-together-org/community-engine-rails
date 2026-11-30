@@ -370,7 +370,11 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
         # `new` is disabled until platform provisioning is settled (see PlatformsController#new).
         resources :platforms, only: %i[index show create edit update] do
-          member { get :theme_dark }
+          member do
+            get :theme_dark
+            post :seed_export
+            get :seed_download
+          end
           resources :platform_invitations, only: %i[index create destroy] do
             member do
               put :resend

@@ -6509,6 +6509,21 @@ en:
     actions:
       host_dashboard: Host Dashboard
     confirm_delete: Confirm delete
+    seed_export:
+      description: 'Download everything this platform owns as a seed packet: content,
+        files, navigation, redirects, roles, and its people and memberships. Sign-in
+        credentials are never included. You can import the packet when provisioning
+        a platform on another host.'
+      download: Download packet
+      refresh: Refresh
+      start: Prepare export
+      started: Export started. This can take a few minutes.
+      status:
+        completed: Export ready (%{time}).
+        failed: The export did not complete.
+        queued: Preparing the export.
+        running: Writing the export.
+      title: Export this platform
     show:
       about:
         access: 'Access:'

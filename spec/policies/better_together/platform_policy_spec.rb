@@ -147,6 +147,31 @@ RSpec.describe BetterTogether::PlatformPolicy do
     end
   end
 
+  describe '#export_seed?' do
+    let(:tenant) { create(:platform, privacy: 'private') }
+
+    it 'lets a host steward export a tenant platform' do
+      expect(described_class.new(create(:better_together_user, :platform_steward), tenant).export_seed?).to be true
+    end
+
+    it "lets a tenant's own steward export it" do
+      steward = create(:better_together_user)
+      grant_platform_steward!(steward.person, tenant)
+
+      expect(described_class.new(steward, tenant).export_seed?).to be true
+    end
+
+    it "denies another tenant's steward, a plain member and anonymous visitors", :aggregate_failures do
+      other = create(:platform)
+      steward = create(:better_together_user)
+      grant_platform_steward!(steward.person, other)
+
+      expect(described_class.new(steward, tenant).export_seed?).to be false
+      expect(described_class.new(create(:better_together_user), tenant).export_seed?).to be false
+      expect(described_class.new(nil, tenant).export_seed?).to be false
+    end
+  end
+
   describe 'Scope' do
     let(:scoped_community) { create(:better_together_community, privacy: 'public') }
     let(:community_member_role) { BetterTogether::Role.find_by(identifier: 'community_member') }
