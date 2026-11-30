@@ -1,0 +1,48 @@
+{
+  "name": "billing_journey_promotions",
+  "device": "mobile",
+  "url": "/en/billing/promotions",
+  "title": "Promotion codes | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_journey_promotions",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_steward_setup_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-promotions-table",
+      "title": "Promotions",
+      "bullets": [
+        "Switch a code on or off."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 281.0,
+        "width": 487.0,
+        "height": 106.0,
+        "right": 500.0,
+        "bottom": 387.0,
+        "center_x": 256.5,
+        "center_y": 334.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 500.0,
+        "height": 761.0,
+        "right": 500.0,
+        "bottom": 867.0,
+        "center_x": 250.0,
+        "center_y": 486.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 887.0,
+        "width": 270.0,
+        "height": 132,
+        "score": 390.0
+      }
+    }
+  ]
+}

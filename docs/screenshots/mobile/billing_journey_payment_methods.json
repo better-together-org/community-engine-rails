@@ -1,0 +1,47 @@
+{
+  "name": "billing_journey_payment_methods",
+  "device": "mobile",
+  "url": "/en/billing/processor_settings",
+  "title": "Payment methods | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_journey_payment_methods",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_steward_setup_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-processor-settings-table",
+      "title": "Payment methods",
+      "bullets": [
+        "Switch each way of paying on or off."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 409.578125,
+        "width": 459.0,
+        "height": 438.0,
+        "right": 472.0,
+        "bottom": 847.578125,
+        "center_x": 242.5,
+        "center_y": 628.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 485.0,
+        "height": 1257,
+        "right": 485.0,
+        "bottom": 1257,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 132
+      }
+    }
+  ]
+}

@@ -71,7 +71,7 @@ its own catalog, agreements, geography or tax by hand.
 | C15 | buyer | pay a renewal invoice; steward records it | billing_renewal_spec | - | - |
 | C16 | buyer | my access: entitlements and allowance use | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | C17 | buyer | store credit: lots, expiry, history | billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
-| C18 | buyer | redeem a promotion code | TODO promotions | - | - |
+| C18 | buyer | redeem a promotion code | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | C19 | buyer | billing addresses: add, make default | billing_account_settings_spec | - | - |
 | C20 | buyer | notification preferences on and off | billing_account_settings_spec | - | - |
 | C21 | buyer | ask for a refund; withdraw the request | billing_buyer_refunds_spec, billing_buyer_account_spec | W | - |
@@ -105,8 +105,8 @@ its own catalog, agreements, geography or tax by hand.
 | ID | Role | Action | Spec | Walk | Shots |
 |---|---|---|---|---|---|
 | E1 | steward | readiness checklist; reach an open storefront; steward menu | billing_public_and_configured_spec, steward_navigation_spec | - | - |
-| E2 | steward | enable billing payment methods (cash, cheque, e-Transfer, store credit) | TODO payment_methods | W | - |
-| E3 | steward | edit a method's instructions; disable it | TODO payment_methods | - | - |
+| E2 | steward | enable billing payment methods (cash, cheque, e-Transfer, store credit) | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
+| E3 | steward | edit a method's instructions; disable it | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | E4 | steward | seed catalog: plant demo plans, agreements, tax, geography | TODO seed_catalog | W | - |
 | BF1 | steward | plant draft agreements without the content agreement; a failure shows a visible flash (extends E4, E10) | TODO seed_catalog (blocked on #2408) | - | - |
 | E5 | steward | create a free plan; create a paid plan | TODO plan_setup | - | - |
@@ -116,15 +116,15 @@ its own catalog, agreements, geography or tax by hand.
 | E9 | steward | add, edit, remove a grant (storage, feature, role) | TODO product_setup | - | - |
 | E10 | steward | purchase terms: draft, edit, make active | TODO agreements | P | - |
 | E11 | steward | plan or product sync with a processor | plan_form_lookups_spec | - | - |
-| E12 | steward | tax registrations: add, edit | TODO tax_registrations | - | - |
-| E13 | steward | create a promotion; activate and deactivate | TODO promotions | - | - |
+| E12 | steward | tax registrations: add, edit | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
+| E13 | steward | create a promotion; activate and deactivate | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | E14 | steward | store credit lookup and grant (platform currency) | credit_person_lookup_spec, billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
 | BF2 | steward | credit grant defaults to the platform currency and offers only enabled ones (extends E14, C17) | TODO credit_currency (blocked on #2410) | - | - |
-| E17 | steward | enable currencies: multi-select of enabled currencies | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
-| E18 | steward | choose the primary currency | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
-| E19 | steward | removing a currency is refused while it is in use | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| E17 | steward | enable currencies: multi-select of enabled currencies | billing_currencies_spec ('enables currencies, sets the default and shows them on the payment methods page') | - | - |
+| E18 | steward | choose the primary currency | billing_currencies_spec (same example) | - | - |
+| E19 | steward | removing a currency is refused while it is in use | TODO currency_in_use (area 8) | - | - |
 | E21 | steward | enable currencies, set the default, see them on the payment methods page | billing_currencies_spec | - | docs_screenshots billing_currencies |
-| E20 | steward | readiness checklist warns when no tax registration exists | TODO readiness_tax_registration (planned, Stage 2, not built; expect a checklist item with a link to Tax Registrations, shots desktop and mobile) | - | - |
+| E20 | steward | readiness checklist warns when tax rates exist but no registration does; the warning does not block Ready; its link opens Tax Registrations | billing_public_and_configured_spec ('warns about a missing tax registration, links to it, and still says Ready') | - | dom contract file billing_readiness_tax_registration; docs/screenshots/{desktop,mobile}/billing_readiness_tax_registration.png |
 | E15 | steward | allowances: view and edit | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
 | E16 | steward | notification and event log; replay an event | TODO events | - | - |
 
@@ -178,6 +178,7 @@ Every resource in `config/routes/billing.rb` and the rows that drive it. `bin/ch
 | `hosted_billing`, `hosting_plan`, `hosted_platforms` | F6, F7 |
 | `entitlements`, `allowances` | C16, E15 |
 | `tax_registrations` | E12, B8 |
+| `currencies` | E17 to E19 |
 | `billing_reports`, `reports` | F4, F5 |
 
 ## Open findings from the 2026-11-28 walk
