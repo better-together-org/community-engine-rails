@@ -11,7 +11,7 @@ module BetterTogether
 
       self.table_name = 'better_together_billing_refunds'
 
-      STATUSES = %w[pending succeeded failed recorded].freeze
+      STATUSES = %w[pending succeeded failed voided recorded].freeze
       # The statuses that count as money already given back.
       COUNTED = %w[pending succeeded recorded].freeze
       REASONS = %w[requested_by_buyer duplicate cancelled_event cancelled_order bounced dispute_lost fraudulent error other].freeze

@@ -1893,6 +1893,7 @@ uk:
         refund_status_pending: Очікує
         refund_status_recorded: Записано продавцем
         refund_status_succeeded: Повернено
+        refund_status_voided: Скасовано провайдером
         refunded_total: 'Повернено: %{amount}'
         refunds_caption: Кошти, повернені за замовлення %{number}
         refunds_heading: Повернення коштів
