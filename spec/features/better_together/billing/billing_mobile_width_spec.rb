@@ -5,6 +5,7 @@ require 'rails_helper'
 # The buyer and steward billing screens at phone width: nothing scrolls sideways and no axe violations.
 RSpec.describe 'Billing at phone width', :js, :no_auth, :skip_host_setup, retry: 0 do # rubocop:disable RSpec/DescribeClass
   include BetterTogether::CapybaraFeatureHelpers
+  include BetterTogether::BillingAddressHelpers
 
   include_context 'with subscription fixtures'
   include_context 'with billing switched on'
@@ -50,9 +51,12 @@ RSpec.describe 'Billing at phone width', :js, :no_auth, :skip_host_setup, retry:
 
   it 'fits the buyer screens', :aggregate_failures do
     capybara_login_as_user
+    address = create_billing_address_for(buyer)
 
     ['/billing/catalog', "/billing/catalog/#{listed_plan.id}", '/billing', '/billing/subscriptions', "/billing/subscriptions/#{term.id}",
-     '/billing/orders', "/billing/orders/#{order.id}", "/billing/checkout/new?plan_id=#{listed_plan.id}&payment_method=cash"].each do |path|
+     '/billing/orders', "/billing/orders/#{order.id}", "/billing/checkout/new?plan_id=#{listed_plan.id}",
+     "/billing/checkout/new?plan_id=#{listed_plan.id}&billing_address_id=#{address.id}",
+     "/billing/checkout/new?plan_id=#{listed_plan.id}&billing_address_id=#{address.id}&payment_method=cash"].each do |path|
       expect_fits_phone(path)
     end
   end
@@ -66,9 +70,14 @@ RSpec.describe 'Billing at phone width', :js, :no_auth, :skip_host_setup, retry:
 
   it 'lets a buyer reach the subscribe button and the method choice with a thumb', :aggregate_failures do
     capybara_login_as_user
+    create_billing_address_for(buyer)
     visit "/#{locale}/billing/catalog"
     click_link 'Subscribe Phone plan'
 
+    expect(page).to have_css('#billing-checkout-review-btn', wait: 10)
+    click_button 'billing-checkout-review-btn'
+    expect(page).to have_css('#billing-checkout-address-btn', wait: 10)
+    click_button 'billing-checkout-address-btn'
     expect(page).to have_css('#billing-checkout-method-cash', wait: 10)
     find('#billing-checkout-method-cash').click
     expect(page).to have_button('billing-checkout-continue-btn')
@@ -77,8 +86,10 @@ RSpec.describe 'Billing at phone width', :js, :no_auth, :skip_host_setup, retry:
   it 'fits the buyer screens at the narrowest phone width', :aggregate_failures do
     page.driver.browser.manage.window.resize_to(320, 700)
     capybara_login_as_user
+    address = create_billing_address_for(buyer)
 
     ['/billing/catalog', "/billing/catalog/#{listed_plan.id}", '/billing/orders', "/billing/orders/#{order.id}",
-     "/billing/checkout/new?plan_id=#{listed_plan.id}&payment_method=cash"].each { |path| expect_fits_phone(path) }
+     "/billing/checkout/new?plan_id=#{listed_plan.id}&billing_address_id=#{address.id}&payment_method=cash"]
+      .each { |path| expect_fits_phone(path) }
   end
 end

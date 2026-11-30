@@ -5,6 +5,8 @@ require 'rails_helper'
 # DOM contract for paying in parts: the identifiers that documentation screenshots and downstream tooling target.
 # Runs in normal CI.
 RSpec.describe 'Billing partial payments DOM contract', type: :request do # rubocop:disable RSpec/DescribeClass
+  include BetterTogether::BillingAddressHelpers
+
   include_context 'with subscription fixtures'
   include_context 'with billing switched on'
 
@@ -84,7 +86,8 @@ RSpec.describe 'Billing partial payments DOM contract', type: :request do # rubo
     end
 
     it 'exposes the amount fields, their caps and the renewal choice' do
-      get "/#{locale}/billing/checkout/new", params: { plan_id: plan_for_parts.id }
+      get "/#{locale}/billing/checkout/new",
+          params: { plan_id: plan_for_parts.id, billing_address_id: create_billing_address_for(buyer_user.person).id }
 
       expect_ids('billing-checkout-parts', 'billing-checkout-parts-hint', 'billing-checkout-part-cash', 'billing-checkout-part-store_credit',
                  'billing-checkout-part-store_credit-cap', 'billing-checkout-renew-with', 'billing-checkout-renew-with-select',

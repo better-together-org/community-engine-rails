@@ -56,7 +56,7 @@ RSpec.describe 'Documentation screenshots for tax registrations and the billing 
       callouts: [{ id: 'address', selector: '#billing-checkout-address', title: 'Billing address',
                    bullets: ['Pick one of your addresses, or add a new one. Tax is worked out for its place.'] }]
     ) do
-      visit_billing("checkout/new?price_id=#{cash_plan.id}&payment_method=cash")
+      visit_billing("checkout/new?price_id=#{cash_plan.id}&step=address")
       scroll_to(find('#billing-checkout-address'), align: :top)
       expect(page).to have_css('#billing-checkout-address-select', visible: :all)
     end

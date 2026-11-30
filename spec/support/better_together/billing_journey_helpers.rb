@@ -51,6 +51,9 @@ module BetterTogether
       fill_in 'billing-checkout-address-postal-code', with: postal_code
       pick_geography(:country, country)
       pick_geography(:state, state)
+      %w[country state].each do |level|
+        expect(page).to have_css("input[name='billing_address[#{level}_id]'][value]:not([value=''])", visible: :all, wait: 10)
+      end
     end
 
     def agreement_identifiers
@@ -75,11 +78,12 @@ module BetterTogether
       end
     end
 
-    # Drives checkout as the signed-in buyer: the way of paying, the address (a saved one, or typed when none is
-    # saved), the agreements, then Place order. Returns the order it made.
+    # Drives checkout as the signed-in buyer: the address (a saved one, or typed when none is saved), the way of
+    # paying, the agreements, then Place order. Returns the order it made.
     def place_checkout(method, target: nil, parts: {}, **address) # rubocop:disable Metrics/AbcSize
-      visit(checkout_path(target, method))
-      choose_way_of_paying(method, parts, address) if method
+      visit(checkout_path(target, nil))
+      choose_billing_address(**address)
+      choose_way_of_paying(method, parts) if method
       read_and_tick_all_agreements
       before = BetterTogether::Billing::Order.maximum(:created_at)
       click_button 'billing-checkout-place-btn'
@@ -88,12 +92,26 @@ module BetterTogether
       before ? orders.where(created_at: (before + 1.microsecond)..).last : orders.last
     end
 
-    def choose_way_of_paying(method, parts, address)
+    # The first step: a saved address stays selected, or one is typed when none is saved. A free order has no such step.
+    def choose_billing_address(**address)
+      continue_from_review
+      return unless page.has_css?('#billing-checkout-address-form', wait: 5)
+
+      type_billing_address(**address) if page.has_css?('#billing-checkout-new-address', wait: 1)
+      click_button 'billing-checkout-address-btn'
+      expect(page).to have_css('#billing-checkout-method-form, #billing-checkout-form', wait: 10), -> { page.find('main').text.first(700) }
+    end
+
+    # The review step ends with a button to the billing address step. A free order has none.
+    def continue_from_review
+      click_button 'billing-checkout-review-btn' if page.has_css?('#billing-checkout-review-btn', wait: 3)
+    end
+
+    def choose_way_of_paying(method, parts)
       find("#billing-checkout-method-#{method}").click
       parts.each { |part, amount| fill_in "billing-checkout-part-#{part}", with: amount }
       click_button 'billing-checkout-continue-btn'
-      expect(page).to have_css('#billing-checkout-address-select, #billing-checkout-new-address', visible: :all, wait: 10)
-      type_billing_address(**address) if page.has_css?('#billing-checkout-new-address', wait: 1)
+      expect(page).to have_css('#billing-checkout-form', wait: 10)
     end
 
     def checkout_path(target, method)

@@ -1,7 +1,7 @@
 {
   "name": "billing_product_processor",
   "device": "desktop",
-  "url": "/en/billing/products/5ca2b6d1-547e-4092-a6c4-8f86fba3e2da",
+  "url": "/en/billing/products/b0da034d-45da-4969-acbd-ca71b6fb785b",
   "title": "Storage top-up | Products | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,7 +10,7 @@
   "source_spec": "./spec/docs_screenshots/better_together/billing_products_spec.rb",
   "callouts": [
     {
-      "selector": "#processor_card_billing_product_5ca2b6d1-547e-4092-a6c4-8f86fba3e2da",
+      "selector": "#processor_card_billing_product_b0da034d-45da-4969-acbd-ca71b6fb785b",
       "title": "The processor, its product id and the sync status",
       "bullets": [
         "The processor, its product id and the sync status"
