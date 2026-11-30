@@ -2383,6 +2383,9 @@ fr:
         submit: Envoyer la demande
         withdraw: Retirer la demande
         withdrawn: Votre demande de remboursement a été retirée.
+      refunds:
+        processor_cannot_refund: Ce paiement ne peut pas être remboursé par l'intermédiaire
+          de son processeur.
       requirements:
         activated: L'entente est maintenant en vigueur.
         add: Ajouter

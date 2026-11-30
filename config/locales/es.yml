@@ -2334,6 +2334,8 @@ es:
         submit: Enviar solicitud
         withdraw: Retirar la solicitud
         withdrawn: Se retiró su solicitud de reembolso.
+      refunds:
+        processor_cannot_refund: Este pago no se puede reembolsar a través de su procesador.
       requirements:
         activated: El acuerdo ya está en vigor.
         add: Añadir

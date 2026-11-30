@@ -44,7 +44,8 @@ module BetterTogether
 
       # The money on an order that can be given back here: payments Community Engine settles itself.
       def self.refundable_cents_for(order)
-        order.payments.select { |payment| Billing.local_method?(payment.processor) }.sum(&:refundable_cents)
+        order.payments.select { |payment| Billing.local_method?(payment.processor) || Refunds::Issue.refundable_here?(payment) }
+             .sum(&:refundable_cents)
       end
 
       def pending? = status == 'pending'

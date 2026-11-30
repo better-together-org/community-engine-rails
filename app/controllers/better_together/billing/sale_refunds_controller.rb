@@ -2,9 +2,9 @@
 
 module BetterTogether
   module Billing
-    # The seller records that they gave money back for a payment made outside the platform. The
-    # platform cannot move that money, so this only records what the seller says they did, then
-    # settles the order. Repeating the same form (a double click) records it once.
+    # The seller refunds a payment: for one made outside the platform this records what the seller says they handed
+    # back; for one at a vendor processor it asks the processor (the refund is pending until the processor confirms).
+    # Either way the order is settled. Repeating the same form (a double click) refunds once.
     class SaleRefundsController < ApplicationController
       include OwnerScoped
 
@@ -13,9 +13,9 @@ module BetterTogether
 
       def create
         authorize @sale, :refund?
-        record_refund(offline_payment)
+        record_refund(refundable_payment)
         redirect_to billing_sale_path(@sale, locale: I18n.locale), notice: t('better_together.billing.sales.refund_recorded')
-      rescue Refunds::Record::Refused
+      rescue Refunds::Record::Refused, Refunds::Issue::Refused
         redirect_to billing_sale_path(@sale, locale: I18n.locale), alert: t('better_together.billing.sales.refund_refused')
       end
 
@@ -24,19 +24,21 @@ module BetterTogether
       def record_refund(payment)
         raise Refunds::Record::Refused, 'a refund needs its form token' if params[:token].to_s.strip.blank?
 
-        Refunds::Record.call(payment:, amount_cents: amount_cents(payment), idempotency_key: "refund:#{@sale.id}:#{params[:token]}",
-                             reason:, recorded_by: current_user.person)
+        # A vendor's payment is refunded at the vendor (pending until it confirms); the rest is recorded as handed back.
+        service = payment.remote? ? Refunds::Issue : Refunds::Record
+        service.call(payment:, amount_cents: amount_cents(payment), idempotency_key: "refund:#{@sale.id}:#{params[:token]}",
+                     reason:, recorded_by: current_user.person)
       end
 
       def set_sale
         @sale = billing_owner.billing_orders.sold_by_platform.find(params[:sale_id])
       end
 
-      # Only a payment Community Engine settles itself: a vendor refund is made at the vendor. Money handed
-      # back by the seller is recorded; credit goes back to the buyer's balance.
-      def offline_payment
+      # A payment Community Engine settles itself (money handed back by the seller is recorded, credit goes back to the
+      # buyer's balance), or a vendor's whose processor can make refunds.
+      def refundable_payment
         payment = @sale.payments.find(params[:payment_id])
-        raise ActiveRecord::RecordNotFound unless Billing.local_method?(payment.processor)
+        raise ActiveRecord::RecordNotFound unless Billing.local_method?(payment.processor) || Refunds::Issue.refundable_here?(payment)
 
         payment
       end

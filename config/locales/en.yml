@@ -2325,6 +2325,8 @@ en:
         submit: Send request
         withdraw: Withdraw request
         withdrawn: Your refund request was withdrawn.
+      refunds:
+        processor_cannot_refund: This payment cannot be refunded through its processor.
       requirements:
         activated: The agreement is now in force.
         add: Add

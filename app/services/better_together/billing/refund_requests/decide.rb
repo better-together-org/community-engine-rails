@@ -29,7 +29,7 @@ module BetterTogether
           end
           Notifications.deliver('refund_request_decided', subject: request, actor: decider)
           request
-        rescue Refunds::Record::Refused, ActiveRecord::RecordInvalid => e
+        rescue Refunds::Record::Refused, Refunds::Issue::Refused, ActiveRecord::RecordInvalid => e
           raise Refused, e.message
         end
 
@@ -67,16 +67,27 @@ module BetterTogether
             part = [left, payment.refundable_cents].min
             next unless part.positive?
 
-            Refunds::Record.call(payment:, amount_cents: part, idempotency_key: "refund_request:#{request.id}:#{payment.id}",
-                                 reason: 'requested_by_buyer', recorded_by: decider)
+            give_back(payment, part)
             left -= part
           end
         end
 
+        # Money Community Engine settles itself is recorded at once; a processor's is asked for (pending until it says so).
+        def give_back(payment, part)
+          key = "refund_request:#{request.id}:#{payment.id}"
+          if payment.remote?
+            Refunds::Issue.call(payment:, amount_cents: part, idempotency_key: key, reason: 'requested_by_buyer', recorded_by: decider)
+          else
+            Refunds::Record.call(payment:, amount_cents: part, idempotency_key: key, reason: 'requested_by_buyer', recorded_by: decider)
+          end
+        end
+
         def payments
-          request.order.payments.select { |payment| Billing.local_method?(payment.processor) && payment.refundable_cents.positive? }
+          request.order.payments.select { |payment| refundable_here?(payment) && payment.refundable_cents.positive? }
                  .sort_by(&:created_at).reverse
         end
+
+        def refundable_here?(payment) = Billing.local_method?(payment.processor) || Refunds::Issue.refundable_here?(payment)
       end
     end
   end
