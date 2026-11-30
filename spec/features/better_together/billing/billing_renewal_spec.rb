@@ -51,4 +51,16 @@ RSpec.describe 'Billing renewal', :js, :no_auth, :skip_host_setup, retry: 0 do #
     expect(renewal.order.reload.status).to eq('paid')
     expect(renewal.reload.status).to eq('paid')
   end
+
+  it 'emails the buyer a reminder when the unpaid renewal is a day from the period end (C24)', :aggregate_failures do
+    clear_enqueued_jobs
+    ActionMailer::Base.deliveries.clear
+    period_end = Time.utc(2027, 2, 28, 15)
+
+    travel_to(period_end - 23.hours) { perform_enqueued_jobs { BetterTogether::Billing::RemindRenewalsJob.perform_now } }
+
+    reminder = ActionMailer::Base.deliveries.find { |mail| mail.to.include?(buyer_user.email) && mail.subject.include?(renewal.order.number) }
+    expect(reminder).to be_present
+    expect(reminder.subject).to eq(I18n.t('better_together.billing.notifications.renewal_reminder.buyer.title', number: renewal.order.number))
+  end
 end
