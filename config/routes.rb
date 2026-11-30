@@ -747,6 +747,15 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           post 'invite_members', to: 'new_platform_setup_steps#create_invite_members',
                                  defaults: { wizard_step_definition_id: :invite_members },
                                  as: :new_platform_setup_step_create_invite_members
+          get 'seed_import', to: 'new_platform_setup_steps#seed_import',
+                             defaults: { wizard_step_definition_id: :seed_import },
+                             as: :new_platform_setup_step_seed_import
+          post 'seed_import', to: 'new_platform_setup_steps#create_seed_import',
+                              defaults: { wizard_step_definition_id: :seed_import },
+                              as: :new_platform_setup_step_create_seed_import
+          post 'seed_import/confirm', to: 'new_platform_setup_steps#confirm_seed_import',
+                                      defaults: { wizard_step_definition_id: :seed_import },
+                                      as: :new_platform_setup_step_confirm_seed_import
           get 'review_and_launch', to: 'new_platform_setup_steps#review_and_launch',
                                    defaults: { wizard_step_definition_id: :review_and_launch },
                                    as: :new_platform_setup_step_review_and_launch

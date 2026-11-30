@@ -13,7 +13,7 @@ module BetterTogether
 
     skip_before_action :determine_wizard_outcome, only: %i[
       update_welcome create_platform_identity create_domain create_steward_account
-      create_invite_members launch_platform
+      create_invite_members create_seed_import confirm_seed_import launch_platform
     ]
     before_action :authorize_target_platform
     before_action :ensure_wizard_incomplete
@@ -191,7 +191,36 @@ module BetterTogether
       end
     end
 
-    # --- Step 6: review_and_launch (read-only recap + final confirmation) -
+    # --- Step 6: seed_import (optional) ----------------------------------
+
+    # Shows whichever stage the import is in: nothing staged, a staged packet awaiting confirmation,
+    # an import running or finished.
+    def seed_import
+      find_or_create_wizard_step
+      load_seed_import_state
+      render wizard_step_definition.template
+    end
+
+    # Stages an uploaded packet and shows its dry-run plan; a blank upload or "skip_step" moves on.
+    def create_seed_import
+      @platform = target_platform
+      return finish_seed_import_step if params[:skip_step].present? || params[:packet].blank?
+
+      stage_seed_import
+    end
+
+    # Runs the staged packet in the background. Only a plan with no errors can be confirmed.
+    def confirm_seed_import
+      @platform = target_platform
+      plan = ::BetterTogether::Seeds::StagedImport.new(@platform).plan
+      return redirect_to(seed_import_step_path) unless plan && plan[:errors].blank?
+
+      mark_seed_import_queued
+      ::BetterTogether::Seeds::PlantJob.perform_later(@platform.id, helpers.current_person&.id)
+      redirect_to seed_import_step_path, notice: t('.flash.import_started')
+    end
+
+    # --- Step 7: review_and_launch (read-only recap + final confirmation) -
 
     # A genuinely new pattern (no prior "review and confirm" step exists
     # elsewhere) — read-only recap of everything collected so far, built by
@@ -215,6 +244,37 @@ module BetterTogether
     end
 
     private
+
+    def seed_import_step_path
+      new_platform_setup_step_seed_import_path(platform_id: @platform.to_param)
+    end
+
+    def stage_seed_import
+      staged = ::BetterTogether::Seeds::StagedImport.new(@platform)
+      staged.stage!(params[:packet])
+      staged.plan!
+      redirect_to seed_import_step_path
+    rescue ::BetterTogether::Seeds::StagedImport::Rejected => e
+      @seed_import_error = e.message
+      load_seed_import_state
+      render wizard_step_definition.template, status: :unprocessable_entity
+    end
+
+    def mark_seed_import_queued
+      @platform.update_column(:settings, (@platform.settings || {}).merge('seed_import' => { 'status' => 'queued' })) # rubocop:disable Rails/SkipsModelValidations
+    end
+
+    def load_seed_import_state
+      @platform = target_platform
+      @staged_plan = ::BetterTogether::Seeds::StagedImport.new(@platform).plan
+      @import_state = ::BetterTogether::Seeds::PlantJob.state(@platform)
+    end
+
+    def finish_seed_import_step
+      mark_current_step_as_completed
+      wizard.reload
+      determine_wizard_outcome
+    end
 
     # The site header shows the community's name. The draft's community starts with the same placeholder
     # as the draft platform, so give it the real name once the steward has chosen one.

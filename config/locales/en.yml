@@ -3006,6 +3006,9 @@ en:
       new_message: New Message
     new_platform_setup_steps:
       already_completed: This platform has already been set up.
+      confirm_seed_import:
+        flash:
+          import_started: Import started.
       create_domain:
         flash:
           please_address_errors: Please address the errors below.
@@ -5391,6 +5394,38 @@ en:
               none: No steward account has been created yet.
               summary: "%{name} (%{email})"
               title: Steward Account
+        seed_import:
+          buttons:
+            continue: Continue
+            import: Import this packet
+            refresh: Refresh
+            upload: Upload and preview
+          counts: Created %{created}, already present %{unchanged}, left alone because
+            edited %{skipped}.
+          fields:
+            packet:
+              help: A .tar.gz seed packet, for example a full export from another
+                host. Nothing is written until you confirm the preview.
+              label: Seed packet
+          hero:
+            subtitle: Start this platform from a seed packet instead of from scratch.
+            title: Import a Seed Packet (Optional)
+          intro: This step is optional. You can upload a packet now, review what it
+            would create, and then import it, or skip it and add content later.
+          plan:
+            created: Records to create
+            heading: Preview
+            packet: Packet %{packet}, mode %{mode}
+            skipped_edited: Left alone (edited here)
+            unchanged: Already present
+            updated: Records to update
+          progress:
+            step_name: Seed import
+          status:
+            completed: Import finished.
+            failed: The import did not complete. Nothing was written.
+            queued: Import queued.
+            running: Importing. This can take a few minutes.
         steward_account:
           buttons:
             submit: Create Steward Account
