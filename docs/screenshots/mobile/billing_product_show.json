@@ -1,7 +1,7 @@
 {
   "name": "billing_product_show",
   "device": "mobile",
-  "url": "/en/billing/products/3a764510-cbbf-413f-b071-a2c89099fa6b",
+  "url": "/en/billing/products/7065485c-22b2-4b39-bdc2-157fe82cda21",
   "title": "Storage top-up | Products | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,7 +10,7 @@
   "source_spec": "./spec/docs_screenshots/better_together/billing_products_spec.rb",
   "callouts": [
     {
-      "selector": "#prices_billing_product_3a764510-cbbf-413f-b071-a2c89099fa6b",
+      "selector": "#prices_billing_product_7065485c-22b2-4b39-bdc2-157fe82cda21",
       "title": "Prices",
       "bullets": [
         "Prices: add one, or take one off sale"
@@ -45,7 +45,7 @@
       }
     },
     {
-      "selector": "#grants_billing_product_3a764510-cbbf-413f-b071-a2c89099fa6b",
+      "selector": "#grants_billing_product_7065485c-22b2-4b39-bdc2-157fe82cda21",
       "title": "What a buyer gets",
       "bullets": [
         "What a buyer gets"

@@ -25,8 +25,9 @@ module BetterTogether
         return if already_subscribed?
 
         load_choice
-        @gate = build_gate if @method || @free_order
         load_billing_details
+        @address_ready = address_chosen?
+        @gate = build_gate if (@method || @free_order) && @address_ready
       end
 
       def create
@@ -53,6 +54,54 @@ module BetterTogether
         @parts = chosen_parts
         @renew_with = chosen_renewal_method
       end
+
+      # The billing address comes first: tax and what the buyer may use to pay both depend on where they are. It counts as
+      # chosen when the buyer sent one of their own addresses, or a new one with its country and state. A free order has none.
+      def address_chosen?
+        return true if @free_order
+        return true if @address
+        return false if @address_error
+
+        id = params[:billing_address_id].to_s
+        return @addresses.any? { |address| address.id == id } unless id == 'new'
+
+        new_address_params.values_at(:line1, :country_id, :state_id).all?(&:present?)
+      end
+
+      def new_address_params = params.fetch(:billing_address, {}).permit(*Checkout::BillingAddressChoice::NEW_ATTRIBUTES)
+
+      # The address as the next forms carry it: the buyer's choice, and the new address when that is what was chosen.
+      # Once a new address has been saved (an order refused after that), the saved one is carried, so a retry cannot save it twice.
+      def carried_address_fields
+        return { billing_address_id: @address.id } if @address
+
+        fields = { billing_address_id: params[:billing_address_id].presence, make_default_billing: params[:make_default_billing].presence }
+        fields[:billing_address] = new_address_params.to_h if params[:billing_address_id] == 'new'
+        fields.compact
+      end
+      helper_method :carried_address_fields
+
+      # Which step of the progress bar the buyer is on.
+      def checkout_step
+        return :agreements if @free_order
+        return :address if params[:step] == 'address'
+        return :agreements if @method && @address_ready
+        return :method if @address_ready
+        return :address if params[:billing_address_id].present?
+
+        :review
+      end
+      helper_method :checkout_step
+
+      # The address of a checkout page: what is being bought, and (with `address:`) the billing address chosen so far.
+      # `step: 'address'` goes back to the address step instead of on to the next one.
+      def checkout_page_params(address: false, step: nil)
+        params_hash = { item_param => @plan.id, add_on_ids: @add_ons.map(&:id).presence, step: }
+        params_hash[:quantity] = @quantity if @plan.is_a?(BetterTogether::Billing::Price)
+        params_hash.merge!(carried_address_fields) if address
+        params_hash.compact
+      end
+      helper_method :checkout_page_params
 
       # An order that costs nothing has no tax to work out, so it asks for no billing address either.
       def load_billing_details
@@ -289,9 +338,10 @@ module BetterTogether
       # send them back through every agreement. The tick is only a convenience: create asks again.
       def render_again(reason)
         @error = reason
-        @gate ||= build_gate if @method || @plan.free?
-        @ticked_agreements = ticked_agreement_identifiers
         load_billing_details
+        @address_ready = address_chosen?
+        @gate ||= build_gate if (@method || @plan.free?) && @address_ready
+        @ticked_agreements = ticked_agreement_identifiers
         render :new, status: :unprocessable_content
       end
     end

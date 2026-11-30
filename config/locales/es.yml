@@ -1028,6 +1028,7 @@ es:
           zero: Pedido actualizado. Ningún complemento seleccionado. Total %{total}.
         address:
           choose: Dirección de facturación
+          continue: Continuar
           hint: El impuesto se calcula según dónde se le factura, así que elija su
             país y estado o provincia de las listas.
           line1: Dirección
@@ -1040,9 +1041,12 @@ es:
         already_ordered: Ya tienes un pedido de %{plan} a la espera de pago. Termínalo
           o cancélalo antes de volver a pedir.
         already_subscribed: Ya tienes una suscripción a %{plan}. Aquí está.
+        change_address: Cambiar la dirección de facturación
+        change_method: Cambiar la forma de pago
+        change_order: Cambiar lo que compro
         continue: Continuar
-        continue_hint: Elija cómo pagar y pulse Continuar. A continuación irán su
-          dirección y los acuerdos.
+        continue_hint: Elija cómo pagar y pulse Continuar. A continuación irán los
+          acuerdos.
         error_accept_all: Acepte todos los acuerdos para continuar.
         error_address_incomplete: La dirección de facturación necesita un país y un
           estado o provincia elegidos de las listas.
@@ -1068,6 +1072,15 @@ es:
           pagar esa cantidad ahora. La forma elegida arriba paga el resto.
         place_order: Hacer el pedido
         placed: Su pedido se ha realizado.
+        progress:
+          nav_label: Pasos de la compra
+          step_address: Dirección de facturación
+          step_agreements: Acuerdos
+          step_done: Listo
+          step_method: Método de pago
+          step_pay: Pagar
+          step_pay_offline: Enviar el pago
+          step_review: Revisar
         quantity: Cuántos
         quantity_line:
           one: "%{count} unidad"
@@ -1076,6 +1089,7 @@ es:
         renew_with_default: La forma con la que pago la mayor parte
         renew_with_hint: Cada factura de renovación se pagará así. Puede añadir otros
           pagos a cualquier factura.
+        review_continue: Continuar con la dirección de facturación
         review_intro: Lea esto antes de hacer su pedido. Debe aceptarlo para continuar.
         review_title: Revisar y aceptar
         subtotal: Subtotal
@@ -6701,6 +6715,9 @@ es:
           need to accept the content publishing agreement first.
       recurring_badge_aria_label: 'Se repite: %{summary}'
       recurring_badge_label: Se repite
+      step_progress:
+        completed: completado
+        step: Paso %{current} de %{total}
       translated_field_hints:
         beneficiary_label: Quién se beneficia (al menos un idioma debe completarse)
         description: Descripción corta (al menos un idioma debe completarse)

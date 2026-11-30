@@ -1033,6 +1033,7 @@ en:
           zero: Order updated. No extras selected. Total %{total}.
         address:
           choose: Billing address
+          continue: Continue
           hint: Tax is worked out from where you are billed, so choose your country
             and state or province from the lists.
           line1: Street address
@@ -1045,9 +1046,12 @@ en:
         already_ordered: You already have an order for %{plan} waiting for payment.
           Finish or cancel it before ordering again.
         already_subscribed: You already have a subscription to %{plan}. Here it is.
+        change_address: Change billing address
+        change_method: Change way of paying
+        change_order: Change what I am buying
         continue: Continue
-        continue_hint: Choose how to pay, then press Continue. Your address and the
-          agreements come next.
+        continue_hint: Choose how to pay, then press Continue. The agreements come
+          next.
         error_accept_all: Accept every agreement to continue.
         error_address_incomplete: The billing address needs a country and a state
           or province chosen from the lists.
@@ -1074,6 +1078,15 @@ en:
           much with it now. The way chosen above pays the rest.
         place_order: Place order
         placed: Your order has been placed.
+        progress:
+          nav_label: Checkout steps
+          step_address: Billing address
+          step_agreements: Agreements
+          step_done: Done
+          step_method: Payment method
+          step_pay: Pay
+          step_pay_offline: Send payment
+          step_review: Review
         quantity: How many
         quantity_line:
           one: "%{count} item"
@@ -1082,6 +1095,7 @@ en:
         renew_with_default: The way I pay the largest share
         renew_with_hint: Each renewal invoice will be paid this way. You can add other
           payments to any invoice.
+        review_continue: Continue to billing address
         review_intro: Read these before you place your order. You have to accept them
           to continue.
         review_title: Review and accept
@@ -2211,8 +2225,8 @@ en:
         redeem: Redeem
         redeemed: Code accepted. Your credit has been added.
         status_ended: Ended
-        status_off: false
-        status_on: true
+        status_off: 'Off'
+        status_on: 'On'
         status_scheduled: Not open yet
         status_used_up: Used up
         switched: Promotion updated.
@@ -6598,6 +6612,9 @@ en:
           need to accept the content publishing agreement first.
       recurring_badge_aria_label: 'Repeats: %{summary}'
       recurring_badge_label: Repeats
+      step_progress:
+        completed: completed
+        step: Step %{current} of %{total}
       translated_field_hints:
         beneficiary_label: Who benefits (at least one locale must be filled)
         description: Short description (at least one locale must be filled)

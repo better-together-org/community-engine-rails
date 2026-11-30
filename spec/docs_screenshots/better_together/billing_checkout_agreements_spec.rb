@@ -23,6 +23,7 @@ RSpec.describe 'Documentation screenshots for the checkout agreements', # ruboco
     create(:better_together_billing_price, product: create(:better_together_billing_product, platform: host_platform, name: 'Garden plot'),
                                            currency: 'USD', amount_cents: 2500)
   end
+  let(:address) { create_billing_address_for(find_or_create_test_user('user@example.test').person) }
   let(:identifiers) { %w[one_time_purchase_agreement offline_payment_terms] }
 
   before do
@@ -32,7 +33,7 @@ RSpec.describe 'Documentation screenshots for the checkout agreements', # ruboco
     host_platform.billing_processor_settings.create!(processor: 'cash', enabled: true, acknowledge: true,
                                                      settings: { 'instructions' => 'At the hall' })
     purchase_agreements_for(host_platform)
-    create_billing_address_for(find_or_create_test_user('user@example.test').person)
+    address
   end
 
   after { Current.platform = nil }
@@ -56,12 +57,14 @@ RSpec.describe 'Documentation screenshots for the checkout agreements', # ruboco
     find(box).click
   end
 
-  # Both agreements read and ticked, then the form refused for a blank new address: the page comes back with the ticks kept.
+  # Both agreements read and ticked, then the form refused because the total the buyer saw is out of date:
+  # the page comes back with the ticks kept.
   def come_back_after_an_error # rubocop:disable Metrics/AbcSize
     capybara_login_as_user
-    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash"
+    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash" \
+          "&billing_address_id=#{address.id}"
     identifiers.each { |identifier| read_and_tick(identifier) }
-    page.execute_script("document.getElementById('billing-checkout-address-select').value = 'new'")
+    page.execute_script("document.getElementById('billing-checkout-expected-total').value = '1'")
     click_button 'billing-checkout-place-btn'
     expect(page).to have_css('#billing-checkout-error', wait: 10)
     expect(page).to have_checked_field('billing-agreement-accept-one_time_purchase_agreement')
@@ -84,7 +87,7 @@ RSpec.describe 'Documentation screenshots for the checkout agreements', # ruboco
       narrative: {
         title: 'Checkout after an error',
         audience: %w[buyer],
-        journey_step: 'As a buyer, I fix the address the form refused and place the order without re-reading the agreements.',
+        journey_step: 'As a buyer, I confirm the new total the form asked for and place the order without re-reading the agreements.',
         callouts: [{ id: 'ticked_box', title: 'Still ticked', description: 'Boxes ticked before the error stay ticked and unlocked.' }],
         accessibility_notes: 'Each box keeps its label and its description; the error is an alert.'
       }

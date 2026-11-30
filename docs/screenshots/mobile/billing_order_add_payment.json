@@ -1,8 +1,8 @@
 {
   "name": "billing_order_add_payment",
   "device": "mobile",
-  "url": "/en/billing/orders/72bd8a76-aa56-4ba8-8008-432e24384652",
-  "title": "Order BT-JBVHCB5M | Test Host Community",
+  "url": "/en/billing/orders/3a7d5ebe-73dc-4a4f-9244-4be1c159aae4",
+  "title": "Order BT-BBR8U6XW | Test Host Community",
   "locale": "en",
   "feature_set": "billing",
   "flow": "billing_order_add_payment",

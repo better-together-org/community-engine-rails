@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_parts",
   "device": "mobile",
-  "url": "/en/billing/checkout/new?plan_id=57387177-bbd5-4344-84df-5736be91e59d",
+  "url": "/en/billing/checkout/new?plan_id=c1591883-2fb9-43b9-9427-5690d5b0b3b6&billing_address_id=6ac00e33-da63-4dec-bd71-8da03ec23743",
   "title": "Get Supporter | Test Host Community",
   "locale": "en",
   "feature_set": "billing",
@@ -27,13 +27,13 @@
       },
       "avoid": {
         "x": 0.0,
-        "y": 56.0,
+        "y": 0,
         "width": 485.0,
-        "height": 1145.578125,
+        "height": 1235.578125,
         "right": 485.0,
-        "bottom": 1201.578125,
+        "bottom": 1235.578125,
         "center_x": 242.5,
-        "center_y": 628.7890625
+        "center_y": 617.7890625
       },
       "placement": {
         "side": "floating",

@@ -2,8 +2,8 @@
 title: Checkout after an error
 audience:
 - buyer
-journey_step: As a buyer, I fix the address the form refused and place the order without
-  re-reading the agreements.
+journey_step: As a buyer, I confirm the new total the form asked for and place the
+  order without re-reading the agreements.
 callouts:
 - :id: ticked_box
   :title: Still ticked

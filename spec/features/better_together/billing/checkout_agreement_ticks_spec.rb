@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 # A buyer who reads and ticks every agreement, then trips on something else in the form, comes back to
-# the same ticks. Only the server can refuse an address, so the page re-renders; the ticks must survive.
+# the same ticks. Only the server can refuse the order (an out-of-date total), so the page re-renders; the ticks must survive.
 RSpec.describe 'Checkout keeps the agreement ticks after an error', :js, :no_auth, :skip_host_setup, retry: 0 do # rubocop:disable RSpec/DescribeClass
   include BetterTogether::CapybaraFeatureHelpers
   include BetterTogether::BillingAddressHelpers
@@ -27,7 +27,7 @@ RSpec.describe 'Checkout keeps the agreement ticks after an error', :js, :no_aut
     end
     purchase_agreements_for(host_platform)
     capybara_login_as_user
-    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash"
+    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash&billing_address_id=#{billing_address.id}"
   end
 
   after { Current.platform = nil }
@@ -57,15 +57,15 @@ RSpec.describe 'Checkout keeps the agreement ticks after an error', :js, :no_aut
     end
   end
 
-  # Only the server refuses this: "new address" chosen with nothing typed in.
-  def submit_with_blank_new_address
-    page.execute_script("document.getElementById('billing-checkout-address-select').value = 'new'")
+  # Only the server refuses this: the total the buyer saw is out of date, as if a price changed meanwhile.
+  def submit_with_stale_total
+    page.execute_script("document.getElementById('billing-checkout-expected-total').value = '1'")
     click_button 'billing-checkout-place-btn'
   end
 
-  it 'keeps every ticked box ticked and unlocked, so the buyer can fix the address and place the order' do
+  it 'keeps every ticked box ticked and unlocked, so the buyer can confirm the new total and place the order' do
     identifiers.each { |identifier| read_and_tick(identifier) }
-    submit_with_blank_new_address
+    submit_with_stale_total
 
     expect(page).to have_css('#billing-checkout-error', wait: 10)
     identifiers.each do |identifier|
@@ -73,16 +73,15 @@ RSpec.describe 'Checkout keeps the agreement ticks after an error', :js, :no_aut
       expect(page).to have_css("#billing-agreement-accept-#{identifier}[aria-disabled='false']")
     end
 
-    page.execute_script("document.getElementById('billing-checkout-address-select').value = '#{billing_address.id}'")
     click_button 'billing-checkout-place-btn'
 
     expect(page).to have_current_path(%r{/billing/orders/}, wait: 10)
   end
 
-  # The address selects (SlimSelect listboxes) have their own unnamed-listbox findings; this covers the agreements.
+  # The page keeps its own accessibility checks elsewhere; this covers the agreements.
   it 'has no accessibility violations in the agreement section of the re-rendered page' do
     identifiers.each { |identifier| read_and_tick(identifier) }
-    submit_with_blank_new_address
+    submit_with_stale_total
     expect(page).to have_css('#billing-checkout-error', wait: 10)
 
     expect(page).to be_axe_clean.within('#billing-agreement-review').according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa, :wcag22aa)
@@ -91,7 +90,7 @@ RSpec.describe 'Checkout keeps the agreement ticks after an error', :js, :no_aut
   it 'still holds a box that was not ticked locked' do
     read_and_tick(identifiers.first)
     page.execute_script("document.getElementById('billing-agreement-accept-#{identifiers.last}').required = false")
-    submit_with_blank_new_address
+    submit_with_stale_total
 
     expect(page).to have_css('#billing-checkout-error', wait: 10)
     expect(page).to have_checked_field("billing-agreement-accept-#{identifiers.first}")

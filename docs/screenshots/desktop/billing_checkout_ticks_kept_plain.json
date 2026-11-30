@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_ticks_kept_plain",
   "device": "desktop",
-  "url": "/en/billing/checkout/new?plan_id=5f483d27-9697-42f5-b668-4c302c05be7b&payment_method=cash",
+  "url": "/en/billing/checkout/new?price_id=1f6a2e66-ac89-441e-8f6f-9c9ab06678df&payment_method=cash&billing_address_id=6518054a-3409-425d-b644-3d9d83d5eff9",
   "title": "Get Garden plot | Test Host Community",
   "locale": "en",
   "role": "user",

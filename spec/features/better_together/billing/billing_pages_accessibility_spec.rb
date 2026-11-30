@@ -6,6 +6,8 @@ require 'rails_helper'
 # off from its field, or a control with no name, cannot come back unseen. One example per role: the
 # setup and the sign-in are paid once, then each page is visited and scanned.
 RSpec.describe 'Billing pages accessibility', :accessibility, :js, :skip_host_setup, retry: 0 do
+  include BetterTogether::BillingAddressHelpers
+
   include_context 'with entitlement fixtures'
   include_context 'with billing switched on'
 
@@ -40,7 +42,9 @@ RSpec.describe 'Billing pages accessibility', :accessibility, :js, :skip_host_se
   it 'passes for the buyer', :aggregate_failures do # rubocop:disable RSpec/NoExpectationExample
     capybara_login_as_user
     plan_id = other_plan.id
-    %W[/billing /billing/catalog /billing/catalog/#{sub_plan.id} /billing/checkout/new?plan_id=#{plan_id}&payment_method=cash
+    address_id = create_billing_address_for(buyer_user.person).id
+    %W[/billing /billing/catalog /billing/catalog/#{sub_plan.id} /billing/checkout/new?plan_id=#{plan_id}
+       /billing/checkout/new?plan_id=#{plan_id}&billing_address_id=#{address_id}&payment_method=cash
        /billing/orders /billing/orders/#{order.id} /billing/subscriptions /billing/subscriptions/#{term.id}
        /billing/credit /billing/entitlements].each { |path| scan(path) }
   end

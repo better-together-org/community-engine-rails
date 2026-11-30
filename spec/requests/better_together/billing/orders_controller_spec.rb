@@ -102,6 +102,32 @@ RSpec.describe BetterTogether::Billing::OrdersController do
       expect(response.body).to include("href=\"#{orders_path}\"")
     end
 
+    describe 'the checkout progress bar' do
+      let(:current) { Nokogiri::HTML(response.body).at_css('#billing-checkout-progress li[aria-current="step"]')&.[]('id') }
+
+      it 'is on the pay step while the order waits for payment' do
+        get order_path(order)
+
+        expect(current).to eq('step-progress-pay')
+      end
+
+      it 'is on the done step once the order is paid' do
+        order.update_columns(status: 'paid') # rubocop:disable Rails/SkipsModelValidations
+
+        get order_path(order)
+
+        expect(current).to eq('step-progress-done')
+      end
+
+      it 'is not shown for an order that can no longer be paid' do
+        order.update_columns(status: 'cancelled') # rubocop:disable Rails/SkipsModelValidations
+
+        get order_path(order)
+
+        expect(response.body).not_to include('billing-checkout-progress')
+      end
+    end
+
     describe 'the stored invoice and receipt' do
       let(:dom_id) { ActionView::RecordIdentifier }
 

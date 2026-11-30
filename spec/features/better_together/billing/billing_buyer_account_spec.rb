@@ -96,7 +96,8 @@ RSpec.describe 'Billing buyer account', :js, :no_auth, :skip_host_setup, retry: 
       purchase_agreements_for(host_platform)
       create_billing_address_for(create(:better_together_person))
       capybara_login_as_user
-      visit "/#{locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash"
+      visit "/#{locale}/billing/checkout/new?price_id=#{cash_plan.id}"
+      click_button 'billing-checkout-review-btn'
     end
 
     it 'types a new address, picks the country and province from the lists, and sees tax for that place', :aggregate_failures do

@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_free",
   "device": "desktop",
-  "url": "/en/billing/checkout/new?plan_id=839f2ada-41ee-4132-b431-1eb93ca514f0",
+  "url": "/en/billing/checkout/new?plan_id=d3c56fbd-05a1-4080-9407-41b474d0e2fe",
   "title": "Get Free supporter | Test Host Community",
   "locale": "en",
   "feature_set": "billing",
@@ -17,13 +17,13 @@
       ],
       "target": {
         "x": 72.0,
-        "y": 689.1875,
+        "y": 758.1875,
         "width": 106.953125,
         "height": 38.0,
         "right": 178.953125,
-        "bottom": 727.1875,
+        "bottom": 796.1875,
         "center_x": 125.4765625,
-        "center_y": 708.1875
+        "center_y": 777.1875
       },
       "avoid": {
         "x": 0.0,

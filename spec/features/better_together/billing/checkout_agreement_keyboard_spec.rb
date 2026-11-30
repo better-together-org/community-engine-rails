@@ -26,9 +26,9 @@ RSpec.describe 'Checkout agreement reader from the keyboard', :js, :no_auth, :sk
       setting.assign_attributes(enabled: true, acknowledge: true, settings: { 'instructions' => 'At the hall' })
     end
     purchase_agreements_for(host_platform)
-    create_billing_address_for(find_or_create_test_user('user@example.test').person)
+    address = create_billing_address_for(find_or_create_test_user('user@example.test').person)
     capybara_login_as_user
-    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash"
+    visit "/#{I18n.default_locale}/billing/checkout/new?price_id=#{cash_plan.id}&payment_method=cash&billing_address_id=#{address.id}"
   end
 
   after { Current.platform = nil }

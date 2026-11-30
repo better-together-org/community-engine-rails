@@ -1,7 +1,7 @@
 {
   "name": "billing_checkout_add_ons",
   "device": "mobile",
-  "url": "/en/billing/checkout/new?plan_id=3725aee4-f8e9-4b3d-a603-367a86543bc0&add_on_ids[]=a186f574-bc64-42da-98a8-afa8f98c0cf7",
+  "url": "/en/billing/checkout/new?plan_id=18c72bda-e947-4a1b-a528-7dfe9307dd1d&add_on_ids[]=52dbecce-cd8f-48f3-963d-05c6c1641b96",
   "title": "Get Annual membership | Test Host Community",
   "locale": "en",
   "role": "user",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 449.390625,
-        "width": 476.0,
+        "y": 637.390625,
+        "width": 461.0,
         "height": 161.0,
-        "right": 488.0,
-        "bottom": 610.390625,
-        "center_x": 250.0,
-        "center_y": 529.890625
+        "right": 473.0,
+        "bottom": 798.390625,
+        "center_x": 242.5,
+        "center_y": 717.890625
       },
       "avoid": {
         "x": 12.0,
-        "y": 449.390625,
-        "width": 476.0,
+        "y": 637.390625,
+        "width": 461.0,
         "height": 161.0,
-        "right": 488.0,
-        "bottom": 610.390625,
-        "center_x": 250.0,
-        "center_y": 529.890625
+        "right": 473.0,
+        "bottom": 798.390625,
+        "center_x": 242.5,
+        "center_y": 717.890625
       },
       "placement": {
-        "side": "below",
-        "x": 115.0,
-        "y": 630.39,
+        "side": "above",
+        "x": 107.5,
+        "y": 407.39,
         "width": 270.0,
         "height": 210,
-        "score": 646.609375
+        "score": 637.390625
       }
     },
     {
@@ -52,31 +52,31 @@
       ],
       "target": {
         "x": 13.0,
-        "y": 324.390625,
-        "width": 474.0,
+        "y": 418.390625,
+        "width": 459.0,
         "height": 41.0,
-        "right": 487.0,
-        "bottom": 365.390625,
-        "center_x": 250.0,
-        "center_y": 344.890625
+        "right": 472.0,
+        "bottom": 459.390625,
+        "center_x": 242.5,
+        "center_y": 438.890625
       },
       "avoid": {
         "x": 13.0,
-        "y": 324.390625,
-        "width": 474.0,
+        "y": 418.390625,
+        "width": 459.0,
         "height": 41.0,
-        "right": 487.0,
-        "bottom": 365.390625,
-        "center_x": 250.0,
-        "center_y": 344.890625
+        "right": 472.0,
+        "bottom": 459.390625,
+        "center_x": 242.5,
+        "center_y": 438.890625
       },
       "placement": {
-        "side": "above",
-        "x": 115.0,
-        "y": 146.39,
+        "side": "right",
+        "x": 206.0,
+        "y": 24,
         "width": 270.0,
         "height": 158,
-        "score": 324.390625
+        "score": 0
       }
     }
   ]
