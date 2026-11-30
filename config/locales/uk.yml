@@ -2148,6 +2148,7 @@ uk:
         listing_legend: Де його пропонують
         new_product: Новий товар
         new_title: Новий товар
+        'no': Ні
         no_price: Ціни ще немає
         none: Товарів ще немає.
         requirements_hint: 'Залиште все непозначеним, щоб продавати окремо. Покупцеві
@@ -2180,6 +2181,7 @@ uk:
           other: років
         update_submit: Зберегти товар
         updated: Товар збережено.
+        'yes': Так
       promotions:
         activate: Увімкнути
         always_open: Завжди
@@ -6696,11 +6698,20 @@ uk:
         completed: завершено
         step: Крок %{current} з %{total}
       translated_field_hints:
+        beneficiary_label: Хто отримує користь (повинна бути заповнена хоча б одна
+          локаль)
         description: Короткий опис (повинна бути заповнена хоча б одна локаль)
         description_html: Опис у форматі з багатим текстом (підтримує форматування;
           має бути заповнена щонайменше одна локаль)
         name: Введіть ім'я (потрібно заповнити принаймні одну локаль)
+        participant_benefits: Що отримують учасники (повинна бути заповнена хоча б
+          одна локаль)
+        participant_summary: Короткий опис для учасників (повинна бути заповнена хоча
+          б одна локаль)
         slug: URL‑friendly identifier (unique across locales)
+        solidarity_description: Як це підтримує інших (повинна бути заповнена хоча
+          б одна локаль)
+        summary: Короткий підсумок (повинна бути заповнена хоча б одна локаль)
       unpublished: Неопублікований
     short_links:
       edit:

@@ -2213,6 +2213,7 @@ fr:
         listing_legend: Où il est proposé
         new_product: Nouveau produit
         new_title: Nouveau produit
+        'no': Non
         no_price: Pas encore de prix
         none: Aucun produit pour l'instant.
         requirements_hint: Laissez tout décoché pour le vendre seul. L'acheteur doit
@@ -2238,6 +2239,7 @@ fr:
           other: ans
         update_submit: Enregistrer le produit
         updated: Le produit a été enregistré.
+        'yes': Oui
       promotions:
         activate: Activer
         always_open: Toujours
@@ -6817,11 +6819,19 @@ fr:
         completed: terminée
         step: Étape %{current} sur %{total}
       translated_field_hints:
+        beneficiary_label: Qui en bénéficie (au moins une langue doit être remplie)
         description: Description courte (au moins une langue doit être remplie)
         description_html: Description enrichie (mise en forme possible); au moins
           une langue doit être remplie)
         name: Entrez un nom (au moins une langue doit être remplie)
+        participant_benefits: Ce que reçoivent les participants (au moins une langue
+          doit être remplie)
+        participant_summary: Résumé court pour les participants (au moins une langue
+          doit être remplie)
         slug: Identifiant URL-friendly (unique entre les langues)
+        solidarity_description: Comment cela soutient les autres (au moins une langue
+          doit être remplie)
+        summary: Résumé court (au moins une langue doit être remplie)
       unpublished: Non publié
     short_links:
       edit:
