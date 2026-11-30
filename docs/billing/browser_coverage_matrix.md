@@ -47,7 +47,7 @@ its own catalog, agreements, geography or tax by hand.
 | B12 | buyer | blocked from buying a plan already held | billing_duplicate_subscription_spec (BF3) | - | - |
 | B13 | buyer | see only methods available to buyers | billing_buyer_methods_spec (BF4) | - | - |
 | B14 | buyer | mixed order: recurring plan plus one-time product | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
-| B15 | steward | price entry offers only enabled currencies, defaulting to the primary | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| B15 | steward | price entry offers only enabled currencies, defaulting to the primary | billing_plan_setup_spec | - | - |
 | B16 | buyer | checkout sells the steward's primary price, not the oldest | billing_primary_price_spec | - | - |
 
 ## C. Buyer account
@@ -109,12 +109,12 @@ its own catalog, agreements, geography or tax by hand.
 | E3 | steward | edit a method's instructions; disable it | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | E4 | steward | seed catalog: plant demo plans, agreements, tax, geography | billing_seed_catalog_spec | W | - |
 | BF1 | steward | plant draft agreements without the content agreement; a failure shows a visible flash (extends E4, E10) | billing_seed_catalog_spec | - | - |
-| E5 | steward | create a free plan; create a paid plan | TODO plan_setup | - | - |
-| E6 | steward | edit a plan; list and unlist it | TODO plan_setup | - | - |
+| E5 | steward | create a free plan; create a paid plan | billing_plan_setup_spec | - | - |
+| E6 | steward | edit a plan; list and unlist it | billing_plan_setup_spec | - | - |
 | E7 | steward | add and edit a price; archive a price | billing_plan_price_entry_spec (edit only) | - | - |
-| E8 | steward | create a product (one-off, top-up, extra) | TODO product_setup | - | - |
-| E9 | steward | add, edit, remove a grant (storage, feature, role) | TODO product_setup | - | - |
-| E10 | steward | purchase terms: draft, edit, make active | TODO agreements | P | - |
+| E8 | steward | create a product (one-off, top-up, extra) | billing_product_setup_spec | - | - |
+| E9 | steward | add, edit, remove a grant (storage, feature, role) | billing_product_setup_spec | - | - |
+| E10 | steward | purchase terms: draft, edit, make active | billing_agreements_spec (opens the draft to edit, saving an edit is not driven) | P | - |
 | E11 | steward | plan or product sync with a processor | plan_form_lookups_spec | - | - |
 | E12 | steward | tax registrations: add, edit | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | E13 | steward | create a promotion; activate and deactivate | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |

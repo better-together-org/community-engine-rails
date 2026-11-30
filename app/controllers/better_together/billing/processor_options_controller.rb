@@ -25,7 +25,7 @@ module BetterTogether
 
       def index
         authorize BetterTogether::Billing::Plan, :lookup?
-        return head(:unprocessable_content) unless adapter && kind_allowed?
+        return head(:unprocessable_content) unless processor_known? && kind_allowed?
 
         render json: option_rows
       end
@@ -56,6 +56,9 @@ module BetterTogether
         @adapter ||= BetterTogether::Billing.processor_adapter(processor) if processor
       end
 
+      # A plan with no processor (paid by cash, cheque or e-transfer) still picks its currency and interval from core's own lists.
+      def processor_known? = adapter.present? || (params[:processor].blank? && core_kind?)
+
       def kind = params[:kind].to_s
 
       def kind_allowed?
@@ -63,7 +66,7 @@ module BetterTogether
       end
 
       def served_by_adapter?
-        adapter.supports?(:lookups) && adapter.lookup_kinds.map(&:to_s).include?(kind)
+        adapter.present? && adapter.supports?(:lookups) && adapter.lookup_kinds.map(&:to_s).include?(kind)
       end
 
       def core_kind? = %w[currencies intervals].include?(kind)
@@ -114,9 +117,17 @@ module BetterTogether
 
       # The fallback list when the processor has no lookup of its own for the kind.
       def core_rows
-        values = kind == 'currencies' ? (adapter.supported_currencies || Plan::SUPPORTED_CURRENCY_CODES) : (adapter.supported_intervals || Plan::BILLING_INTERVALS)
-        values.map { |value| LookupOption.new(value:, text: value) }
-              .select { |row| search.blank? || row.text.downcase.include?(search.downcase) }
+        core_values.map { |value| LookupOption.new(value:, text: value) }
+                   .select { |row| search.blank? || row.text.downcase.include?(search.downcase) }
+      end
+
+      # What the processor supports, or core's own lists when no processor is named (an offline plan).
+      def core_values
+        if kind == 'currencies'
+          adapter&.supported_currencies || Plan::SUPPORTED_CURRENCY_CODES
+        else
+          adapter&.supported_intervals || Plan::BILLING_INTERVALS
+        end
       end
 
       def cache_key
