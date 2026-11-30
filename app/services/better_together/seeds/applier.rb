@@ -53,8 +53,10 @@ module BetterTogether
           save(record, entry)
           attach(record, entry)
           @targets[entry.id] = record
+          # Read a fresh copy: reloading `record` discards its pending Active Storage uploads.
           @provenance[entry.id] = { 'id' => record.id, 'action' => item.action.to_s,
-                                    'snapshot' => Snapshot.read(record.reload, definition, Snapshot.keys_for(entry)) }
+                                    'snapshot' => Snapshot.read(definition.model.find(record.id), definition,
+                                                                Snapshot.keys_for(entry)) }
         end
       rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotSaved, ArgumentError, KeyError => e
         fail_record(entry.id, e)

@@ -67,6 +67,8 @@ RSpec.describe BetterTogether::TenantPlatformProvisioningService do
         expect(person.person_community_memberships.joins(:role)
           .where(better_together_roles: { identifier: 'community_governance_council' })
           .where(joinable: result.community)).to exist
+        expect(result.admin_user.platform).to eq(result.platform)
+        expect(person.platform).to eq(result.platform)
         expect(person.person_platform_memberships.where(joinable: result.platform).pluck(:status)).to all(eq('active'))
         expect(person.person_community_memberships.where(joinable: result.community).pluck(:status))
           .to all(eq('active'))
@@ -169,6 +171,18 @@ RSpec.describe BetterTogether::TenantPlatformProvisioningService do
       expect(person.person_community_memberships.joins(:role)
         .where(better_together_roles: { identifier: 'community_governance_council' })
         .where(joinable: platform.primary_community)).to exist
+    end
+
+    it 'creates the steward account on the new platform, not the platform serving the request' do
+      host = configure_host_platform
+      user = Current.set(platform: host) do
+        described_class.provision_steward_for_existing_platform!(
+          platform:, user: build_steward_user(email: steward_email)
+        )
+      end
+
+      expect(user.reload.platform).to eq(platform)
+      expect(user.person.platform).to eq(platform)
     end
 
     it 'sets the steward as the primary community creator when unset' do

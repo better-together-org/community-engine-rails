@@ -42,9 +42,13 @@ module BetterTogether
         attachment = record.public_send(file['attachment'])
         return if attachment.attached? && attachment.blob.byte_size == manifest_entry.size && attachment.blob.checksum == md5_of(path)
 
-        File.open(path, 'rb') do |io|
-          attachment.attach(io:, filename: file['filename'], content_type: file['content_type'], identify: false)
+        # Upload while the file is open: attaching an io to a saved record defers the upload to the
+        # outer commit, by which time this block has closed the stream.
+        blob = File.open(path, 'rb') do |io|
+          ActiveStorage::Blob.create_and_upload!(io:, filename: file['filename'], content_type: file['content_type'],
+                                                 identify: false)
         end
+        attachment.attach(blob)
       end
 
       def md5_of(path)

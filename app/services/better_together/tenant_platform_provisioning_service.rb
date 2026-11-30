@@ -51,6 +51,7 @@ module BetterTogether
     # idempotent role-assignment path #provision_admin! uses internally.
     def self.provision_steward_for_existing_platform!(platform:, user:)
       ActiveRecord::Base.transaction do
+        place_account_on_platform(user, platform)
         user.save!
         assign_platform_role!(platform, user.person)
         assign_community_role!(platform, user.person)
@@ -62,6 +63,14 @@ module BetterTogether
         end
       end
       user
+    end
+
+    # Accounts are per platform. Without this the user and person fall back to the platform serving
+    # the request (the operator's), and the steward cannot sign in on the new platform's own domain.
+    def self.place_account_on_platform(user, platform)
+      user.build_person unless user.person
+      user.platform = platform
+      user.person.platform = platform
     end
 
     def self.assign_platform_role!(platform, person)
@@ -176,11 +185,12 @@ module BetterTogether
     end
 
     def provision_admin!(platform) # rubocop:todo Metrics/AbcSize
-      user = ::BetterTogether::User.find_or_initialize_by(email: @admin[:email])
+      user = ::BetterTogether::User.find_or_initialize_by(email: @admin[:email], platform_id: platform.id)
       user.build_person unless user.person
 
       user.assign_attributes(@admin.except(:name))
       user.person.name = @admin[:name] if @admin[:name].present?
+      self.class.place_account_on_platform(user, platform)
       user.save!
 
       self.class.assign_platform_role!(platform, user.person)

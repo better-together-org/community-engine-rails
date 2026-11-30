@@ -302,6 +302,32 @@ RSpec.describe BetterTogether::Seeds::Plant do
     end
   end
 
+  context 'with files and blob transport' do
+    let(:pdf) { "%PDF-1.4 planted blob #{SecureRandom.hex(4)}" }
+    let(:sha) { write_blob(dir, pdf) }
+    let(:records) do
+      {
+        upload: [{ 'key' => 'doc', 'attributes' => { 'privacy' => 'private' },
+                   'files' => [{ 'attachment' => 'file', 'blob' => "blobs/#{sha}", 'filename' => 'a.pdf',
+                                 'content_type' => 'application/pdf', 'checksum' => sha }] }]
+      }
+    end
+    let(:other_options) { { extra_packet: { 'manifest' => 'MANIFEST.json' } } }
+
+    before do
+      sha
+      write_manifest(dir)
+    end
+
+    it 'stores the blob bytes in the storage service, not only the database row', :aggregate_failures do
+      expect(plant[:errors]).to be_blank
+
+      blob = BetterTogether::Upload.where(platform:).last.file.blob
+      expect(blob.service.exist?(blob.key)).to be(true)
+      expect(blob.download).to eq(pdf)
+    end
+  end
+
   context 'with an invalid packet' do
     it 'returns validation errors with file and pointer' do
       File.write(File.join(dir, 'records/navigation_item.yml'),
