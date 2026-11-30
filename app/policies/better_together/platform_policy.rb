@@ -9,7 +9,7 @@ module BetterTogether
     end
 
     def show?
-      public_or_member_scoped_community?(record) || can_manage_platform_settings?
+      public_or_member_scoped_community?(record) || can_manage_platform_settings? || host_operator?
     end
 
     # Gate for the record's attached media (ActiveStorageSecurity#enforce_download_policy!): the same
@@ -101,6 +101,17 @@ module BetterTogether
     end
 
     private
+
+    # Whoever runs the host platform provisions and fleet-manages every tenant (the same audience
+    # as Scope#resolve), so they can open the platform they just created even while it is private.
+    def host_operator?
+      return false unless user.present?
+
+      host_platform = ::BetterTogether::Platform.find_by(host: true)
+      return false unless host_platform && !record.host?
+
+      user.permitted_to?('manage_platform_settings', host_platform) || user.permitted_to?('manage_platform', host_platform)
+    end
 
     def can_manage_platform_settings?(target = record)
       user.permitted_to?('manage_platform_settings', target) || user.permitted_to?('manage_platform', target)
