@@ -46,8 +46,10 @@ RSpec.describe 'Hosted billing DOM contract', :skip_host_setup, type: :request d
 
     get better_together.billing_hosted_platforms_path(locale: :en)
 
-    expect(response.body).to include('billing-hosted-platforms-page', 'billing-hosted-platforms-table', "hosted_billing_platform_#{hosted.id}",
+    expect(response.body).to include('billing-hosted-platforms-page', 'billing-hosted-platforms-table', "hosted_row_platform_#{hosted.id}",
                                      "hosted_billing_platform_#{hosted.id}", "hosted_status_platform_#{hosted.id}",
                                      "hosted_suspend_platform_#{hosted.id}", "hosted_suspend_reason_platform_#{hosted.id}")
+    ids = Nokogiri::HTML(response.body).css('[id]').map { |node| node[:id] }.select { |id| id.include?(hosted.id) }
+    expect(ids.tally.select { |_id, count| count > 1 }).to be_empty
   end
 end

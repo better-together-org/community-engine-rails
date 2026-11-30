@@ -24,7 +24,7 @@
         </thead>
         <tbody>
           <% @platforms.each do |platform| %>
-            <tr id="<%= dom_id(platform, :hosted_billing) %>">
+            <tr id="<%= dom_id(platform, :hosted_row) %>">
               <th scope="row"><%= platform.name %></th>
               <% @agreements.each_key do |mode| %>
                 <td id="<%= dom_id(platform, "hosted_#{mode}") %>">

@@ -137,8 +137,8 @@ its own catalog, agreements, geography or tax by hand.
 | F3 | steward | move a subscriber to the current price | billing_subscribers_spec | W | docs_screenshots billing_subscribers_events_journeys (billing_journey_subscriber) |
 | F4 | steward | billing reports: create, download, delete | billing_reports_spec | W | docs_screenshots billing_tax_reports (billing_tax_reports_saved, billing_tax_reports_new) |
 | F5 | steward | revenue and tax-by-rate charts render | billing_reports_spec | W | docs_screenshots billing_tax_reports (billing_tax_reports_charts) |
-| F6 | steward | hosted billing: agree, enable | TODO hosted (area 7 follow-up: the spec exists as a draft; it needs the multi-host cleanup hook to remove a platform's roles and memberships) | - | - |
-| F7 | steward | hosting plan page; hosted platforms suspend and resume | TODO hosted (same follow-up; the host steward sometimes meets 'not authorized' on the first attempt) | - | - |
+| F6 | steward | hosted billing: agree, enable | billing_hosted_spec | - | - |
+| F7 | steward | hosting plan page; hosted platforms suspend and resume | billing_hosted_spec | - | - |
 | F8 | buyer, steward | household or seat memberships (Stage 4 item 1a) | TODO household_memberships (planned only, not built) | - | - |
 | F9 | buyer, steward | fixed-date terms, for example a season that ends on a set date (Stage 4 item 1a) | TODO fixed_date_terms (planned only, not built) | - | - |
 
