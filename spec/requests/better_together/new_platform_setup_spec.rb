@@ -113,6 +113,15 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       )
     end
 
+    it 'gives the draft community the chosen name so the site header shows it' do
+      post better_together.new_platform_setup_step_update_welcome_path(platform_id: draft.to_param, locale:),
+           params: { locale: locale.to_s }
+      post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
+           params: { platform: valid_identity_params }
+
+      expect(draft.reload.primary_community.name).to eq(valid_identity_params[:name])
+    end
+
     it 'skips the domain step without creating an extra domain and advances to steward_account' do
       post better_together.new_platform_setup_step_update_welcome_path(platform_id: draft.to_param, locale:),
            params: { locale: locale.to_s }
