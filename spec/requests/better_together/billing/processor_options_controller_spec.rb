@@ -69,6 +69,22 @@ RSpec.describe BetterTogether::Billing::ProcessorOptionsController do
       expect(rows.pluck('value')).to eq(['month'])
     end
 
+    it 'serves core\'s own currency and interval lists for a plan with no processor' do
+      BetterTogether::Platform.find_by(host: true).update!(billing_currency_settings: { 'enabled' => %w[CAD EUR], 'primary' => 'CAD' })
+
+      lookup(processor: '', kind: 'currencies')
+      expect(rows.pluck('value')).to match_array(%w[CAD EUR])
+
+      lookup(processor: '', kind: 'intervals')
+      expect(rows.pluck('value')).to include('month', 'year')
+    end
+
+    it 'still refuses a product lookup when no processor is named' do
+      lookup(processor: '', kind: 'products')
+
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+
     it 'refuses a kind the processor does not serve' do
       lookup(kind: 'customers')
 

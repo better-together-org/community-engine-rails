@@ -44,10 +44,10 @@ its own catalog, agreements, geography or tax by hand.
 | B9 | buyer | read and tick each agreement; box stays locked until read | checkout_agreement_modal_spec, checkout_agreement_ticks_spec, checkout_agreement_keyboard_spec, billing_buyer_journey_spec | W | - |
 | B10 | buyer | add extras at checkout and see the total change | billing_product_checkout_spec | - | - |
 | B11 | buyer | buy a product (one-off, top-up) | billing_product_checkout_spec | - | - |
-| B12 | buyer | blocked from buying a plan already held | TODO duplicate_subscription (BF3, blocked on #2412) | - | - |
-| B13 | buyer | see only methods available to buyers | TODO buyer_methods (BF4, blocked on #2413) | - | - |
+| B12 | buyer | blocked from buying a plan already held | billing_duplicate_subscription_spec (BF3) | - | - |
+| B13 | buyer | see only methods available to buyers | billing_buyer_methods_spec (BF4) | - | - |
 | B14 | buyer | mixed order: recurring plan plus one-time product | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |
-| B15 | steward | price entry offers only enabled currencies, defaulting to the primary | TODO platform_currencies (planned, blocked on the currencies PR) | - | - |
+| B15 | steward | price entry offers only enabled currencies, defaulting to the primary | billing_plan_setup_spec | - | - |
 | B16 | buyer | checkout sells the steward's primary price, not the oldest | billing_primary_price_spec | - | - |
 
 ## C. Buyer account
@@ -77,7 +77,7 @@ its own catalog, agreements, geography or tax by hand.
 | C21 | buyer | ask for a refund; withdraw the request | billing_buyer_refunds_spec, billing_buyer_account_spec | W | - |
 | C22 | buyer | read the refund policy in the modal before ticking | refund_policy_agreement_modal_spec | - | - |
 | C23 | buyer | see what was refunded on the order and billing page | billing_buyer_refunds_spec | W | - |
-| C24 | buyer | renewal reminder and receipt emails arrive | billing_documents_spec (receipt email only) | W | - (renewal reminder email not yet driven) |
+| C24 | buyer | renewal reminder and receipt emails arrive | billing_documents_spec (receipt email), billing_renewal_spec (renewal reminder email) | W | - |
 
 ## D. Steward: offline payments and orders
 
@@ -107,22 +107,22 @@ its own catalog, agreements, geography or tax by hand.
 | E1 | steward | readiness checklist; reach an open storefront; steward menu | billing_public_and_configured_spec, steward_navigation_spec | - | - |
 | E2 | steward | enable billing payment methods (cash, cheque, e-Transfer, store credit) | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | E3 | steward | edit a method's instructions; disable it | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
-| E4 | steward | seed catalog: plant demo plans, agreements, tax, geography | TODO seed_catalog | W | - |
-| BF1 | steward | plant draft agreements without the content agreement; a failure shows a visible flash (extends E4, E10) | TODO seed_catalog (blocked on #2408) | - | - |
-| E5 | steward | create a free plan; create a paid plan | TODO plan_setup | - | - |
-| E6 | steward | edit a plan; list and unlist it | TODO plan_setup | - | - |
+| E4 | steward | seed catalog: plant demo plans, agreements, tax, geography | billing_seed_catalog_spec | W | - |
+| BF1 | steward | plant draft agreements without the content agreement; a failure shows a visible flash (extends E4, E10) | billing_seed_catalog_spec | - | - |
+| E5 | steward | create a free plan; create a paid plan | billing_plan_setup_spec | - | - |
+| E6 | steward | edit a plan; list and unlist it | billing_plan_setup_spec | - | - |
 | E7 | steward | add and edit a price; archive a price | billing_plan_price_entry_spec (edit only) | - | - |
-| E8 | steward | create a product (one-off, top-up, extra) | TODO product_setup | - | - |
-| E9 | steward | add, edit, remove a grant (storage, feature, role) | TODO product_setup | - | - |
-| E10 | steward | purchase terms: draft, edit, make active | TODO agreements | P | - |
+| E8 | steward | create a product (one-off, top-up, extra) | billing_product_setup_spec | - | - |
+| E9 | steward | add, edit, remove a grant (storage, feature, role) | billing_product_setup_spec | - | - |
+| E10 | steward | purchase terms: draft, edit, make active | billing_agreements_spec (opens the draft to edit, saving an edit is not driven) | P | - |
 | E11 | steward | plan or product sync with a processor | plan_form_lookups_spec | - | - |
 | E12 | steward | tax registrations: add, edit | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | E13 | steward | create a promotion; activate and deactivate | billing_steward_setup_spec | W | docs_screenshots billing_steward_setup_journeys |
 | E14 | steward | store credit lookup and grant (platform currency) | credit_person_lookup_spec, billing_credit_purchases_spec | W | docs_screenshots billing_credit_journeys |
-| BF2 | steward | credit grant defaults to the platform currency and offers only enabled ones (extends E14, C17) | TODO credit_currency (blocked on #2410) | - | - |
+| BF2 | steward | credit grant defaults to the platform currency and offers only enabled ones (extends E14, C17) | billing_credit_currency_spec | - | - |
 | E17 | steward | enable currencies: multi-select of enabled currencies | billing_currencies_spec ('enables currencies, sets the default and shows them on the payment methods page') | - | - |
 | E18 | steward | choose the primary currency | billing_currencies_spec (same example) | - | - |
-| E19 | steward | removing a currency is refused while it is in use | TODO currency_in_use (area 8) | - | - |
+| E19 | steward | removing a currency is refused while it is in use | billing_currencies_spec ('refuses to drop a currency that still has prices on sale') | - | - |
 | E21 | steward | enable currencies, set the default, see them on the payment methods page | billing_currencies_spec | - | docs_screenshots billing_currencies |
 | E20 | steward | readiness checklist warns when tax rates exist but no registration does; the warning does not block Ready; its link opens Tax Registrations | billing_public_and_configured_spec ('warns about a missing tax registration, links to it, and still says Ready') | - | dom contract file billing_readiness_tax_registration; docs/screenshots/{desktop,mobile}/billing_readiness_tax_registration.png |
 | E15 | steward | allowances: view and edit | billing_lifecycle_spec | W | docs_screenshots billing_lifecycle_journeys |

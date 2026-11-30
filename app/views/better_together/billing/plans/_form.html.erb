@@ -186,7 +186,7 @@
               <div id="billing-plan-currency-select">
                 <%= form.select :currency,
                                 selected_currency.present? ? [[selected_currency, selected_currency]] : [],
-                                selected_currency.blank? ? { include_blank: true } : {},
+                                selected_currency.blank? ? { include_blank: true } : { selected: selected_currency },
                                 class: 'form-select',
                                 required: true,
                                 data: { controller: 'better_together--slim-select',

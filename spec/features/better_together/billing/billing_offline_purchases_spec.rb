@@ -101,7 +101,10 @@ RSpec.describe 'Billing offline purchases', :js, :no_auth, :skip_host_setup, ret
 
     it 'can be cancelled by the steward after the buyer said it was sent' do
       order = place_as_buyer('etransfer')
+      fill_in "billing-offline-claim-reference-#{offline_for(order).id}", with: 'REF-4472'
       click_button "billing-offline-claim-btn-#{offline_for(order).id}"
+      # Wait for the claim to land before the session is swapped, or the in-flight request races the sign-in.
+      expect(page).to have_css("#billing-offline-claimed-note-#{offline_for(order).id}", wait: 10)
       open_sale_as_steward(order)
       click_and_confirm('#billing-sale-cancel-btn')
       wait_for_status(order, 'cancelled')
