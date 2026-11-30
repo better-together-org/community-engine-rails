@@ -71,7 +71,10 @@ module BetterTogether
       def new_address_params = params.fetch(:billing_address, {}).permit(*Checkout::BillingAddressChoice::NEW_ATTRIBUTES)
 
       # The address as the next forms carry it: the buyer's choice, and the new address when that is what was chosen.
+      # Once a new address has been saved (an order refused after that), the saved one is carried, so a retry cannot save it twice.
       def carried_address_fields
+        return { billing_address_id: @address.id } if @address
+
         fields = { billing_address_id: params[:billing_address_id].presence, make_default_billing: params[:make_default_billing].presence }
         fields[:billing_address] = new_address_params.to_h if params[:billing_address_id] == 'new'
         fields.compact

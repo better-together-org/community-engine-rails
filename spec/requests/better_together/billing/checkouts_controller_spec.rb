@@ -255,6 +255,19 @@ RSpec.describe BetterTogether::Billing::CheckoutsController do
         expect(BetterTogether::Billing::Order.order(:created_at).last.billing_address_id).to eq(default.address_id)
       end
 
+      it 'carries the saved address, not "new", when the order is refused after the address was saved', :aggregate_failures do
+        new_address = { line1: '9 Elm', postal_code: 'A1B 2C3', country_id: buyer_address.country.id, state_id: buyer_address.state.id }
+
+        params = { price_id: cash_plan.id, payment_method: 'cash', billing_address_id: 'new', billing_address: new_address }
+
+        expect { post checkout_path, params: }.not_to change(BetterTogether::Billing::Order, :count)
+        carried = Nokogiri::HTML(response.body).at_css('#billing-checkout-order_form-address-id')&.[]('value')
+        saved = buyer.billing_default_addresses.billing.first&.address_id || BetterTogether::Address.find_by(line1: '9 Elm')&.id
+
+        expect(carried).to eq(saved)
+        expect(carried).not_to eq('new')
+      end
+
       it 'refuses, placing nothing, when an agreement is not ticked' do
         expect { post_checkout(accepted: []) }.not_to change(BetterTogether::Billing::Order, :count)
 
