@@ -80,10 +80,21 @@ RSpec.describe BetterTogether::Billing::OrdersController do
     it 'brings the buyer back to the order after the processor, saying whether it is paid yet' do
       post pay_path
 
-      get return_path(stripe_checkout_session_id: payment.reload.processor_session_reference)
+      get return_path(checkout_session: payment.reload.processor_session_reference)
 
       expect(response).to redirect_to_billing_screen(order_path)
       expect(flash[:notice]).to eq(I18n.t('better_together.billing.orders.return_paid'))
+    end
+
+    it 'reads the processor-neutral session parameter, and still the older names' do
+      post pay_path
+      reference = payment.reload.processor_session_reference
+
+      [{ checkout_session: reference }, { stripe_checkout_session_id: reference }, { session_id: reference }].each do |query|
+        get return_path(**query)
+
+        expect(flash[:notice]).to eq(I18n.t('better_together.billing.orders.return_paid'))
+      end
     end
 
     it 'says it is confirming when the processor does not yet say paid' do
