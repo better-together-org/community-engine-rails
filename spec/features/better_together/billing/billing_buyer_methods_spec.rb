@@ -19,6 +19,7 @@ RSpec.describe 'Billing buyer payment methods', :js, :no_auth, :skip_host_setup,
   it 'offers a buyer only the methods that are on and that they can pay with (B13)', :aggregate_failures do
     capybara_login_as_user
     visit(checkout_path(monthly_plan, nil))
+    choose_billing_address
 
     expect(page).to have_css('#billing-checkout-methods', wait: 10)
     %w[cash etransfer].each { |method| expect(page).to have_css("#billing-checkout-method-#{method}:not([disabled])") }
@@ -29,6 +30,7 @@ RSpec.describe 'Billing buyer payment methods', :js, :no_auth, :skip_host_setup,
   it 'lists the switched-off method to a steward with the reason (B13)', :aggregate_failures do
     sign_in_as(:steward)
     visit(checkout_path(monthly_plan, nil))
+    choose_billing_address
 
     expect(page).to have_css('#billing-checkout-method-cheque[disabled]', wait: 10)
     expect(page).to have_css('#billing-checkout-method-cheque-reason', text: I18n.t('better_together.billing.checkout.unavailable_not_enabled'))
