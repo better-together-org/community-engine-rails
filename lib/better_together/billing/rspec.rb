@@ -22,7 +22,7 @@ RSpec.shared_examples 'a conforming processor adapter' do # rubocop:disable Metr
   end
 
   it 'names only capabilities the contract knows' do
-    expect(contract::CAPABILITIES).to include(*adapter.capabilities)
+    expect(adapter.capabilities - contract::CAPABILITIES).to be_empty
   end
 
   it 'scopes every webhook event type to its own processor' do
@@ -65,7 +65,7 @@ RSpec.shared_examples 'a conforming processor adapter' do # rubocop:disable Metr
   end
 
   it 'declares its processor-backed fields as create_only or updatable' do
-    expect(contract::FIELD_RULES).to include(*adapter.field_rules(:plan).values)
+    expect(adapter.field_rules(:plan).values - contract::FIELD_RULES).to be_empty
   end
 end
 

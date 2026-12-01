@@ -20,6 +20,12 @@ RSpec.describe BetterTogether::Billing::FakeAdapter, '#processor_name' do # rubo
     it_behaves_like 'a conforming processor adapter'
   end
 
+  context 'with an adapter that advertises no capabilities yet' do
+    let(:adapter) { described_class.new(capabilities: []) }
+
+    it_behaves_like 'a conforming processor adapter'
+  end
+
   context 'when processing an event' do
     let(:context) { BetterTogether::Billing::ProcessorContext.new(platform: BetterTogether::Platform.new, processor: :fake) }
     let(:event) { Struct.new(:id, :payload).new('1', { 'outcome' => 'processed' }) }
