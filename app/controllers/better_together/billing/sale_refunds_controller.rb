@@ -25,9 +25,8 @@ module BetterTogether
         raise Refunds::Record::Refused, 'a refund needs its form token' if params[:token].to_s.strip.blank?
 
         # A vendor's payment is refunded at the vendor (pending until it confirms); the rest is recorded as handed back.
-        service = payment.remote? ? Refunds::Issue : Refunds::Record
-        service.call(payment:, amount_cents: amount_cents(payment), idempotency_key: "refund:#{@sale.id}:#{params[:token]}",
-                     reason:, recorded_by: current_user.person)
+        Refunds::Issue.call(payment:, amount_cents: amount_cents(payment), idempotency_key: "refund:#{@sale.id}:#{params[:token]}",
+                            reason:, recorded_by: current_user.person)
       end
 
       def set_sale

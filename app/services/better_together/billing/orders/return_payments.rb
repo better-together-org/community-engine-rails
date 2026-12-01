@@ -52,8 +52,8 @@ module BetterTogether
         end
 
         def give_back(payment)
-          Refunds::Record.call(payment:, amount_cents: payment.refundable_cents, idempotency_key: "return:#{payment.id}",
-                               reason: 'cancelled_order', recorded_by: actor, notify: false)
+          Refunds::Issue.call(payment:, amount_cents: payment.refundable_cents, idempotency_key: "return:#{payment.id}",
+                              reason: 'cancelled_order', recorded_by: actor, notify: false)
         end
       end
     end

@@ -75,11 +75,7 @@ module BetterTogether
         # Money Community Engine settles itself is recorded at once; a processor's is asked for (pending until it says so).
         def give_back(payment, part)
           key = "refund_request:#{request.id}:#{payment.id}"
-          if payment.remote?
-            Refunds::Issue.call(payment:, amount_cents: part, idempotency_key: key, reason: 'requested_by_buyer', recorded_by: decider)
-          else
-            Refunds::Record.call(payment:, amount_cents: part, idempotency_key: key, reason: 'requested_by_buyer', recorded_by: decider)
-          end
+          Refunds::Issue.call(payment:, amount_cents: part, idempotency_key: key, reason: 'requested_by_buyer', recorded_by: decider)
         end
 
         def payments

@@ -80,10 +80,10 @@ module BetterTogether
 
         # The refund is recorded once (a fixed key), whatever number of times this runs.
         def orphan!
-          Refunds::Record.call(payment:, amount_cents: payment.amount_cents, idempotency_key: "orphan:#{payment.id}", status: 'pending',
-                               reason: 'cancelled_order', notify: false)
+          Refunds::Issue.call(payment:, amount_cents: payment.amount_cents, idempotency_key: "orphan:#{payment.id}", status: 'pending',
+                              reason: 'cancelled_order', notify: false, record_only: true)
           Notifications.deliver('payment_orphaned', subject: payment, dedupe_key: "orphan:#{payment.id}")
-        rescue Refunds::Record::Refused
+        rescue Refunds::Record::Refused # Issue::Refused is one
           nil # already recorded in full
         end
       end
