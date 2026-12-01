@@ -22,8 +22,9 @@ module BetterTogether
 
         def self.call(...) = new(...).call
 
-        def initialize(order:, success_url:, cancel_url:, payment: nil)
+        def initialize(order:, success_url:, cancel_url:, payment: nil, attempt: nil)
           @order = order
+          @attempt = attempt&.to_i
           @chosen = payment
           @success_url = success_url
           @cancel_url = cancel_url
@@ -41,7 +42,7 @@ module BetterTogether
 
         private
 
-        attr_reader :order, :success_url, :cancel_url
+        attr_reader :order, :success_url, :cancel_url, :attempt
 
         # The payment the buyer still has to make: the one asked for, else the oldest one in flight through a processor.
         def payment
@@ -61,21 +62,35 @@ module BetterTogether
           https(adapter.payment_action_url(context:, order:))
         end
 
-        # Paying again after a session has lapsed or been abandoned: the earlier session is let go, and the new one is
-        # asked for under a key that names it, so the processor cannot answer with the same stale session again. Two clicks
-        # on the same earlier session share a key and so share the one new session.
+        # Each press of "Pay" names the attempt the buyer was shown (`attempt:`). The one the payment is on is a genuine try: the
+        # earlier session is let go and a new one is asked for under a key that names the new attempt. An older number is a double click
+        # or a retried request: the earlier session is left alone and the processor is asked again under the current attempt's key, so
+        # it answers with the same session. Requests for one payment are taken one at a time.
         def start_session
+          payment.with_lock do
+            stale_attempt? ? current_session : new_session
+          end
+        end
+
+        def stale_attempt? = attempt && attempt < payment.checkout_attempts
+
+        def new_session
           earlier = payment.processor_session_reference
           release(earlier) if earlier.present?
-          session = adapter.create_checkout_session(**session_arguments(earlier))
+          payment.update!(checkout_attempts: payment.checkout_attempts + 1)
+          current_session
+        end
+
+        def current_session
+          session = adapter.create_checkout_session(**session_arguments)
           payment.update!(processor_session_reference: session.reference)
           flag_session_tax(session)
           https(session.url)
         end
 
-        def session_arguments(earlier = nil)
-          key = ["checkout:#{payment.id}", earlier.presence].compact.join(':')
-          { context:, order:, payment:, success_url:, cancel_url:, idempotency_key: key, metadata:, **tax_input, **line_input }
+        def session_arguments
+          { context:, order:, payment:, success_url:, cancel_url:, idempotency_key: "checkout:#{payment.id}:#{payment.checkout_attempts}",
+            metadata:, **tax_input, **line_input }
         end
 
         # A new session is made only once the earlier one can no longer be paid: an adapter treats a session that is already

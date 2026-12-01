@@ -9,26 +9,35 @@ RSpec.describe 'Starting and returning from a processor checkout' do # rubocop:d
   let(:payment) { order.payments.first }
   let(:urls) { { success_url: 'https://app.test/ok', cancel_url: 'https://app.test/cancel' } }
 
-  def start = BetterTogether::Billing::Checkout::Start.call(order:, **urls)
+  def start(**) = BetterTogether::Billing::Checkout::Start.call(order:, **urls, **)
 
   describe BetterTogether::Billing::Checkout::Start do
     it 'asks the adapter for a session for the pending payment, with a key of its own and the ids it will carry back' do
       url = start
 
-      expect(url).to eq("https://fake.test/checkout/checkout:#{payment.id}")
+      expect(url).to eq("https://fake.test/checkout/checkout:#{payment.id}:1")
       call = adapter.calls.find { |entry| entry.first == :create_checkout_session }
-      expect(call.last).to include(idempotency_key: "checkout:#{payment.id}", order:, payment:,
+      expect(call.last).to include(idempotency_key: "checkout:#{payment.id}:1", order:, payment:,
                                    metadata: { bt_order_id: order.id, bt_payment_id: payment.id, bt_platform_id: host_platform.id })
     end
 
     it 'lets go of the earlier session and asks for a new one under a new key when the buyer pays again' do
       start
-      earlier = payment.reload.processor_session_reference
 
-      expect(start).to eq("https://fake.test/checkout/checkout:#{payment.id}:#{earlier}")
+      expect(start(attempt: 1)).to eq("https://fake.test/checkout/checkout:#{payment.id}:2")
 
       expect(adapter.calls.map(&:first)).to include(:release_payment)
-      expect(payment.reload.processor_session_reference).to eq("cs_checkout:#{payment.id}:#{earlier}")
+      expect(payment.reload).to have_attributes(processor_session_reference: "cs_checkout:#{payment.id}:2", checkout_attempts: 2)
+    end
+
+    it 'gives a double click the same session and lets nothing go' do
+      start(attempt: 0)
+      sessions = adapter.calls.count { |entry| entry.first == :create_checkout_session }
+
+      expect(start(attempt: 0)).to eq("https://fake.test/checkout/checkout:#{payment.id}:1")
+      expect(adapter.calls.map(&:first)).not_to include(:release_payment)
+      expect(payment.reload.checkout_attempts).to eq(1)
+      expect(adapter.calls.count { |entry| entry.first == :create_checkout_session }).to eq(sessions + 1)
     end
 
     it 'makes no new session while the earlier one may still be payable' do
@@ -37,7 +46,7 @@ RSpec.describe 'Starting and returning from a processor checkout' do # rubocop:d
       allow(adapter).to receive(:release_payment).and_raise(StandardError, 'timeout')
       sessions = adapter.calls.count { |entry| entry.first == :create_checkout_session }
 
-      expect { start }.to raise_error(described_class::Unavailable, /released/)
+      expect { start(attempt: 1) }.to raise_error(described_class::Unavailable, /released/)
       expect(adapter.calls.count { |entry| entry.first == :create_checkout_session }).to eq(sessions)
       expect(payment.reload.processor_session_reference).to eq(earlier)
     end
@@ -53,7 +62,7 @@ RSpec.describe 'Starting and returning from a processor checkout' do # rubocop:d
     it 'keeps the session on the payment, so the buyer\'s return can be checked against it' do
       start
 
-      expect(payment.reload.processor_session_reference).to eq("cs_checkout:#{payment.id}")
+      expect(payment.reload.processor_session_reference).to eq("cs_checkout:#{payment.id}:1")
     end
 
     it 'sends a payment that needs the buyer to act to the processor\'s page for that instead' do
