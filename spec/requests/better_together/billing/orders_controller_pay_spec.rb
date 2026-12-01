@@ -64,7 +64,7 @@ RSpec.describe BetterTogether::Billing::OrdersController do
     it 'redirects to the processor\'s checkout' do
       post pay_path
 
-      expect(response).to redirect_to_billing_screen("https://fake.test/checkout/checkout:#{payment.id}")
+      expect(response).to redirect_to_billing_screen("https://fake.test/checkout/checkout:#{payment.id}:1")
     end
 
     it 'goes back to the order, with a message, when there is nothing to pay or the processor gives no safe address' do

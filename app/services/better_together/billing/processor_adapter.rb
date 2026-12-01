@@ -20,7 +20,8 @@ module BetterTogether
       CAPABILITY_METHODS = {
         # A buyer pays an order through the processor. create_checkout_session returns a CheckoutSession and is given the tax
         # core worked out (`tax_cents` added, `included_tax_cents` inside the prices, `prices_include_tax`): charge it, never recompute;
-        # release_payment expires the session or cancels the intent when core lets the order go;
+        # release_payment expires the session or cancels the intent when core lets the order go (one already gone counts as released;
+        # any error means it may still be payable, and core then makes no new session);
         # reconcile_payment pulls the processor's state for a payment (never trust a payload alone);
         # payment_action_url is where a buyer completes a payment that needs them (a bank confirmation),
         # and receipt_url is the processor's hosted receipt: both return an https URL or nil.

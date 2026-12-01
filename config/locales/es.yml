@@ -1922,6 +1922,7 @@ es:
         refund_status_pending: Pendiente
         refund_status_recorded: Registrado por el vendedor
         refund_status_succeeded: Reembolsado
+        refund_status_voided: Cancelado por el procesador
         refunded_total: 'Reembolsado: %{amount}'
         refunds_caption: Dinero devuelto por el pedido %{number}
         refunds_heading: Reembolsos

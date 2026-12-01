@@ -22,8 +22,9 @@ module BetterTogether
 
         def self.call(...) = new(...).call
 
-        def initialize(order:, success_url:, cancel_url:, payment: nil)
+        def initialize(order:, success_url:, cancel_url:, payment: nil, attempt: nil)
           @order = order
+          @attempt = attempt&.to_i
           @chosen = payment
           @success_url = success_url
           @cancel_url = cancel_url
@@ -41,7 +42,7 @@ module BetterTogether
 
         private
 
-        attr_reader :order, :success_url, :cancel_url
+        attr_reader :order, :success_url, :cancel_url, :attempt
 
         # The payment the buyer still has to make: the one asked for, else the oldest one in flight through a processor.
         def payment
@@ -61,7 +62,26 @@ module BetterTogether
           https(adapter.payment_action_url(context:, order:))
         end
 
+        # Each press of "Pay" names the attempt the buyer was shown (`attempt:`). The one the payment is on is a genuine try: the
+        # earlier session is let go and a new one is asked for under a key that names the new attempt. An older number is a double click
+        # or a retried request: the earlier session is left alone and the processor is asked again under the current attempt's key, so
+        # it answers with the same session. Requests for one payment are taken one at a time.
         def start_session
+          payment.with_lock do
+            stale_attempt? ? current_session : new_session
+          end
+        end
+
+        def stale_attempt? = attempt && attempt < payment.checkout_attempts
+
+        def new_session
+          earlier = payment.processor_session_reference
+          release(earlier) if earlier.present?
+          payment.update!(checkout_attempts: payment.checkout_attempts + 1)
+          current_session
+        end
+
+        def current_session
           session = adapter.create_checkout_session(**session_arguments)
           payment.update!(processor_session_reference: session.reference)
           flag_session_tax(session)
@@ -69,8 +89,18 @@ module BetterTogether
         end
 
         def session_arguments
-          { context:, order:, payment:, success_url:, cancel_url:, idempotency_key: "checkout:#{payment.id}", metadata:, **tax_input,
-            **line_input }
+          { context:, order:, payment:, success_url:, cancel_url:, idempotency_key: "checkout:#{payment.id}:#{payment.checkout_attempts}",
+            metadata:, **tax_input, **line_input }
+        end
+
+        # A new session is made only once the earlier one can no longer be paid: an adapter treats a session that is already
+        # gone as released, so an error here means it may still be live and the buyer could pay twice. They try again instead.
+        def release(earlier)
+          adapter.release_payment(context:, payment:, idempotency_key: "release:#{payment.id}:#{earlier}")
+        rescue StandardError => e
+          Rails.logger.warn("[billing] could not release the earlier session for payment #{payment.id}: #{e.class}")
+          BetterTogether.report_error(e, context: { payment: payment.id })
+          raise Unavailable, 'the earlier payment session could not be released'
         end
 
         # The tax core worked out for the order, so the processor shows and charges that amount instead of its own.
