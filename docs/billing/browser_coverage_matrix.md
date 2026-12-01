@@ -173,7 +173,7 @@ Every resource in `config/routes/billing.rb` and the rows that drive it. `bin/ch
 | `credit`, `credit_accounts`, `credit_grants` | B4, C17, E14 |
 | `promotions`, `promotion_redemptions` | C18, E13 |
 | `events` | E16 |
-| `subscriptions` | C9 to C15 |
+| `subscriptions`, `portal` | C9 to C15 |
 | `subscribers` | F1 to F3 |
 | `billing_addresses`, `notification_preferences` | C19, C20 |
 | `hosted_billing`, `hosting_plan`, `hosted_platforms` | F6, F7 |
