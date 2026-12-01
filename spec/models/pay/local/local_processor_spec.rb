@@ -115,9 +115,9 @@ RSpec.describe 'The local Pay processor' do # rubocop:disable RSpec/DescribeClas
     let(:person) { create(:better_together_person) }
     let(:platform) { create(:better_together_platform) }
     let(:customer) { person.add_payment_processor(:local, platform:) }
-    let(:ends) { Time.zone.parse('2026-12-01 12:00') }
+    let(:ends) { 1.month.from_now.change(usec: 0) }
     let(:subscription) do
-      customer.subscribe(name: 'default', plan: 'hosted', current_period_start: Time.zone.parse('2026-11-01'), current_period_end: ends)
+      customer.subscribe(name: 'default', plan: 'hosted', current_period_start: 1.day.ago.change(usec: 0), current_period_end: ends)
     end
 
     it 'cancels where the paid period ends, not at the end of the month as Pay\'s fake processor does' do
@@ -149,7 +149,7 @@ RSpec.describe 'The local Pay processor' do # rubocop:disable RSpec/DescribeClas
 
     it 'is moved on to the next period when it is paid, and active again' do
       subscription.update!(status: 'past_due')
-      next_end = Time.zone.parse('2027-01-01 12:00')
+      next_end = ends + 1.month
 
       subscription.advance!(starts_at: ends, ends_at: next_end)
 
