@@ -1284,6 +1284,10 @@ fr:
           label_help: Texte du lien (facultatif, par défaut le nom du fichier)
           meta: "%{type}, %{size}"
           open_inline: Ouvrir dans le navigateur au lieu de télécharger
+          preview_image: Image d’aperçu (facultative)
+          preview_image_help: Affichée sur la carte à la place de l’icône du fichier.
+            Si elle est vide, la première page d’un PDF est utilisée lorsque le serveur
+            peut la produire.
           select_prompt: Sélectionner un fichier
         hero:
           editor:

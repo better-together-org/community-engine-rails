@@ -1277,6 +1277,10 @@ es:
           label_help: Texto del enlace (opcional, por defecto el nombre del archivo)
           meta: "%{type}, %{size}"
           open_inline: Abrir en el navegador en lugar de descargar
+          preview_image: Imagen de vista previa (opcional)
+          preview_image_help: Se muestra en la tarjeta en lugar del icono del archivo.
+            Si está vacía, se usa la primera página de un PDF cuando el servidor puede
+            generarla.
           select_prompt: Seleccionar un archivo
         hero:
           editor:

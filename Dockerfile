@@ -33,6 +33,7 @@ RUN apt-get update -qq \
     apt-transport-https \
     ca-certificates \
     libvips42 \
+    poppler-utils \
     curl
 
 # Set working directory
@@ -65,6 +66,7 @@ RUN apt-get update -qq \
     nodejs \
     libssl-dev \
     libvips42 \
+    poppler-utils \
     curl \
   && curl -sL https://sentry.io/get-cli/ | bash \
   && rm -rf /var/lib/apt/lists/*
