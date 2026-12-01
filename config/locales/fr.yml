@@ -1945,6 +1945,7 @@ fr:
         refund_status_pending: En attente
         refund_status_recorded: Enregistré par le vendeur
         refund_status_succeeded: Remboursé
+        refund_status_voided: Annulé par le prestataire
         refunded_total: 'Remboursé : %{amount}'
         refunds_caption: Argent remis pour la commande %{number}
         refunds_heading: Remboursements
