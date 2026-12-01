@@ -11,9 +11,10 @@
       </div>
       <% unless processor_payment.processing? %>
         <%= button_to t('better_together.billing.orders.pay_button'), pay_billing_order_path(order, locale: I18n.locale),
-                      method: :post, params: { payment_id: processor_payment.id }, class: 'btn btn-primary',
+                      method: :post, params: { payment_id: processor_payment.id, attempt: processor_payment.checkout_attempts }, class: 'btn btn-primary',
                       id: index.zero? ? 'billing-order-pay-btn' : dom_id(processor_payment, :pay_btn),
-                      form: { id: index.zero? ? 'billing-order-pay-form' : dom_id(processor_payment, :pay_form) } %>
+                      form: { id: index.zero? ? 'billing-order-pay-form' : dom_id(processor_payment, :pay_form),
+                              data: { turbo: false, controller: 'better-together--submit-once', action: 'submit->better-together--submit-once#submit' } } %>
       <% end %>
     </div>
   </div>

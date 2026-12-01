@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_30_171516) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_01_161952) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -385,7 +385,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_30_171516) do
     t.index ["id", "platform_id"], name: "idx_bt_billing_entitlements_id_platform", unique: true
     t.index ["order_id", "product_id"], name: "idx_bt_billing_entitlements_order_product", unique: true, where: "((order_id IS NOT NULL) AND (product_id IS NOT NULL))"
     t.index ["pay_subscription_id"], name: "idx_bt_billing_entitlements_subscription", unique: true, where: "(pay_subscription_id IS NOT NULL)"
-    t.index ["platform_id", "beneficiary_type", "beneficiary_id", "product_id"], name: "idx_bt_billing_entitlements_one_live", unique: true, where: "(((status)::text = ANY ((ARRAY['active'::character varying, 'grace'::character varying])::text[])) AND (pay_subscription_id IS NOT NULL))"
+    t.index ["platform_id", "beneficiary_type", "beneficiary_id", "product_id"], name: "idx_bt_billing_entitlements_one_live", unique: true, where: "(((status)::text = ANY (ARRAY[('active'::character varying)::text, ('grace'::character varying)::text])) AND (pay_subscription_id IS NOT NULL))"
     t.index ["platform_id"], name: "idx_bt_billing_entitlements_platform"
     t.index ["product_id"], name: "idx_bt_billing_entitlements_product"
     t.check_constraint "(pay_subscription_id IS NOT NULL) <> (order_id IS NOT NULL)", name: "chk_bt_billing_entitlements_one_source"
@@ -642,6 +642,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_30_171516) do
     t.uuid "pay_charge_id"
     t.datetime "paid_at"
     t.datetime "failed_at"
+    t.integer "checkout_attempts", default: 0, null: false
     t.index ["id", "platform_id"], name: "idx_bt_billing_payments_id_platform", unique: true
     t.index ["order_id"], name: "idx_bt_billing_payments_order"
     t.index ["pay_charge_id"], name: "idx_bt_billing_payments_pay_charge", unique: true, where: "(pay_charge_id IS NOT NULL)"
