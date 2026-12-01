@@ -271,7 +271,7 @@ attributes:
 
 ### Image
 - Purpose: single image with optional caption/alt/attribution.
-- Attributes: `media` (ActiveStorage), translated `alt_text`, `caption`, `attribution`; `media_settings.attribution_url`.
+- Attributes: `media` (ActiveStorage), translated `alt_text`, `caption`, `attribution`, `link_url` (http(s) address or site path; the picture renders inside a link when set); `media_settings.attribution_url`.
 - Validations: Content type (jpeg/png/gif/webp/svg) and size <100MB.
 
 ### Html

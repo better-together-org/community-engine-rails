@@ -20,13 +20,21 @@ module BetterTogether
       accepts_base64_image :media_data, attachment: :media, filename_field: :media_filename, default_name: 'image'
       validate :caption_required_for_api_images
 
-      translates :attribution, :alt_text, :caption, :attribution_url, type: :string
+      translates :attribution, :alt_text, :caption, :attribution_url, :link_url, type: :string
 
       validates :attribution_url,
                 format: {
                   with: %r{\A(http|https)://[a-zA-Z0-9\-.]+\.[a-z]{2,}(/\S*)?\z},
                   allow_blank: true,
                   message: 'must be a valid URL starting with "http" or "https"'
+                }
+
+      # Where the picture leads when clicked: a full http(s) address or a path on this site (`/en/about`).
+      validates :link_url,
+                format: {
+                  with: %r{\A(https?://[a-zA-Z0-9\-.]+\.[a-z]{2,}(/\S*)?|/(?!/)\S*)\z},
+                  allow_blank: true,
+                  message: 'must be an http(s) address or a path starting with /'
                 }
 
       validates :media,
@@ -40,7 +48,7 @@ module BetterTogether
       end
 
       def self.extra_permitted_attributes
-        super + %i[media]
+        super + %i[media link_url]
       end
 
       # Human label for pickers: caption, then alt text, then the file name.

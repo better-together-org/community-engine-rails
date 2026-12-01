@@ -1271,6 +1271,8 @@ es:
               scope_hint: Aquí solo están disponibles tus cargas de imagen revisadas.
               title: Elegir de la biblioteca
               view_uploads: Ver cargas y estados de revisión
+            link_url_help: 'A dónde lleva la imagen al hacer clic: una dirección web
+              (https://...) o una página de este sitio (/es/acerca).'
         file_download_block:
           description_help: Descripción breve (opcional)
           empty: Este archivo no está disponible.
