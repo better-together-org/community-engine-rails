@@ -60,6 +60,50 @@ RSpec.describe 'Fixed-date subscription terms' do # rubocop:disable RSpec/Descri
     end
   end
 
+  describe 'a payment confirmed after the season ended' do
+    before { [season, yearly] }
+
+    let(:placed_in_time) do
+      travel_to(Time.utc(2027, 8, 30, 12)) do
+        place_order(purpose: 'subscription', payment_method: 'cash', line_items: [{ purchasable: season }])
+      end
+    end
+
+    it 'grants no subscription and records what was paid for return' do
+      order = placed_in_time
+
+      travel_to(Time.utc(2027, 9, 2)) do
+        pay_manually(order)
+        follow_up
+        BetterTogether::Billing::Subscriptions::Start.call(order: order.reload)
+      end
+
+      expect(order.reload.subject).to be_nil
+      expect(BetterTogether::Billing::SubscriptionTerm.where(price: season)).to be_none
+      refunds = order.payments.flat_map(&:refunds)
+      expect(refunds.map(&:status)).to eq(['pending'])
+      expect(refunds.first.amount_cents).to eq(order.total_cents)
+    end
+
+    it 'still confirms, before the end, an order placed in time' do
+      order = placed_in_time
+
+      travel_to(Time.utc(2027, 8, 31, 20)) do
+        pay_manually(order)
+        follow_up
+      end
+
+      expect(order.reload.subject).to be_a(BetterTogether::Billing::SubscriptionTerm)
+    end
+
+    it 'refuses to take the place of an expired order for an ended season' do
+      travel_to(Time.utc(2027, 9, 2)) do
+        expect { season.reserve! }.to raise_error(BetterTogether::Billing::FixedDateTerms::TermEnded)
+      end
+      expect { yearly.reserve! }.not_to raise_error
+    end
+  end
+
   describe 'a term that repeats every year' do
     let(:term) { buy(yearly, at: Time.utc(2027, 3, 3, 15)).subject }
 

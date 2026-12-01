@@ -59,6 +59,10 @@ module BetterTogether
         now >= end_instant(price.term_ends_on) || days_left(local_date(now), price.term_ends_on) < price.min_days_left
       end
 
+      # A one-time season whose date has passed. Unlike `sale_closed?` it does not close early for too few days left: a buyer who
+      # ordered in time may still be confirmed while any of the term remains.
+      def ended?(now: Time.current) = !repeats? && now >= end_instant(price.term_ends_on)
+
       # What the first term costs a buyer paying at `now`, in cents.
       def first_term_amount_cents(now: Time.current)
         full = price.amount_cents.to_i

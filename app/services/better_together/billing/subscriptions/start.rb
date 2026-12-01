@@ -58,6 +58,7 @@ module BetterTogether
         def call
           return order.subject if order.subject.is_a?(SubscriptionTerm)
           return unless self.class.startable?(order)
+          return refuse_ended_term if price.term_ended?(now: anchor)
 
           Order.transaction { start }
         end
@@ -65,6 +66,21 @@ module BetterTogether
         private
 
         attr_reader :order
+
+        # The term ended before the money was confirmed: nothing is granted, and what was paid is recorded for return and the operators
+        # are told, as for money that arrives for a cancelled order. Safe to repeat: one refund and one notice per payment.
+        def refuse_ended_term
+          order.payments.select(&:succeeded?).each { |payment| return_late_payment(payment) }
+          nil
+        end
+
+        def return_late_payment(payment)
+          Refunds::Record.call(payment:, amount_cents: payment.amount_cents, idempotency_key: "ended-term:#{payment.id}", status: 'pending',
+                               reason: 'other', notify: false)
+          Notifications.deliver('payment_orphaned', subject: payment, dedupe_key: "ended-term:#{payment.id}")
+        rescue Refunds::Record::Refused
+          nil # already recorded in full
+        end
 
         def start
           term = build_term(build_subscription)

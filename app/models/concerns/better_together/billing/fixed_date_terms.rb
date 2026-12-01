@@ -12,6 +12,9 @@ module BetterTogether
     module FixedDateTerms
       extend ActiveSupport::Concern
 
+      # Raised when an order is taken (again) for a season that has already ended.
+      class TermEnded < StandardError; end
+
       TERM_END_KINDS = %w[length fixed_date].freeze
       SHORT_FIRST_TERMS = %w[prorated full next_term].freeze
       TERM_COLUMNS = %w[term_end_kind term_ends_on term_starts_on term_repeats short_first_term min_days_left].freeze
@@ -33,6 +36,16 @@ module BetterTogether
 
       # A one-time season is for sale until its date, with enough days left. Everything else is as for any price.
       def sale_closed?(now: Time.current) = fixed_date? && term_end.sale_closed?(now:)
+
+      # A one-time season past its date: nothing is sold or confirmed for it.
+      def term_ended?(now: Time.current) = one_time_season? && term_end.ended?(now:)
+
+      # Taking a place for an ended season (an expired order paid late takes its place again) is refused.
+      def reserve!(quantity: 1)
+        raise TermEnded, 'that term has ended' if term_ended?
+
+        super
+      end
 
       # What the first term costs a buyer paying at `now`: the price, or a share of it for a date-based term joined part way through.
       def first_term_amount_cents(now: Time.current) = fixed_date? ? term_end.first_term_amount_cents(now:) : amount_cents
