@@ -8,13 +8,15 @@ module BetterTogether
     # record is found again (natural key), what a packet may write, and what it points at.
     # Built through the Registry DSL, frozen once registered.
     class TypeDefinition
-      HOOKS = %i[before_resolve transform before_save after_plant].freeze
-      Reference = Data.define(:name, :types, :optional)
+      HOOKS = %i[before_resolve transform before_save after_plant export_scope].freeze
+      Reference = Data.define(:name, :types, :optional, :many) do
+        def initialize(name:, types:, optional:, many: false) = super
+      end
       Attachment = Data.define(:name, :many)
 
       attr_reader :name, :model_name, :natural_key_columns, :natural_key_via_attribute, :within, :by_refs, :platform_column,
                   :writable_attributes, :translated_attributes, :references, :attachments,
-                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed
+                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile
 
       def initialize(name)
         @name = name.to_sym
@@ -52,6 +54,34 @@ module BetterTogether
 
       def writable?(attribute)
         (writable_attributes + translated_attributes).include?(attribute.to_sym)
+      end
+
+      # What a record of the given subclass may carry: the type's own declarations plus whatever the
+      # `sti_profile` derives from that subclass (its translated fields, attachments and references).
+      # An unknown or missing subclass gets the base declarations only.
+      def writable_attributes_for(type)
+        writable_attributes + profile_for(type).fetch(:attributes, [])
+      end
+
+      def translated_attributes_for(type)
+        (translated_attributes + profile_for(type).fetch(:translated, [])).uniq
+      end
+
+      def attachments_for(type)
+        profile_for(type).fetch(:attachments, []).to_h { |name| [name.to_sym, Attachment.new(name.to_sym, false)] }.merge(attachments)
+      end
+
+      def references_for(type)
+        profile_for(type).fetch(:references, {}).to_h do |slot, spec|
+          [slot.to_sym, Reference.new(name: slot.to_sym, types: Array(spec[:to]).map(&:to_sym), optional: spec.fetch(:optional, true),
+                                      many: spec.fetch(:many, false))]
+        end.merge(references)
+      end
+
+      def profile_for(type)
+        return {} unless sti_profile && type.present? && sti_allowed&.call&.include?(type.to_s)
+
+        sti_profile.call(type.to_s.constantize)
       end
 
       def hook(name)
@@ -139,8 +169,8 @@ module BetterTogether
           @definition.translated_attributes.concat(names)
         end
 
-        def reference(name, to:, optional: false)
-          @definition.references[name.to_sym] = Reference.new(name.to_sym, Array(to).map(&:to_sym), optional)
+        def reference(name, to:, optional: false, many: false)
+          @definition.references[name.to_sym] = Reference.new(name: name.to_sym, types: Array(to).map(&:to_sym), optional:, many:)
         end
 
         def attachment(name, many: false)
@@ -156,9 +186,10 @@ module BetterTogether
         end
 
         # Single-table-inheritance column a record may choose its subclass through.
-        def sti(column, allowed:)
+        def sti(column, allowed:, profile: nil)
           @definition.instance_variable_set(:@sti_column, column)
           @definition.instance_variable_set(:@sti_allowed, allowed)
+          @definition.instance_variable_set(:@sti_profile, profile)
         end
 
         TypeDefinition::HOOKS.each do |hook_name|

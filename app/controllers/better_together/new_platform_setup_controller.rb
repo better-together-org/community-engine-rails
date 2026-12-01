@@ -8,6 +8,8 @@ module BetterTogether
   # since this supersedes that bare CRUD form as the primary "add a platform"
   # surface for internally-hosted tenant platforms.
   class NewPlatformSetupController < ApplicationController
+    PLACEHOLDER_PREFIX = 'New Platform '
+
     skip_before_action :check_platform_setup
     skip_before_action :check_platform_privacy
     after_action :verify_authorized
@@ -45,7 +47,7 @@ module BetterTogether
     def build_draft_platform
       suffix = SecureRandom.hex(6)
       ::BetterTogether::HostedPlatform.new(
-        name: "New Platform #{suffix}",
+        name: "#{PLACEHOLDER_PREFIX}#{suffix}",
         host_url: "https://draft-#{suffix}.pending.invalid",
         # Rails' timezone select (ApplicationHelper#iana_time_zone_select /
         # COMMON_TIMEZONES) uses the IANA identifier "Etc/UTC", not the bare

@@ -1268,7 +1268,8 @@ es:
               empty: Aún no hay cargas de imagen revisadas disponibles en tu biblioteca.
               empty_hint: Sube primero una imagen o cambia a la persona que la subió.
               open: Elegir de la biblioteca
-              scope_hint: Aquí solo están disponibles tus cargas de imagen revisadas.
+              scope_hint: Tus imágenes cargadas y revisadas, y las imágenes públicas
+                ya usadas en esta plataforma.
               title: Elegir de la biblioteca
               view_uploads: Ver cargas y estados de revisión
         file_download_block:
@@ -3039,6 +3040,9 @@ es:
       new_message: Nuevo mensaje
     new_platform_setup_steps:
       already_completed: Esta plataforma ya ha sido configurada.
+      confirm_seed_import:
+        flash:
+          import_started: Importación iniciada.
       create_domain:
         flash:
           please_address_errors: Por favor, corrija los errores a continuación.
@@ -5495,6 +5499,40 @@ es:
               none: Todavía no se ha creado ninguna cuenta de responsable.
               summary: "%{name} (%{email})"
               title: Cuenta de responsable
+        seed_import:
+          buttons:
+            continue: Continuar
+            import: Importar este paquete
+            refresh: Actualizar
+            upload: Subir y previsualizar
+          counts: "%{created} creados, %{unchanged} ya presentes, %{skipped} sin tocar
+            por haber sido editados."
+          fields:
+            packet:
+              help: Un paquete de semillas .tar.gz, por ejemplo una exportación completa
+                de otro anfitrión. No se escribe nada hasta que confirmes la vista
+                previa.
+              label: Paquete de semillas
+          hero:
+            subtitle: Empieza esta plataforma desde un paquete de semillas en lugar
+              de desde cero.
+            title: Importar un paquete de semillas (opcional)
+          intro: Este paso es opcional. Puedes subir un paquete ahora, revisar lo
+            que crearía y luego importarlo, u omitirlo y añadir contenido más tarde.
+          plan:
+            created: Registros por crear
+            heading: Vista previa
+            packet: Paquete %{packet}, modo %{mode}
+            skipped_edited: Sin tocar (editados aquí)
+            unchanged: Ya presentes
+            updated: Registros por actualizar
+          progress:
+            step_name: Importar semillas
+          status:
+            completed: Importación terminada.
+            failed: La importación no se completó. No se escribió nada.
+            queued: Importación en cola.
+            running: Importando. Esto puede tardar unos minutos.
         steward_account:
           buttons:
             submit: Crear cuenta de responsable
@@ -6606,6 +6644,21 @@ es:
     actions:
       host_dashboard: Panel de Control del Anfitrión
     confirm_delete: Confirmar eliminación
+    seed_export:
+      description: 'Descarga todo lo que posee esta plataforma como un paquete de
+        semillas: contenido, archivos, navegación, redirecciones, roles, y sus personas
+        y membresías. Las credenciales de acceso nunca se incluyen. Puedes importar
+        el paquete al aprovisionar una plataforma en otro anfitrión.'
+      download: Descargar paquete
+      refresh: Actualizar
+      start: Preparar exportación
+      started: Exportación iniciada. Esto puede tardar unos minutos.
+      status:
+        completed: Exportación lista (%{time}).
+        failed: La exportación no se completó.
+        queued: Preparando la exportación.
+        running: Escribiendo la exportación.
+      title: Exportar esta plataforma
     show:
       about:
         access: 'Acceso:'

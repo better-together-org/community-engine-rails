@@ -27,8 +27,12 @@ module BetterTogether
       def proposed(scratch, definition, entry)
         RecordWriter.assign_fields(scratch, definition, entry)
         values = read(scratch, definition, keys_for(entry).grep_v(/\Aref:/))
-        entry.refs.each { |slot, ref| values["ref:#{slot}"] = "#{ref['type']}:#{Registry.fetch(ref['type']).stored_key(ref['key'])}" }
+        entry.refs.each { |slot, ref| values["ref:#{slot}"] = ref.is_a?(Array) ? ref.map { |item| proposed_ref(item) } : proposed_ref(ref) }
         values
+      end
+
+      def proposed_ref(ref)
+        "#{ref['type']}:#{Registry.fetch(ref['type']).stored_key(ref['key'])}"
       end
 
       # True when `current` holds everything `proposed` says. A hash-valued store (css_settings) is filled in
@@ -62,7 +66,13 @@ module BetterTogether
         target = record.public_send(slot)
         return nil unless target
 
-        ref = definition.references.fetch(slot.to_sym)
+        ref = definition.references_for(record.class.name).fetch(slot.to_sym)
+        return Array(target).map { |item| key_of(ref, item) } if ref.many
+
+        key_of(ref, target)
+      end
+
+      def key_of(ref, target)
         type = ref.types.find { |t| target.is_a?(Registry.fetch(t).model) }
         column = type && Registry.fetch(type).natural_key_columns.first
         type ? "#{type}:#{target.public_send(column)}" : "#{target.class.name}:#{target.id}"

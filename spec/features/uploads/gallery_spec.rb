@@ -172,7 +172,7 @@ RSpec.describe 'uploads gallery', :js do # rubocop:disable Metrics/BlockLength
     click_button 'Choose from library'
 
     expect(page).to have_css('.modal.show', wait: 10)
-    expect(page).to have_text('Only your reviewed image uploads are available here.')
+    expect(page).to have_text('Your reviewed image uploads and the public images already used on this platform.')
     expect(page).to have_css('.modal.show img', count: 1)
     expect(page).to have_no_text('Hidden Image')
     expect(held_upload.file_content_security_downloadable?).to be(false)

@@ -1274,8 +1274,8 @@ fr:
               empty_hint: Téléversez d'abord une image, ou utilisez la personne qui
                 l'a téléversée.
               open: Choisir depuis la bibliothèque
-              scope_hint: Seuls vos téléversements d'images révisés sont disponibles
-                ici.
+              scope_hint: Vos images téléversées et révisées, et les images publiques
+                déjà utilisées sur cette plateforme.
               title: Choisir depuis la bibliothèque
               view_uploads: Voir les téléversements et leurs statuts de révision
         file_download_block:
@@ -3060,6 +3060,9 @@ fr:
       new_message: Nouveau message
     new_platform_setup_steps:
       already_completed: Cette plateforme a déjà été configurée.
+      confirm_seed_import:
+        flash:
+          import_started: Importation lancée.
       create_domain:
         flash:
           please_address_errors: Veuillez corriger les erreurs ci-dessous.
@@ -5546,6 +5549,40 @@ fr:
               none: Aucun compte de responsable n'a encore été créé.
               summary: "%{name} (%{email})"
               title: Compte du responsable
+        seed_import:
+          buttons:
+            continue: Continuer
+            import: Importer ce paquet
+            refresh: Actualiser
+            upload: Téléverser et prévisualiser
+          counts: "%{created} créés, %{unchanged} déjà présents, %{skipped} laissés
+            intacts car modifiés."
+          fields:
+            packet:
+              help: Un paquet de semences .tar.gz, par exemple une exportation complète
+                depuis un autre hôte. Rien n’est écrit avant que vous confirmiez l’aperçu.
+              label: Paquet de semences
+          hero:
+            subtitle: Démarrez cette plateforme à partir d’un paquet de semences plutôt
+              que de zéro.
+            title: Importer un paquet de semences (facultatif)
+          intro: Cette étape est facultative. Vous pouvez téléverser un paquet maintenant,
+            vérifier ce qu’il créerait, puis l’importer, ou l’ignorer et ajouter du
+            contenu plus tard.
+          plan:
+            created: Enregistrements à créer
+            heading: Aperçu
+            packet: Paquet %{packet}, mode %{mode}
+            skipped_edited: Laissés intacts (modifiés ici)
+            unchanged: Déjà présents
+            updated: Enregistrements à mettre à jour
+          progress:
+            step_name: Import de semences
+          status:
+            completed: Importation terminée.
+            failed: L’importation n’a pas abouti. Rien n’a été écrit.
+            queued: Importation en file d’attente.
+            running: Importation en cours. Cela peut prendre quelques minutes.
         steward_account:
           buttons:
             submit: Créer le compte du responsable
@@ -6655,6 +6692,22 @@ fr:
     actions:
       host_dashboard: Tableau de Bord Hôte
     confirm_delete: Confirmer la suppression
+    seed_export:
+      description: 'Téléchargez tout ce que possède cette plateforme sous forme de
+        paquet de semences : contenu, fichiers, navigation, redirections, rôles, ainsi
+        que ses personnes et adhésions. Les identifiants de connexion ne sont jamais
+        inclus. Vous pouvez importer le paquet lors de la mise en place d’une plateforme
+        sur un autre hôte.'
+      download: Télécharger le paquet
+      refresh: Actualiser
+      start: Préparer l’exportation
+      started: Exportation lancée. Cela peut prendre quelques minutes.
+      status:
+        completed: Exportation prête (%{time}).
+        failed: L’exportation n’a pas abouti.
+        queued: Préparation de l’exportation.
+        running: Écriture de l’exportation.
+      title: Exporter cette plateforme
     show:
       about:
         access: 'Accès :'

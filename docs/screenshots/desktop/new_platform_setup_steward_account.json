@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_steward_account",
   "device": "desktop",
-  "url": "/en/w/new_platform_setup/new-platform-3b1c38193c93/steward_account",
+  "url": "/en/w/new_platform_setup/new-platform-88a957dc7319/steward_account",
   "title": "Create the Steward Account | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 394.5,
-        "y": 430.59375,
+        "y": 451.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 468.59375,
+        "bottom": 489.59375,
         "center_x": 712.5,
-        "center_y": 449.59375
+        "center_y": 470.59375
       },
       "avoid": {
         "x": 394.5,
-        "y": 430.59375,
+        "y": 451.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 468.59375,
+        "bottom": 489.59375,
         "center_x": 712.5,
-        "center_y": 449.59375
+        "center_y": 470.59375
       },
       "placement": {
         "side": "below",
         "x": 522.5,
-        "y": 488.59,
+        "y": 509.59,
         "width": 380,
         "height": 132,
-        "score": 988.40625
+        "score": 967.40625
       }
     },
     {
@@ -52,28 +52,28 @@
       ],
       "target": {
         "x": 394.5,
-        "y": 540.59375,
+        "y": 561.59375,
         "width": 591.0,
         "height": 38.0,
         "right": 985.5,
-        "bottom": 578.59375,
+        "bottom": 599.59375,
         "center_x": 690.0,
-        "center_y": 559.59375
+        "center_y": 580.59375
       },
       "avoid": {
         "x": 394.5,
-        "y": 540.59375,
+        "y": 561.59375,
         "width": 591.0,
         "height": 38.0,
         "right": 985.5,
-        "bottom": 578.59375,
+        "bottom": 599.59375,
         "center_x": 690.0,
-        "center_y": 559.59375
+        "center_y": 580.59375
       },
       "placement": {
         "side": "right",
         "x": 1005.5,
-        "y": 480.59,
+        "y": 501.59,
         "width": 380,
         "height": 158,
         "score": 454.5
@@ -87,31 +87,31 @@
       ],
       "target": {
         "x": 394.5,
-        "y": 845.59375,
+        "y": 866.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 883.59375,
+        "bottom": 904.59375,
         "center_x": 712.5,
-        "center_y": 864.59375
+        "center_y": 885.59375
       },
       "avoid": {
         "x": 394.5,
-        "y": 845.59375,
+        "y": 866.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 883.59375,
+        "bottom": 904.59375,
         "center_x": 712.5,
-        "center_y": 864.59375
+        "center_y": 885.59375
       },
       "placement": {
         "side": "above",
         "x": 522.5,
-        "y": 693.59,
+        "y": 714.59,
         "width": 380,
         "height": 132,
-        "score": 845.59375
+        "score": 866.59375
       }
     }
   ]
