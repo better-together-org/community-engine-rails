@@ -156,11 +156,15 @@ module BetterTogether
         # Ticked earlier but no longer offered: the buyer is told rather than left with a quietly changed order.
         @dropped_add_ons = chosen - @add_ons.map(&:id)
         @purchasables = [@plan, *@add_ons]
+        @first_term_cents = first_term_cents
         @order_cents = order_cents
         @free_order = @purchasables.all?(&:free?)
       end
 
-      def order_cents = (@plan.amount_cents * @quantity) + @add_ons.sum(&:amount_cents)
+      def order_cents = (first_term_cents * @quantity) + @add_ons.sum(&:amount_cents)
+
+      # What the first term costs: a share of the price for a term that ends on a date and is joined part way through.
+      def first_term_cents = @plan.is_a?(BetterTogether::Billing::Price) ? @plan.first_term_amount_cents : @plan.amount_cents
 
       # Only extras this buyer may buy with the item being bought, at the newest price of each product, in its currency.
       def offered_add_ons

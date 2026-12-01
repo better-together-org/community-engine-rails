@@ -62,7 +62,7 @@ module BetterTogether
           @signer = signer || buyer
           @payment_method = payment_method
           @purpose = purpose.to_s
-          @line_items = Array(line_items).map { |line_item| bought_through_its_price(line_item) }
+          @line_items = Array(line_items).map { |line_item| first_term_priced(bought_through_its_price(line_item), renewal) }
           @seller = seller
           @on_behalf_of = on_behalf_of
           @subject = subject
@@ -98,6 +98,22 @@ module BetterTogether
 
           price = purchasable.current_price or raise Refused, 'that is not for sale'
           line_item.merge(purchasable: price)
+        end
+
+        # A date-based term joined part way through is sold at a share of the price (or the full price, as the steward chose). The
+        # amount is worked out here on the server, whatever the screen showed: one sent in that differs is refused. A renewal is at
+        # the full price its subscriber was sold at and is left alone.
+        def first_term_priced(line_item, renewal)
+          price = line_item.fetch(:purchasable)
+          return line_item if renewal || !price.is_a?(Price) || !price.fixed_date?
+
+          amount = price.first_term_amount_cents
+          if line_item[:unit_amount_cents] && line_item[:unit_amount_cents] != amount
+            raise Refused,
+                  'that amount is not what the term costs today'
+          end
+
+          line_item.merge(unit_amount_cents: amount)
         end
 
         attr_reader :platform, :buyer, :signer, :payment_method, :purpose, :line_items, :seller, :on_behalf_of, :subject,

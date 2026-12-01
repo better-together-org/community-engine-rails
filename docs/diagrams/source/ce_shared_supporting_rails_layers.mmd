@@ -568,7 +568,7 @@ classDiagram
       <<Model>>
       table: better_together_billing_prices
       translates: label
-      concerns: Billing::MajorAmount, Billing::PlatformBound, Billing::Pricing, Billing::Purchasable +1
+      concerns: Billing::FixedDateTerms, Billing::MajorAmount, Billing::PlatformBound, Billing::Pricing +2
       weak refs: owner: string_translations
     }
     class BetterTogether__Billing__Product["Billing::Product"] {

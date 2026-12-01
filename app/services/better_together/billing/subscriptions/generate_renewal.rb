@@ -86,7 +86,13 @@ module BetterTogether
         end
 
         def place(period)
-          Orders::Place.call(**invoice_attributes, expires_at: [period.ends_at + plan.grace_days.days, now + 1.day].max)
+          Orders::Place.call(**invoice_attributes, expires_at: [invoice_hold_end(period), now + 1.day].max)
+        end
+
+        # Length-based: held through the new period and its grace, so paying very late starts the subscription again. A date-based
+        # term's invoice can only buy the term it renews, so it is held until that term's grace ends, when it is cancelled.
+        def invoice_hold_end(period)
+          term.price.fixed_date? ? period.starts_at + plan.grace_days.days : period.ends_at + plan.grace_days.days
         end
 
         def invoice_attributes

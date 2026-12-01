@@ -21,13 +21,30 @@ module BetterTogether
       # a subscription was started again after lapsing; see Subscriptions::OrderPaid).
       def starts_at(anchor:, price:, sequence:, time_zone: 'UTC', anchor_sequence: 0)
         raise ArgumentError, 'a price that does not renew has no periods' unless price.recurring?
+        return fixed_starts_at(anchor:, price:, sequence:, time_zone:, anchor_sequence:) if price.fixed_date?
 
         anchor.in_time_zone(time_zone).advance(months: months(price) * (sequence - anchor_sequence)).utc
       end
 
       # When period `sequence` ends, which is when the next begins.
       def ends_at(anchor:, price:, sequence:, time_zone: 'UTC', anchor_sequence: 0)
+        return fixed_ends_at(anchor:, price:, sequence:, time_zone:, anchor_sequence:) if price.fixed_date?
+
         starts_at(anchor:, price:, sequence: sequence + 1, time_zone:, anchor_sequence:)
+      end
+
+      # A fixed-date term's first period begins at the anchor; each later one begins where the one before ended.
+      def fixed_starts_at(anchor:, price:, sequence:, time_zone:, anchor_sequence:)
+        raise ArgumentError, 'no period before the anchor' if sequence < anchor_sequence
+
+        sequence == anchor_sequence ? anchor.utc : fixed_ends_at(anchor:, price:, sequence: sequence - 1, time_zone:, anchor_sequence:)
+      end
+
+      # The nth end after the anchor on the price's date, in the platform's time zone (see TermEnd).
+      def fixed_ends_at(anchor:, price:, sequence:, time_zone:, anchor_sequence:)
+        raise ArgumentError, 'no period before the anchor' if sequence < anchor_sequence
+
+        TermEnd.new(price, time_zone:).end_at(anchor:, index: sequence - anchor_sequence)
       end
     end
   end

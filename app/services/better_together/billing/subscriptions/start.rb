@@ -58,6 +58,7 @@ module BetterTogether
         def call
           return order.subject if order.subject.is_a?(SubscriptionTerm)
           return unless self.class.startable?(order)
+          return refuse_ended_term if price.term_ended?(now: anchor)
 
           Order.transaction { start }
         end
@@ -65,6 +66,21 @@ module BetterTogether
         private
 
         attr_reader :order
+
+        # The term ended before the money was confirmed: nothing is granted, and what was paid is recorded for return and the operators
+        # are told, as for money that arrives for a cancelled order. Safe to repeat: one refund and one notice per payment.
+        def refuse_ended_term
+          order.payments.select(&:succeeded?).each { |payment| return_late_payment(payment) }
+          nil
+        end
+
+        def return_late_payment(payment)
+          Refunds::Record.call(payment:, amount_cents: payment.amount_cents, idempotency_key: "ended-term:#{payment.id}", status: 'pending',
+                               reason: 'other', notify: false)
+          Notifications.deliver('payment_orphaned', subject: payment, dedupe_key: "ended-term:#{payment.id}")
+        rescue Refunds::Record::Refused
+          nil # already recorded in full
+        end
 
         def start
           term = build_term(build_subscription)
@@ -108,13 +124,20 @@ module BetterTogether
 
         def build_subscription
           customer.subscribe(name: plan.identifier, plan: plan.identifier, current_period_start: anchor, current_period_end: first_period_end,
-                             metadata: { bt_order_id: order.id, bt_plan_id: plan.id })
+                             metadata: { bt_order_id: order.id, bt_plan_id: plan.id }, **season_end)
         end
+
+        # A one-time season never renews: it ends on its date, the state a payer's "cancel at period end" leaves, so no renewal is
+        # made and no grace applies.
+        def season_end = price.one_time_season? ? { ends_at: first_period_end } : {}
+
+        # Renewals charge the full price; only the first order may carry a share of it (a term joined part way through).
+        def term_unit_amount_cents = price.fixed_date? ? price.amount_cents : self.class.plan_line(order).unit_amount_cents
 
         def build_term(subscription)
           order.platform.billing_subscription_terms.create!(
             pay_subscription: subscription, plan:, price:, beneficiary: order.on_behalf_of, payment_method: renewal_method,
-            unit_amount_cents: self.class.plan_line(order).unit_amount_cents, currency: order.currency, anchor_at: anchor
+            unit_amount_cents: term_unit_amount_cents, currency: order.currency, anchor_at: anchor
           )
         end
       end

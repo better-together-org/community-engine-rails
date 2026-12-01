@@ -34,6 +34,17 @@ A renewal invoice is an ordinary `Billing::Order` (its number is the invoice num
 
 Every period is counted from the **anchor**, never from the period before (`Billing::Periods`). A subscription that began January 31 renews February 28 (29 in a leap year), then March 31, not the 28th from then on. The sums are done in the platform's time zone, so a 9 a.m. renewal stays 9 a.m. across a daylight saving change; times are stored in UTC.
 
+## Terms that end on a date
+
+A recurring price on a plan paid by methods Community Engine settles itself can end on a calendar date instead of after a length (`term_end_kind = fixed_date`). It is switched on per platform by the `billing_fixed_date_terms` feature gate. The date means the end of that day in the platform's time zone, stored in UTC as the start of the next day. A February 29 date ends on February 28 in other years.
+
+- **One-time season** (`term_repeats` off): runs to its date and stops. Pay's `ends_at` is set at the start, so nothing renews and there is no grace. It is not for sale after its date or with fewer than `min_days_left` days left.
+- **Repeating** (`term_repeats` on): ends on the same month and day every year (the date must fall within a year of today). Renewal invoices are always at the full price, held until the renewed term's grace ends. Unpaid at the date it is `past_due` for the grace days, then it lapses and the open invoice is cancelled instead of restarting the term.
+- **First term.** `Orders::Place` works the amount out on the server: a share of the price by calendar days left (today and the end date both count), rounded half up to the cent, at least one day's share and at most the price. `short_first_term` of `full` charges the whole price; `next_term` (repeating only) starts a buyer with too few days left on the following term. The term records the full price, so renewals never carry a prorated amount. A client amount that differs is refused.
+- **Plan change.** No move now on a fixed-date term. From the next period, only between repeating prices with the same month and day.
+
+Diagram: [billing_fixed_date_term_flow](../diagrams/source/billing_fixed_date_term_flow.mmd).
+
 ## The flow (only for methods Community Engine settles itself)
 
 1. **Start.** The first order of a recurring plan is paid (the seller confirms the cash, credit is spent). `Orders::Settle` enqueues `SubscriptionOrderPaidJob` after the payment commits, so a failure there is retried and can never undo a recorded payment. `Subscriptions::Start` makes the Pay customer and subscription, the terms, and period 0 (paid by that order). The anchor is when the money **really** arrived (a cheque's `received_on` counts).

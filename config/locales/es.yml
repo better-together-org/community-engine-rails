@@ -1276,6 +1276,39 @@ es:
           processed: Hecho
           replayed: Reintentado
         table_caption: Eventos de pago y su estado
+      fixed_terms:
+        badge_season: Temporada
+        badge_yearly: Fecha anual
+        closed: 'Ya no está a la venta: quedan menos de %{days} días'
+        day_format: "%-d de %B"
+        ended_on: Terminó el %{date}
+        ends_on: Termina el %{date}
+        field_ends: Termina
+        field_renews: Se renueva
+        first_term_full: 'Primer periodo: %{amount}'
+        first_term_share: 'Desde hoy: %{amount} (una parte de %{full})'
+        form:
+          ends_on: Fecha de fin
+          hint: Un periodo puede durar un tiempo determinado o terminar en una fecha
+            del calendario, como el final de una temporada.
+          kind_date: En una fecha
+          kind_length: Después de un tiempo
+          leap_note: Un periodo que termina el 29 de febrero termina el 28 de febrero
+            en los demás años.
+          legend: Cuándo termina el periodo
+          min_days_left: Dejar de vender cuando queden menos días
+          repeats: Repetir cada año en la misma fecha
+          short_first_term: Quien se une a mitad de periodo paga
+          short_full: El precio completo
+          short_next: Nada ahora; empieza con el siguiente periodo
+          short_prorated: Una parte del precio, según los días restantes
+          starts_on: Fecha de inicio
+          starts_on_hint: Hace falta para repartir el precio por días a quien se une
+            tarde.
+          term_end_kind: El periodo termina
+        renews_every: Se renueva cada año el %{day}
+        stops_on: Se detiene el %{date}
+        zone_note: Las fechas están en la zona horaria de la plataforma (%{zone}).
       grants:
         add: Añadir
         add_confirm: "¿Añadir esto al plan?"
@@ -1655,6 +1688,10 @@ es:
             body: Tu renovación de %{plan} por %{amount} sigue sin pagarse. Tu periodo
               actual termina el %{date}.
             title: 'Recordatorio: la renovación %{number} no está pagada'
+        season_ending:
+          buyer:
+            body: Tu %{plan} termina el %{date} y no se renovará.
+            title: Tu %{plan} termina pronto
         settings_changed:
           body: Alguien cambió cómo pagan los compradores (%{method}). Si no lo esperaba,
             compruébelo ahora.
@@ -2514,6 +2551,11 @@ es:
         plan_change_refused:
           different_schedule: Ese plan se factura con otro calendario u otra moneda,
             por lo que no puede pasar a él desde aquí.
+          different_term_end: Ese plan termina en otra fecha, así que no puede pasar
+            a él desde aquí.
+          fixed_date_term: Una suscripción que termina en una fecha fija no puede
+            cambiar de plan ahora. Cambie desde el próximo período, o cancele y compre
+            de nuevo.
           not_available: Ese plan no está disponible.
           not_running: Esta suscripción no puede cambiar de plan ahora.
           over_limit: Está usando más de lo que permite ese plan. Libere espacio primero
@@ -7740,6 +7782,7 @@ es:
       already_confirmed: ya ha sido confirmado, por favor intenta iniciar sesión
       already_on_the_plan: ya está en el plan; edítelo en su lugar
       already_pending: Ya hay una solicitud de reembolso en espera para este pedido.
+      before_end: debe ser anterior a la fecha de fin
       blank: no puede estar en blanco
       cannot_be_the_host: no puede ser la plataforma anfitriona
       confirmation: no coincide con %{attribute}
@@ -7747,6 +7790,10 @@ es:
         solicita una nueva
       country_not_supported: no está disponible en %{country}
       currency_mismatch: debe coincidir con la moneda de su pedido
+      date_fields_need_date_term: las fechas solo se aplican a un precio cuyo plazo
+        termina en una fecha
+      date_term_needs_local_plan: un plazo con fecha solo es para un plan pagado con
+        métodos liquidados aquí, y no para un plan de alojamiento
       denied_for_trusted_domain: no puede otorgarse por un dominio de correo
       empty: no puede estar vacío
       equal_to: debe ser igual a %{count}
@@ -7773,7 +7820,11 @@ es:
       lookup_failed: no se pudo verificar con el procesador de pagos
       model_invalid: 'La validación falló: %{errors}'
       must_be_a_primary_plan: debe ser un plan que no sea un complemento
+      must_be_in_future: debe ser un día que no haya pasado
       must_be_on_sale: debe estar a la venta
+      needed_to_share_by_days: es necesaria para repartir el precio por días; añádala
+        o cobre el precio completo
+      next_term_needs_repeat: solo funciona con un plazo que se repite cada año
       no_payment_method: necesita un procesador en línea o al menos otra forma de
         pago
       not_a_community_role: debe ser un rol de comunidad
@@ -7785,6 +7836,7 @@ es:
         un procesador"
       not_configured: no está configurado para esta plataforma
       not_enabled: no es una moneda habilitada en esta plataforma
+      not_for_repeating: no se usa en un plazo que se repite cada año
       not_for_until_used: solo se aplica a un plazo fijo
       not_found: no se ha encontrado
       not_found_at_processor: no se encontró en el procesador de pagos
@@ -7828,6 +7880,7 @@ es:
       weak_password: no es lo suficientemente fuerte. Considera agregar un número,
         símbolos o más letras para hacerla más fuerte. Evita usar la palabra 'contraseña',
         tu fecha de nacimiento o otras contraseñas comunes fáciles de adivinar.
+      within_a_year: debe ser la próxima fecha de fin, dentro de un año
       wrong_length:
         one: no tiene la longitud correcta (%{count} carácter exactos)
         other: no tiene la longitud correcta (%{count} caracteres exactos)

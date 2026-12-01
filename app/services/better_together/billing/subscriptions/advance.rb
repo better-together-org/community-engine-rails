@@ -65,8 +65,20 @@ module BetterTogether
           Notifications.deliver('renewal_overdue', subject: latest_period || term, dedupe_key: key)
         end
 
+        # A late payment of a date-based term's invoice would buy a short term at the wrong price, so at the lapse the invoice is
+        # cancelled and the person buys again. Length-based plans keep paying late to start again (see Renew).
+        def release_fixed_date_invoice
+          return unless term.price.fixed_date? && latest_period&.unsettled?
+
+          order = latest_period.order
+          Orders::Cancel.call(order) if order&.open?
+        rescue Orders::Cancel::Refused
+          nil # money is already against it; a person deals with that
+        end
+
         def lapse
           subscription.update!(status: :unpaid, ends_at: term.grace_ends_at)
+          release_fixed_date_invoice
           latest_period&.update!(status: 'lapsed') if latest_period&.unsettled?
           Notifications.deliver('subscription_canceled', subject: term, dedupe_key: "lapsed:#{term.id}:#{term.grace_ends_at.to_i}")
         end

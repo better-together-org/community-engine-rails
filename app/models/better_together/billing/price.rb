@@ -10,6 +10,7 @@ module BetterTogether
       include Purchasable
       include MajorAmount
       include Pricing
+      include FixedDateTerms
       include Translatable
 
       self.table_name = 'better_together_billing_prices'
@@ -48,6 +49,9 @@ module BetterTogether
         [:amount, :currency, :label, *I18n.available_locales.map { |locale| :"label_#{locale}" }]
       end
 
+      # The date-based term fields, offered only where the billing_fixed_date_terms gate is on (see PricesController).
+      def self.fixed_date_attributes = %i[term_end_kind term_ends_on term_starts_on term_repeats short_first_term min_days_left]
+
       scope :active, -> { where(active: true, archived_at: nil) }
       # Prices of what the platform itself sells (a seller belongs to the product).
       scope :sold_by_platform, -> { where(product_id: Product.sold_by_platform.select(:id)) }
@@ -84,7 +88,7 @@ module BetterTogether
       end
 
       def purchasable_tax_category = product.tax_category
-      def purchasable? = active? && !archived? && product.active?
+      def purchasable? = active? && !archived? && product.active? && !sale_closed?
 
       # What the order engine asks. A recurring price starts a subscription and is read as a plan order, and what it includes is given
       # through that subscription, never as a one-off entitlement of the order. A one-time price on a standard product is given
@@ -124,7 +128,8 @@ module BetterTogether
       end
 
       def terms_unchanged
-        return unless amount_cents_changed? || currency_changed? || kind_changed? || interval_changed? || interval_count_changed?
+        return unless amount_cents_changed? || currency_changed? || kind_changed? || interval_changed? || interval_count_changed? ||
+                      changed.intersect?(FixedDateTerms::TERM_COLUMNS)
 
         errors.add(:base, :price_is_immutable)
       end
