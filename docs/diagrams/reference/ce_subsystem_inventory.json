@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T01:22:30Z",
+  "generated_at": "2026-12-01T18:33:08Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -28063,7 +28063,7 @@
             "PresenceValidator: event_type, event_id",
             "UniquenessValidator: event_id (scope=:processor)",
             "InclusionValidator: processing_status (in=[\"pending\", \"processed\", \"failed\", \"ignored\", \"alerted\", \"dead_lettered\", \"replayed\"])",
-            "InclusionValidator: outcome_kind (allow_nil=true, in=[\"payment_succeeded\", \"payment_failed\", \"payment_action_required\", \"refund_issued\", \"dispute_opened\", \"dispute_resolved\", \"subscription_renewing\", \"subscription_canceled\", \"trial_ending\", \"trial_ended\", \"subscription_started\", \"subscription_changed\", \"subscription_past_due\", \"payment_processing\", \"refund_failed\", \"payment_claimed\", \"payment_confirmed\", \"payment_rejected\", \"payment_expired\", \"cheque_received\", \"cheque_cleared\", \"cheque_bounced\", \"refund_recorded\", \"settings_changed\"])"
+            "InclusionValidator: outcome_kind (allow_nil=true, in=[\"payment_succeeded\", \"payment_failed\", \"payment_action_required\", \"refund_issued\", \"dispute_opened\", \"dispute_resolved\", \"subscription_renewing\", \"subscription_canceled\", \"trial_ending\", \"trial_ended\", \"subscription_started\", \"subscription_changed\", \"subscription_past_due\", \"payment_processing\", \"refund_failed\", \"refund_voided\", \"payment_claimed\", \"payment_confirmed\", \"payment_rejected\", \"payment_expired\", \"cheque_received\", \"cheque_cleared\", \"cheque_bounced\", \"refund_recorded\", \"settings_changed\"])"
           ],
           "belongs_to": [
             {
@@ -29273,7 +29273,7 @@
           "validations": [
             "PresenceValidator: platform (message=:required)",
             "PresenceValidator: payment (message=:required)",
-            "InclusionValidator: status (in=[\"pending\", \"succeeded\", \"failed\", \"recorded\"])",
+            "InclusionValidator: status (in=[\"pending\", \"succeeded\", \"failed\", \"voided\", \"recorded\"])",
             "InclusionValidator: reason (allow_blank=true, in=[\"requested_by_buyer\", \"duplicate\", \"cancelled_event\", \"cancelled_order\", \"bounced\", \"dispute_lost\", \"fraudulent\", \"error\", \"other\"])",
             "NumericalityValidator: amount_cents (only_integer=true, greater_than=0)",
             "NumericalityValidator: tax_cents (only_integer=true, greater_than_or_equal_to=0)",
@@ -40986,6 +40986,25 @@
           ]
         },
         {
+          "name": "BetterTogether::Billing::PortalsController",
+          "label": "Billing::PortalsController",
+          "source_path": "app/controllers/better_together/billing/portals_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [
+            "BetterTogether::Billing::Portal"
+          ],
+          "concerns": [
+            "BetterTogether::Billing::OwnerScoped",
+            "BetterTogether::Billing::TabFrameLayout",
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::Billing::PricesController",
           "label": "Billing::PricesController",
           "source_path": "app/controllers/better_together/billing/prices_controller.rb",
@@ -42395,6 +42414,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
@@ -42524,6 +42544,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
@@ -42602,6 +42623,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
@@ -42847,6 +42869,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
@@ -42942,6 +42965,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
@@ -43037,6 +43061,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
@@ -43155,6 +43180,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
@@ -43673,6 +43699,7 @@
             "Billing::RefundRequestsController",
             "Billing::ProductsController",
             "Billing::PricesController",
+            "Billing::PortalsController",
             "Billing::PeopleController",
             "Billing::OrderReceiptsController",
             "Billing::OrderPaymentsController",
