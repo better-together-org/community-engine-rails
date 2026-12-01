@@ -148,6 +148,7 @@ its own catalog, agreements, geography or tax by hand.
 | F9f | buyer | a yearly term shows its renewal day and keeps cancel | billing_fixed_date_renewal_spec | - | - |
 | F9g | steward | the subscribers list and detail show season or yearly date | billing_fixed_date_renewal_spec | - | docs_screenshots billing_fixed_date_journeys (billing_fixed_date_subscriber) |
 | F9h | buyer | engine: prorated and full first term, time zone, renewal, grace, lapse, same-date plan change | fixed_date_terms_spec, term_end_spec | - | - |
+| F9i | buyer | a late purchase on a repeating price rolls into the next full term, or declines to; the steward picks full once or a share plus full | fixed_date_terms_spec, term_end_spec, fixed_date_screens_spec | - | docs_screenshots billing_fixed_date_journeys (billing_fixed_date_rollover) |
 
 ## G. Cross-cutting (each applies to every screen above)
 

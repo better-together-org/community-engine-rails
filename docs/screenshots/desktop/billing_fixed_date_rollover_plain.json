@@ -1,0 +1,11 @@
+{
+  "name": "billing_fixed_date_rollover_plain",
+  "device": "desktop",
+  "url": "/en/billing/checkout/new?price_id=66f06a65-e772-4949-bbf4-58ab529c5fc6",
+  "title": "Get Garden membership - Calendar year | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_rollover_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb"
+}

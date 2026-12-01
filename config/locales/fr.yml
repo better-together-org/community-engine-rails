@@ -1309,17 +1309,30 @@ fr:
           leap_note: Une période qui se termine le 29 février se termine le 28 février
             les autres années.
           legend: Fin de la période
+          min_days_hint: Avec un report, les personnes qui ont ce nombre de jours
+            ou moins restants se voient aussi offrir la période suivante.
           min_days_left: Arrêter la vente quand il reste moins de jours
           repeats: Répéter chaque année à la même date
           short_first_term: Qui s’inscrit en cours de période paie
           short_full: Le prix complet
           short_next: Rien maintenant ; commence à la période suivante
           short_prorated: Une part du prix, selon les jours restants
+          short_rollover_full: Le prix complet une seule fois ; ils reçoivent le reste
+            de cette période et toute la suivante
+          short_rollover_prorated: Une part pour le reste de cette période, plus le
+            prix complet de la suivante
           starts_on: Date de début
           starts_on_hint: Nécessaire pour répartir le prix au jour près pour qui arrive
             en retard.
           term_end_kind: La période se termine
         renews_every: Se renouvelle chaque année le %{day}
+        rollover:
+          legend: Pour combien de temps voulez-vous adhérer ?
+          option_rolled: 'Jusqu’au %{date} : %{amount}'
+          option_short: 'Jusqu’au %{date} : %{amount} (cette période seulement)'
+          update: Mettre à jour le total
+        rollover_note: Avec %{days} jours ou moins restants, l’adhésion couvre aussi
+          la période complète suivante, jusqu’au %{date}.
         stops_on: S’arrête le %{date}
         zone_note: Les dates suivent le fuseau horaire de la plateforme (%{zone}).
       grants:

@@ -31,6 +31,15 @@ RSpec.describe 'Fixed-date subscription terms' do # rubocop:disable RSpec/Descri
     end
   end
 
+  def buy_rolled(rolled, at: Time.utc(2027, 7, 2, 15))
+    travel_to(at) do
+      order = place_order(purpose: 'subscription', payment_method: 'cash', line_items: [{ purchasable: rolling, rolled_over: rolled }])
+      pay_manually(order)
+      follow_up
+      order.reload
+    end
+  end
+
   describe 'a one-time season' do
     let(:order) { buy(season, at: Time.utc(2027, 7, 2, 15)) }
     let(:term) { order.subject }
@@ -160,5 +169,39 @@ RSpec.describe 'Fixed-date subscription terms' do # rubocop:disable RSpec/Descri
 
     expect(term.pay_subscription).to have_attributes(ends_at: nil, current_period_end: Time.utc(2027, 2, 28, 15))
     expect(term.periods.sole.order.total_cents).to eq(3000)
+  end
+
+  describe 'a late purchase rolled into the next full term' do
+    let!(:rolling) do
+      make_price(term_ends_on: Date.new(2027, 8, 31), term_repeats: true, amount_cents: 36_500, short_first_term: 'rollover_full',
+                 min_days_left: 92)
+    end
+
+    it 'charges the full price once and runs one subscription to the end of the next term' do
+      order = buy_rolled(true)
+      term = order.subject
+
+      expect(order.total_cents).to eq(36_500)
+      expect(order.line_items.first).to be_rolled_over
+      expect(term).to be_rolled_over
+      expect(term.pay_subscription.current_period_end).to eq(Time.utc(2028, 9, 1))
+      expect(term.period_end(1)).to eq(Time.utc(2029, 9, 1))
+    end
+
+    it 'gives the short prorated term to a buyer who declines' do
+      order = buy_rolled(false)
+
+      expect(order.total_cents).to eq(6100)
+      expect(order.subject).not_to be_rolled_over
+      expect(order.subject.pay_subscription.current_period_end).to eq(Time.utc(2027, 9, 1))
+    end
+
+    it 'does not roll an early buyer, and refuses an amount that ignores the choice' do
+      expect(buy_rolled(true, at: Time.utc(2027, 3, 3)).subject).not_to be_rolled_over
+      travel_to(Time.utc(2027, 7, 2, 15)) do
+        expect { place_order(purpose: 'subscription', payment_method: 'cash', line_items: [{ purchasable: rolling, unit_amount_cents: 6100 }]) }
+          .to raise_error(BetterTogether::Billing::Orders::Place::Refused, /not what the term costs/)
+      end
+    end
   end
 end

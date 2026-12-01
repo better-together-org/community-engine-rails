@@ -98,6 +98,7 @@ module BetterTogether
       def checkout_page_params(address: false, step: nil)
         params_hash = { item_param => @plan.id, add_on_ids: @add_ons.map(&:id).presence, step: }
         params_hash[:quantity] = @quantity if @plan.is_a?(BetterTogether::Billing::Price)
+        params_hash[:rollover] = '0' if @rollover_offered && !@rolled
         params_hash.merge!(carried_address_fields) if address
         params_hash.compact
       end
@@ -128,6 +129,14 @@ module BetterTogether
         return render_not_found unless purchasable_by_buyer?
 
         @quantity = @plan.recurring? ? 1 : params[:quantity].to_i.clamp(1, MAX_QUANTITY)
+        set_rollover
+      end
+
+      # A repeating date-based price bought late in its term may offer to run on through the next full term. The buyer takes it unless
+      # the page sent `rollover=0`.
+      def set_rollover
+        @rollover_offered = @plan.is_a?(BetterTogether::Billing::Price) && @plan.rollover_offered?
+        @rolled = @rollover_offered && params[:rollover] != '0'
       end
 
       def find_item
@@ -164,7 +173,9 @@ module BetterTogether
       def order_cents = (first_term_cents * @quantity) + @add_ons.sum(&:amount_cents)
 
       # What the first term costs: a share of the price for a term that ends on a date and is joined part way through.
-      def first_term_cents = @plan.is_a?(BetterTogether::Billing::Price) ? @plan.first_term_amount_cents : @plan.amount_cents
+      def first_term_cents
+        @plan.is_a?(BetterTogether::Billing::Price) ? @plan.first_term_amount_cents(rolled: @rolled.present?) : @plan.amount_cents
+      end
 
       # Only extras this buyer may buy with the item being bought, at the newest price of each product, in its currency.
       def offered_add_ons
@@ -278,7 +289,7 @@ module BetterTogether
         @gate.accept!(method: 'checkout', context: { request: })
         order = Orders::Place.call(platform: billing_owner, buyer: current_user.person, purpose: @purpose,
                                    line_items: @purchasables.each_with_index.map do |purchasable, index|
-                                     { purchasable:, quantity: index.zero? ? @quantity : 1 }
+                                     { purchasable:, quantity: index.zero? ? @quantity : 1, rolled_over: index.zero? && @rolled.present? }
                                    end,
                                    renewal_payment_method: @renew_with, billing_address: @address, **how_to_pay)
         redirect_after_place(order)

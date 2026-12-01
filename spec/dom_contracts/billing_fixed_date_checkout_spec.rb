@@ -43,4 +43,16 @@ RSpec.describe 'Billing fixed-date checkout DOM contract', type: :request do # r
     get "/#{locale}/billing/subscribers/#{term.id}"
     expect_ids('subscriber-term-renews')
   end
+
+  it 'exposes the roll-over choice and the catalog note when a late purchase can roll' do
+    rolling = create(:better_together_billing_price, product: plan, platform: host_platform, currency: 'USD', term_end_kind: 'fixed_date',
+                                                     term_ends_on: Time.zone.today + 40, term_repeats: true, amount_cents: 36_500,
+                                                     short_first_term: 'rollover_full', min_days_left: 92)
+    sign_in buyer_user
+
+    get "/#{locale}/billing/checkout/new?price_id=#{rolling.id}"
+
+    expect_ids('billing-checkout-rollover-form', 'checkout-rollover-choice', 'checkout-rollover-yes', 'checkout-rollover-no',
+               'checkout-rollover-update')
+  end
 end

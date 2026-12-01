@@ -60,9 +60,9 @@ module BetterTogether
 
       def time_zone = platform.time_zone.presence || 'UTC'
 
-      def period_start(sequence) = Periods.starts_at(anchor: anchor_at, price:, sequence:, time_zone:, anchor_sequence:)
+      def period_start(sequence) = Periods.starts_at(anchor: anchor_at, price:, sequence:, time_zone:, anchor_sequence:, rolled_over:)
 
-      def period_end(sequence) = Periods.ends_at(anchor: anchor_at, price:, sequence:, time_zone:, anchor_sequence:)
+      def period_end(sequence) = Periods.ends_at(anchor: anchor_at, price:, sequence:, time_zone:, anchor_sequence:, rolled_over:)
 
       # Days a period may stay unpaid before the subscription lapses.
       def grace_days = plan.grace_days

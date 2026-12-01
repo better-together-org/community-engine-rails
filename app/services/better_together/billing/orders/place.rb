@@ -107,14 +107,18 @@ module BetterTogether
           price = line_item.fetch(:purchasable)
           return line_item if renewal || !price.is_a?(Price) || !price.fixed_date?
 
-          amount = price.first_term_amount_cents
+          rolled = rolled_over_choice?(price, line_item)
+          amount = price.first_term_amount_cents(rolled:)
           if line_item[:unit_amount_cents] && line_item[:unit_amount_cents] != amount
             raise Refused,
                   'that amount is not what the term costs today'
           end
 
-          line_item.merge(unit_amount_cents: amount)
+          line_item.merge(unit_amount_cents: amount, rolled_over: rolled)
         end
+
+        # Whether the buyer takes a roll-over: only when the price offers one now, and taken unless the line says otherwise.
+        def rolled_over_choice?(price, line_item) = price.rollover_offered? && line_item.fetch(:rolled_over, true) ? true : false
 
         attr_reader :platform, :buyer, :signer, :payment_method, :purpose, :line_items, :seller, :on_behalf_of, :subject,
                     :seller_assisted, :renewal
@@ -278,7 +282,8 @@ module BetterTogether
           purchasable = line_item.fetch(:purchasable)
           { platform_id: platform.id, position: index, purchasable:, quantity: line_item.fetch(:quantity, 1),
             currency: purchasable.purchasable_currency,
-            unit_amount_cents: line_item.fetch(:unit_amount_cents, purchasable.purchasable_amount_cents) }
+            unit_amount_cents: line_item.fetch(:unit_amount_cents, purchasable.purchasable_amount_cents),
+            rolled_over: line_item.fetch(:rolled_over, false) }
         end
 
         # Holds each purchasable for the order. If one refuses, the transaction rolls back and

@@ -19,7 +19,8 @@ module BetterTogether
       end
 
       def tax_preview_for(address)
-        Checkout::TaxPreview.new(platform: billing_owner, plan: @plan, add_ons: @add_ons, address:, quantity: @quantity)
+        Checkout::TaxPreview.new(platform: billing_owner, plan: @plan, add_ons: @add_ons, address:, quantity: @quantity,
+                                 rolled: @rolled.present?)
       end
 
       # Parts that cover the whole total, tax included, are not parts. Judged on the address the order will carry (the

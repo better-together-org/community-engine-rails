@@ -118,7 +118,10 @@ module BetterTogether
 
         def time_zone = order.platform.time_zone.presence || 'UTC'
 
-        def first_period_end = Periods.ends_at(anchor:, price:, sequence: 0, time_zone:)
+        def first_period_end = Periods.ends_at(anchor:, price:, sequence: 0, time_zone:, rolled_over: rolled_over?)
+
+        # Whether the buyer took the roll-over into the next full term (only a repeating date-based price offers it).
+        def rolled_over? = self.class.plan_line(order)&.rolled_over? || false
 
         def customer = order.buyer.add_payment_processor(:local, platform: order.platform).api_record
 
@@ -137,7 +140,7 @@ module BetterTogether
         def build_term(subscription)
           order.platform.billing_subscription_terms.create!(
             pay_subscription: subscription, plan:, price:, beneficiary: order.on_behalf_of, payment_method: renewal_method,
-            unit_amount_cents: term_unit_amount_cents, currency: order.currency, anchor_at: anchor
+            unit_amount_cents: term_unit_amount_cents, currency: order.currency, anchor_at: anchor, rolled_over: rolled_over?
           )
         end
       end

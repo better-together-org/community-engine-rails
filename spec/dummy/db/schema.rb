@@ -475,6 +475,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_01_161952) do
     t.integer "tax_cents", default: 0, null: false
     t.integer "included_tax_cents", default: 0, null: false
     t.uuid "tax_category_id"
+    t.boolean "rolled_over", default: false, null: false
     t.index ["id", "platform_id"], name: "idx_bt_billing_line_items_id_platform", unique: true
     t.index ["order_id"], name: "idx_bt_billing_line_items_order"
     t.index ["platform_id"], name: "idx_bt_billing_line_items_platform"
@@ -890,6 +891,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_01_161952) do
     t.uuid "pending_plan_order_id"
     t.uuid "price_id", null: false
     t.uuid "pending_price_id"
+    t.boolean "rolled_over", default: false, null: false
     t.index ["beneficiary_type", "beneficiary_id"], name: "idx_bt_billing_sub_terms_beneficiary"
     t.index ["grace_ends_at"], name: "idx_bt_billing_sub_terms_grace", where: "(grace_ends_at IS NOT NULL)"
     t.index ["id", "platform_id"], name: "idx_bt_billing_sub_terms_id_platform", unique: true

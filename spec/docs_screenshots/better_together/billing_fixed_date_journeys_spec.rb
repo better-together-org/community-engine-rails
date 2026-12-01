@@ -84,6 +84,14 @@ RSpec.describe 'Documentation screenshots for terms that end on a date', # ruboc
                                                 title: 'The term at checkout', bullet: 'The buyer sees when the term ends and the amount due now, before paying.')
   end
 
+  it 'captures the roll-over choice at checkout' do
+    rolling = create(:better_together_billing_price, product: plan, platform: host_platform, currency: 'USD', term_end_kind: 'fixed_date',
+                                                     term_ends_on: Time.zone.today + 40, term_repeats: true, amount_cents: 36_500,
+                                                     short_first_term: 'rollover_full', min_days_left: 92, label: 'Calendar year')
+    capture_both('billing_fixed_date_rollover', path: "/billing/checkout/new?price_id=#{rolling.id}", selector: '#checkout-rollover-choice',
+                                                title: 'Joining late', bullet: 'A buyer late in the term can take the rest of it plus the whole next term, or only the rest.')
+  end
+
   it 'captures the subscription page of a season' do
     term = manager_term
     capture_both('billing_fixed_date_subscription', path: "/billing/subscriptions/#{term.id}", selector: '#subscription-term-ends',

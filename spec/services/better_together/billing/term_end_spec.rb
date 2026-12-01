@@ -10,6 +10,8 @@ RSpec.describe BetterTogether::Billing::TermEnd do
 
   def term(price, zone: 'UTC') = described_class.new(price, time_zone: zone)
 
+  def rollover(mode, **rules) = price(ends_on: Date.new(2027, 8, 31), term_repeats: true, short_first_term: mode, min_days_left: 92, **rules)
+
   describe 'where a term ends' do
     it 'ends at the start of the day after the date, in the platform zone, stored in UTC' do
       ends = term(price(ends_on: Date.new(2027, 8, 31)), zone: 'America/St_Johns').end_at(anchor: Time.utc(2027, 5, 1))
@@ -117,6 +119,46 @@ RSpec.describe BetterTogether::Billing::TermEnd do
     it 'reads the date in the platform zone' do
       # 02:00 UTC on September 1 is still August 31 in Newfoundland: one day left, not none.
       expect(term(season, zone: 'America/St_Johns').first_term_amount_cents(now: Time.utc(2027, 9, 1, 2))).to eq(100)
+    end
+  end
+
+  describe 'rolling a late purchase into the next full term' do
+    let(:late) { Time.utc(2027, 7, 2, 15) } # 61 days left, inside a 92-day window
+    let(:early) { Time.utc(2027, 3, 3) }
+
+    it 'is offered only with the window days or fewer left' do
+      expect(term(rollover('rollover_full')).rollover_offered?(now: late)).to be(true)
+      expect(term(rollover('rollover_full')).rollover_offered?(now: early)).to be(false)
+      expect(term(rollover('prorated')).rollover_offered?(now: late)).to be(false)
+    end
+
+    it 'charges the full price once and ends with the next full term, when the steward chose full once' do
+      rolling = term(rollover('rollover_full'))
+
+      expect(rolling.first_term_amount_cents(now: late)).to eq(36_500)
+      expect(rolling.end_at(anchor: late)).to eq(Time.utc(2028, 9, 1))
+    end
+
+    it 'charges the share of this term plus the full price, when the steward chose that' do
+      rolling = term(rollover('rollover_prorated'))
+
+      expect(rolling.first_term_amount_cents(now: late)).to eq(6100 + 36_500)
+      expect(rolling.end_at(anchor: late)).to eq(Time.utc(2028, 9, 1))
+    end
+
+    it 'gives the short, prorated term to a buyer who declines' do
+      rolling = term(rollover('rollover_full'))
+
+      expect(rolling.first_term_amount_cents(now: late, rolled: false)).to eq(6100)
+      expect(rolling.end_at(anchor: late, rolled: false)).to eq(Time.utc(2027, 9, 1))
+    end
+
+    it 'leaves an early buyer on the ordinary prorated term, and counts later ends from the rolled first end' do
+      rolling = term(rollover('rollover_full'))
+
+      expect(rolling.first_term_amount_cents(now: early)).to eq(18_200)
+      expect(rolling.end_at(anchor: early)).to eq(Time.utc(2027, 9, 1))
+      expect(rolling.end_at(anchor: late, index: 1)).to eq(Time.utc(2029, 9, 1))
     end
   end
 end

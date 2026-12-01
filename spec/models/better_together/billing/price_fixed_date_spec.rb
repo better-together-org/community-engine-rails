@@ -41,6 +41,12 @@ RSpec.describe BetterTogether::Billing::Price, 'fixed-date terms' do # rubocop:d
     expect(build_price(term_ends_on: Date.current + 400)).not_to be_valid
   end
 
+  it 'allows a roll-over only on a price that repeats' do
+    expect(build_price(term_repeats: true, short_first_term: 'rollover_full')).to be_valid
+    expect(build_price(term_repeats: true, short_first_term: 'rollover_prorated')).to be_valid
+    expect(build_price(term_repeats: false, short_first_term: 'rollover_full', term_starts_on: ends_on - 30)).not_to be_valid
+  end
+
   it 'is only for a plan paid by methods settled here' do
     online = create(:better_together_billing_plan, platform:, processor: 'stripe')
 
