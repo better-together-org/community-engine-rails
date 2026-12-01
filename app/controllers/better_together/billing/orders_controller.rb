@@ -42,7 +42,7 @@ module BetterTogether
       # the one we sent them to for this order; the webhook, not this page, decides whether they paid.
       def checkout_return
         authorize @order
-        status = Checkout::Return.call(order: @order, session_id: params[:stripe_checkout_session_id].presence || params[:session_id])
+        status = Checkout::Return.call(order: @order, session_id: Checkout::Return.session_id_from(params))
         key = status.to_s == 'paid' ? 'return_paid' : 'return_pending'
         redirect_to billing_order_path(@order, locale: I18n.locale), notice: t("better_together.billing.orders.#{key}")
       rescue Checkout::Return::Unrecognised

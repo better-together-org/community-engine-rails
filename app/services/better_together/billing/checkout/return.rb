@@ -12,6 +12,15 @@ module BetterTogether
       class Return
         class Unrecognised < StandardError; end
 
+        # The query parameter that carries the processor's session id back to the return address. The adapter appends it to
+        # `success_url` using the processor's own placeholder for the session id. The older names are still read, so a
+        # return address an adapter or a buyer's browser already holds keeps working.
+        PARAM = 'checkout_session'
+        LEGACY_PARAMS = %w[stripe_checkout_session_id session_id].freeze
+
+        # The session id in a request's parameters, whichever name carried it.
+        def self.session_id_from(params) = params.values_at(PARAM, *LEGACY_PARAMS).find(&:present?)
+
         def self.call(...) = new(...).call
 
         def initialize(order:, session_id:)
