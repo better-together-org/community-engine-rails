@@ -41,12 +41,20 @@ module BetterTogether
         BetterTogether::Upload.find_by(id: upload_id)
       end
 
-      # The attachment to show as the card's picture, or nil for the icon.
+      # The attachment to show as the card's picture, or nil for the icon. Pictures are served by their own blob,
+      # not under the upload's access rules, so they are only offered for a public upload: a private file's cover
+      # must not be reachable through a public block.
       def preview_source
+        record = upload
+        return nil unless record&.effective_privacy_public?
         return preview_image if preview_image.attached?
 
-        file = upload&.file
-        file if file&.attached? && file.previewable?
+        drawable_file(record)
+      end
+
+      def drawable_file(record)
+        file = record.file
+        file if file.attached? && file.previewable?
       end
 
       # A sized preview of the file's first page, for sources that are not already an image.

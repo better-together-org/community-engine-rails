@@ -8,7 +8,7 @@ module BetterTogether
       subject(:block) { described_class.new(upload_id: upload.id) }
 
       let(:upload) do
-        create(:better_together_upload).tap do |record|
+        create(:better_together_upload, privacy: 'public').tap do |record|
           record.file.attach(io: StringIO.new('data'), filename: 'minutes.pdf', content_type: 'application/pdf')
         end
       end
@@ -70,10 +70,19 @@ module BetterTogether
         end
 
         it 'has no preview for a file type that cannot be drawn' do
-          zip = create(:better_together_upload).tap do |record|
+          zip = create(:better_together_upload, privacy: 'public').tap do |record|
             record.file.attach(io: StringIO.new('data'), filename: 'notes.zip', content_type: 'application/zip')
           end
           block.upload_id = zip.id
+          expect(block.preview_representation).to be_nil
+        end
+
+        it 'offers no preview for a private upload, so its cover cannot leak through a public block' do
+          secret = create(:better_together_upload, privacy: 'private').tap do |record|
+            record.file.attach(io: StringIO.new('data'), filename: 'minutes.pdf', content_type: 'application/pdf')
+          end
+          block.upload_id = secret.id
+          block.preview_image.attach(io: StringIO.new(png), filename: 'cover.png', content_type: 'image/png')
           expect(block.preview_representation).to be_nil
         end
 
