@@ -1,6 +1,7 @@
 # Processor contract: Stripe first, PayPal second
 
-This is the plan for making the Stripe extension gem fit Community Engine billing cleanly, and an
+This is the plan for making the Stripe extension gem (`better_together-stripe`, module
+`BetterTogether::Billing::Stripe`) fit Community Engine billing cleanly, and an
 early look at PayPal through Braintree. It covers what Pay 13.4.1 gives us, where it does and does
 not match the contract in [processor-adapters.md](processor-adapters.md), what is already built in
 this change, and the order of work for the gems.
@@ -59,7 +60,10 @@ bend the contract in a way PayPal then cannot follow.
    events. Our `process_event` can run first. It must return `retry` with `prerequisite_missing`
    when Pay has not caught up, which the pipeline already supports.
 7. **Stripe gem version.** Pay checks the stripe gem against its own range. The CE dev bundle has
-   stripe 19.1.0. The gem should state the range it was tested with.
+   stripe 19.1.0, while Pay 13 and the current stripe-ruby (21.1.0, API `2026-11-18.endive`) expect
+   `stripe ~> 21.0`. The gem declares `stripe ~> 21.0` and `pay >= 13.4`, pins `Stripe.api_version`
+   itself, and states the range it was tested with. Pay 13 uses `Stripe::StripeClient` services, so
+   tests stub services, and errors are rescued as `Pay::Error`.
 
 ## First look at PayPal through Braintree
 
@@ -129,3 +133,17 @@ set a shape PayPal cannot follow.
 5. PayPal gem on the same stages, starting with the checkout path.
 
 Each stage ends with the shared suite green and a short walk on a Stripe test account.
+
+## Decisions settled 2026-11-30
+
+- **Gem name:** `better_together-stripe`, module `BetterTogether::Billing::Stripe`, so a sibling
+  `better_together-paypal` fits beside it. Earlier text that says `better_together-billing-stripe`
+  means this gem. The repository is created by the maintainer's personal GitHub user, not a bot.
+- **v1 scope:** the host platform only, one Stripe account, no Connect. Per-platform keys, merchant
+  of record and Connect come later and need platform-scoped uniqueness indexes first.
+- **Core prerequisites, each a small PR on `feature/billing`:** refunds called through the adapter,
+  the buyer portal, a processor-neutral checkout return parameter (`checkout_session`), paying again
+  after a session lapses, and the `voided` refund outcome. `client_checkout` waits for PayPal.
+- **Port from PR #1581:** ideas only (the event payload sanitizer, checkout and subscription re-fetch
+  with an ownership check, the merchant account from `event.account`, Stripe CLI dev tooling with the
+  key from the environment). Models, migrations, controllers and screens are not ported.
