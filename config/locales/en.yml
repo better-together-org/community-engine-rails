@@ -1283,6 +1283,9 @@ en:
           label_help: Link text (optional, defaults to the file name)
           meta: "%{type}, %{size}"
           open_inline: Open in the browser instead of downloading
+          preview_image: Preview image (optional)
+          preview_image_help: Shown on the card instead of the file icon. When empty,
+            the first page of a PDF is used if the server can draw it.
           select_prompt: Select a file
         hero:
           editor:
