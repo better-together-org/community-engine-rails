@@ -255,7 +255,7 @@ flowchart TD
 
 **Sale closing.** `Price#purchasable?` is false after a one-time season's end date. With fewer than `min_days_left` days left, a one-time season is closed, and a repeating price applies its `short_first_term` rule (`next_term` starts a term that ends on the date after the next one, at full price).
 
-**Renewal.** Unchanged for a repeating term: `GenerateRenewal` makes the invoice at the full price within the lead days, reminders run a week and a day ahead, paying early or in time moves the subscription on. The invoice's hold ends at the term's end (not end plus grace) because a late payment can no longer buy that term. `Advance` is unchanged except that at the lapse of a fixed-date term it cancels the open invoice (decision 5), so `Renew`'s restart path is not taken for fixed dates.
+**Renewal.** Unchanged for a repeating term: `GenerateRenewal` makes the invoice at the full price within the lead days, reminders run a week and a day ahead, paying early or in time moves the subscription on. The invoice is held until the renewed term's grace ends (the new term's start plus grace days), so a payment during grace still buys the term; this corrects an earlier draft that held it to the term's end, which contradicted story 7.13 and decision 5. `Advance` is unchanged except that at the lapse of a fixed-date term it cancels the open invoice (decision 5), so `Renew`'s restart path is not taken for fixed dates.
 
 **Grace.** Grace days belong to a repeating renewal only: unpaid at the end date, the subscription is `past_due` for the plan's grace days after that date and keeps access. A one-time season has no renewal, so no grace.
 
@@ -664,9 +664,16 @@ Cross-cutting rows G1 to G4 already cover phone width, axe, four locales and DOM
 
 ### Still to verify in Phase 1
 
-- **"Stage 4 item 1a" is not defined anywhere in the repo.** The only mentions are the two matrix rows. If it refers to another document, the scope here is checked against it.
-- **Hosting decisions.** Confirm in the code that the hosted platform billing agreement and local billing agreement gates (the 2026-11-10 decisions) apply to seat and fixed-date plans as section 2 says, and that nothing in the design blocks adding organisation or hosting-tier purchasers later.
+- **"Stage 4 item 1a" (checked in Phase 1).** Not defined anywhere in the repo beyond the two matrix rows. The scope here stands on its own; if the term lives in another document, check against it.
+- **Hosting decisions (checked in Phase 1).** Hosted billing gates apply through `HostedBilling.permits?` in jobs, enablement and configuration, not on prices, so fixed-date terms do not bypass them: a fixed-date price is allowed only on a plan with no processor. A hosting tier cannot be told apart in code yet (`hosted_access_level` is a free label on ordinary plans), so that exclusion is not enforced; the one guard `plan_can_take_a_date` is where organisation or hosting-tier purchasers are added or excluded later, with no table change. Original question: confirm in the code that the hosted platform billing agreement and local billing agreement gates (the 2026-11-10 decisions) apply to seat and fixed-date plans as section 2 says, and that nothing in the design blocks adding organisation or hosting-tier purchasers later.
 - **Invitation landing.** Whether the existing token landing (`invitations#show`, `accept`, `decline`) and sign-up token session handle a new STI subclass whose invitable is a billing record. Phase 4 starts with a short spike; if it does not work, a thin billing route with the same token rules is used.
 - **Email mismatch.** What the existing flow does when a signed-in person's account email differs from the invited email. The plan assumes the token plus a signed-in person is enough, as the direct accept for communities does; confirm in the phase 4 spike.
-- **Feature gates.** `config/feature_gates.yml` lists keys with a default rollout; how a platform turns one on and which models read it is not traced. Phase 1 confirms it before adding the two keys.
+- **Feature gates (checked in Phase 1).** `config/feature_gates.yml` feeds `FeatureRegistry`; `FeatureGate.enabled?` combines the platform's rollout (`settings['feature_gate_rollouts']`, edited in the platform form) with the actor's level (`access_alpha_features` or `access_beta_features` permissions, or a `FeatureAccessGrant`). `billing_fixed_date_terms` is added with default rollout alpha. Phase 1 has no screens, so nothing reads it yet; Phase 2 screens must.
 - **Person deletion.** `config/person_deletion_inventory.yml` mentions no billing tables. Phase 3 adds the seat tables and settles how the payer and seat holder cases behave; the intended behaviour is in story 6.26.
+
+### Phase 1 readings, recorded when built
+
+- `next_term` applies only to a repeating price and only when fewer than `min_days_left` days are left.
+- A repeating price takes no `term_starts_on` and its end date must fall within 366 days of today, so the 28-day check in story 7.2 cannot arise and is not built.
+- A prorated one-time season needs `term_starts_on`; a `full` one does not.
+- Fixed-date prices are stored as yearly recurring prices, so existing schedule comparisons keep working.

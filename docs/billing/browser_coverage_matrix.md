@@ -140,7 +140,7 @@ its own catalog, agreements, geography or tax by hand.
 | F6 | steward | hosted billing: agree, enable | billing_hosted_spec | - | - |
 | F7 | steward | hosting plan page; hosted platforms suspend and resume | billing_hosted_spec | - | - |
 | F8 | buyer, steward | household or seat memberships (Stage 4 item 1a) | TODO household_memberships (planned only, not built) | - | - |
-| F9 | buyer, steward | fixed-date terms, for example a season that ends on a set date (Stage 4 item 1a) | TODO fixed_date_terms (planned only, not built) | - | - |
+| F9 | buyer, steward | fixed-date terms, for example a season that ends on a set date (Stage 4 item 1a); engine only, screens come later | fixed_date_terms_spec, term_end_spec (engine; screens TODO) | - | - |
 
 ## G. Cross-cutting (each applies to every screen above)
 
