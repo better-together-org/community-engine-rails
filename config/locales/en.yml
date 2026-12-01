@@ -1271,7 +1271,8 @@ en:
               empty_hint: Upload an image first, or switch to the person who uploaded
                 it.
               open: Choose from library
-              scope_hint: Only your reviewed image uploads are available here.
+              scope_hint: Your reviewed image uploads and the public images already
+                used on this platform.
               title: Choose from library
               view_uploads: View uploads and review statuses
         file_download_block:

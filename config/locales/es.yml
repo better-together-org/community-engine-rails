@@ -1268,7 +1268,8 @@ es:
               empty: Aún no hay cargas de imagen revisadas disponibles en tu biblioteca.
               empty_hint: Sube primero una imagen o cambia a la persona que la subió.
               open: Elegir de la biblioteca
-              scope_hint: Aquí solo están disponibles tus cargas de imagen revisadas.
+              scope_hint: Tus imágenes cargadas y revisadas, y las imágenes públicas
+                ya usadas en esta plataforma.
               title: Elegir de la biblioteca
               view_uploads: Ver cargas y estados de revisión
         file_download_block:

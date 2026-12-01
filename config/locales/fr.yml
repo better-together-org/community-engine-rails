@@ -1274,8 +1274,8 @@ fr:
               empty_hint: Téléversez d'abord une image, ou utilisez la personne qui
                 l'a téléversée.
               open: Choisir depuis la bibliothèque
-              scope_hint: Seuls vos téléversements d'images révisés sont disponibles
-                ici.
+              scope_hint: Vos images téléversées et révisées, et les images publiques
+                déjà utilisées sur cette plateforme.
               title: Choisir depuis la bibliothèque
               view_uploads: Voir les téléversements et leurs statuts de révision
         file_download_block:
