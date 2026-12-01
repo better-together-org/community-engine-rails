@@ -64,6 +64,8 @@ module BetterTogether
         let(:png) { Base64.decode64('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==') }
 
         it 'draws the first page of a PDF when the server can' do
+          skip 'pdftoppm (poppler-utils) is not installed' unless ActiveStorage::Previewer::PopplerPDFPreviewer.pdftoppm_exists?
+
           expect(block.preview_representation).to be_a(ActiveStorage::Preview)
         end
 
