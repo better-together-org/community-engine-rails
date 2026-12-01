@@ -21,6 +21,7 @@
          data-better_together--billing-error-summary-fields-value="<%= fields.to_json %>"><%= t("better_together.billing.checkout.error_#{@error}") %></div>
   <% end %>
 
+  <%# The rollover choice reloads the whole page (turbo_frame _top): the address, method and order forms outside this frame carry it too. %>
   <%# The summary follows the billing address picker: choosing another address reloads just this frame (see billing_checkout_address_controller). %>
   <turbo-frame id="billing-checkout-tax-frame">
   <div id="billing-checkout-summary" class="card mb-4" role="status" aria-live="polite" aria-atomic="true">
@@ -36,7 +37,8 @@
       </div>
     <% end %>
     <% if @rollover_offered %>
-      <%= form_with(url: new_billing_checkout_path(locale: I18n.locale), method: :get, id: 'billing-checkout-rollover-form', class: 'card-body border-top') do %>
+      <%= form_with(url: new_billing_checkout_path(locale: I18n.locale), method: :get, id: 'billing-checkout-rollover-form', class: 'card-body border-top',
+                                data: { turbo_frame: '_top' }) do %>
         <%= hidden_field_tag item_param, @plan.id, id: nil %>
         <%= hidden_field_tag :quantity, @quantity, id: nil %>
         <% @add_ons.each do |add_on| %><%= hidden_field_tag 'add_on_ids[]', add_on.id, id: dom_id(add_on, :rollover_form_add_on) %><% end %>

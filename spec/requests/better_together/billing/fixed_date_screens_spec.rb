@@ -110,6 +110,14 @@ RSpec.describe 'Fixed-date term screens' do # rubocop:disable RSpec/DescribeClas
         expect(response.body).to match(/checkout-rollover-yes[^>]*checked/)
       end
 
+      it 'reloads the whole page on a roll-over choice, so every checkout form carries it' do
+        travel_to(Time.utc(2027, 7, 2, 15)) do
+          get better_together.new_billing_checkout_path(price_id: rolling.id, locale:)
+        end
+
+        expect(response.body).to match(/<form[^>]*id="billing-checkout-rollover-form"[^>]*data-turbo-frame="_top"/)
+      end
+
       it 'shows the short term when the buyer declines' do
         travel_to(Time.utc(2027, 7, 2, 15)) do
           get better_together.new_billing_checkout_path(price_id: rolling.id, rollover: '0', locale:)
