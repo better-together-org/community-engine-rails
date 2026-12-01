@@ -1281,6 +1281,37 @@ en:
           processed: Done
           replayed: Retried
         table_caption: Payment events and their state
+      fixed_terms:
+        badge_season: Season
+        badge_yearly: Yearly date
+        closed: 'No longer for sale: fewer than %{days} days are left'
+        day_format: "%B %-d"
+        ended_on: Ended on %{date}
+        ends_on: Ends on %{date}
+        field_ends: Ends
+        field_renews: Renews
+        first_term_full: 'First term: %{amount}'
+        first_term_share: 'From today: %{amount} (a share of %{full})'
+        form:
+          ends_on: End date
+          hint: A term can run for a length of time, or end on a calendar date such
+            as the end of a season.
+          kind_date: On a date
+          kind_length: After a length of time
+          leap_note: A term ending on February 29 ends on February 28 in other years.
+          legend: When the term ends
+          min_days_left: Stop selling when fewer days are left
+          repeats: Repeat every year on the same date
+          short_first_term: Someone who joins part way through pays
+          short_full: The full price
+          short_next: Nothing now; they start with the next term
+          short_prorated: A share of the price, by days left
+          starts_on: Start date
+          starts_on_hint: Needed to share the price by days for someone joining late.
+          term_end_kind: The term ends
+        renews_every: Renews every year on %{day}
+        stops_on: Stops on %{date}
+        zone_note: Dates are in the platform time zone (%{zone}).
       grants:
         add: Add
         add_confirm: Add this to the plan?
@@ -1652,6 +1683,10 @@ en:
             body: Your %{plan} renewal for %{amount} is still unpaid. Your current
               period ends on %{date}.
             title: 'Reminder: renewal %{number} is unpaid'
+        season_ending:
+          buyer:
+            body: Your %{plan} ends on %{date} and will not renew.
+            title: Your %{plan} ends soon
         settings_changed:
           body: Someone changed how buyers pay (%{method}). If you did not expect
             this, check it now.

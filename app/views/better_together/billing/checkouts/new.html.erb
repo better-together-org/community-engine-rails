@@ -25,9 +25,16 @@
   <turbo-frame id="billing-checkout-tax-frame">
   <div id="billing-checkout-summary" class="card mb-4" role="status" aria-live="polite" aria-atomic="true">
     <div class="card-body d-flex justify-content-between">
-      <span><strong><%= @plan.name %></strong><span class="d-block text-body-secondary"><%= billing_interval_label(@plan.billing_interval) %><% if @quantity > 1 %> · <%= t('better_together.billing.checkout.quantity_line', count: @quantity) %><% end %></span></span>
-      <span class="fs-5"><%= @plan.free? ? t('better_together.billing.checkout.free') : billing_amount(@plan.amount_cents * @quantity, @plan.currency) %></span>
+      <span><strong><%= @plan.name %></strong><span class="d-block text-body-secondary"><%= billing_interval_label(@plan.billing_interval) unless @plan.try(:one_time_season?) %><% if @quantity > 1 %> · <%= t('better_together.billing.checkout.quantity_line', count: @quantity) %><% end %></span></span>
+      <span class="fs-5"><span id="checkout-first-term-amount"><%= @plan.free? ? t('better_together.billing.checkout.free') : billing_amount(@first_term_cents * @quantity, @plan.currency) %></span></span>
     </div>
+    <% if (price = billing_fixed_date_price(@plan)) %>
+      <div id="checkout-term-note" class="card-body border-top small text-body-secondary py-2">
+        <span class="d-block fw-semibold"><%= billing_term_text(price) %></span>
+        <% if (first = billing_first_term_text(price)) %><span class="d-block"><%= first %></span><% end %>
+        <span class="d-block"><%= billing_term_zone_text(price) %></span>
+      </div>
+    <% end %>
     <% @add_ons.each do |add_on| %>
       <div class="card-body border-top d-flex justify-content-between py-2" id="<%= dom_id(add_on, :checkout_line) %>">
         <span><%= add_on.name %><span class="d-block small text-body-secondary"><%= t('better_together.billing.checkout.add_on_line') %></span></span>

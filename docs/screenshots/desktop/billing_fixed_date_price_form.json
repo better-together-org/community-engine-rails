@@ -1,0 +1,48 @@
+{
+  "name": "billing_fixed_date_price_form",
+  "device": "desktop",
+  "url": "/en/billing/products/e5dbe03a-f5df-48a4-8c21-d92c68a9568e/prices/new",
+  "title": "Add a price | Garden membership | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_price_form",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb",
+  "callouts": [
+    {
+      "selector": "#price-term-end-fields",
+      "title": "When the term ends",
+      "bullets": [
+        "A steward sets an end date, whether it repeats, and what a late joiner pays."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 366.0,
+        "width": 1296.0,
+        "height": 413.0,
+        "right": 1368.0,
+        "bottom": 779.0,
+        "center_x": 720.0,
+        "center_y": 572.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 366.0,
+        "width": 1296.0,
+        "height": 413.0,
+        "right": 1368.0,
+        "bottom": 779.0,
+        "center_x": 720.0,
+        "center_y": 572.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 799.0,
+        "width": 380,
+        "height": 158,
+        "score": 678.0
+      }
+    }
+  ]
+}

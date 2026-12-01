@@ -38,7 +38,9 @@ module BetterTogether
     def billing_subscription_cancelable?(subscription) = subscription.status == 'active' && subscription.ends_at.blank?
 
     # When a subscription stops: on the date it was set to end, or "until you cancel" for one that just keeps renewing.
-    def billing_subscription_continuation(subscription)
+    def billing_subscription_continuation(subscription, term: nil)
+      return if term&.price&.fixed_date?
+
       if billing_subscription_resumable?(subscription)
         t('better_together.billing.subscriptions.ends_on', date: billing_time_text(subscription.ends_at, date_only: true))
       elsif billing_subscription_cancelable?(subscription)
@@ -46,7 +48,10 @@ module BetterTogether
       end
     end
 
-    def billing_subscription_resumable?(subscription)
+    # A one-time season has its end set when it starts, so there is nothing to take back: pass its `term` to rule resume out.
+    def billing_subscription_resumable?(subscription, term: nil)
+      return false if term&.price&.one_time_season?
+
       subscription.status == 'active' && subscription.ends_at.present? && subscription.ends_at > Time.current
     end
   end

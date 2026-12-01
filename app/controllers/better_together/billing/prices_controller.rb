@@ -55,7 +55,17 @@ module BetterTogether
       end
 
       # The amount is typed in major units and converted for the currency (see MajorAmount), never given as cents.
-      def price_params = params.require(:billing_price).permit(Price.permitted_attributes)
+      # The date-based term fields are taken only where the platform has that feature switched on.
+      def price_params
+        allowed = Price.permitted_attributes
+        allowed += Price.fixed_date_attributes if fixed_date_terms_on?
+        params.require(:billing_price).permit(allowed)
+      end
+
+      def fixed_date_terms_on?
+        BetterTogether::FeatureGate.enabled?(BetterTogether::BillingTermHelper::FEATURE_KEY, actor: current_user&.person,
+                                                                                             platform: billing_owner)
+      end
     end
   end
 end

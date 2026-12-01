@@ -677,3 +677,17 @@ Cross-cutting rows G1 to G4 already cover phone width, axe, four locales and DOM
 - A repeating price takes no `term_starts_on` and its end date must fall within 366 days of today, so the 28-day check in story 7.2 cannot arise and is not built.
 - A prorated one-time season needs `term_starts_on`; a `full` one does not.
 - Fixed-date prices are stored as yearly recurring prices, so existing schedule comparisons keep working.
+
+### Phase 2 readings, recorded when built
+
+- Stories 7.1, 7.3, 7.6 (ended season not offered), 7.8 (zone note), 7.10 and 7.16 are built as screens; 7.2, 7.4, 7.5, 7.7, 7.9 and 7.11 to 7.15 were built with the engine in phase 1 and are unchanged.
+- The date fields on the price form and in the permitted params are available only where the platform has `billing_fixed_date_terms` on for the person. The notes on the catalog, checkout and subscription pages show whenever a date-based price exists, since such a price can only be made with the feature on.
+- The checkout total and the tax preview use the first-term amount, the same figure `Orders::Place` charges.
+- A one-time season never offers resume (its end date is set when it starts), and the "Continues" line is replaced by the end or renewal line.
+- `RemindSeasonEndsJob` runs daily at 14:40 UTC and tells the buyer a week and a day before a date-based subscription ends, whether a one-time season or a yearly term set to stop.
+- No billing demo seed catalog exists in the code (the seed catalog holds geography, agreements and tax only), so no demo season or yearly term was seeded. Say if you want one added to a new billing demo packet.
+- Requested after phase 2 started, not built: rolling a purchase made late in a term over into the next full term (see the follow-up note below).
+
+### Follow-up requested: roll late purchases over into the next term
+
+A steward can choose that a purchase made inside a late window of the term (for example the last quarter of the year, set per price) is rolled over: one purchase gives the remaining part of this term and the whole next consecutive term. Open choices for the owner: the window's setting (days or a date), what the buyer pays (the full price once, or a partial share plus the full price), how the two terms appear on the subscription and in reminders and renewals, and whether the buyer may decline the rollover at checkout. Not built until agreed.

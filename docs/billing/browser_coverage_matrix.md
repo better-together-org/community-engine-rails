@@ -140,7 +140,14 @@ its own catalog, agreements, geography or tax by hand.
 | F6 | steward | hosted billing: agree, enable | billing_hosted_spec | - | - |
 | F7 | steward | hosting plan page; hosted platforms suspend and resume | billing_hosted_spec | - | - |
 | F8 | buyer, steward | household or seat memberships (Stage 4 item 1a) | TODO household_memberships (planned only, not built) | - | - |
-| F9 | buyer, steward | fixed-date terms, for example a season that ends on a set date (Stage 4 item 1a); engine only, screens come later | fixed_date_terms_spec, term_end_spec (engine; screens TODO) | - | - |
+| F9a | steward | make a fixed-date price (one-time season, repeating); a past date is refused | billing_fixed_date_terms_spec | - | docs_screenshots billing_fixed_date_journeys (billing_fixed_date_price_form) |
+| F9b | visitor | read "ends on" or "renews on" and the late-joiner price | billing_fixed_date_terms_spec | - | docs_screenshots billing_fixed_date_journeys (billing_fixed_date_catalog) |
+| F9c | buyer | see the term and the first-term amount at checkout | billing_fixed_date_terms_spec | - | docs_screenshots billing_fixed_date_journeys (billing_fixed_date_checkout) |
+| F9d | buyer | a season past its end date is not for sale | billing_fixed_date_terms_spec, fixed_date_terms_spec | - | - |
+| F9e | buyer | a one-time season shows "ends on" and no cancel or resume | billing_fixed_date_renewal_spec | - | docs_screenshots billing_fixed_date_journeys (billing_fixed_date_subscription) |
+| F9f | buyer | a yearly term shows its renewal day and keeps cancel | billing_fixed_date_renewal_spec | - | - |
+| F9g | steward | the subscribers list and detail show season or yearly date | billing_fixed_date_renewal_spec | - | docs_screenshots billing_fixed_date_journeys (billing_fixed_date_subscriber) |
+| F9h | buyer | engine: prorated and full first term, time zone, renewal, grace, lapse, same-date plan change | fixed_date_terms_spec, term_end_spec | - | - |
 
 ## G. Cross-cutting (each applies to every screen above)
 
