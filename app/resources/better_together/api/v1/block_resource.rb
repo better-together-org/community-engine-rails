@@ -88,7 +88,7 @@ module BetterTogether
         # attribute() — JSONAPI-Resources 0.10.x checks `unless method_defined?` for
         # both, so our guards are preserved and unguarded delegation is never installed.
         %w[en fr es uk].each do |locale|
-          %i[markdown_source heading cta_text content attribution attribution_url alt_text caption
+          %i[markdown_source heading cta_text content attribution attribution_url link_url alt_text caption
              diagram_source label description].each do |base|
             full = :"#{base}_#{locale}"
             define_method(full) { @model.respond_to?(full) ? @model.public_send(full) : nil }
@@ -161,6 +161,7 @@ module BetterTogether
             attribution_en attribution_fr attribution_es attribution_uk
             label_en label_fr label_es label_uk description_en description_fr description_es description_uk
             attribution_url_en attribution_url_fr attribution_url_es attribution_url_uk
+            link_url_en link_url_fr link_url_es link_url_uk
             media_data media_filename background_image_data background_image_filename
             alt_text_en alt_text_fr alt_text_es alt_text_uk
             caption_en caption_fr caption_es caption_uk

@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-01T18:33:08Z`.
+Generated from live Rails reflections at `2026-12-01T21:07:53Z`.
 
 ## Identity, access, and memberships
 
@@ -241,7 +241,7 @@ Pages, posts, uploads, categories, citations, claims, comments, and the content 
 - `Content::CommunitiesBlock`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `string_translations` (has_many)
 - `Content::Css`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `text_translations` (has_many)
 - `Content::EventsBlock`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `string_translations` (has_many)
-- `Content::FileDownloadBlock`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `string_translations` (has_many), `text_translations` (has_many)
+- `Content::FileDownloadBlock`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `string_translations` (has_many), `text_translations` (has_many), `preview_image_attachment` (has_one)
 - `Content::Hero`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_content` (has_one), `rich_text_content_en` (has_one), `rich_text_content_fr` (has_one), `rich_text_content_es` (has_one), `rich_text_content_uk` (has_one)
 - `Content::Html`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `text_translations` (has_many)
 - `Content::IframeBlock`: `seeds` (has_many), `background_image_file_attachment` (has_one), `reports_received` (has_many), `string_translations` (has_many)

@@ -2,7 +2,7 @@
 title: Actual access by persona and data classification
 ---
 block-beta
-  columns 9
+  columns 10
   corner[" "]
   h0["financial non-public rows"]
   h1["member_private public rows"]
@@ -11,7 +11,8 @@ block-beta
   h4["personal non-public rows"]
   h5["platform_shared public rows"]
   h6["platform_shared non-public rows"]
-  h7["system non-public rows"]
+  h7["system public rows"]
+  h8["system non-public rows"]
   p0["anonymous"]
   c0_0["deny"]
   c0_1["allow"]
@@ -20,7 +21,8 @@ block-beta
   c0_4["mixed"]
   c0_5["mixed"]
   c0_6["deny"]
-  c0_7["deny"]
+  c0_7["allow"]
+  c0_8["deny"]
   p1["signed_in_non_member"]
   c1_0["deny"]
   c1_1["allow"]
@@ -29,7 +31,8 @@ block-beta
   c1_4["mixed"]
   c1_5["mixed"]
   c1_6["mixed"]
-  c1_7["deny"]
+  c1_7["allow"]
+  c1_8["deny"]
   p2["community_member"]
   c2_0["deny"]
   c2_1["allow"]
@@ -38,7 +41,8 @@ block-beta
   c2_4["mixed"]
   c2_5["mixed"]
   c2_6["mixed"]
-  c2_7["deny"]
+  c2_7["allow"]
+  c2_8["mixed"]
   p3["community_contributor"]
   c3_0["deny"]
   c3_1["allow"]
@@ -47,7 +51,8 @@ block-beta
   c3_4["mixed"]
   c3_5["mixed"]
   c3_6["mixed"]
-  c3_7["deny"]
+  c3_7["allow"]
+  c3_8["mixed"]
   p4["community_organizer"]
   c4_0["deny"]
   c4_1["allow"]
@@ -56,7 +61,8 @@ block-beta
   c4_4["mixed"]
   c4_5["mixed"]
   c4_6["mixed"]
-  c4_7["deny"]
+  c4_7["allow"]
+  c4_8["mixed"]
   p5["platform_manager"]
   c5_0["mixed"]
   c5_1["allow"]
@@ -65,7 +71,8 @@ block-beta
   c5_4["mixed"]
   c5_5["allow"]
   c5_6["mixed"]
-  c5_7["mixed"]
+  c5_7["allow"]
+  c5_8["mixed"]
   p6["platform_steward"]
   c6_0["mixed"]
   c6_1["allow"]
@@ -74,7 +81,8 @@ block-beta
   c6_4["mixed"]
   c6_5["allow"]
   c6_6["mixed"]
-  c6_7["mixed"]
+  c6_7["allow"]
+  c6_8["mixed"]
   p7["safety_reviewer"]
   c7_0["pending"]
   c7_1["pending"]
@@ -84,6 +92,7 @@ block-beta
   c7_5["pending"]
   c7_6["pending"]
   c7_7["pending"]
+  c7_8["pending"]
   p8["remote_operator"]
   c8_0["pending"]
   c8_1["pending"]
@@ -93,6 +102,7 @@ block-beta
   c8_5["pending"]
   c8_6["pending"]
   c8_7["pending"]
+  c8_8["pending"]
   p9["support_grantee"]
   c9_0["pending"]
   c9_1["pending"]
@@ -102,6 +112,7 @@ block-beta
   c9_5["pending"]
   c9_6["pending"]
   c9_7["pending"]
+  c9_8["pending"]
   p10["record_owner"]
   c10_0["mixed"]
   c10_1["allow"]
@@ -111,6 +122,7 @@ block-beta
   c10_5["allow"]
   c10_6["allow"]
   c10_7["n/a"]
+  c10_8["n/a"]
   p11["blocked_user"]
   c11_0["n/a"]
   c11_1["allow"]
@@ -120,6 +132,7 @@ block-beta
   c11_5["deny"]
   c11_6["deny"]
   c11_7["n/a"]
+  c11_8["n/a"]
   classDef heat_allow fill:#cfe8cf,stroke:#2e6b2e,color:#111
   classDef heat_deny fill:#f3d0d0,stroke:#8a2a2a,color:#111
   classDef heat_mixed fill:#f6e7b4,stroke:#8a6d1a,color:#111
@@ -132,7 +145,8 @@ block-beta
   class c0_4 heat_mixed
   class c0_5 heat_mixed
   class c0_6 heat_deny
-  class c0_7 heat_deny
+  class c0_7 heat_allow
+  class c0_8 heat_deny
   class c1_0 heat_deny
   class c1_1 heat_allow
   class c1_2 heat_deny
@@ -140,7 +154,8 @@ block-beta
   class c1_4 heat_mixed
   class c1_5 heat_mixed
   class c1_6 heat_mixed
-  class c1_7 heat_deny
+  class c1_7 heat_allow
+  class c1_8 heat_deny
   class c2_0 heat_deny
   class c2_1 heat_allow
   class c2_2 heat_mixed
@@ -148,7 +163,8 @@ block-beta
   class c2_4 heat_mixed
   class c2_5 heat_mixed
   class c2_6 heat_mixed
-  class c2_7 heat_deny
+  class c2_7 heat_allow
+  class c2_8 heat_mixed
   class c3_0 heat_deny
   class c3_1 heat_allow
   class c3_2 heat_mixed
@@ -156,7 +172,8 @@ block-beta
   class c3_4 heat_mixed
   class c3_5 heat_mixed
   class c3_6 heat_mixed
-  class c3_7 heat_deny
+  class c3_7 heat_allow
+  class c3_8 heat_mixed
   class c4_0 heat_deny
   class c4_1 heat_allow
   class c4_2 heat_mixed
@@ -164,7 +181,8 @@ block-beta
   class c4_4 heat_mixed
   class c4_5 heat_mixed
   class c4_6 heat_mixed
-  class c4_7 heat_deny
+  class c4_7 heat_allow
+  class c4_8 heat_mixed
   class c5_0 heat_mixed
   class c5_1 heat_allow
   class c5_2 heat_deny
@@ -172,7 +190,8 @@ block-beta
   class c5_4 heat_mixed
   class c5_5 heat_allow
   class c5_6 heat_mixed
-  class c5_7 heat_mixed
+  class c5_7 heat_allow
+  class c5_8 heat_mixed
   class c6_0 heat_mixed
   class c6_1 heat_allow
   class c6_2 heat_deny
@@ -180,7 +199,8 @@ block-beta
   class c6_4 heat_mixed
   class c6_5 heat_allow
   class c6_6 heat_mixed
-  class c6_7 heat_mixed
+  class c6_7 heat_allow
+  class c6_8 heat_mixed
   class c7_0 heat_pending
   class c7_1 heat_pending
   class c7_2 heat_pending
@@ -189,6 +209,7 @@ block-beta
   class c7_5 heat_pending
   class c7_6 heat_pending
   class c7_7 heat_pending
+  class c7_8 heat_pending
   class c8_0 heat_pending
   class c8_1 heat_pending
   class c8_2 heat_pending
@@ -197,6 +218,7 @@ block-beta
   class c8_5 heat_pending
   class c8_6 heat_pending
   class c8_7 heat_pending
+  class c8_8 heat_pending
   class c9_0 heat_pending
   class c9_1 heat_pending
   class c9_2 heat_pending
@@ -205,6 +227,7 @@ block-beta
   class c9_5 heat_pending
   class c9_6 heat_pending
   class c9_7 heat_pending
+  class c9_8 heat_pending
   class c10_0 heat_mixed
   class c10_1 heat_allow
   class c10_2 heat_mixed
@@ -213,6 +236,7 @@ block-beta
   class c10_5 heat_allow
   class c10_6 heat_allow
   class c10_7 heat_na
+  class c10_8 heat_na
   class c11_0 heat_na
   class c11_1 heat_allow
   class c11_2 heat_deny
@@ -221,3 +245,4 @@ block-beta
   class c11_5 heat_deny
   class c11_6 heat_deny
   class c11_7 heat_na
+  class c11_8 heat_na

@@ -188,6 +188,7 @@ Registered: `page`, `content_block`, `page_block`, `navigation_area`, `navigatio
 |---|---|---|
 | 17 | Natural keys are not always a column: social accounts and join rows have none | `within:` and `by_refs:` key kinds |
 | 18 | `Page` has no cover or share image attachment, so the page share image needs a model change | Open model work item, not worked around |
+| 19 | Content blocks were seeded through their base fields only, so Image, gallery, file download and other subtypes could not carry their own content | `sti :type, allowed:, profile:` derives each subclass's translated fields, attachments and references from the model; see below |
 | 19 | `Event.identifier` was globally unique (index on `identifier` alone), unlike pages and uploads | Fixed: unique on `(identifier, platform_id)` where `platform_id` is not null, like posts and pages; the Identifier concern already validated per platform. Covered by the two-platform isolation suite |
 
 The registry spec checks each declared attribute is writable on the model, each attachment exists, and each reference points at a registered type, so a drifting model fails CI.
@@ -281,3 +282,13 @@ Each successful plant writes, inside the same transaction, one platform-scoped `
 ![Seed provenance model](../../diagrams/exports/png/seed_packet_provenance_model.png)
 
 Source: [seed_packet_provenance_model.mmd](../../diagrams/source/seed_packet_provenance_model.mmd)
+
+## Content block subtypes, list references and shared blobs
+
+A page built from the block palette (Image, ImageGallery, FileDownload, Hero, RichText and so on) needs each block's own fields, not only the base ones. For an STI type the registry asks the model: `sti :type, allowed:, profile:` calls the profile with the entry's subclass, which returns that subclass's translated fields (Mobility), attachments (Active Storage) and references. The planner, applier, snapshot and platform export use `writable_attributes_for`, `translated_attributes_for`, `attachments_for` and `references_for` with the record's own subclass, so a new block type is seedable the moment its model declares its fields.
+
+- **Fields and files.** `translations: { en: { alt_text, caption } }` and `files: [{ attachment: media, ... }]` are accepted on an `Image` entry; a field or attachment the subclass does not declare is a plan error.
+- **References stored as ids.** A block that keeps another record's id in `content_data` declares `Block.seed_references` (`{ slot => { to:, many: } }`) and a writer for the slot. `FileDownloadBlock` names an `upload`, `NavigationAreaBlock` a `navigation_area`, and `ImageGalleryBlock` its `images`.
+- **List references.** A slot declared `many: true` takes a list in `refs`, in display order: `refs: { images: [content_block:a, content_block:b] }`. A single reference where a list is expected, or the reverse, is a plan error. The record schema accepts either shape.
+- **Files before save.** The applier attaches files before it saves a record, so blocks that require their media (Image) validate.
+- **Shared blobs.** One plant uploads each file once. Records that name the same file (checksum, filename and content type) share one Active Storage blob. The cache lives for one plant of one platform, so a blob is never shared across platforms.

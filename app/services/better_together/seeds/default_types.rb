@@ -14,6 +14,7 @@ module BetterTogether
         register_redirects
         register_rbac
         register_billing
+        register_people
       end
 
       def self.register_content
@@ -28,7 +29,8 @@ module BetterTogether
         end
         Registry.register(:content_block) do
           model 'BetterTogether::Content::Block'
-          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.content_block_types }
+          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.content_block_types },
+                     profile: ->(klass) { BetterTogether::Seeds::DefaultTypes.content_block_profile(klass) }
           attributes :privacy, :visible, :css_settings, :html_attributes, :content_data, :media_settings, :template_path
           translated :content
           attachment :background_image_file
@@ -39,7 +41,18 @@ module BetterTogether
           reference :page, to: :page
           reference :block, to: :content_block
           position :position
+          export_scope { |platform| BetterTogether::Content::PageBlock.where(page_id: BetterTogether::Page.where(platform_id: platform.id).select(:id)) }
         end
+      end
+
+      # What one block subclass adds to the base block: its own translated fields, attachments (the base
+      # `background_image_file` stays declared on the type) and the records it points at through content_data ids.
+      def self.content_block_profile(klass)
+        {
+          translated: klass.respond_to?(:mobility_attributes) ? klass.mobility_attributes.map(&:to_sym) : [],
+          attachments: klass.reflect_on_all_attachments.map(&:name),
+          references: klass.respond_to?(:seed_references) ? klass.seed_references : {}
+        }
       end
 
       # Block subclasses are autoloaded, so load them before asking for descendants (outside eager-load
@@ -147,6 +160,37 @@ module BetterTogether
           natural_key by_refs: %i[role resource_permission]
           reference :role, to: :role
           reference :resource_permission, to: :resource_permission
+          export_scope { |platform| BetterTogether::RoleResourcePermission.where(role_id: BetterTogether::Role.where(platform_id: platform.id).select(:id)) }
+        end
+      end
+
+      # People and their memberships travel in a full export. Accounts (credentials) never do: a person
+      # is re-linked to an account when its owner claims it on the new host.
+      def self.register_people
+        Registry.register(:person) do
+          model 'BetterTogether::Person'
+          attributes :privacy
+          translated :name, :description
+          attachment :profile_image
+        end
+        Registry.register(:person_platform_membership) do
+          model 'BetterTogether::PersonPlatformMembership'
+          natural_key by_refs: %i[member joinable role]
+          platform_column nil
+          attributes :status, :starts_at, :ends_at
+          reference :member, to: :person
+          reference :joinable, to: :platform
+          reference :role, to: :role
+          export_scope { |platform| BetterTogether::PersonPlatformMembership.where(joinable_id: platform.id) }
+        end
+        Registry.register(:person_community_membership) do
+          model 'BetterTogether::PersonCommunityMembership'
+          natural_key by_refs: %i[member joinable role]
+          attributes :status, :starts_at, :ends_at
+          reference :member, to: :person
+          reference :joinable, to: :community
+          reference :role, to: :role
+          export_scope { |platform| BetterTogether::PersonCommunityMembership.where(joinable_id: BetterTogether::Community.where(platform_id: platform.id).select(:id)) }
         end
       end
 
@@ -213,7 +257,8 @@ module BetterTogether
       end
 
       private_class_method :register_content, :register_navigation, :register_files_and_events, :register_contacts,
-                           :register_redirects, :register_rbac, :register_billing, :register_billing_products, :register_billing_requirements
+                           :register_redirects, :register_rbac, :register_billing, :register_billing_products, :register_billing_requirements,
+                           :register_people
     end
   end
 end

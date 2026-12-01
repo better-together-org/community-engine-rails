@@ -271,8 +271,16 @@ attributes:
 
 ### Image
 - Purpose: single image with optional caption/alt/attribution.
-- Attributes: `media` (ActiveStorage), translated `alt_text`, `caption`, `attribution`; `media_settings.attribution_url`.
+- Attributes: `media` (ActiveStorage), translated `alt_text`, `caption`, `attribution`, `link_url` (http(s) address or site path; the picture renders inside a link when set); `media_settings.attribution_url`.
 - Validations: Content type (jpeg/png/gif/webp/svg) and size <100MB.
+
+### File Download
+
+Links an Upload as a titled card with its type and size. The card shows a picture in this order: the block's own
+`preview_image` (an uploaded cover), else the first page of the file when Active Storage can draw one, else the file
+icon. Drawing a PDF page needs `poppler-utils` (`pdftoppm`) on the host; the CE images install it, and a host app with
+its own Dockerfile must do the same (Active Storage also accepts `mupdf-tools`). Image processing uses libvips.
+Without a previewer the card falls back to the icon. See the Active Storage guide, "Previewing files".
 
 ### Html
 - Purpose: raw HTML string.

@@ -46,8 +46,14 @@ module BetterTogether
       return super unless SERVING_ACTIONS.include?(action_name.to_sym)
 
       platform = BetterTogether::PlatformRecordPolicy.resolve_current_platform
-      @resource ||= platform && Upload.where(platform_id: platform.id).find_by(id: id_param)
+      @resource ||= platform && find_serving_upload(platform)
       @resource.nil? ? handle_resource_not_found : @resource
+    end
+
+    # Seeded and migrated files keep their natural key as the identifier, so /f/:id accepts it as well as the UUID.
+    def find_serving_upload(platform)
+      scope = Upload.where(platform_id: platform.id)
+      scope.find_by(id: id_param) || scope.find_by(identifier: id_param)
     end
 
     def serve_file(disposition:)
