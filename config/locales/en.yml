@@ -1910,6 +1910,7 @@ en:
         refund_status_pending: Pending
         refund_status_recorded: Recorded by the seller
         refund_status_succeeded: Refunded
+        refund_status_voided: Cancelled by the processor
         refunded_total: Refunded %{amount}
         refunds_caption: Money given back for order %{number}
         refunds_heading: Refunds
