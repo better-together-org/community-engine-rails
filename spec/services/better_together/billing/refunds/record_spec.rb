@@ -121,4 +121,16 @@ RSpec.describe BetterTogether::Billing::Refunds::Record do
       expect(described_class.call(payment: untaxed, amount_cents: 500, idempotency_key: 'plain').tax_cents).to eq(0)
     end
   end
+
+  describe 'a refund the processor reports as cancelled or failed' do
+    %w[voided failed pending].each do |outcome|
+      it "does not tell anyone money was returned when it is #{outcome}" do
+        allow(BetterTogether::Billing::Notifications).to receive(:deliver)
+
+        described_class.call(payment:, amount_cents: 1000, idempotency_key: "n-#{outcome}", status: outcome)
+
+        expect(BetterTogether::Billing::Notifications).not_to have_received(:deliver).with('refund_issued', any_args)
+      end
+    end
+  end
 end

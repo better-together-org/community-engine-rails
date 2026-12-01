@@ -19,6 +19,9 @@ module BetterTogether
       class Record
         class Refused < StandardError; end
 
+        # Only money that moved is announced; a pending, failed or voided refund returned nothing (Resolve tells operators).
+        NOTICES = { 'recorded' => 'refund_recorded', 'succeeded' => 'refund_issued' }.freeze
+
         def self.call(...) = new(...).call
 
         def initialize(payment:, amount_cents:, idempotency_key:, status: nil, reason: nil, recorded_by: nil, # rubocop:disable Metrics/ParameterLists
@@ -101,7 +104,8 @@ module BetterTogether
           Orders::Settle.call(payment.order)
           return unless notify
 
-          Notifications.deliver(refund.status == 'recorded' ? 'refund_recorded' : 'refund_issued', subject: refund, actor: recorded_by)
+          event = NOTICES[refund.status]
+          Notifications.deliver(event, subject: refund, actor: recorded_by) if event
         end
       end
     end
