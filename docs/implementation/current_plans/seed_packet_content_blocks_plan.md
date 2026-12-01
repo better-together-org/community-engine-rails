@@ -62,10 +62,10 @@ One page is a list of page blocks in reading order, each the narrowest block tha
 | Foray page poster section | Image |
 | Foray page registration button | CallToAction |
 | Foray info and registration PDFs | FileDownload (upload ref) |
-| Past forays directory (24 cards: poster, place, dates, links, report) | EventsBlock (scope past) over Event records whose cover image is the poster; reports as FileDownload |
-| Omphalina volume grids (issue cards: cover, label, PDF) | one Image block per cover (caption = label) in an ImageGallery, plus FileDownload per issue PDF |
-| Resources media cards (image, title, text, link) | gap G1 below; interim Image + RichText pairs |
-| Science and citation lists | RichText (semantic lists) |
+| Past forays directory (24 cards: poster, place, dates, links, report) | One EventsBlock (scope all, limit 50) over the Event records; built and verified (22 dated forays listed; 2009 and 2021 have no date in the source, so they are not listed) |
+| Omphalina volume grids (issue cards: cover, label, PDF) | one FileDownload per issue; the cover is its `preview_image` |
+| Resources media cards (image, title, text, link) | FileDownload with `preview_image` (G1, resolved) |
+| Science and citation lists | RichText (semantic lists); custom classes such as `science-list` are dropped by the editor |
 | Board, mission, bylaws, policies | RichText |
 | Contacts | RichText + ContactDetail data |
 | Page share image | Page `feature_image` attachment (already in the registry, not yet emitted) |
@@ -74,12 +74,13 @@ One page is a list of page blocks in reading order, each the narrowest block tha
 
 | Id | Gap | Remedy |
 |---|---|---|
-| G1 | No linked card block (image, title, text, link) for resources and Omphalina issues | new `Content::LinkCard` block (image, title, text, url) and a `CardGrid`, or `link_url` on Image; separate PR |
-| G2 | Image has no `link_url` for a poster that links to its page | add field, registry picks it up automatically |
-| G3 | Gallery items cannot link or carry per-item text | covered by G1 |
+| G1 | No linked card block for resources and Omphalina issues | Resolved: FileDownload gains `preview_image` (first page of a PDF when poppler is installed); community-engine-rails #2450 |
+| G2 | Image has no `link_url` for a poster that links to its page | Resolved: community-engine-rails #2449 (generator does not use it yet) |
+| G3 | Gallery items cannot link or carry per-item text | No longer needed: cards are FileDownloads |
 | G4 | Past forays need Event records with cover image, place and links | Event registry check (cover attachment, location) |
 | G5 | Library does not list block images | Remediation 3 |
 | G6 | `show_title` duplicates the page h1 in the body | generator drops the body h1 when the page shows its title |
+| G8 | Events block needed an item limit above the default | Not a gap: `item_limit` is already configurable to 50 |
 | G7 | Page `feature_image` not emitted by the generator | generator change |
 
 ## Order of work
@@ -89,4 +90,6 @@ One page is a list of page blocks in reading order, each the narrowest block tha
 3. Blob reuse in the attacher.
 4. Media library query and picker.
 5. Generator: restructure pages into blocks, emit images as block media, feature images and Event covers; verify round trip counts and blob counts.
-6. G1 and G2 as separate small PRs.
+6. G1 and G2 as separate small PRs (#2450 and #2449). Done.
+
+Still open: undated forays 2009 and 2021, Hero and CallToAction for the home panels and registration buttons, address blocks stay Html until contact blocks exist, and the missing PDFs `Omphalina_XIV_No2.pdf` and `omphaline/App1.pdf`.
