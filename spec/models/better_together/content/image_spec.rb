@@ -205,6 +205,13 @@ module BetterTogether # :nodoc:
           expect(block).to be_valid
         end
 
+        it 'rejects an unsafe value in a locale other than the first present one' do
+          block.link_url_en = 'https://example.org/page'
+          block.link_url_fr = 'javascript:alert(1)'
+          expect(block).not_to be_valid
+          expect(block.errors[:link_url_fr]).to be_present
+        end
+
         ['javascript:alert(1)', '//evil.example/x', 'data:text/html,hi', 'ftp://example.org/x'].each do |bad|
           it "rejects #{bad}" do
             block.link_url = bad

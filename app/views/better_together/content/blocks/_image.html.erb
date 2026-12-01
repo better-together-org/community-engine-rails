@@ -2,7 +2,11 @@
   <%= cache [image.cache_key_with_version, media_url_cache_context] do %>
     <%# The picture, linked when the block has a link_url. %>
     <% picture = image_tag storage_proxy_url_for(image.media), class: "#{image.caption.present? || image.attribution.present? ? 'figure-img ' : ''}img-fluid d-block mx-auto", alt: image.alt_text %>
-    <% picture = link_to(picture, image.link_url, class: 'image-block-link') if image.link_url.present? %>
+    <%# A link whose only content is an image with no alt text needs a name: use the caption, else the address. %>
+    <% if image.link_url.present? %>
+      <% link_label = image.alt_text.blank? ? (image.caption.presence || image.link_url) : nil %>
+      <% picture = link_to(picture, image.link_url, class: 'image-block-link', aria: { label: link_label }) %>
+    <% end %>
     <% if image.caption.present? || image.attribution.present? %>
       <figure class="figure text-center w-100">
         <%= picture %>

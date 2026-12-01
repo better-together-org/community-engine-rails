@@ -32,4 +32,22 @@ RSpec.describe 'better_together/content/blocks/_image' do
     expect(rendered).to have_css('figure a.image-block-link[href="https://example.org/p"] img.figure-img')
     expect(rendered).to have_css('figcaption', text: 'Poster')
   end
+
+  it 'names a linked image that has no alt text from its caption' do
+    block.update!(alt_text: '', caption: 'Poster', link_url: 'https://example.org/p')
+    render_block
+    expect(rendered).to have_css('a.image-block-link[aria-label="Poster"]')
+  end
+
+  it 'falls back to the address when there is no alt text or caption' do
+    block.update!(alt_text: '', link_url: '/en/past-forays')
+    render_block
+    expect(rendered).to have_css('a.image-block-link[aria-label="/en/past-forays"]')
+  end
+
+  it 'leaves the link name to the alt text when there is one' do
+    block.update!(alt_text: 'Foray poster', link_url: '/en/past-forays')
+    render_block
+    expect(rendered).to have_css('a.image-block-link:not([aria-label])')
+  end
 end

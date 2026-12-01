@@ -30,18 +30,24 @@ module BetterTogether
                 }
 
       # Where the picture leads when clicked: a full http(s) address or a path on this site (`/en/about`).
-      validates :link_url,
-                format: {
-                  with: %r{\A(https?://[a-zA-Z0-9\-.]+\.[a-z]{2,}(/\S*)?|/(?!/)\S*)\z},
-                  allow_blank: true,
-                  message: 'must be an http(s) address or a path starting with /'
-                }
+      # Checked in every locale: a page rendered in French uses the French value, not the first one present.
+      LINK_URL_FORMAT = %r{\A(https?://[a-zA-Z0-9\-.]+\.[a-z]{2,}(/\S*)?|/(?!/)\S*)\z}
+      validate :link_url_valid_in_every_locale
 
       validates :media,
                 presence: true,
                 attached: true,
                 content_type: CONTENT_TYPES,
                 size: { less_than: 100.megabytes, message: 'is too large' }
+
+      def link_url_valid_in_every_locale
+        I18n.available_locales.each do |locale|
+          value = public_send(:"link_url_#{locale}")
+          next if value.blank? || LINK_URL_FORMAT.match?(value)
+
+          errors.add(:"link_url_#{locale}", :invalid, message: 'must be an http(s) address or a path starting with /')
+        end
+      end
 
       def self.content_addable?(actor: nil) # rubocop:disable Lint/UnusedMethodArgument
         true
