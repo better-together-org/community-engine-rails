@@ -1,0 +1,11 @@
+{
+  "name": "billing_fixed_date_subscription_plain",
+  "device": "desktop",
+  "url": "/en/billing/subscriptions/d594ab38-4200-4dcd-948c-3f03ea1ee32a",
+  "title": "Garden membership | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_subscription_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb"
+}

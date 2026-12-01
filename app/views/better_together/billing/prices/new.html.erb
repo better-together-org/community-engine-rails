@@ -19,14 +19,17 @@
     <% end %>
     <div class="row g-3 mb-4">
       <div class="col-sm-4">
-        <%= form.label :amount, t('better_together.billing.prices.field_amount'), class: 'form-label' %>
-        <%= form.text_field :amount, value: @price.amount_field_value, class: 'form-control', inputmode: 'decimal', required: true, autocomplete: 'off' %>
+        <%= form.label :amount, t('better_together.billing.prices.field_amount'), for: 'billing-price-amount', class: 'form-label' %>
+        <%= form.text_field :amount, value: @price.amount_field_value, id: 'billing-price-amount', class: 'form-control', inputmode: 'decimal', required: true, autocomplete: 'off' %>
       </div>
       <div class="col-sm-4">
-        <%= form.label :currency, t('better_together.billing.prices.field_currency'), class: 'form-label' %>
+        <%= form.label :currency, t('better_together.billing.prices.field_currency'), for: 'billing-price-currency', class: 'form-label' %>
         <%= form.select :currency, BetterTogether::Billing::Configuration.enabled_currencies(billing_owner) | [@price.currency].compact_blank, {}, class: 'form-select', id: 'billing-price-currency' %>
       </div>
     </div>
+    <% if billing_fixed_date_terms_enabled?(billing_owner) && @product.is_a?(BetterTogether::Billing::Plan) %>
+      <%= render 'better_together/billing/prices/term_end_fields', form: %>
+    <% end %>
     <div class="mb-4" id="billing-price-label-fields">
       <%= render 'better_together/shared/translated_string_field', model: @price, form:, attribute: :label %>
       <div class="form-text"><%= t('better_together.billing.prices.field_label_hint') %></div>

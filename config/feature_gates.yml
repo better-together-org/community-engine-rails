@@ -47,3 +47,9 @@ features:
     default_rollout: alpha
     owner_surface: both
     category: messaging
+  - key: billing_fixed_date_terms
+    name: Billing fixed-date terms
+    description: Lets stewards make billing prices that end on a calendar date (a season, or a yearly term) and shows them in the catalog, checkout and subscription screens. The engine ships first and the screens follow, so nothing shows yet.
+    default_rollout: alpha
+    owner_surface: ui
+    category: billing

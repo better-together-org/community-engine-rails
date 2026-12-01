@@ -11,6 +11,7 @@
       <% end %>
     <% end %>
     <p id="<%= dom_id(plan, "#{prefix}_price") %>" class="h4 mb-3"><%= render 'better_together/billing/catalog/price', plan: %></p>
+    <%= render 'better_together/billing/catalog/term_note', price: billing_fixed_date_price(plan), scope: "#{prefix}_term_note" %>
     <% if plan.display_participant_summary.present? %>
       <p class="text-body-secondary"><%= plan.display_participant_summary %></p>
     <% end %>

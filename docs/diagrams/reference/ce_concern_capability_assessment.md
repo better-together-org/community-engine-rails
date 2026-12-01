@@ -25,6 +25,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Billing::Billable` | Billable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::CheckoutTaxPreview` | Checkouttaxpreview | `Billing::CheckoutsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::EncryptedAttributes` | Encryptedattributes | `Billing::Order`, `Billing::OfflinePayment`, `Billing::ProcessorSetting`, `Billing::Event` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Billing::FixedDateTerms` | Fixeddateterms | `Billing::Price` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::Listing` | Listing | `Billing::Plan` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::LocalizedSnapshot` | Localizedsnapshot | `Billing::OrderAgreementAcceptance`, `Billing::LineItem` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::MajorAmount` | Majoramount | `Billing::Plan` | Review the concern source for configuration-specific coupling or visibility implications. |

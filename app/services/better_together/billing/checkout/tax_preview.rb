@@ -31,7 +31,7 @@ module BetterTogether
         # How many of each, in the order of `purchasables`: the buyer chose a quantity of the main item, extras are one each.
         def quantities = purchasables.each_index.map { |index| index.zero? ? quantity : 1 }
 
-        def total_cents = purchasables.zip(quantities).sum { |purchasable, count| purchasable.amount_cents * count } + added_cents
+        def total_cents = purchasables.zip(quantities).sum { |purchasable, count| first_term_cents(purchasable) * count } + added_cents
 
         # Every tax on the plan, as the calculator worked it out.
         def tax_lines = result ? result.lines : []
@@ -47,8 +47,13 @@ module BetterTogether
           return unless known?
 
           @result ||= Tax::Calculator.for_lines(purchasables.zip(quantities).map do |purchasable, count|
-            { purchasable:, quantity: count }
+            { purchasable:, quantity: count, unit_amount_cents: first_term_cents(purchasable) }
           end, platform: @platform, **place)
+        end
+
+        # What the first term costs: a share of the price for a term that ends on a date and is joined part way through.
+        def first_term_cents(purchasable)
+          purchasable.respond_to?(:first_term_amount_cents) ? purchasable.first_term_amount_cents : purchasable.amount_cents
         end
 
         def place = Orders::BillingAddressSnapshot.new(@address).tax_address

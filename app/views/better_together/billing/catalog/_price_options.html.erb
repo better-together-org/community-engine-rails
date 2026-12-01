@@ -9,6 +9,7 @@
           <span id="<%= dom_id(price, :catalog_option_price) %>">
             <%= render 'better_together/billing/catalog/price', plan: price %>
             <% if price.label.present? %><span class="text-body-secondary"> · <%= price.label %></span><% end %>
+            <%= render 'better_together/billing/catalog/term_note', price: %>
           </span>
           <%= link_to new_billing_checkout_path(price_id: price.id, locale: I18n.locale), id: dom_id(price, :catalog_option_buy),
                                                                                          class: 'btn btn-outline-primary btn-sm' do %>

@@ -15,6 +15,7 @@
   <dl id="<%= dom_id(@term, :details) %>" class="row mb-4">
     <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_through') %></dt>
     <dd class="col-sm-9" id="subscriber-through"><%= billing_time(subscription.current_period_end, date_only: true) %></dd>
+    <%= render 'better_together/billing/subscriptions/term_dates', term: @term, subscription: subscription, prefix: 'subscriber' %>
     <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_method') %></dt>
     <dd class="col-sm-9" id="subscriber-method"><%= billing_payment_method_label(@term.payment_method) %></dd>
     <% if @term.grace_ends_at %>
@@ -32,7 +33,7 @@
                     method: :patch, class: 'btn btn-outline-secondary', id: 'subscriber-price-btn',
                     form: { data: { turbo_confirm: t('better_together.billing.subscribers.move_to_current_price_confirm') } } %>
     <% end %>
-    <% if billing_subscription_resumable?(@term.pay_subscription) %>
+    <% if billing_subscription_resumable?(@term.pay_subscription, term: @term) %>
       <%= button_to t('better_together.billing.subscribers.resume'), resume_billing_subscriber_path(@term, locale: I18n.locale), method: :patch,
                     class: 'btn btn-outline-primary', id: 'subscriber-resume-btn',
                     form: { data: { turbo_confirm: t('better_together.billing.subscribers.resume_confirm') } } %>

@@ -1289,6 +1289,39 @@ fr:
           processed: Traité
           replayed: Relancé
         table_caption: Événements de paiement et leur état
+      fixed_terms:
+        badge_season: Saison
+        badge_yearly: Date annuelle
+        closed: 'Plus en vente : il reste moins de %{days} jours'
+        day_format: "%-d %B"
+        ended_on: Terminé le %{date}
+        ends_on: Se termine le %{date}
+        field_ends: Fin
+        field_renews: Renouvellement
+        first_term_full: 'Première période : %{amount}'
+        first_term_share: 'À partir d’aujourd’hui : %{amount} (une part de %{full})'
+        form:
+          ends_on: Date de fin
+          hint: Une période peut durer un certain temps ou se terminer à une date
+            du calendrier, comme la fin d’une saison.
+          kind_date: À une date
+          kind_length: Après une durée
+          leap_note: Une période qui se termine le 29 février se termine le 28 février
+            les autres années.
+          legend: Fin de la période
+          min_days_left: Arrêter la vente quand il reste moins de jours
+          repeats: Répéter chaque année à la même date
+          short_first_term: Qui s’inscrit en cours de période paie
+          short_full: Le prix complet
+          short_next: Rien maintenant ; commence à la période suivante
+          short_prorated: Une part du prix, selon les jours restants
+          starts_on: Date de début
+          starts_on_hint: Nécessaire pour répartir le prix au jour près pour qui arrive
+            en retard.
+          term_end_kind: La période se termine
+        renews_every: Se renouvelle chaque année le %{day}
+        stops_on: S’arrête le %{date}
+        zone_note: Les dates suivent le fuseau horaire de la plateforme (%{zone}).
       grants:
         add: Ajouter
         add_confirm: Ajouter ceci au forfait ?
@@ -1416,6 +1449,10 @@ fr:
         orders_none: Vous n’avez passé aucune commande.
         plans_heading: Forfaits actifs
         plans_none: Vous n’avez aucun forfait actif.
+        portal_button: Gérer le moyen de paiement et les factures
+        portal_heading: Carte et factures
+        portal_hint: Mettez à jour votre carte et consultez vos factures sur la page
+          du prestataire de paiement.
         renews: Renouvellement le %{date}
         settings_addresses: Adresses de facturation
         settings_heading: Paramètres de facturation
@@ -1676,6 +1713,10 @@ fr:
             body: Votre renouvellement de %{plan} de %{amount} n’est toujours pas
               payé. Votre période en cours se termine le %{date}.
             title: 'Rappel : le renouvellement %{number} n’est pas payé'
+        season_ending:
+          buyer:
+            body: Votre %{plan} se termine le %{date} et ne sera pas renouvelé.
+            title: Votre %{plan} se termine bientôt
         settings_changed:
           body: Quelqu’un a modifié la façon dont les acheteurs paient (%{method}).
             Si vous ne vous y attendiez pas, vérifiez-le maintenant.
@@ -2077,6 +2118,9 @@ fr:
         toggle_deactivate: Desactiver
         update_submit: Mettre a jour le plan
         updated: Plan de facturation mis a jour avec succes.
+      portal:
+        unavailable: Nous n'avons pas pu ouvrir la page du prestataire de paiement.
+          Veuillez réessayer plus tard.
       prices:
         archive: Retirer de la vente
         archive_confirm: Retirer ce prix de la vente ? Les commandes déjà passées
@@ -2563,6 +2607,11 @@ fr:
         plan_change_refused:
           different_schedule: Ce forfait est facturé selon un autre calendrier ou
             une autre devise, vous ne pouvez donc pas y passer d'ici.
+          different_term_end: Ce forfait se termine à une autre date, vous ne pouvez
+            donc pas y passer d’ici.
+          fixed_date_term: Un abonnement qui se termine à une date fixe ne peut pas
+            changer de forfait maintenant. Changez à la prochaine période, ou annulez
+            et achetez de nouveau.
           not_available: Ce forfait n'est pas disponible.
           not_running: Cet abonnement ne peut pas changer de forfait pour le moment.
           over_limit: Vous utilisez plus que ce que permet ce forfait. Libérez d'abord
@@ -7844,6 +7893,7 @@ fr:
       already_on_the_plan: figure déjà dans le forfait ; modifiez-le plutôt
       already_pending: Une demande de remboursement est déjà en attente sur cette
         commande.
+      before_end: doit précéder la date de fin
       blank: doit être rempli(e)
       cannot_be_the_host: ne peut pas être la plateforme hôte
       confirmation: ne concorde pas avec %{attribute}
@@ -7851,6 +7901,10 @@ fr:
         demander un(e) autre
       country_not_supported: n'est pas disponible en %{country}
       currency_mismatch: doit correspondre à la devise de sa commande
+      date_fields_need_date_term: les dates ne s’appliquent qu’à un prix dont la durée
+        se termine à une date
+      date_term_needs_local_plan: une durée à date fixe ne convient qu’à un forfait
+        payé par des moyens réglés ici, et pas à un forfait d’hébergement
       denied_for_trusted_domain: ne peut pas être accordé par un domaine de courriel
       empty: doit être rempli(e)
       equal_to: doit être égal à %{count}
@@ -7878,7 +7932,12 @@ fr:
       lookup_failed: n’a pas pu être vérifié auprès du processeur de paiement
       model_invalid: 'Validation échouée : %{errors}'
       must_be_a_primary_plan: doit être un forfait qui n'est pas une option
+      must_be_in_future: doit être un jour qui n’est pas passé
       must_be_on_sale: doit être en vente
+      needed_to_share_by_days: est nécessaire pour répartir le prix par jours ; ajoutez-la
+        ou facturez le prix complet
+      next_term_needs_repeat: ne fonctionne que pour une durée qui se répète chaque
+        année
       no_payment_method: doit avoir un processeur en ligne ou au moins un autre mode
         de paiement
       not_a_community_role: doit être un rôle de communauté
@@ -7890,6 +7949,7 @@ fr:
         dehors d'un processeur"
       not_configured: n'est pas configuré pour cette plateforme
       not_enabled: n'est pas une devise activée sur cette plateforme
+      not_for_repeating: n’est pas utilisée par une durée qui se répète chaque année
       not_for_until_used: ne s'applique qu'à une durée fixe
       not_found: n’a pas été trouvé(e)
       not_found_at_processor: est introuvable chez le processeur de paiement
@@ -7936,6 +7996,7 @@ fr:
       weak_password: n'est pas assez fort. Considérez ajouter un nombre, des symboles
         ou plus de lettres pour le renforcer. Évitez d'utiliser le mot 'mot de passe',
         votre date de naissance ou d'autres mots de passe communs faciles à deviner.
+      within_a_year: doit être la prochaine date de fin, dans l’année
       wrong_length:
         one: ne fait pas la bonne longueur (doit comporter %{count} caractère)
         other: ne fait pas la bonne longueur (doit comporter %{count} caractères)

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T02:49:40Z",
+  "generated_at": "2026-11-30T20:24:06Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -31354,16 +31354,16 @@
               "string"
             ],
             [
+              "short_first_term",
+              "string"
+            ],
+            [
+              "term_end_kind",
+              "string"
+            ],
+            [
               "active",
               "boolean"
-            ],
-            [
-              "primary",
-              "boolean"
-            ],
-            [
-              "amount_cents",
-              "integer"
             ]
           ],
           "validations": [
@@ -31371,10 +31371,10 @@
             "PresenceValidator: currency",
             "InclusionValidator: currency (in=[\"AUD\", \"BRL\", \"CAD\", \"CHF\", \"CNY\", \"DKK\", \"EUR\", \"GBP\", \"HKD\", \"INR\", \"JPY\", \"KRW\", \"MXN\", \"NOK\", \"NZD\", \"PLN\", \"SEK\", \"SGD\", \"USD\", \"ZAR\"])",
             "NumericalityValidator: amount_cents (greater_than_or_equal_to=0, only_integer=true)",
-            "InclusionValidator: kind (in=[\"one_time\", \"recurring\"])",
-            "InclusionValidator: interval (if=:recurring?, in=[\"month\", \"year\"])",
-            "AbsenceValidator: interval (unless=:recurring?)",
-            "NumericalityValidator: interval_count (only_integer=true, greater_than=0, less_than_or_equal_to=36)"
+            "InclusionValidator: term_end_kind (in=[\"length\", \"fixed_date\"])",
+            "InclusionValidator: short_first_term (in=[\"prorated\", \"full\", \"next_term\"])",
+            "NumericalityValidator: min_days_left (only_integer=true, greater_than_or_equal_to=1, less_than_or_equal_to=366)",
+            "InclusionValidator: kind (in=[\"one_time\", \"recurring\"])"
           ],
           "belongs_to": [
             {
@@ -31402,6 +31402,7 @@
             "label"
           ],
           "concerns": [
+            "BetterTogether::Billing::FixedDateTerms",
             "BetterTogether::Billing::MajorAmount",
             "BetterTogether::Billing::PlatformBound",
             "BetterTogether::Billing::Pricing",
@@ -42345,6 +42346,15 @@
             "Billing::TaxRegistration",
             "Billing::TaxLine",
             "Billing::RefundRequest"
+          ]
+        },
+        {
+          "name": "BetterTogether::Billing::FixedDateTerms",
+          "label": "Billing::FixedDateTerms",
+          "capability": "Fixeddateterms",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Billing::Price"
           ]
         },
         {

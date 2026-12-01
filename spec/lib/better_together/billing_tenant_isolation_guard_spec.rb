@@ -26,7 +26,7 @@ RSpec.describe 'Billing tenant isolation guard' do # rubocop:disable RSpec/Descr
   let(:sweep_jobs) do
     %w[dead_letter_stale_billing_events_job enqueue_stuck_billing_events_job redact_expired_event_payloads_job
        prune_stale_pay_webhooks_job expire_orders_job expire_offline_payments_job remind_offline_confirmations_job
-       expire_credit_lots_job generate_renewals_job advance_subscriptions_job remind_renewals_job
+       expire_credit_lots_job generate_renewals_job advance_subscriptions_job remind_renewals_job remind_season_ends_job
        sync_entitlement_job sync_plan_entitlements_job lapse_entitlements_job]
   end
 

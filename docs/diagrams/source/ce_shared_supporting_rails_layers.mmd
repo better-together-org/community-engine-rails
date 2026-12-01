@@ -232,6 +232,10 @@ classDiagram
       <<Controller>>
       concerns: Billing::OwnerScoped, Billing::PersonLookup, Billing::TabFrameLayout, ConsentCookieSync +5
     }
+    class BetterTogether__Billing__PortalsController["Billing::PortalsController"] {
+      <<Controller>>
+      concerns: Billing::OwnerScoped, Billing::TabFrameLayout, ConsentCookieSync, InvitationSessionManagement +4
+    }
     class BetterTogether__Billing__PricesController["Billing::PricesController"] {
       <<Controller>>
       models: Billing::Price
@@ -564,7 +568,7 @@ classDiagram
       <<Model>>
       table: better_together_billing_prices
       translates: label
-      concerns: Billing::MajorAmount, Billing::PlatformBound, Billing::Pricing, Billing::Purchasable +1
+      concerns: Billing::FixedDateTerms, Billing::MajorAmount, Billing::PlatformBound, Billing::Pricing +2
       weak refs: owner: string_translations
     }
     class BetterTogether__Billing__Product["Billing::Product"] {
@@ -983,6 +987,7 @@ classDiagram
   BetterTogether__Billing__OrderPaymentsController --|> BetterTogether__ApplicationController
   BetterTogether__Billing__OrderReceiptsController --|> BetterTogether__ApplicationController
   BetterTogether__Billing__PeopleController --|> BetterTogether__ApplicationController
+  BetterTogether__Billing__PortalsController --|> BetterTogether__ApplicationController
   BetterTogether__Billing__PricesController ..> BetterTogether__Billing__Price : manages
   BetterTogether__Billing__PricesController --|> BetterTogether__ApplicationController
   BetterTogether__Billing__ProductsController ..> BetterTogether__Billing__Product : manages

@@ -11,10 +11,11 @@
   <dl id="<%= dom_id(@term, :details) %>" class="row mb-4">
     <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_through') %></dt>
     <dd class="col-sm-9" id="subscription-through"><%= billing_time(subscription.current_period_end, date_only: true) %></dd>
-    <% if (continuation = billing_subscription_continuation(subscription)) %>
+    <% if (continuation = billing_subscription_continuation(subscription, term: @term)) %>
       <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_continues') %></dt>
       <dd class="col-sm-9" id="subscription-continues"><%= continuation %></dd>
     <% end %>
+    <%= render 'better_together/billing/subscriptions/term_dates', term: @term, subscription: subscription, prefix: 'subscription' %>
     <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_price') %></dt>
     <dd class="col-sm-9" id="subscription-price"><%= billing_amount(@term.unit_amount_cents, @term.currency) %></dd>
     <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_method') %></dt>
@@ -30,7 +31,7 @@
       <%= button_to t('better_together.billing.subscriptions.cancel'), cancel_billing_subscription_path(@term, locale: I18n.locale, back_to: back_to_path(nil)), method: :patch,
                     class: 'btn btn-outline-danger', id: 'subscription-cancel-btn',
                     form: { data: { turbo_confirm: t('better_together.billing.subscriptions.cancel_confirm') } } %>
-    <% elsif billing_subscription_resumable?(subscription) %>
+    <% elsif billing_subscription_resumable?(subscription, term: @term) %>
       <%= button_to t('better_together.billing.subscriptions.resume'), resume_billing_subscription_path(@term, locale: I18n.locale, back_to: back_to_path(nil)), method: :patch,
                     class: 'btn btn-outline-primary', id: 'subscription-resume-btn',
                     form: { data: { turbo_confirm: t('better_together.billing.subscriptions.resume_confirm') } } %>

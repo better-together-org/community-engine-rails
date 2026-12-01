@@ -102,6 +102,21 @@
       </section>
     <% end %>
 
+    <% if @portal_available %>
+      <section id="billing-hub-portal" class="col-12" aria-labelledby="billing-hub-portal-heading">
+        <div class="card">
+          <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <h2 id="billing-hub-portal-heading" class="h5 mb-1"><%= t('better_together.billing.hub.portal_heading') %></h2>
+              <p id="billing-hub-portal-hint" class="text-body-secondary mb-0"><%= t('better_together.billing.hub.portal_hint') %></p>
+            </div>
+            <%= button_to t('better_together.billing.hub.portal_button'), billing_portal_path(locale: I18n.locale), method: :post,
+                          id: 'billing-hub-portal-button', class: 'btn btn-outline-primary', form: { id: 'billing-hub-portal-form' } %>
+          </div>
+        </div>
+      </section>
+    <% end %>
+
     <section id="billing-hub-credit" class="col-lg-6" aria-labelledby="billing-hub-credit-heading">
       <div class="card h-100">
         <div class="card-header d-flex justify-content-between align-items-baseline">

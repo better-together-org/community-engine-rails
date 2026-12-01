@@ -1281,6 +1281,37 @@ en:
           processed: Done
           replayed: Retried
         table_caption: Payment events and their state
+      fixed_terms:
+        badge_season: Season
+        badge_yearly: Yearly date
+        closed: 'No longer for sale: fewer than %{days} days are left'
+        day_format: "%B %-d"
+        ended_on: Ended on %{date}
+        ends_on: Ends on %{date}
+        field_ends: Ends
+        field_renews: Renews
+        first_term_full: 'First term: %{amount}'
+        first_term_share: 'From today: %{amount} (a share of %{full})'
+        form:
+          ends_on: End date
+          hint: A term can run for a length of time, or end on a calendar date such
+            as the end of a season.
+          kind_date: On a date
+          kind_length: After a length of time
+          leap_note: A term ending on February 29 ends on February 28 in other years.
+          legend: When the term ends
+          min_days_left: Stop selling when fewer days are left
+          repeats: Repeat every year on the same date
+          short_first_term: Someone who joins part way through pays
+          short_full: The full price
+          short_next: Nothing now; they start with the next term
+          short_prorated: A share of the price, by days left
+          starts_on: Start date
+          starts_on_hint: Needed to share the price by days for someone joining late.
+          term_end_kind: The term ends
+        renews_every: Renews every year on %{day}
+        stops_on: Stops on %{date}
+        zone_note: Dates are in the platform time zone (%{zone}).
       grants:
         add: Add
         add_confirm: Add this to the plan?
@@ -1405,6 +1436,10 @@ en:
         orders_none: You have not placed any orders.
         plans_heading: Active plans
         plans_none: You have no active plans.
+        portal_button: Manage payment method and invoices
+        portal_heading: Card and invoices
+        portal_hint: Update your card and see your invoices on the payment provider's
+          own page.
         renews: Renews %{date}
         settings_addresses: Billing addresses
         settings_heading: Billing settings
@@ -1652,6 +1687,10 @@ en:
             body: Your %{plan} renewal for %{amount} is still unpaid. Your current
               period ends on %{date}.
             title: 'Reminder: renewal %{number} is unpaid'
+        season_ending:
+          buyer:
+            body: Your %{plan} ends on %{date} and will not renew.
+            title: Your %{plan} ends soon
         settings_changed:
           body: Someone changed how buyers pay (%{method}). If you did not expect
             this, check it now.
@@ -2032,6 +2071,9 @@ en:
         toggle_deactivate: Deactivate
         update_submit: Update plan
         updated: Billing plan updated successfully.
+      portal:
+        unavailable: We could not open the payment provider's page. Please try again
+          later.
       prices:
         archive: Take off sale
         archive_confirm: Take this price off sale? Orders already placed keep it.
@@ -2496,6 +2538,10 @@ en:
         plan_change_refused:
           different_schedule: That plan bills on a different schedule or currency,
             so you cannot move to it from here.
+          different_term_end: That plan ends on a different date, so you cannot move
+            to it from here.
+          fixed_date_term: A subscription that ends on a set date cannot change plan
+            right now. Move from the next period, or cancel and buy again.
           not_available: That plan is not available.
           not_running: This subscription cannot change plan right now.
           over_limit: You are using more than that plan allows. Free some space first,
@@ -7605,6 +7651,7 @@ en:
       already_confirmed: was already confirmed, please try signing in
       already_on_the_plan: is already on the plan; edit it instead
       already_pending: There is already a refund request waiting on this order.
+      before_end: must be before the end date
       blank: can't be blank
       cannot_be_the_host: cannot be the host platform
       confirmation: doesn't match %{attribute}
@@ -7612,6 +7659,10 @@ en:
         request a new one
       country_not_supported: is not available in %{country}
       currency_mismatch: must match the currency of its order
+      date_fields_need_date_term: dates only apply to a price whose term ends on a
+        date
+      date_term_needs_local_plan: a date-based term is only for a plan paid by methods
+        settled here, and not a hosting plan
       denied_for_trusted_domain: cannot be granted by an email domain
       empty: can't be empty
       equal_to: must be equal to %{count}
@@ -7638,7 +7689,11 @@ en:
       lookup_failed: could not be verified with the payment processor
       model_invalid: 'Validation failed: %{errors}'
       must_be_a_primary_plan: must be a plan that is not an add-on
+      must_be_in_future: must be a day that has not passed
       must_be_on_sale: must be on sale
+      needed_to_share_by_days: is needed to share the price by days; add it, or charge
+        the full price
+      next_term_needs_repeat: only works for a term that repeats every year
       no_payment_method: needs an online processor or at least one other way to pay
       not_a_community_role: must be a community role
       not_a_number: is not a number
@@ -7649,6 +7704,7 @@ en:
         a processor"
       not_configured: is not set up for this platform
       not_enabled: is not a currency this platform has enabled
+      not_for_repeating: is not used by a term that repeats every year
       not_for_until_used: only applies to a fixed term
       not_found: not found
       not_found_at_processor: was not found at the payment processor
@@ -7693,6 +7749,7 @@ en:
       weak_password: not strong enough. Consider adding a number, symbols or more
         letters to make it stronger. Avoid using the word 'password', your birthday,
         or other common easily-guessable passwords.
+      within_a_year: must be the next end date, within a year
       wrong_length:
         one: is the wrong length (should be %{count} character)
         other: is the wrong length (should be %{count} characters)
