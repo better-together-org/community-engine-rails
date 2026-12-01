@@ -48,6 +48,7 @@ module BetterTogether
       def load_credit_and_access
         @credit_accounts = billing_owner.billing_credit_accounts.where(holder: person).order(:currency)
         @access_count = Entitlements::ForPerson.call(platform: billing_owner, person:).live.count
+        @portal_available = Portal::Open.available?(platform: billing_owner, person:)
       end
 
       def own_terms

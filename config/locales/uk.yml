@@ -1425,6 +1425,9 @@ uk:
         orders_none: Ви ще не робили замовлень.
         plans_heading: Активні плани
         plans_none: У вас немає активних планів.
+        portal_button: Керувати способом оплати та рахунками
+        portal_heading: Картка та рахунки
+        portal_hint: Оновіть картку й перегляньте рахунки на сторінці платіжного провайдера.
         renews: Поновлюється %{date}
         settings_addresses: Платіжні адреси
         settings_heading: Налаштування оплати
@@ -2052,6 +2055,9 @@ uk:
         toggle_deactivate: Deaktuvuvaty
         update_submit: Onovyty plan
         updated: Plan bilingu uspishno onovleno.
+      portal:
+        unavailable: Не вдалося відкрити сторінку платіжного провайдера. Спробуйте
+          пізніше.
       prices:
         archive: Зняти з продажу
         archive_confirm: Зняти цю ціну з продажу? Уже зроблені замовлення її зберігають.

@@ -83,4 +83,4 @@ Payer: `/:locale/billing/subscriptions` (list, show with periods and invoices). 
 
 ## Limits
 
-Plan changes mid-subscription are not supported (cancel and subscribe again). Seller-sold plans are not renewed here, only the platform's own. A processor-backed subscription has no payer screen in core yet (the processor's portal is the extension's).
+Plan changes mid-subscription are not supported (cancel and subscribe again). Seller-sold plans are not renewed here, only the platform's own. A processor-backed subscription has no payer screen in core. The Billing page offers "Manage payment method and invoices", which opens the processor's own portal, when the processor advertises the `portal` capability.

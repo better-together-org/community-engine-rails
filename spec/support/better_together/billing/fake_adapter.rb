@@ -127,6 +127,11 @@ module BetterTogether
         "https://fake.test/receipt/#{payment.id}"
       end
 
+      def create_portal_session(context:, owner:, return_url:)
+        @calls << [:create_portal_session, context, { owner: owner.id, return_url: }]
+        PortalSession.new(url: "https://fake.test/portal/#{owner.id}")
+      end
+
       def refund(context:, **args)
         @calls << [:refund, context, args]
         RefundResult.new(reference: "re_#{args[:idempotency_key]}", status: 'succeeded', amount_cents: args[:amount_cents])

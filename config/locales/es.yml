@@ -1435,6 +1435,10 @@ es:
         orders_none: No has hecho ningún pedido.
         plans_heading: Planes activos
         plans_none: No tienes planes activos.
+        portal_button: Gestionar método de pago y facturas
+        portal_heading: Tarjeta y facturas
+        portal_hint: Actualiza tu tarjeta y consulta tus facturas en la página del
+          proveedor de pagos.
         renews: Se renueva el %{date}
         settings_addresses: Direcciones de facturación
         settings_heading: Ajustes de facturación
@@ -2072,6 +2076,9 @@ es:
         toggle_deactivate: Desactivar
         update_submit: Actualizar plan
         updated: Plan de facturacion actualizado exitosamente.
+      portal:
+        unavailable: No pudimos abrir la página del proveedor de pagos. Inténtalo
+          de nuevo más tarde.
       prices:
         archive: Retirar de la venta
         archive_confirm: "¿Retirar este precio de la venta? Los pedidos ya hechos

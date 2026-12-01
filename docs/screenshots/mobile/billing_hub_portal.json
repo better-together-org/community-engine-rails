@@ -1,0 +1,48 @@
+{
+  "name": "billing_hub_portal",
+  "device": "mobile",
+  "url": "/en/billing",
+  "title": "Billing and plans | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "billing_hub",
+  "flow": "billing_hub_portal",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_hub_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-hub-portal-button",
+      "title": "Card and invoices",
+      "bullets": [
+        "Opens the payment provider page to update the card and read invoices."
+      ],
+      "target": {
+        "x": 73.328125,
+        "y": 615.390625,
+        "width": 338.328125,
+        "height": 38.0,
+        "right": 411.65625,
+        "bottom": 653.390625,
+        "center_x": 242.4921875,
+        "center_y": 634.390625
+      },
+      "avoid": {
+        "x": 73.328125,
+        "y": 615.390625,
+        "width": 338.328125,
+        "height": 38.0,
+        "right": 411.65625,
+        "bottom": 653.390625,
+        "center_x": 242.4921875,
+        "center_y": 634.390625
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.49,
+        "y": 411.39,
+        "width": 270.0,
+        "height": 184,
+        "score": 615.390625
+      }
+    }
+  ]
+}

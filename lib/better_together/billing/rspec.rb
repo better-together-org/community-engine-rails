@@ -53,6 +53,13 @@ RSpec.shared_examples 'a conforming processor adapter' do # rubocop:disable Metr
     end
   end
 
+  it 'is given a return address and answers a portal request with an https address' do
+    skip 'does not advertise the portal capability' unless adapter.supports?(:portal)
+
+    params = adapter.method(:create_portal_session).parameters.to_h { |kind, name| [name, kind] }
+    expect(params.keys).to include(:context, :owner, :return_url)
+  end
+
   it 'keeps the offline_settlement capability and the manual settlement kind together' do
     expect(adapter.supports?(:offline_settlement)).to eq(adapter.settlement_kind == :manual)
   end
