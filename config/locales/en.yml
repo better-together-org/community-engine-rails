@@ -1275,6 +1275,8 @@ en:
                 used on this platform.
               title: Choose from library
               view_uploads: View uploads and review statuses
+            link_url_help: 'Where the picture leads when clicked: a web address (https://...)
+              or a page on this site (/en/about).'
         file_download_block:
           description_help: Short description (optional)
           empty: This file is not available.

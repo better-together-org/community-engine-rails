@@ -1278,6 +1278,8 @@ fr:
                 déjà utilisées sur cette plateforme.
               title: Choisir depuis la bibliothèque
               view_uploads: Voir les téléversements et leurs statuts de révision
+            link_url_help: 'Où mène l’image au clic : une adresse web (https://...)
+              ou une page de ce site (/fr/a-propos).'
         file_download_block:
           description_help: Brève description (facultatif)
           empty: Ce fichier n'est pas disponible.

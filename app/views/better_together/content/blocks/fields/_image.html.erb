@@ -96,5 +96,8 @@
     <div class="col mb-3 pb-3 border-bottom">
       <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field', locals: { model: block, attribute: 'attribution_url', scope:, help_text: 'Link to image source (https://...)' } %>
     </div>
+    <div class="col mb-3 pb-3 border-bottom image-link-url-field">
+      <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field', locals: { model: block, attribute: 'link_url', scope:, help_text: t('better_together.content.blocks.fields.image.link_url_help') } %>
+    </div>
   </div>
 </div>
