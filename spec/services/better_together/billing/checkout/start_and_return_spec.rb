@@ -31,11 +31,15 @@ RSpec.describe 'Starting and returning from a processor checkout' do # rubocop:d
       expect(payment.reload.processor_session_reference).to eq("cs_checkout:#{payment.id}:#{earlier}")
     end
 
-    it 'still pays again when the earlier session cannot be released' do
+    it 'makes no new session while the earlier one may still be payable' do
       start
-      allow(adapter).to receive(:release_payment).and_raise(StandardError, 'gone')
+      earlier = payment.reload.processor_session_reference
+      allow(adapter).to receive(:release_payment).and_raise(StandardError, 'timeout')
+      sessions = adapter.calls.count { |entry| entry.first == :create_checkout_session }
 
-      expect(start).to start_with('https://fake.test/checkout/')
+      expect { start }.to raise_error(described_class::Unavailable, /released/)
+      expect(adapter.calls.count { |entry| entry.first == :create_checkout_session }).to eq(sessions)
+      expect(payment.reload.processor_session_reference).to eq(earlier)
     end
 
     it 'gives the processor the tax core worked out', :aggregate_failures do

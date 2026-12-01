@@ -78,12 +78,14 @@ module BetterTogether
           { context:, order:, payment:, success_url:, cancel_url:, idempotency_key: key, metadata:, **tax_input, **line_input }
         end
 
-        # A session that is already gone, or cannot be reached, does not stop the buyer paying again.
+        # A new session is made only once the earlier one can no longer be paid: an adapter treats a session that is already
+        # gone as released, so an error here means it may still be live and the buyer could pay twice. They try again instead.
         def release(earlier)
           adapter.release_payment(context:, payment:, idempotency_key: "release:#{payment.id}:#{earlier}")
         rescue StandardError => e
           Rails.logger.warn("[billing] could not release the earlier session for payment #{payment.id}: #{e.class}")
           BetterTogether.report_error(e, context: { payment: payment.id })
+          raise Unavailable, 'the earlier payment session could not be released'
         end
 
         # The tax core worked out for the order, so the processor shows and charges that amount instead of its own.
