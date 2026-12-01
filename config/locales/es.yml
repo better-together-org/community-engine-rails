@@ -1296,17 +1296,30 @@ es:
           leap_note: Un periodo que termina el 29 de febrero termina el 28 de febrero
             en los demás años.
           legend: Cuándo termina el periodo
+          min_days_hint: Con renovación anticipada, a quienes les queden este número
+            de días o menos se les ofrece también el siguiente periodo.
           min_days_left: Dejar de vender cuando queden menos días
           repeats: Repetir cada año en la misma fecha
           short_first_term: Quien se une a mitad de periodo paga
           short_full: El precio completo
           short_next: Nada ahora; empieza con el siguiente periodo
           short_prorated: Una parte del precio, según los días restantes
+          short_rollover_full: El precio completo una vez; reciben el resto de este
+            periodo y todo el siguiente
+          short_rollover_prorated: Una parte por el resto de este periodo, más el
+            precio completo del siguiente
           starts_on: Fecha de inicio
           starts_on_hint: Hace falta para repartir el precio por días a quien se une
             tarde.
           term_end_kind: El periodo termina
         renews_every: Se renueva cada año el %{day}
+        rollover:
+          legend: "¿Por cuánto tiempo quiere unirse?"
+          option_rolled: 'Hasta el %{date}: %{amount}'
+          option_short: 'Hasta el %{date}: %{amount} (solo este periodo)'
+          update: Actualizar total
+        rollover_note: Con %{days} días o menos restantes, unirse cubre también el
+          siguiente periodo completo, hasta el %{date}.
         stops_on: Se detiene el %{date}
         zone_note: Las fechas están en la zona horaria de la plataforma (%{zone}).
       grants:

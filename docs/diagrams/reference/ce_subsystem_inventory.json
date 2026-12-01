@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:24:06Z",
+  "generated_at": "2026-12-01T01:22:30Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -28140,6 +28140,10 @@
               "string"
             ],
             [
+              "rolled_over",
+              "boolean"
+            ],
+            [
               "included_tax_cents",
               "integer"
             ],
@@ -28149,10 +28153,6 @@
             ],
             [
               "quantity",
-              "integer"
-            ],
-            [
-              "tax_cents",
               "integer"
             ]
           ],
@@ -31372,7 +31372,7 @@
             "InclusionValidator: currency (in=[\"AUD\", \"BRL\", \"CAD\", \"CHF\", \"CNY\", \"DKK\", \"EUR\", \"GBP\", \"HKD\", \"INR\", \"JPY\", \"KRW\", \"MXN\", \"NOK\", \"NZD\", \"PLN\", \"SEK\", \"SGD\", \"USD\", \"ZAR\"])",
             "NumericalityValidator: amount_cents (greater_than_or_equal_to=0, only_integer=true)",
             "InclusionValidator: term_end_kind (in=[\"length\", \"fixed_date\"])",
-            "InclusionValidator: short_first_term (in=[\"prorated\", \"full\", \"next_term\"])",
+            "InclusionValidator: short_first_term (in=[\"prorated\", \"full\", \"next_term\", \"rollover_full\", \"rollover_prorated\"])",
             "NumericalityValidator: min_days_left (only_integer=true, greater_than_or_equal_to=1, less_than_or_equal_to=366)",
             "InclusionValidator: kind (in=[\"one_time\", \"recurring\"])"
           ],

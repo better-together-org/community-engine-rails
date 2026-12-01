@@ -31,7 +31,7 @@ module BetterTogether
 
     # What a buyer who joins now pays and why, or nothing when it is the full price on a plain term.
     def billing_first_term_text(price, now: Time.current)
-      return if price.sale_closed?(now:)
+      return if price.sale_closed?(now:) || price.rollover_offered?(now:)
 
       amount = price.first_term_amount_cents(now:)
       full = billing_amount(price.amount_cents, price.currency)
@@ -39,6 +39,25 @@ module BetterTogether
 
       t('better_together.billing.fixed_terms.first_term_share', amount: billing_amount(amount, price.currency), full:)
     end
+
+    # "With 92 days or fewer left, joining also covers the next full term, through December 31, 2027." Nothing unless a roll-over is offered now.
+    def billing_rollover_note(price, now: Time.current)
+      return unless price.rollover_offered?(now:)
+
+      date = l(billing_rollover_end(price, rolled: true, now:), format: :long)
+      t('better_together.billing.fixed_terms.rollover_note', days: price.min_days_left, date:)
+    end
+
+    # The label of one roll-over choice at checkout: where the membership runs to, and what it costs.
+    def billing_rollover_option(price, rolled:, now: Time.current)
+      key = rolled ? 'option_rolled' : 'option_short'
+      date = l(billing_rollover_end(price, rolled:, now:), format: :long)
+      amount = billing_amount(price.first_term_amount_cents(now:, rolled:), price.currency)
+      t("better_together.billing.fixed_terms.rollover.#{key}", date:, amount:)
+    end
+
+    # The last day of the first term for a buyer who took, or declined, the roll-over.
+    def billing_rollover_end(price, rolled:, now: Time.current) = price.term_end.first_end_date(now, rolled:)
 
     def billing_term_zone_text(price)
       t('better_together.billing.fixed_terms.zone_note', zone: price.platform&.time_zone.presence || 'UTC')

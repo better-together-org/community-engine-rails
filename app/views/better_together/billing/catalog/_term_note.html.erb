@@ -4,6 +4,7 @@
   <div id="<%= dom_id(price, scope) %>" class="small text-body-secondary mb-2">
     <span class="d-block fw-semibold"><%= billing_term_text(price) %></span>
     <% if (first = billing_first_term_text(price)) %><span class="d-block"><%= first %></span><% end %>
+    <% if (rollover = billing_rollover_note(price)) %><span id="<%= dom_id(price, :"#{scope}_rollover") %>" class="d-block"><%= rollover %></span><% end %>
     <span class="d-block"><%= billing_term_zone_text(price) %></span>
   </div>
 <% end %>

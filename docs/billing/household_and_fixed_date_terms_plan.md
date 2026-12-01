@@ -686,8 +686,19 @@ Cross-cutting rows G1 to G4 already cover phone width, axe, four locales and DOM
 - A one-time season never offers resume (its end date is set when it starts), and the "Continues" line is replaced by the end or renewal line.
 - `RemindSeasonEndsJob` runs daily at 14:40 UTC and tells the buyer a week and a day before a date-based subscription ends, whether a one-time season or a yearly term set to stop.
 - No billing demo seed catalog exists in the code (the seed catalog holds geography, agreements and tax only), so no demo season or yearly term was seeded. Say if you want one added to a new billing demo packet.
-- Requested after phase 2 started, not built: rolling a purchase made late in a term over into the next full term (see the follow-up note below).
+- Rolling a late purchase over into the next full term was added after phase 2 started (see the roll-over section below).
 
-### Follow-up requested: roll late purchases over into the next term
+### Roll late purchases over into the next term (built)
 
-A steward can choose that a purchase made inside a late window of the term (for example the last quarter of the year, set per price) is rolled over: one purchase gives the remaining part of this term and the whole next consecutive term. Open choices for the owner: the window's setting (days or a date), what the buyer pays (the full price once, or a partial share plus the full price), how the two terms appear on the subscription and in reminders and renewals, and whether the buyer may decline the rollover at checkout. Not built until agreed.
+A repeating date-based price can offer buyers who join late in the term a way to stay through the next full term too. Example: a membership that runs January 1 to December 31, bought in the fall, can run to the end of the following year.
+
+Decisions, as the owner made them:
+
+- **The window is the number of days left**, set per price in the existing "Stop selling when fewer days are left" field (`min_days_left`). A buyer with that many days or fewer left is offered the roll-over.
+- **The steward chooses what is paid.** The price's "someone who joins part way through pays" setting has two new choices: the full price once (`rollover_full`), or a share of the current term plus the full price of the next (`rollover_prorated`).
+- **One subscription** runs from the purchase to the end of the next full term. Renewals then carry on from that end on the usual yearly date.
+- **The buyer can decline** at checkout. The roll-over is taken by default; declining gives the short, prorated term as before.
+- **Repeating prices only.** A one-time season cannot roll over (the form refuses it).
+
+How it is built: two new values of `short_first_term`; a `rolled_over` flag on the order line and on the subscription term (migrations guarded, default false); `TermEnd` and `Periods` carry the flag so every period end after purchase is derived from it. `Orders::Place` recomputes the amount from the buyer's choice and still refuses a mismatched client amount. The legacy `next_term` setting stays as the forced variant with no opt-out.
+

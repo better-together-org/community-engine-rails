@@ -16,7 +16,8 @@ module BetterTogether
       class TermEnded < StandardError; end
 
       TERM_END_KINDS = %w[length fixed_date].freeze
-      SHORT_FIRST_TERMS = %w[prorated full next_term].freeze
+      SHORT_FIRST_TERMS = %w[prorated full next_term rollover_full rollover_prorated].freeze
+      ROLLOVER_TERMS = %w[rollover_full rollover_prorated].freeze
       TERM_COLUMNS = %w[term_end_kind term_ends_on term_starts_on term_repeats short_first_term min_days_left].freeze
 
       included do
@@ -31,6 +32,12 @@ module BetterTogether
       def fixed_date? = term_end_kind == 'fixed_date'
       def one_time_season? = fixed_date? && !term_repeats?
       def repeating_fixed_date? = fixed_date? && term_repeats?
+
+      # A repeating price whose steward lets a late buyer roll into the next full term (see TermEnd).
+      def rollover_term? = ROLLOVER_TERMS.include?(short_first_term)
+
+      # Whether a buyer paying at `now` is offered the roll-over: a repeating price with a roll-over setting and few enough days left.
+      def rollover_offered?(now: Time.current) = fixed_date? && term_end.rollover_offered?(now:)
 
       def term_end(time_zone: term_time_zone) = TermEnd.new(self, time_zone:)
 
@@ -48,7 +55,7 @@ module BetterTogether
       end
 
       # What the first term costs a buyer paying at `now`: the price, or a share of it for a date-based term joined part way through.
-      def first_term_amount_cents(now: Time.current) = fixed_date? ? term_end.first_term_amount_cents(now:) : amount_cents
+      def first_term_amount_cents(now: Time.current, rolled: true) = fixed_date? ? term_end.first_term_amount_cents(now:, rolled:) : amount_cents
 
       # Whether a subscriber on this price may move to the other from the next period: both repeat on the same month and day.
       def same_term_end_as?(other)
@@ -73,7 +80,7 @@ module BetterTogether
         errors.add(:term_ends_on, :blank) && return if term_ends_on.blank?
 
         date_order_rules
-        errors.add(:short_first_term, :next_term_needs_repeat) if short_first_term == 'next_term' && !term_repeats?
+        errors.add(:short_first_term, :next_term_needs_repeat) if (short_first_term == 'next_term' || rollover_term?) && !term_repeats?
         errors.add(:term_starts_on, :not_for_repeating) if term_repeats? && term_starts_on.present?
         errors.add(:term_starts_on, :needed_to_share_by_days) if one_time_season? && short_first_term == 'prorated' && term_starts_on.blank?
       end

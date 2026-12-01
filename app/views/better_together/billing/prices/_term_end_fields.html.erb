@@ -21,7 +21,8 @@
     </div>
     <div class="col-sm-4">
       <%= form.label :min_days_left, t('better_together.billing.fixed_terms.form.min_days_left'), for: 'price-min-days-left', class: 'form-label' %>
-      <%= form.number_field :min_days_left, id: 'price-min-days-left', class: 'form-control', min: 1, max: 366 %>
+      <%= form.number_field :min_days_left, id: 'price-min-days-left', class: 'form-control', min: 1, max: 366, 'aria-describedby': 'price-min-days-hint' %>
+      <div id="price-min-days-hint" class="form-text"><%= t('better_together.billing.fixed_terms.form.min_days_hint') %></div>
     </div>
   </div>
   <div class="form-check mb-3">
@@ -31,6 +32,8 @@
   <div class="mb-3">
     <%= form.label :short_first_term, t('better_together.billing.fixed_terms.form.short_first_term'), for: 'price-short-first-term', class: 'form-label' %>
     <%= form.select :short_first_term, [[t('better_together.billing.fixed_terms.form.short_prorated'), 'prorated'], [t('better_together.billing.fixed_terms.form.short_full'), 'full'],
-                                        [t('better_together.billing.fixed_terms.form.short_next'), 'next_term']], {}, id: 'price-short-first-term', class: 'form-select' %>
+                                        [t('better_together.billing.fixed_terms.form.short_next'), 'next_term'],
+                                        [t('better_together.billing.fixed_terms.form.short_rollover_full'), 'rollover_full'],
+                                        [t('better_together.billing.fixed_terms.form.short_rollover_prorated'), 'rollover_prorated']], {}, id: 'price-short-first-term', class: 'form-select' %>
   </div>
 </fieldset>

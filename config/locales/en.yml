@@ -1300,16 +1300,29 @@ en:
           kind_length: After a length of time
           leap_note: A term ending on February 29 ends on February 28 in other years.
           legend: When the term ends
+          min_days_hint: With a roll-over, buyers with this many days or fewer left
+            are offered the next term too.
           min_days_left: Stop selling when fewer days are left
           repeats: Repeat every year on the same date
           short_first_term: Someone who joins part way through pays
           short_full: The full price
           short_next: Nothing now; they start with the next term
           short_prorated: A share of the price, by days left
+          short_rollover_full: The full price once; they get the rest of this term
+            and the whole next term
+          short_rollover_prorated: A share for the rest of this term, plus the full
+            price for the next term
           starts_on: Start date
           starts_on_hint: Needed to share the price by days for someone joining late.
           term_end_kind: The term ends
         renews_every: Renews every year on %{day}
+        rollover:
+          legend: How long do you want to join for?
+          option_rolled: 'Through %{date}: %{amount}'
+          option_short: 'Through %{date}: %{amount} (this term only)'
+          update: Update total
+        rollover_note: With %{days} days or fewer left, joining also covers the next
+          full term, through %{date}.
         stops_on: Stops on %{date}
         zone_note: Dates are in the platform time zone (%{zone}).
       grants:

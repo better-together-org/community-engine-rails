@@ -32,19 +32,19 @@ module BetterTogether
         Date.new(year, month, [price.term_ends_on.day, Date.new(year, month, -1).day].min)
       end
 
-      # The date of the first end after `at`.
-      def first_end_date(at)
+      # The date of the first end after `at`. `rolled` is whether a buyer offered the roll-over took it.
+      def first_end_date(at, rolled: true)
         today = local_date(at)
         return price.term_ends_on unless repeats?
 
         year = today.year
         year += 1 while end_instant(occurrence(year)) <= at
-        short_start?(today, occurrence(year)) ? occurrence(year + 1) : occurrence(year)
+        short_start?(today, occurrence(year), rolled) ? occurrence(year + 1) : occurrence(year)
       end
 
       # The nth end after `anchor` (0 is the first), as a UTC time.
-      def end_at(anchor:, index: 0)
-        first = first_end_date(anchor)
+      def end_at(anchor:, index: 0, rolled: true)
+        first = first_end_date(anchor, rolled:)
         return end_instant(first) if index.zero?
         raise ArgumentError, 'a one-time season has one period' unless repeats?
 
@@ -63,13 +63,22 @@ module BetterTogether
       # ordered in time may still be confirmed while any of the term remains.
       def ended?(now: Time.current) = !repeats? && now >= end_instant(price.term_ends_on)
 
-      # What the first term costs a buyer paying at `now`, in cents.
-      def first_term_amount_cents(now: Time.current)
+      # Whether a buyer paying at `now` may roll into the next full term: a repeating price with a roll-over setting, and the days left
+      # in the current term at or under the steward's window (`min_days_left`).
+      def rollover_offered?(now: Time.current)
+        repeats? && price.rollover_term? && days_left(local_date(now), occurrence_after(local_date(now), now)) <= price.min_days_left
+      end
+
+      # What the first term costs a buyer paying at `now`, in cents. A buyer who rolled over pays the full price once, or the share of
+      # the current term plus the full price, as the steward chose.
+      def first_term_amount_cents(now: Time.current, rolled: true)
         full = price.amount_cents.to_i
         today = local_date(now)
-        return full if full.zero? || price.short_first_term == 'full' || short_start?(today, occurrence_after(today, now))
+        ends = occurrence_after(today, now)
+        return full if full.zero? || price.short_first_term == 'full'
+        return rolled_amount(full, today, ends) if short_start?(today, ends, rolled)
 
-        shared_amount(full, today, first_end_date(now))
+        shared_amount(full, today, ends)
       end
 
       private
@@ -80,9 +89,17 @@ module BetterTogether
 
       def days_left(today, ends_on) = (ends_on - today).to_i + 1
 
-      # A buyer joining a repeating term with `next_term` and too few days left starts on the term after it.
-      def short_start?(today, ends_on)
-        repeats? && price.short_first_term == 'next_term' && days_left(today, ends_on) < price.min_days_left
+      # A buyer joining a repeating term starts on the term after the current one when the steward chose `next_term` and too few days are
+      # left, or chose a roll-over, few enough days are left and the buyer took it.
+      def short_start?(today, ends_on, rolled)
+        return false unless repeats?
+        return days_left(today, ends_on) < price.min_days_left if price.short_first_term == 'next_term'
+
+        price.rollover_term? && rolled && days_left(today, ends_on) <= price.min_days_left
+      end
+
+      def rolled_amount(full, today, ends_on)
+        price.short_first_term == 'rollover_prorated' ? shared_amount(full, today, ends_on) + full : full
       end
 
       # The current term's end date for a repeating price, before any move to the next term.

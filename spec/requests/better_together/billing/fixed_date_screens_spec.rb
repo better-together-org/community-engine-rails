@@ -92,6 +92,42 @@ RSpec.describe 'Fixed-date term screens' do # rubocop:disable RSpec/DescribeClas
       expect_html_content('US$61.00')
     end
 
+    context 'with a late purchase that can roll into the next term' do
+      let!(:rolling) do
+        make_price(term_ends_on: Date.new(2027, 8, 31), term_repeats: true, amount_cents: 36_500, short_first_term: 'rollover_full',
+                   min_days_left: 92)
+      end
+
+      before { sign_in buyer_user }
+
+      it 'offers the roll-over at checkout, taken by default, with both end dates and amounts' do
+        travel_to(Time.utc(2027, 7, 2, 15)) do
+          get better_together.new_billing_checkout_path(price_id: rolling.id, locale:)
+        end
+
+        expect(response.body).to include('checkout-rollover-choice', 'checkout-rollover-yes', 'checkout-rollover-no')
+        expect_html_contents('August 31, 2028: US$365.00', 'August 31, 2027: US$61.00')
+        expect(response.body).to match(/checkout-rollover-yes[^>]*checked/)
+      end
+
+      it 'shows the short term when the buyer declines' do
+        travel_to(Time.utc(2027, 7, 2, 15)) do
+          get better_together.new_billing_checkout_path(price_id: rolling.id, rollover: '0', locale:)
+        end
+
+        expect(response.body).to match(/checkout-rollover-no[^>]*checked/)
+        expect(response.body).to include('id="checkout-first-term-amount">US$61.00')
+      end
+
+      it 'offers nothing early in the term' do
+        travel_to(Time.utc(2027, 3, 3)) do
+          get better_together.new_billing_checkout_path(price_id: rolling.id, locale:)
+        end
+
+        expect(response.body).not_to include('checkout-rollover-choice')
+      end
+    end
+
     it 'shows nothing extra for a plain price' do
       plain = create(:better_together_billing_plan, listed: true)
       get better_together.billing_catalog_plan_path(plain, locale:)

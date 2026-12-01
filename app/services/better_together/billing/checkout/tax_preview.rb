@@ -9,12 +9,13 @@ module BetterTogether
       class TaxPreview
         attr_reader :plan, :add_ons, :quantity
 
-        def initialize(platform:, plan:, address:, add_ons: [], quantity: 1)
+        def initialize(platform:, plan:, address:, add_ons: [], quantity: 1, rolled: true) # rubocop:disable Metrics/ParameterLists
           @platform = platform
           @plan = plan
           @add_ons = Array(add_ons)
           @address = address
           @quantity = quantity
+          @rolled = rolled
         end
 
         # The plan and each add-on, in the order they are listed.
@@ -53,7 +54,9 @@ module BetterTogether
 
         # What the first term costs: a share of the price for a term that ends on a date and is joined part way through.
         def first_term_cents(purchasable)
-          purchasable.respond_to?(:first_term_amount_cents) ? purchasable.first_term_amount_cents : purchasable.amount_cents
+          return purchasable.amount_cents unless purchasable.respond_to?(:first_term_amount_cents)
+
+          purchasable.equal?(@plan) ? purchasable.first_term_amount_cents(rolled: @rolled) : purchasable.first_term_amount_cents
         end
 
         def place = Orders::BillingAddressSnapshot.new(@address).tax_address
