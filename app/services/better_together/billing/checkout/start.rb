@@ -13,6 +13,9 @@ module BetterTogether
       #
       #   Checkout::Start.call(order:, success_url:, cancel_url:)  # => "https://..."
       #
+      # A processor that cannot be reached, or refuses the request, raises ProcessorAdapter::LookupError with a safe message;
+      # that becomes Unavailable here, so the caller has one error to handle.
+      #
       # An order paid in several parts can have more than one processor payment waiting; `payment:` says which.
       class Start
         class Unavailable < StandardError; end
@@ -31,6 +34,9 @@ module BetterTogether
           raise Unavailable, 'that processor is not available' unless adapter&.supports?(:checkout) && context
 
           action_url || start_session
+        rescue ProcessorAdapter::LookupError => e
+          # An adapter's own message is written to be shown (no keys, no vendor text), so the buyer sees it as it is.
+          raise Unavailable, e.message
         end
 
         private

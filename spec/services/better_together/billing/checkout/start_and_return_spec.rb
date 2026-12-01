@@ -54,6 +54,15 @@ RSpec.describe 'Starting and returning from a processor checkout' do # rubocop:d
       expect { start }.to raise_error(described_class::Unavailable, /not available/)
     end
 
+    it 'is unavailable, with the adapter\'s own message, when the processor cannot be reached' do
+      payment
+      allow(adapter).to receive(:create_checkout_session)
+        .and_raise(BetterTogether::Billing::ProcessorAdapter::LookupError, 'The processor is unavailable right now. Try again shortly.')
+
+      expect { start }.to raise_error(described_class::Unavailable, /unavailable right now/)
+      expect(payment.reload.processor_session_reference).to be_nil
+    end
+
     it 'never redirects anywhere but https, whatever the adapter returns' do
       payment
       ['http://fake.test/x', 'javascript:alert(1)', '//evil.test/x', 'not a url'].each do |bad|
