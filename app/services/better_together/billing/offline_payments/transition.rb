@@ -220,8 +220,8 @@ module BetterTogether
           payment = offline.payment.reload
           return drop_payment unless payment.succeeded?
 
-          Refunds::Record.call(payment:, amount_cents: payment.refundable_cents, idempotency_key: "bounce:#{offline.id}", reason: 'bounced',
-                               recorded_by: actor, notify: false)
+          Refunds::Issue.call(payment:, amount_cents: payment.refundable_cents, idempotency_key: "bounce:#{offline.id}", reason: 'bounced',
+                              recorded_by: actor, notify: false)
         end
 
         # Only this payment ends. The order is cancelled with it only when nothing else is paying for it (no other part in

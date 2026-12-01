@@ -10,7 +10,8 @@ module BetterTogether
       #
       # Repeating the same request (same idempotency key) returns the refund it already made. So does a
       # refund with the same processor reference: core asking the processor for a refund and the
-      # processor then reporting that refund are one refund, not two.
+      # processor then reporting that refund are one refund, not two. If that refund is still `pending` and the processor now says it
+      # `succeeded` or `failed`, it is resolved (Refunds::Resolve) rather than returned unchanged.
       #
       # The tax inside a refund is pro-rated from the order's tax (never worked out again from today's rates):
       # the refund's share of the order total. The refund that brings the order to fully refunded takes whatever
@@ -33,7 +34,8 @@ module BetterTogether
         end
 
         def call
-          DeadlockRetry.run { record }
+          refund = DeadlockRetry.run { record }
+          settle_pending(refund)
         end
 
         private
@@ -57,6 +59,13 @@ module BetterTogether
         end
 
         attr_reader :payment, :amount_cents, :idempotency_key, :status, :reason, :recorded_by, :processor_reference, :notify
+
+        # A refund the processor accepted earlier and now reports on: the same refund, finished. Anything else repeated is returned as it is.
+        def settle_pending(refund)
+          return refund unless refund.status == 'pending' && Resolve::RESULTS.include?(status.to_s)
+
+          Resolve.call(refund, status:)
+        end
 
         def already_recorded
           found = payment.refunds.find_by(idempotency_key:)

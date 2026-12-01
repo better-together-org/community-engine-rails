@@ -38,6 +38,28 @@ RSpec.describe BetterTogether::Billing::Refunds::Record do
     expect { expect(record).to eq(first) }.not_to change(BetterTogether::Billing::Refund, :count)
   end
 
+  describe 'a refund the processor accepted and later reports on' do
+    let!(:pending_refund) { record(status: 'pending', processor_reference: 're_1') }
+
+    it 'finishes the same refund when the event says it succeeded' do
+      expect { record(status: 'succeeded', processor_reference: 're_1') }.not_to change(BetterTogether::Billing::Refund, :count)
+
+      expect(pending_refund.reload.status).to eq('succeeded')
+    end
+
+    it 'un-refunds it when the event says it failed' do
+      record(status: 'failed', processor_reference: 're_1')
+
+      expect(pending_refund.reload.status).to eq('failed')
+      expect(payment.reload.status).to eq('succeeded')
+    end
+
+    it 'leaves it pending when the repeat says nothing new' do
+      expect(record(status: 'pending', processor_reference: 're_1')).to eq(pending_refund)
+      expect(pending_refund.reload.status).to eq('pending')
+    end
+  end
+
   it 'refuses more than is left to refund' do
     record(amount_cents: 4000, idempotency_key: 'one')
 

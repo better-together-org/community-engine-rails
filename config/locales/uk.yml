@@ -2360,6 +2360,9 @@ uk:
         submit: Надіслати запит
         withdraw: Відкликати запит
         withdrawn: Ваш запит на повернення коштів відкликано.
+      refunds:
+        processor_cannot_refund: Цей платіж не можна повернути через його платіжну
+          систему.
       requirements:
         activated: Угода тепер діє.
         add: Додати
