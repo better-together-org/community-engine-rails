@@ -105,7 +105,8 @@ RSpec.describe 'Seed packet blob transport' do # rubocop:disable RSpec/DescribeC
     end
 
     it 'rejects traversal, absolute paths and unknown layout' do
-      ['../evil.yml', '/etc/passwd', 'other/file.txt'].each do |name|
+      ['../evil.yml', '/etc/passwd', 'other/file.txt', 'records/../../../etc/cron.d/pwn.yml',
+       'records/./a.yml', 'records//a.yml'].each do |name|
         tar_gz(archive, [[name, 'x']])
 
         expect { described_class.extract(archive, Dir.mktmpdir('seed-d')) }.to raise_error(described_class::Rejected)

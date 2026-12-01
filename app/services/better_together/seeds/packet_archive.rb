@@ -60,8 +60,11 @@ module BetterTogether
         return 0 if entry.directory?
         raise Rejected, "#{name}: only regular files are allowed" unless entry.file?
         raise Rejected, "#{name}: not part of the packet layout" unless ALLOWED.match?(name)
+        raise Rejected, "#{name}: path segments may not be empty, '.' or '..'" if unsafe_segments?(name)
 
-        target = dest.join(name)
+        target = dest.join(name).cleanpath
+        raise Rejected, "#{name}: resolves outside the extraction directory" unless target.to_s.start_with?("#{dest}/")
+
         FileUtils.mkdir_p(target.dirname)
         written = 0
         File.open(target, 'wb') do |out|
@@ -75,7 +78,11 @@ module BetterTogether
         written
       end
 
-      private_class_method :write_entry
+      def unsafe_segments?(name)
+        name.split('/', -1).intersect?(['', '.', '..'])
+      end
+
+      private_class_method :write_entry, :unsafe_segments?
     end
   end
 end
