@@ -1,0 +1,10 @@
+<%# The platform's refund policy, when it has one in force, so a buyer can read it before they buy. %>
+<% if refund_policy %>
+  <section id="billing-catalog-refund-policy" class="border rounded p-3 mt-4" aria-labelledby="billing-catalog-refund-policy-title">
+    <h2 id="billing-catalog-refund-policy-title" class="h6"><%= refund_policy.title %></h2>
+    <p id="billing-catalog-refund-policy-summary" class="small text-body-secondary mb-1"><%= refund_policy.description %></p>
+    <%= link_to t('better_together.billing.refund_requests.policy_view'), agreement_path(refund_policy, locale: I18n.locale),
+                class: 'agreement-modal-link', role: 'button', id: 'billing-catalog-refund-policy-view',
+                data: { agreement_identifier: refund_policy.identifier } %>
+  </section>
+<% end %>

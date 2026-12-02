@@ -1,0 +1,47 @@
+{
+  "name": "billing_journey_cheque_settings",
+  "device": "desktop",
+  "url": "/en/billing/processor_settings/cheque/edit",
+  "title": "Cheque | Payment methods | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_journey_cheque_settings",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_steward_setup_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-processor-setting-form",
+      "title": "How to pay by cheque",
+      "bullets": [
+        "What the payer is told."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 155.0,
+        "width": 1296.0,
+        "height": 1146.1875,
+        "right": 1360.5,
+        "bottom": 1301.1875,
+        "center_x": 712.5,
+        "center_y": 728.09375
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 1425.0,
+        "height": 1352.1875,
+        "right": 1425.0,
+        "bottom": 1352.1875,
+        "center_x": 712.5,
+        "center_y": 676.09375
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 106
+      }
+    }
+  ]
+}

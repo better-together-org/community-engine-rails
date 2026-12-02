@@ -1,0 +1,83 @@
+{
+  "name": "billing_currencies_edit",
+  "device": "desktop",
+  "url": "/en/billing/currencies/edit",
+  "title": "Currencies | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_currencies",
+  "flow": "billing_currencies_edit",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_currencies_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-currencies-enabled",
+      "title": "Currencies in use",
+      "bullets": [
+        "Prices, plans, promotions and store credit can only use these."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 318.0,
+        "width": 1296.0,
+        "height": 38.0,
+        "right": 1368.0,
+        "bottom": 356.0,
+        "center_x": 720.0,
+        "center_y": 337.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 1265.0,
+        "width": 380,
+        "height": 158,
+        "score": 212.0
+      }
+    },
+    {
+      "selector": "#billing-currencies-primary",
+      "title": "Default currency",
+      "bullets": [
+        "New prices and credit grants start with this one."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 429.0,
+        "width": 1296.0,
+        "height": 38.0,
+        "right": 1368.0,
+        "bottom": 467.0,
+        "center_x": 720.0,
+        "center_y": 448.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 1265.0,
+        "width": 380,
+        "height": 132,
+        "score": 0
+      }
+    }
+  ]
+}

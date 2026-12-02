@@ -1,0 +1,47 @@
+{
+  "name": "billing_offline_cash_steward",
+  "device": "desktop",
+  "url": "/en/billing/sales/74b6be78-de2f-4e5f-92a3-32282d96b7cd",
+  "title": "Order BT-VTG0AMC1 | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_offline_cash_steward",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-offline-confirm-btn-ef88bf09-b027-4c4d-b421-d15dcbed082d",
+      "title": "Mark it received",
+      "bullets": [
+        "A steward confirms the payment after checking it arrived."
+      ],
+      "target": {
+        "x": 81.5,
+        "y": 972.0,
+        "width": 139.171875,
+        "height": 38.0,
+        "right": 220.671875,
+        "bottom": 1010.0,
+        "center_x": 151.0859375,
+        "center_y": 991.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 1425.0,
+        "height": 1457,
+        "right": 1425.0,
+        "bottom": 1457,
+        "center_x": 712.5,
+        "center_y": 728.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 158
+      }
+    }
+  ]
+}

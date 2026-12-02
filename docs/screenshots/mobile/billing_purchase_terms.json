@@ -1,0 +1,83 @@
+{
+  "name": "billing_purchase_terms",
+  "device": "mobile",
+  "url": "/en/billing/agreement_requirements",
+  "title": "Purchase terms | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_checkout",
+  "flow": "billing_purchase_terms",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-readiness-checklist",
+      "title": "Ready to sell?",
+      "bullets": [
+        "Draft agreements keep the platform from selling until they are reviewed and set to active."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 269.390625,
+        "width": 461.0,
+        "height": 417.0,
+        "right": 473.0,
+        "bottom": 686.390625,
+        "center_x": 242.5,
+        "center_y": 477.890625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 269.390625,
+        "width": 461.0,
+        "height": 417.0,
+        "right": 473.0,
+        "bottom": 686.390625,
+        "center_x": 242.5,
+        "center_y": 477.890625
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 706.39,
+        "width": 270.0,
+        "height": 210,
+        "score": 570.609375
+      }
+    },
+    {
+      "selector": "#billing-agreement-requirements-table",
+      "title": "Requirements",
+      "bullets": [
+        "Defaults apply to everything; a plan or a payment method can add its own."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 711.390625,
+        "width": 487.0,
+        "height": 545.609375,
+        "right": 500.0,
+        "bottom": 1257.0,
+        "center_x": 256.5,
+        "center_y": 984.1953125
+      },
+      "avoid": {
+        "x": 13.0,
+        "y": 711.390625,
+        "width": 487.0,
+        "height": 545.609375,
+        "right": 500.0,
+        "bottom": 1257.0,
+        "center_x": 256.5,
+        "center_y": 984.1953125
+      },
+      "placement": {
+        "side": "right",
+        "x": 206.0,
+        "y": 24,
+        "width": 270.0,
+        "height": 184,
+        "score": 0
+      }
+    }
+  ]
+}

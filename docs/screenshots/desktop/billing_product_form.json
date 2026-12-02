@@ -1,0 +1,48 @@
+{
+  "name": "billing_product_form",
+  "device": "desktop",
+  "url": "/en/billing/products/41e71d11-e8d1-4479-8922-835d30d8164d/edit",
+  "title": "Edit product — Storage top-up | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_products",
+  "flow": "billing_product_form",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_products_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-product-lifetime",
+      "title": "Until used, or for a set time after it is paid",
+      "bullets": [
+        "Until used, or for a set time after it is paid"
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 877.0,
+        "width": 1296.0,
+        "height": 230.1875,
+        "right": 1360.5,
+        "bottom": 1107.1875,
+        "center_x": 712.5,
+        "center_y": 992.09375
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 877.0,
+        "width": 1296.0,
+        "height": 230.1875,
+        "right": 1360.5,
+        "bottom": 1107.1875,
+        "center_x": 712.5,
+        "center_y": 992.09375
+      },
+      "placement": {
+        "side": "above",
+        "x": 522.5,
+        "y": 661.0,
+        "width": 380,
+        "height": 196,
+        "score": 877.0
+      }
+    }
+  ]
+}

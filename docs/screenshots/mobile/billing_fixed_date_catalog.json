@@ -1,0 +1,48 @@
+{
+  "name": "billing_fixed_date_catalog",
+  "device": "mobile",
+  "url": "/en/billing/catalog/fe6ab32f-fd42-4253-9ca0-8614225f0cde",
+  "title": "Garden membership | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_catalog",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb",
+  "callouts": [
+    {
+      "selector": "#term_note_billing_price_55055725-9619-4ba7-a2fc-874170c555ca",
+      "title": "The term note",
+      "bullets": [
+        "Each price says when it ends or renews and what joining today costs."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 654.9375,
+        "width": 312.9375,
+        "height": 63.0,
+        "right": 324.9375,
+        "bottom": 717.9375,
+        "center_x": 168.46875,
+        "center_y": 686.4375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 654.9375,
+        "width": 312.9375,
+        "height": 63.0,
+        "right": 324.9375,
+        "bottom": 717.9375,
+        "center_x": 168.46875,
+        "center_y": 686.4375
+      },
+      "placement": {
+        "side": "above",
+        "x": 33.47,
+        "y": 450.94,
+        "width": 270.0,
+        "height": 184,
+        "score": 654.9375
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "billing_offline_etransfer_steward",
+  "device": "desktop",
+  "url": "/en/billing/sales/1b861d6d-f255-47c5-aed7-b431210a14c3",
+  "title": "Order BT-OXQSHNUO | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_offline_etransfer_steward",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-offline-confirm-btn-9aaffc8d-f1af-4f75-af48-efe46d38c223",
+      "title": "Mark it received",
+      "bullets": [
+        "A steward confirms the payment after checking it arrived."
+      ],
+      "target": {
+        "x": 81.5,
+        "y": 972.0,
+        "width": 139.171875,
+        "height": 38.0,
+        "right": 220.671875,
+        "bottom": 1010.0,
+        "center_x": 151.0859375,
+        "center_y": 991.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 1425.0,
+        "height": 1457,
+        "right": 1425.0,
+        "bottom": 1457,
+        "center_x": 712.5,
+        "center_y": 728.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 158
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "billing_order_add_payment",
+  "device": "mobile",
+  "url": "/en/billing/orders/3a7d5ebe-73dc-4a4f-9244-4be1c159aae4",
+  "title": "Order BT-BBR8U6XW | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_order_add_payment",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_credit_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-order-add-payment",
+      "title": "Add a payment",
+      "bullets": [
+        "Pay the rest, or part of it, a different way."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 457.578125,
+        "width": 461.0,
+        "height": 341.0,
+        "right": 473.0,
+        "bottom": 798.578125,
+        "center_x": 242.5,
+        "center_y": 628.078125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 485.0,
+        "height": 1257,
+        "right": 485.0,
+        "bottom": 1257,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 158
+      }
+    }
+  ]
+}

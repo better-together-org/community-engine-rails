@@ -1,0 +1,48 @@
+{
+  "name": "billing_fixed_date_subscription",
+  "device": "mobile",
+  "url": "/en/billing/subscriptions/d594ab38-4200-4dcd-948c-3f03ea1ee32a",
+  "title": "Garden membership | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_subscription",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb",
+  "callouts": [
+    {
+      "selector": "#subscription-term-ends",
+      "title": "When the season ends",
+      "bullets": [
+        "A one-time season shows its end date and has no cancel button."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 328.390625,
+        "width": 485.0,
+        "height": 24.0,
+        "right": 485.0,
+        "bottom": 352.390625,
+        "center_x": 242.5,
+        "center_y": 340.390625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 328.390625,
+        "width": 485.0,
+        "height": 24.0,
+        "right": 485.0,
+        "bottom": 352.390625,
+        "center_x": 242.5,
+        "center_y": 340.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 372.39,
+        "width": 270.0,
+        "height": 216,
+        "score": 904.609375
+      }
+    }
+  ]
+}

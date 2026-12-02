@@ -1,0 +1,83 @@
+{
+  "name": "billing_checkout_add_ons",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?plan_id=18c72bda-e947-4a1b-a528-7dfe9307dd1d&add_on_ids[]=52dbecce-cd8f-48f3-963d-05c6c1641b96",
+  "title": "Get Annual membership | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "billing_checkout_add_ons",
+  "flow": "billing_checkout_add_ons",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_add_ons_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-checkout-add-ons",
+      "title": "Add to your order",
+      "bullets": [
+        "Extras sold with this plan. Tick one and update the order to see the new total."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 637.390625,
+        "width": 461.0,
+        "height": 161.0,
+        "right": 473.0,
+        "bottom": 798.390625,
+        "center_x": 242.5,
+        "center_y": 717.890625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 637.390625,
+        "width": 461.0,
+        "height": 161.0,
+        "right": 473.0,
+        "bottom": 798.390625,
+        "center_x": 242.5,
+        "center_y": 717.890625
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 407.39,
+        "width": 270.0,
+        "height": 210,
+        "score": 637.390625
+      }
+    },
+    {
+      "selector": "#billing-checkout-subtotal",
+      "title": "Subtotal",
+      "bullets": [
+        "The plan and every ticked extra, before tax."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 418.390625,
+        "width": 459.0,
+        "height": 41.0,
+        "right": 472.0,
+        "bottom": 459.390625,
+        "center_x": 242.5,
+        "center_y": 438.890625
+      },
+      "avoid": {
+        "x": 13.0,
+        "y": 418.390625,
+        "width": 459.0,
+        "height": 41.0,
+        "right": 472.0,
+        "bottom": 459.390625,
+        "center_x": 242.5,
+        "center_y": 438.890625
+      },
+      "placement": {
+        "side": "right",
+        "x": 206.0,
+        "y": 24,
+        "width": 270.0,
+        "height": 158,
+        "score": 0
+      }
+    }
+  ]
+}

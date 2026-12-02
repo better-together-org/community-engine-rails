@@ -1,0 +1,83 @@
+{
+  "name": "billing_product_show",
+  "device": "desktop",
+  "url": "/en/billing/products/7065485c-22b2-4b39-bdc2-157fe82cda21",
+  "title": "Storage top-up | Products | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_products",
+  "flow": "billing_product_show",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_products_spec.rb",
+  "callouts": [
+    {
+      "selector": "#prices_billing_product_7065485c-22b2-4b39-bdc2-157fe82cda21",
+      "title": "Prices",
+      "bullets": [
+        "Prices: add one, or take one off sale"
+      ],
+      "target": {
+        "x": 724.5,
+        "y": 187.0,
+        "width": 636.0,
+        "height": 168.0,
+        "right": 1360.5,
+        "bottom": 355.0,
+        "center_x": 1042.5,
+        "center_y": 271.0
+      },
+      "avoid": {
+        "x": 724.5,
+        "y": 187.0,
+        "width": 636.0,
+        "height": 168.0,
+        "right": 1360.5,
+        "bottom": 355.0,
+        "center_x": 1042.5,
+        "center_y": 271.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 852.5,
+        "y": 375.0,
+        "width": 380,
+        "height": 132,
+        "score": 1102.0
+      }
+    },
+    {
+      "selector": "#grants_billing_product_7065485c-22b2-4b39-bdc2-157fe82cda21",
+      "title": "What a buyer gets",
+      "bullets": [
+        "What a buyer gets"
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 689.0,
+        "width": 1296.0,
+        "height": 693.375,
+        "right": 1360.5,
+        "bottom": 1382.375,
+        "center_x": 712.5,
+        "center_y": 1035.6875
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 689.0,
+        "width": 1296.0,
+        "height": 693.375,
+        "right": 1360.5,
+        "bottom": 1382.375,
+        "center_x": 712.5,
+        "center_y": 1035.6875
+      },
+      "placement": {
+        "side": "above",
+        "x": 522.5,
+        "y": 563.0,
+        "width": 380,
+        "height": 106,
+        "score": 689.0
+      }
+    }
+  ]
+}

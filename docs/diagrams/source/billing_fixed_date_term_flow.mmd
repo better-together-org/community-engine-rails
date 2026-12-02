@@ -1,0 +1,19 @@
+flowchart TD
+  price["Price: term_end_kind = fixed_date<br/>term_ends_on, term_starts_on, term_repeats,<br/>short_first_term, min_days_left"]
+  closed{"One-time season past its date,<br/>or under min_days_left?"}
+  refuse["Not for sale: purchasable? is false,<br/>Orders::Place refuses"]
+  amount["Orders::Place recomputes the first term amount<br/>(share by calendar days, half up; client amount ignored)"]
+  start["Subscriptions::Start<br/>term records the full unit price"]
+  kind{"term_repeats?"}
+  season["Pay ends_at = the date's end<br/>no renewal, no grace"]
+  yearly["Renewal invoice at full price<br/>held until the renewed term's grace ends"]
+  paid{"Paid within grace?"}
+  next["Next term runs to the same date a year on"]
+  lapse["Advance lapses the term and<br/>cancels the open invoice"]
+  price --> closed
+  closed -- yes --> refuse
+  closed -- no --> amount --> start --> kind
+  kind -- no --> season
+  kind -- yes --> yearly --> paid
+  paid -- yes --> next
+  paid -- no --> lapse

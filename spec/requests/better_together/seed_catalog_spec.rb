@@ -152,6 +152,30 @@ RSpec.describe 'BetterTogether::SeedCatalog', :reduced_geography do
     end
   end
 
+  describe 'POST plant purchase agreements', :as_platform_manager do
+    include_context 'with builtin billing processors'
+
+    # The host platform's own setup already planted them.
+    before { BetterTogether::AgreementBuilder.clear_existing }
+
+    it 'plants the drafts for a steward who has not accepted the content publishing agreement' do
+      post better_together.seed_catalog_plant_seeds_path(locale:, catalog_key: 'billing_agreements', category_key: 'billing_purchase_agreements')
+
+      expect(response).to redirect_to(better_together.seed_catalog_seeds_path(locale:))
+      expect(flash[:alert]).to be_blank
+      expect(BetterTogether::Billing::PurchaseAgreementSeeds.planted?(BetterTogether::Platform.find_by(host: true))).to be(true)
+    end
+
+    it 'says why when planting fails instead of failing silently' do
+      allow(BetterTogether::Billing::PurchaseAgreementSeeds).to receive(:call)
+        .and_raise(ActiveRecord::RecordInvalid.new(BetterTogether::Agreement.new.tap { |a| a.errors.add(:base, 'Something is wrong') }))
+
+      post better_together.seed_catalog_plant_seeds_path(locale:, catalog_key: 'billing_agreements', category_key: 'billing_purchase_agreements')
+
+      expect(flash[:alert]).to include('Planting failed', 'Something is wrong')
+    end
+  end
+
   describe 'POST plant_all', :as_platform_manager do
     it 'plants every category' do # rubocop:todo RSpec/MultipleExpectations
       post better_together.seed_catalog_plant_all_seeds_path(locale:, catalog_key: 'geography')

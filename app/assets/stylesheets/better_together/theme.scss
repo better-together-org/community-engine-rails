@@ -22,6 +22,8 @@ $slider-thumb-border-size: 2px !default;
 
 :root {
   --ss-main-height: 38px;
+  // SlimSelect's default blue gives white chip text 2.9:1; this one clears 4.5:1.
+  --ss-primary-color: #0b5ed7;
   --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(33, 37, 41, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
   --bt-navbar-toggler-icon-bg: var(--bs-navbar-toggler-icon-bg);
 }

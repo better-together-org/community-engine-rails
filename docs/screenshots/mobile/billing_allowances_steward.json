@@ -1,0 +1,48 @@
+{
+  "name": "billing_allowances_steward",
+  "device": "mobile",
+  "url": "/en/billing/allowances",
+  "title": "Allowances and usage | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_allowances_steward",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_lifecycle_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-allowances-page",
+      "title": "Allowances",
+      "bullets": [
+        "The steward sets how each allowance is enforced."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 130.0,
+        "width": 500.0,
+        "height": 519.390625,
+        "right": 500.0,
+        "bottom": 649.390625,
+        "center_x": 250.0,
+        "center_y": 389.6953125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 500.0,
+        "height": 853.0,
+        "right": 500.0,
+        "bottom": 959.0,
+        "center_x": 250.0,
+        "center_y": 532.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 979.0,
+        "width": 270.0,
+        "height": 158,
+        "score": 298.0
+      }
+    }
+  ]
+}
