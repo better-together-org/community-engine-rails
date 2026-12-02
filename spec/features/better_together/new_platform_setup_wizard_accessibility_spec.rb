@@ -106,18 +106,19 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
     fill_in_trix_field 'new_platform_steward_person_description', with: 'First steward of this new platform.'
     click_submit
     # 'main' exists on this page too, so waiting for it doesn't confirm
-    # navigation happened — wait on the actual URL instead.
-    expect(page).to have_current_path(%r{/invite_members\z}, wait: 10)
+    # navigation happened — wait on the actual URL instead. Provisioning the steward
+    # copies the platform's roles and is slow on a CI runner, hence the long wait.
+    expect(page).to have_current_path(%r{/invite_members\z}, wait: 30)
   end
 
   def skip_invite_members_step
     find('button[name="skip_step"]').click
-    expect(page).to have_current_path(%r{/seed_import\z}, wait: 10)
+    expect(page).to have_current_path(%r{/seed_import\z}, wait: 30)
   end
 
   def skip_seed_import_step
     find('#new-platform-setup-seed-import-skip-btn').click
-    expect(page).to have_current_path(%r{/review_and_launch\z}, wait: 10)
+    expect(page).to have_current_path(%r{/review_and_launch\z}, wait: 30)
   end
 
   def drive_to_review_and_launch(locale, suffix: SecureRandom.hex(4))
