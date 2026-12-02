@@ -106,7 +106,7 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
     fill_in_trix_field 'new_platform_steward_person_description', with: 'First steward of this new platform.'
     click_submit
     # 'main' exists on this page too, so waiting for it doesn't confirm
-    # navigation happened — wait on the actual URL instead. Provisioning the steward
+    # navigation happened, so wait on the actual URL instead. Provisioning the steward
     # copies the platform's roles and is slow on a CI runner, hence the long wait.
     expect(page).to have_current_path(%r{/invite_members\z}, wait: 30)
   end
