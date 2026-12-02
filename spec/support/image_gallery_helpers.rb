@@ -12,12 +12,25 @@ module ImageGalleryHelpers
     unless BetterTogether::Content::Template.available_templates.include?(GALLERY_TEMPLATE)
       BetterTogether::Content::Template.available_templates += [GALLERY_TEMPLATE]
     end
+    @gallery_block_ids = []
     create_gallery_images(files)
     page = create(:better_together_page, slug: "gallery-spec-page-#{@gallery_token}", title: 'Harbour gallery', privacy: 'public',
                                          published_at: 1.day.ago, show_title: true)
     block = BetterTogether::Content::Template.create!(template_path: GALLERY_TEMPLATE, privacy: 'public')
     page.page_blocks.create!(block:, position: 0)
+    @gallery_block_ids << block.id
     page
+  end
+
+  # Content blocks are an essential table the :deletion cleanup keeps, so a public Image block left here would show up
+  # in the image library of every later feature spec on the same worker.
+  def remove_gallery_blocks
+    ids = Array(@gallery_block_ids)
+    return if ids.empty?
+
+    BetterTogether::Content::PageBlock.where(block_id: ids).delete_all
+    BetterTogether::Content::Block.where(id: ids).find_each(&:destroy)
+    @gallery_block_ids = []
   end
 
   def gallery_params(layout = 'grid', lightbox: false)
@@ -33,6 +46,11 @@ module ImageGalleryHelpers
       image.media.attach(io: File.open(root.join(file)), filename: file, content_type: 'image/jpeg')
       image.save!
       image.media.blob.analyze
+      @gallery_block_ids << image.id
     end
   end
+end
+
+RSpec.configure do |config|
+  config.after { remove_gallery_blocks if respond_to?(:remove_gallery_blocks) && @gallery_block_ids.present? }
 end
