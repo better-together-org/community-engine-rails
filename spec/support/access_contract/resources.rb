@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe]
+       JoatuRequestProbe, PlatformProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -303,6 +303,57 @@ module AccessContractProbe
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
         'respond_with_offer' => %i[respond_with_offer? subject], 'scope' => :scope
       }.freeze
+    end
+
+    # Hosted tenant platforms in each privacy state. Persona users hold their roles on the host platform,
+    # so the standing roles here are the host operators; a tenant's own steward is covered by the policy spec.
+    class PlatformProbe < Base
+      KEY = 'platform'
+      POLICY = 'BetterTogether::PlatformPolicy'
+      MODEL = 'BetterTogether::Platform'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
+        'export_seed' => %i[export_seed? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::HostedPlatform.new if target == :new
+
+        @platforms.fetch(state)
+      end
+
+      def owner_for(_state) = world.new_user
+
+      # Platforms have no owner and no block relation, so those personas never occur.
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      # Community personas are members of the tenant's own community, using users separate from the community
+      # probes so a tenant membership never changes what the community fixtures see.
+      def actor_for(persona, _state)
+        @tenant_members.fetch(persona) { world.user_for(persona) }
+      end
+
+      private
+
+      # A tenant's community takes the tenant's own copy of each default role.
+      def join_tenant_members(platform)
+        World::COMMUNITY_ROLES.each do |persona, identifier|
+          role = BetterTogether::Role.find_default(identifier, platform:)
+          BetterTogether::PersonCommunityMembership.create!(joinable: platform.community, member: @tenant_members.fetch(persona).person,
+                                                            role:, status: 'active')
+        end
+      end
+
+      def build_fixtures
+        @tenant_members = World::COMMUNITY_ROLES.keys.to_h { |persona| [persona, world.new_user] }
+        @platforms = %w[public community private].to_h do |privacy|
+          platform = create(:better_together_platform, type: 'BetterTogether::HostedPlatform', privacy: 'private')
+          Current.platform = world.host
+          join_tenant_members(platform)
+          [privacy, make_privacy(platform, privacy)]
+        end
+      end
     end
 
     # The contact detail of a public person and of a private person.

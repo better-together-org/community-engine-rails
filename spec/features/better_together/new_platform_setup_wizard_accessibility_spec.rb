@@ -112,6 +112,11 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
 
   def skip_invite_members_step
     find('button[name="skip_step"]').click
+    expect(page).to have_current_path(%r{/seed_import\z}, wait: 10)
+  end
+
+  def skip_seed_import_step
+    find('#new-platform-setup-seed-import-skip-btn').click
     expect(page).to have_current_path(%r{/review_and_launch\z}, wait: 10)
   end
 
@@ -122,6 +127,7 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
     skip_domain_step
     fill_in_steward_account_and_submit(suffix:)
     skip_invite_members_step
+    skip_seed_import_step
   end
 
   # Runs axe against every step's rendered page and confirms the progress
@@ -146,6 +152,9 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
 
     check_step_accessibility('invite_members', locale)
     skip_invite_members_step
+
+    check_step_accessibility('seed_import', locale)
+    skip_seed_import_step
 
     check_step_accessibility('review_and_launch', locale)
     click_submit

@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_domain",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/new-platform-a33c2c4ed1ad/domain",
+  "url": "/en/w/new_platform_setup/new-platform-e737323427df/domain",
   "title": "Add a Domain (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 876.546875,
+        "y": 896.546875,
         "width": 218.75,
         "height": 38.0,
         "right": 230.75,
-        "bottom": 914.546875,
+        "bottom": 934.546875,
         "center_x": 121.375,
-        "center_y": 895.546875
+        "center_y": 915.546875
       },
       "avoid": {
         "x": 12.0,
-        "y": 876.546875,
+        "y": 896.546875,
         "width": 218.75,
         "height": 38.0,
         "right": 230.75,
-        "bottom": 914.546875,
+        "bottom": 934.546875,
         "center_x": 121.375,
-        "center_y": 895.546875
+        "center_y": 915.546875
       },
       "placement": {
         "side": "above",
         "x": 24,
-        "y": 672.55,
+        "y": 692.55,
         "width": 270.0,
         "height": 184,
-        "score": 876.546875
+        "score": 896.546875
       }
     },
     {
@@ -52,31 +52,31 @@
       ],
       "target": {
         "x": 238.75,
-        "y": 876.546875,
+        "y": 896.546875,
         "width": 130.046875,
         "height": 38.0,
         "right": 368.796875,
-        "bottom": 914.546875,
+        "bottom": 934.546875,
         "center_x": 303.7734375,
-        "center_y": 895.546875
+        "center_y": 915.546875
       },
       "avoid": {
         "x": 238.75,
-        "y": 876.546875,
+        "y": 896.546875,
         "width": 130.046875,
         "height": 38.0,
         "right": 368.796875,
-        "bottom": 914.546875,
+        "bottom": 934.546875,
         "center_x": 303.7734375,
-        "center_y": 895.546875
+        "center_y": 915.546875
       },
       "placement": {
         "side": "below",
         "x": 168.77,
-        "y": 934.55,
+        "y": 954.55,
         "width": 270.0,
         "height": 210,
-        "score": 342.453125
+        "score": 322.453125
       }
     },
     {
@@ -87,23 +87,23 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 734.546875,
+        "y": 754.546875,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 772.546875,
+        "bottom": 792.546875,
         "center_x": 242.5,
-        "center_y": 753.546875
+        "center_y": 773.546875
       },
       "avoid": {
         "x": 12.0,
-        "y": 734.546875,
+        "y": 754.546875,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 772.546875,
+        "bottom": 792.546875,
         "center_x": 242.5,
-        "center_y": 753.546875
+        "center_y": 773.546875
       },
       "placement": {
         "side": "right",

@@ -1,0 +1,11 @@
+{
+  "name": "image_block_link_plain",
+  "device": "mobile",
+  "url": "/en/linked-picture-528f71",
+  "title": "Linked picture | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "image_block_link",
+  "flow": "image_block_link_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/image_block_link_spec.rb"
+}

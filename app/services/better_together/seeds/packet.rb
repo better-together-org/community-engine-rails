@@ -105,13 +105,16 @@ module BetterTogether
         end
       end
 
+      # A reference is one target, or a list of targets for a slot that holds several (a gallery's images).
       def normalise_refs(refs)
-        refs.transform_values do |ref|
-          next ref.slice('type', 'key', 'scope') if ref.is_a?(Hash)
+        refs.transform_values { |ref| ref.is_a?(Array) ? ref.map { |item| normalise_ref(item) } : normalise_ref(ref) }
+      end
 
-          match = REF_STRING.match(ref)
-          { 'type' => match[:type], 'key' => match[:key] }
-        end
+      def normalise_ref(ref)
+        return ref.slice('type', 'key', 'scope') if ref.is_a?(Hash)
+
+        match = REF_STRING.match(ref)
+        { 'type' => match[:type], 'key' => match[:key] }
       end
 
       def read_yaml(path, label)

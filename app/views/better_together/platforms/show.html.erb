@@ -99,6 +99,10 @@
               <div class="col-md-9"><%= access_mode_label(@platform) %></div>
             </div>
 
+            <% if policy(@platform).export_seed? %>
+              <%= render 'better_together/platforms/seed_export', platform: @platform %>
+            <% end %>
+
             <% show_feature_access_grants = policy(::BetterTogether::FeatureAccessGrant.new(platform: @platform)).index? %>
             <% show_quota_grants = policy(::BetterTogether::QuotaGrant.new(platform: @platform)).index? %>
             <% show_platform_domains = policy(@platform.platform_domains.build).index? %>

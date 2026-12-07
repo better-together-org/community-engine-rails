@@ -105,7 +105,8 @@ RSpec.describe 'Seed packet blob transport' do # rubocop:disable RSpec/DescribeC
     end
 
     it 'rejects traversal, absolute paths and unknown layout' do
-      ['../evil.yml', '/etc/passwd', 'other/file.txt'].each do |name|
+      ['../evil.yml', '/etc/passwd', 'other/file.txt', 'records/../../../etc/cron.d/pwn.yml',
+       'records/./a.yml', 'records//a.yml'].each do |name|
         tar_gz(archive, [[name, 'x']])
 
         expect { described_class.extract(archive, Dir.mktmpdir('seed-d')) }.to raise_error(described_class::Rejected)
@@ -168,6 +169,14 @@ RSpec.describe 'Seed packet blob transport' do # rubocop:disable RSpec/DescribeC
       attacher.call(record: upload, entry:)
 
       expect { attacher.call(record: upload.reload, entry:) }.not_to change(ActiveStorage::Blob, :count)
+    end
+
+    it 'uploads a file once and shares its blob across every record that names it', :aggregate_failures do
+      second = create(:better_together_upload, platform:, privacy: 'private')
+
+      expect { attacher.call(record: upload, entry:) }.to change(ActiveStorage::Blob, :count).by(1)
+      expect { attacher.call(record: second, entry:) }.not_to change(ActiveStorage::Blob, :count)
+      expect(second.reload.file.blob).to eq(upload.reload.file.blob)
     end
 
     it 'rejects a blob altered after verification' do
