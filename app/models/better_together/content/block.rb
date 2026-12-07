@@ -60,6 +60,13 @@ module BetterTogether
         list.flatten
       end
 
+      # Records of other seed types a block points at through `content_data` ids, as
+      # { slot => { to: :seed_type, many: false } }. Each slot needs a reader and a writer (`slot=`) that map the
+      # records to the stored ids, so a seed packet can name them by key. Subclasses override this.
+      def self.seed_references
+        {}
+      end
+
       def self.storext_keys
         load_all_subclasses unless Rails.env.production?
         BetterTogether::Content::Block.storext_definitions.keys +

@@ -86,7 +86,7 @@ module BetterTogether
       def order(entries)
         type_rank = Registry.ordered(entries.map { |e| e.type.to_sym }.uniq.select { |t| Registry.registered?(t) }).map(&:name).each_with_index.to_h
         by_id = entries.index_by(&:id)
-        deps = entries.to_h { |e| [e.id, e.refs.values.map { |r| "#{r['type']}:#{r['key']}" }.select { |id| by_id.key?(id) && id != e.id }] }
+        deps = entries.to_h { |e| [e.id, e.refs.values.flatten.map { |r| "#{r['type']}:#{r['key']}" }.select { |id| by_id.key?(id) && id != e.id }] }
         sorted = entries.sort_by { |e| [type_rank.fetch(e.type.to_sym, 999), e.position || 0, e.index] }
         result = []
         pending = sorted.dup
@@ -118,18 +118,23 @@ module BetterTogether
       def validate_fields(entry, definition)
         ok = true
         entry.attributes.each_key do |name|
-          next if definition.writable_attributes.include?(name.to_sym) || name == definition.sti_column.to_s
+          next if definition.writable_attributes_for(entry.attributes['type']).include?(name.to_sym) || name == definition.sti_column.to_s
 
           ok = false
           plan.add_error(record: entry.id, field: "/attributes/#{name}", message: "#{name} is not writable on #{definition.name}")
         end
         entry.translations.each_value do |fields|
           fields.each_key do |name|
-            next if definition.translated_attributes.include?(name.to_sym)
+            next if definition.translated_attributes_for(entry.attributes['type']).include?(name.to_sym)
 
             ok = false
             plan.add_error(record: entry.id, field: "/translations/#{name}", message: "#{name} is not translatable on #{definition.name}")
           end
+        end
+        unknown = entry.files.map { |f| f['attachment'].to_s }.reject { |name| definition.attachments_for(entry.attributes['type']).key?(name.to_sym) }
+        unknown.uniq.each do |name|
+          ok = false
+          plan.add_error(record: entry.id, field: '/files', message: "#{name} is not an attachment of #{entry.attributes['type'] || definition.name}")
         end
         if !entry.position.nil? && definition.position_column.nil?
           ok = false
@@ -144,18 +149,26 @@ module BetterTogether
 
       def validate_refs(entry, definition, index)
         ok = true
-        definition.references.each do |slot, ref|
+        refs = definition.references_for(entry.attributes['type'])
+        refs.each do |slot, ref|
           ok = false if !ref.optional && !entry.refs.key?(slot.to_s) && report_ref(entry, slot, 'is required')
         end
-        entry.refs.each do |slot, target|
-          ref = definition.references[slot.to_sym]
+        entry.refs.each do |slot, value|
+          ref = refs[slot.to_sym]
           next (ok = false) if ref.nil? && report_ref(entry, slot, "is not a reference of #{definition.name}")
-          next (ok = false) if ref.types.exclude?(target['type'].to_sym) && report_ref(entry, slot, "cannot point at #{target['type']}")
-          next if target['scope'] != 'platform' && index.key?("#{target['type']}:#{target['key']}")
+          next (ok = false) if ref.many != value.is_a?(Array) && report_ref(entry, slot, ref.many ? 'must be a list' : 'must be a single reference')
 
-          ok = false if resolve_on_platform(target).nil? && report_ref(entry, slot, "#{target['type']}:#{target['key']} was not found in the packet or on the platform")
+          Array.wrap(value).each { |target| ok = false unless valid_target?(entry, slot, ref, target, index) }
         end
         ok
+      end
+
+      def valid_target?(entry, slot, ref, target, index)
+        return !report_ref(entry, slot, "cannot point at #{target['type']}") if ref.types.exclude?(target['type'].to_sym)
+        return true if target['scope'] != 'platform' && index.key?("#{target['type']}:#{target['key']}")
+        return true unless resolve_on_platform(target).nil?
+
+        !report_ref(entry, slot, "#{target['type']}:#{target['key']} was not found in the packet or on the platform")
       end
 
       def report_ref(entry, slot, message)
@@ -163,7 +176,14 @@ module BetterTogether
         true
       end
 
+      # `platform:self` is the target platform itself, whatever its identifier on the host the packet came from.
+      def self_reference?(target)
+        target['type'] == 'platform' && target['key'] == 'self'
+      end
+
       def resolve_on_platform(target)
+        return platform if self_reference?(target)
+
         definition = Registry.fetch(target['type'])
         return nil if definition.within || definition.by_refs.any?
 

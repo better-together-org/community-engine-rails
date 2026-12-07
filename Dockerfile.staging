@@ -19,6 +19,7 @@ RUN apt-get update -qq \
     apt-transport-https \
     ca-certificates \
     libvips42 \
+    poppler-utils \
     curl \
   && rm -rf /var/lib/apt/lists/*
 
@@ -52,6 +53,7 @@ RUN apt-get update -qq \
     nodejs \
     libssl-dev \
     libvips42 \
+    poppler-utils \
     curl \
   && rm -rf /var/lib/apt/lists/*
 
