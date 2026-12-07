@@ -5,8 +5,9 @@ module BetterTogether
     # #new builds an external platform and authorizes that itself; the inherited
     # check would authorize a blank internal Platform (create_platform) instead.
     skip_before_action :authorize_resource, only: :new
-    before_action :set_platform, only: %i[show edit update destroy available_people]
+    before_action :set_platform, only: %i[show edit update destroy available_people theme_dark seed_export seed_download]
     before_action :authorize_platform, only: %i[show edit update destroy available_people]
+    before_action :authorize_seed_export, only: %i[seed_export seed_download]
     after_action :verify_authorized, except: :index
 
     # GET /platforms
@@ -28,6 +29,29 @@ module BetterTogether
       load_platform_connections if policy(::BetterTogether::PlatformConnection).index?
       load_safety_review_summary if show_safety_review?
       load_current_person_platform_memberships
+    end
+
+    # GET /platforms/:id/theme_dark?theme[primary]=...
+    # Dark tokens derived from the given light tokens, for the settings preview. Read only.
+    # Queues a full export; the platform page shows progress and then offers the download.
+    def seed_export
+      @platform.update_column(:settings, (@platform.settings || {}).merge('seed_export' => { 'status' => 'queued' })) # rubocop:disable Rails/SkipsModelValidations
+      BetterTogether::Seeds::ExportJob.perform_later(@platform.id)
+      redirect_to platform_path(@platform, anchor: 'seed-export'), notice: t('platforms.seed_export.started'), status: :see_other
+    end
+
+    def seed_download
+      state = BetterTogether::Seeds::ExportJob.state(@platform)
+      path = state && state[:status] == 'completed' && BetterTogether::Seeds::ExportJob.directory(@platform).join(File.basename(state[:file].to_s))
+      return render_not_found unless path&.file?
+
+      send_file path, type: 'application/gzip', disposition: 'attachment'
+    end
+
+    def theme_dark
+      authorize @platform, :update?
+      config = ::BetterTogether::PlatformThemeConfig.new(params.fetch(:theme, {}).permit(*::BetterTogether::PlatformThemeConfig::KEYS))
+      render json: { tokens: config.dark_values, low_contrast: config.low_contrast_pairs_dark.map(&:first) }
     end
 
     # GET /platforms/:id/available_people
@@ -62,9 +86,9 @@ module BetterTogether
       render json: formatted_people
     end
 
-    # GET /platforms/new
+    # GET /platforms/new (unrouted: disabled until platform provisioning is settled)
     def new
-      @platform = ::BetterTogether::Platform.new(external: true)
+      @platform = ::BetterTogether::FederatedPlatform.new(locality: 'remote')
       authorize @platform
     rescue Pundit::NotAuthorizedError
       render_not_found
@@ -75,8 +99,8 @@ module BetterTogether
     end
 
     # POST /platforms
-    def create # rubocop:todo Metrics/MethodLength
-      @platform = ::BetterTogether::Platform.new(platform_create_params)
+    def create # rubocop:todo Metrics/MethodLength, Metrics/AbcSize
+      @platform = platform_class_for(platform_create_params).new(platform_create_params)
       authorize_platform
 
       if @platform.save
@@ -131,24 +155,48 @@ module BetterTogether
       @platform = set_resource_instance
     end
 
+    # Registering a remote peer builds a FederatedPlatform; anything else is a hosted platform.
+    def platform_class_for(attributes)
+      if attributes[:locality].to_s == 'remote'
+        ::BetterTogether::FederatedPlatform
+      else
+        ::BetterTogether::HostedPlatform
+      end
+    end
+
     def platform_create_params
-      params.require(:platform).permit(:identifier, :host_url, :time_zone, :external, *locale_attributes)
+      params.require(:platform).permit(:identifier, :host_url, :time_zone, :locality, *locale_attributes)
     end
 
     def platform_params # rubocop:todo Metrics/MethodLength
       permitted_attributes = %i[
-        slug host_url time_zone privacy
-      ]
+        slug host_url time_zone privacy logo remove_logo header_banner remove_header_banner favicon remove_favicon dark_logo remove_dark_logo
+      ] + [{ theme: BetterTogether::PlatformThemeConfig::KEYS }]
       css_block_attrs = [{ css_block_attributes: %i[id type identifier] +
         BetterTogether::Content::Css.extra_permitted_attributes +
         BetterTogether::Content::Css.localized_attribute_list }]
 
-      params.require(:platform).permit(
+      permitted = params.require(:platform).permit(
         permitted_attributes,
         *settings_attributes,
         *locale_attributes,
-        *css_block_attrs
+        *css_block_attrs,
+        *BetterTogether::PlatformContentSlots.permitted_attributes
       )
+      restrict_quota_default_limits(permitted)
+    end
+
+    # Byte quotas may only be set to a listed decimal storage step (or the configured default).
+    def restrict_quota_default_limits(permitted)
+      return permitted unless permitted.key?(:quota_default_limits)
+
+      permitted[:quota_default_limits] =
+        BetterTogether::Quotas::Defaults.restrict_to_storage_steps(permitted[:quota_default_limits].to_h)
+      permitted
+    end
+
+    def authorize_seed_export
+      authorize @platform, :export_seed?
     end
 
     # Adds a policy check for the platform
@@ -179,10 +227,12 @@ module BetterTogether
       scalar_settings_attributes + csp_array_attributes
     end
 
-    def scalar_settings_attributes
+    def scalar_settings_attributes # rubocop:disable Metrics/MethodLength
       %i[
         requires_invitation
+        redirect_secondary_domains
         allow_membership_requests
+        allow_user_themes
         contributors_display_visibility
         software_variant
         network_visibility
@@ -190,7 +240,9 @@ module BetterTogether
         federation_protocol
         oauth_issuer_url
       ] + [
-        { feature_gate_rollouts: {} }
+        { feature_gate_rollouts: {} },
+        { quota_default_limits: {} },
+        { integration_settings: {} }
       ]
     end
 

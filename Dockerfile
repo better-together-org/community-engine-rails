@@ -2,7 +2,7 @@
 # When pushed to dokku via git, it detects this Dockerfile and automatically chooses Docker build
 
 # Stage 1: Build environment
-FROM ruby:3.4.12 AS builder
+FROM ruby:3.4.13 AS builder
 
 # Define build-time variables
 ARG AWS_ACCESS_KEY_ID
@@ -33,6 +33,7 @@ RUN apt-get update -qq \
     apt-transport-https \
     ca-certificates \
     libvips42 \
+    poppler-utils \
     curl
 
 # Set working directory
@@ -56,7 +57,7 @@ RUN bundle exec rake app:assets:precompile
 RUN bundle exec rake app:assets:sync
 
 # Stage 2: Runtime environment
-FROM ruby:3.4.12
+FROM ruby:3.4.13
 
 # Install runtime dependencies
 RUN apt-get update -qq \
@@ -65,6 +66,7 @@ RUN apt-get update -qq \
     nodejs \
     libssl-dev \
     libvips42 \
+    poppler-utils \
     curl \
   && curl -sL https://sentry.io/get-cli/ | bash \
   && rm -rf /var/lib/apt/lists/*
