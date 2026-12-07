@@ -123,6 +123,57 @@ RSpec.describe BetterTogether::PlatformPolicy do
 
       expect(described_class.new(user, community_platform).show?).to be false
     end
+
+    it 'denies an anonymous visitor a non-public platform without raising' do
+      expect(described_class.new(nil, community_platform).show?).to be false
+    end
+
+    context 'with a private tenant platform' do
+      let(:private_tenant) { create(:platform, privacy: 'private') }
+
+      it 'lets a host platform steward open the platform they provision' do
+        host_steward = create(:better_together_user, :platform_steward)
+
+        expect(described_class.new(host_steward, private_tenant).show?).to be true
+      end
+
+      it 'keeps it hidden from a signed-in user with no platform role' do
+        expect(described_class.new(create(:better_together_user), private_tenant).show?).to be false
+      end
+
+      it "keeps it hidden from another tenant's steward" do
+        other = create(:platform)
+        steward = create(:better_together_user)
+        grant_platform_steward!(steward.person, other)
+
+        expect(described_class.new(steward, private_tenant).show?).to be false
+      end
+    end
+  end
+
+  describe '#export_seed?' do
+    let(:tenant) { create(:platform, privacy: 'private') }
+
+    it 'lets a host steward export a tenant platform' do
+      expect(described_class.new(create(:better_together_user, :platform_steward), tenant).export_seed?).to be true
+    end
+
+    it "lets a tenant's own steward export it" do
+      steward = create(:better_together_user)
+      grant_platform_steward!(steward.person, tenant)
+
+      expect(described_class.new(steward, tenant).export_seed?).to be true
+    end
+
+    it "denies another tenant's steward, a plain member and anonymous visitors", :aggregate_failures do
+      other = create(:platform)
+      steward = create(:better_together_user)
+      grant_platform_steward!(steward.person, other)
+
+      expect(described_class.new(steward, tenant).export_seed?).to be false
+      expect(described_class.new(create(:better_together_user), tenant).export_seed?).to be false
+      expect(described_class.new(nil, tenant).export_seed?).to be false
+    end
   end
 
   describe 'Scope' do

@@ -5,8 +5,9 @@ module BetterTogether
     # #new builds an external platform and authorizes that itself; the inherited
     # check would authorize a blank internal Platform (create_platform) instead.
     skip_before_action :authorize_resource, only: :new
-    before_action :set_platform, only: %i[show edit update destroy available_people theme_dark]
+    before_action :set_platform, only: %i[show edit update destroy available_people theme_dark seed_export seed_download]
     before_action :authorize_platform, only: %i[show edit update destroy available_people]
+    before_action :authorize_seed_export, only: %i[seed_export seed_download]
     after_action :verify_authorized, except: :index
 
     # GET /platforms
@@ -32,6 +33,21 @@ module BetterTogether
 
     # GET /platforms/:id/theme_dark?theme[primary]=...
     # Dark tokens derived from the given light tokens, for the settings preview. Read only.
+    # Queues a full export; the platform page shows progress and then offers the download.
+    def seed_export
+      @platform.update_column(:settings, (@platform.settings || {}).merge('seed_export' => { 'status' => 'queued' })) # rubocop:disable Rails/SkipsModelValidations
+      BetterTogether::Seeds::ExportJob.perform_later(@platform.id)
+      redirect_to platform_path(@platform, anchor: 'seed-export'), notice: t('platforms.seed_export.started'), status: :see_other
+    end
+
+    def seed_download
+      state = BetterTogether::Seeds::ExportJob.state(@platform)
+      path = state && state[:status] == 'completed' && BetterTogether::Seeds::ExportJob.directory(@platform).join(File.basename(state[:file].to_s))
+      return render_not_found unless path&.file?
+
+      send_file path, type: 'application/gzip', disposition: 'attachment'
+    end
+
     def theme_dark
       authorize @platform, :update?
       config = ::BetterTogether::PlatformThemeConfig.new(params.fetch(:theme, {}).permit(*::BetterTogether::PlatformThemeConfig::KEYS))
@@ -179,6 +195,10 @@ module BetterTogether
       permitted
     end
 
+    def authorize_seed_export
+      authorize @platform, :export_seed?
+    end
+
     # Adds a policy check for the platform
     def authorize_platform
       authorize @platform
@@ -210,6 +230,7 @@ module BetterTogether
     def scalar_settings_attributes # rubocop:disable Metrics/MethodLength
       %i[
         requires_invitation
+        redirect_secondary_domains
         allow_membership_requests
         allow_user_themes
         contributors_display_visibility

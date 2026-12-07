@@ -1,0 +1,118 @@
+{
+  "name": "new_platform_setup_seed_import",
+  "device": "mobile",
+  "url": "/en/w/new_platform_setup/new-platform-d4cf279a78d1/seed_import",
+  "title": "Import a Seed Packet (Optional) | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "new_platform_setup",
+  "flow": "new_platform_setup_seed_import",
+  "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
+  "callouts": [
+    {
+      "selector": "#seed_import_packet",
+      "title": "Seed packet",
+      "bullets": [
+        "Accepts a .tar.gz seed packet, such as a full export from another host."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 472.546875,
+        "width": 476.0,
+        "height": 38.0,
+        "right": 488.0,
+        "bottom": 510.546875,
+        "center_x": 250.0,
+        "center_y": 491.546875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 472.546875,
+        "width": 476.0,
+        "height": 38.0,
+        "right": 488.0,
+        "bottom": 510.546875,
+        "center_x": 250.0,
+        "center_y": 491.546875
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 530.55,
+        "width": 270.0,
+        "height": 184,
+        "score": 746.453125
+      }
+    },
+    {
+      "selector": "#new-platform-setup-seed-import-submit-btn",
+      "title": "Upload and preview",
+      "bullets": [
+        "Stages the packet and shows a dry-run preview. Nothing is written yet."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 574.546875,
+        "width": 185.40625,
+        "height": 38.0,
+        "right": 197.40625,
+        "bottom": 612.546875,
+        "center_x": 104.703125,
+        "center_y": 593.546875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 574.546875,
+        "width": 185.40625,
+        "height": 38.0,
+        "right": 197.40625,
+        "bottom": 612.546875,
+        "center_x": 104.703125,
+        "center_y": 593.546875
+      },
+      "placement": {
+        "side": "right",
+        "x": 206.0,
+        "y": 24,
+        "width": 270.0,
+        "height": 184,
+        "score": 0
+      }
+    },
+    {
+      "selector": "#new-platform-setup-seed-import-skip-btn",
+      "title": "Continue",
+      "bullets": [
+        "Advances to review_and_launch without importing anything."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 628.546875,
+        "width": 97.953125,
+        "height": 38.0,
+        "right": 109.953125,
+        "bottom": 666.546875,
+        "center_x": 60.9765625,
+        "center_y": 647.546875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 628.546875,
+        "width": 97.953125,
+        "height": 38.0,
+        "right": 109.953125,
+        "bottom": 666.546875,
+        "center_x": 60.9765625,
+        "center_y": 647.546875
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24,
+        "y": 760,
+        "width": 270.0,
+        "height": 184,
+        "score": 0
+      }
+    }
+  ]
+}

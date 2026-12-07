@@ -35,6 +35,15 @@ module BetterTogether
         image_ids.split(',').map(&:strip).compact_blank
       end
 
+      def self.seed_references
+        { images: { to: :content_block, many: true } }
+      end
+
+      # Stores the given Image blocks, in order, as the gallery's image ids.
+      def images=(blocks)
+        self.image_ids = Array(blocks).map { |block| block.id.to_s }.to_json
+      end
+
       # Images in the configured order; ids that no longer resolve are skipped.
       def images
         ids = parsed_image_ids

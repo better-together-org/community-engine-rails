@@ -5,6 +5,14 @@ require 'rswag/ui'
 require 'rswag/api'
 
 BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
+  concern :membership_lifecycle do
+    member do
+      patch :end_membership
+      patch :suspend
+      patch :reinstate
+    end
+  end
+
   # Short link public redirect — no locale prefix keeps URLs short
   get '/s/:code', to: 'short_link_redirects#show', as: :short_link_redirect
 
@@ -167,7 +175,9 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
             end
           end
 
-          resources :person_community_memberships, only: %i[create destroy]
+          resources :person_community_memberships, only: %i[create destroy], concerns: :membership_lifecycle do
+            delete :leave, on: :member
+          end
 
           # Community-scoped integrations (accessible to community admins)
           resources :webhook_endpoints,
@@ -360,14 +370,16 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
         # `new` is disabled until platform provisioning is settled (see PlatformsController#new).
         resources :platforms, only: %i[index show create edit update] do
-          member { get :theme_dark }
+          member do
+            get :theme_dark
+            post :seed_export
+            get :seed_download
+          end
           resources :platform_invitations, only: %i[index create destroy] do
             member do
               put :resend
             end
           end
-          resources :membership_requests, only: %i[index show destroy],
-                                          controller: 'platform_membership_requests'
         end
 
         resources :person_seeds, only: %i[index show destroy], path: 'my/seeds' do
@@ -558,7 +570,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
               resources :feature_access_grants, except: :show
               resources :quota_grants, except: :show
               resources :robots, only: %i[index new create edit update destroy]
-              resources :person_platform_memberships
+              resources :person_platform_memberships, concerns: :membership_lifecycle
               resources :platform_invitations, only: %i[create destroy] do
                 put :resend, on: :member
               end
@@ -739,6 +751,15 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           post 'invite_members', to: 'new_platform_setup_steps#create_invite_members',
                                  defaults: { wizard_step_definition_id: :invite_members },
                                  as: :new_platform_setup_step_create_invite_members
+          get 'seed_import', to: 'new_platform_setup_steps#seed_import',
+                             defaults: { wizard_step_definition_id: :seed_import },
+                             as: :new_platform_setup_step_seed_import
+          post 'seed_import', to: 'new_platform_setup_steps#create_seed_import',
+                              defaults: { wizard_step_definition_id: :seed_import },
+                              as: :new_platform_setup_step_create_seed_import
+          post 'seed_import/confirm', to: 'new_platform_setup_steps#confirm_seed_import',
+                                      defaults: { wizard_step_definition_id: :seed_import },
+                                      as: :new_platform_setup_step_confirm_seed_import
           get 'review_and_launch', to: 'new_platform_setup_steps#review_and_launch',
                                    defaults: { wizard_step_definition_id: :review_and_launch },
                                    as: :new_platform_setup_step_review_and_launch
