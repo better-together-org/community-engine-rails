@@ -46,6 +46,25 @@ RSpec.describe 'better_together/content/blocks/_file_download_block' do
     expect(rendered).not_to include('<b>minutes</b>')
   end
 
+  it 'shows the file icon when the file cannot be previewed' do
+    zip = create(:better_together_upload, privacy: 'public').tap do |record|
+      record.file.attach(io: StringIO.new('data'), filename: 'notes.zip', content_type: 'application/zip')
+    end
+    block.update!(upload_id: zip.id)
+    render_block(block)
+
+    expect(rendered).to have_css('.file-download-block__icon')
+  end
+
+  it 'shows the preview image instead of the icon' do
+    png = Base64.decode64('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==')
+    block.preview_image.attach(io: StringIO.new(png), filename: 'cover.png', content_type: 'image/png')
+    render_block(block)
+
+    expect(rendered).to have_css('img.file-download-block__preview')
+    expect(rendered).not_to have_css('.file-download-block__icon')
+  end
+
   it 'shows an empty state when the upload is gone' do
     block.update!(upload_id: SecureRandom.uuid)
     render_block(block)

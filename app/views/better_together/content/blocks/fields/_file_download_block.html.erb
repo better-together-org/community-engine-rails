@@ -25,6 +25,17 @@
              locals: { model: block, scope: scope, temp_id: temp_id, attribute: 'description', rows: 3,
                        help_text: t('better_together.content.blocks.file_download_block.description_help') } %>
 
+  <div class="mb-3 file-download-preview-image-field">
+    <%= label_tag "#{scope}[preview_image]", t('better_together.content.blocks.file_download_block.preview_image'),
+                  class: 'form-label' %>
+    <% if block.preview_image.attached? %>
+      <p class="small text-muted mb-1"><%= block.preview_image.filename %></p>
+    <% end %>
+    <%= file_field_tag "#{scope}[preview_image]", accept: acceptable_image_file_types, class: 'form-control',
+                       id: "#{scope}_preview_image_#{temp_id}" %>
+    <div class="form-text"><%= t('better_together.content.blocks.file_download_block.preview_image_help') %></div>
+  </div>
+
   <div class="form-check mb-3">
     <%= hidden_field_tag "#{scope}[open_inline]", 'false', id: nil %>
     <%= check_box_tag "#{scope}[open_inline]", 'true', block.open_inline?, class: 'form-check-input',

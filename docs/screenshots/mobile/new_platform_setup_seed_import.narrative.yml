@@ -1,0 +1,22 @@
+---
+title: New Platform Setup — Seed Import (optional)
+audience:
+- platform_manager
+- platform_steward
+- developer
+journey_step: As a platform manager, I optionally start the new platform from a seed
+  packet, reviewing a dry-run preview before anything is imported.
+callouts:
+- :id: packet_field
+  :title: Seed packet
+  :description: A .tar.gz packet that follows the seed protocol.
+- :id: upload_btn
+  :title: Upload and preview
+  :description: Runs the planner without writing.
+- :id: skip_btn
+  :title: Continue
+  :description: Same "advance without importing" pattern as invite members.
+accessibility_notes: The file field has an explicit label and a described-by help
+  text.
+slug: new_platform_setup_seed_import
+device: mobile

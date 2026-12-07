@@ -1,0 +1,83 @@
+{
+  "name": "platform_seed_export",
+  "device": "mobile",
+  "url": "/en/platforms/platform-020261a6fc3f50ab0b9e",
+  "title": "Zboncak Group 77fc2c | Platforms | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "platform_seed_export",
+  "flow": "platform_seed_export",
+  "source_spec": "./spec/docs_screenshots/better_together/platform_seed_export_spec.rb",
+  "callouts": [
+    {
+      "selector": "#seed-export-download-btn",
+      "title": "Download",
+      "bullets": [
+        "The packet can be imported when provisioning a platform on another host."
+      ],
+      "target": {
+        "x": 44.0,
+        "y": 597.390625,
+        "width": 138.921875,
+        "height": 31.0,
+        "right": 182.921875,
+        "bottom": 628.390625,
+        "center_x": 113.4609375,
+        "center_y": 612.890625
+      },
+      "avoid": {
+        "x": 44.0,
+        "y": 597.390625,
+        "width": 138.921875,
+        "height": 31.0,
+        "right": 182.921875,
+        "bottom": 628.390625,
+        "center_x": 113.4609375,
+        "center_y": 612.890625
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 648.39,
+        "width": 270.0,
+        "height": 210,
+        "score": 628.609375
+      }
+    },
+    {
+      "selector": "#seed-export-start-btn",
+      "title": "Prepare export",
+      "bullets": [
+        "Builds a fresh packet. Only the newest one is kept."
+      ],
+      "target": {
+        "x": 44.0,
+        "y": 628.390625,
+        "width": 121.59375,
+        "height": 31.0,
+        "right": 165.59375,
+        "bottom": 659.390625,
+        "center_x": 104.796875,
+        "center_y": 643.890625
+      },
+      "avoid": {
+        "x": 44.0,
+        "y": 628.390625,
+        "width": 121.59375,
+        "height": 31.0,
+        "right": 165.59375,
+        "bottom": 659.390625,
+        "center_x": 104.796875,
+        "center_y": 643.890625
+      },
+      "placement": {
+        "side": "right",
+        "x": 185.59,
+        "y": 24,
+        "width": 270.0,
+        "height": 158,
+        "score": 0
+      }
+    }
+  ]
+}
