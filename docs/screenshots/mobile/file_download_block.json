@@ -1,0 +1,49 @@
+{
+  "name": "file_download_block",
+  "device": "mobile",
+  "url": "/en/board-documents",
+  "title": "Board documents | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "file_download_block",
+  "flow": "annotated",
+  "source_spec": "./spec/docs_screenshots/better_together/file_download_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".file-download-block",
+      "title": "Download card",
+      "bullets": [
+        "The link text is the block label, else the file name.",
+        "Type and size come from the upload."
+      ],
+      "target": {
+        "x": 24.0,
+        "y": 223.390625,
+        "width": 452.0,
+        "height": 161.328125,
+        "right": 476.0,
+        "bottom": 384.71875,
+        "center_x": 250.0,
+        "center_y": 304.0546875
+      },
+      "avoid": {
+        "x": 24.0,
+        "y": 223.390625,
+        "width": 452.0,
+        "height": 161.328125,
+        "right": 476.0,
+        "bottom": 384.71875,
+        "center_x": 250.0,
+        "center_y": 304.0546875
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 404.72,
+        "width": 270.0,
+        "height": 210,
+        "score": 872.28125
+      }
+    }
+  ]
+}

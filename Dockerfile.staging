@@ -6,7 +6,7 @@
 #   - No AWS build args
 
 # Stage 1: Build environment
-FROM ruby:3.4.12 AS builder
+FROM ruby:3.4.13 AS builder
 
 # Install dependencies
 RUN apt-get update -qq \
@@ -19,6 +19,7 @@ RUN apt-get update -qq \
     apt-transport-https \
     ca-certificates \
     libvips42 \
+    poppler-utils \
     curl \
   && rm -rf /var/lib/apt/lists/*
 
@@ -43,7 +44,7 @@ ENV ASSET_SYNC_ENABLED=false
 RUN cd spec/dummy && bundle exec rake assets:precompile
 
 # Stage 2: Runtime environment
-FROM ruby:3.4.12
+FROM ruby:3.4.13
 
 # Install runtime dependencies (no Sentry CLI)
 RUN apt-get update -qq \
@@ -52,6 +53,7 @@ RUN apt-get update -qq \
     nodejs \
     libssl-dev \
     libvips42 \
+    poppler-utils \
     curl \
   && rm -rf /var/lib/apt/lists/*
 

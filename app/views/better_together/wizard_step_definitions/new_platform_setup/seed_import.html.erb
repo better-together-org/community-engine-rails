@@ -1,0 +1,80 @@
+<% content_for :page_title do %>
+  <%= t('.hero.title') %>
+<% end %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <%= render 'better_together/wizard_step_definitions/new_platform_setup/progress', current_step_identifier: 'seed_import' %>
+
+      <h1 class="h3 mb-2"><%= t('.hero.title') %></h1>
+      <p class="text-muted mb-4"><%= t('.hero.subtitle') %></p>
+      <p class="mb-3"><%= t('.intro') %></p>
+
+      <% if @seed_import_error.present? %>
+        <div id="seed-import-error" class="alert alert-danger" role="alert"><%= @seed_import_error %></div>
+      <% end %>
+
+      <% status = @import_state&.dig(:status) %>
+      <% if %w[queued running].include?(status) %>
+        <div id="seed-import-progress" class="alert alert-info" role="status">
+          <%= t(".status.#{status}") %>
+          <%= link_to t('.buttons.refresh'), new_platform_setup_step_seed_import_path(platform_id: @platform.to_param), id: 'seed-import-refresh-btn', class: 'alert-link ms-2' %>
+        </div>
+      <% elsif status == 'completed' || status == 'failed' %>
+        <% report = @import_state[:report] || {} %>
+        <div id="seed-import-result" class="alert <%= status == 'completed' ? 'alert-success' : 'alert-danger' %>" role="status">
+          <p class="mb-1 fw-bold"><%= t(".status.#{status}") %></p>
+          <% if status == 'completed' %>
+            <p class="mb-0"><%= t('.counts', created: report[:created].to_i, unchanged: report[:unchanged].to_i, skipped: report[:skipped_edited].to_i) %></p>
+          <% end %>
+          <% Array(report[:errors]).first(10).each do |error| %>
+            <p class="mb-0 small"><%= [error[:record], error[:message]].compact.join(': ') %></p>
+          <% end %>
+        </div>
+      <% elsif @staged_plan %>
+        <div id="seed-import-plan" class="card mb-3">
+          <div class="card-body">
+            <h2 class="h5"><%= t('.plan.heading') %></h2>
+            <p class="small text-muted mb-2"><%= t('.plan.packet', packet: @staged_plan[:packet], mode: @staged_plan[:mode]) %></p>
+            <dl class="row mb-0">
+              <% %i[created updated unchanged skipped_edited].each do |key| %>
+                <dt class="col-8"><%= t(".plan.#{key}") %></dt>
+                <dd id="seed-import-plan-<%= key.to_s.dasherize %>" class="col-4"><%= @staged_plan[key].to_i %></dd>
+              <% end %>
+            </dl>
+            <% Array(@staged_plan[:errors]).first(10).each do |error| %>
+              <p class="text-danger small mb-0"><%= [error[:record], error[:message]].compact.join(': ') %></p>
+            <% end %>
+            <% Array(@staged_plan[:warnings]).first(5).each do |warning| %>
+              <p class="text-warning small mb-0"><%= warning.is_a?(Hash) ? [warning[:record], warning[:message]].compact.join(': ') : warning %></p>
+            <% end %>
+          </div>
+        </div>
+        <% if @staged_plan[:errors].blank? %>
+          <%= button_to t('.buttons.import'), new_platform_setup_step_confirm_seed_import_path(platform_id: @platform.to_param),
+                        method: :post, id: 'new-platform-setup-seed-import-confirm-btn', class: 'btn btn-primary mb-3' %>
+        <% end %>
+      <% end %>
+
+      <% unless %w[queued running completed].include?(status) %>
+        <%= form_with url: new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
+                      method: :post, multipart: true, id: 'seed-import-upload-form' do |f| %>
+          <div class="mb-3">
+            <%= f.label :packet, t('.fields.packet.label'), for: 'seed_import_packet', class: 'form-label' %>
+            <%= f.file_field :packet, id: 'seed_import_packet', accept: '.tar.gz,.tgz,application/gzip', class: 'form-control',
+                             'aria-describedby': 'seed_import_packet_help' %>
+            <small id="seed_import_packet_help" class="form-text text-muted"><%= t('.fields.packet.help') %></small>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <%= f.submit t('.buttons.upload'), id: 'new-platform-setup-seed-import-submit-btn', class: 'btn btn-outline-primary' %>
+          </div>
+        <% end %>
+      <% end %>
+
+      <%= button_to t('.buttons.continue'), new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
+                    method: :post, params: { skip_step: '1' }, id: 'new-platform-setup-seed-import-skip-btn',
+                    class: 'btn btn-outline-secondary mt-3', disabled: %w[queued running].include?(status) %>
+    </div>
+  </div>
+</div>
