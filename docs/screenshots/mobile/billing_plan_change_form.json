@@ -1,0 +1,48 @@
+{
+  "name": "billing_plan_change_form",
+  "device": "mobile",
+  "url": "/en/billing/subscriptions/3e70dbb5-86b8-4978-b9f0-f9000cc7f30b",
+  "title": "Plan c523d3 | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "billing_plan_change",
+  "flow": "billing_plan_change_form",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_plan_change_spec.rb",
+  "callouts": [
+    {
+      "selector": "#subscription-plan-change-when",
+      "title": "When it starts",
+      "bullets": [
+        "From the next period changes nothing until then. Now is prorated and billed as an invoice."
+      ],
+      "target": {
+        "x": 25.0,
+        "y": 1013.390625,
+        "width": 435.0,
+        "height": 149.0,
+        "right": 460.0,
+        "bottom": 1162.390625,
+        "center_x": 242.5,
+        "center_y": 1087.890625
+      },
+      "avoid": {
+        "x": 25.0,
+        "y": 1013.390625,
+        "width": 435.0,
+        "height": 149.0,
+        "right": 460.0,
+        "bottom": 1162.390625,
+        "center_x": 242.5,
+        "center_y": 1087.890625
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 757.39,
+        "width": 270.0,
+        "height": 236,
+        "score": 1013.390625
+      }
+    }
+  ]
+}

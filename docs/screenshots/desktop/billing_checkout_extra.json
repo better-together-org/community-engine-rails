@@ -1,0 +1,48 @@
+{
+  "name": "billing_checkout_extra",
+  "device": "desktop",
+  "url": "/en/billing/checkout/new?plan_id=fdbe8157-214c-4520-99a0-8578704c5569",
+  "title": "Get Supporter | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_checkout_extra",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_lifecycle_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#add_on_billing_price_257afff9-09b9-4398-91f2-07a5f4713557",
+      "title": "An extra",
+      "bullets": [
+        "Added to the same order, and the total changes."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 572.0,
+        "width": 16.0,
+        "height": 16.0,
+        "right": 88.0,
+        "bottom": 588.0,
+        "center_x": 80.0,
+        "center_y": 580.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 1265.0,
+        "width": 380,
+        "height": 132,
+        "score": 212.0
+      }
+    }
+  ]
+}

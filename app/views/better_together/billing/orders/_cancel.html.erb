@@ -1,0 +1,8 @@
+<%# The buyer gives up an order nothing has been paid toward. Once money is held, the seller returns it first. %>
+<% if policy(order).cancel_own? %>
+  <div id="billing-order-cancel" class="mb-4">
+    <%= button_to t('better_together.billing.orders.cancel_btn'), cancel_billing_order_path(order, locale: I18n.locale), method: :post,
+                  id: 'billing-order-cancel-btn', class: 'btn btn-outline-danger',
+                  form: { data: { turbo_confirm: t('better_together.billing.orders.cancel_confirm') } } %>
+  </div>
+<% end %>

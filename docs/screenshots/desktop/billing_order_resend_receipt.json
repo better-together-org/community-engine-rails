@@ -1,0 +1,47 @@
+{
+  "name": "billing_order_resend_receipt",
+  "device": "desktop",
+  "url": "/en/billing/orders/a392853a-389c-4e1a-a004-107206a59dcd",
+  "title": "Order BT-Q9YBHEQF | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_order_resend_receipt",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_documents_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-order-resend-receipt",
+      "title": "Email the receipt again",
+      "bullets": [
+        "Sent only to the buyer."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 1183.0,
+        "width": 1296.0,
+        "height": 38.0,
+        "right": 1360.5,
+        "bottom": 1221.0,
+        "center_x": 712.5,
+        "center_y": 1202.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 1425.0,
+        "height": 1362.0,
+        "right": 1425.0,
+        "bottom": 1362.0,
+        "center_x": 712.5,
+        "center_y": 681.0
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 138
+      }
+    }
+  ]
+}

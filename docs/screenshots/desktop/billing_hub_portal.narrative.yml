@@ -1,0 +1,14 @@
+---
+title: Manage payment method and invoices
+audience:
+- end_user
+journey_step: As a member who pays by card, I open my provider page to update my card
+  or read my invoices.
+callouts:
+- :id: portal
+  :title: Manage button
+  :description: Sends the member to the provider and back to Billing.
+accessibility_notes: A labelled section with a heading, a hint and one button; hidden
+  for people with nothing to manage.
+slug: billing_hub_portal
+device: desktop

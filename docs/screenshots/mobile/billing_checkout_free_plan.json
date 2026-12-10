@@ -1,0 +1,48 @@
+{
+  "name": "billing_checkout_free_plan",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?price_id=3680eb61-9dbb-4ca8-8c0e-a23c15e53e7b",
+  "title": "Get Community membership | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_checkout",
+  "flow": "billing_checkout_free_plan",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-checkout-place-btn",
+      "title": "Get it free",
+      "bullets": [
+        "Nothing to pay, tax or address."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 811.578125,
+        "width": 106.953125,
+        "height": 38.0,
+        "right": 118.953125,
+        "bottom": 849.578125,
+        "center_x": 65.4765625,
+        "center_y": 830.578125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 811.578125,
+        "width": 106.953125,
+        "height": 38.0,
+        "right": 118.953125,
+        "bottom": 849.578125,
+        "center_x": 65.4765625,
+        "center_y": 830.578125
+      },
+      "placement": {
+        "side": "above",
+        "x": 24,
+        "y": 659.58,
+        "width": 270.0,
+        "height": 132,
+        "score": 811.578125
+      }
+    }
+  ]
+}

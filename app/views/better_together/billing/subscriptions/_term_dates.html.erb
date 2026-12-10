@@ -1,0 +1,10 @@
+<%# locals: (term:, subscription:, prefix:) -%>
+<%# For a term that ends on a date: when the season ends, or the day a yearly term renews. Nothing for a length-based term. %>
+<% price = term.price %>
+<% if price&.one_time_season? %>
+  <dt class="col-sm-3"><%= t('better_together.billing.fixed_terms.field_ends') %></dt>
+  <dd class="col-sm-9" id="<%= prefix %>-term-ends"><%= billing_time(subscription.ends_at || subscription.current_period_end, date_only: true) %></dd>
+<% elsif price&.repeating_fixed_date? %>
+  <dt class="col-sm-3"><%= t('better_together.billing.fixed_terms.field_renews') %></dt>
+  <dd class="col-sm-9" id="<%= prefix %>-term-renews"><%= subscription.ends_at.present? ? t('better_together.billing.fixed_terms.stops_on', date: billing_time_text(subscription.ends_at, date_only: true)) : t('better_together.billing.fixed_terms.renews_every', day: billing_term_day(price.term_ends_on)) %></dd>
+<% end %>

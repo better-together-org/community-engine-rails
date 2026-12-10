@@ -1,0 +1,11 @@
+---
+title: The term note
+audience:
+- end_user
+- platform_organizer
+journey_step: Each price says when it ends or renews and what joining today costs.
+callouts: []
+accessibility_notes: Every field has a visible label; the notes are plain text beside
+  the price.
+slug: billing_fixed_date_catalog_plain
+device: desktop

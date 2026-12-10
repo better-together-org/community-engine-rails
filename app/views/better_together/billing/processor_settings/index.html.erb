@@ -1,0 +1,67 @@
+<% content_for :page_title do %>
+  <%= t('better_together.billing.processor_settings.index_title') %>
+<% end %>
+
+<div id="billing-processor-settings-page" class="container my-4">
+  <div class="d-flex justify-content-between align-items-start">
+    <h1 class="mb-2"><%= t('better_together.billing.processor_settings.index_title') %></h1>
+  </div>
+  <p class="text-body-secondary mb-4"><%= t('better_together.billing.processor_settings.index_intro') %></p>
+
+  <%= render 'better_together/billing/shared/readiness' %>
+
+  <div id="billing-currencies-summary" class="card mb-4">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <h2 class="h6 mb-1"><%= t('better_together.billing.currencies.title') %></h2>
+        <p id="billing-currencies-summary-text" class="mb-0 text-body-secondary">
+          <%= t('better_together.billing.currencies.summary', enabled: BetterTogether::Billing::Configuration.enabled_currencies(billing_owner).to_sentence.presence || t('better_together.billing.currencies.none'),
+                                                               primary: BetterTogether::Billing::Configuration.primary_currency(billing_owner) || t('better_together.billing.currencies.none')) %>
+        </p>
+      </div>
+      <%= link_to t('globals.edit'), edit_billing_currencies_path(locale: I18n.locale), id: 'billing-currencies-edit-link', class: 'btn btn-outline-primary btn-sm' %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive position-relative">
+      <table id="billing-processor-settings-table" class="table table-hover mb-0">
+        <caption class="visually-hidden position-absolute"><%= t('better_together.billing.tables.processor_settings') %></caption>
+        <thead class="table-light">
+          <tr>
+            <th scope="col"><%= t('better_together.billing.processor_settings.field_method') %></th>
+            <th scope="col"><%= t('better_together.billing.processor_settings.field_kind') %></th>
+            <th scope="col"><%= t('better_together.billing.processor_settings.field_status') %></th>
+            <th scope="col"><%= t('better_together.billing.processor_settings.field_where') %></th>
+            <th scope="col"><span class="visually-hidden"><%= t('better_together.billing.plans.actions_heading') %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @methods.each do |name, setting| %>
+            <% adapter = BetterTogether::Billing.processor_adapter(name) %>
+            <% direct = BetterTogether::Billing.local_method?(name) %>
+            <tr id="billing-processor-setting-<%= name %>">
+              <th scope="row"><%= billing_payment_method_label(name) %></th>
+              <td><%= t("better_together.billing.processor_settings.kind_#{direct ? 'direct' : 'service'}") %></td>
+              <td><%= billing_method_status_badge(name, setting, billing_owner) %></td>
+              <td><%= billing_method_availability(adapter) %></td>
+              <td class="text-end">
+                <% if direct %>
+                  <%= link_to t('globals.edit'),
+                              edit_billing_processor_setting_path(name, locale: I18n.locale),
+                              class: 'btn btn-outline-primary btn-sm',
+                              id: "billing-processor-edit-#{name}",
+                              'aria-label': t('better_together.billing.processor_settings.edit_method', method: billing_payment_method_label(name)) %>
+                <% else %>
+                  <span class="small text-body-secondary" id="billing-processor-managed-<%= name %>">
+                    <%= t('better_together.billing.processor_settings.managed_by_deployment') %>
+                  </span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

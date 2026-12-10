@@ -1,0 +1,48 @@
+{
+  "name": "billing_plan_change_pending",
+  "device": "desktop",
+  "url": "/en/billing/subscriptions/4aaaa000-5092-4a55-8cac-003ebddeb61f",
+  "title": "Plan acd627 | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "billing_plan_change",
+  "flow": "billing_plan_change_pending",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_plan_change_spec.rb",
+  "callouts": [
+    {
+      "selector": "#subscription-plan-change-invoice-link",
+      "title": "Pay the difference",
+      "bullets": [
+        "The new plan starts once this invoice is paid. Withdraw the change to keep the current plan."
+      ],
+      "target": {
+        "x": 721.96875,
+        "y": 710.0,
+        "width": 131.328125,
+        "height": 19.0,
+        "right": 853.296875,
+        "bottom": 729.0,
+        "center_x": 787.6328125,
+        "center_y": 719.5
+      },
+      "avoid": {
+        "x": 721.96875,
+        "y": 710.0,
+        "width": 131.328125,
+        "height": 19.0,
+        "right": 853.296875,
+        "bottom": 729.0,
+        "center_x": 787.6328125,
+        "center_y": 719.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 597.63,
+        "y": 749.0,
+        "width": 380,
+        "height": 184,
+        "score": 728.0
+      }
+    }
+  ]
+}

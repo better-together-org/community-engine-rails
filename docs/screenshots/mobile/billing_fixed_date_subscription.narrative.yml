@@ -1,0 +1,11 @@
+---
+title: When the season ends
+audience:
+- end_user
+- platform_organizer
+journey_step: A one-time season shows its end date and has no cancel button.
+callouts: []
+accessibility_notes: Every field has a visible label; the notes are plain text beside
+  the price.
+slug: billing_fixed_date_subscription
+device: mobile
