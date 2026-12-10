@@ -133,6 +133,34 @@ RSpec.describe 'Sidekiq Scheduler Configuration' do
     end
   end
 
+  describe 'initializer timing' do
+    let(:sidekiq_config) { instance_double(Sidekiq::Config) }
+    let(:startup_hooks) { [] }
+    let(:scheduler) { instance_double(SidekiqScheduler::Scheduler, reload_schedule!: nil) }
+
+    before do
+      allow(Sidekiq).to receive_messages(server?: true, 'schedule=': nil)
+      allow(Sidekiq).to receive(:configure_server).and_yield(sidekiq_config)
+      allow(sidekiq_config).to receive(:on) { |event, &block| startup_hooks << block if event == :startup }
+      # Class calls such as reload_schedule! are forwarded to the instance.
+      allow(SidekiqScheduler::Scheduler).to receive(:instance).and_return(scheduler)
+      load initializer_path
+    end
+
+    it 'leaves Sidekiq untouched while the app initializes, so host apps can still configure Redis' do
+      expect(Sidekiq).not_to have_received(:schedule=)
+      expect(scheduler).not_to have_received(:reload_schedule!)
+    end
+
+    it 'loads the schedule when the worker starts' do
+      startup_hooks.each(&:call)
+
+      expect(Sidekiq).to have_received(:schedule=)
+        .with(hash_including('better_together:event_reminder_scan_hourly'))
+      expect(scheduler).to have_received(:reload_schedule!)
+    end
+  end
+
   describe 'host app override capability' do
     let(:host_schedule_path) { Rails.root.join('tmp', 'spec', "sidekiq_scheduler_#{SecureRandom.hex(6)}.yml") }
 
