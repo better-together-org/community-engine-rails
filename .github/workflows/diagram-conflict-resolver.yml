@@ -84,7 +84,7 @@ jobs:
           echo "head=$(gh pr view "${PR}" --repo "${GITHUB_REPOSITORY}" --json headRefName --jq .headRefName)" >> "${GITHUB_OUTPUT}"
 
       - name: Checkout the pull request branch
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ steps.pr.outputs.head }}
           fetch-depth: 0
