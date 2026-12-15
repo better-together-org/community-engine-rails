@@ -171,6 +171,37 @@ module BetterTogether # :nodoc:
         expect(sanitized).to include('<table>')
       end
 
+      it 'keeps images with their size and loading hints' do
+        html = '<img src="/f/poster" alt="Foray poster" width="420" height="544" loading="lazy" decoding="async">'
+
+        expect(helper.sanitize_block_html(html)).to include('width="420"', 'height="544"', 'loading="lazy"', 'decoding="async"')
+      end
+
+      it 'keeps semantic inline text, dates, addresses and definition lists' do
+        html = '<address>1 Main St</address><p><time datetime="2026-09-12">Sep 12</time> <abbr title="Newfoundland">NL</abbr> ' \
+               '<cite>Voitk</cite> H<sub>2</sub>O <mark>x</mark> <small>s</small></p>' \
+               '<dl><dt>Term</dt><dd>Meaning</dd></dl><ol start="3" type="a"><li>c</li></ol>'
+        sanitized = helper.sanitize_block_html(html)
+
+        expect(sanitized).to include('<address>', 'datetime="2026-09-12"', '<abbr title="Newfoundland">', '<cite>', '<sub>',
+                                     '<mark>', '<small>', '<dl>', '<dt>', '<dd>', 'start="3"')
+      end
+
+      it 'keeps sectioning elements and the language of a passage' do
+        html = '<article lang="fr"><header><h2>Titre</h2></header><aside>Note</aside><footer>Fin</footer></article>'
+
+        expect(helper.sanitize_block_html(html)).to include('<article lang="fr">', '<header>', '<aside>', '<footer>')
+      end
+
+      it 'still strips data attributes, forms, objects and active content from richer markup' do
+        html = '<div data-controller="x"><form action="/x"><input name="a"></form><object data="x"></object>' \
+               '<embed src="x"><style>p{}</style><img src="x" onerror="alert(1)" width="1"><a cite="javascript:x" href="/ok">k</a></div>'
+        sanitized = helper.sanitize_block_html(html)
+
+        expect(sanitized).not_to include('data-controller', '<form', '<input', '<object', '<embed', '<style', 'onerror', 'javascript:')
+        expect(sanitized).to include('width="1"', 'href="/ok"')
+      end
+
       it 'removes iframe tags so embeds must use dedicated block types' do
         html = '<p>Before</p><iframe src="https://forms.btsdev.ca/s/example" title="Survey"></iframe><p>After</p>'
         sanitized = helper.sanitize_block_html(html)

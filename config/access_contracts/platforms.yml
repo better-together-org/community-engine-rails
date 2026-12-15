@@ -1,0 +1,85 @@
+# Access contract: platforms subsystem (administration, seed import and seed export).
+# Rows are matched top to bottom; the first row covering a persona and state wins.
+# The probe's standing roles hold their grants on the HOST platform and act on a hosted tenant platform.
+# A tenant's own steward holds a grant on the tenant itself; that persona is not modelled in the probe and is
+# covered by spec/policies/better_together/platform_policy_spec.rb.
+subsystem: platforms
+title: Platforms
+summary: Hosted tenant platform records, who may open and administer them, and who may export one as a seed packet.
+
+policy_pattern: ^platform$
+deferred_policies: {}
+
+controllers:
+  - better_together/platforms
+controller_allowlist: {}
+
+# The seed export decision (PD-1) is approved, not open: see the export_seed rows.
+decisions: {}
+
+opt_in_permissions: {}
+
+resources:
+  platform:
+    model: BetterTogether::Platform
+    policy: BetterTogether::PlatformPolicy
+    classification: system
+    title: Platform
+    states: [public, community, private]
+    permissions: [manage_platform_settings, manage_platform, create_platform]
+    controllers: [better_together/platforms]
+    rules:
+      - {id: privacy_gate, question: "Is the platform public?", on_yes: allow}
+      - {id: community_scope, question: "Is the platform community-level and the actor an active member of its community?", on_yes: allow}
+      - {id: host_operate, question: "Does the actor hold manage_platform or manage_platform_settings on the HOST platform (whoever runs the host that serves this tenant)?", on_yes: allow}
+      - {id: tenant_steward, question: "Does the actor hold manage_platform or manage_platform_settings on this platform itself?", on_yes: allow, unprobed: "The probe's standing roles are host roles; a tenant steward is covered by the policy spec."}
+      - {id: signed_in, question: "Is the actor signed in?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [anonymous], outcome: deny, rule: default_deny, reason: "The fleet index needs a signed-in actor; the scope then filters the rows."}
+          - {outcome: allow, rule: signed_in, reason: "Signed-in people may open the index; the scope filters the rows."}
+      show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [public], outcome: allow, rule: privacy_gate, reason: "A public platform record is readable by anyone."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate,
+             reason: "Whoever runs the host opens the tenant platforms it provisions, even while they are private."}
+          - {states: [community], personas: [community_member, community_contributor, community_organizer], outcome: allow, rule: community_scope,
+             reason: "A community-level platform is visible to members of its community."}
+          - {outcome: deny, rule: default_deny, reason: "Private platforms are visible to their own stewards and to host operators only."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate,
+             reason: "Provisioning a tenant needs create_platform on the host platform."}
+          - {outcome: deny, rule: default_deny, reason: "Only host operators provision platforms."}
+      update:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny,
+             reason: "Settings are edited by the platform's own steward (a grant on that platform). A host-level role is not a grant on the tenant."}
+      destroy:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny,
+             reason: "Deleting needs a grant on the platform itself and an unprotected record; host-level roles do not carry over to a tenant."}
+      export_seed:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate,
+             reason: "PD-1 (approved 2026-11-30): host operators and a platform's own stewards may export it for host-to-host portability. The packet carries profile name, description and privacy and the memberships of the platform's people, never credentials, tokens, contact details or other platforms' records."}
+          - {outcome: deny, rule: default_deny, reason: "Only people who run the host or the platform itself may export it; members and visitors never can."}
+      scope:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [public], outcome: allow, rule: privacy_gate, reason: "Public platforms are listed to everyone."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate,
+             reason: "The fleet screen lists every tenant for whoever runs the host."}
+          - {states: [community], personas: [community_member, community_contributor, community_organizer], outcome: allow, rule: community_scope,
+             reason: "Community-level platforms are listed to members of their community."}
+          - {outcome: deny, rule: default_deny, reason: "Private platforms are listed to their stewards and host operators only."}

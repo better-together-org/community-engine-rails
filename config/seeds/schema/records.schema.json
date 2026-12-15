@@ -54,7 +54,15 @@
           "patternProperties": { "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$": { "type": "object" } },
           "additionalProperties": false
         },
-        "refs": { "type": "object", "additionalProperties": { "$ref": "#/$defs/reference" } },
+        "refs": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "$ref": "#/$defs/reference" },
+              { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/reference" } }
+            ]
+          }
+        },
         "files": { "type": "array", "items": { "$ref": "#/$defs/file" } },
         "position": { "type": "integer", "minimum": 0 }
       },

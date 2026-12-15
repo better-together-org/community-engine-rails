@@ -60,12 +60,14 @@ RSpec.describe 'Event occurrences UX', :accessibility, :js, retry: 0 do
 
   describe 'calendar grid shows every occurrence, not just the original date (AC-4.1, AC-4.2, AC-4.3)' do
     it 'shows the recurring event on multiple future date cells within the visible month' do
-      visit better_together.calendar_path(calendar, locale:)
+      # Ask for the month explicitly: the controller picks "today" in the request's time zone, which differs
+      # from the test's zone for a few hours around a month boundary and showed the wrong month.
+      month_start = Time.current.beginning_of_month
+      visit better_together.calendar_path(calendar, locale:, start_date: month_start.to_date.iso8601)
 
       # Bound to the visible month: a rolling now..+3.weeks window spills past the
       # month grid late in the month and fails on a date nobody can see.
-      occurrence_dates = recurrence.occurrences_between(Time.current.beginning_of_month,
-                                                        Time.current.end_of_month).map(&:to_date)
+      occurrence_dates = recurrence.occurrences_between(month_start, month_start.end_of_month).map(&:to_date)
       occurrence_dates.each do |date|
         expect(page).to have_css("#calendar-day-#{date.iso8601}-events .calendar-event-link", text: event.name)
       end
