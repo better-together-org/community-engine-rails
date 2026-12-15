@@ -3,7 +3,7 @@
 module BetterTogether
   # Sends emails for PersonPlatformIntegration events
   class PersonPlatformIntegrationMailer < ApplicationMailer
-    # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
     def integration_created
       @person = params[:recipient]
       @integration = params[:person_platform_integration]
@@ -12,7 +12,7 @@ module BetterTogether
       self.locale = @person.locale
       self.time_zone = @person.time_zone
 
-      raw_url = platform&.url || BetterTogether.base_url
+      raw_url = platform&.resolved_host_url.presence || BetterTogether.platform_base_url
       @integration_url = better_together.settings_url(
         locale: @person.locale,
         anchor: 'integrations',
@@ -25,6 +25,5 @@ module BetterTogether
                    provider: @integration.provider.titleize)
       )
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
   end
 end

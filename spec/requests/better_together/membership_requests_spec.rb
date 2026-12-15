@@ -41,7 +41,11 @@ RSpec.describe 'BetterTogether::MembershipRequests' do
   # ---------------------------------------------------------------------------
   # Public submission (no auth)
   # ---------------------------------------------------------------------------
-  before { logout }
+  # The community is looked up inside the requesting (host) platform only.
+  before do
+    community.update_column(:platform_id, host_platform.id) # rubocop:disable Rails/SkipsModelValidations
+    logout
+  end
 
   describe 'GET /c/:community_id/membership_requests/new' do
     it 'renders without authentication' do
@@ -154,9 +158,9 @@ RSpec.describe 'BetterTogether::MembershipRequests' do
       create(:better_together_user, :confirmed, person: manager_person, password: 'SecureTest123!@#')
     end
     let!(:community_manager_role) do
-      BetterTogether::Role.find_by(identifier: 'community_manager',
+      BetterTogether::Role.find_by(identifier: 'community_organizer',
                                    resource_type: 'BetterTogether::Community') ||
-        create(:better_together_role, identifier: 'community_manager',
+        create(:better_together_role, identifier: 'community_organizer',
                                       name: 'Community Manager', resource_type: 'BetterTogether::Community')
     end
     let!(:membership) do

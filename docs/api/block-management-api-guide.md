@@ -205,6 +205,7 @@ These fields let a script publish a complete page or post without a browser. Sen
 | Image block | `media_data`, `media_filename` | Base64 JPEG, PNG or WebP (5 MB). The type is taken from the bytes. A caption is required. Write-only. |
 | Hero block | `background_image_data`, `background_image_filename` | Same rules. Replaces the background on update. Write-only. |
 | Image block | `attribution_url_en` (and `_fr`, `_es`, `_uk`) | Link the attribution text points to. |
+| Image block | `link_url_en` (and `_fr`, `_es`, `_uk`) | Where the picture leads when clicked: an http(s) address or a path on the site such as `/en/about`. Other schemes are rejected. |
 | Page, post | `category_identifiers` | Array of category identifiers. Unknown identifiers return 422. |
 | Page | `slug` | Forward slashes are kept (`ships/mt-explora-iii`); each segment is parameterized. |
 | Post | `created_at` (create only), `updated_at` | Keep original dates for imports. `updated_at` is re-applied after commit because saving blocks or a cover touches the record. |

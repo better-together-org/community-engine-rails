@@ -60,6 +60,13 @@ module BetterTogether
         list.flatten
       end
 
+      # Records of other seed types a block points at through `content_data` ids, as
+      # { slot => { to: :seed_type, many: false } }. Each slot needs a reader and a writer (`slot=`) that map the
+      # records to the stored ids, so a seed packet can name them by key. Subclasses override this.
+      def self.seed_references
+        {}
+      end
+
       def self.storext_keys
         load_all_subclasses unless Rails.env.production?
         BetterTogether::Content::Block.storext_definitions.keys +
@@ -98,19 +105,6 @@ module BetterTogether
 
       def self.content_addable?(actor: nil) # rubocop:disable Lint/UnusedMethodArgument
         true
-      end
-
-      # Transient (non-persisted) flag, same pattern and rationale as
-      # Page#seed_privacy_ceiling_exempt: builder/seed code sets this on a
-      # new block belonging to a built-in public page (About, FAQ,
-      # legal/policy pages, contributor agreements) so it isn't rejected by
-      # the platform's privacy ceiling (Privacy -> PrivacyCeilingValidatable,
-      # included via Content::BlockAttributes). Deliberately not tied to
-      # `protected?`, which is reused for unrelated purposes elsewhere.
-      attr_accessor :seed_privacy_ceiling_exempt
-
-      def privacy_ceiling_exempt?
-        super || seed_privacy_ceiling_exempt
       end
 
       def block_name

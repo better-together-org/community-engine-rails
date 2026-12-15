@@ -2,7 +2,7 @@
 
 module BetterTogether
   # A Schedulable Event
-  # rubocop:disable Metrics/ClassLength
+  # rubocop:disable-next Metrics/ClassLength
   class Event < PlatformRecord
     include Attachments::Images
     include Base64ImageInput
@@ -59,7 +59,8 @@ module BetterTogether
     translates :name, type: :string
     translates :description, backend: :action_text
 
-    slugged :name
+    # Identifier already enforces slug uniqueness per platform (see Post).
+    slugged :name, slug_uniqueness: false
 
     # Explicit lifecycle status, orthogonal to the timing-derived scopes below
     # (draft/scheduled/upcoming/ongoing/past): an event can be confirmed AND
@@ -258,11 +259,11 @@ module BetterTogether
     end
 
     def mirrored?
-      source_id.present? || last_synced_at.present? || platform&.external?
+      source_id.present? || last_synced_at.present? || platform&.remote?
     end
 
     def preserved_remote_uuid?
-      source_id.blank? && platform&.external?
+      source_id.blank? && platform&.remote?
     end
 
     def source_identifier
@@ -353,9 +354,18 @@ module BetterTogether
       changes_to_check = saved_changes.presence || previous_changes
       return [] unless changes_to_check.present?
 
-      significant_attrs = %w[name name_en name_es name_fr starts_at ends_at location_id description description_en
+      significant_attrs = %w[name name_en name_es name_fr starts_at ends_at description description_en
                              description_es description_fr]
       changes_to_check.keys & significant_attrs
+    end
+
+    # Location lives on a LocatableLocation join record, not on `events`, so a location change never
+    # shows up in this record's saved_changes. Locatable hook, called when the place is added,
+    # changed or removed. Delivery is debounced (see EventLocationChangeNotificationJob).
+    def location_changed(_locatable_location)
+      return unless persisted? && attendees.reload.any?
+
+      BetterTogether::EventLocationChangeNotificationJob.schedule(self)
     end
 
     def start_time
@@ -546,5 +556,4 @@ module BetterTogether
       errors.add(:base, 'One or more recurrence exception dates could not be understood')
     end
   end
-  # rubocop:enable Metrics/ClassLength
 end
