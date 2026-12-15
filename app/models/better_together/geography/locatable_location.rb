@@ -54,6 +54,8 @@ module BetterTogether
       validates :name, presence: true, if: -> { simple_location? && !marked_for_destruction? }
       validate :at_least_one_location_source, unless: :marked_for_destruction?
 
+      after_commit :notify_locatable_location_changed, on: %i[create update destroy]
+
       def self.permitted_attributes(id: false, destroy: false)
         super + %i[
           name locatable_id locatable_type location_id location_type
@@ -274,6 +276,15 @@ module BetterTogether
       end
 
       private
+
+      # Tells the locatable its place changed. What to do about it (notify, re-index, ...) is
+      # the locatable's own business: a locatable opts in by defining #location_changed(locatable_location).
+      def notify_locatable_location_changed
+        return unless destroyed? || previously_new_record? || saved_changes.keys.intersect?(%w[location_id location_type name])
+        return if destroyed? && locatable.try(:destroyed?)
+
+        locatable.try(:location_changed, self)
+      end
 
       # If an id is provided, prefer reusing the existing record — look it up across every
       # allowed type, matching the prior Address-or-Building-only behavior.

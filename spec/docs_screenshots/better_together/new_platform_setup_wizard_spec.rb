@@ -85,6 +85,11 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
 
   def skip_invite_members_step
     find('#new-platform-setup-invite-members-skip-btn').click
+    expect(page).to have_current_path(%r{/seed_import\z}, wait: 10)
+  end
+
+  def skip_seed_import_step
+    find('#new-platform-setup-seed-import-skip-btn').click
     expect(page).to have_current_path(%r{/review_and_launch\z}, wait: 10)
   end
 
@@ -348,7 +353,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
           id: 'skip_btn',
           selector: '#new-platform-setup-invite-members-skip-btn',
           title: 'Continue',
-          bullets: ['Advances to review_and_launch — sending zero, one, or many invitations is all valid.']
+          bullets: ['Advances to seed_import — sending zero, one, or many invitations is all valid.']
         },
         {
           id: 'invitee_email_field',
@@ -383,7 +388,61 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
   end
 
   # ---------------------------------------------------------------------------
-  # Step 6 — review_and_launch
+  # Step 6 — seed_import (optional)
+  # ---------------------------------------------------------------------------
+  it 'captures the seed_import step' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_seed_import',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_seed_import', role: 'platform_manager'),
+      callouts: [
+        {
+          id: 'packet_field',
+          selector: '#seed_import_packet',
+          title: 'Seed packet',
+          bullets: ['Accepts a .tar.gz seed packet, such as a full export from another host.']
+        },
+        {
+          id: 'upload_btn',
+          selector: '#new-platform-setup-seed-import-submit-btn',
+          title: 'Upload and preview',
+          bullets: ['Stages the packet and shows a dry-run preview. Nothing is written yet.']
+        },
+        {
+          id: 'skip_btn',
+          selector: '#new-platform-setup-seed-import-skip-btn',
+          title: 'Continue',
+          bullets: ['Advances to review_and_launch without importing anything.']
+        }
+      ],
+      narrative: {
+        title: 'New Platform Setup — Seed Import (optional)',
+        audience: %w[platform_manager platform_steward developer],
+        journey_step: 'As a platform manager, I optionally start the new platform from a seed packet, ' \
+                      'reviewing a dry-run preview before anything is imported.',
+        callouts: [
+          { id: 'packet_field', title: 'Seed packet', description: 'A .tar.gz packet that follows the seed protocol.' },
+          { id: 'upload_btn', title: 'Upload and preview', description: 'Runs the planner without writing.' },
+          { id: 'skip_btn', title: 'Continue', description: 'Same "advance without importing" pattern as invite members.' }
+        ],
+        accessibility_notes: 'The file field has an explicit label and a described-by help text.'
+      }
+    ) do
+      suffix = SecureRandom.hex(4)
+
+      capybara_login_as_platform_manager
+      visit better_together.new_platform_setup_path(locale: I18n.default_locale)
+      advance_past_welcome
+      fill_in_platform_identity_and_submit(suffix:)
+      skip_domain_step
+      fill_in_steward_account_and_submit(suffix:)
+      skip_invite_members_step
+      expect(page).to have_css('#seed_import_packet', wait: 10)
+    end
+  end
+
+  # ---------------------------------------------------------------------------
+  # Step 7 — review_and_launch
   # ---------------------------------------------------------------------------
   it 'captures the review_and_launch step' do
     BetterTogether::CapybaraScreenshotEngine.capture(
@@ -434,6 +493,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       skip_domain_step
       fill_in_steward_account_and_submit(suffix:)
       skip_invite_members_step
+      skip_seed_import_step
       expect(page).to have_css('#new-platform-setup-launch-btn', wait: 10)
     end
   end

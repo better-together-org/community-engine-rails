@@ -3,22 +3,22 @@
 require 'rails_helper'
 
 RSpec.describe BetterTogether::PlatformPolicy do
-  let(:platform_steward_role) { BetterTogether::Role.find_by(identifier: 'platform_steward') }
+  def platform_steward_role_for(platform) = BetterTogether::Role.find_default('platform_steward', platform:)
   let(:host_platform) { BetterTogether::Platform.find_by!(host: true) }
 
   def grant_platform_steward!(person, platform)
     BetterTogether::PersonPlatformMembership.create!(
       joinable: platform,
       member: person,
-      role: platform_steward_role,
+      role: platform_steward_role_for(platform),
       status: 'active'
     )
   end
 
   describe '#create?' do
     let(:tenant_platform) { create(:platform) }
-    let(:internal_draft) { build(:platform, external: false) }
-    let(:external_draft) { build(:platform, :external) }
+    let(:internal_draft) { build(:platform, locality: 'local') }
+    let(:external_draft) { build(:platform, :remote) }
 
     it 'denies guests' do
       expect(described_class.new(nil, internal_draft).create?).to be false
@@ -123,6 +123,57 @@ RSpec.describe BetterTogether::PlatformPolicy do
 
       expect(described_class.new(user, community_platform).show?).to be false
     end
+
+    it 'denies an anonymous visitor a non-public platform without raising' do
+      expect(described_class.new(nil, community_platform).show?).to be false
+    end
+
+    context 'with a private tenant platform' do
+      let(:private_tenant) { create(:platform, privacy: 'private') }
+
+      it 'lets a host platform steward open the platform they provision' do
+        host_steward = create(:better_together_user, :platform_steward)
+
+        expect(described_class.new(host_steward, private_tenant).show?).to be true
+      end
+
+      it 'keeps it hidden from a signed-in user with no platform role' do
+        expect(described_class.new(create(:better_together_user), private_tenant).show?).to be false
+      end
+
+      it "keeps it hidden from another tenant's steward" do
+        other = create(:platform)
+        steward = create(:better_together_user)
+        grant_platform_steward!(steward.person, other)
+
+        expect(described_class.new(steward, private_tenant).show?).to be false
+      end
+    end
+  end
+
+  describe '#export_seed?' do
+    let(:tenant) { create(:platform, privacy: 'private') }
+
+    it 'lets a host steward export a tenant platform' do
+      expect(described_class.new(create(:better_together_user, :platform_steward), tenant).export_seed?).to be true
+    end
+
+    it "lets a tenant's own steward export it" do
+      steward = create(:better_together_user)
+      grant_platform_steward!(steward.person, tenant)
+
+      expect(described_class.new(steward, tenant).export_seed?).to be true
+    end
+
+    it "denies another tenant's steward, a plain member and anonymous visitors", :aggregate_failures do
+      other = create(:platform)
+      steward = create(:better_together_user)
+      grant_platform_steward!(steward.person, other)
+
+      expect(described_class.new(steward, tenant).export_seed?).to be false
+      expect(described_class.new(create(:better_together_user), tenant).export_seed?).to be false
+      expect(described_class.new(nil, tenant).export_seed?).to be false
+    end
   end
 
   describe 'Scope' do
@@ -165,7 +216,7 @@ RSpec.describe BetterTogether::PlatformPolicy do
       platform_a = create(:platform, privacy: 'private')
       platform_b = create(:platform, privacy: 'private')
       user = create(:better_together_user)
-      steward_role = BetterTogether::Role.find_by(identifier: 'platform_steward')
+      steward_role = BetterTogether::Role.find_default('platform_steward', platform: platform_a)
       BetterTogether::PersonPlatformMembership.create!(
         joinable: platform_a, member: user.person, role: steward_role, status: 'active'
       )
