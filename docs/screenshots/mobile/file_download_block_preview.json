@@ -1,0 +1,48 @@
+{
+  "name": "file_download_block_preview",
+  "device": "mobile",
+  "url": "/en/board-documents",
+  "title": "Board documents | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "file_download_block",
+  "flow": "preview",
+  "source_spec": "./spec/docs_screenshots/better_together/file_download_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".file-download-block__preview",
+      "title": "First page preview",
+      "bullets": [
+        "Drawn from the first page of the PDF, or an uploaded cover."
+      ],
+      "target": {
+        "x": 41.0,
+        "y": 240.390625,
+        "width": 96.0,
+        "height": 127.328125,
+        "right": 137.0,
+        "bottom": 367.71875,
+        "center_x": 89.0,
+        "center_y": 304.0546875
+      },
+      "avoid": {
+        "x": 41.0,
+        "y": 240.390625,
+        "width": 96.0,
+        "height": 127.328125,
+        "right": 137.0,
+        "bottom": 367.71875,
+        "center_x": 89.0,
+        "center_y": 304.0546875
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 387.72,
+        "width": 270.0,
+        "height": 184,
+        "score": 889.28125
+      }
+    }
+  ]
+}

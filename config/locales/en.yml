@@ -623,11 +623,30 @@ en:
           attributes:
             theme:
               invalid_value: "%{key} has a value that is not allowed"
+        better_together/platform_association:
+          attributes:
+            delegated_from:
+              no_upstream_edge: requires an existing association edge from this operator
+                over the delegating platform
+              too_deep: exceeds the maximum association chain depth
+            granted_scopes:
+              exceeds_parent: cannot grant more than the parent edge holds
+            managed_platform_id:
+              cycle: would create a association cycle
+          immutable_endpoints: cannot change the operator, managed platform or parent
+            edge
+          too_deep: exceeds the maximum association chain depth
         better_together/platform_domain:
           attributes:
             active:
               must_be_true_for_primary: must be true for a primary domain
               must_be_true_for_share_domain: must be true for a share domain
+              operator_only: can only be turned on by the platform operator
+            hostname:
+              operator_only: can only be changed by the platform operator once active
+              outside_allowed_zone: 'must be a single name under one of these domains:
+                %{zones}'
+              reserved: is a reserved name
             primary:
               already_taken_for_platform: has already been taken for this platform
         better_together/redirect:
@@ -713,6 +732,9 @@ en:
       better_together/person_platform_integration: OAuth Integration
       better_together/person_platform_membership: Person Platform Membership
       better_together/platform: Platform
+      better_together/platform_association:
+        one: Platform association
+        other: Platform associations
       better_together/platform_connection: Platform Connection
       better_together/platform_domain: Platform Domain
       better_together/platform_invitation: Platform Invitation
@@ -1249,15 +1271,21 @@ en:
               empty_hint: Upload an image first, or switch to the person who uploaded
                 it.
               open: Choose from library
-              scope_hint: Only your reviewed image uploads are available here.
+              scope_hint: Your reviewed image uploads and the public images already
+                used on this platform.
               title: Choose from library
               view_uploads: View uploads and review statuses
+            link_url_help: 'Where the picture leads when clicked: a web address (https://...)
+              or a page on this site (/en/about).'
         file_download_block:
           description_help: Short description (optional)
           empty: This file is not available.
           label_help: Link text (optional, defaults to the file name)
           meta: "%{type}, %{size}"
           open_inline: Open in the browser instead of downloading
+          preview_image: Preview image (optional)
+          preview_image_help: Shown on the card instead of the file icon. When empty,
+            the first page of a PDF is used if the server can draw it.
           select_prompt: Select a file
         hero:
           editor:
@@ -2589,6 +2617,52 @@ en:
         body: Thank you! We've received your membership request and will be in touch
           soon.
         heading: Request Received
+    memberships:
+      lifecycle:
+        actions:
+          end: End membership
+          leave: Leave
+          reinstate: Reinstate
+          suspend: Suspend
+        confirm_end: End this membership? It stays in the history and can be reinstated.
+        confirm_end_last: End this membership? It stays in the history and can be
+          reinstated. This is the member's only current membership here. They will
+          keep their account but lose all access that depends on a role, and see only
+          public content.
+        confirm_leave: Leave? You can ask to join again later.
+        confirm_reinstate: Reinstate this membership? The member regains access.
+        confirm_remove: Remove this member? This deletes the membership and its history.
+          Use End membership to keep the history.
+        confirm_suspend: Suspend this membership? The member loses access until you
+          reinstate it.
+        confirm_suspend_last: Suspend this membership? The member loses access until
+          you reinstate it. This is the member's only current membership here. They
+          will keep their account but lose all access that depends on a role, and
+          see only public content.
+        edit: Edit membership
+        flash:
+          ended: Membership ended.
+          left: You left.
+          reinstated: Membership reinstated.
+          suspended: Membership suspended.
+        remove: Remove membership
+        remove_member: Remove %{name}
+        since: Since
+        source:
+          backfill: Existing member
+          direct: Added directly
+          entitlement: Plan or entitlement
+          invitation: Invitation
+          registration: Joined at registration
+          request: Membership request
+          trusted_domain: Trusted email domain
+          wizard: Setup wizard
+        status:
+          current: Current
+          ended: Ended
+          pending: Pending
+          suspended: Suspended
+        until: Until
     message_requests:
       accepted: Message request accepted. A new conversation has been started.
       declined: Message request declined.
@@ -2938,6 +3012,9 @@ en:
       new_message: New Message
     new_platform_setup_steps:
       already_completed: This platform has already been set up.
+      confirm_seed_import:
+        flash:
+          import_started: Import started.
       create_domain:
         flash:
           please_address_errors: Please address the errors below.
@@ -3493,6 +3570,8 @@ en:
         subtitle: Domain for %{platform_name}
         title: Edit %{hostname}
       form:
+        activation_note: An operator activates new domains after checking them. Until
+          then this domain stays inactive.
         active_field_label: Active
         custom_domain_hint_html: A custom domain needs a DNS record (CNAME or A) pointed
           at this platform's edge server, and its own TLS certificate. See the multi-platform
@@ -5321,6 +5400,38 @@ en:
               none: No steward account has been created yet.
               summary: "%{name} (%{email})"
               title: Steward Account
+        seed_import:
+          buttons:
+            continue: Continue
+            import: Import this packet
+            refresh: Refresh
+            upload: Upload and preview
+          counts: Created %{created}, already present %{unchanged}, left alone because
+            edited %{skipped}.
+          fields:
+            packet:
+              help: A .tar.gz seed packet, for example a full export from another
+                host. Nothing is written until you confirm the preview.
+              label: Seed packet
+          hero:
+            subtitle: Start this platform from a seed packet instead of from scratch.
+            title: Import a Seed Packet (Optional)
+          intro: This step is optional. You can upload a packet now, review what it
+            would create, and then import it, or skip it and add content later.
+          plan:
+            created: Records to create
+            heading: Preview
+            packet: Packet %{packet}, mode %{mode}
+            skipped_edited: Left alone (edited here)
+            unchanged: Already present
+            updated: Records to update
+          progress:
+            step_name: Seed import
+          status:
+            completed: Import finished.
+            failed: The import did not complete. Nothing was written.
+            queued: Import queued.
+            running: Importing. This can take a few minutes.
         steward_account:
           buttons:
             submit: Create Steward Account
@@ -6371,7 +6482,8 @@ en:
   people:
     confirm_delete: Confirm delete
   person_platform_memberships:
-    confirm_delete: Are you sure you want to remove this member from the platform?
+    confirm_delete: Remove this member from the platform? This deletes the membership
+      and its history. Use End membership to keep the history.
     edit:
       title: Edit Platform Membership
     form:
@@ -6403,6 +6515,21 @@ en:
     actions:
       host_dashboard: Host Dashboard
     confirm_delete: Confirm delete
+    seed_export:
+      description: 'Download everything this platform owns as a seed packet: content,
+        files, navigation, redirects, roles, and its people and memberships. Sign-in
+        credentials are never included. You can import the packet when provisioning
+        a platform on another host.'
+      download: Download packet
+      refresh: Refresh
+      start: Prepare export
+      started: Export started. This can take a few minutes.
+      status:
+        completed: Export ready (%{time}).
+        failed: The export did not complete.
+        queued: Preparing the export.
+        running: Writing the export.
+      title: Export this platform
     show:
       about:
         access: 'Access:'
