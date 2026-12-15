@@ -31,6 +31,14 @@ RSpec.describe 'BetterTogether upload serving' do
       expect(response.headers['X-Content-Type-Options']).to eq('nosniff')
     end
 
+    it 'finds a public file by its identifier as well as its id' do
+      upload.reload.update!(identifier: 'annual-report')
+
+      get better_together.inline_file_path('annual-report', locale:)
+
+      expect(response.body).to eq('%PDF-1.4 sample')
+    end
+
     context 'when the file could run scripts in the browser' do
       let(:content_type) { 'text/html' }
       let(:filename) { 'page.html' }

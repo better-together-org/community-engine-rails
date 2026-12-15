@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_invite_members",
   "device": "desktop",
-  "url": "/en/w/new_platform_setup/new-platform-202721719178/invite_members",
+  "url": "/en/w/new_platform_setup/new-platform-ab4907c9b952/invite_members",
   "title": "Invite Members (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -13,35 +13,35 @@
       "selector": "#new-platform-setup-invite-members-skip-btn",
       "title": "Continue",
       "bullets": [
-        "Advances to review_and_launch — sending zero, one, or many invitations is all valid."
+        "Advances to seed_import — sending zero, one, or many invitations is all valid."
       ],
       "target": {
         "x": 526.28125,
-        "y": 550.59375,
+        "y": 571.59375,
         "width": 97.953125,
         "height": 38.0,
         "right": 624.234375,
-        "bottom": 588.59375,
+        "bottom": 609.59375,
         "center_x": 575.2578125,
-        "center_y": 569.59375
+        "center_y": 590.59375
       },
       "avoid": {
         "x": 526.28125,
-        "y": 550.59375,
+        "y": 571.59375,
         "width": 97.953125,
         "height": 38.0,
         "right": 624.234375,
-        "bottom": 588.59375,
+        "bottom": 609.59375,
         "center_x": 575.2578125,
-        "center_y": 569.59375
+        "center_y": 590.59375
       },
       "placement": {
         "side": "below",
         "x": 385.26,
-        "y": 608.59,
+        "y": 629.59,
         "width": 380,
-        "height": 184,
-        "score": 868.40625
+        "height": 158,
+        "score": 847.40625
       }
     },
     {
@@ -52,31 +52,31 @@
       ],
       "target": {
         "x": 402.0,
-        "y": 472.59375,
+        "y": 493.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1038.0,
-        "bottom": 510.59375,
+        "bottom": 531.59375,
         "center_x": 720.0,
-        "center_y": 491.59375
+        "center_y": 512.59375
       },
       "avoid": {
         "x": 402.0,
-        "y": 472.59375,
+        "y": 493.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1038.0,
-        "bottom": 510.59375,
+        "bottom": 531.59375,
         "center_x": 720.0,
-        "center_y": 491.59375
+        "center_y": 512.59375
       },
       "placement": {
         "side": "above",
         "x": 530.0,
-        "y": 294.59,
+        "y": 315.59,
         "width": 380,
         "height": 158,
-        "score": 472.59375
+        "score": 493.59375
       }
     }
   ]

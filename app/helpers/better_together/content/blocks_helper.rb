@@ -3,7 +3,7 @@
 module BetterTogether
   module Content
     # Helpers for Content Blocks
-    module BlocksHelper
+    module BlocksHelper # rubocop:todo Metrics/ModuleLength
       include BetterTogether::Content::RecordBlocksHelper
 
       TEMPLATE_TRANSLATION_KEYS = {
@@ -29,13 +29,17 @@ module BetterTogether
 
       def temp_id_for(model, temp_id: SecureRandom.uuid) = model.persisted? ? model.id : temp_id
 
-      # Tags and attributes an Html block may carry. Tables and disclosure
-      # widgets are allowed so editors can publish data tables and FAQs.
-      BLOCK_HTML_TAGS = %w[p br strong em b i ul ol li a span h1 h2 h3 h4 h5 h6 img figure figcaption blockquote pre
-                           code div nav section details summary hr
+      # Tags and attributes an Html block may carry: text structure, tables, disclosure widgets, definition
+      # lists, semantic inline text, sectioning elements and images with their size hints. Nothing that runs
+      # code or loads another document (script, style, iframe, object, embed, form controls) and no data-* or
+      # event-handler attributes; Rails' sanitizer also restricts href, src and cite to safe protocols.
+      BLOCK_HTML_TAGS = %w[p br strong em b i u s del ins mark small sub sup abbr cite q time address kbd samp var
+                           ul ol li dl dt dd a span h1 h2 h3 h4 h5 h6 img figure figcaption blockquote pre code
+                           div nav section article aside header footer main details summary hr
                            table caption thead tbody tfoot tr th td colgroup col].freeze
-      BLOCK_HTML_ATTRIBUTES = %w[href src alt style title class target rel id role scope colspan rowspan headers
-                                 span open aria-label aria-current aria-labelledby aria-describedby aria-hidden].freeze
+      BLOCK_HTML_ATTRIBUTES = %w[href src alt width height loading decoding style title class target rel id role
+                                 scope colspan rowspan headers span open datetime cite lang dir start type
+                                 aria-label aria-current aria-labelledby aria-describedby aria-hidden].freeze
 
       # Sanitize HTML content for safe rendering in custom blocks
       def sanitize_block_html(html)
@@ -116,7 +120,7 @@ module BetterTogether
       private
 
       # Applies a community join/filter appropriate for the given resource_class.
-      def apply_community_scope(scope, resource_class, community) # rubocop:disable Metrics/MethodLength
+      def apply_community_scope(scope, resource_class, community) # rubocop:disable Metrics/MethodLength, Metrics/AbcSize
         case resource_class.name
         when 'BetterTogether::Event'
           scope.joins(:event_hosts).where(better_together_event_hosts: { host_id: community.id,
@@ -128,6 +132,7 @@ module BetterTogether
         when 'BetterTogether::Person'
           scope.joins(:person_community_memberships)
                .where(better_together_person_community_memberships: { community_id: community.id })
+               .merge(BetterTogether::PersonCommunityMembership.current)
         when 'BetterTogether::Community'
           scope.where(id: community.id)
         else

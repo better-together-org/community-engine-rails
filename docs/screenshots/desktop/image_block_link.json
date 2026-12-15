@@ -1,0 +1,48 @@
+{
+  "name": "image_block_link",
+  "device": "desktop",
+  "url": "/en/linked-picture-393115",
+  "title": "Linked picture | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "image_block_link",
+  "flow": "image_block_link",
+  "source_spec": "./spec/docs_screenshots/better_together/image_block_link_spec.rb",
+  "callouts": [
+    {
+      "selector": "figure a.image-block-link",
+      "title": "Linked picture",
+      "bullets": [
+        "Clicking the picture opens the block link."
+      ],
+      "target": {
+        "x": 84.0,
+        "y": 240.0,
+        "width": 1272.0,
+        "height": 364.625,
+        "right": 1356.0,
+        "bottom": 604.625,
+        "center_x": 720.0,
+        "center_y": 422.3125
+      },
+      "avoid": {
+        "x": 84.0,
+        "y": 240.0,
+        "width": 1272.0,
+        "height": 364.625,
+        "right": 1356.0,
+        "bottom": 604.625,
+        "center_x": 720.0,
+        "center_y": 422.3125
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 624.63,
+        "width": 380,
+        "height": 132,
+        "score": 852.375
+      }
+    }
+  ]
+}

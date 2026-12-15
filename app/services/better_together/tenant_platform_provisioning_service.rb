@@ -51,9 +51,11 @@ module BetterTogether
     # idempotent role-assignment path #provision_admin! uses internally.
     def self.provision_steward_for_existing_platform!(platform:, user:)
       ActiveRecord::Base.transaction do
+        place_account_on_platform(user, platform)
         user.save!
         assign_platform_role!(platform, user.person)
         assign_community_role!(platform, user.person)
+        ensure_navigation!(platform)
 
         primary_community = platform.primary_community
         if primary_community && primary_community.creator.nil?
@@ -63,14 +65,21 @@ module BetterTogether
       user
     end
 
+    # Accounts are per platform. Without this the user and person fall back to the platform serving
+    # the request (the operator's), and the steward cannot sign in on the new platform's own domain.
+    def self.place_account_on_platform(user, platform)
+      user.build_person unless user.person
+      user.platform = platform
+      user.person.platform = platform
+    end
+
     def self.assign_platform_role!(platform, person)
       role = platform_steward_role(platform)
       return unless role
 
-      platform.person_platform_memberships.find_or_create_by!(
-        member: person,
-        role:
-      )
+      membership = platform.person_platform_memberships.find_or_create_by!(member: person, role:) { |record| record.status = 'active' }
+      membership.activate! if membership.pending?
+      membership
     end
 
     def self.assign_community_role!(platform, person)
@@ -78,10 +87,9 @@ module BetterTogether
       role = community_governance_role(platform)
       return unless community && role
 
-      community.person_community_memberships.find_or_create_by!(
-        member: person,
-        role:
-      )
+      membership = community.person_community_memberships.find_or_create_by!(member: person, role:) { |record| record.status = 'active' }
+      membership.activate! if membership.pending?
+      membership
     end
 
     def self.platform_steward_role(platform)
@@ -100,6 +108,17 @@ module BetterTogether
       return if ::BetterTogether::Role.for_platform(platform).exists?
 
       ::BetterTogether::AccessControlBuilder.seed_data(platform:)
+    end
+
+    # A hosted platform owns its navigation from the start. Without its own areas it would fall back to the
+    # host platform's menu (NavigationItemsHelper#navigation_area_for). Seeded once, from the same builder
+    # the host uses, so the steward's header, footer and admin menu are theirs to edit.
+    def self.ensure_navigation!(platform)
+      return if platform.host? || platform.navigation_areas.exists?
+
+      # Seeding is a system write: without this, the signed-in operator running the wizard is the acting
+      # agent and the publishing-agreement gate rejects the seeded public pages.
+      ::BetterTogether::PublicVisibilityGate.as_system { ::BetterTogether::NavigationBuilder.seed_data(platform:) }
     end
 
     def initialize(name:, host_url:, time_zone: 'UTC', host: false, admin: nil)
@@ -161,15 +180,17 @@ module BetterTogether
 
       platform.save!
       self.class.ensure_default_roles!(platform)
+      self.class.ensure_navigation!(platform)
       platform
     end
 
     def provision_admin!(platform) # rubocop:todo Metrics/AbcSize
-      user = ::BetterTogether::User.find_or_initialize_by(email: @admin[:email])
+      user = ::BetterTogether::User.find_or_initialize_by(email: @admin[:email], platform_id: platform.id)
       user.build_person unless user.person
 
       user.assign_attributes(@admin.except(:name))
       user.person.name = @admin[:name] if @admin[:name].present?
+      self.class.place_account_on_platform(user, platform)
       user.save!
 
       self.class.assign_platform_role!(platform, user.person)

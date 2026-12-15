@@ -9,6 +9,8 @@ module BetterTogether
     # before it is read (a file changed after manifest verification is rejected) and streamed
     # into Active Storage. A file already attached with identical bytes is left alone.
     # Content-security scanning is enrolled by the record's own after_commit hook.
+    # One attacher serves one plant of one platform, so a file named by several records (the same
+    # picture on a page, a gallery and an event) is uploaded once and its blob attached to each.
     class BlobAttacher
       class Rejected < ArgumentError; end
 
@@ -16,6 +18,7 @@ module BetterTogether
         @root = Pathname.new(root)
         @manifest = manifest
         @platform = platform
+        @blobs = {}
       end
 
       # With a target platform the blobs are written to that platform's storage service,
@@ -42,8 +45,17 @@ module BetterTogether
         attachment = record.public_send(file['attachment'])
         return if attachment.attached? && attachment.blob.byte_size == manifest_entry.size && attachment.blob.checksum == md5_of(path)
 
-        File.open(path, 'rb') do |io|
-          attachment.attach(io:, filename: file['filename'], content_type: file['content_type'], identify: false)
+        # Upload while the file is open: attaching an io to a saved record defers the upload to the
+        # outer commit, by which time this block has closed the stream.
+        attachment.attach(shared_blob(file, path))
+      end
+
+      # Keyed by content and the stored name and type, so a renamed copy still gets its own blob.
+      def shared_blob(file, path)
+        key = [file['checksum'], file['filename'], file['content_type']]
+        @blobs[key] ||= File.open(path, 'rb') do |io|
+          ActiveStorage::Blob.create_and_upload!(io:, filename: file['filename'], content_type: file['content_type'],
+                                                 identify: false)
         end
       end
 

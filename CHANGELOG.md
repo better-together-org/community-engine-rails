@@ -10,12 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- The Sidekiq Scheduler schedule now loads when the worker starts instead of while the app initializes. Loading it early opened the Redis pool before host initializers ran, so workers on Sidekiq 8.1.8 crashed at boot in apps that set `config.redis`.
 - Shipped factories that use `HostRoles` (users, invitations, community invitations, trusted domains) now load the helper themselves, so host app specs that use `create(:user, :platform_manager)` no longer fail with `uninitialized constant HostRoles`.
 - Migration `ScopeRolesAndPermissionsByPlatform` now backfills the platform of slug history rows for roles and permissions (the slug migration ran before they had a platform) and no longer fails when copying slug rows that share a key.
 - Migration `RequirePlatformType` no longer loads `AddTypeToPlatforms` with `require_relative` by its original file name. Host apps that copy engine migrations (`better_together:install:migrations`) rename them, so the upgrade aborted with a `LoadError`. The migration now carries its own classification.
 - Seed packets: planning or planting a `social_media_account` that references a `contact_detail` no longer crashes with `KeyError: key not found: :contactable`. Records keyed by their parents (`within:`, `by_refs:`) are now located through the parents their own refs name, in the packet and in an already planted database, and unresolvable parents fail the plan with a packet error
 
 ### Security
+- Bump addressable to 2.10.0 in the lockfile, fixing the URI template advisories reported against 2.9.2 (GHSA-q5vw-6v74-fg2g, GHSA-jrfq-gw62-2f3j, GHSA-xfg6-27c4-wr4r, GHSA-grhv-8jgq-r74x). Host apps need `bundle update addressable` in their own lockfiles
 - Bump omniauth to 2.3.1 and require `>= 2.2.0` (GHSA-m27g-v28p-f9fx / CVE-2026-63183, host header injection). The GitHub strategy now sets `full_host` through `BetterTogether::OmniauthFullHost`, so a forged `Host` or `X-Forwarded-Host` cannot change the OAuth `redirect_uri`; only active platform domains are honoured, otherwise the host platform URL is used
 
 ---
