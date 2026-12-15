@@ -354,9 +354,18 @@ module BetterTogether
       changes_to_check = saved_changes.presence || previous_changes
       return [] unless changes_to_check.present?
 
-      significant_attrs = %w[name name_en name_es name_fr starts_at ends_at location_id description description_en
+      significant_attrs = %w[name name_en name_es name_fr starts_at ends_at description description_en
                              description_es description_fr]
       changes_to_check.keys & significant_attrs
+    end
+
+    # Location lives on a LocatableLocation join record, not on `events`, so a location change never
+    # shows up in this record's saved_changes. Locatable hook, called when the place is added,
+    # changed or removed. Delivery is debounced (see EventLocationChangeNotificationJob).
+    def location_changed(_locatable_location)
+      return unless persisted? && attendees.reload.any?
+
+      BetterTogether::EventLocationChangeNotificationJob.schedule(self)
     end
 
     def start_time

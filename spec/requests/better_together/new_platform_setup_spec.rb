@@ -113,6 +113,15 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       )
     end
 
+    it 'gives the draft community the chosen name so the site header shows it' do
+      post better_together.new_platform_setup_step_update_welcome_path(platform_id: draft.to_param, locale:),
+           params: { locale: locale.to_s }
+      post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
+           params: { platform: valid_identity_params }
+
+      expect(draft.reload.primary_community.name).to eq(valid_identity_params[:name])
+    end
+
     it 'skips the domain step without creating an extra domain and advances to steward_account' do
       post better_together.new_platform_setup_step_update_welcome_path(platform_id: draft.to_param, locale:),
            params: { locale: locale.to_s }
@@ -189,7 +198,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
                                      .find_by(identifier: BetterTogether::NewPlatformSetupWizardBuilder::IDENTIFIER)
       expect(wizard.completed?).to be false
       expect(response).to redirect_to(
-        better_together.new_platform_setup_step_review_and_launch_path(platform_id: draft.to_param, locale:)
+        better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
       )
     end
   end
@@ -232,25 +241,25 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { user: valid_steward_params }
     end
 
-    it 'skips invite_members without creating an invitation and advances to review_and_launch' do
+    it 'skips invite_members without creating an invitation and advances to seed_import' do
       expect do
         post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
              params: { skip_step: '1' }
       end.not_to change(BetterTogether::PlatformInvitation, :count)
 
       expect(response).to redirect_to(
-        better_together.new_platform_setup_step_review_and_launch_path(platform_id: draft.to_param, locale:)
+        better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
       )
     end
 
-    it 'also treats a blank invitee_email as a skip and advances to review_and_launch' do
+    it 'also treats a blank invitee_email as a skip and advances to seed_import' do
       expect do
         post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
              params: { platform_invitation: { invitee_email: '' } }
       end.not_to change(BetterTogether::PlatformInvitation, :count)
 
       expect(response).to redirect_to(
-        better_together.new_platform_setup_step_review_and_launch_path(platform_id: draft.to_param, locale:)
+        better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
       )
     end
 
@@ -303,6 +312,134 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
     end
   end
 
+  describe 'seed_import step' do
+    let(:draft) { start_wizard }
+    let(:platform_suffix) { SecureRandom.hex(6) }
+    let(:work_dir) { Dir.mktmpdir('wizard-seed') }
+    let(:staged) { BetterTogether::Seeds::StagedImport.new(draft) }
+    let(:archive) { File.join(work_dir, 'packet.tar.gz') }
+
+    let(:steward_params) do
+      { email: "steward-#{platform_suffix}@example.com", password: '!StrongPass12345?',
+        password_confirmation: '!StrongPass12345?',
+        person_attributes: { identifier: "steward-#{platform_suffix}", name: 'New Platform Steward', description: 'First steward.' } }
+    end
+    let(:build_archive) do
+      lambda do |records: nav_records|
+        packet_dir = File.join(work_dir, 'src')
+        build_packet(packet_dir, id: "import-#{platform_suffix}", records:)
+        entries = Dir.glob('**/*', base: packet_dir).select { |f| File.file?(File.join(packet_dir, f)) }
+                     .map { |f| [f, File.binread(File.join(packet_dir, f))] }
+        tar_gz(archive, entries)
+        Rack::Test::UploadedFile.new(archive, 'application/gzip')
+      end
+    end
+
+    before do
+      draft
+      post better_together.new_platform_setup_step_update_welcome_path(platform_id: draft.to_param, locale:),
+           params: { locale: locale.to_s }
+      post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
+           params: { platform: { name: "Tenant #{platform_suffix}", description: 'A place.',
+                                 host_url: "https://tenant-#{platform_suffix}.example.com",
+                                 time_zone: 'UTC', privacy: 'private' } }
+      post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:),
+           params: { skip_step: '1' }
+      post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
+           params: { user: steward_params }
+      post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
+           params: { skip_step: '1' }
+    end
+
+    after do
+      staged.discard!
+      FileUtils.remove_entry(work_dir)
+    end
+
+    it 'renders the step with an upload form and a skip button' do
+      get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('seed-import-upload-form', 'new-platform-setup-seed-import-skip-btn')
+    end
+
+    it 'skips without staging anything and advances to review_and_launch' do
+      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
+           params: { skip_step: '1' }
+
+      expect(response).to redirect_to(
+        better_together.new_platform_setup_step_review_and_launch_path(platform_id: draft.to_param, locale:)
+      )
+      expect(staged).not_to be_staged
+    end
+
+    it 'stages an upload and shows a dry-run preview that writes nothing', :aggregate_failures do
+      expect do
+        post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
+             params: { packet: build_archive.call }
+      end.not_to change(BetterTogether::NavigationItem, :count)
+
+      expect(response).to redirect_to(better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:))
+      get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+      expect(response.body).to include('seed-import-plan', 'new-platform-setup-seed-import-confirm-btn')
+    end
+
+    it 'rejects a file that is not a .tar.gz packet', :aggregate_failures do
+      file = Rack::Test::UploadedFile.new(StringIO.new('nope'), 'text/plain', original_filename: 'notes.txt')
+
+      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
+           params: { packet: file }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include('seed-import-error')
+      expect(staged).not_to be_staged
+    end
+
+    it 'rejects an archive with a traversal path and leaves nothing staged', :aggregate_failures do
+      tar_gz(archive, [['../evil.yml', 'x']])
+
+      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
+           params: { packet: Rack::Test::UploadedFile.new(archive, 'application/gzip') }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(staged).not_to be_staged
+    end
+
+    it 'queues the import on confirm and the job plants it into this platform only', :aggregate_failures do
+      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
+           params: { packet: build_archive.call }
+
+      expect do
+        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:)
+      end.to have_enqueued_job(BetterTogether::Seeds::PlantJob).with(draft.id, anything)
+
+      BetterTogether::Seeds::PlantJob.perform_now(draft.id)
+
+      expect(BetterTogether::Seeds::PlantJob.state(draft.reload)).to include(status: 'completed')
+      expect(BetterTogether::NavigationItem.where(platform: draft, identifier: 'nav-home')).to exist
+      expect(staged).not_to be_staged
+    end
+
+    it 'does not queue anything when nothing is staged' do
+      expect do
+        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:)
+      end.not_to have_enqueued_job(BetterTogether::Seeds::PlantJob)
+    end
+
+    it 'does not offer to import a packet whose plan has errors', :aggregate_failures do
+      orphan = { 'key' => 'orphan', 'refs' => { 'area' => { 'type' => 'navigation_area', 'key' => 'missing' } } }
+      bad = build_archive.call(records: { navigation_item: [orphan] })
+
+      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:), params: { packet: bad }
+      get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+
+      expect(response.body).not_to include('new-platform-setup-seed-import-confirm-btn')
+      expect do
+        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:)
+      end.not_to have_enqueued_job(BetterTogether::Seeds::PlantJob)
+    end
+  end
+
   describe 'the review_and_launch step' do
     let(:draft) { start_wizard }
     let(:platform_suffix) { SecureRandom.hex(6) }
@@ -339,6 +476,8 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
            params: { user: valid_steward_params }
       post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
+           params: { skip_step: '1' }
+      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }
     end
 

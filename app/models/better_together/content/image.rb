@@ -20,7 +20,7 @@ module BetterTogether
       accepts_base64_image :media_data, attachment: :media, filename_field: :media_filename, default_name: 'image'
       validate :caption_required_for_api_images
 
-      translates :attribution, :alt_text, :caption, :attribution_url, type: :string
+      translates :attribution, :alt_text, :caption, :attribution_url, :link_url, type: :string
 
       validates :attribution_url,
                 format: {
@@ -29,18 +29,32 @@ module BetterTogether
                   message: 'must be a valid URL starting with "http" or "https"'
                 }
 
+      # Where the picture leads when clicked: a full http(s) address or a path on this site (`/en/about`).
+      # Checked in every locale: a page rendered in French uses the French value, not the first one present.
+      LINK_URL_FORMAT = %r{\A(https?://[a-zA-Z0-9\-.]+\.[a-z]{2,}(/\S*)?|/(?!/)\S*)\z}
+      validate :link_url_valid_in_every_locale
+
       validates :media,
                 presence: true,
                 attached: true,
                 content_type: CONTENT_TYPES,
                 size: { less_than: 100.megabytes, message: 'is too large' }
 
+      def link_url_valid_in_every_locale
+        I18n.available_locales.each do |locale|
+          value = public_send(:"link_url_#{locale}")
+          next if value.blank? || LINK_URL_FORMAT.match?(value)
+
+          errors.add(:"link_url_#{locale}", :invalid, message: 'must be an http(s) address or a path starting with /')
+        end
+      end
+
       def self.content_addable?(actor: nil) # rubocop:disable Lint/UnusedMethodArgument
         true
       end
 
       def self.extra_permitted_attributes
-        super + %i[media]
+        super + %i[media link_url]
       end
 
       # Human label for pickers: caption, then alt text, then the file name.

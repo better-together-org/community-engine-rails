@@ -37,13 +37,34 @@ module BetterTogether
         dest
       end
 
+      # Packs a packet directory into a .tar.gz, streaming each file so large blobs never sit in memory.
+      def create(source_dir, archive_path)
+        source = Pathname.new(source_dir).expand_path
+        Zlib::GzipWriter.open(archive_path.to_s) do |gz|
+          Gem::Package::TarWriter.new(gz) do |tar|
+            source.glob('**/*').select(&:file?).sort.each do |file|
+              relative = file.relative_path_from(source).to_s
+              raise Rejected, "#{relative}: not part of the packet layout" unless ALLOWED.match?(relative)
+
+              tar.add_file_simple(relative, 0o644, file.size) do |io|
+                File.open(file, 'rb') { |f| IO.copy_stream(f, io) }
+              end
+            end
+          end
+        end
+        Pathname.new(archive_path)
+      end
+
       def write_entry(entry, dest, remaining)
         name = entry.full_name.delete_prefix('./')
         return 0 if entry.directory?
         raise Rejected, "#{name}: only regular files are allowed" unless entry.file?
         raise Rejected, "#{name}: not part of the packet layout" unless ALLOWED.match?(name)
+        raise Rejected, "#{name}: path segments may not be empty, '.' or '..'" if unsafe_segments?(name)
 
-        target = dest.join(name)
+        target = dest.join(name).cleanpath
+        raise Rejected, "#{name}: resolves outside the extraction directory" unless target.to_s.start_with?("#{dest}/")
+
         FileUtils.mkdir_p(target.dirname)
         written = 0
         File.open(target, 'wb') do |out|
@@ -57,7 +78,11 @@ module BetterTogether
         written
       end
 
-      private_class_method :write_entry
+      def unsafe_segments?(name)
+        name.split('/', -1).intersect?(['', '.', '..'])
+      end
+
+      private_class_method :write_entry, :unsafe_segments?
     end
   end
 end

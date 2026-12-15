@@ -475,6 +475,11 @@ module BetterTogether # :nodoc:
           expect(event.significant_changes_for_notifications).to include('name_en')
         end
 
+        it 'does not list location_id, which is not an events column' do
+          allow(event).to receive(:saved_changes).and_return({ 'location_id' => [nil, 'x'] })
+          expect(event.significant_changes_for_notifications).to be_empty
+        end
+
         it 'excludes non-significant changes' do
           allow(event).to receive(:saved_changes).and_return({ 'created_at' => [1.hour.ago, Time.current] })
           expect(event.significant_changes_for_notifications).to be_empty
