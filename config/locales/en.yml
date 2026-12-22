@@ -2353,8 +2353,7 @@ en:
         everything: Everything possible
         heading: Refund requests
         new_intro: Tell the seller why you want money back. They review it and answer
-          you here. Only payments the seller handles themselves, such as cash, cheque,
-          e-Transfer or store credit, can be asked for this way.
+          you here. Nothing is paid back unless they approve it.
         new_title: Ask for a refund on order %{number}
         none: There are no refund requests.
         order_link: Order
@@ -2547,6 +2546,8 @@ en:
         plan_change_invoiced: Invoice made for %{amount}. Your plan changes when it
           is paid.
         plan_change_label: New plan
+        plan_change_next_only: The new plan starts with your next renewal. Nothing
+          is charged today.
         plan_change_none: There is no other plan you can move to right now.
         plan_change_now_hint: A plan that costs more is invoiced for the difference
           and changes once that is paid. A plan that costs less changes at once and
@@ -2563,10 +2564,14 @@ en:
             to it from here.
           fixed_date_term: A subscription that ends on a set date cannot change plan
             right now. Move from the next period, or cancel and buy again.
+          method_not_accepted: That plan does not accept the way you pay.
+          next_period_only: This subscription can only change from the next period.
           not_available: That plan is not available.
           not_running: This subscription cannot change plan right now.
           over_limit: You are using more than that plan allows. Free some space first,
             then try again.
+          processor_error: The payment processor could not make that change. Try again
+            shortly.
           same_plan: You are already on that plan.
           same_price: You already pay that price.
         plan_change_saved: Saved. Your plan changes when the next period starts.
@@ -2677,7 +2682,8 @@ en:
         address_state_province_name: Province or state
         agreements_label: The buyer has read and accepted the purchase agreements
           with me, in person
-        buyer_email_hint: Payment notices for this sale are sent here.
+        buyer_email_hint: Payment notices for this sale are sent here. Leave empty
+          to use the picked person's account email.
         buyer_email_label: Buyer email
         buyer_hint: Pick someone already on this platform, or leave this empty and
           give a name below to add them. Type at least two letters of a name or handle.

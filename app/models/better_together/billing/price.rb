@@ -114,7 +114,9 @@ module BetterTogether
       def payment_methods
         return [] if free?
 
-        Billing.processor_names.map(&:to_s).select { |method| Billing.local_method?(method) || online_here?(method) }
+        methods = Billing.processor_names.map(&:to_s).select { |method| Billing.local_method?(method) || online_here?(method) }
+        # A plan is paid only by the ways it accepts; a one-off product by any the platform settles itself.
+        product.is_a?(Plan) ? methods & product.payment_methods : methods
       end
 
       private

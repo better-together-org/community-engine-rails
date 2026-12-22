@@ -62,11 +62,8 @@ RSpec.describe 'Billing subscriptions renewed by a processor' do # rubocop:disab
       expect(flash[:alert]).to eq(I18n.t('better_together.billing.subscriptions.processor_error'))
     end
 
-    it 'is refused a plan change' do
-      post better_together.change_plan_billing_subscription_path(term, locale:), params: { plan_id: sub_plan.id }
-
-      expect(flash[:error]).to eq(I18n.t('pundit.errors.change_plan', resource:))
-      expect(term.reload.pending_plan_id).to be_nil
+    it 'is refused a plan change when the processor cannot be asked for one' do
+      expect(BetterTogether::Billing::Subscriptions::ChangePlan.options(term)).to be_empty
     end
 
     it 'is refused a method change' do

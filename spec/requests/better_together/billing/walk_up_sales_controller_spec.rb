@@ -96,7 +96,7 @@ RSpec.describe BetterTogether::Billing::WalkUpSalesController do
       get new_path
       expect(response.body).to include('billing-walk-up-buyer-name', 'billing-walk-up-buyer-email', 'billing-walk-up-address')
 
-      [params.merge(buyer_email: ''), params.merge(buyer_id: '', buyer_name: ''),
+      [params.merge(buyer_id: '', buyer_name: 'Pat Doe', buyer_email: ''), params.merge(buyer_id: '', buyer_name: ''),
        params.merge(billing_address: { line1: '1 Water St' })].each do |attempts|
         expect { post path, params: attempts }.not_to change(BetterTogether::Billing::Order, :count)
         expect(response).to have_http_status(:unprocessable_content)

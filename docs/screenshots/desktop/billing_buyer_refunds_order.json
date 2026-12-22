@@ -1,8 +1,8 @@
 {
   "name": "billing_buyer_refunds_order",
   "device": "desktop",
-  "url": "/en/billing/orders/e934af6a-6f4c-4753-ae2c-a2ef30277364",
-  "title": "Order BT-T224HFJI | Test Host Community",
+  "url": "/en/billing/orders/c7ddf871-4afa-437b-834f-d2d16ca516e5",
+  "title": "Order BT-SO2IKJFA | Test Host Community",
   "locale": "en",
   "role": "buyer",
   "feature_set": "billing_refunds",
@@ -17,23 +17,23 @@
       ],
       "target": {
         "x": 64.5,
-        "y": 648.0,
+        "y": 666.0,
         "width": 1296.0,
         "height": 125.0,
         "right": 1360.5,
-        "bottom": 773.0,
+        "bottom": 791.0,
         "center_x": 712.5,
-        "center_y": 710.5
+        "center_y": 728.5
       },
       "avoid": {
         "x": 0.0,
-        "y": 104.0,
+        "y": 53.0,
         "width": 1425.0,
-        "height": 1171.0,
+        "height": 1376.0,
         "right": 1425.0,
-        "bottom": 1275.0,
+        "bottom": 1429.0,
         "center_x": 712.5,
-        "center_y": 689.5
+        "center_y": 741.0
       },
       "placement": {
         "side": "floating",

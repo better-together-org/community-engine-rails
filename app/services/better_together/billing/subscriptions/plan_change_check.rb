@@ -28,9 +28,13 @@ module BetterTogether
           return :not_running unless running?
           return :same_price if price.id == term.price_id
           return :not_available unless offered?(price)
+          return :next_period_only if now && !term.local?
           return :fixed_date_term if now && term.price.fixed_date?
           return :different_term_end unless term.price.same_term_end_as?(price)
           return :different_schedule unless same_schedule?(price, now:)
+
+          payment = payment_refusal(price)
+          return payment if payment
 
           :over_limit if price.product_id != term.plan_id && over_limit?(price.product)
         end
@@ -40,7 +44,16 @@ module BetterTogether
         attr_reader :term
 
         def running?
-          term.local? && term.pay_subscription.status == 'active' && term.pay_subscription.ends_at.blank?
+          term.pay_subscription.status == 'active' && term.pay_subscription.ends_at.blank? && (term.local? || processor_change.available?)
+        end
+
+        def processor_change = @processor_change ||= ProcessorPriceChange.new(term)
+
+        # A processor has to hold the new price; a payment the seller confirms has to be one the new plan accepts.
+        def payment_refusal(price)
+          return (:not_available unless processor_change.bills?(price)) unless term.local?
+
+          :method_not_accepted if Billing.manual_method?(term.payment_method) && price.payment_methods.exclude?(term.payment_method)
         end
 
         def offered?(price)
@@ -55,10 +68,13 @@ module BetterTogether
         def same_schedule?(price, now:)
           return false unless price.currency == term.currency
 
-          return true if !now && price.product_id == term.plan_id
+          # A processor keeps its billing date only when the interval stays the same.
+          return true if !now && own_plan_here?(price)
 
           price.interval == term.price.interval && price.interval_count == term.price.interval_count
         end
+
+        def own_plan_here?(price) = term.local? && price.product_id == term.plan_id
 
         def over_limit?(plan)
           owner = term.beneficiary_or_payer

@@ -12,8 +12,8 @@ module BetterTogether
       # mistaken for the buyer's own acceptance at checkout.
       #
       # The buyer is a member picked from the list (`buyer:`, the only way a sale attaches to an existing account) or a name
-      # given as `buyer_name:` (see NewBuyer: invited to the community, or a guest for this sale only). Either way `buyer_email:` is
-      # required: it is where the buyer's billing notices go for this order. A billing address may be given; it is
+      # given as `buyer_name:` (see NewBuyer: invited to the community, or a guest for this sale only). `buyer_email:` is where
+      # this order's billing notices go; a picked member's account email is used when none is typed. A billing address may be given; it is
       # kept on the order, and on the person too when they have no address yet.
       class WalkUp # rubocop:disable Metrics/ClassLength
         # A sale that was not recorded; `reason` picks the message the steward sees.
@@ -42,7 +42,7 @@ module BetterTogether
           @seller = seller
           @buyer = buyer
           @buyer_name = buyer_name
-          @buyer_email = buyer_email.to_s.strip.downcase
+          @buyer_email = (buyer_email.presence || buyer&.user&.email).to_s.strip.downcase
           @billing_address = clean_address(billing_address)
           @invitation = nil
           @plan = plan

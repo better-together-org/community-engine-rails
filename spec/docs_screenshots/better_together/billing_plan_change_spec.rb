@@ -112,4 +112,30 @@ RSpec.describe 'Documentation screenshots for changing a plan', # rubocop:disabl
       page.execute_script('window.scrollBy(0, -260)')
     end
   end
+
+  describe 'a subscription paid by card' do
+    include_context 'with processor subscriptions'
+    include_context 'with card plan change'
+
+    it 'captures the choice from the next period only' do
+      BetterTogether::CapybaraScreenshotEngine.capture(
+        'billing_plan_change_card',
+        device: :both,
+        metadata: screenshot_metadata(flow: 'billing_plan_change_card'),
+        callouts: [{ id: 'next', selector: '#subscription-plan-change-next-only', title: 'Next renewal',
+                     bullets: ['A card subscription changes at its next renewal; nothing is charged today.'] }],
+        narrative: {
+          title: 'Change the plan of a card subscription',
+          audience: %w[end_user],
+          journey_step: 'As a subscriber paying by card, I choose another plan for my next renewal.',
+          callouts: [{ id: 'next', title: 'When it starts', description: 'The new plan starts when the next renewal is paid.' }],
+          accessibility_notes: 'The note is text beside the choice.'
+        }
+      ) do
+        capybara_sign_in_user(buyer_user.email, password)
+        visit "/#{I18n.default_locale}/billing/subscriptions/#{term.id}"
+        expect(page).to have_css('#subscription-plan-change-next-only')
+      end
+    end
+  end
 end

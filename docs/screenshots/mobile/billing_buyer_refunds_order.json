@@ -1,8 +1,8 @@
 {
   "name": "billing_buyer_refunds_order",
   "device": "mobile",
-  "url": "/en/billing/orders/e934af6a-6f4c-4753-ae2c-a2ef30277364",
-  "title": "Order BT-T224HFJI | Test Host Community",
+  "url": "/en/billing/orders/c7ddf871-4afa-437b-834f-d2d16ca516e5",
+  "title": "Order BT-SO2IKJFA | Test Host Community",
   "locale": "en",
   "role": "buyer",
   "feature_set": "billing_refunds",
@@ -29,11 +29,11 @@
         "x": 0.0,
         "y": 0,
         "width": 485.0,
-        "height": 1230.390625,
+        "height": 1257,
         "right": 485.0,
-        "bottom": 1230.390625,
+        "bottom": 1257,
         "center_x": 242.5,
-        "center_y": 615.1953125
+        "center_y": 628.5
       },
       "placement": {
         "side": "floating",

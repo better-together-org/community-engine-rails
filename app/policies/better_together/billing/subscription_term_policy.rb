@@ -14,7 +14,7 @@ module BetterTogether
       def cancel? = payer?
       def resume? = payer?
       def accept_agreements? = payer?
-      def change_plan? = payer? && renewed_here?
+      def change_plan? = payer? && (renewed_here? || BetterTogether::Billing::Subscriptions::ProcessorPriceChange.new(record).available?)
       def change_method? = payer? && renewed_here?
 
       # Stewards.

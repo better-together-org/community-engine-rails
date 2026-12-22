@@ -1,8 +1,8 @@
 {
   "name": "billing_offline_sale",
   "device": "mobile",
-  "url": "/en/billing/sales/ca03151d-ea0b-459e-88ba-8d87a96ea492",
-  "title": "Order BT-ZPFZCELD | Test Host Community",
+  "url": "/en/billing/sales/a7202e6f-ba99-4cfa-a8b3-805fc905a4b0",
+  "title": "Order BT-3L95USAM | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "billing_offline_payments",
@@ -10,7 +10,7 @@
   "source_spec": "./spec/docs_screenshots/better_together/billing_offline_payments_spec.rb",
   "callouts": [
     {
-      "selector": "#billing-offline-receive-form-34d7b285-1c4b-4498-ac52-f3f85ae8e015",
+      "selector": "#billing-offline-receive-form-1b51406c-4336-4644-8106-7faa65ef03e1",
       "title": "Say it arrived",
       "bullets": [
         "An optional reference and date; nothing is required."
@@ -44,7 +44,7 @@
       }
     },
     {
-      "selector": "#billing-offline-reject-form-34d7b285-1c4b-4498-ac52-f3f85ae8e015",
+      "selector": "#billing-offline-reject-form-1b51406c-4336-4644-8106-7faa65ef03e1",
       "title": "Or say it did not",
       "bullets": [
         "The buyer sees your reason."
