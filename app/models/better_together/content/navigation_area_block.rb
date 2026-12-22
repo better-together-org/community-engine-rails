@@ -27,7 +27,7 @@ module BetterTogether
       def navigation_area
         return nil if navigation_area_id.blank?
 
-        BetterTogether::NavigationArea.find_by(id: navigation_area_id)
+        platform_records(BetterTogether::NavigationArea).find_by(id: navigation_area_id)
       end
     end
   end
