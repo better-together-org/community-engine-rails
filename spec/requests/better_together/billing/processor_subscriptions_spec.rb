@@ -23,6 +23,8 @@ RSpec.describe 'Billing subscriptions renewed by a processor' do # rubocop:disab
   describe 'the payer' do
     before { sign_in buyer_user }
 
+    let(:resource) { BetterTogether::Billing::SubscriptionTerm.name.underscore.humanize }
+
     it 'sees it on the billing page' do
       get better_together.billing_hub_path(locale:)
 
@@ -60,12 +62,18 @@ RSpec.describe 'Billing subscriptions renewed by a processor' do # rubocop:disab
       expect(flash[:alert]).to eq(I18n.t('better_together.billing.subscriptions.processor_error'))
     end
 
-    it 'is refused a plan or method change' do
+    it 'is refused a plan change' do
       post better_together.change_plan_billing_subscription_path(term, locale:), params: { plan_id: sub_plan.id }
-      expect(response).not_to have_http_status(:ok)
 
+      expect(flash[:error]).to eq(I18n.t('pundit.errors.change_plan', resource:))
+      expect(term.reload.pending_plan_id).to be_nil
+    end
+
+    it 'is refused a method change' do
       patch better_together.change_method_billing_subscription_path(term, locale:), params: { payment_method: 'store_credit' }
-      expect(term.reload).to have_attributes(payment_method: 'stripe', pending_plan_id: nil)
+
+      expect(flash[:error]).to eq(I18n.t('pundit.errors.change_method', resource:))
+      expect(term.reload.payment_method).to eq('stripe')
     end
   end
 
