@@ -69,7 +69,7 @@ module BetterTogether
 
     # Not fresh_when: its etag also mixes in per-request controller etaggers, so it never matches.
     def validators_fresh?(blob)
-      response.etag = blob.checksum
+      tag_entity(blob)
       response.last_modified = blob.created_at
       request.fresh?(response)
     end

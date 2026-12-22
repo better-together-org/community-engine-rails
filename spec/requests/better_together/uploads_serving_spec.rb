@@ -98,6 +98,12 @@ RSpec.describe 'BetterTogether upload serving' do
       expect(response.headers['Accept-Ranges']).to eq('bytes')
     end
 
+    it 'tags a public file strongly, so browsers reuse the parts they already hold' do
+      get_range.call('bytes=0-3')
+
+      expect(response.headers['ETag']).to start_with('"')
+    end
+
     it 'refuses a range past the end of the file', :aggregate_failures do
       get_range.call('bytes=500-600')
 
@@ -137,6 +143,7 @@ RSpec.describe 'BetterTogether upload serving' do
         expect(response).to have_http_status(:ok)
         expect(response.body).to eq(body)
         expect(response.headers['Accept-Ranges']).to eq('none')
+        expect(response.headers['ETag']).to start_with('W/')
       end
     end
 

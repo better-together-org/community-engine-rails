@@ -37,6 +37,12 @@ module BetterTogether
       BetterTogether::Engine::DELIVERY_COMPRESSIBLE_TYPES.exclude?(blob.content_type)
     end
 
+    # Browsers only reuse part of a file they already hold when its tag is strong. A compressed type keeps a weak
+    # one, because the bytes sent are not the file's own.
+    def tag_entity(blob)
+      rangeable?(blob) ? response.strong_etag = blob.checksum : response.weak_etag = blob.checksum
+    end
+
     def refuse_range(blob)
       response.headers['Content-Range'] = "bytes */#{blob.byte_size}"
       head :range_not_satisfiable
