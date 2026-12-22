@@ -5457,6 +5457,7 @@ resources:
         rows:
         - states:
           - own
+          - processor_renewed_own
           personas:
           - anonymous
           - signed_in_non_member
@@ -5469,6 +5470,7 @@ resources:
           outcome: na
         - states:
           - own
+          - processor_renewed_own
           personas:
           - record_owner
           outcome: allow
@@ -5476,6 +5478,7 @@ resources:
           reason: The buyer reaches their own subscription term.
         - states:
           - someone_elses
+          - processor_renewed_someone_elses
           personas:
           - anonymous
           - signed_in_non_member
@@ -5489,43 +5492,6 @@ resources:
           rule: default_deny
         - states:
           - someone_elses
-          personas:
-          - record_owner
-          - blocked_user
-          outcome: na
-        - states:
-          - processor_renewed_own
-          personas:
-          - record_owner
-          outcome: deny
-          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
-          rule: processor_renewed
-        - states:
-          - processor_renewed_own
-          personas:
-          - anonymous
-          - signed_in_non_member
-          - community_member
-          - community_contributor
-          - community_organizer
-          - platform_manager
-          - platform_steward
-          - blocked_user
-          outcome: na
-        - states:
-          - processor_renewed_someone_elses
-          personas:
-          - anonymous
-          - signed_in_non_member
-          - community_member
-          - community_contributor
-          - community_organizer
-          - platform_manager
-          - platform_steward
-          outcome: deny
-          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
-          rule: processor_renewed
-        - states:
           - processor_renewed_someone_elses
           personas:
           - record_owner

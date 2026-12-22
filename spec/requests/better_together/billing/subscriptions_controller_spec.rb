@@ -142,14 +142,16 @@ RSpec.describe BetterTogether::Billing::SubscriptionsController do
       travel_to(Time.utc(2027, 2, 21)) do
         gate = BetterTogether::Billing::Checkout::AgreementGate.new(platform: host_platform, purpose: 'subscription', signer: buyer,
                                                                     purchasables: [sub_plan], payment_method: 'cash')
-        post action_path(:accept_agreements), params: { accepted_agreement_ids: [] }
+        post action_path(:accept_agreements), params: {}
         expect(term.periods.reload.last.order).to be_nil if gate.missing.any?
 
-        post action_path(:accept_agreements), params: { accepted_agreement_ids: gate.missing.map(&:id) }
+        ticks = gate.missing.to_h { |agreement| ["#{agreement.identifier.delete_suffix('_agreement')}_agreement", '1'] }
+        post action_path(:accept_agreements), params: ticks
       end
 
       expect(term.periods.reload.last).to have_attributes(status: 'pending')
       expect(term.periods.last.order).to be_present
+      expect(flash[:notice]).to eq(I18n.t('better_together.billing.subscriptions.terms_accepted_invoice'))
     end
   end
 
