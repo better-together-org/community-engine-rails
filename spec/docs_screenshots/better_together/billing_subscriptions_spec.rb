@@ -55,6 +55,35 @@ RSpec.describe 'Documentation screenshots for subscriptions', # rubocop:disable 
     end
   end
 
+  describe 'when its terms changed' do
+    include_context 'with subscription fixtures'
+    include_context 'with processor subscriptions'
+
+    let!(:term) { start_processor_subscription }
+
+    before { change_subscription_agreement }
+
+    after do
+      BetterTogether::Agreement.find_by!(platform: host_platform, identifier: 'subscription_agreement')
+                               .update!(title: 'Subscription Agreement')
+    end
+
+    it 'captures the notice and the form to accept them' do
+      BetterTogether::CapybaraScreenshotEngine.capture(
+        'billing_subscription_terms_to_accept',
+        device: :both,
+        metadata: screenshot_metadata(flow: 'billing_subscription_terms_to_accept'),
+        callouts: [{ id: 'accept', selector: '#subscription-agreements', title: 'Accept the changed terms',
+                     bullets: ['The notice above stays on every page until this is done.'] }]
+      ) do
+        capybara_sign_in_user(buyer_user.email, password)
+        visit "/#{I18n.default_locale}/billing/subscriptions/#{term.id}"
+        expect(page).to have_css('#billing-terms-notice')
+        expect(page).to have_css('#subscription-agreements-form')
+      end
+    end
+  end
+
   describe 'one a payment processor renews' do
     include_context 'with subscription fixtures'
     include_context 'with processor subscriptions'

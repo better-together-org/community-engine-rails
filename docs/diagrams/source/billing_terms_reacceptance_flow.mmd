@@ -1,0 +1,11 @@
+flowchart TD
+  change["Agreement, its terms or a purchase requirement changes"] --> job["NotifyOutstandingTermsJob"]
+  sweep["Daily sweep"] --> job
+  renewal["Renewal invoice refused (needs_agreement)"] --> outstanding
+  job --> outstanding{"Subscription not ended, agreements ready,<br/>one not accepted as it reads now?"}
+  outstanding -- no --> nothing["Nothing to do"]
+  outstanding -- yes --> notify["One notice per person and agreement version<br/>(always sent)"]
+  page["Any page, signed-in payer"] --> banner{"Terms outstanding? (cached)"}
+  banner -- yes --> show["Persistent notice linking to the subscription"]
+  show --> accept["Payer accepts on the subscription page"]
+  accept --> cleared["Notice cleared; billing was never paused or changed"]

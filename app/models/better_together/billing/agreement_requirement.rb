@@ -28,6 +28,7 @@ module BetterTogether
       validate :agreement_is_a_purchase_agreement_of_this_platform
       validate :not_a_repeat
       before_validation :normalize
+      after_commit -> { Subscriptions::OutstandingTerms.agreement_changed(agreement_id) }, on: %i[create update]
 
       scope :platform_defaults, -> { where(target_id: nil) }
       scope :for_purpose, ->(purpose) { where(purpose: [nil, purpose.to_s]) }

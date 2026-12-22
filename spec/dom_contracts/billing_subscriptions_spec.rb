@@ -73,4 +73,14 @@ RSpec.describe 'Billing subscriptions DOM contract', type: :request do # rubocop
 
     expect_ids('billing-plan-renewal-fields', 'billing-plan-renewal-lead-days', 'billing-plan-grace-days')
   end
+
+  it 'exposes the notice and the form while changed terms wait to be accepted' do
+    change_subscription_agreement
+    sign_in buyer_user
+
+    get "/#{locale}/billing/subscriptions/#{term.id}"
+    expect_ids('billing-terms-notice', 'billing-terms-notice-message', 'billing-terms-notice-link', 'subscription-agreements',
+               'subscription-agreements-title', 'subscription-agreements-form', 'billing-agreement-view-subscription_agreement',
+               'billing-agreement-accept-subscription_agreement', 'subscription-accept-btn')
+  end
 end

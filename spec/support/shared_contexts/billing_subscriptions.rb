@@ -48,7 +48,8 @@ RSpec.shared_context 'with subscription fixtures' do
 
   # The platform changes the subscription agreement, so everyone who accepted it must accept it again.
   def change_subscription_agreement
-    BetterTogether::Agreement.find_by!(platform: host_platform, identifier: 'subscription_agreement').update!(title: 'Changed terms')
+    agreement = BetterTogether::Agreement.find_by!(platform: host_platform, identifier: 'subscription_agreement')
+    agreement.update!(title: "Changed terms #{SecureRandom.hex(3)}")
   end
 
   def pay_manually(order, received_on: nil)

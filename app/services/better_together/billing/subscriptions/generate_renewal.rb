@@ -80,7 +80,7 @@ module BetterTogether
           PayWithCredit.call(period: period.reload) if Billing.internal_method?(term.payment_method)
         rescue Orders::Place::AgreementsRequired
           period.update!(status: 'needs_agreement', blocked_reason: nil)
-          Notifications.deliver('agreement_reacceptance_needed', subject: period, dedupe_key: "reaccept:#{period.id}:#{Date.current}")
+          OutstandingTerms.notify(term)
         rescue Orders::Place::Refused => e
           period.update!(status: 'blocked', blocked_reason: e.message.to_s.truncate(250))
         end
