@@ -71,6 +71,10 @@ There is one contract and no version numbers. An adapter implements `sync_catalo
 | `CheckoutLine` with `price_data` | `line_items[].price_data` (`currency`, `unit_amount`, `product_data[name, description]`, and `recurring` when it recurs) |
 | `idempotency_key` | the request-level `Idempotency-Key` header on every write |
 
+### Tax a processor bills
+
+`CheckoutLine#taxes` lists `TaxComponent`s to bill as tax on that line. An adapter that declares `subscription_tax` also implements `sync_subscription_taxes(context:, subscription_reference:, taxes:, dry_run:, idempotency_key:)`: make the subscription carry these from its next invoice, without proration, and return whether it differed. When a renewal is paid, the adapter calls `Subscriptions::RecordRenewal` with the invoice id, the amount charged and a `ChargedTax` per tax (the `TaxComponent#ref` it was given, or nil). See [tax](tax.md#processors-and-renewals).
+
 ## Settlement kinds: remote, manual and internal
 
 Not every way of paying goes through a payment vendor. An adapter says how money reaches the seller with `settlement_kind`, and the contract treats the three kinds differently.

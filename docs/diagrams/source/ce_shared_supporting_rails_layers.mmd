@@ -607,20 +607,20 @@ classDiagram
       <<Model>>
       table: better_together_billing_tax_rates
       translates: label
-      concerns: Billing::PlatformBound, Translatable
+      concerns: Billing::ChangesSubscriptionTax, Billing::PlatformBound, Translatable
       weak refs: owner: string_translations
     }
     class BetterTogether__Billing__TaxRegistration["Billing::TaxRegistration"] {
       <<Model>>
       table: better_together_billing_tax_registrations
-      concerns: Billing::EncryptedAttributes, Billing::PlatformBound, Billing::SellerScoped
+      concerns: Billing::ChangesSubscriptionTax, Billing::EncryptedAttributes, Billing::PlatformBound, Billing::SellerScoped
       weak refs: target: seller
     }
     class BetterTogether__Billing__TaxZone["Billing::TaxZone"] {
       <<Model>>
       table: better_together_billing_tax_zones
       translates: name
-      concerns: Billing::PlatformBound, Translatable
+      concerns: Billing::ChangesSubscriptionTax, Billing::PlatformBound, Translatable
       weak refs: owner: string_translations
     }
     class BetterTogether__CommentAddedNotifier["CommentAddedNotifier\n(shared table family)"] {

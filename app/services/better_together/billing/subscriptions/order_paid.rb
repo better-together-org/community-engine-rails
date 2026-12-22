@@ -29,7 +29,7 @@ module BetterTogether
 
         private
 
-        def start_or_nothing = (Start.call(order:) if Start.startable?(order))
+        def start_or_nothing = (Start.call(order:) if !order.subject.is_a?(SubscriptionTerm) && Start.startable?(order))
 
         # The invoice for a move to another plan right now, not a period's invoice.
         def plan_change?(term) = term.pending_plan_order_id == order.id
@@ -39,7 +39,8 @@ module BetterTogether
         # The subscription this order renews, when it is a renewal invoice.
         def renewing_term
           subject = order.subject
-          subject if subject.is_a?(SubscriptionTerm) && subject.platform_id == order.platform_id
+          # A processor's subscription is moved on by the processor: its renewal orders only record the money.
+          subject if subject.is_a?(SubscriptionTerm) && subject.platform_id == order.platform_id && subject.local?
         end
       end
     end

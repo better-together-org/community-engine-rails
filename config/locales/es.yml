@@ -1931,6 +1931,11 @@ es:
         return_paid: Gracias. Recibimos su pago.
         return_pending: Gracias. Estamos confirmando su pago y se lo diremos cuando
           esté listo.
+        review_charge_mismatch: El procesador cobró %{charged}, con %{charged_tax}
+          de impuestos. Este pedido se calculó en %{calculated}, con %{calculated_tax}
+          de impuestos. Se muestran los importes cobrados y se cuentan en el informe
+          de impuestos.
+        review_heading: Revise este cobro
         sales_intro: Los pedidos de lo que vende esta plataforma y en qué punto está
           cada pago.
         sales_title: Ventas

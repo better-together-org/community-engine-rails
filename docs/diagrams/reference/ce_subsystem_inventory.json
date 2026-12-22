@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:07:53Z",
+  "generated_at": "2026-12-22T11:57:02Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -32014,6 +32014,7 @@
             "label"
           ],
           "concerns": [
+            "BetterTogether::Billing::ChangesSubscriptionTax",
             "BetterTogether::Billing::PlatformBound",
             "BetterTogether::Translatable"
           ],
@@ -32111,6 +32112,7 @@
           ],
           "translated_attributes": [],
           "concerns": [
+            "BetterTogether::Billing::ChangesSubscriptionTax",
             "BetterTogether::Billing::EncryptedAttributes",
             "BetterTogether::Billing::PlatformBound",
             "BetterTogether::Billing::SellerScoped"
@@ -32205,6 +32207,7 @@
             "name"
           ],
           "concerns": [
+            "BetterTogether::Billing::ChangesSubscriptionTax",
             "BetterTogether::Billing::PlatformBound",
             "BetterTogether::Translatable"
           ],
@@ -42361,6 +42364,17 @@
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform"
+          ]
+        },
+        {
+          "name": "BetterTogether::Billing::ChangesSubscriptionTax",
+          "label": "Billing::ChangesSubscriptionTax",
+          "capability": "Changessubscriptiontax",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Billing::TaxZone",
+            "Billing::TaxRegistration",
+            "Billing::TaxRate"
           ]
         },
         {

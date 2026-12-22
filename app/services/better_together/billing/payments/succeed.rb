@@ -15,7 +15,8 @@ module BetterTogether
       # `amount_cents` is what was actually charged, and `pay_charge` links the Pay charge that recorded it.
       # Core works out the tax and asks the processor for that amount, so a charge that differs from what
       # we asked for is recorded as charged and flagged to the operators for review (`payment_amount_mismatch`),
-      # never taken as right without a word.
+      # never taken as right without a word. `taxes` (ChargedTax list, nil when the processor does not say) is the tax it
+      # charged; when this one payment is the whole order, the order takes the charged amounts (see Orders::RecordCharged).
       #
       # If the order was cancelled meanwhile nobody is owed the money. The payment is recorded (it did
       # arrive), the order is left cancelled, a refund is recorded as pending for the processor to make,
@@ -23,11 +24,12 @@ module BetterTogether
       class Succeed
         def self.call(...) = new(...).call
 
-        def initialize(payment, reference: nil, amount_cents: nil, pay_charge: nil)
+        def initialize(payment, reference: nil, amount_cents: nil, pay_charge: nil, taxes: nil)
           @payment = payment
           @reference = reference
           @amount_cents = amount_cents
           @pay_charge = pay_charge
+          @taxes = taxes
         end
 
         def call
@@ -41,7 +43,7 @@ module BetterTogether
 
         private
 
-        attr_reader :payment, :reference, :amount_cents, :pay_charge
+        attr_reader :payment, :reference, :amount_cents, :pay_charge, :taxes
 
         # The payment, and, for money Community Engine settles itself, the Pay charge that records it.
         def settle_payment
@@ -52,9 +54,12 @@ module BetterTogether
           LocalSettlement.record!(payment)
         end
 
-        # The charge is not what core asked for. Once per payment.
+        # The charge is not what core asked for, or the tax in it is not. Once per payment.
         def flag_mismatch
-          return unless @asked_cents && payment.succeeded? && payment.amount_cents != @asked_cents
+          return unless @asked_cents && payment.succeeded?
+
+          reviewed = Orders::RecordCharged.call(order: payment.order, payment:, asked_cents: @asked_cents, taxes:)
+          return unless reviewed || payment.amount_cents != @asked_cents
 
           Notifications.deliver('payment_amount_mismatch', subject: payment, dedupe_key: "amount-mismatch:#{payment.id}")
         end

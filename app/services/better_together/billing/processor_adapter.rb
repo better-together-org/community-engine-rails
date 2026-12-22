@@ -9,7 +9,8 @@ module BetterTogether
       # `merchant_accounts` and `transfers` are reserved: the contract names them but core has no
       # caller until payouts exist. (There is no stored-value capability: store credit is a ledger
       # inside Community Engine, not something a processor does.)
-      CAPABILITIES = %i[checkout portal catalog_sync lookups merchant_accounts refunds transfers offline_settlement].freeze
+      CAPABILITIES = %i[checkout portal catalog_sync lookups merchant_accounts refunds transfers offline_settlement
+                        subscription_tax].freeze
 
       # Methods an adapter must override for each capability it advertises and the
       # keywords each accepts. Money-moving calls always carry an idempotency_key.
@@ -32,6 +33,9 @@ module BetterTogether
                     reconcile_payment: %i[context payment],
                     payment_action_url: %i[context order],
                     receipt_url: %i[context payment] },
+        # Make a subscription the processor bills carry these TaxComponents from its next invoice, without prorating or
+        # touching invoices already made. With `dry_run:` change nothing. Return true when it differs (or was changed).
+        subscription_tax: { sync_subscription_taxes: %i[context subscription_reference taxes dry_run idempotency_key] },
         portal: { create_portal_session: %i[context owner return_url] },
         catalog_sync: { sync_catalog_item: %i[context item idempotency_key],
                         fetch_price: %i[context processor_price_id],
@@ -193,6 +197,7 @@ module BetterTogether
       def reconcile_payment(**) = unsupported!(:checkout)
       def payment_action_url(**) = unsupported!(:checkout)
       def receipt_url(**) = unsupported!(:checkout)
+      def sync_subscription_taxes(**) = unsupported!(:subscription_tax)
       def create_portal_session(**) = unsupported!(:portal)
       def merchant_onboarding_link(**) = unsupported!(:merchant_accounts)
       def sync_merchant_account(**) = unsupported!(:merchant_accounts)

@@ -1968,6 +1968,11 @@ fr:
         return_paid: Merci. Votre paiement a été reçu.
         return_pending: Merci. Nous confirmons votre paiement et vous le dirons dès
           que ce sera fait.
+        review_charge_mismatch: Le service de paiement a prélevé %{charged}, dont
+          %{charged_tax} de taxes. Cette commande avait été calculée à %{calculated},
+          dont %{calculated_tax} de taxes. Les montants prélevés sont affichés et
+          comptés dans le rapport de taxes.
+        review_heading: Vérifiez ce prélèvement
         sales_intro: Les commandes pour ce que vend cette plateforme, et où en est
           chaque paiement.
         sales_title: Ventes

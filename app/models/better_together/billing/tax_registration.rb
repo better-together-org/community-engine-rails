@@ -15,6 +15,7 @@ module BetterTogether
     # The registration number is encrypted.
     class TaxRegistration < ApplicationRecord
       include PlatformBound
+      include ChangesSubscriptionTax
       include SellerScoped
       include EncryptedAttributes
 

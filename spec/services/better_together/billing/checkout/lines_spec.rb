@@ -22,6 +22,18 @@ RSpec.describe BetterTogether::Billing::Checkout::Lines do
     expect(result.lines.sole).to have_attributes(processor_price_id: plan.current_price.processor_price_id, price_data: nil, recurring?: true)
   end
 
+  context 'when the order is taxed' do
+    include_context 'with quebec tax'
+
+    it 'names each tax on the line, so a processor can bill it as tax', :aggregate_failures do
+      order = place_order(payment_method: 'fake', tax_address: quebec_address, line_items: [{ purchasable: plan.current_price }])
+      taxes = described_class.call(order:, processor: 'fake').lines.sole.taxes
+
+      expect(taxes.map(&:ref)).to match_array(order.tax_lines.map(&:tax_rate_id))
+      expect(taxes.map { |tax| [tax.label, tax.inclusive, tax.region_code] }).to contain_exactly(['GST', false, nil], ['QST', false, 'QC'])
+    end
+  end
+
   it 'is a payment when every line is one-time, and sends a product price inline when the processor does not hold it' do
     result = lines_for(price, quantity: 2)
 

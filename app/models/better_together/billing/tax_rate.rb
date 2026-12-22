@@ -7,6 +7,7 @@ module BetterTogether
     # the tax lines of past orders keep pointing at it.
     class TaxRate < ApplicationRecord
       include PlatformBound
+      include ChangesSubscriptionTax
       include Translatable
 
       self.table_name = 'better_together_billing_tax_rates'

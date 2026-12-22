@@ -23,6 +23,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Billing::AgreementTarget` | Agreementtarget | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::BackTo` | Backto | `Billing::SubscriptionsController`, `Billing::SalesController`, `Billing::OrdersController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::Billable` | Billable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Billing::ChangesSubscriptionTax` | Changessubscriptiontax | `Billing::TaxZone`, `Billing::TaxRegistration`, `Billing::TaxRate` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::CheckoutTaxPreview` | Checkouttaxpreview | `Billing::CheckoutsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::EncryptedAttributes` | Encryptedattributes | `Billing::Order`, `Billing::OfflinePayment`, `Billing::ProcessorSetting`, `Billing::Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Billing::FixedDateTerms` | Fixeddateterms | `Billing::Price` | Review the concern source for configuration-specific coupling or visibility implications. |

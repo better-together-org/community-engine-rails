@@ -50,14 +50,14 @@ module BetterTogether
           call(items:, **)
         end
 
-        def initialize(platform:, items:, seller: nil, country_iso: nil, region_code: nil, settlement: nil) # rubocop:disable Metrics/ParameterLists
+        def initialize(platform:, items:, seller: nil, country_iso: nil, region_code: nil, settlement: nil, at: nil) # rubocop:disable Metrics/ParameterLists
           @platform = platform
           @seller = seller
           @items = items
           @country_iso = country_iso.to_s.upcase.presence
           @region_code = region_code.to_s.upcase.presence
           @settlement = settlement
-          @at = Time.current
+          @at = at || Time.current
         end
 
         def call

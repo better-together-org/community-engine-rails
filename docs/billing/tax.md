@@ -102,6 +102,18 @@ The CRA (Excise Tax Act, sections 211.21 and 211.25, in effect July 1, 2021) mak
 
 A processor checkout session is given the order's tax (`tax_cents`, `included_tax_cents`, `prices_include_tax`) and may report the `tax_cents` it will charge; a reported tax that differs from the order's raises the same notice when the session is created. An adapter whose `create_checkout_session` does not name those keywords (or accept `**`) is not handed them, so older adapters keep working and charge their own amount, which `Payments::Succeed` then flags. `Payments::Succeed` records the amount actually charged and, if it differs from the amount core asked for, tells the operators once (`payment_amount_mismatch`). A subscription renewal is an ordinary order placed through the same calculator, taxed for the place the subscriber was last taxed for (the latest invoice's, else the order that started the subscription) with the rates and registration in force at the time of the invoice.
 
+A processor that bills tax as tax reads each `CheckoutLine`'s `taxes` (a `TaxComponent` per rate: id, label, rate, whether the price holds it, country, region, registration number) and puts them on the line, so renewals carry them too. Such an adapter adds no separate tax line.
+
+A subscription the processor renews is kept in step by `Subscriptions::SyncTaxes`, through the `subscription_tax` capability: `TaxNow` works out what the next invoice should carry (rates in force on the next billing date, for the place last taxed) and the adapter changes the subscription without proration. Invoices already made are not touched. `SyncSubscriptionTaxesJob` runs when a tax rate, zone or registration changes, and daily for rates that start or end on a date. Subscriptions made before tax was billed this way are backfilled with `rails better_together:billing:backfill_subscription_taxes`, a dry run unless `APPLY=true`.
+
+Each paid renewal invoice is recorded by `Subscriptions::RecordRenewal`: one order per invoice id, with the line, the tax lines and a succeeded payment, so it is in the tax report and can be refunded. No agreement, method or stock check can refuse it, because the money has already moved.
+
+### When the processor charges something else
+
+The order takes what was charged (total, and tax when the processor reports it), keeps what was worked out (`calculated_total_cents`, `calculated_tax_cents`), is marked `review_reason: charge_mismatch`, and the operators are told. It stays paid and in the tax report. Stewards see the difference on the sale. A part payment that differs is only flagged, not restated.
+
+![Renewals a processor charges](../diagrams/exports/png/billing_processor_renewal_flow.png)
+
 ## Refunds
 
 A refund keeps `tax_cents`: its share of the order's tax, pro-rated at the time it is recorded (`Refunds::ProRatedTax`), never worked out again from today's rates. The share is the refund's part of the order total, rounded half up; the refund that completes what the order took in takes the tax that is left, so refunded tax equals the order's tax to the cent. `Refund#net_cents` is the amount without the tax. The refund forms on a sale tell the seller how much tax the order carries.

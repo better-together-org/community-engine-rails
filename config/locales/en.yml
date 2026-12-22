@@ -1932,6 +1932,10 @@ en:
         return_paid: Thank you. Your payment was received.
         return_pending: Thank you. We are confirming your payment and will tell you
           when it is done.
+        review_charge_mismatch: The processor charged %{charged}, with %{charged_tax}
+          tax. This order was worked out as %{calculated}, with %{calculated_tax}
+          tax. The charged amounts are shown and counted in the tax report.
+        review_heading: Check this charge
         sales_intro: Orders for what this platform sells, and where each payment stands.
         sales_title: Sales
         status_awaiting_payment: Awaiting payment
