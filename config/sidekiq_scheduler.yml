@@ -129,6 +129,11 @@
   class: "BetterTogether::Billing::GenerateRenewalsJob"
   description: "Make the invoice for the next period of each subscription Community Engine renews"
 
+"better_together:billing:sync_subscription_taxes_daily":
+  cron: "50 4 * * *" # daily at 04:50 UTC
+  class: "BetterTogether::Billing::SyncSubscriptionTaxesJob"
+  description: "Keep the tax on processor subscriptions in step with rates that start or end on a date"
+
 "better_together:billing:advance_subscriptions_hourly":
   cron: "25 * * * *" # hourly at :25 UTC
   class: "BetterTogether::Billing::AdvanceSubscriptionsJob"

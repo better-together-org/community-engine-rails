@@ -39,6 +39,7 @@ module BetterTogether
       # An order in one of these is waiting to be paid.
       OPEN_STATUSES = %w[awaiting_payment partially_paid].freeze
       DEFAULT_HOLD_HOURS = 72
+      REVIEW_REASONS = %w[charge_mismatch].freeze
       NUMBER_ATTEMPTS = 5
 
       belongs_to :buyer, class_name: 'BetterTogether::Person', optional: false
@@ -86,6 +87,7 @@ module BetterTogether
       validate :on_behalf_of_allowed
       validate :pay_subscription_on_this_platform
       validate :subject_registered
+      validates :review_reason, inclusion: { in: REVIEW_REASONS }, allow_nil: true
 
       STATUSES.each do |status|
         scope status.to_sym, -> { where(status:) }
@@ -168,7 +170,8 @@ module BetterTogether
       # Line items decide the totals while there are line items; an order with none keeps what it has. Tax that is
       # added to the prices is part of the total; tax that is already inside the prices is not added again.
       def total_up
-        return if line_items.empty?
+        # Once a processor's charge has replaced what was worked out, the charged totals stand.
+        return if line_items.empty? || review_reason.present?
 
         self.subtotal_cents = line_items.reject(&:marked_for_destruction?).sum(&:total_cents)
         self.total_cents = subtotal_cents + added_tax_cents

@@ -7,6 +7,7 @@ module BetterTogether
     # the country's. Tax zones are data: a platform adds the ones it needs and none is built in.
     class TaxZone < ApplicationRecord
       include PlatformBound
+      include ChangesSubscriptionTax
       include Translatable
 
       self.table_name = 'better_together_billing_tax_zones'

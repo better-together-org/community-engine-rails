@@ -24,7 +24,8 @@ module BetterTogether
         end
 
         def call
-          lines = order.line_items.includes(:purchasable).order(:position, :created_at).map { |line_item| line_for(line_item) }
+          items = order.line_items.includes(:purchasable, tax_lines: { tax_rate: :tax_zone }).order(:position, :created_at)
+          lines = items.map { |line_item| line_for(line_item) }
           Result.new(mode: lines.any?(&:recurring?) ? :subscription : :payment, lines:)
         end
 
@@ -43,12 +44,22 @@ module BetterTogether
           return mirrored_line(line_item, price) if price.processor_price_id.present? && price.product.processor == processor
           raise Unmirrored, "price #{price.id} is not linked to #{processor}" if price.recurring?
 
-          CheckoutLine.new(ref: line_item.id, quantity: line_item.quantity, price_data: inline_price(line_item, price))
+          CheckoutLine.new(ref: line_item.id, quantity: line_item.quantity, price_data: inline_price(line_item, price), taxes: taxes(line_item))
         end
 
         def mirrored_line(line_item, price)
           CheckoutLine.new(ref: line_item.id, quantity: line_item.quantity, processor_price_id: price.processor_price_id,
-                           recurring: price.recurring?)
+                           recurring: price.recurring?, taxes: taxes(line_item))
+        end
+
+        # The taxes as the order holds them, so the processor bills what core worked out.
+        def taxes(line_item)
+          line_item.tax_lines.filter_map do |line|
+            next unless line.tax_rate
+
+            TaxComponent.for(line.tax_rate, inclusive: line.included, label: line.label, rate: line.rate,
+                                            registration_number: line.registration_number)
+          end
         end
 
         def inline_price(line_item, price)

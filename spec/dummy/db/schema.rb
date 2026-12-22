@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_01_161952) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_22_105229) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -609,6 +609,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_01_161952) do
     t.uuid "tax_settlement_id"
     t.boolean "prices_include_tax"
     t.uuid "tax_registration_id"
+    t.string "review_reason"
+    t.bigint "calculated_total_cents"
+    t.bigint "calculated_tax_cents"
     t.uuid "billing_address_id"
     t.index ["billing_address_id"], name: "idx_bt_billing_orders_billing_address"
     t.index ["buyer_id", "created_at"], name: "idx_bt_billing_orders_buyer_created", order: { created_at: :desc }
