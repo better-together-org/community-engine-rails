@@ -60,7 +60,7 @@ RSpec.describe 'Billing storefront and subscription lifecycle', :js, :no_auth, :
     expect(term.periods.order(:ends_at).last).to be_needs_agreement
     visit_billing("subscriptions/#{term.id}")
     expect(page).to have_css('#subscription-agreements-form', wait: 10)
-    all('#subscription-agreements-form input[type=checkbox]').each(&:check)
+    read_and_tick_all_agreements(['subscription_agreement'])
     click_button 'subscription-accept-btn'
     expect(page).to have_no_css('#subscription-agreements-form', wait: 15)
     expect_axe_clean

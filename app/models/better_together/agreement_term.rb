@@ -13,5 +13,7 @@ module BetterTogether
 
     translates :summary, type: :text
     translates :content, backend: :action_text
+
+    after_commit -> { BetterTogether::Billing::Subscriptions::OutstandingTerms.agreement_changed(agreement_id) }
   end
 end

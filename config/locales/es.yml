@@ -1486,6 +1486,7 @@ es:
         intro: Elija qué avisos de facturación también se envían a su correo. Siempre
           aparecen en la aplicación.
         kinds:
+          agreement_reacceptance_needed: Los términos actualizados requieren tu aceptación
           cheque_bounced: Un cheque no se pudo cobrar
           grace_ending: Termina el plazo extra para pagar
           hold_expiring: Un pedido sin pagar está por vencer
@@ -1498,8 +1499,8 @@ es:
       notifications:
         agreement_reacceptance_needed:
           buyer:
-            body: Cambiaron los términos de tu suscripción de %{plan}. Acéptalos para
-              recibir tu próxima factura de renovación.
+            body: Cambiaron los términos de tu suscripción de %{plan}. Revísalos y
+              acéptalos.
             title: Revisa nuestros términos actualizados
         amount_with_tax: "%{amount} (incluye %{tax} de impuesto)"
         cheque_bounced:
@@ -2606,15 +2607,15 @@ es:
         resume_confirm: "¿Mantener su suscripción? Se renovará de nuevo al final de
           este periodo."
         resumed: Su suscripción continuará.
-        review_intro: Los términos de esta suscripción cambiaron. Acéptelos y haremos
-          su próxima factura de renovación.
+        review_intro: Los términos de esta suscripción cambiaron. Revíselos y acéptelos.
         review_title: Revisar y aceptar
         state_active: Activa
         state_canceled: Terminada
         state_ending: Termina al final de este periodo
         state_past_due: Vencida
         state_unpaid: Caducada
-        terms_accepted: Gracias. Tu factura de renovación está lista.
+        terms_accepted: Gracias. Tu aceptación se ha registrado.
+        terms_accepted_invoice: Gracias. Tu factura de renovación está lista.
         until_cancelled: Hasta que la cancele
       tables:
         agreement_requirements: Acuerdos exigidos para las compras
@@ -2677,6 +2678,10 @@ es:
           registered: Registrado, cobra impuestos
           small_supplier_exempt: Pequeño proveedor, no cobra
         updated: Registro de impuestos guardado.
+      terms_notice:
+        label: Términos de la suscripción
+        message: Los términos de tu suscripción cambiaron y requieren tu aceptación.
+        review: Revisar y aceptar
       walk_up:
         address_city_name: Ciudad
         address_country_name: País

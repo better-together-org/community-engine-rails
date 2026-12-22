@@ -1501,6 +1501,8 @@ fr:
         intro: Choisissez quels avis de facturation sont aussi envoyés à votre courriel.
           Ils apparaissent toujours dans l'application.
         kinds:
+          agreement_reacceptance_needed: Des conditions mises à jour attendent votre
+            acceptation
           cheque_bounced: Un chèque n'a pas été encaissé
           grace_ending: Le délai supplémentaire de paiement se termine
           hold_expiring: Une commande impayée va bientôt expirer
@@ -1513,8 +1515,8 @@ fr:
       notifications:
         agreement_reacceptance_needed:
           buyer:
-            body: Les conditions de votre abonnement %{plan} ont changé. Acceptez-les
-              pour recevoir votre prochaine facture de renouvellement.
+            body: Les conditions de votre abonnement %{plan} ont changé. Veuillez
+              les examiner et les accepter.
             title: Veuillez examiner nos conditions mises à jour
         amount_with_tax: "%{amount} (dont %{tax} de taxe)"
         cheque_bounced:
@@ -2664,15 +2666,16 @@ fr:
         resume_confirm: Maintenir votre abonnement ? Il sera de nouveau renouvelé
           à la fin de cette période.
         resumed: Votre abonnement continuera.
-        review_intro: Les conditions de cet abonnement ont changé. Acceptez-les et
-          nous créerons votre prochaine facture de renouvellement.
+        review_intro: Les conditions de cet abonnement ont changé. Veuillez les examiner
+          et les accepter.
         review_title: Examiner et accepter
         state_active: Actif
         state_canceled: Terminé
         state_ending: Se termine à la fin de cette période
         state_past_due: En retard
         state_unpaid: Expiré
-        terms_accepted: Merci. Votre facture de renouvellement est prête.
+        terms_accepted: Merci. Votre acceptation a été enregistrée.
+        terms_accepted_invoice: Merci. Votre facture de renouvellement est prête.
         until_cancelled: Jusqu’à votre annulation
       tables:
         agreement_requirements: Accords exigés pour les achats
@@ -2736,6 +2739,10 @@ fr:
           registered: Inscrit, perçoit la taxe
           small_supplier_exempt: Petit fournisseur, ne perçoit pas
         updated: Inscription fiscale enregistrée.
+      terms_notice:
+        label: Conditions d’abonnement
+        message: Les conditions de votre abonnement ont changé et doivent être acceptées.
+        review: Examiner et accepter
       walk_up:
         address_city_name: Ville
         address_country_name: Pays

@@ -13,7 +13,7 @@ module BetterTogether
       def show? = payer?
       def cancel? = payer?
       def resume? = payer?
-      def accept_agreements? = payer? && renewed_here?
+      def accept_agreements? = payer?
       def change_plan? = payer? && renewed_here?
       def change_method? = payer? && renewed_here?
 

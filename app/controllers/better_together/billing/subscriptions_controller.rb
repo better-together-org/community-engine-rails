@@ -19,7 +19,7 @@ module BetterTogether
 
       def show
         authorize @term
-        @gate = agreement_gate if @term.periods.exists?(status: 'needs_agreement')
+        @gate = agreement_gate if terms_to_review?
         @plan_options = Subscriptions::ChangePlan.options(@term)
         @method_options = Subscriptions::ChangeMethod.options(@term)
         @purchase_order = purchase_order unless @term.local?
@@ -74,8 +74,8 @@ module BetterTogether
         return refuse_agreements unless accepted_everything_missing?(gate)
 
         gate.accept!(method: 'agreement_review', context: { request: })
-        Subscriptions::GenerateRenewal.call(term: @term)
-        redirect_to show_path, notice: t('better_together.billing.subscriptions.terms_accepted')
+        key = Subscriptions::GenerateRenewal.new_invoice?(term: @term) ? 'terms_accepted_invoice' : 'terms_accepted'
+        redirect_to show_path, notice: t("better_together.billing.subscriptions.#{key}")
       rescue Checkout::AgreementGate::NotReady
         refuse_agreements
       end
@@ -122,14 +122,14 @@ module BetterTogether
         @term = own_terms.find(params[:id])
       end
 
-      def agreement_gate
-        Checkout::AgreementGate.new(platform: billing_owner, purpose: 'subscription', signer: current_user.person, purchasables: [@term.plan],
-                                    payment_method: @term.payment_method)
+      def agreement_gate = Subscriptions::OutstandingTerms.gate(@term)
+
+      def terms_to_review?
+        @term.periods.exists?(status: 'needs_agreement') || Subscriptions::OutstandingTerms.live?(@term)
       end
 
       def accepted_everything_missing?(gate)
-        ticked = Array(params[:accepted_agreement_ids]).map(&:to_s)
-        gate.missing.all? { |agreement| ticked.include?(agreement.id) }
+        gate.missing.all? { |agreement| params[helpers.agreement_acceptance_param_name(agreement)] == '1' }
       end
 
       def refuse_agreements

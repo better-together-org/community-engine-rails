@@ -16,6 +16,14 @@ module BetterTogether
       class GenerateRenewal
         def self.call(...) = new(...).call
 
+        # Issues whatever is due and says whether that made a new invoice.
+        def self.new_invoice?(term:)
+          invoiced = -> { term.periods.where.not(order_id: nil).count }
+          before = invoiced.call
+          call(term:)
+          invoiced.call > before
+        end
+
         def initialize(term:, now: Time.current)
           @term = term
           @now = now
@@ -80,7 +88,7 @@ module BetterTogether
           PayWithCredit.call(period: period.reload) if Billing.internal_method?(term.payment_method)
         rescue Orders::Place::AgreementsRequired
           period.update!(status: 'needs_agreement', blocked_reason: nil)
-          Notifications.deliver('agreement_reacceptance_needed', subject: period, dedupe_key: "reaccept:#{period.id}:#{Date.current}")
+          OutstandingTerms.notify(term)
         rescue Orders::Place::Refused => e
           period.update!(status: 'blocked', blocked_reason: e.message.to_s.truncate(250))
         end
