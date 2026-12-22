@@ -328,6 +328,8 @@ timeline
 - **Friendly URLs**: SEO-friendly slugs via `FriendlySlug` concern
 
 ### Location System (Advanced)
+
+**Coordinates:** an event held at a settlement, address or building that already has coordinates copies them when it is saved, and no `GeocodingJob` is queued. Only places without coordinates, and free-text locations, are looked up. This keeps bulk imports from queuing one lookup per event.
 - **Polymorphic Location Support** via `LocatableLocation`:
   - Simple location (text `name` only)
   - Any `Geography::Placeable` type: Address, Building, Settlement, Region, Floor, Room
