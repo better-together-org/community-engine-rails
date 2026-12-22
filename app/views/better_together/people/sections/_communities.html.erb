@@ -1,0 +1,11 @@
+<% community_memberships_shown = @person.person_community_memberships.first(20) %>
+<div id="communities" class="nav-tab-pane tab-pane fade" role="tabpanel" aria-labelledby="communities-tab">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+    <%= render partial: 'better_together/person_community_memberships/person_community_membership_joinable', collection: community_memberships_shown, as: :membership %>
+  </div>
+  <% if @person.person_community_memberships.size > 20 %>
+    <p class="text-muted mt-2 small">
+      <%= t('better_together.people.show.memberships.showing_count', shown: community_memberships_shown.size, total: @person.person_community_memberships.size) %>
+    </p>
+  <% end %>
+</div>
