@@ -2,9 +2,8 @@
 
 module BetterTogether
   module Billing
-    # Stewards see the platform's subscribers (the subscriptions Community Engine renews) and can cover a
-    # period without payment, give more time before a lapse, cancel, or move one to the plan's current price.
-    # Reached only through the platform, so another platform's subscription is a 404.
+    # Stewards see the platform's subscribers and can cancel or resume. For those Community Engine renews they can also cover a
+    # period, give more time or move to the current price. Reached only through the platform, so another platform's is a 404.
     class SubscribersController < ApplicationController
       include OwnerScoped
 
@@ -23,6 +22,7 @@ module BetterTogether
 
       def show
         authorize @term, :subscriber?
+        @purchase_order = purchase_order unless @term.local?
       end
 
       def waive
@@ -45,6 +45,8 @@ module BetterTogether
         authorize @term, :steward_cancel?
         Subscriptions::Cancel.call(term: @term, now: params[:now] == '1', by: current_user.person)
         back(:notice, 'cancelled')
+      rescue ::Pay::Error
+        back(:alert, 'processor_error')
       end
 
       def resume
@@ -53,6 +55,8 @@ module BetterTogether
         back(:notice, 'resumed')
       rescue Subscriptions::Resume::Refused
         back(:alert, 'refused')
+      rescue ::Pay::Error
+        back(:alert, 'processor_error')
       end
 
       def move_to_current_price
@@ -65,13 +69,16 @@ module BetterTogether
 
       private
 
+      # The order that bought a subscription a processor renews: its renewals make no invoices here.
+      def purchase_order = billing_owner.billing_orders.where(pay_subscription_id: @term.pay_subscription_id).newest_first.first
+
       # Payers can be of more than one type, so their names are preloaded only where the type has them.
       def preload_payer_names(records)
         owners = records.map(&:payer).compact.select { |owner| owner.respond_to?(:string_translations) }
         ActiveRecord::Associations::Preloader.new(records: owners, associations: :string_translations).call
       end
 
-      def terms = billing_owner.billing_subscription_terms.local.joins(pay_subscription: :customer)
+      def terms = billing_owner.billing_subscription_terms.joins(pay_subscription: :customer)
 
       def filtered(scope) = @filter ? scope.where(pay_subscriptions: { status: FILTERS.fetch(@filter) }) : scope
 

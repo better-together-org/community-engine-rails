@@ -79,6 +79,12 @@ states:
   someone_elses:
     label: Someone else's
     description: The record belongs to another person.
+  processor_renewed_own:
+    label: Own, processor renewed
+    description: The actor's own subscription, renewed by a payment processor rather than by Community Engine.
+  processor_renewed_someone_elses:
+    label: Someone else's, processor renewed
+    description: Another person's subscription, renewed by a payment processor rather than by Community Engine.
   own_platform:
     label: Own platform
     description: The record belongs to the platform being served (billing, where every record is owned by a platform).

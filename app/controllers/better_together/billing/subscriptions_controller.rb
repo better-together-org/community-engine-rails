@@ -2,8 +2,8 @@
 
 module BetterTogether
   module Billing
-    # A person's own subscriptions that Community Engine renews: what they pay, when it renews, each period
-    # and its invoice, and cancelling, resuming and accepting changed terms. Only the payer's own are ever
+    # A person's own subscriptions: what they pay, when it renews, each period and its invoice, and cancelling and resuming.
+    # Those a processor renews offer only cancel and resume (the policy refuses the rest). Only the payer's own are ever
     # loaded, so another person's subscription is a 404 whatever id is sent.
     class SubscriptionsController < ApplicationController
       include OwnerScoped
@@ -19,15 +19,18 @@ module BetterTogether
 
       def show
         authorize @term
-        @gate = agreement_gate if @term.periods.exists?(status: 'needs_agreement')
+        @gate = agreement_gate if terms_to_review?
         @plan_options = Subscriptions::ChangePlan.options(@term)
         @method_options = Subscriptions::ChangeMethod.options(@term)
+        @purchase_order = purchase_order unless @term.local?
       end
 
       def cancel
         authorize @term
         Subscriptions::Cancel.call(term: @term, by: current_user.person)
         redirect_to show_path, notice: t('better_together.billing.subscriptions.cancelled')
+      rescue ::Pay::Error
+        redirect_to show_path, alert: t('better_together.billing.subscriptions.processor_error')
       end
 
       def resume
@@ -36,6 +39,8 @@ module BetterTogether
         redirect_to show_path, notice: t('better_together.billing.subscriptions.resumed')
       rescue Subscriptions::Resume::Refused
         redirect_to show_path, alert: t('better_together.billing.subscriptions.cannot_resume')
+      rescue ::Pay::Error
+        redirect_to show_path, alert: t('better_together.billing.subscriptions.processor_error')
       end
 
       # Choose another plan from the next period.
@@ -69,8 +74,8 @@ module BetterTogether
         return refuse_agreements unless accepted_everything_missing?(gate)
 
         gate.accept!(method: 'agreement_review', context: { request: })
-        Subscriptions::GenerateRenewal.call(term: @term)
-        redirect_to show_path, notice: t('better_together.billing.subscriptions.terms_accepted')
+        key = Subscriptions::GenerateRenewal.new_invoice?(term: @term) ? 'terms_accepted_invoice' : 'terms_accepted'
+        redirect_to show_path, notice: t("better_together.billing.subscriptions.#{key}")
       rescue Checkout::AgreementGate::NotReady
         refuse_agreements
       end
@@ -102,8 +107,13 @@ module BetterTogether
         plans.find(params[:plan_id]).current_price || raise(ActiveRecord::RecordNotFound)
       end
 
+      # The order that bought a subscription a processor renews: its renewals make no invoices here.
+      def purchase_order
+        billing_owner.billing_orders.bought_by(current_user.person).where(pay_subscription_id: @term.pay_subscription_id).newest_first.first
+      end
+
       def own_terms
-        billing_owner.billing_subscription_terms.local
+        billing_owner.billing_subscription_terms
                      .where(pay_customers: { owner_type: BetterTogether::Person.name, owner_id: current_user.person.id })
                      .joins(pay_subscription: :customer)
       end
@@ -112,14 +122,14 @@ module BetterTogether
         @term = own_terms.find(params[:id])
       end
 
-      def agreement_gate
-        Checkout::AgreementGate.new(platform: billing_owner, purpose: 'subscription', signer: current_user.person, purchasables: [@term.plan],
-                                    payment_method: @term.payment_method)
+      def agreement_gate = Subscriptions::OutstandingTerms.gate(@term)
+
+      def terms_to_review?
+        @term.periods.exists?(status: 'needs_agreement') || Subscriptions::OutstandingTerms.live?(@term)
       end
 
       def accepted_everything_missing?(gate)
-        ticked = Array(params[:accepted_agreement_ids]).map(&:to_s)
-        gate.missing.all? { |agreement| ticked.include?(agreement.id) }
+        gate.missing.all? { |agreement| params[helpers.agreement_acceptance_param_name(agreement)] == '1' }
       end
 
       def refuse_agreements

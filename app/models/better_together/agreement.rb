@@ -18,6 +18,8 @@ module BetterTogether
     has_many :participants, through: :agreement_participants, source: :person
 
     accepts_nested_attributes_for :agreement_terms, reject_if: :all_blank, allow_destroy: true
+    # Subscribers may have to accept the new wording (see Billing::Subscriptions::OutstandingTerms).
+    after_commit -> { BetterTogether::Billing::Subscriptions::OutstandingTerms.agreement_changed(id) }, on: %i[create update]
 
     before_validation :apply_default_consent_metadata
 

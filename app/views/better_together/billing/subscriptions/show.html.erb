@@ -108,18 +108,24 @@
     </section>
   <% end %>
 
-  <% if @gate && @gate.missing.any? %>
+  <% if @gate && @gate.ready? && @gate.missing.any? && policy(@term).accept_agreements? %>
     <section id="subscription-agreements" class="card mb-4" aria-labelledby="subscription-agreements-title">
       <div class="card-header"><strong id="subscription-agreements-title"><%= t('better_together.billing.subscriptions.review_title') %></strong></div>
       <div class="card-body">
         <p class="text-body-secondary"><%= t('better_together.billing.subscriptions.review_intro') %></p>
         <%= form_with url: accept_agreements_billing_subscription_path(@term, locale: I18n.locale, back_to: back_to_path(nil)), method: :post, id: 'subscription-agreements-form' do %>
           <% @gate.missing.each do |agreement| %>
-            <div class="form-check mb-2" id="<%= dom_id(agreement, :review) %>">
-              <%= check_box_tag 'accepted_agreement_ids[]', agreement.id, false, id: "accept-agreement-#{agreement.id}", class: 'form-check-input', required: true %>
-              <%= label_tag "accept-agreement-#{agreement.id}", class: 'form-check-label' do %>
-                <%= link_to agreement.title, agreement_path(agreement, locale: I18n.locale), target: '_blank', rel: 'noopener' %>
-              <% end %>
+            <div class="mb-3" id="<%= dom_id(agreement, :review) %>">
+              <%# The shared agreement modal (layouts/better_together/_agreement_modal_shell): locked until read to the end. %>
+              <%= link_to t('better_together.billing.checkout.view_agreement'), agreement_path(agreement, locale: I18n.locale),
+                          class: 'agreement-modal-link', role: 'button', id: "billing-agreement-view-#{agreement.identifier}",
+                          aria: { haspopup: 'dialog' }, data: { agreement_identifier: agreement.identifier, agreement_title: agreement.title } %>
+              <div class="form-check mt-2">
+                <%= check_box_tag agreement_acceptance_param_name(agreement), '1', false, class: 'form-check-input agreement-checkbox', required: true,
+                                  data: { agreement_identifier: agreement.identifier }, aria: { disabled: 'true' },
+                                  id: "billing-agreement-accept-#{agreement.identifier}" %>
+                <%= label_tag "billing-agreement-accept-#{agreement.identifier}", t('better_together.billing.checkout.accept', title: agreement.title), class: 'form-check-label' %>
+              </div>
             </div>
           <% end %>
           <%= submit_tag t('better_together.billing.subscriptions.accept'), class: 'btn btn-primary mt-2', id: 'subscription-accept-btn' %>
@@ -128,33 +134,37 @@
     </section>
   <% end %>
 
-  <h2 class="h5"><%= t('better_together.billing.subscriptions.periods_title') %></h2>
-  <div class="card">
-    <div class="table-responsive position-relative">
-      <table id="<%= dom_id(@term, :periods) %>" class="table mb-0">
-        <caption class="visually-hidden position-absolute"><%= t('better_together.billing.subscriptions.periods_caption') %></caption>
-        <thead class="table-light">
-          <tr>
-            <th scope="col"><%= t('better_together.billing.subscriptions.field_period') %></th>
-            <th scope="col"><%= t('better_together.billing.subscriptions.field_status') %></th>
-            <th scope="col"><span class="visually-hidden"><%= t('better_together.billing.plans.actions_heading') %></span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @term.periods.to_a.reverse.each do |period| %>
-            <tr id="<%= dom_id(period) %>">
-              <th scope="row"><%= billing_period_range(period) %></th>
-              <td><%= billing_period_status_badge(period) %></td>
-              <td class="text-end">
-                <% if period.order %>
-                  <%= link_to t('better_together.billing.subscriptions.invoice', number: period.order.number), billing_order_path(period.order, locale: I18n.locale, back_to: billing_subscription_path(@term, locale: I18n.locale)),
-                              class: 'btn btn-outline-secondary btn-sm' %>
-                <% end %>
-              </td>
+  <% if @term.local? %>
+    <h2 class="h5"><%= t('better_together.billing.subscriptions.periods_title') %></h2>
+    <div class="card">
+      <div class="table-responsive position-relative">
+        <table id="<%= dom_id(@term, :periods) %>" class="table mb-0">
+          <caption class="visually-hidden position-absolute"><%= t('better_together.billing.subscriptions.periods_caption') %></caption>
+          <thead class="table-light">
+            <tr>
+              <th scope="col"><%= t('better_together.billing.subscriptions.field_period') %></th>
+              <th scope="col"><%= t('better_together.billing.subscriptions.field_status') %></th>
+              <th scope="col"><span class="visually-hidden"><%= t('better_together.billing.plans.actions_heading') %></span></th>
             </tr>
-          <% end %>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            <% @term.periods.to_a.reverse.each do |period| %>
+              <tr id="<%= dom_id(period) %>">
+                <th scope="row"><%= billing_period_range(period) %></th>
+                <td><%= billing_period_status_badge(period) %></td>
+                <td class="text-end">
+                  <% if period.order %>
+                    <%= link_to t('better_together.billing.subscriptions.invoice', number: period.order.number), billing_order_path(period.order, locale: I18n.locale, back_to: billing_subscription_path(@term, locale: I18n.locale)),
+                                class: 'btn btn-outline-secondary btn-sm' %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
+  <% else %>
+    <%= render 'better_together/billing/subscriptions/processor_renewed', prefix: 'subscription', order_path: (billing_order_path(@purchase_order, locale: I18n.locale, back_to: billing_subscription_path(@term, locale: I18n.locale)) if @purchase_order), order: @purchase_order %>
+  <% end %>
 </div>

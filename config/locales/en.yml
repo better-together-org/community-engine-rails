@@ -1485,6 +1485,7 @@ en:
         intro: Choose which billing notices are also sent to your email. They always
           appear in the app.
         kinds:
+          agreement_reacceptance_needed: Updated terms need your acceptance
           cheque_bounced: A cheque did not clear
           grace_ending: Extra time to pay is ending
           hold_expiring: An unpaid order is about to expire
@@ -1497,8 +1498,8 @@ en:
       notifications:
         agreement_reacceptance_needed:
           buyer:
-            body: The terms for your %{plan} subscription changed. Accept them to
-              receive your next renewal invoice.
+            body: The terms for your %{plan} subscription changed. Please review and
+              accept them.
             title: Please review our updated terms
         amount_with_tax: "%{amount} (includes %{tax} tax)"
         cheque_bounced:
@@ -2473,9 +2474,8 @@ en:
         filter_overdue: Past due
         filters: Filter subscribers
         grace_extended: More time given.
-        index_intro: 'People whose subscriptions Community Engine renews. Their state
-          follows Pay: past due while an invoice is unpaid inside its extra time,
-          lapsed after.'
+        index_intro: 'People with a subscription on this platform. Their state follows
+          Pay: past due while a payment is unpaid, lapsed or ended after.'
         index_title: Subscribers
         move_to_current_price: Move to the current price
         move_to_current_price_confirm: Move this subscriber to the current price from
@@ -2483,6 +2483,7 @@ en:
         none: No subscribers match.
         price_line: Sold at %{price}. The plan costs %{current} today.
         price_moved: The subscriber is on the current price from the next invoice.
+        processor_error: The payment processor could not do that. Try again shortly.
         refused: That could not be done for this subscription.
         resume: Keep this subscription going
         resume_confirm: Cancel the cancellation? The subscription will renew again.
@@ -2574,19 +2575,26 @@ en:
         plan_change_withdraw: Keep my current plan
         plan_change_withdraw_confirm: Take back the plan change?
         plan_change_withdrawn: Your plan change was cancelled.
+        processor_error: The payment processor could not do that. Try again shortly.
+        processor_renewed_hint: The payment processor renews this subscription and
+          charges each renewal. There are no periods or renewal invoices to manage
+          here.
+        processor_renewed_title: Renewals
+        purchase_order: Purchase order %{number}
         resume: Keep my subscription
         resume_confirm: Keep your subscription going? It will renew again at the end
           of this period.
         resumed: Your subscription will continue.
-        review_intro: The terms for this subscription changed. Accept them and we
-          will make your next renewal invoice.
+        review_intro: The terms for this subscription changed. Please review and accept
+          them.
         review_title: Review and accept
         state_active: Active
         state_canceled: Ended
         state_ending: Ends at the end of this period
         state_past_due: Past due
         state_unpaid: Lapsed
-        terms_accepted: Thank you. Your renewal invoice is ready.
+        terms_accepted: Thank you. Your acceptance has been recorded.
+        terms_accepted_invoice: Thank you. Your renewal invoice is ready.
         until_cancelled: Until you cancel
       tables:
         agreement_requirements: Agreements required for purchases
@@ -2649,6 +2657,10 @@ en:
           registered: Registered, collects tax
           small_supplier_exempt: Small supplier, collects none
         updated: Tax registration saved.
+      terms_notice:
+        label: Subscription terms
+        message: The terms of your subscription changed and need your acceptance.
+        review: Review and accept
       walk_up:
         address_city_name: City
         address_country_name: Country

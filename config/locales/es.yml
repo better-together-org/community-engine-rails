@@ -1486,6 +1486,7 @@ es:
         intro: Elija qué avisos de facturación también se envían a su correo. Siempre
           aparecen en la aplicación.
         kinds:
+          agreement_reacceptance_needed: Los términos actualizados requieren tu aceptación
           cheque_bounced: Un cheque no se pudo cobrar
           grace_ending: Termina el plazo extra para pagar
           hold_expiring: Un pedido sin pagar está por vencer
@@ -1498,8 +1499,8 @@ es:
       notifications:
         agreement_reacceptance_needed:
           buyer:
-            body: Cambiaron los términos de tu suscripción de %{plan}. Acéptalos para
-              recibir tu próxima factura de renovación.
+            body: Cambiaron los términos de tu suscripción de %{plan}. Revísalos y
+              acéptalos.
             title: Revisa nuestros términos actualizados
         amount_with_tax: "%{amount} (incluye %{tax} de impuesto)"
         cheque_bounced:
@@ -2488,9 +2489,9 @@ es:
         filter_overdue: Vencidas
         filters: Filtrar suscriptores
         grace_extended: Se dio más tiempo.
-        index_intro: 'Personas cuyas suscripciones renueva Community Engine. Su estado
-          sigue a Pay: vencida mientras una factura sin pagar está dentro de su tiempo
-          adicional, caducada después.'
+        index_intro: 'Las personas con una suscripción en esta plataforma. Su estado
+          sigue a Pay: atrasada mientras un pago está pendiente, y después vencida
+          o finalizada.'
         index_title: Suscriptores
         move_to_current_price: Pasar al precio actual
         move_to_current_price_confirm: "¿Pasar a esta persona al precio actual desde
@@ -2498,6 +2499,8 @@ es:
         none: Ningún suscriptor coincide.
         price_line: Vendida a %{price}. El plan cuesta %{current} hoy.
         price_moved: El suscriptor pasa al precio actual desde la próxima factura.
+        processor_error: El procesador de pagos no pudo hacerlo. Inténtelo de nuevo
+          en breve.
         refused: No se pudo hacer eso con esta suscripción.
         resume: Mantener esta suscripción
         resume_confirm: "¿Anular la cancelación? La suscripción volverá a renovarse."
@@ -2588,19 +2591,26 @@ es:
         plan_change_withdraw: Mantener mi plan actual
         plan_change_withdraw_confirm: "¿Retirar el cambio de plan?"
         plan_change_withdrawn: Se canceló su cambio de plan.
+        processor_error: El procesador de pagos no pudo hacerlo. Inténtelo de nuevo
+          en breve.
+        processor_renewed_hint: El procesador de pagos renueva esta suscripción y
+          cobra cada renovación. Aquí no hay periodos ni facturas de renovación que
+          gestionar.
+        processor_renewed_title: Renovaciones
+        purchase_order: Pedido de compra %{number}
         resume: Mantener mi suscripción
         resume_confirm: "¿Mantener su suscripción? Se renovará de nuevo al final de
           este periodo."
         resumed: Su suscripción continuará.
-        review_intro: Los términos de esta suscripción cambiaron. Acéptelos y haremos
-          su próxima factura de renovación.
+        review_intro: Los términos de esta suscripción cambiaron. Revíselos y acéptelos.
         review_title: Revisar y aceptar
         state_active: Activa
         state_canceled: Terminada
         state_ending: Termina al final de este periodo
         state_past_due: Vencida
         state_unpaid: Caducada
-        terms_accepted: Gracias. Tu factura de renovación está lista.
+        terms_accepted: Gracias. Tu aceptación se ha registrado.
+        terms_accepted_invoice: Gracias. Tu factura de renovación está lista.
         until_cancelled: Hasta que la cancele
       tables:
         agreement_requirements: Acuerdos exigidos para las compras
@@ -2663,6 +2673,10 @@ es:
           registered: Registrado, cobra impuestos
           small_supplier_exempt: Pequeño proveedor, no cobra
         updated: Registro de impuestos guardado.
+      terms_notice:
+        label: Términos de la suscripción
+        message: Los términos de tu suscripción cambiaron y requieren tu aceptación.
+        review: Revisar y aceptar
       walk_up:
         address_city_name: Ciudad
         address_country_name: País

@@ -481,12 +481,20 @@ module AccessContractProbe
 
       private
 
+      def build_fixtures
+        super
+        @records['processor_renewed_own'] = make_record(@buyer.person, Pay::Stripe::Subscription)
+        @records['processor_renewed_someone_elses'] = make_record(@other_buyer.person, Pay::Stripe::Subscription)
+      end
+
+      def applicable?(persona, state) = super(persona, state.delete_prefix('processor_renewed_'))
+
       def build_new = model_class.new(platform: host)
 
-      # The policy reads only the payer and the platform, so the term is built, not saved.
-      def make_record(person)
+      # The policy reads the payer, the platform and who renews it, so the term is built, not saved.
+      def make_record(person, renewed_by = Pay::Local::Subscription)
         customer = Pay::Customer.new(owner: person)
-        model_class.new(platform: host, pay_subscription: Pay::Subscription.new(customer:))
+        model_class.new(platform: host, pay_subscription: renewed_by.new(customer:))
       end
     end
 

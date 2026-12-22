@@ -43,6 +43,23 @@ RSpec.describe 'Billing subscriptions DOM contract', type: :request do # rubocop
                'subscriber-extend-btn', dom_id(term, :periods))
   end
 
+  context 'when a processor renews it' do
+    include_context 'with processor subscriptions'
+
+    let!(:term) { start_processor_subscription }
+
+    it 'exposes the purchase order in place of periods for the payer and the steward' do
+      sign_in buyer_user
+      get "/#{locale}/billing/subscriptions/#{term.id}"
+      expect_ids('subscription-processor-renewed', 'subscription-processor-renewed-title', 'subscription-purchase-order-link',
+                 'subscription-cancel-btn')
+
+      sign_in steward_user
+      get "/#{locale}/billing/subscribers/#{term.id}"
+      expect_ids('subscriber-processor-renewed', 'subscriber-purchase-order-link', 'subscriber-cancel-btn', 'subscriber-cancel-now-btn')
+    end
+  end
+
   it 'links to them from the orders list' do
     sign_in buyer_user
     get "/#{locale}/billing/orders"
@@ -55,5 +72,15 @@ RSpec.describe 'Billing subscriptions DOM contract', type: :request do # rubocop
     get "/#{locale}/billing/plans/#{sub_plan.id}/edit"
 
     expect_ids('billing-plan-renewal-fields', 'billing-plan-renewal-lead-days', 'billing-plan-grace-days')
+  end
+
+  it 'exposes the notice and the form while changed terms wait to be accepted' do
+    change_subscription_agreement
+    sign_in buyer_user
+
+    get "/#{locale}/billing/subscriptions/#{term.id}"
+    expect_ids('billing-terms-notice', 'billing-terms-notice-message', 'billing-terms-notice-link', 'subscription-agreements',
+               'subscription-agreements-title', 'subscription-agreements-form', 'billing-agreement-view-subscription_agreement',
+               'billing-agreement-accept-subscription_agreement', 'subscription-accept-btn')
   end
 end

@@ -11,6 +11,8 @@ module BetterTogether
         module_function
 
         def call(term:)
+          raise Refused, 'that subscription is not renewed by Community Engine' unless term.local?
+
           plan = term.plan
           raise Refused, 'already at the current price' if term.unit_amount_cents == plan.amount_cents && term.currency == plan.currency
 

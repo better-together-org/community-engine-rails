@@ -5272,38 +5272,56 @@
       "accept_agreements": {
         "anonymous": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "blocked_user": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "community_contributor": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_organizer": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_manager": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_steward": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "record_owner": {
           "own": "allow",
+          "processor_renewed_own": "allow",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "signed_in_non_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         }
       },
@@ -5348,76 +5366,112 @@
       "change_method": {
         "anonymous": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "blocked_user": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "community_contributor": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_organizer": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_manager": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_steward": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "record_owner": {
           "own": "allow",
+          "processor_renewed_own": "deny",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "signed_in_non_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         }
       },
       "change_plan": {
         "anonymous": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "blocked_user": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "community_contributor": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_organizer": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_manager": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_steward": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "record_owner": {
           "own": "allow",
+          "processor_renewed_own": "deny",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "signed_in_non_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         }
       },
@@ -5491,38 +5545,56 @@
       "extend_grace": {
         "anonymous": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "blocked_user": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "community_contributor": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_organizer": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_manager": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "allow"
         },
         "platform_steward": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "allow"
         },
         "record_owner": {
           "own": "deny",
+          "processor_renewed_own": "deny",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "signed_in_non_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         }
       },
@@ -5558,38 +5630,56 @@
       "move_to_current_price": {
         "anonymous": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "blocked_user": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "community_contributor": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_organizer": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_manager": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "allow"
         },
         "platform_steward": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "allow"
         },
         "record_owner": {
           "own": "deny",
+          "processor_renewed_own": "deny",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "signed_in_non_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         }
       },
@@ -5853,38 +5943,56 @@
       "waive": {
         "anonymous": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "blocked_user": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "community_contributor": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "community_organizer": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         },
         "platform_manager": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "allow"
         },
         "platform_steward": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "allow"
         },
         "record_owner": {
           "own": "deny",
+          "processor_renewed_own": "deny",
+          "processor_renewed_someone_elses": "na",
           "someone_elses": "na"
         },
         "signed_in_non_member": {
           "own": "na",
+          "processor_renewed_own": "na",
+          "processor_renewed_someone_elses": "deny",
           "someone_elses": "deny"
         }
       }

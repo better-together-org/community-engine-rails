@@ -57,7 +57,7 @@ module BetterTogether
           'season_ending' => { audiences: %i[buyer] },
           'renewal_overdue' => { audiences: %i[buyer seller], critical: true },
           'grace_ending' => { audiences: %i[buyer], critical: true },
-          'agreement_reacceptance_needed' => { audiences: %i[buyer] },
+          'agreement_reacceptance_needed' => { audiences: %i[buyer], critical: true },
           'renewal_credit_insufficient' => { audiences: %i[buyer] },
           'entitlement_granted' => { audiences: %i[buyer] },
           'entitlement_lapsed' => { audiences: %i[buyer] }
