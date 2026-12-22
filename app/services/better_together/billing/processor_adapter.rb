@@ -10,7 +10,7 @@ module BetterTogether
       # caller until payouts exist. (There is no stored-value capability: store credit is a ledger
       # inside Community Engine, not something a processor does.)
       CAPABILITIES = %i[checkout portal catalog_sync lookups merchant_accounts refunds transfers offline_settlement
-                        subscription_tax].freeze
+                        subscription_tax subscription_price_change].freeze
 
       # Methods an adapter must override for each capability it advertises and the
       # keywords each accepts. Money-moving calls always carry an idempotency_key.
