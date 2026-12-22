@@ -62,9 +62,28 @@ module BetterTogether
       response.headers['Content-Range'] = "bytes #{range.begin}-#{range.end}/#{blob.byte_size}"
     end
 
-    def blob_body(blob, range)
-      return Enumerator.new { |yielder| blob.download { |chunk| yielder << chunk } } unless range
+    def cache_on_server?(blob)
+      public_file? && BetterTogether::PublicFileCache.default.cacheable?(blob)
+    end
 
+    def cached_body(blob, range)
+      Enumerator.new do |yielder|
+        BetterTogether::PublicFileCache.default.each(blob, range) { |bytes| yielder << bytes }
+      end
+    end
+
+    def blob_body(blob, range)
+      return cached_body(blob, range || (0..(blob.byte_size - 1))) if cache_on_server?(blob)
+      return whole_body(blob) unless range
+
+      ranged_body(blob, range)
+    end
+
+    def whole_body(blob)
+      Enumerator.new { |yielder| blob.download { |chunk| yielder << chunk } }
+    end
+
+    def ranged_body(blob, range)
       Enumerator.new do |yielder|
         range.step(RANGE_CHUNK_BYTES) do |from|
           to = [from + RANGE_CHUNK_BYTES - 1, range.end].min
