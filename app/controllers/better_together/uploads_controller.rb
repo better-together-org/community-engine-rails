@@ -99,10 +99,12 @@ module BetterTogether
     end
 
     def public_file?
+      return @public_file if defined?(@public_file)
+
       policy = BetterTogether::MediaCachePolicy.for_upload(resource_instance)
       response.set_header('X-BTS-Cache-Scope', policy.cache_scope)
       response.headers['Cache-Control'] = BetterTogether::MediaCachePolicy::PRIVATE_CACHE_CONTROL unless policy.public?
-      policy.public?
+      @public_file = policy.public?
     end
   end
 end
