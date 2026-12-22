@@ -65,7 +65,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'omniauth-google-oauth2', '~> 1.2'
   spec.add_dependency 'omniauth_openid_connect', '~> 0.8'
   spec.add_dependency 'omniauth-rails_csrf_protection'
-  spec.add_dependency 'pay', '~> 13.4'
+  spec.add_dependency 'pay', '~> 13.9'
   spec.add_dependency 'pg_search'
   spec.add_dependency 'premailer-rails'
   spec.add_dependency 'public_activity'

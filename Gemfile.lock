@@ -57,7 +57,7 @@ PATH
       omniauth-google-oauth2 (~> 1.2)
       omniauth-rails_csrf_protection
       omniauth_openid_connect (~> 0.8)
-      pay (~> 13.4)
+      pay (~> 13.9)
       pg_search
       premailer-rails
       public_activity
@@ -643,7 +643,7 @@ GEM
     parser (3.3.13.0)
       ast (~> 2.4.1)
       racc
-    pay (13.4.1)
+    pay (13.9.5)
       rails (>= 7.1.0)
     pg (1.6.3-aarch64-linux)
     pg (1.6.3-arm64-darwin)
