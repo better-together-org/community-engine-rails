@@ -2609,7 +2609,8 @@ es:
         state_ending: Termina al final de este periodo
         state_past_due: Vencida
         state_unpaid: Caducada
-        terms_accepted: Gracias. Tu factura de renovación está lista.
+        terms_accepted: Gracias. Tu aceptación se ha registrado.
+        terms_accepted_invoice: Gracias. Tu factura de renovación está lista.
         until_cancelled: Hasta que la cancele
       tables:
         agreement_requirements: Acuerdos exigidos para las compras

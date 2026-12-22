@@ -52,6 +52,8 @@ RSpec.describe 'Billing subscription terms to accept', :no_auth, :skip_host_setu
 
       post better_together.accept_agreements_billing_subscription_path(term, locale:), params: { subscription_agreement: '1' }
       expect(agreement.reload.accepted_by?(buyer)).to be(true)
+      expect(flash[:notice]).to eq(I18n.t('better_together.billing.subscriptions.terms_accepted'))
+      expect(flash[:notice]).not_to include('invoice')
 
       get better_together.billing_hub_path(locale:)
       expect(response.body).not_to include('billing-terms-notice')
@@ -63,6 +65,23 @@ RSpec.describe 'Billing subscription terms to accept', :no_auth, :skip_host_setu
 
       expect { run_job }.not_to(change { term.periods.count })
       expect(term.pay_subscription.reload.attributes).to eq(before_change)
+    end
+
+    it 'asks nothing while the subscription is set to end, and asks again once it is resumed', :aggregate_failures do
+      BetterTogether::Billing::Subscriptions::Cancel.call(term:) if term.local?
+      term.pay_subscription.update!(ends_at: 1.month.from_now) unless term.local?
+      change_subscription_agreement
+
+      perform_enqueued_jobs { run_job }
+      get better_together.billing_hub_path(locale:)
+      expect(receipts).to be_empty
+      expect(response.body).not_to include('billing-terms-notice')
+
+      term.local? ? BetterTogether::Billing::Subscriptions::Resume.call(term:) : term.pay_subscription.update!(ends_at: nil)
+      perform_enqueued_jobs { run_job }
+      get better_together.billing_hub_path(locale:)
+      expect(receipts.count).to eq(1)
+      expect(response.body).to include('billing-terms-notice')
     end
 
     it 'asks nothing of an ended subscription' do

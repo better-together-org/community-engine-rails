@@ -2593,7 +2593,8 @@ en:
         state_ending: Ends at the end of this period
         state_past_due: Past due
         state_unpaid: Lapsed
-        terms_accepted: Thank you. Your renewal invoice is ready.
+        terms_accepted: Thank you. Your acceptance has been recorded.
+        terms_accepted_invoice: Thank you. Your renewal invoice is ready.
         until_cancelled: Until you cancel
       tables:
         agreement_requirements: Agreements required for purchases

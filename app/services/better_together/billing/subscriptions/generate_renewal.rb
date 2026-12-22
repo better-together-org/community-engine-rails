@@ -16,6 +16,14 @@ module BetterTogether
       class GenerateRenewal
         def self.call(...) = new(...).call
 
+        # Issues whatever is due and says whether that made a new invoice.
+        def self.new_invoice?(term:)
+          invoiced = -> { term.periods.where.not(order_id: nil).count }
+          before = invoiced.call
+          call(term:)
+          invoiced.call > before
+        end
+
         def initialize(term:, now: Time.current)
           @term = term
           @now = now

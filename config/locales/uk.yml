@@ -2586,7 +2586,8 @@ uk:
         state_ending: Завершиться наприкінці цього періоду
         state_past_due: Прострочена
         state_unpaid: Спливла
-        terms_accepted: Дякуємо. Ваш рахунок на продовження готовий.
+        terms_accepted: Дякуємо. Вашу згоду зафіксовано.
+        terms_accepted_invoice: Дякуємо. Ваш рахунок на продовження готовий.
         until_cancelled: Доки ви не скасуєте
       tables:
         agreement_requirements: Угоди, потрібні для покупок

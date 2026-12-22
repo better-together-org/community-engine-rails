@@ -74,8 +74,8 @@ module BetterTogether
         return refuse_agreements unless accepted_everything_missing?(gate)
 
         gate.accept!(method: 'agreement_review', context: { request: })
-        Subscriptions::GenerateRenewal.call(term: @term)
-        redirect_to show_path, notice: t('better_together.billing.subscriptions.terms_accepted')
+        key = Subscriptions::GenerateRenewal.new_invoice?(term: @term) ? 'terms_accepted_invoice' : 'terms_accepted'
+        redirect_to show_path, notice: t("better_together.billing.subscriptions.#{key}")
       rescue Checkout::AgreementGate::NotReady
         refuse_agreements
       end

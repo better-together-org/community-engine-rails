@@ -151,6 +151,7 @@ RSpec.describe BetterTogether::Billing::SubscriptionsController do
 
       expect(term.periods.reload.last).to have_attributes(status: 'pending')
       expect(term.periods.last.order).to be_present
+      expect(flash[:notice]).to eq(I18n.t('better_together.billing.subscriptions.terms_accepted_invoice'))
     end
   end
 

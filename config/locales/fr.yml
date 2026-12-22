@@ -2669,7 +2669,8 @@ fr:
         state_ending: Se termine à la fin de cette période
         state_past_due: En retard
         state_unpaid: Expiré
-        terms_accepted: Merci. Votre facture de renouvellement est prête.
+        terms_accepted: Merci. Votre acceptation a été enregistrée.
+        terms_accepted_invoice: Merci. Votre facture de renouvellement est prête.
         until_cancelled: Jusqu’à votre annulation
       tables:
         agreement_requirements: Accords exigés pour les achats

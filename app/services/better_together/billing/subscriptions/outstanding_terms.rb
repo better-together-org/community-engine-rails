@@ -4,7 +4,7 @@ module BetterTogether
   module Billing
     module Subscriptions
       # The one definition of "this subscription has terms its payer still has to accept", whoever renews it: the
-      # subscription has not ended, the agreements that apply to it can be accepted, and one of them has not been
+      # subscription has not ended and is not set to end, the agreements that apply to it can be accepted, and one of them has not been
       # accepted as it reads now (the checkout's AgreementGate). Nothing is paused or charged differently here.
       module OutstandingTerms
         LIVE_STATUSES = %w[active trialing past_due paused].freeze
@@ -23,12 +23,12 @@ module BetterTogether
           checked.ready? ? checked.missing : []
         end
 
-        # Subscriptions that have not ended, on one platform or on all of them.
+        # Subscriptions that have not ended and are not set to end (a resumed one counts again), on one platform or all.
         def live(platform = nil)
           table = ::Pay::Subscription.arel_table
           scope = platform ? platform.billing_subscription_terms : SubscriptionTerm.all
           scope.joins(:pay_subscription).where(table[:status].in(LIVE_STATUSES))
-               .where(table[:ends_at].eq(nil).or(table[:ends_at].gt(Time.current)))
+               .where(table[:ends_at].eq(nil))
         end
 
         def live?(term) = live(term.platform).exists?(id: term.id)
