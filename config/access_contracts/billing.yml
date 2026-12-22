@@ -5273,11 +5273,16 @@ resources:
     - any
     - own
     - someone_elses
+    - processor_renewed_own
+    - processor_renewed_someone_elses
     - new
     permissions:
     - manage_platform
     controllers: []
     rules:
+    - id: processor_renewed
+      question: Is this a change Community Engine makes itself, on a subscription a payment processor renews?
+      on_yes: deny
     - id: own_record
       question: Does the actor own the record (buyer, payer or requester)?
       on_yes: allow
@@ -5447,6 +5452,8 @@ resources:
         states:
         - own
         - someone_elses
+        - processor_renewed_own
+        - processor_renewed_someone_elses
         rows:
         - states:
           - own
@@ -5482,6 +5489,44 @@ resources:
           rule: default_deny
         - states:
           - someone_elses
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_own
+          personas:
+          - record_owner
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_own
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_someone_elses
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_someone_elses
           personas:
           - record_owner
           - blocked_user
@@ -5490,6 +5535,8 @@ resources:
         states:
         - own
         - someone_elses
+        - processor_renewed_own
+        - processor_renewed_someone_elses
         rows:
         - states:
           - own
@@ -5525,6 +5572,44 @@ resources:
           rule: default_deny
         - states:
           - someone_elses
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_own
+          personas:
+          - record_owner
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_own
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_someone_elses
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_someone_elses
           personas:
           - record_owner
           - blocked_user
@@ -5533,6 +5618,8 @@ resources:
         states:
         - own
         - someone_elses
+        - processor_renewed_own
+        - processor_renewed_someone_elses
         rows:
         - states:
           - own
@@ -5568,6 +5655,44 @@ resources:
           rule: default_deny
         - states:
           - someone_elses
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_own
+          personas:
+          - record_owner
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_own
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_someone_elses
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_someone_elses
           personas:
           - record_owner
           - blocked_user
@@ -5648,6 +5773,8 @@ resources:
         states:
         - own
         - someone_elses
+        - processor_renewed_own
+        - processor_renewed_someone_elses
         rows:
         - states:
           - own
@@ -5689,6 +5816,44 @@ resources:
           reason: Managers and stewards operate the subscription term of their own platform.
         - states:
           - someone_elses
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_own
+          personas:
+          - record_owner
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_own
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_someone_elses
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_someone_elses
           personas:
           - record_owner
           - blocked_user
@@ -5697,6 +5862,8 @@ resources:
         states:
         - own
         - someone_elses
+        - processor_renewed_own
+        - processor_renewed_someone_elses
         rows:
         - states:
           - own
@@ -5738,6 +5905,44 @@ resources:
           reason: Managers and stewards operate the subscription term of their own platform.
         - states:
           - someone_elses
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_own
+          personas:
+          - record_owner
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_own
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_someone_elses
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_someone_elses
           personas:
           - record_owner
           - blocked_user
@@ -5844,6 +6049,8 @@ resources:
         states:
         - own
         - someone_elses
+        - processor_renewed_own
+        - processor_renewed_someone_elses
         rows:
         - states:
           - own
@@ -5885,6 +6092,44 @@ resources:
           reason: Managers and stewards operate the subscription term of their own platform.
         - states:
           - someone_elses
+          personas:
+          - record_owner
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_own
+          personas:
+          - record_owner
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_own
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          - blocked_user
+          outcome: na
+        - states:
+          - processor_renewed_someone_elses
+          personas:
+          - anonymous
+          - signed_in_non_member
+          - community_member
+          - community_contributor
+          - community_organizer
+          - platform_manager
+          - platform_steward
+          outcome: deny
+          reason: A payment processor renews it, so changing it here would leave the two disagreeing.
+          rule: processor_renewed
+        - states:
+          - processor_renewed_someone_elses
           personas:
           - record_owner
           - blocked_user

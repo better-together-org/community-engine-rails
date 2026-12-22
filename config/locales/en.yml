@@ -2473,9 +2473,8 @@ en:
         filter_overdue: Past due
         filters: Filter subscribers
         grace_extended: More time given.
-        index_intro: 'People whose subscriptions Community Engine renews. Their state
-          follows Pay: past due while an invoice is unpaid inside its extra time,
-          lapsed after.'
+        index_intro: 'People with a subscription on this platform. Their state follows
+          Pay: past due while a payment is unpaid, lapsed or ended after.'
         index_title: Subscribers
         move_to_current_price: Move to the current price
         move_to_current_price_confirm: Move this subscriber to the current price from
@@ -2483,6 +2482,7 @@ en:
         none: No subscribers match.
         price_line: Sold at %{price}. The plan costs %{current} today.
         price_moved: The subscriber is on the current price from the next invoice.
+        processor_error: The payment processor could not do that. Try again shortly.
         refused: That could not be done for this subscription.
         resume: Keep this subscription going
         resume_confirm: Cancel the cancellation? The subscription will renew again.
@@ -2574,6 +2574,12 @@ en:
         plan_change_withdraw: Keep my current plan
         plan_change_withdraw_confirm: Take back the plan change?
         plan_change_withdrawn: Your plan change was cancelled.
+        processor_error: The payment processor could not do that. Try again shortly.
+        processor_renewed_hint: The payment processor renews this subscription and
+          charges each renewal. There are no periods or renewal invoices to manage
+          here.
+        processor_renewed_title: Renewals
+        purchase_order: Purchase order %{number}
         resume: Keep my subscription
         resume_confirm: Keep your subscription going? It will renew again at the end
           of this period.

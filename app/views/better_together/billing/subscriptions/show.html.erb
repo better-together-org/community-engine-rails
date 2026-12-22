@@ -108,7 +108,7 @@
     </section>
   <% end %>
 
-  <% if @gate && @gate.missing.any? %>
+  <% if @gate && @gate.missing.any? && policy(@term).accept_agreements? %>
     <section id="subscription-agreements" class="card mb-4" aria-labelledby="subscription-agreements-title">
       <div class="card-header"><strong id="subscription-agreements-title"><%= t('better_together.billing.subscriptions.review_title') %></strong></div>
       <div class="card-body">
@@ -128,33 +128,37 @@
     </section>
   <% end %>
 
-  <h2 class="h5"><%= t('better_together.billing.subscriptions.periods_title') %></h2>
-  <div class="card">
-    <div class="table-responsive position-relative">
-      <table id="<%= dom_id(@term, :periods) %>" class="table mb-0">
-        <caption class="visually-hidden position-absolute"><%= t('better_together.billing.subscriptions.periods_caption') %></caption>
-        <thead class="table-light">
-          <tr>
-            <th scope="col"><%= t('better_together.billing.subscriptions.field_period') %></th>
-            <th scope="col"><%= t('better_together.billing.subscriptions.field_status') %></th>
-            <th scope="col"><span class="visually-hidden"><%= t('better_together.billing.plans.actions_heading') %></span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @term.periods.to_a.reverse.each do |period| %>
-            <tr id="<%= dom_id(period) %>">
-              <th scope="row"><%= billing_period_range(period) %></th>
-              <td><%= billing_period_status_badge(period) %></td>
-              <td class="text-end">
-                <% if period.order %>
-                  <%= link_to t('better_together.billing.subscriptions.invoice', number: period.order.number), billing_order_path(period.order, locale: I18n.locale, back_to: billing_subscription_path(@term, locale: I18n.locale)),
-                              class: 'btn btn-outline-secondary btn-sm' %>
-                <% end %>
-              </td>
+  <% if @term.local? %>
+    <h2 class="h5"><%= t('better_together.billing.subscriptions.periods_title') %></h2>
+    <div class="card">
+      <div class="table-responsive position-relative">
+        <table id="<%= dom_id(@term, :periods) %>" class="table mb-0">
+          <caption class="visually-hidden position-absolute"><%= t('better_together.billing.subscriptions.periods_caption') %></caption>
+          <thead class="table-light">
+            <tr>
+              <th scope="col"><%= t('better_together.billing.subscriptions.field_period') %></th>
+              <th scope="col"><%= t('better_together.billing.subscriptions.field_status') %></th>
+              <th scope="col"><span class="visually-hidden"><%= t('better_together.billing.plans.actions_heading') %></span></th>
             </tr>
-          <% end %>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            <% @term.periods.to_a.reverse.each do |period| %>
+              <tr id="<%= dom_id(period) %>">
+                <th scope="row"><%= billing_period_range(period) %></th>
+                <td><%= billing_period_status_badge(period) %></td>
+                <td class="text-end">
+                  <% if period.order %>
+                    <%= link_to t('better_together.billing.subscriptions.invoice', number: period.order.number), billing_order_path(period.order, locale: I18n.locale, back_to: billing_subscription_path(@term, locale: I18n.locale)),
+                                class: 'btn btn-outline-secondary btn-sm' %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
+  <% else %>
+    <%= render 'better_together/billing/subscriptions/processor_renewed', prefix: 'subscription', order_path: (billing_order_path(@purchase_order, locale: I18n.locale, back_to: billing_subscription_path(@term, locale: I18n.locale)) if @purchase_order), order: @purchase_order %>
+  <% end %>
 </div>

@@ -3778,10 +3778,11 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 | # | Rule | Question | Decides | Note |
 | --- | --- | --- | --- | --- |
-| 1 | `own_record` | Does the actor own the record (buyer, payer or requester)? | allow |  |
-| 2 | `platform_operate` | Is the actor a platform manager or steward of the platform that owns the record? | allow |  |
-| 3 | `signed_in` | Is the actor signed in and eligible? | allow |  |
-| 4 | `default_deny` | Nothing above matched | deny |  |
+| 1 | `processor_renewed` | Is this a change Community Engine makes itself, on a subscription a payment processor renews? | deny |  |
+| 2 | `own_record` | Does the actor own the record (buyer, payer or requester)? | allow |  |
+| 3 | `platform_operate` | Is the actor a platform manager or steward of the platform that owns the record? | allow |  |
+| 4 | `signed_in` | Is the actor signed in and eligible? | allow |  |
+| 5 | `default_deny` | Nothing above matched | deny |  |
 
 ### own
 
@@ -3881,73 +3882,76 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### accept_agreements
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | deny <sub>default_deny</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_record</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | processor_renewed_own | processor_renewed_someone_elses |
+| --- | --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_organizer` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>own_record</sub> | n/a | deny <sub>processor_renewed</sub> | n/a |
+| `blocked_user` | n/a | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `own_record`: The buyer reaches their own subscription term. (record_owner)
 - deny via `default_deny`: Belongs to another person. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 
 </details>
 
 ### change_plan
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | deny <sub>default_deny</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_record</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | processor_renewed_own | processor_renewed_someone_elses |
+| --- | --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_organizer` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>own_record</sub> | n/a | deny <sub>processor_renewed</sub> | n/a |
+| `blocked_user` | n/a | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `own_record`: The buyer reaches their own subscription term. (record_owner)
 - deny via `default_deny`: Belongs to another person. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 
 </details>
 
 ### change_method
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | deny <sub>default_deny</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_record</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | processor_renewed_own | processor_renewed_someone_elses |
+| --- | --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_organizer` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>own_record</sub> | n/a | deny <sub>processor_renewed</sub> | n/a |
+| `blocked_user` | n/a | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `own_record`: The buyer reaches their own subscription term. (record_owner)
 - deny via `default_deny`: Belongs to another person. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 
 </details>
 
@@ -4002,51 +4006,53 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### waive
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | deny <sub>default_deny</sub> |
-| `platform_manager` | n/a | allow <sub>platform_operate</sub> |
-| `platform_steward` | n/a | allow <sub>platform_operate</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | processor_renewed_own | processor_renewed_someone_elses |
+| --- | --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_organizer` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_manager` | n/a | allow <sub>platform_operate</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_steward` | n/a | allow <sub>platform_operate</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> | n/a |
+| `blocked_user` | n/a | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `platform_operate`: Managers and stewards operate the subscription term of their own platform. (platform_manager, platform_steward)
 - deny via `default_deny`: Belongs to another person. (anonymous, community_contributor, community_member, community_organizer, signed_in_non_member)
 - deny via `default_deny`: Needs platform billing authority, an account or ownership this person does not hold. (record_owner)
+- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 
 </details>
 
 ### extend_grace
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | deny <sub>default_deny</sub> |
-| `platform_manager` | n/a | allow <sub>platform_operate</sub> |
-| `platform_steward` | n/a | allow <sub>platform_operate</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | processor_renewed_own | processor_renewed_someone_elses |
+| --- | --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_organizer` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_manager` | n/a | allow <sub>platform_operate</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_steward` | n/a | allow <sub>platform_operate</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> | n/a |
+| `blocked_user` | n/a | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `platform_operate`: Managers and stewards operate the subscription term of their own platform. (platform_manager, platform_steward)
 - deny via `default_deny`: Belongs to another person. (anonymous, community_contributor, community_member, community_organizer, signed_in_non_member)
 - deny via `default_deny`: Needs platform billing authority, an account or ownership this person does not hold. (record_owner)
+- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 
 </details>
 
@@ -4102,26 +4108,27 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### move_to_current_price
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | deny <sub>default_deny</sub> |
-| `platform_manager` | n/a | allow <sub>platform_operate</sub> |
-| `platform_steward` | n/a | allow <sub>platform_operate</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | processor_renewed_own | processor_renewed_someone_elses |
+| --- | --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `community_organizer` | n/a | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_manager` | n/a | allow <sub>platform_operate</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `platform_steward` | n/a | allow <sub>platform_operate</sub> | n/a | deny <sub>processor_renewed</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | n/a | deny <sub>processor_renewed</sub> | n/a |
+| `blocked_user` | n/a | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `platform_operate`: Managers and stewards operate the subscription term of their own platform. (platform_manager, platform_steward)
 - deny via `default_deny`: Belongs to another person. (anonymous, community_contributor, community_member, community_organizer, signed_in_non_member)
 - deny via `default_deny`: Needs platform billing authority, an account or ownership this person does not hold. (record_owner)
+- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 
 </details>
 

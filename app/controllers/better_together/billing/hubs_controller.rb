@@ -52,7 +52,7 @@ module BetterTogether
       end
 
       def own_terms
-        billing_owner.billing_subscription_terms.local.joins(pay_subscription: :customer)
+        billing_owner.billing_subscription_terms.joins(pay_subscription: :customer)
                      .where(pay_customers: { owner_type: BetterTogether::Person.name, owner_id: person.id })
                      .where(pay_subscriptions: { status: %w[active trialing past_due] })
                      .includes(:plan, pay_subscription: :customer).order(created_at: :desc)

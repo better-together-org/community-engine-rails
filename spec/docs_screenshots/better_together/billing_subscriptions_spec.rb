@@ -54,4 +54,41 @@ RSpec.describe 'Documentation screenshots for subscriptions', # rubocop:disable 
       expect(page).to have_css('#billing-subscribers-filters')
     end
   end
+
+  describe 'one a payment processor renews' do
+    include_context 'with subscription fixtures'
+    include_context 'with processor subscriptions'
+
+    let!(:term) { start_processor_subscription }
+
+    it 'captures the payer\'s page' do
+      BetterTogether::CapybaraScreenshotEngine.capture(
+        'billing_subscription_processor_renewed',
+        device: :both,
+        metadata: screenshot_metadata(flow: 'billing_subscription_processor_renewed'),
+        callouts: [{ id: 'renewals', selector: '#subscription-processor-renewed', title: 'Renewed by the processor',
+                     bullets: ['No periods or renewal invoices here; the order that bought it is linked.'] }]
+      ) do
+        capybara_sign_in_user(buyer_user.email, password)
+        visit "/#{I18n.default_locale}/billing/subscriptions/#{term.id}"
+        expect(page).to have_css('#subscription-processor-renewed')
+        page.execute_script("document.querySelector('#subscription-processor-renewed').scrollIntoView({block: 'center'})")
+      end
+    end
+
+    it 'captures the steward\'s page' do
+      BetterTogether::CapybaraScreenshotEngine.capture(
+        'billing_subscriber_processor_renewed',
+        device: :both,
+        metadata: screenshot_metadata(flow: 'billing_subscriber_processor_renewed'),
+        callouts: [{ id: 'renewals', selector: '#subscriber-processor-renewed', title: 'Cancel only',
+                     bullets: ['Waiving, more time and price moves are for subscriptions Community Engine renews.'] }]
+      ) do
+        capybara_login_as_platform_manager
+        visit "/#{I18n.default_locale}/billing/subscribers/#{term.id}"
+        expect(page).to have_css('#subscriber-processor-renewed')
+        page.execute_script("document.querySelector('#subscriber-processor-renewed').scrollIntoView({block: 'center'})")
+      end
+    end
+  end
 end

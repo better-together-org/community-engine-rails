@@ -2540,9 +2540,9 @@ fr:
         filter_overdue: En retard
         filters: Filtrer les abonnés
         grace_extended: Délai supplémentaire accordé.
-        index_intro: 'Personnes dont Community Engine renouvelle les abonnements.
-          Leur état suit Pay : en retard tant qu’une facture est impayée pendant le
-          délai supplémentaire, expiré ensuite.'
+        index_intro: 'Les personnes ayant un abonnement sur cette plateforme. Leur
+          état suit Pay : en retard tant qu’un paiement est impayé, puis interrompu
+          ou terminé.'
         index_title: Abonnés
         move_to_current_price: Passer au prix actuel
         move_to_current_price_confirm: Passer cette personne au prix actuel dès la
@@ -2550,6 +2550,8 @@ fr:
         none: Aucun abonné ne correspond.
         price_line: Vendu à %{price}. Le forfait coûte %{current} aujourd’hui.
         price_moved: L’abonné passe au prix actuel dès la prochaine facture.
+        processor_error: Le prestataire de paiement n’a pas pu effectuer cette action.
+          Réessayez sous peu.
         refused: Cela n’a pas pu être fait pour cet abonnement.
         resume: Maintenir cet abonnement
         resume_confirm: Annuler l’annulation ? L’abonnement sera de nouveau renouvelé.
@@ -2646,6 +2648,13 @@ fr:
         plan_change_withdraw: Garder mon forfait actuel
         plan_change_withdraw_confirm: Retirer le changement de forfait ?
         plan_change_withdrawn: Votre changement de forfait a été annulé.
+        processor_error: Le prestataire de paiement n’a pas pu effectuer cette action.
+          Réessayez sous peu.
+        processor_renewed_hint: Le prestataire de paiement renouvelle cet abonnement
+          et encaisse chaque renouvellement. Il n’y a ni périodes ni factures de renouvellement
+          à gérer ici.
+        processor_renewed_title: Renouvellements
+        purchase_order: Commande d’achat %{number}
         resume: Conserver mon abonnement
         resume_confirm: Maintenir votre abonnement ? Il sera de nouveau renouvelé
           à la fin de cette période.

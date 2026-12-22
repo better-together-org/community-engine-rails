@@ -2488,9 +2488,9 @@ es:
         filter_overdue: Vencidas
         filters: Filtrar suscriptores
         grace_extended: Se dio más tiempo.
-        index_intro: 'Personas cuyas suscripciones renueva Community Engine. Su estado
-          sigue a Pay: vencida mientras una factura sin pagar está dentro de su tiempo
-          adicional, caducada después.'
+        index_intro: 'Las personas con una suscripción en esta plataforma. Su estado
+          sigue a Pay: atrasada mientras un pago está pendiente, y después vencida
+          o finalizada.'
         index_title: Suscriptores
         move_to_current_price: Pasar al precio actual
         move_to_current_price_confirm: "¿Pasar a esta persona al precio actual desde
@@ -2498,6 +2498,8 @@ es:
         none: Ningún suscriptor coincide.
         price_line: Vendida a %{price}. El plan cuesta %{current} hoy.
         price_moved: El suscriptor pasa al precio actual desde la próxima factura.
+        processor_error: El procesador de pagos no pudo hacerlo. Inténtelo de nuevo
+          en breve.
         refused: No se pudo hacer eso con esta suscripción.
         resume: Mantener esta suscripción
         resume_confirm: "¿Anular la cancelación? La suscripción volverá a renovarse."
@@ -2588,6 +2590,13 @@ es:
         plan_change_withdraw: Mantener mi plan actual
         plan_change_withdraw_confirm: "¿Retirar el cambio de plan?"
         plan_change_withdrawn: Se canceló su cambio de plan.
+        processor_error: El procesador de pagos no pudo hacerlo. Inténtelo de nuevo
+          en breve.
+        processor_renewed_hint: El procesador de pagos renueva esta suscripción y
+          cobra cada renovación. Aquí no hay periodos ni facturas de renovación que
+          gestionar.
+        processor_renewed_title: Renovaciones
+        purchase_order: Pedido de compra %{number}
         resume: Mantener mi suscripción
         resume_confirm: "¿Mantener su suscripción? Se renovará de nuevo al final de
           este periodo."
