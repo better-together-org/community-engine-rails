@@ -302,6 +302,23 @@ export default class extends Controller {
 }
 ```
 
+## Settlement status and identifiers
+
+A settlement keeps one record across incorporation, amalgamation and renaming. Its standing over time is a set of
+`Geography::SettlementStatus` rows (`settlement.status_on(date)`, `settlement.current_status`), and its codes in
+outside datasets are `Geography::SettlementIdentifier` rows (`Settlement.with_identifier('wikidata', 'Q1')`), one per
+scheme. Neither has a controller or API yet; hosts load them from their own sources.
+
+The vocabularies are generic by default. A host adds its own in an initializer:
+
+```ruby
+BetterTogether.settlement_municipal_statuses += %w[local_service_district]
+BetterTogether.settlement_incorporated_statuses += %w[regional_government]
+BetterTogether.settlement_identifier_schemes += %w[statcan_csd]
+```
+
+A host that already has these two tables keeps them: the migration skips a table that exists.
+
 ## Address geography links
 
 An address can be linked to the geography records it was entered against through three optional foreign keys on `better_together_addresses`: `country_id`, `state_id` and `settlement_id` (`on_delete: :nullify`). The string columns `country_name`, `state_province_name` and `city_name` stay as the free-text fallback for places that are not geography records yet.

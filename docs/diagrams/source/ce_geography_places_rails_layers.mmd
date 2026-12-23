@@ -66,8 +66,20 @@ classDiagram
       <<Model>>
       table: better_together_geography_settlements
       translates: description, name, slug
-      concerns: Attachments::Images, BetterTogetherId, FriendlySlug, Geography::Geospatial::One +9
+      concerns: Attachments::Images, BetterTogetherId, FriendlySlug, Geography::Geospatial::One +10
       weak refs: owner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations +7
+    }
+    class BetterTogether__Geography__SettlementIdentifier["Geography::SettlementIdentifier"] {
+      <<Model>>
+      table: better_together_geography_settlement_identifiers
+      concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__Geography__SettlementStatus["Geography::SettlementStatus"] {
+      <<Model>>
+      table: better_together_geography_settlement_statuses
+      concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
     }
     class BetterTogether__Geography__Space["Geography::Space"] {
       <<Model>>
@@ -113,6 +125,8 @@ classDiagram
   BetterTogether__Geography__Settlement --> BetterTogether__Community : community
   BetterTogether__Geography__Settlement --> BetterTogether__Geography__Country : country
   BetterTogether__Geography__Settlement --> BetterTogether__Geography__State : state
+  BetterTogether__Geography__SettlementIdentifier --> BetterTogether__Geography__Settlement : settlement
+  BetterTogether__Geography__SettlementStatus --> BetterTogether__Geography__Settlement : settlement
   BetterTogether__Geography__Space --> BetterTogether__Person : creator
   BetterTogether__Geography__State --> BetterTogether__Community : community
   BetterTogether__Geography__State --> BetterTogether__Geography__Country : country
