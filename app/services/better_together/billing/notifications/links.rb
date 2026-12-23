@@ -21,7 +21,7 @@ module BetterTogether
         def path(notifier, record)
           routes = BetterTogether::Engine.routes.url_helpers
           locale = notifier.locale
-          term = term_of(record)
+          term = term_of(record) || past_due_term(notifier.kind, record)
           return subscription_path(routes, notifier, term, locale) if term
 
           order = order_of(record)
@@ -47,6 +47,13 @@ module BetterTogether
           when SubscriptionTerm then record
           when SubscriptionPeriod then record.term
           end
+        end
+
+        # A renewal a vendor could not take arrives against the order that started the subscription.
+        def past_due_term(kind, record)
+          return unless kind == 'subscription_past_due' && record.is_a?(Order) && record.pay_subscription_id
+
+          SubscriptionTerm.find_by(pay_subscription_id: record.pay_subscription_id)
         end
 
         # The payer goes to their subscription; a steward to the subscriber.

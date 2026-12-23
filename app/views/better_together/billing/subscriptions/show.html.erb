@@ -10,7 +10,7 @@
 
   <dl id="<%= dom_id(@term, :details) %>" class="row mb-4">
     <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_through') %></dt>
-    <dd class="col-sm-9" id="subscription-through"><%= billing_time(subscription.current_period_end, date_only: true) %></dd>
+    <dd class="col-sm-9" id="subscription-through"><%= billing_time(billing_paid_through(@term), date_only: true) %></dd>
     <% if (continuation = billing_subscription_continuation(subscription, term: @term)) %>
       <dt class="col-sm-3"><%= t('better_together.billing.subscriptions.field_continues') %></dt>
       <dd class="col-sm-9" id="subscription-continues"><%= continuation %></dd>

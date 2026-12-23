@@ -44,6 +44,7 @@ module BetterTogether
           'hold_expiring' => { audiences: %i[buyer], critical: true },
           'subscription_renewing' => { audiences: %i[buyer] },
           'subscription_canceled' => { audiences: %i[buyer seller] },
+          'subscription_past_due' => { audiences: %i[buyer], critical: true },
           'trial_ending' => { audiences: %i[buyer] },
           'trial_ended' => { audiences: %i[buyer] },
           'dispute_opened' => { audiences: %i[seller], critical: true },

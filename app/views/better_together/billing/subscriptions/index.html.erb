@@ -24,7 +24,7 @@
               <tr id="<%= dom_id(term) %>">
                 <th scope="row"><%= term.plan.name %></th>
                 <td><%= billing_subscription_status_badge(term.pay_subscription) %></td>
-                <td><%= billing_time(term.pay_subscription.current_period_end, date_only: true) %></td>
+                <td><%= billing_time(billing_paid_through(term), date_only: true) %></td>
                 <td class="text-end"><%= billing_amount(term.unit_amount_cents, term.currency) %></td>
                 <td class="text-end">
                   <%= link_to t('globals.view'), billing_subscription_path(term, locale: I18n.locale), class: 'btn btn-outline-secondary btn-sm' %>

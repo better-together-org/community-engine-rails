@@ -16,7 +16,7 @@ RSpec.describe BetterTogether::Billing::Notifications::Catalog do
                                         'event_dead_lettered', 'plan_sync_failed', 'cheque_bounced', 'hold_expiring',
                                         'refund_failed', 'payment_orphaned', 'payment_amount_mismatch', 'renewal_overdue', 'grace_ending',
                                         'payment_self_confirmed', 'receipt_resent',
-                                        'agreement_reacceptance_needed')
+                                        'agreement_reacceptance_needed', 'subscription_past_due')
     expect(described_class.critical?('order_paid')).to be(false)
   end
 
