@@ -23,12 +23,12 @@
     <%= form_with url: billing_walk_up_sale_path(locale: I18n.locale), method: :post, id: 'billing-walk-up-form' do %>
       <div class="mb-3">
         <%= label_tag 'billing-walk-up-plan', t('better_together.billing.walk_up.plan_label'), class: 'form-label' %>
-        <%= select_tag :plan_id, options_for_select(@plans.map { |plan| ["#{plan.name} (#{billing_amount(plan.amount_cents, plan.currency)})", plan.id] }, params[:plan_id]),
+        <%= select_tag :plan_id, options_for_select(@plans.map { |item| [billing_walk_up_option(item), item.id] }, params[:plan_id]),
                        id: 'billing-walk-up-plan', class: 'form-select' %>
       </div>
       <div class="mb-3">
         <%= label_tag 'billing-walk-up-method', t('better_together.billing.walk_up.method_label'), class: 'form-label' %>
-        <%= select_tag :payment_method, options_for_select(@methods.map { |name| [billing_payment_method_label(name), name] }, params[:payment_method]),
+        <%= select_tag :payment_method, options_for_select(@methods.map { |name| [billing_payment_method_label(name), name] }, params[:payment_method] || @methods.first),
                        include_blank: @plans.any?(&:free?),
                        id: 'billing-walk-up-method', class: 'form-select' %>
       </div>
@@ -60,7 +60,7 @@
       </div>
       <div class="mb-4">
         <%= label_tag 'billing-walk-up-buyer-email', t('better_together.billing.walk_up.buyer_email_label'), class: 'form-label' %>
-        <%= email_field_tag :buyer_email, @entered&.dig('buyer_email'), id: 'billing-walk-up-buyer-email', class: 'form-control', required: true,
+        <%= email_field_tag :buyer_email, @entered&.dig('buyer_email'), id: 'billing-walk-up-buyer-email', class: 'form-control',
                             autocomplete: 'off', 'aria-describedby': 'billing-walk-up-buyer-email-hint' %>
         <div id="billing-walk-up-buyer-email-hint" class="form-text"><%= t('better_together.billing.walk_up.buyer_email_hint') %></div>
       </div>

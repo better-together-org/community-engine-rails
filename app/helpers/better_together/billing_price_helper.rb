@@ -19,5 +19,11 @@ module BetterTogether
       key = count > 1 ? "every_n_#{price.interval}s" : price.interval
       t("better_together.billing.catalog.price.#{key}", price: amount, count:)
     end
+
+    # What a sale in person offers. A plan's extra prices carry their terms, so they can be told apart from the plan itself.
+    def billing_walk_up_option(item)
+      detail = item.is_a?(BetterTogether::Billing::Price) ? billing_price_terms(item) : billing_amount(item.amount_cents, item.currency)
+      "#{item.name} (#{detail})"
+    end
   end
 end

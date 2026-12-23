@@ -3925,7 +3925,8 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 - allow via `own_record`: The buyer reaches their own subscription term. (record_owner)
 - deny via `default_deny`: Belongs to another person. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
-- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
+- deny via `processor_renewed`: A payment processor renews it, so changing it here would leave the two disagreeing. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `processor_renewed`: Denied unless the processor can be told the new price; then the payer may pick a plan from the next period. (record_owner)
 
 </details>
 

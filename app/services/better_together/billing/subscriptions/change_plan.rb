@@ -15,6 +15,9 @@ module BetterTogether
       # A move now needs the same schedule (interval and count) and currency, so the period anchor stays valid. A move from the next
       # period may also change the interval of the same plan (monthly to yearly): the periods then count from the end of this one.
       # A move to a plan with smaller allowances is refused while what the holder uses is above what the new plan would allow.
+      #
+      # A subscription a processor renews moves from the next period only, on the same interval: the processor is told the new
+      # price at once, without charging, and the plan changes here when the renewal at that price is paid.
       class ChangePlan
         # Why a move was refused; `code` is a key under `subscriptions.plan_change_refused`.
         class Refused < StandardError
@@ -33,6 +36,7 @@ module BetterTogether
         def self.now(term:, price: nil, plan: nil) = new(term:).now(price || plan.current_price)
 
         def self.withdraw(term:)
+          ProcessorPriceChange.new(term).move(term.price) if !term.local? && term.pending_price
           order = term.pending_plan_order
           term.update!(pending_plan: nil, pending_price: nil, pending_plan_requested_at: nil, pending_plan_order: nil)
           Orders::Cancel.call(order) if order&.can_become?('cancelled') && order.net_paid_cents.zero?
@@ -102,6 +106,7 @@ module BetterTogether
           code = refusal(price)
           raise Refused, code if code
 
+          ProcessorPriceChange.new(term).move(price) unless term.local?
           term.update!(pending_plan: price.product, pending_price: price, pending_plan_requested_at: Time.current)
           term
         end

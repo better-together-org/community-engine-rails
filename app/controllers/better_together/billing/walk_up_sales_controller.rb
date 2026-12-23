@@ -47,13 +47,18 @@ module BetterTogether
         @methods = offline_methods
       end
 
+      # A plan stands for its current price, so that price is not listed again; its other prices are.
       def sellable
-        billing_owner.billing_plans.sold_by_platform.active.to_a +
-          billing_owner.billing_prices.sold_by_platform.active.includes(:product).select(&:purchasable?)
+        plans = billing_owner.billing_plans.sold_by_platform.active.to_a
+        plans + other_prices(plans.filter_map { |plan| plan.current_price&.id })
+      end
+
+      def other_prices(listed)
+        billing_owner.billing_prices.sold_by_platform.active.where.not(id: listed).includes(:product).select(&:purchasable?)
       end
 
       def offline_methods
-        billing_owner.billing_processor_settings.sold_by_platform.enabled.pluck(:processor)
+        billing_owner.billing_processor_settings.sold_by_platform.enabled.pluck(:processor).sort
       end
 
       def sale_attributes

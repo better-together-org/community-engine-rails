@@ -1,0 +1,48 @@
+{
+  "name": "billing_plan_change_card",
+  "device": "desktop",
+  "url": "/en/billing/subscriptions/337cee6d-a740-4bca-8f9a-1ea08df1fc6e",
+  "title": "Plan f30851 | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "billing_plan_change",
+  "flow": "billing_plan_change_card",
+  "source_spec": "./spec/support/automatic_test_configuration.rb",
+  "callouts": [
+    {
+      "selector": "#subscription-plan-change-next-only",
+      "title": "Next renewal",
+      "bullets": [
+        "A card subscription changes at its next renewal; nothing is charged today."
+      ],
+      "target": {
+        "x": 85.0,
+        "y": 605.0,
+        "width": 1270.0,
+        "height": 21.0,
+        "right": 1355.0,
+        "bottom": 626.0,
+        "center_x": 720.0,
+        "center_y": 615.5
+      },
+      "avoid": {
+        "x": 85.0,
+        "y": 605.0,
+        "width": 1270.0,
+        "height": 21.0,
+        "right": 1355.0,
+        "bottom": 626.0,
+        "center_x": 720.0,
+        "center_y": 615.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 646.0,
+        "width": 380,
+        "height": 158,
+        "score": 831.0
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "billing_product_show",
   "device": "mobile",
-  "url": "/en/billing/products/7065485c-22b2-4b39-bdc2-157fe82cda21",
+  "url": "/en/billing/products/f2576765-5a5e-4db9-88ea-ea9ee0d7dae9",
   "title": "Storage top-up | Products | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,65 +10,65 @@
   "source_spec": "./spec/docs_screenshots/better_together/billing_products_spec.rb",
   "callouts": [
     {
-      "selector": "#prices_billing_product_7065485c-22b2-4b39-bdc2-157fe82cda21",
+      "selector": "#prices_billing_product_f2576765-5a5e-4db9-88ea-ea9ee0d7dae9",
       "title": "Prices",
       "bullets": [
         "Prices: add one, or take one off sale"
       ],
       "target": {
         "x": 12.0,
-        "y": 548.0,
+        "y": 520.0,
         "width": 461.0,
-        "height": 160.0,
+        "height": 213.0,
         "right": 473.0,
-        "bottom": 708.0,
+        "bottom": 733.0,
         "center_x": 242.5,
-        "center_y": 628.0
+        "center_y": 626.5
       },
       "avoid": {
         "x": 12.0,
-        "y": 548.0,
+        "y": 520.0,
         "width": 461.0,
-        "height": 160.0,
+        "height": 213.0,
         "right": 473.0,
-        "bottom": 708.0,
+        "bottom": 733.0,
         "center_x": 242.5,
-        "center_y": 628.0
+        "center_y": 626.5
       },
       "placement": {
         "side": "below",
         "x": 107.5,
-        "y": 728.0,
+        "y": 753.0,
         "width": 270.0,
         "height": 132,
-        "score": 549.0
+        "score": 524.0
       }
     },
     {
-      "selector": "#grants_billing_product_7065485c-22b2-4b39-bdc2-157fe82cda21",
+      "selector": "#grants_billing_product_f2576765-5a5e-4db9-88ea-ea9ee0d7dae9",
       "title": "What a buyer gets",
       "bullets": [
         "What a buyer gets"
       ],
       "target": {
         "x": 12.0,
-        "y": 732.0,
+        "y": 757.0,
         "width": 461.0,
-        "height": 525.0,
+        "height": 500.0,
         "right": 473.0,
         "bottom": 1257.0,
         "center_x": 242.5,
-        "center_y": 994.5
+        "center_y": 1007.0
       },
       "avoid": {
         "x": 12.0,
-        "y": 732.0,
+        "y": 757.0,
         "width": 461.0,
-        "height": 525.0,
+        "height": 500.0,
         "right": 473.0,
         "bottom": 1257.0,
         "center_x": 242.5,
-        "center_y": 994.5
+        "center_y": 1007.0
       },
       "placement": {
         "side": "right",

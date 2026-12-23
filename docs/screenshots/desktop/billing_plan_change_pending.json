@@ -1,8 +1,8 @@
 {
   "name": "billing_plan_change_pending",
   "device": "desktop",
-  "url": "/en/billing/subscriptions/4aaaa000-5092-4a55-8cac-003ebddeb61f",
-  "title": "Plan acd627 | Test Host Community",
+  "url": "/en/billing/subscriptions/67e0f5ac-5d39-4032-bc74-ba407b933354",
+  "title": "Plan d62816 | Test Host Community",
   "locale": "en",
   "role": "user",
   "feature_set": "billing_plan_change",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 721.96875,
-        "y": 710.0,
+        "y": 742.0,
         "width": 131.328125,
         "height": 19.0,
         "right": 853.296875,
-        "bottom": 729.0,
+        "bottom": 761.0,
         "center_x": 787.6328125,
-        "center_y": 719.5
+        "center_y": 751.5
       },
       "avoid": {
         "x": 721.96875,
-        "y": 710.0,
+        "y": 742.0,
         "width": 131.328125,
         "height": 19.0,
         "right": 853.296875,
-        "bottom": 729.0,
+        "bottom": 761.0,
         "center_x": 787.6328125,
-        "center_y": 719.5
+        "center_y": 751.5
       },
       "placement": {
-        "side": "below",
+        "side": "above",
         "x": 597.63,
-        "y": 749.0,
+        "y": 538.0,
         "width": 380,
         "height": 184,
-        "score": 728.0
+        "score": 742.0
       }
     }
   ]

@@ -10,7 +10,7 @@ module BetterTogether
       # caller until payouts exist. (There is no stored-value capability: store credit is a ledger
       # inside Community Engine, not something a processor does.)
       CAPABILITIES = %i[checkout portal catalog_sync lookups merchant_accounts refunds transfers offline_settlement
-                        subscription_tax].freeze
+                        subscription_tax subscription_price_change].freeze
 
       # Methods an adapter must override for each capability it advertises and the
       # keywords each accepts. Money-moving calls always carry an idempotency_key.
@@ -36,6 +36,10 @@ module BetterTogether
         # Make a subscription the processor bills carry these TaxComponents from its next invoice, without prorating or
         # touching invoices already made. With `dry_run:` change nothing. Return true when it differs (or was changed).
         subscription_tax: { sync_subscription_taxes: %i[context subscription_reference taxes dry_run idempotency_key] },
+        # Bill a subscription the processor renews at another price from its next invoice, without charging or crediting now.
+        # `from_reference` names the line to move; already being at `to_reference` is success.
+        subscription_price_change: { change_subscription_price: %i[context subscription_reference from_reference to_reference
+                                                                   idempotency_key] },
         portal: { create_portal_session: %i[context owner return_url] },
         catalog_sync: { sync_catalog_item: %i[context item idempotency_key],
                         fetch_price: %i[context processor_price_id],
@@ -198,6 +202,7 @@ module BetterTogether
       def payment_action_url(**) = unsupported!(:checkout)
       def receipt_url(**) = unsupported!(:checkout)
       def sync_subscription_taxes(**) = unsupported!(:subscription_tax)
+      def change_subscription_price(**) = unsupported!(:subscription_price_change)
       def create_portal_session(**) = unsupported!(:portal)
       def merchant_onboarding_link(**) = unsupported!(:merchant_accounts)
       def sync_merchant_account(**) = unsupported!(:merchant_accounts)

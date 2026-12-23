@@ -32,4 +32,9 @@ RSpec.describe BetterTogether::Billing::FakeAdapter, '#processor_name' do # rubo
 
     it_behaves_like 'an adapter that processes events idempotently'
   end
+
+  it 'declares methods only for capabilities an adapter may advertise' do
+    adapter = BetterTogether::Billing::ProcessorAdapter
+    expect(adapter::CAPABILITY_METHODS.keys - adapter::CAPABILITIES).to eq([])
+  end
 end

@@ -53,6 +53,17 @@ RSpec.describe 'Billing catalog plan comparison', :accessibility, :js, :skip_hos
     expect(wide).to eq([])
   end
 
+  it 'does not let a wide table drag the whole page sideways', :aggregate_failures do
+    ['Community supporter', 'Sustaining member'].each do |name|
+      create(:better_together_billing_plan, listed: true, name:, **free_attrs)
+    end
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit "/#{locale}/billing/catalog"
+    page.find('#billing-catalog-compare', wait: 10)
+    # A hidden label escapes a scroll area that is not positioned.
+    expect(page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')).to be <= 1
+  end
+
   it 'starts that plan\'s checkout from its column' do
     click_link 'Subscribe Supporting member', id: dom_id(sub_plan, :compare_buy)
 

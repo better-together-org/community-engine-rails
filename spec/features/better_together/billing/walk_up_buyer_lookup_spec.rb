@@ -32,7 +32,7 @@ RSpec.describe 'Billing walk-up sale buyer lookup', :accessibility, :js, :skip_h
 
   it 'records a sale for someone who is not on the platform yet, from their name and email' do
     purchase_agreements_for(host_platform)
-    select 'Storage top-up (US$45.00)', from: 'billing-walk-up-plan'
+    select 'Storage top-up (US$45.00 once)', from: 'billing-walk-up-plan'
     fill_in 'billing-walk-up-buyer-name', with: 'Odalys Fortier'
     fill_in 'billing-walk-up-buyer-email', with: 'odalys@example.test'
     fill_in 'billing-walk-up-address-line1', with: '1 Water St'

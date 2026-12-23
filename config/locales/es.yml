@@ -2363,9 +2363,7 @@ es:
         everything: Todo lo posible
         heading: Solicitudes de reembolso
         new_intro: Cuéntele al vendedor por qué quiere que le devuelvan el dinero.
-          Él la revisa y le responde aquí. Solo se pueden pedir así los pagos que
-          gestiona el propio vendedor, como efectivo, cheque, transferencia o crédito
-          de la tienda.
+          Lo revisa y le responde aquí. No se devuelve nada si no lo aprueba.
         new_title: Pedir un reembolso del pedido %{number}
         none: No hay solicitudes de reembolso.
         order_link: Pedido
@@ -2563,6 +2561,8 @@ es:
         plan_change_invoiced: Se emitió una factura por %{amount}. Su plan cambia
           cuando se pague.
         plan_change_label: Nuevo plan
+        plan_change_next_only: El nuevo plan empieza con su próxima renovación. Hoy
+          no se cobra nada.
         plan_change_none: Ahora mismo no hay otro plan al que pueda pasar.
         plan_change_now_hint: Un plan más caro se factura por la diferencia y cambia
           cuando se paga. Un plan más barato cambia de inmediato y la diferencia vuelve
@@ -2580,10 +2580,15 @@ es:
           fixed_date_term: Una suscripción que termina en una fecha fija no puede
             cambiar de plan ahora. Cambie desde el próximo período, o cancele y compre
             de nuevo.
+          method_not_accepted: Ese plan no admite la forma en que usted paga.
+          next_period_only: Esta suscripción solo puede cambiar a partir del próximo
+            periodo.
           not_available: Ese plan no está disponible.
           not_running: Esta suscripción no puede cambiar de plan ahora.
           over_limit: Está usando más de lo que permite ese plan. Libere espacio primero
             y vuelva a intentarlo.
+          processor_error: El procesador de pagos no pudo hacer ese cambio. Inténtelo
+            de nuevo en unos minutos.
           same_plan: Ya tiene ese plan.
           same_price: Ya paga ese precio.
         plan_change_saved: Guardado. Su plan cambia cuando empiece el próximo periodo.
@@ -2694,7 +2699,8 @@ es:
         address_state_province_name: Provincia o estado
         agreements_label: El comprador ha leído y aceptado los acuerdos de compra
           conmigo, en persona
-        buyer_email_hint: Los avisos de pago de esta venta se envían aquí.
+        buyer_email_hint: Los avisos de pago de esta venta se envían aquí. Déjelo
+          vacío para usar el correo de la cuenta de la persona elegida.
         buyer_email_label: Correo del comprador
         buyer_hint: Elija a alguien que ya esté en esta plataforma, o deje esto vacío
           e indique un nombre abajo para añadirlo. Escriba al menos dos letras de

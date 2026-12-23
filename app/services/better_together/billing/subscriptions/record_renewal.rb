@@ -8,11 +8,14 @@ module BetterTogether
       # can refuse it. Safe to repeat: `reference` (the processor's invoice id) records one order.
       #
       #   RecordRenewal.call(term:, reference: 'in_1', amount_cents: 3449, taxes: [ChargedTax], charge_reference: 'ch_1')
+      #
+      # `price_references:` are the processor's price ids on the invoice: a plan change waiting for one of them takes effect first.
       class RecordRenewal
         def self.call(...) = new(...).call
 
         # `charge` takes what the processor knows of the charge: `charge_reference:` and the `pay_charge:` that records it.
-        def initialize(term:, reference:, amount_cents:, taxes: nil, **charge)
+        def initialize(term:, reference:, amount_cents:, taxes: nil, price_references: [], **charge) # rubocop:disable Metrics/ParameterLists
+          @price_references = Array(price_references)
           @term = term
           @reference = reference.to_s
           @amount_cents = amount_cents
@@ -21,6 +24,7 @@ module BetterTogether
         end
 
         def call
+          apply_waiting_change
           return if amount_cents.to_i.zero?
 
           payment = Order.transaction { recorded || record }
@@ -30,7 +34,11 @@ module BetterTogether
 
         private
 
-        attr_reader :term, :reference, :amount_cents, :taxes, :charge_reference, :pay_charge
+        attr_reader :term, :reference, :amount_cents, :taxes, :charge_reference, :pay_charge, :price_references
+
+        def apply_waiting_change
+          ChangePlan.apply(term) if price_references.include?(term.pending_price&.processor_price_id.presence)
+        end
 
         def platform = term.platform
         def processor = term.pay_subscription.customer.processor

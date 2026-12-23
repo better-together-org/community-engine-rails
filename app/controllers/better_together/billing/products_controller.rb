@@ -13,7 +13,8 @@ module BetterTogether
 
       def index
         authorize BetterTogether::Billing::Product
-        @products = policy_scope(platform_products).includes(:prices).order(:identifier).load
+        # Plans are products too, but have their own screen.
+        @products = policy_scope(platform_products).where.not(type: 'BetterTogether::Billing::Plan').includes(:prices).order(:identifier).load
       end
 
       def show
