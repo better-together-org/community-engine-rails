@@ -43,7 +43,7 @@ module BetterTogether
 
     def breadcrumb_ancestors_for(page)
       parent = breadcrumb_parent_page(page)
-      return breadcrumb_ancestors_for(parent) + [Crumb.new(title: parent.title, url: parent.url)] if parent
+      return breadcrumb_ancestors_for(parent) + [Crumb.new(title: parent.title, url: URI.parse(parent.url).path)] if parent
 
       # A menu heading named after the page would only repeat it.
       (navigation_breadcrumbs_for(page) || []).reject { |crumb| crumb.title == page.title }
