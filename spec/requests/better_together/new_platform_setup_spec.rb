@@ -138,6 +138,18 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       expect(response.location).to include(expected)
     end
 
+    it 'gives the platform community the privacy chosen for the platform' do
+      agreement = BetterTogether::ChecksRequiredAgreements.public_publishing_agreement
+      manager = BetterTogether::User.find_by(email: 'manager@example.test').person
+      create(:better_together_agreement_participant, agreement:, participant: manager, accepted_at: Time.current)
+
+      post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
+           params: { platform: valid_identity_params.merge(privacy: 'public') }
+
+      platform = BetterTogether::Platform.find(draft.id)
+      expect([platform.privacy, platform.primary_community.privacy]).to eq(%w[public public])
+    end
+
     it 'keeps identifiers unique when two platforms share a name' do
       create(:better_together_platform, name: valid_identity_params[:name],
                                         identifier: valid_identity_params[:name].parameterize)

@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module BetterTogether
-  # Gives a new-platform wizard draft its real name. The draft and its community are created with a
-  # "New Platform <hex>" placeholder, which would otherwise stay as their identifier and address slug.
-  class DraftPlatformNaming
+  # Carries the identity step's choices to the draft's placeholders: its community was created private and
+  # named "New Platform <hex>", and that name would otherwise stay as the identifier and address slug.
+  class DraftPlatformIdentity
     def self.call(platform)
       new(platform).call
     end
@@ -17,6 +17,7 @@ module BetterTogether
       return unless community
 
       rename_community(community)
+      match_privacy(community)
       adopt_identifier(community)
       adopt_identifier(@platform)
     end
@@ -25,6 +26,11 @@ module BetterTogether
 
     def rename_community(community)
       community.update!(name: @platform.name) if placeholder?(community.name)
+    end
+
+    # A platform's own community follows its privacy, as it does when both are first created.
+    def match_privacy(community)
+      community.update!(privacy: @platform.privacy) unless community.privacy == @platform.privacy
     end
 
     # Setting the identifier also sets the slug. A name with no usable characters keeps the placeholder.

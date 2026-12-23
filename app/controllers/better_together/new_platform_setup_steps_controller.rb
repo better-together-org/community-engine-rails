@@ -52,7 +52,7 @@ module BetterTogether
           @platform.assign_attributes(platform_identity_params)
 
           if @platform.save!
-            adopt_platform_name
+            adopt_platform_identity
             mark_current_step_as_completed
             wizard.reload
             determine_wizard_outcome
@@ -277,8 +277,8 @@ module BetterTogether
     end
 
     # The wizard stored its finishing address before the platform had its real name and slug.
-    def adopt_platform_name
-      ::BetterTogether::DraftPlatformNaming.call(@platform)
+    def adopt_platform_identity
+      ::BetterTogether::DraftPlatformIdentity.call(@platform)
       wizard.update!(success_path: platform_path(@platform, locale: I18n.locale))
     end
 
