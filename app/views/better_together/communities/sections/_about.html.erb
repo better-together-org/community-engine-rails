@@ -1,0 +1,14 @@
+<section id="about" class="row tab-pane fade show active" role="tabpanel" aria-labelledby="about-tab">
+  <div class="col-md-12">
+
+    <!-- Description Section -->
+    <div class="card-text text-muted" id="community-description">
+      <%= @resource.description.presence || t('better_together.communities.show.about.no_description') %>
+    </div>
+
+    <%= render 'better_together/communities/location_line', community: @resource %>
+    <%= render 'better_together/communities/about_extra', community: @resource %>
+
+    <%= share_buttons(shareable: @resource) if @resource.effective_privacy_public? %>
+  </div>
+</section>
