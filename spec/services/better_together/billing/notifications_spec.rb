@@ -32,6 +32,18 @@ RSpec.describe BetterTogether::Billing::Notifications do
     expect(inbox(steward).first.event.params[:audience]).to eq(:seller)
   end
 
+  # The delivery job reads the notification back by id, so a worker that picks it up before the commit discards it.
+  it 'queues the delivery job only once the notification is committed' do
+    ActiveRecord::Base.transaction do
+      described_class.deliver('order_paid', subject: order)
+      Noticed::Event.transaction { BetterTogether::Billing::Notifier.with(record: order, kind: 'order_paid', audience: :buyer).deliver_later([buyer]) }
+
+      expect(Noticed::EventJob).not_to have_been_enqueued
+    end
+
+    expect(Noticed::EventJob).to have_been_enqueued.at_least(:once)
+  end
+
   it 'does not tell anyone twice about the same thing, however often it is called' do
     2.times { deliver_now { described_class.deliver('order_paid', subject: order) } }
 
