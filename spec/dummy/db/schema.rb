@@ -927,7 +927,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_23_163447) do
     t.string "value", null: false
     t.index ["scheme", "value"], name: "by_geography_settlement_identifier_value", unique: true
     t.index ["settlement_id", "scheme"], name: "by_geography_settlement_identifier_scheme", unique: true
-    t.index ["settlement_id"], name: "idx_on_settlement_id_317ead54f7"
   end
 
   create_table "better_together_geography_settlement_statuses", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

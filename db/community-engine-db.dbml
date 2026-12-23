@@ -1119,7 +1119,6 @@ Table "better_together_geography_settlement_identifiers" {
   indexes {
     ("scheme", "value") [unique, name: "by_geography_settlement_identifier_value"]
     ("settlement_id", "scheme") [unique, name: "by_geography_settlement_identifier_scheme"]
-    "settlement_id" [name: "idx_on_settlement_id_317ead54f7"]
   }
 }
 

@@ -18,6 +18,29 @@ RSpec.describe BetterTogether::Geography::SettlementStatus do
     expect(settlement.tap { |record| record.statuses.load }.current_status).to eq(current)
   end
 
+  it 'has no current status once the only one has expired' do
+    status
+
+    expect(settlement.current_status).to be_nil
+  end
+
+  it 'includes both the first and last day of a status', :aggregate_failures do
+    record = status
+
+    expect(settlement.status_on(Date.new(1950, 1, 1))).to eq(record)
+    expect(settlement.status_on(Date.new(1999, 12, 31))).to eq(record)
+    expect(settlement.status_on(Date.new(2000, 1, 1))).to be_nil
+  end
+
+  it 'breaks a tie on the start date by the newest record, the same way when preloaded', :aggregate_failures do
+    newer = status(municipal_status: 'town', created_at: 1.day.ago)
+    status(municipal_status: 'village', created_at: 2.days.ago)
+    date = Date.new(1980, 6, 1)
+
+    expect(settlement.status_on(date)).to eq(newer)
+    expect(settlement.tap { |record| record.statuses.load }.status_on(date)).to eq(newer)
+  end
+
   it 'treats a status with no dates as always in force' do
     open_ended = status(valid_from: nil, valid_to: nil)
 

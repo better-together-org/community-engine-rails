@@ -2,6 +2,7 @@
 
 # Dated municipal status and external identifiers for settlements (a place keeps one record across incorporation,
 # amalgamation and renaming). Guarded: a host that created these tables itself keeps them and their rows.
+# For the same reason a rollback drops nothing.
 class CreateBetterTogetherGeographySettlementStatusesAndIdentifiers < ActiveRecord::Migration[7.2]
   def change
     create_settlement_statuses unless table_exists?(:better_together_geography_settlement_statuses)
@@ -28,7 +29,7 @@ class CreateBetterTogetherGeographySettlementStatusesAndIdentifiers < ActiveReco
 
   def create_settlement_identifiers
     create_bt_table :geography_settlement_identifiers do |t|
-      t.references :settlement, type: :uuid, null: false, index: true,
+      t.references :settlement, type: :uuid, null: false, index: false,
                                 foreign_key: { to_table: :better_together_geography_settlements }
       t.string :scheme, null: false, limit: 50
       t.string :value, null: false
