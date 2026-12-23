@@ -86,7 +86,7 @@ module BetterTogether
       private
 
       def normalize
-        self.processor = processor.to_s.presence
+        self.processor = processor.to_s.presence if new_record? # readonly once saved
         self.grant_on = nil if self[:grant_on].to_s.blank?
         normalize_lists
       end

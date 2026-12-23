@@ -78,15 +78,13 @@ RSpec.describe 'Subscription terms and periods' do # rubocop:disable RSpec/Descr
     end
 
     it 'keeps its dates and sequence once made' do
-      period.update!(sequence: 9, ends_at: period.ends_at + 1.year)
+      expect { period.update!(sequence: 9, ends_at: period.ends_at + 1.year) }.to raise_error(ActiveRecord::ReadonlyAttributeError)
 
       expect(period.reload).to have_attributes(sequence: 0, starts_at: term.anchor_at, ends_at: Time.utc(2027, 2, 28, 15))
     end
 
     it 'agrees with its terms on the platform' do
-      period.platform_id = create(:better_together_platform).id
-
-      expect(period).not_to be_valid
+      expect { period.platform_id = create(:better_together_platform).id }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
   end
 end

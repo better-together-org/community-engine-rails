@@ -18,8 +18,8 @@ RSpec.describe 'Store credit models' do # rubocop:disable RSpec/DescribeClass
     end
 
     it 'keeps the platform and the holder it began with' do
-      expect(account.update(platform: create(:better_together_platform))).to be(false)
-      expect { account.update!(holder: steward) }.not_to(change { account.reload.holder_id })
+      expect { account.update(platform: create(:better_together_platform)) }.to raise_error(ActiveRecord::ReadonlyAttributeError)
+      expect { account.update!(holder: steward) }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
 
     it 'cannot go below zero, in the model or the database' do
@@ -63,7 +63,7 @@ RSpec.describe 'Store credit models' do # rubocop:disable RSpec/DescribeClass
     end
 
     it 'keeps its amount and origin' do
-      lot.update!(amount_cents: 5000, origin: 'promotion', remaining_cents: 1000)
+      expect { lot.update!(amount_cents: 5000, origin: 'promotion', remaining_cents: 1000) }.to raise_error(ActiveRecord::ReadonlyAttributeError)
 
       expect(lot.reload).to have_attributes(amount_cents: 1000, origin: 'steward_grant')
     end
@@ -80,8 +80,7 @@ RSpec.describe 'Store credit models' do # rubocop:disable RSpec/DescribeClass
     end
 
     it 'must agree with its account on the platform' do
-      lot.platform_id = create(:better_together_platform).id
-      expect(lot).not_to be_valid
+      expect { lot.platform_id = create(:better_together_platform).id }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
   end
 

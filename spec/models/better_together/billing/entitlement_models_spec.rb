@@ -40,9 +40,8 @@ RSpec.describe 'Plan grants, entitlements and their grants' do # rubocop:disable
 
     it 'keeps the plan it began with and agrees with it on the platform' do
       grant = role_grant
-      grant.platform_id = create(:better_together_platform).id
 
-      expect(grant).not_to be_valid
+      expect { grant.platform_id = create(:better_together_platform).id }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
   end
 
@@ -74,16 +73,13 @@ RSpec.describe 'Plan grants, entitlements and their grants' do # rubocop:disable
     end
 
     it 'refuses a beneficiary type that is not allowed' do
-      entitlement.beneficiary_type = 'BetterTogether::Role'
-
-      expect(entitlement).not_to be_valid
+      expect { entitlement.beneficiary_type = 'BetterTogether::Role' }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
 
     it 'keeps its plan, beneficiary and source' do
       other = create(:better_together_billing_plan)
-      entitlement.update!(plan: other, status: 'lapsed')
-
-      expect(entitlement.reload).to have_attributes(plan: sub_plan, status: 'lapsed')
+      expect { entitlement.update!(plan: other, status: 'lapsed') }.to raise_error(ActiveRecord::ReadonlyAttributeError)
+      expect(entitlement.reload).to have_attributes(plan: sub_plan)
     end
 
     it 'is reached through its platform' do

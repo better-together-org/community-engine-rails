@@ -61,6 +61,12 @@ RSpec.describe BetterTogether::Billing::ProcessorSetting do
       expect(setting.reload.processor).to eq('cash')
     end
 
+    it 'can be saved again once stored' do
+      setting = new_setting.tap(&:save!)
+
+      expect { described_class.find(setting.id).update!(hold_hours: 24) }.not_to raise_error
+    end
+
     it 'backs the uniqueness with the database' do
       new_setting.save!
 

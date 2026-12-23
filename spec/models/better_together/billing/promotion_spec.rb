@@ -38,7 +38,7 @@ RSpec.describe BetterTogether::Billing::Promotion do
     end
 
     it 'keeps the digest and the amount it began with' do
-      promotion.update!(code_digest: 'x' * 64, amount_cents: 1, currency: 'CAD')
+      expect { promotion.update!(code_digest: 'x' * 64, amount_cents: 1, currency: 'CAD') }.to raise_error(ActiveRecord::ReadonlyAttributeError)
 
       expect(promotion.reload).to have_attributes(amount_cents: 1000, currency: 'USD')
       expect(promotion.code_digest).to eq(described_class.digest_for('ABCD-EFGH-JKMN-PQRS'))

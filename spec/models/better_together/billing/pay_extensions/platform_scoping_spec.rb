@@ -24,9 +24,10 @@ RSpec.describe BetterTogether::Billing::PayExtensions::PlatformScoping do
     it 'cannot be re-pointed at another platform, as Pay set_payment_processor would do for a shared owner' do
       customer = new_customer(platform: platform_a).tap(&:save!)
 
-      customer.platform = platform_b
-
-      expect { customer.save! }.to(raise_error do |error|
+      expect do
+        customer.platform = platform_b
+        customer.save!
+      end.to(raise_error do |error|
         expect(error).to be_a(ActiveRecord::RecordInvalid).or be_a(ActiveRecord::ReadonlyAttributeError)
       end)
       expect(customer.reload.platform).to eq(platform_a)

@@ -20,8 +20,7 @@ RSpec.describe BetterTogether::Billing::OfflinePayment do
     it 'takes the order\'s platform and cannot differ from it' do
       expect(offline.platform_id).to eq(order.platform_id)
 
-      offline.platform_id = create(:better_together_platform).id
-      expect(offline).not_to be_valid
+      expect { offline.platform_id = create(:better_together_platform).id }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
 
     it 'is tied to its order and payment by composite foreign keys, so the database refuses a different platform' do
@@ -72,9 +71,8 @@ RSpec.describe BetterTogether::Billing::OfflinePayment do
     end
 
     it 'only exists for a method outside a vendor' do
-      offline.processor = 'fake'
-
-      expect(offline).not_to be_valid
+      expect { offline.processor = 'fake' }.to raise_error(ActiveRecord::ReadonlyAttributeError)
+      expect(offline.dup.tap { |copy| copy.processor = 'fake' }).not_to be_valid
     end
 
     it 'never has a platform fee, since the platform never sees the money' do
@@ -99,7 +97,8 @@ RSpec.describe BetterTogether::Billing::OfflinePayment do
     end
 
     it 'cannot change what the buyer was told, or how it was paid, once opened' do
-      offline.update!(instructions_snapshot: { 'instructions' => 'elsewhere' }, processor: 'cheque', grant_on: 'received')
+      expect { offline.update!(instructions_snapshot: { 'instructions' => 'elsewhere' }, processor: 'cheque', grant_on: 'received') }
+        .to raise_error(ActiveRecord::ReadonlyAttributeError)
 
       expect(offline.reload.instructions).to eq('instructions' => 'Hand it to Alex at the hall')
       expect(offline).to have_attributes(processor: 'cash', grant_on: 'confirmed')
