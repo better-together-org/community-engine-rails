@@ -68,6 +68,12 @@ module BetterTogether
         { number: find('main').text[ORDER_NUMBER], path: URI.parse(current_url).path }
       end
 
+      # Waits for the claim to land, so that signing in as someone else does not race the request.
+      def claim_sent_payment
+        find("[id^='billing-offline-claim-btn']").click
+        expect(page).to have_css("[id^='billing-offline-claimed-note']", wait: 20)
+      end
+
       def open_sale(number)
         visit_billing('offline_payments')
         find('#billing-offline-queue tr', text: number).find("a[href*='/billing/sales/']").click

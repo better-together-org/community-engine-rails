@@ -12,7 +12,7 @@ RSpec.describe 'Billing e2e: purchases', :js, :no_auth, :skip_host_setup, retry:
       buyer = buyer_account
       sign_in_to_target(buyer)
       order = buy_plan(cash_plan, method)
-      click_button find("[id^='billing-offline-claim-btn']")[:id] if method == 'etransfer'
+      claim_sent_payment if method == 'etransfer'
 
       sign_in_to_target(steward_account)
       confirm_payment(order[:number], method)
