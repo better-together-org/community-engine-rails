@@ -9,6 +9,8 @@ module BetterTogether
       include OwnerScoped
       include BackTo
 
+      rescue_from(Subscriptions::ChangePlan::Refused) { |error| plan_change_refused(error.code) }
+
       before_action :set_term, except: :index
       after_action :verify_authorized
 
@@ -48,8 +50,6 @@ module BetterTogether
         authorize @term
         price = chosen_price
         params[:when] == 'now' ? change_now(price) : change_next(price)
-      rescue Subscriptions::ChangePlan::Refused => e
-        redirect_to show_path, alert: t("better_together.billing.subscriptions.plan_change_refused.#{e.code}")
       end
 
       def withdraw_plan_change
@@ -83,6 +83,7 @@ module BetterTogether
       private
 
       # The screen this one was opened from rides along, so the back button still goes there after an action.
+      def plan_change_refused(code) = redirect_to(show_path, alert: t("better_together.billing.subscriptions.plan_change_refused.#{code}"))
       def show_path = billing_subscription_path(@term, locale: I18n.locale, back_to: back_to_path(nil))
 
       # Moves now: a cheaper plan at once (with credit back), a more expensive one once the invoice for the difference is paid.

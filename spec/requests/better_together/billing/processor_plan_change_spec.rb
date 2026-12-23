@@ -53,6 +53,17 @@ RSpec.describe 'Billing plan change for a processor-renewed subscription' do # r
     expect(flash[:alert]).to be_present
   end
 
+  it 'keeps the waiting change and says so when the processor will not put the old price back', :aggregate_failures do
+    service.request(term:, price: bigger.current_price)
+    allow(card_adapter).to receive(:change_subscription_price).and_raise(StandardError)
+
+    delete change_path
+
+    expect(response).to redirect_to(better_together.billing_subscription_path(term, locale:))
+    expect(flash[:alert]).to be_present
+    expect(term.reload.pending_plan).to eq(bigger)
+  end
+
   it 'refuses a move now' do
     expect { service.now(term:, price: bigger.current_price) }.to raise_error(service::Refused) { |e| expect(e.code).to eq(:next_period_only) }
   end
