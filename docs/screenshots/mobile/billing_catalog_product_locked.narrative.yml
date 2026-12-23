@@ -1,0 +1,12 @@
+---
+title: An extra that needs something first
+audience:
+- end_user
+journey_step: As a member without the plan, I see why I cannot buy the extra.
+callouts:
+- :id: reason
+  :title: Reason
+  :description: Plain text where the Buy button would be.
+accessibility_notes: The reason is plain text in reading order after the price.
+slug: billing_catalog_product_locked
+device: mobile

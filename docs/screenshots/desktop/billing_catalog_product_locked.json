@@ -1,0 +1,48 @@
+{
+  "name": "billing_catalog_product_locked",
+  "device": "desktop",
+  "url": "/en/billing/catalog/products/c9902454-a896-4b4e-97c1-8f9345383b55",
+  "title": "Conference lunch | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "billing_purchase_requirements",
+  "flow": "billing_catalog_product_locked",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_locked_add_ons_spec.rb",
+  "callouts": [
+    {
+      "selector": ".billing-locked-reason",
+      "title": "What is needed first",
+      "bullets": [
+        "Shown instead of Buy to someone who cannot buy the extra yet."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 353.59375,
+        "width": 1296.0,
+        "height": 24.0,
+        "right": 1368.0,
+        "bottom": 377.59375,
+        "center_x": 720.0,
+        "center_y": 365.59375
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 353.59375,
+        "width": 1296.0,
+        "height": 24.0,
+        "right": 1368.0,
+        "bottom": 377.59375,
+        "center_x": 720.0,
+        "center_y": 365.59375
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 397.59,
+        "width": 380,
+        "height": 158,
+        "score": 1079.40625
+      }
+    }
+  ]
+}

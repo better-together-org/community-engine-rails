@@ -1,5 +1,10 @@
 <%# locals: (product:, price:) -%>
 <%# The way into checkout for one price. Sign-in is asked for there, not here. %>
-<%= link_to new_billing_checkout_path(price_id: price.id, locale: I18n.locale), id: dom_id(product, :buy), class: 'btn btn-primary' do %>
-  <%= t("better_together.billing.catalog.#{price.free? ? 'get_free' : 'buy'}") %><span class="visually-hidden"> <%= product.name %></span>
+<%# Someone signed in without what an extra needs is told why instead; checkout would refuse them. %>
+<% if current_user && (reason = policy(price).locked_reason) %>
+  <p id="<%= dom_id(product, :locked_reason) %>" class="billing-locked-reason text-body-secondary mb-0"><%= reason %></p>
+<% else %>
+  <%= link_to new_billing_checkout_path(price_id: price.id, locale: I18n.locale), id: dom_id(product, :buy), class: 'btn btn-primary' do %>
+    <%= t("better_together.billing.catalog.#{price.free? ? 'get_free' : 'buy'}") %><span class="visually-hidden"> <%= product.name %></span>
+  <% end %>
 <% end %>

@@ -28,10 +28,31 @@ RSpec.describe 'Extras bought on their own' do # rubocop:disable RSpec/DescribeC
     sign_in member
   end
 
-  it 'is refused to a buyer who holds no plan' do
+  def expect_refused_with_reason
+    expect(response).to redirect_to(better_together.billing_hub_path(locale:))
+    expect(flash[:alert]).to start_with('Needs ')
+  end
+
+  it 'is refused to a buyer who holds no plan, saying what is needed' do
     get new_path(extra.id)
 
-    expect(response).to have_http_status(:not_found)
+    expect_refused_with_reason
+  end
+
+  it 'shows that buyer the reason on the product page instead of a way to buy' do
+    extra.product.update!(listed: true)
+    get better_together.billing_catalog_product_path(extra.product, locale:)
+
+    expect(response.body).to include(ActionView::RecordIdentifier.dom_id(extra.product, :locked_reason))
+    expect(response.body).not_to include(%(id="#{ActionView::RecordIdentifier.dom_id(extra.product, :buy)}"))
+  end
+
+  it 'shows a holder the way to buy it' do
+    extra.product.update!(listed: true)
+    hold(plan)
+    get better_together.billing_catalog_product_path(extra.product, locale:)
+
+    expect(response.body).to include(%(id="#{ActionView::RecordIdentifier.dom_id(extra.product, :buy)}"))
   end
 
   it 'is open to a holder of any plan when it needs any plan' do
@@ -45,7 +66,7 @@ RSpec.describe 'Extras bought on their own' do # rubocop:disable RSpec/DescribeC
     needy = create_extra(needs: plan)
     hold(other_plan)
     get new_path(needy.id)
-    expect(response).to have_http_status(:not_found)
+    expect_refused_with_reason
 
     hold(plan)
     get new_path(needy.id)
@@ -56,7 +77,7 @@ RSpec.describe 'Extras bought on their own' do # rubocop:disable RSpec/DescribeC
     hold(plan).update!(status: 'revoked')
     get new_path(extra.id)
 
-    expect(response).to have_http_status(:not_found)
+    expect_refused_with_reason
   end
 
   it 'offers the extra with a plan it needs and not with another' do
