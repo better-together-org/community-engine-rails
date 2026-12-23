@@ -399,5 +399,11 @@ RSpec.describe BetterTogether::NavigationItemsHelper do
     it 'marks the current link and its dropdown, not the home link' do
       expect(current_links.call('/en/about/mission')).to eq(%w[About Mission])
     end
+
+    it 'sets aria-current on the exact page only, not on the section above it' do
+      allow(helper).to receive(:current_request_path).and_return('/en/about/mission')
+      html = helper.send(:cached_nav_with_current_links, 'nav-spec-aria') { menu.html_safe }
+      expect(Nokogiri::HTML5.fragment(html).css('[aria-current="page"]').map(&:text)).to eq(['Mission'])
+    end
   end
 end

@@ -13,36 +13,36 @@
       "selector": "#breadcrumbs-list",
       "title": "Breadcrumb trail",
       "bullets": [
-        "Home, navigation group, then the current page.",
+        "Home, the pages or menu group above, then this page.",
         "Current page is plain text with aria-current."
       ],
       "target": {
         "x": 24.0,
-        "y": 72.0,
+        "y": 116.0,
         "width": 452.0,
         "height": 24.0,
         "right": 476.0,
-        "bottom": 96.0,
+        "bottom": 140.0,
         "center_x": 250.0,
-        "center_y": 84.0
+        "center_y": 128.0
       },
       "avoid": {
         "x": 24.0,
-        "y": 72.0,
+        "y": 116.0,
         "width": 452.0,
         "height": 24.0,
         "right": 476.0,
-        "bottom": 96.0,
+        "bottom": 140.0,
         "center_x": 250.0,
-        "center_y": 84.0
+        "center_y": 128.0
       },
       "placement": {
         "side": "below",
         "x": 115.0,
-        "y": 116.0,
+        "y": 160.0,
         "width": 270.0,
         "height": 236,
-        "score": 1161.0
+        "score": 1117.0
       }
     }
   ]

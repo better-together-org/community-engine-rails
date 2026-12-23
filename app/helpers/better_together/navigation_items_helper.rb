@@ -397,6 +397,7 @@ module BetterTogether
       # Document order puts a dropdown toggle before its items, so clearing never undoes a mark.
       fragment.css('a.nav-link, a.dropdown-item').each do |link|
         link.remove_class('active')
+        link.remove_attribute('aria-current')
         mark_current_nav_link(link) if nav_link_matches_path?(link['href'])
       end
       fragment.to_html.html_safe # rubocop:disable Rails/OutputSafety
@@ -407,6 +408,7 @@ module BetterTogether
       return if nav_url_inactive?(link['href'])
 
       link.add_class('active')
+      link['aria-current'] = 'page' if normalize_nav_path(link['href']) == current_request_path(nil).to_s.split('?').first
       link.ancestors('li.dropdown').each { |menu| menu.at_css('> a.dropdown-toggle')&.add_class('active') }
     end
 

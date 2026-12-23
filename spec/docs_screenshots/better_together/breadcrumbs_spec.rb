@@ -16,7 +16,7 @@ RSpec.describe 'Documentation screenshots for page breadcrumbs',
   let(:callouts) do
     [
       { id: 'breadcrumb_trail', selector: '#breadcrumbs-list', title: 'Breadcrumb trail',
-        bullets: ['Home, navigation group, then the current page.', 'Current page is plain text with aria-current.'] }
+        bullets: ['Home, the pages or menu group above, then this page.', 'Current page is plain text with aria-current.'] }
     ]
   end
   let(:narrative) do
@@ -26,7 +26,7 @@ RSpec.describe 'Documentation screenshots for page breadcrumbs',
       journey_step: 'As a visitor on a nested page, I see where it sits in the site and can step back up.',
       callouts: [
         { id: 'breadcrumb_trail', title: 'Breadcrumb trail',
-          description: 'Built from the navigation hierarchy; also emitted as BreadcrumbList JSON-LD.' }
+          description: 'Follows the page slug, or the menu; also emitted as BreadcrumbList JSON-LD.' }
       ],
       accessibility_notes: 'nav with aria-label, ordered list, aria-current on the last item.'
     }
@@ -65,7 +65,34 @@ RSpec.describe 'Documentation screenshots for page breadcrumbs',
     expect(result[:desktop]).to end_with('docs/screenshots/desktop/page_breadcrumbs_nested.png')
   end
 
+  it 'captures a nested page with the current menu section marked' do
+    parent = docs_page('crumbs-docs-past', 'Past forays')
+    year = docs_page('crumbs-docs-year', 'Foray 2025')
+    year.update!(slug: 'crumbs-docs-past/2025')
+    area = BetterTogether::NavigationArea.find_by(identifier: 'platform-header') ||
+           create(:better_together_navigation_area, identifier: 'platform-header', visible: true)
+    create(:better_together_navigation_item, navigation_area: area, title: 'Past forays', linkable: parent, url: nil,
+                                             visible: true, privacy: 'public', protected: false, position: 1)
+
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'page_breadcrumbs_nested_slug', device: :both,
+                                      metadata: screenshot_metadata(flow: 'page_breadcrumbs', role: 'anonymous'),
+                                      callouts:, narrative:
+    ) do
+      visit better_together.render_page_path(path: year.reload.slug, locale: I18n.default_locale)
+
+      expect(page).to have_css('#breadcrumbs-list li', count: 3)
+    end
+  end
+
   private
+
+  def docs_page(slug, title)
+    create(:better_together_page, slug:, identifier: slug, title:, protected: false, privacy: 'public',
+                                  published_at: 1.day.ago).tap do |record|
+      record.page_blocks.create!(block: create(:content_markdown, markdown_source: '## Details'), position: 0)
+    end.reload
+  end
 
   def screenshot_metadata(flow:, role:)
     { locale: I18n.default_locale, role:, feature_set: 'page_breadcrumbs_review', flow:,
