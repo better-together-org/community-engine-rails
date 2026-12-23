@@ -1349,6 +1349,14 @@ es:
           select_prompt: "— Seleccionar un área de navegación —"
         people_block:
           empty: No hay personas para mostrar.
+          people_filter:
+            all: Todas
+            contributors: Solo colaboradores
+            label: Personas a mostrar
+          people_order:
+            label: Orden
+            name: Por nombre
+            newest: Más recientes primero
         posts_block:
           empty: No hay publicaciones para mostrar.
         resource_block:

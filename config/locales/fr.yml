@@ -1356,6 +1356,14 @@ fr:
           select_prompt: "— Sélectionner une zone de navigation —"
         people_block:
           empty: Aucune personne à afficher.
+          people_filter:
+            all: Tout le monde
+            contributors: Contributeurs seulement
+            label: Personnes à afficher
+          people_order:
+            label: Ordre
+            name: Par nom
+            newest: Plus récents d’abord
         posts_block:
           empty: Aucune publication à afficher.
         resource_block:

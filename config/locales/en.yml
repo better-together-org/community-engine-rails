@@ -1349,6 +1349,14 @@ en:
           select_prompt: "— Select a navigation area —"
         people_block:
           empty: No people to display.
+          people_filter:
+            all: Everyone
+            contributors: Contributors only
+            label: People to show
+          people_order:
+            label: Order
+            name: By name
+            newest: Newest first
         posts_block:
           empty: No posts to display.
         resource_block:

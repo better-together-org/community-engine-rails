@@ -1,0 +1,13 @@
+---
+title: Contributor listing
+audience:
+- community_member
+- platform_organizer
+journey_step: Find a contributor
+callouts:
+- :id: listing
+  :title: Contributor listing
+  :description: Only people credited on pages you can open, in name order.
+accessibility_notes: Each card links to the profile by the person's name.
+slug: people_block_contributors
+device: mobile
