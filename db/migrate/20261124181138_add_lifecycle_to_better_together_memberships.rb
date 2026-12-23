@@ -6,9 +6,9 @@
 #   - starts_at / ends_at: optional bounds. A membership counts as active only inside them.
 #   - ended_reason: free text for an ended or suspended row.
 #   - source: how the row came to be (direct, registration, invitation, request, trusted_domain, entitlement, backfill).
-#   - The unique key (joinable, member, role) now ignores ended rows, so a person can be given a role again
-#     after it ended and the ended row stays as history.
-#   - Existing active rows get starts_at = created_at.
+#   - The unique key (joinable, member, role, starts_at) ignores ended rows, so a role can be held again after
+#     it ended, or in successive terms. A host that already dates its terms this way keeps them as they are.
+#   - Existing active rows get starts_at = created_at, unless the host already had its own starts_at.
 class AddLifecycleToBetterTogetherMemberships < ActiveRecord::Migration[7.2]
   TABLES = {
     better_together_person_platform_memberships: 'unique_person_platform_membership_member_role',
@@ -17,10 +17,13 @@ class AddLifecycleToBetterTogetherMemberships < ActiveRecord::Migration[7.2]
 
   def up
     TABLES.each do |table, unique_name|
+      dated_by_host = column_exists?(table, :starts_at)
       add_lifecycle_columns(table)
       ends_at_index = "index_#{table}_on_ends_at"
       add_index table, :ends_at, name: ends_at_index unless index_name_exists?(table, ends_at_index)
       replace_unique_index(table, unique_name)
+      next if dated_by_host
+
       execute "UPDATE #{table} SET starts_at = created_at WHERE status = 'active' AND starts_at IS NULL"
     end
 
@@ -33,7 +36,8 @@ class AddLifecycleToBetterTogetherMemberships < ActiveRecord::Migration[7.2]
     TABLES.each do |table, unique_name|
       # Ended rows would break the full unique key, so they go before it is restored.
       execute "DELETE FROM #{table} WHERE status = 'ended'"
-      remove_index table, name: unique_name if index_name_exists?(table, unique_name)
+      guard_successive_terms(table)
+      remove_unique_indexes(table, unique_name)
       add_index table, %i[joinable_id member_id role_id], unique: true, name: unique_name
       remove_index table, name: "index_#{table}_on_ends_at" if index_name_exists?(table, "index_#{table}_on_ends_at")
       %i[source ended_reason ends_at starts_at].each do |column|
@@ -52,8 +56,24 @@ class AddLifecycleToBetterTogetherMemberships < ActiveRecord::Migration[7.2]
   end
 
   def replace_unique_index(table, unique_name)
-    remove_index table, name: unique_name if index_name_exists?(table, unique_name)
-    add_index table, %i[joinable_id member_id role_id], unique: true, where: "status <> 'ended'", name: unique_name
+    remove_unique_indexes(table, unique_name)
+    add_index table, %i[joinable_id member_id role_id starts_at],
+              unique: true, nulls_not_distinct: true, where: "status <> 'ended'", name: "#{unique_name}_start"
+  end
+
+  def remove_unique_indexes(table, unique_name)
+    [unique_name, "#{unique_name}_start"].each do |name|
+      remove_index table, name: name if index_name_exists?(table, name)
+    end
+  end
+
+  def guard_successive_terms(table)
+    repeated = select_value(<<~SQL.squish).to_i
+      SELECT COUNT(*) FROM (SELECT 1 FROM #{table} GROUP BY joinable_id, member_id, role_id HAVING COUNT(*) > 1) d
+    SQL
+    return if repeated.zero?
+
+    raise ActiveRecord::IrreversibleMigration, "#{table}: #{repeated} roles are held in more than one term"
   end
 
   def create_membership_events

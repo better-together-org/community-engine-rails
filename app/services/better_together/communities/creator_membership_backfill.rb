@@ -36,19 +36,39 @@ module BetterTogether
 
       def process(community)
         creator = community.creator
-        role = Role.find_default('community_organizer', platform: community.platform)
+        role = organizer_role(community.platform)
         status = role ? 'would_grant' : 'skipped_no_organizer_role'
         status = grant(community, creator, role) if @apply && role
         Entry.new(community_id: community.id, community_name: community.name, creator_id: creator&.id,
                   creator_name: creator&.name, platform_manager: platform_manager?(creator, community), status:)
       end
 
+      # Installs seeded before the Organizer role existed get it from the RBAC packet before the grant.
+      def organizer_role(platform)
+        role = Role.find_default('community_organizer', platform: platform)
+        return role if role || !@apply || platform.nil?
+
+        AccessControlBuilder.build(platform: platform)
+        Role.find_default('community_organizer', platform: platform)
+      end
+
       def grant(community, creator, role)
-        membership = community.person_community_memberships.find_or_initialize_by(member: creator, role:)
+        membership = current_or_new_membership(community, creator, role)
         membership.status = 'active'
         membership.skip_notifications = true
         membership.save!
         'granted'
+      end
+
+      # A finished term stays as it is; the grant goes on the unfinished row, or a new one.
+      def current_or_new_membership(community, creator, role)
+        terms = community.person_community_memberships.where(member: creator, role:)
+        unfinished = terms.where(PersonCommunityMembership.not_ended_by(Time.current)).first
+        return unfinished if unfinished
+
+        membership = community.person_community_memberships.new(member: creator, role:)
+        membership.starts_at = Time.current if terms.exists?
+        membership
       end
 
       def platform_manager?(creator, community)
