@@ -1699,7 +1699,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_25_005637) do
     t.string "ended_reason"
     t.string "source", default: "direct", null: false
     t.index ["ends_at"], name: "index_better_together_person_community_memberships_on_ends_at"
-    t.index ["joinable_id", "member_id", "role_id"], name: "unique_person_community_membership_member_role", unique: true, where: "((status)::text <> 'ended'::text)"
+    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_community_membership_member_role_start", unique: true, nulls_not_distinct: true, where: "((status)::text <> 'ended'::text)"
     t.index ["joinable_id"], name: "person_community_membership_by_joinable"
     t.index ["member_id"], name: "person_community_membership_by_member"
     t.index ["platform_id"], name: "idx_on_platform_id_5fd57e5d06"
@@ -1838,7 +1838,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_25_005637) do
     t.string "ended_reason"
     t.string "source", default: "direct", null: false
     t.index ["ends_at"], name: "index_better_together_person_platform_memberships_on_ends_at"
-    t.index ["joinable_id", "member_id", "role_id"], name: "unique_person_platform_membership_member_role", unique: true, where: "((status)::text <> 'ended'::text)"
+    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_platform_membership_member_role_start", unique: true, nulls_not_distinct: true, where: "((status)::text <> 'ended'::text)"
     t.index ["joinable_id"], name: "person_platform_membership_by_joinable"
     t.index ["member_id"], name: "person_platform_membership_by_member"
     t.index ["role_id"], name: "person_platform_membership_by_role"
