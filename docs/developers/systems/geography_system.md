@@ -626,6 +626,14 @@ nothing) for a record, `metadata['boundary_source']['status']` is set to `no_pol
 Boundaries are what `HierarchyResolutionJob` uses (`ST_Covers`) to place geocoded addresses and buildings at
 settlement, region, state and country level.
 
+A map that draws an imported boundary must credit it (OpenStreetMap data is licensed ODbL). `BoundaryCredit` builds
+that line from the recorded source, and returns nil when the source is unknown:
+
+```erb
+<%= render 'better_together/shared/map', map: map, boundary: geojson,
+           boundary_attribution: BetterTogether::Geography::BoundaryCredit.for_space(settlement.space)&.to_h %>
+```
+
 ### Debugging Tools
 
 ```ruby
