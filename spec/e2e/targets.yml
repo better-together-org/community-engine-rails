@@ -1,0 +1,10 @@
+# Live apps the browser suite in spec/e2e may drive, by host. Only test or staging apps that hold no production
+# data and take no real payments belong here; adding one is a reviewed change. Sign-in accounts are never listed
+# here: they come from the file named by E2E_ACCOUNTS_FILE.
+test.communityengine.app:
+  email_domains: [bettertogethersolutions.com]
+  catalog:
+    cash_plan: MVP1 cash plan
+    free_plan: MVP1 free plan
+    other_plan: MVP1 Stripe plus
+    extra: CE live test extra
