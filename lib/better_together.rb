@@ -62,6 +62,14 @@ module BetterTogether # rubocop:disable Metrics/ModuleLength
   ].freeze
   mattr_accessor :head_tag_providers
   mattr_accessor :third_party_tracking_exclusions
+  # Vocabularies for settlement statuses and external identifiers. Hosts append their own, for example
+  # BetterTogether.settlement_municipal_statuses += %w[local_service_district]
+  mattr_accessor :settlement_municipal_statuses
+  self.settlement_municipal_statuses = %w[city town village municipality unincorporated]
+  mattr_accessor :settlement_incorporated_statuses
+  self.settlement_incorporated_statuses = %w[city town village municipality]
+  mattr_accessor :settlement_identifier_schemes
+  self.settlement_identifier_schemes = %w[wikidata osm_relation]
   # Settlement weather. Hosts may turn it off; when on, it still needs an enabled source with
   # an enabled location before any weather job is queued or any weather surface renders.
   # Default on; operators turn it off with BETTER_TOGETHER_WEATHER_ENABLED=false.
