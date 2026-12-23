@@ -1354,6 +1354,14 @@ uk:
           start_page: Відкрити на сторінці (необов'язково)
         people_block:
           empty: Немає людей для відображення.
+          people_filter:
+            all: Усіх
+            contributors: Лише учасників
+            label: Кого показувати
+          people_order:
+            label: Порядок
+            name: За іменем
+            newest: Спочатку нові
         posts_block:
           empty: Немає публікацій для відображення.
         resource_block:

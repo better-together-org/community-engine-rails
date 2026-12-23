@@ -36,6 +36,18 @@ module BetterTogether
       end
 
       describe 'validations' do
+        it 'allows a full contributor index' do
+          block.item_limit = 500
+          block.valid?
+          expect(block.errors[:item_limit]).to be_empty
+        end
+
+        it 'rejects an unknown filter or order' do
+          block.assign_attributes(people_filter: 'nobody', people_order: 'random')
+          block.valid?
+          expect(block.errors.attribute_names).to include(:people_filter, :people_order)
+        end
+
         it 'validates display_style inclusion' do
           block.display_style = 'invalid'
           block.valid?
