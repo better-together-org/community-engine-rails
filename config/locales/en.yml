@@ -2168,6 +2168,8 @@ en:
           heading: Section feedback
           label: Section feedback
     geography:
+      boundary_credit:
+        openstreetmap: 'Boundary: OpenStreetMap'
       locatable_location:
         errors:
           no_location_source: Must specify either a name or location
