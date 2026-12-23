@@ -2051,7 +2051,7 @@ Table "better_together_person_community_memberships" {
 
   indexes {
     "ends_at" [name: "index_better_together_person_community_memberships_on_ends_at"]
-    ("joinable_id", "member_id", "role_id") [unique, name: "unique_person_community_membership_member_role"]
+    ("joinable_id", "member_id", "role_id", "starts_at") [unique, name: "unique_person_community_membership_member_role_start"]
     "joinable_id" [name: "person_community_membership_by_joinable"]
     "member_id" [name: "person_community_membership_by_member"]
     "platform_id" [name: "idx_on_platform_id_5fd57e5d06"]
@@ -2218,7 +2218,7 @@ Table "better_together_person_platform_memberships" {
 
   indexes {
     "ends_at" [name: "index_better_together_person_platform_memberships_on_ends_at"]
-    ("joinable_id", "member_id", "role_id") [unique, name: "unique_person_platform_membership_member_role"]
+    ("joinable_id", "member_id", "role_id", "starts_at") [unique, name: "unique_person_platform_membership_member_role_start"]
     "joinable_id" [name: "person_platform_membership_by_joinable"]
     "member_id" [name: "person_platform_membership_by_member"]
     "role_id" [name: "person_platform_membership_by_role"]

@@ -71,9 +71,14 @@ module BetterTogether
 
         def schedule_geocoding
           return unless should_geocode?
+          return if copied_place_coordinates?
 
           BetterTogether::Geography::GeocodingJob.perform_later(self)
         end
+
+        # The record this one is located at, when that is a separate record that may already be geocoded.
+        # Includers override this so its coordinates are copied instead of looked up again.
+        def geocoded_place = nil
 
         def should_geocode?
           return false if geocoding_string.blank?
@@ -106,6 +111,35 @@ module BetterTogether
             elevation: elevation,
             label: to_s
           }
+        end
+
+        private
+
+        def copied_place_coordinates?
+          coordinates = stored_coordinates(geocoded_place)
+          return false unless coordinates
+
+          copy_coordinates(*coordinates)
+          true
+        end
+
+        # Read through the association so that asking never builds an empty space, which autosave would persist.
+        def stored_coordinates(place)
+          return unless place.respond_to?(:geospatial_space)
+
+          spot = place.association(:space).reader
+          pair = [spot&.latitude, spot&.longitude]
+          pair if pair.all?(&:present?)
+        end
+
+        def copy_coordinates(latitude, longitude)
+          join = geospatial_space
+          return if [join.space.latitude, join.space.longitude] == [latitude, longitude]
+
+          join.space.assign_attributes(latitude:, longitude:)
+          join.space.save!
+          join.save!
+          association(:space).reset
         end
       end
     end
