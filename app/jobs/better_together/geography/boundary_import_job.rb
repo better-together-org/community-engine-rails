@@ -173,7 +173,8 @@ module BetterTogether
       # clears it. Returns nil, the "nothing saved" outcome.
       def remember_missing(record, reason)
         space = record.space
-        return unless space&.persisted?
+        # A kept boundary keeps its recorded source, which its map credit is built from.
+        return unless space&.persisted? && space.boundary.blank?
 
         space.update!(metadata: space.metadata.merge(
           'boundary_source' => { 'provider' => 'nominatim', 'status' => 'no_polygon', 'reason' => reason.to_s,
