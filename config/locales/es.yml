@@ -3102,6 +3102,45 @@ es:
       ends_at_before_starts_at: debe ser después de la hora de inicio
       host_single: solo se puede establecer para un registro
       protected_destroy: Este registro está protegido y no se puede eliminar.
+    monitoring_rules:
+      add: Añadir regla
+      attributes:
+        actions: Acciones
+        active: Activa
+        kind: Tipo
+        severity: Gravedad
+        value: Vigilar
+      back: Casos de seguridad
+      created: Regla añadida.
+      delete: Eliminar
+      delete_named: Eliminar la regla de %{value}
+      destroyed: Regla eliminada.
+      edit: Editar
+      edit_named: Editar la regla de %{value}
+      edit_title: Editar regla de supervisión
+      explanation: Palabras, frases y dominios de enlaces que la plataforma vigila
+        en lo que escriben sus miembros. Una coincidencia abre un caso de seguridad.
+        No se envía nada fuera de esta plataforma. Sin reglas activas no se comprueba
+        nada.
+      kinds:
+        link_domain: Dominio de enlace
+        phrase: Frase
+        term: Palabra
+      matched: 'La comprobación automática encontró: %{matches}'
+      matches:
+        link_domain: un enlace a %{value}
+        many_links: muchos enlaces
+        phrase: la frase «%{value}»
+        posting_rate: un ritmo de publicación muy alto
+        repetition: texto repetido
+        term: la palabra «%{value}»
+      none: Todavía no hay reglas, así que no se comprueba nada.
+      save: Guardar regla
+      severities:
+        high: Alta
+        low: Baja
+      title: Reglas de supervisión
+      updated: Regla guardada.
     navigation_areas:
       edit:
         title: Editar área de navegación
@@ -4868,6 +4907,7 @@ es:
         add_agreement: Crear acuerdo
         add_note: Agregar nota
         agreements: Acuerdos restaurativos
+        automated_reporter: Comprobación automática
         back: Volver a la cola
         completed_at: Completado el
         evidence: Versiones anteriores

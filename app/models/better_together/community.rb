@@ -23,6 +23,9 @@ module BetterTogether
     include Metrics::Viewable
     include Quotas::Owner
     include Reportable
+    include Monitorable
+
+    monitors :name, :description
     include Searchable
     include Shortlinkable
     include SitemapRefreshable

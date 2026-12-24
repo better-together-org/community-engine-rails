@@ -1,0 +1,17 @@
+erDiagram
+  PLATFORM ||--o{ MONITORING_RULE : watches
+  PLATFORM ||--o{ REPORT : holds
+  REPORT }o--o| PERSON : "reporter (empty when automated)"
+  REPORT ||--|| SAFETY_CASE : opens
+  REPORT }o--|| MONITORABLE : about
+  MONITORING_RULE {
+    string kind
+    string value
+    string category
+    string severity
+    boolean active
+  }
+  REPORT {
+    string source
+    string monitoring_digest
+  }

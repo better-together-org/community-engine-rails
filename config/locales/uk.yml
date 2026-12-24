@@ -3113,6 +3113,44 @@ uk:
       ends_at_before_starts_at: must be after the start time
       host_single: can only be set for a single record
       protected_destroy: This record is protected and cannot be deleted.
+    monitoring_rules:
+      add: Додати правило
+      attributes:
+        actions: Дії
+        active: Активне
+        kind: Тип
+        severity: Серйозність
+        value: Стежити за
+      back: Справи з безпеки
+      created: Правило додано.
+      delete: Видалити
+      delete_named: Видалити правило для %{value}
+      destroyed: Правило видалено.
+      edit: Редагувати
+      edit_named: Редагувати правило для %{value}
+      edit_title: Редагування правила моніторингу
+      explanation: Слова, фрази та домени посилань, за якими платформа стежить у тому,
+        що пишуть учасники. Збіг відкриває справу з безпеки. Нічого не надсилається
+        за межі платформи. Без активних правил нічого не перевіряється.
+      kinds:
+        link_domain: Домен посилання
+        phrase: Фраза
+        term: Слово
+      matched: 'Автоматична перевірка знайшла: %{matches}'
+      matches:
+        link_domain: посилання на %{value}
+        many_links: багато посилань
+        phrase: фразу «%{value}»
+        posting_rate: дуже високу частоту дописів
+        repetition: повторюваний текст
+        term: слово «%{value}»
+      none: Правил ще немає, тому нічого не перевіряється.
+      save: Зберегти правило
+      severities:
+        high: Висока
+        low: Низька
+      title: Правила моніторингу
+      updated: Правило збережено.
     navigation_areas:
       edit:
         title: Edit Navigation Area
@@ -4856,6 +4894,7 @@ uk:
         add_agreement: Створити угоду
         add_note: Додати нотатку
         agreements: Відновні угоди
+        automated_reporter: Автоматична перевірка
         back: Назад до черги
         completed_at: Завершено
         evidence: Попередні версії

@@ -1,0 +1,54 @@
+# Access contract: content monitoring (watch list and automated reports).
+# See communities.yml for how rows are matched.
+# An automated report has no reporter: only safety reviewers see it (spec/policies/better_together/monitoring_report_policy_spec.rb).
+# Checking runs inside the application; nothing is sent anywhere.
+subsystem: content_monitoring
+title: Content monitoring
+summary: The words and link domains a platform watches for, and who may see and change that list.
+
+policy_pattern: monitoring_rule
+deferred_policies: {}
+
+controllers:
+  - better_together/safety/monitoring_rules
+  - better_together/api/v1/monitoring_rules
+
+decisions: {}
+
+resources:
+  monitoring_rule:
+    model: BetterTogether::MonitoringRule
+    policy: BetterTogether::MonitoringRulePolicy
+    classification: platform_shared
+    title: Monitoring rule
+    states: [public]
+    permissions: [manage_platform_safety]
+    controllers: [better_together/safety/monitoring_rules, better_together/api/v1/monitoring_rules]
+    rules:
+      - {id: safety_reviewer, question: "Does the actor review safety on this platform?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers read the list."}
+          - {outcome: deny, rule: default_deny, reason: "Members are not told what is watched."}
+      show:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers read a rule."}
+          - {outcome: deny, rule: default_deny, reason: "Members are not told what is watched."}
+      create:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers add rules."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else adds rules."}
+      update:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers change rules."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else changes rules."}
+      destroy:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers remove rules."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else removes rules."}
+      scope:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Lists hold this platform's rules."}
+          - {outcome: deny, rule: default_deny, reason: "Members list nothing."}

@@ -44,6 +44,9 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
   jsonapi_resources :post_read_states, only: %i[index show]
   post 'post_read_states', to: 'post_read_states#create'
 
+  # Monitoring watch list (safety reviewers)
+  jsonapi_resources :monitoring_rules, only: %i[index show create update destroy]
+
   # Conversations
   jsonapi_resources :conversations, only: %i[index show create update]
 

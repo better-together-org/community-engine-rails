@@ -1,0 +1,53 @@
+<% content_for :page_title, t('better_together.monitoring_rules.title') %>
+
+<div class="container my-4" id="monitoring-rules">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0"><%= t('better_together.monitoring_rules.title') %></h1>
+    <%= link_to t('better_together.monitoring_rules.back'), safety_cases_path(locale: I18n.locale), class: 'btn btn-outline-secondary' %>
+  </div>
+  <p><%= t('better_together.monitoring_rules.explanation') %></p>
+
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="h5"><%= t('better_together.monitoring_rules.add') %></h2>
+      <%= render 'form', rule: @rule %>
+    </div>
+  </div>
+
+  <% if @rules.empty? %>
+    <p class="text-body-secondary" id="monitoring-rules-empty"><%= t('better_together.monitoring_rules.none') %></p>
+  <% else %>
+    <div class="table-responsive" tabindex="0" role="region" aria-label="<%= t('better_together.monitoring_rules.title') %>">
+      <table class="table align-middle" id="monitoring-rules-table">
+        <thead>
+          <tr>
+            <% %w[value kind category severity active actions].each do |column| %>
+              <th scope="col"><%= column == 'category' ? t('better_together.reports.attributes.category') : t("better_together.monitoring_rules.attributes.#{column}") %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% @rules.each do |rule| %>
+            <tr id="<%= dom_id(rule) %>">
+              <th scope="row" class="fw-normal text-break"><%= rule.value %></th>
+              <td><%= t("better_together.monitoring_rules.kinds.#{rule.kind}") %></td>
+              <td><%= safety_enum_label('report_categories', rule.category) %></td>
+              <td><%= t("better_together.monitoring_rules.severities.#{rule.severity}") %></td>
+              <td><%= t(rule.active ? 'globals.yes' : 'globals.no') %></td>
+              <td>
+                <div class="d-flex gap-2 monitoring-rule-actions">
+                  <%= link_to t('better_together.monitoring_rules.edit'), edit_safety_monitoring_rule_path(rule, locale: I18n.locale),
+                              class: 'btn btn-sm btn-outline-primary', aria: { label: t('better_together.monitoring_rules.edit_named', value: rule.value) } %>
+                  <%= button_to t('better_together.monitoring_rules.delete'), safety_monitoring_rule_path(rule, locale: I18n.locale),
+                                method: :delete, class: 'btn btn-sm btn-outline-danger',
+                                aria: { label: t('better_together.monitoring_rules.delete_named', value: rule.value) },
+                                form: { data: { turbo_confirm: t('globals.confirm_delete') } } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

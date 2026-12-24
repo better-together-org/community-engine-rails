@@ -8,6 +8,7 @@ module BetterTogether
     class Block < PlatformRecord
       include ::BetterTogether::Content::BlockAttributes
       include ::BetterTogether::Reportable
+      include ::BetterTogether::MonitorsTranslations
 
       has_many :page_blocks, foreign_key: :block_id, dependent: :destroy
       has_many :pages, through: :page_blocks

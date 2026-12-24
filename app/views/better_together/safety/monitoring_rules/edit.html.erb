@@ -1,0 +1,7 @@
+<% content_for :page_title, t('better_together.monitoring_rules.edit_title') %>
+
+<div class="container my-4" id="monitoring-rule-edit">
+  <h1 class="h3"><%= t('better_together.monitoring_rules.edit_title') %></h1>
+  <%= render 'form', rule: @rule %>
+  <%= link_to t('globals.cancel'), safety_monitoring_rules_path(locale: I18n.locale), class: 'btn btn-link px-0 mt-2' %>
+</div>

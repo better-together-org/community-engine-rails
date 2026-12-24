@@ -10,7 +10,7 @@ module AccessContractProbe
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
        JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, PlatformBroadcastProbe, CommunityBroadcastProbe,
        CategoryProbe, FollowProbe,
-       PostReadStateProbe]
+       PostReadStateProbe, MonitoringRuleProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -580,6 +580,29 @@ module AccessContractProbe
     end
 
     # The owner's replies on published posts at each privacy level. The state is the post's privacy.
+    class MonitoringRuleProbe < Base
+      KEY = 'monitoring_rule'
+      POLICY = 'BetterTogether::MonitoringRulePolicy'
+      MODEL = 'BetterTogether::MonitoringRule'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, _state)
+        target == :new ? BetterTogether::MonitoringRule.new(platform: world.host) : @rule
+      end
+
+      def owner_for(_state) = nil
+
+      private
+
+      def build_fixtures
+        @rule = create(:better_together_monitoring_rule, platform: world.host)
+        Current.platform = world.host
+      end
+    end
+
     class PostReadStateProbe < PublishingProbe
       KEY = 'post_read_state'
       POLICY = 'BetterTogether::PostReadStatePolicy'

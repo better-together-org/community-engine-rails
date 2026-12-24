@@ -4,6 +4,9 @@ module BetterTogether
   # A message a platform or community sends to its members, delivered once through NoticeNotifier.
   class Broadcast < PlatformRecord
     include Reportable
+    include Monitorable
+
+    monitors :subject, :body
     include Translatable
 
     PLATFORM_KINDS = %w[outage security platform_update].freeze

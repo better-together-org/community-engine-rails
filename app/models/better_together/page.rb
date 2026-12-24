@@ -24,6 +24,9 @@ module BetterTogether
     include Privacy
     include Publishable
     include Reportable
+    include Monitorable
+
+    monitors :title, :content, :meta_description, :keywords
     include Searchable
     include Seedable
     include Shortlinkable

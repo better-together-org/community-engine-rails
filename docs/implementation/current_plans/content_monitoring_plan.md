@@ -74,6 +74,15 @@ and `uk`. Every new record is platform scoped, with two-platform specs.
 | S3 | Provider adapter, signed webhook and callback, retries | AC-S7, S8, S11 |
 | S4 | Third-party consent, privacy notice, backfill task | AC-S9, S10, S12 |
 
+## Built in S1
+
+- Nothing is checked on a platform until it has an active rule; adding one also turns on the spam signals.
+- An automated report holds which rule matched, never the words. Reviewers read them from the record (S2 adds
+  the logged reveal).
+- One automated report per record. It is reopened only when the words change and still match.
+- Diagrams: [local pass](../../diagrams/source/content_monitoring_local_pass.mmd),
+  [models](../../diagrams/source/content_monitoring_models.mmd).
+
 ## Reuse
 
 `ContentSecurity::RuleEngine`, `Report` and `Safety::Case`, `SafetyReportNotificationService`,

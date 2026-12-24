@@ -114,6 +114,10 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Metrics::PlatformContext
     }
+    class BetterTogether__Api__V1__MonitoringRulesController["Api::V1::MonitoringRulesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization
+    }
     class BetterTogether__Api__V1__NavigationAreasController["Api::V1::NavigationAreasController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
@@ -441,6 +445,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__Safety__MonitoringRulesController["Safety::MonitoringRulesController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__SeedCatalogController["SeedCatalogController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -501,7 +509,7 @@ classDiagram
       <<Model>>
       table: better_together_broadcasts
       translates: body, subject
-      concerns: BetterTogetherId, PlatformScoped, Reportable, Seedable +1
+      concerns: BetterTogetherId, Monitorable, PlatformScoped, Reportable +2
       weak refs: owner: seeds, owner: reports_received, owner: string_translations, owner: text_translations +1
     }
     class BetterTogether__CommentAddedNotifier["CommentAddedNotifier\n(shared table family)"] {
@@ -650,6 +658,12 @@ classDiagram
     class BetterTogether__MessageRequest["MessageRequest"] {
       <<Model>>
       table: better_together_message_requests
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__MonitoringRule["MonitoringRule"] {
+      <<Model>>
+      table: better_together_monitoring_rules
       concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: owner: seeds
     }
@@ -850,6 +864,7 @@ classDiagram
   BetterTogether__Api__V1__MembershipRequestsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__MessagesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__MetricsSummaryController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__MonitoringRulesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__NavigationAreasController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__NavigationItemsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__NotificationsController --|> BetterTogether__Api__ApplicationController
@@ -936,6 +951,7 @@ classDiagram
   BetterTogether__RobotsTxtController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__ActionsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__AgreementsController --|> BetterTogether__ApplicationController
+  BetterTogether__Safety__MonitoringRulesController --|> BetterTogether__ApplicationController
   BetterTogether__SeedCatalogController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinksController ..> BetterTogether__ShortLink : manages
@@ -1006,6 +1022,7 @@ classDiagram
   BetterTogether__MessageRequest --> BetterTogether__Person : sender
   BetterTogether__MessageRequest --> BetterTogether__Person : recipient
   BetterTogether__MessageRequest --> BetterTogether__Platform : platform
+  BetterTogether__MonitoringRule --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Person : grantor
   BetterTogether__PersonMessagingGrant --> BetterTogether__Person : grantee

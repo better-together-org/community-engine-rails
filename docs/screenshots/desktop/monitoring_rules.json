@@ -1,0 +1,49 @@
+{
+  "name": "monitoring_rules",
+  "device": "desktop",
+  "url": "/en/host/safety/monitoring_rules",
+  "title": "Monitoring rules | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_rules",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb",
+  "callouts": [
+    {
+      "selector": "#monitoring-rules-table",
+      "title": "What this platform watches for",
+      "bullets": [
+        "Matched exactly, inside the platform",
+        "A match opens a safety case"
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 458.0,
+        "width": 1296.0,
+        "height": 137.0,
+        "right": 1368.0,
+        "bottom": 595.0,
+        "center_x": 720.0,
+        "center_y": 526.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 458.0,
+        "width": 1296.0,
+        "height": 137.0,
+        "right": 1368.0,
+        "bottom": 595.0,
+        "center_x": 720.0,
+        "center_y": 526.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 615.0,
+        "width": 380,
+        "height": 190,
+        "score": 862.0
+      }
+    }
+  ]
+}

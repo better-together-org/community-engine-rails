@@ -1,0 +1,49 @@
+{
+  "name": "monitoring_case",
+  "device": "desktop",
+  "url": "/en/host/safety/cases/6049ebdd-9026-45ac-a8e3-e03b9e20fe10",
+  "title": "Safety case | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_case",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb",
+  "callouts": [
+    {
+      "selector": "#safety-case-reporter",
+      "title": "Raised automatically",
+      "bullets": [
+        "No person is named as reporter",
+        "The reason names the rule, not the words"
+      ],
+      "target": {
+        "x": 314.5,
+        "y": 238.0,
+        "width": 492.0,
+        "height": 24.0,
+        "right": 806.5,
+        "bottom": 262.0,
+        "center_x": 560.5,
+        "center_y": 250.0
+      },
+      "avoid": {
+        "x": 314.5,
+        "y": 238.0,
+        "width": 492.0,
+        "height": 24.0,
+        "right": 806.5,
+        "bottom": 262.0,
+        "center_x": 560.5,
+        "center_y": 250.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 370.5,
+        "y": 282.0,
+        "width": 380,
+        "height": 184,
+        "score": 1195.0
+      }
+    }
+  ]
+}

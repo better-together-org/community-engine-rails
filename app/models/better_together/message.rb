@@ -4,6 +4,9 @@ module BetterTogether
   # allows for communication between people
   class Message < PlatformRecord
     include Reportable
+    include Monitorable
+
+    monitors :content
     include Broadcastable
 
     belongs_to :conversation, touch: true

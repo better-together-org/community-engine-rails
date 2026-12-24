@@ -6,6 +6,9 @@ module BetterTogether
     include BlockFilterable
     include Creatable
     include Reportable
+    include Monitorable
+
+    monitors :content, :rich_content
     include CommentFormatting
     include Broadcastable
     include KeepsEvidence
