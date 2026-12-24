@@ -26,10 +26,11 @@
     </div>
 
     <div class="mb-3">
-      <%= form.label :owner_id,
-                     t('better_together.quota_grants.form.person', default: 'Person (if owner type is Person)'),
+      <%# One name per picker: both are submitted, and the controller takes the one matching the owner type. %>
+      <%= label_tag 'quota_grant_person_id',
+                    t('better_together.quota_grants.form.person', default: 'Person (if owner type is Person)'),
                      class: 'form-label' %>
-      <%= select_tag 'quota_grant[owner_id]',
+      <%= select_tag 'quota_grant[person_id]',
                      quota_grant.owner.is_a?(::BetterTogether::Person) ? options_for_select([[quota_grant.owner.select_option_title, quota_grant.owner_id]]) : '',
                      prompt: t('better_together.quota_grants.form.person_prompt', default: 'Search for a person'),
                      class: 'form-select mb-2',
@@ -47,15 +48,15 @@
                        }.to_json
                      } %>
 
-      <%= form.label :owner_id,
-                     t('better_together.quota_grants.form.community', default: 'Community (if owner type is Community)'),
+      <%= label_tag 'quota_grant_community_id',
+                    t('better_together.quota_grants.form.community', default: 'Community (if owner type is Community)'),
                      class: 'form-label' %>
       <%
         # Community#name is Mobility-translated, not a real column - .order(:name) would
         # fail at the SQL level, so sort in-memory instead.
         sorted_communities = BetterTogether::Community.all.sort_by { |community| community.name.to_s }
       %>
-      <%= select_tag 'quota_grant[owner_id]',
+      <%= select_tag 'quota_grant[community_id]',
                      options_from_collection_for_select(sorted_communities, :id, :name, quota_grant.owner.is_a?(::BetterTogether::Community) ? quota_grant.owner_id : nil),
                      prompt: t('better_together.quota_grants.form.community_prompt', default: 'Select a community'),
                      class: 'form-select' %>

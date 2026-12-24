@@ -1,0 +1,48 @@
+{
+  "name": "quota_grant_form",
+  "device": "desktop",
+  "url": "/en/host/platforms/test-host-community/quota_grants/new",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "quota_grant_form",
+  "flow": "platform_quota_grants",
+  "source_spec": "./spec/docs_screenshots/better_together/quota_grant_form_spec.rb",
+  "callouts": [
+    {
+      "selector": "#quota_grant_person_id + .ss-main, #quota_grant_person_id",
+      "title": "Who gets the higher limit",
+      "bullets": [
+        "Pick a person or a community to match the owner type."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 291.59375,
+        "width": 1296.0,
+        "height": 38.0,
+        "right": 1368.0,
+        "bottom": 329.59375,
+        "center_x": 720.0,
+        "center_y": 310.59375
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 291.59375,
+        "width": 1296.0,
+        "height": 38.0,
+        "right": 1368.0,
+        "bottom": 329.59375,
+        "center_x": 720.0,
+        "center_y": 310.59375
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 349.59,
+        "width": 380,
+        "height": 190,
+        "score": 1127.40625
+      }
+    }
+  ]
+}
