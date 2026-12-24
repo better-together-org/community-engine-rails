@@ -26,6 +26,9 @@ module BetterTogether
         include ::BetterTogether::Translatable
         include ::BetterTogether::Visible
 
+        # Optional. Neighbouring page blocks that have one are shown as tabs (PagesHelper#page_block_groups).
+        translates :tab_label, type: :string
+
         has_one_attached :background_image_file do |attachable|
           attachable.variant :optimized_jpeg, resize_to_limit: [1920, 1080],
                                               # rubocop:todo-next Layout/LineLength

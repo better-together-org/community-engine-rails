@@ -60,6 +60,17 @@ module BetterTogether
       ]
     end
 
+    # A run of neighbouring blocks with a tab label becomes [:tabs, { label => blocks }] when it holds at least two
+    # labels; every other block stays [:block, block]. Blocks sharing a label share its tab.
+    def page_block_groups(blocks)
+      blocks.chunk_while { |a, b| a.tab_label.present? && b.tab_label.present? }.flat_map do |run|
+        tabs = run.group_by(&:tab_label)
+        next run.map { |block| [:block, block] } unless tabs.keys.compact_blank.size > 1
+
+        [[:tabs, tabs]]
+      end
+    end
+
     def page_show_cache_key(page)
       [
         'page-show',
@@ -73,7 +84,7 @@ module BetterTogether
         (breadcrumb_trail_cache_key(page) if respond_to?(:breadcrumb_trail_cache_key, true)),
         page_visibility_cache_context,
         I18n.locale,
-        'v8'
+        'v9'
       ]
     end
 

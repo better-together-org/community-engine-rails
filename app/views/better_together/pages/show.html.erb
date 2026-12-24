@@ -61,13 +61,12 @@
   <!-- Cache the page content for better performance -->
   <% cache page_show_cache_key(@page) do %>
     <% content_for :page_content do %>
-    <% @content_blocks.each do |content_block| %>
-      <% if @viewer_is_page_editor && !content_block.privacy_public? %>
-        <div class="bt-content-block-privacy-badge container my-2">
-          <%= privacy_badge(content_block) %>
-        </div>
+    <% page_block_groups(@content_blocks).each do |kind, group| %>
+      <% if kind == :tabs %>
+        <%= render 'better_together/pages/block_tabs', tabs: group %>
+      <% else %>
+        <%= render 'better_together/pages/block', content_block: group %>
       <% end %>
-      <%= render content_block %>
     <% end %>
   <% end %>
 

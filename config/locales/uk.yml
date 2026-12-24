@@ -1255,6 +1255,9 @@ uk:
             identifier_placeholder: "(необов'язково)"
             privacy_hint: Виберіть, хто може бачити цей блок. Блоки на публічній сторінці
               мають бути публічними.
+            tab_label_hint: Сусідні блоки з назвою вкладки показуються як вкладки.
+              Залиште порожнім для звичайного блока.
+            tab_label_summary: Показати як вкладку сторінки
           image:
             library:
               empty: У вашій бібліотеці ще немає доступних перевірених завантажень
@@ -3239,6 +3242,8 @@ uk:
       removed: You were removed as an author on %{page_title}
       removed_by: "%{actor_name} removed you as an author on %{page_title}"
     pages:
+      block_tabs:
+        label: Розділи сторінки
       form:
         create_page_before_adding_content: Create page before adding content
       index:

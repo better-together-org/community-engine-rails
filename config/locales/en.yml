@@ -1265,6 +1265,9 @@ en:
             identifier_placeholder: "(optional)"
             privacy_hint: Choose who can see this block. Blocks on a public page should
               be Public.
+            tab_label_hint: Blocks next to each other that have a tab label are shown
+              as tabs. Leave empty for a normal block.
+            tab_label_summary: Show as a page tab
           image:
             library:
               empty: No reviewed image uploads are available in your library yet.
@@ -3194,6 +3197,8 @@ en:
       removed: You were removed as an author on %{page_title}
       removed_by: "%{actor_name} removed you as an author on %{page_title}"
     pages:
+      block_tabs:
+        label: Page sections
       form:
         create_page_before_adding_content: Create page before adding content
       index:
