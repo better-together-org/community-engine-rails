@@ -25,6 +25,34 @@ module BetterTogether
       t('better_together.publications.issue_number', number: issue.number)
     end
 
+    # A first-of-the-month date stands for the month.
+    def publication_date(date)
+      return unless date
+
+      date.day == 1 ? l(date, format: t('better_together.publications.month_format')) : l(date, format: :long)
+    end
+
+    def publication_page_count(issue)
+      t('better_together.publications.page_total', count: issue.page_count) if issue.page_count
+    end
+
+    # Credited names for one role, or nothing when the record hides its contributors.
+    def publication_credit_names(record, role)
+      return unless contributor_display_visible_for?(record)
+
+      record.contribution_roles_with_contributors[role]&.map(&:name)&.to_sentence
+    end
+
+    # One person's role, in the singular.
+    def publication_role_name(role)
+      t("better_together.contributions.role_names.#{role}", default: role.to_s.humanize)
+    end
+
+    # An issue's own cover, else the first cover among the others.
+    def publication_volume_cover(volume, issues)
+      [volume, *issues].find { |record| record.cover_image.attached? }
+    end
+
     def publication_summary(rich_text)
       truncate(rich_text&.to_plain_text.to_s.squish, length: 200)
     end

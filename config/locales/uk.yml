@@ -1508,6 +1508,13 @@ uk:
         role: Роль
         search_people: Знайти особу
         select_contributor: Виберіть учасника
+      role_names:
+        artist: Художник
+        author: Автор
+        cover_artist: Художник обкладинки
+        editor: Редактор
+        photographer: Фотограф
+        translator: Перекладач
       roles:
         artist: Художники
         author: Автори
@@ -4323,9 +4330,15 @@ uk:
           як %{level}. Він стане доступним із вибраним рівнем, щойно платформа стане
           публічною.
     publications:
+      all_issues_in: 'Усі випуски: %{name}'
+      all_volumes: 'Усі томи: %{name}'
+      article_by: "%{title} — %{names}"
       breadcrumb: Навігаційний ланцюжок
       contents: Зміст
+      download_issue: 'Завантажити PDF: %{name} (%{size})'
+      download_pdf: Завантажити PDF (%{size})
       draft: Чернетка
+      edited_by: 'Редакція: %{names}'
       file: Читати цей випуск
       form:
         add_article: Додати статтю
@@ -4364,12 +4377,26 @@ uk:
         start_page: Початкова сторінка
         volume_number: Номер тому
         year: Рік
+      issue_count:
+        few: "%{count} випуски"
+        many: "%{count} випусків"
+        one: "%{count} випуск"
+        other: "%{count} випусків"
       issue_number: Випуск %{number}
+      issue_roles: 'У цьому випуску: %{roles}'
+      month_format: "%B %Y"
+      neighbours: Попередній і наступний
       no_issues: Ще не опубліковано жодного випуску.
       none: Видань ще немає.
       page_number: Сторінка %{number}
+      page_total:
+        few: "%{count} сторінки"
+        many: "%{count} сторінок"
+        one: "%{count} сторінка"
+        other: "%{count} сторінок"
       read_from_page: Читати %{title} зі сторінки %{number}
       report: Поскаржитися на цей випуск
+      role_total: "%{role}: %{count}"
       title: Видання
       volume_number: Том %{number}
     quota_grants:

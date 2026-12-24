@@ -1502,6 +1502,13 @@ en:
         role: Role
         search_people: Search for a person
         select_contributor: Select contributor
+      role_names:
+        artist: Artist
+        author: Author
+        cover_artist: Cover artist
+        editor: Editor
+        photographer: Photographer
+        translator: Translator
       roles:
         artist: Artists
         author: Authors
@@ -4249,9 +4256,15 @@ en:
           %{level} for now. It goes live at the privacy you choose once the platform
           becomes public.
     publications:
+      all_issues_in: All issues in %{name}
+      all_volumes: All volumes of %{name}
+      article_by: "%{title}, by %{names}"
       breadcrumb: Breadcrumb
       contents: Contents
+      download_issue: Download PDF of %{name} (%{size})
+      download_pdf: Download PDF (%{size})
       draft: Draft
+      edited_by: Edited by %{names}
       file: Read this issue
       form:
         add_article: Add article
@@ -4290,12 +4303,22 @@ en:
         start_page: Starting page
         volume_number: Volume number
         year: Year
+      issue_count:
+        one: "%{count} issue"
+        other: "%{count} issues"
       issue_number: Issue %{number}
+      issue_roles: 'On this issue: %{roles}'
+      month_format: "%B %Y"
+      neighbours: Before and after
       no_issues: No issues have been published yet.
       none: There are no publications yet.
       page_number: Page %{number}
+      page_total:
+        one: "%{count} page"
+        other: "%{count} pages"
       read_from_page: Read %{title} from page %{number}
       report: Report this issue
+      role_total: "%{role}: %{count}"
       title: Publications
       volume_number: Volume %{number}
     quota_grants:

@@ -89,3 +89,12 @@
     text-align: start;
   }
 }
+
+// A publication cover beside its details, shown whole.
+// The second class outranks the full-width .cover-image rule.
+img.cover-image.publication-cover-thumb {
+  width: 8rem;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+}

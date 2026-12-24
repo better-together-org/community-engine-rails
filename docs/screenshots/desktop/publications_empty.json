@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 72.0,
-        "y": 156.0,
+        "y": 194.0,
         "width": 1296.0,
         "height": 24.0,
         "right": 1368.0,
-        "bottom": 180.0,
+        "bottom": 218.0,
         "center_x": 720.0,
-        "center_y": 168.0
+        "center_y": 206.0
       },
       "avoid": {
         "x": 72.0,
-        "y": 156.0,
+        "y": 194.0,
         "width": 1296.0,
         "height": 24.0,
         "right": 1368.0,
-        "bottom": 180.0,
+        "bottom": 218.0,
         "center_x": 720.0,
-        "center_y": 168.0
+        "center_y": 206.0
       },
       "placement": {
         "side": "below",
         "x": 530.0,
-        "y": 200.0,
+        "y": 238.0,
         "width": 380,
         "height": 132,
-        "score": 1277.0
+        "score": 1239.0
       }
     }
   ]

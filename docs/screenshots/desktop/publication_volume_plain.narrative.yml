@@ -6,7 +6,7 @@ journey_step: Read an issue
 callouts:
 - :id: publication_volume
   :title: Publications
-  :description: The issues of one volume.
+  :description: Each issue with its cover, date, editor, contents and file.
 accessibility_notes: Headings, breadcrumbs and links are keyboard reachable.
 slug: publication_volume_plain
 device: desktop

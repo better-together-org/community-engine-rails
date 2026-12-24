@@ -1514,6 +1514,13 @@ fr:
         role: Rôle
         search_people: Rechercher une personne
         select_contributor: Sélectionner un contributeur
+      role_names:
+        artist: Artiste
+        author: Texte
+        cover_artist: Illustration de couverture
+        editor: Édition
+        photographer: Photographie
+        translator: Traduction
       roles:
         artist: Artistes
         author: Auteurs
@@ -4359,9 +4366,15 @@ fr:
           que comme %{level} pour le moment. Il sera publié au niveau choisi dès que
           la plateforme deviendra publique.
     publications:
+      all_issues_in: 'Tous les numéros : %{name}'
+      all_volumes: Tous les volumes de %{name}
+      article_by: "%{title}, par %{names}"
       breadcrumb: Fil d’Ariane
       contents: Sommaire
+      download_issue: Télécharger le PDF de %{name} (%{size})
+      download_pdf: Télécharger le PDF (%{size})
       draft: Brouillon
+      edited_by: 'Édition : %{names}'
       file: Lire ce numéro
       form:
         add_article: Ajouter un article
@@ -4402,12 +4415,22 @@ fr:
         start_page: Page de début
         volume_number: Numéro du volume
         year: Année
+      issue_count:
+        one: "%{count} numéro"
+        other: "%{count} numéros"
       issue_number: Numéro %{number}
+      issue_roles: 'Dans ce numéro : %{roles}'
+      month_format: "%B %Y"
+      neighbours: Précédent et suivant
       no_issues: Aucun numéro n’a encore été publié.
       none: Il n’y a pas encore de publications.
       page_number: Page %{number}
+      page_total:
+        one: "%{count} page"
+        other: "%{count} pages"
       read_from_page: Lire %{title} à partir de la page %{number}
       report: Signaler ce numéro
+      role_total: "%{role} : %{count}"
       title: Publications
       volume_number: Volume %{number}
     quota_grants:

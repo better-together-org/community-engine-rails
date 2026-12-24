@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T17:52:35Z",
+  "generated_at": "2026-12-24T20:26:38Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -37658,6 +37658,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PublicationIssueFile",
+            "BetterTogether::PublicationNeighbours",
             "BetterTogether::PublicationPages",
             "BetterTogether::ThirdPartyTracking"
           ]
@@ -37677,6 +37678,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::PublicationNeighbours",
             "BetterTogether::PublicationPages",
             "BetterTogether::ThirdPartyTracking"
           ]
@@ -39170,6 +39172,16 @@
           "capability": "Publicationissuefile",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
+            "PublicationIssuesController"
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationNeighbours",
+          "label": "PublicationNeighbours",
+          "capability": "Publicationneighbours",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationVolumesController",
             "PublicationIssuesController"
           ]
         },

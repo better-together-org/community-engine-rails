@@ -1508,6 +1508,13 @@ es:
         role: Rol
         search_people: Buscar una persona
         select_contributor: Seleccionar colaborador
+      role_names:
+        artist: Artista
+        author: Autoría
+        cover_artist: Arte de portada
+        editor: Edición
+        photographer: Fotografía
+        translator: Traducción
       roles:
         artist: Artistas
         author: Autores
@@ -4324,9 +4331,15 @@ es:
           como %{level} por ahora. Se publicará con la privacidad elegida cuando la
           plataforma sea pública.
     publications:
+      all_issues_in: Todos los números de %{name}
+      all_volumes: Todos los volúmenes de %{name}
+      article_by: "%{title}, por %{names}"
       breadcrumb: Ruta de navegación
       contents: Contenido
+      download_issue: Descargar PDF de %{name} (%{size})
+      download_pdf: Descargar PDF (%{size})
       draft: Borrador
+      edited_by: 'Edición: %{names}'
       file: Leer este número
       form:
         add_article: Añadir artículo
@@ -4365,12 +4378,22 @@ es:
         start_page: Página inicial
         volume_number: Número de volumen
         year: Año
+      issue_count:
+        one: "%{count} número"
+        other: "%{count} números"
       issue_number: Número %{number}
+      issue_roles: 'En este número: %{roles}'
+      month_format: "%B de %Y"
+      neighbours: Anterior y siguiente
       no_issues: Todavía no se ha publicado ningún número.
       none: Todavía no hay publicaciones.
       page_number: Página %{number}
+      page_total:
+        one: "%{count} página"
+        other: "%{count} páginas"
       read_from_page: Leer %{title} desde la página %{number}
       report: Denunciar este número
+      role_total: "%{role}: %{count}"
       title: Publicaciones
       volume_number: Volumen %{number}
     quota_grants:

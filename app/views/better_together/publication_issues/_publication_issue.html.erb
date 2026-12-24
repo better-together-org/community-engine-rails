@@ -1,8 +1,8 @@
 <%# locals: (publication_issue:) %>
 <article class="card h-100" id="<%= dom_id(publication_issue) %>">
   <% if publication_issue.cover_image.attached? %>
-    <%= cover_image_tag(publication_issue, class: 'card-img-top', alt: '', width: 600, height: 800,
-                                           style: 'object-fit: cover; height: 14rem;') %>
+    <%= cover_image_tag(publication_issue, class: 'card-img-top card-img-portrait', alt: '',
+                                           width: 600, height: 800) %>
   <% end %>
   <div class="card-body">
     <h3 class="h6 card-title mb-1">

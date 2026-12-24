@@ -14,7 +14,8 @@ RSpec.describe 'Publication pages' do
     expect(response.body).to include('Field Notes')
 
     get better_together.publication_path('field-notes', locale:)
-    expect(response.body).to include('Autumn issue')
+    page = Nokogiri::HTML(response.body)
+    expect(page.css('.publication-issue-count').text.strip).to eq('1 issue')
     expect(response.body).not_to include('Unreleased winter')
 
     get better_together.publication_volume_path('field-notes', 4, locale:)
@@ -27,6 +28,41 @@ RSpec.describe 'Publication pages' do
 
     expect(response.body).to include('pdf-reader-block', '#page=3', 'Chanterelle season', 'Ann Writer')
     expect(response.body).not_to include('publication-report')
+  end
+
+  it 'lists each issue of a volume with its month, editor, length, contents and file' do
+    issue.update!(issue_date: Date.new(2025, 9, 1), page_count: 30)
+    BetterTogether::Authorship.create!(authorable: issue, author: records[:writer], role: 'editor')
+
+    get better_together.publication_volume_path('field-notes', 4, locale:)
+
+    page = Nokogiri::HTML(response.body)
+    expect(page.css('.publication-issue-meta').text).to include('September 2025', 'Edited by Ann Writer', '30 pages')
+    expect(page.css('.publication-issue-contents').text).to include('Chanterelle season, by Ann Writer')
+    expect(page.css('.publication-download').first['href']).to start_with("/f/#{issue.upload_id}/download")
+    expect(page.css('a.publication-all').first['href']).to eq(better_together.publication_path('field-notes', locale:))
+  end
+
+  it 'names nobody and offers no private file on a volume when both are hidden' do
+    records[:publication].community.update!(contributors_display_visibility: 'off')
+    BetterTogether::Upload.where(id: issue.upload_id).update_all(privacy: 'private')
+
+    get better_together.publication_volume_path('field-notes', 4, locale:)
+
+    expect(response.body).to include('Chanterelle season')
+    expect(response.body).not_to include('Ann Writer', 'publication-download')
+  end
+
+  it 'links to the issues either side across volumes, never to a draft' do
+    later = create(:better_together_publication_volume, publication: records[:publication], number: 5, year: 2026)
+    create(:better_together_publication_issue, volume: later, number: 1, title: 'Spring issue')
+
+    get issue_path
+
+    page = Nokogiri::HTML(response.body)
+    expect(page.css('a.publication-next').text).to include('Spring issue')
+    expect(page.css('a.publication-previous')).to be_empty
+    expect(page.css('.social-share-buttons')).to be_one
   end
 
   it 'offers no reader for a file the visitor may not download' do

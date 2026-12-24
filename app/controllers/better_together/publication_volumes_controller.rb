@@ -4,11 +4,18 @@ module BetterTogether
   # One volume and its issues, and the forms that manage volumes.
   class PublicationVolumesController < ApplicationController
     include PublicationPages
+    include PublicationNeighbours
+
+    helper BetterTogether::PdfReaderHelper
 
     def show
       @volume = visible_or_not_found(find_volume) || return
       @issues = policy_scope(BetterTogether::PublicationIssue)
-                .where(publication_volume_id: @volume.id).reorder(number: :asc).to_a
+                .where(publication_volume_id: @volume.id).reorder(number: :asc)
+                .includes(:string_translations, { contributions: :author }, { upload: { file_attachment: :blob } },
+                          cover_image_attachment: :blob).to_a
+      @articles = listed_articles.group_by(&:publication_issue_id)
+      @previous_volume, @next_volume = neighbouring_volumes(@volume)
     end
 
     def new
@@ -44,6 +51,13 @@ module BetterTogether
     end
 
     private
+
+    def listed_articles
+      policy_scope(BetterTogether::PublicationArticle)
+        .where(publication_issue_id: @issues.map(&:id))
+        .reorder(position: :asc, start_page: :asc)
+        .includes(:string_translations, contributions: :author)
+    end
 
     def find_volume
       @publication = publication_by(params[:publication_id])

@@ -19,7 +19,13 @@ RSpec.describe 'Documentation screenshots for publication pages', # rubocop:disa
 
   after { Current.platform = nil }
 
-  def seed_issue = build_published_issue(platform: host_platform)
+  def seed_issue
+    build_published_issue(platform: host_platform).tap do |records|
+      cover = Rails.root.join('../fixtures/files/publication_cover.png')
+      records[:issue].update!(page_count: 30)
+      records[:issue].cover_image.attach(io: cover.open, filename: 'cover.png', content_type: 'image/png')
+    end
+  end
 
   # Each page is captured twice: annotated, then plain.
   def capture_page(name, path, selector, note, &after_visit)
@@ -48,14 +54,15 @@ RSpec.describe 'Documentation screenshots for publication pages', # rubocop:disa
 
   it 'captures a publication' do # rubocop:disable RSpec/NoExpectationExample
     seed_issue
-    capture_page('publication_show', better_together.publication_path('field-notes', locale:), 'section .card',
-                 'Volumes, newest first, with their issues.')
+    capture_page('publication_show', better_together.publication_path('field-notes', locale:), '#publication-volumes .card',
+                 'Volumes, newest first, with cover and issue count.')
   end
 
   it 'captures a volume' do # rubocop:disable RSpec/NoExpectationExample
     seed_issue
     capture_page('publication_volume', better_together.publication_volume_path('field-notes', 4, locale:),
-                 '.row .card', 'The issues of one volume.')
+                 '.publication-issue-summary',
+                 'Each issue with its cover, date, editor, contents and file.')
   end
 
   it 'captures an issue' do # rubocop:disable RSpec/NoExpectationExample

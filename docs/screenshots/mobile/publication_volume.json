@@ -10,38 +10,38 @@
   "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
   "callouts": [
     {
-      "selector": ".row .card",
+      "selector": ".publication-issue-summary",
       "title": "Publications",
       "bullets": [
-        "The issues of one volume."
+        "Each issue with its cover, date, editor, contents and file."
       ],
       "target": {
         "x": 12.0,
-        "y": 223.390625,
+        "y": 255.390625,
         "width": 476.0,
-        "height": 78.1875,
+        "height": 332.65625,
         "right": 488.0,
-        "bottom": 301.578125,
+        "bottom": 588.046875,
         "center_x": 250.0,
-        "center_y": 262.484375
+        "center_y": 421.71875
       },
       "avoid": {
         "x": 12.0,
-        "y": 223.390625,
+        "y": 255.390625,
         "width": 476.0,
-        "height": 78.1875,
+        "height": 332.65625,
         "right": 488.0,
-        "bottom": 301.578125,
+        "bottom": 588.046875,
         "center_x": 250.0,
-        "center_y": 262.484375
+        "center_y": 421.71875
       },
       "placement": {
         "side": "below",
         "x": 115.0,
-        "y": 321.58,
+        "y": 608.05,
         "width": 270.0,
-        "height": 132,
-        "score": 955.421875
+        "height": 184,
+        "score": 668.953125
       }
     }
   ]

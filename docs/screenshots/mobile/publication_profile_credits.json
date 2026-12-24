@@ -1,7 +1,7 @@
 {
   "name": "publication_profile_credits",
   "device": "mobile",
-  "url": "/en/p/person-50343a50d7d8ce721407",
+  "url": "/en/p/person-539e0f5357533309fd20",
   "title": "Ann Writer | People | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -19,21 +19,21 @@
         "x": 28.0,
         "y": 583.890625,
         "width": 444.0,
-        "height": 187.1875,
+        "height": 215.1875,
         "right": 472.0,
-        "bottom": 771.078125,
+        "bottom": 799.078125,
         "center_x": 250.0,
-        "center_y": 677.484375
+        "center_y": 691.484375
       },
       "avoid": {
         "x": 28.0,
         "y": 583.890625,
         "width": 444.0,
-        "height": 187.1875,
+        "height": 215.1875,
         "right": 472.0,
-        "bottom": 771.078125,
+        "bottom": 799.078125,
         "center_x": 250.0,
-        "center_y": 677.484375
+        "center_y": 691.484375
       },
       "placement": {
         "side": "above",

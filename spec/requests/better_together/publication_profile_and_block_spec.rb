@@ -31,7 +31,8 @@ RSpec.describe 'Publication credits on profiles and pages', :no_auth do
       entry = profile.find('#contributions .profile-publication-credit')
 
       expect(entry).to have_link('Autumn issue')
-      expect(entry.find('.profile-issue-roles').text).to include(records[:issue].contribution_role_label('cover_artist'))
+      expect(entry.find('.profile-issue-roles').text).to include('Cover artist')
+      expect(response.body).to include('Author: 1', 'Cover artist: 1')
       expect(entry.find('.profile-article-credits')).to have_link('Chanterelle season')
     end
 

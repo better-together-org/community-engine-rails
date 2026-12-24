@@ -18,6 +18,12 @@ module BetterTogether
       credited_articles.fetch(issue.id, []).map { |article| [article, roles_on(article)] }
     end
 
+    # How many of these records the person holds each role on.
+    def self.totals(records, person, &)
+      shown = records.select(&)
+      BetterTogether::Authorship.where(author: person, authorable: shown).group(:role).count
+    end
+
     private
 
     attr_reader :person, :issues, :viewer
