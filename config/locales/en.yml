@@ -1872,6 +1872,7 @@ en:
         status_confirmed: Confirmed
         status_draft: Draft
         status_label: Status
+        status_not_held: Not held
       location: Location
       login_required: Please log in to manage RSVPs.
       main_page_link: Read the main page
@@ -2002,6 +2003,7 @@ en:
         cancelled: Cancelled
         confirmed: Confirmed
         draft: Draft
+        not_held: Not held
       tabs:
         details: Details
         hosts: Hosts

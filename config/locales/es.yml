@@ -1883,6 +1883,7 @@ es:
         status_confirmed: Confirmado
         status_draft: Borrador
         status_label: Estado
+        status_not_held: No celebrado
       location: Ubicación
       login_required: Por favor, inicia sesión para gestionar las confirmaciones de
         asistencia.
@@ -2016,6 +2017,7 @@ es:
         cancelled: Cancelado
         confirmed: Confirmado
         draft: Borrador
+        not_held: No celebrado
       tabs:
         details: Detalles
         hosts: Anfitriones

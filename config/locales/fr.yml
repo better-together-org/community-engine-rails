@@ -1895,6 +1895,7 @@ fr:
         status_confirmed: Confirmé
         status_draft: Brouillon
         status_label: Statut
+        status_not_held: Non tenu
       location: Lieu
       login_required: Veuillez vous connecter pour gérer les confirmations de présence.
       main_page_link: Lire la page principale
@@ -2028,6 +2029,7 @@ fr:
         cancelled: Annulé
         confirmed: Confirmé
         draft: Brouillon
+        not_held: Non tenu
       tabs:
         details: Détails
         hosts: Hôtes

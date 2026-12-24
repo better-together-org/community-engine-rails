@@ -1880,6 +1880,7 @@ uk:
         status_confirmed: Підтверджено
         status_draft: Чернетка
         status_label: Статус
+        status_not_held: Не відбулася
       location: Місце
       login_required: Будь ласка, увійдіть для управління RSVP.
       main_page_link: Читати головну сторінку
@@ -2019,6 +2020,7 @@ uk:
         cancelled: Скасовано
         confirmed: Підтверджено
         draft: Чернетка
+        not_held: Не відбулася
       tabs:
         details: Деталі
         hosts: Господарі
