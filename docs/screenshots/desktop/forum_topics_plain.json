@@ -1,0 +1,11 @@
+{
+  "name": "forum_topics_plain",
+  "device": "desktop",
+  "url": "/en/posts?community_id=community-5161d03ffdb177e75fe1",
+  "title": "Posts | Test Host Community",
+  "locale": "en",
+  "role": "community_member",
+  "feature_set": "forum_topics",
+  "flow": "forum_topics_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/forum_topics_spec.rb"
+}

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_011422) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2180,6 +2180,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_011422) do
     t.datetime "published_at"
     t.uuid "creator_id"
     t.uuid "platform_id", null: false
+    t.datetime "pinned_at"
     t.string "source_id"
     t.datetime "source_updated_at"
     t.datetime "last_synced_at"
@@ -2190,6 +2191,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_011422) do
     t.index ["creator_id"], name: "by_better_together_posts_creator"
     t.index ["federation_visibility"], name: "by_better_together_posts_federation_visibility"
     t.index ["identifier", "platform_id"], name: "idx_bt_posts_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
+    t.index ["platform_id", "pinned_at"], name: "index_bt_posts_on_platform_and_pinned_at"
     t.index ["platform_id", "source_id"], name: "index_bt_posts_on_platform_and_source_id", unique: true, where: "(source_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_posts_on_platform_id"
     t.index ["privacy"], name: "by_better_together_posts_privacy"

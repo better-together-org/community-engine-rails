@@ -4224,11 +4224,13 @@ es:
         result_count:
           one: "%{count} publicación"
           other: "%{count} publicaciones"
+        start_topic_btn_text: Iniciar un tema
         table_headers:
           authors: Autores
           categories: Categorías
           community: Comunidad
           published: Publicado
+          replies: Respuestas
           title: Título
         toggle_filters: Filtros
       labels:
@@ -4257,6 +4259,13 @@ es:
       published_on: Publicado %{date}
       robot_authors: Autores robot
       save_post: Guardar publicación
+      topic:
+        last_activity: Última actividad
+        pinned: Fijado
+        posters: Personas en esta conversación
+        replies:
+          one: "%{count} respuesta"
+          other: "%{count} respuestas"
       updated_on_short: Actualizado
       view_post: Ver publicación
     primary: Primario
@@ -5123,6 +5132,7 @@ es:
         list: Lista
         map: Mapa
         table: Tabla
+        topics: Temas
     weather:
       panel:
         current:

@@ -18,7 +18,15 @@
                    update_path: view_preferences_path(locale: I18n.locale) %>
       <% end %>
 
-      <% if policy(resource_class).create? %>
+      <% if @view_type == 'topics' %>
+        <% if policy(@new_topic).create? %>
+          <%= link_to new_post_path(community_id: params[:community_id].presence, topic: true,
+                                    category_id: Array(params[:category_ids]).compact_blank.first),
+                      id: 'start-topic-btn', class: 'btn btn-primary', data: { turbo_frame: '_top' } do %>
+            <i class="fas fa-plus" aria-hidden="true"></i> <%= t('.start_topic_btn_text') %>
+          <% end %>
+        <% end %>
+      <% elsif policy(resource_class).create? %>
         <%= link_to new_post_path(community_id: params[:community_id]), class: 'btn btn-primary',
                     'aria-label' => t('.new_btn_text', default: 'New Post') do %>
           <i class="fas fa-plus"></i> <%= t('.new_btn_text', default: 'New Post') %>
@@ -26,7 +34,7 @@
       <% end %>
     </div>
   </div>
-  <% if policy(resource_class).create? %>
+  <% if policy(@new_topic || resource_class).create? %>
     <%= render 'better_together/shared/publishing_agreement_notice' %>
   <% end %>
 
@@ -64,6 +72,10 @@
 
       <% if @posts.any? %>
         <% case @view_type %>
+        <% when 'topics' %>
+          <ul id="topics-list" class="list-group">
+            <%= render partial: 'topic', collection: @posts, as: :post %>
+          </ul>
         <% when 'table' %>
           <div id="posts-table" class="table-responsive">
             <table class="table table-striped table-hover align-middle">

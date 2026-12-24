@@ -13,13 +13,13 @@
         <%= f.hidden_field name, value: value %>
       <% end %>
       <div class="mb-3">
-        <%= f.label :q, t('.search_label'), class: 'form-label' %>
-        <%= f.text_field :q, placeholder: t('.search_placeholder'), value: params[:q], class: 'form-control' %>
+        <%= f.label :q, t('.search_label'), class: 'form-label', for: 'posts-q' %>
+        <%= f.text_field :q, placeholder: t('.search_placeholder'), value: params[:q], id: 'posts-q', class: 'form-control' %>
       </div>
 
       <% if @categories&.any? %>
         <div class="mb-3">
-          <%= f.label :category_ids, t('.categories_label'), class: 'form-label' %>
+          <%= f.label :category_ids, t('.categories_label'), class: 'form-label', for: 'posts-category-ids' %>
           <%= f.select :category_ids,
                        options_from_collection_for_select(
                          @categories,
@@ -46,7 +46,7 @@
 
       <% if @authors&.any? %>
         <div class="mb-3">
-          <%= f.label :author_ids, t('.authors_label'), class: 'form-label' %>
+          <%= f.label :author_ids, t('.authors_label'), class: 'form-label', for: 'posts-author-ids' %>
           <% author_options = @authors.map { |author| [author.select_option_title, author.id] } %>
           <%= f.select :author_ids,
                        options_for_select(author_options, Array(params[:author_ids]).map(&:to_s)),
@@ -70,26 +70,26 @@
       <% end %>
 
       <div class="mb-3">
-        <%= f.label :privacy, t('.privacy_label'), class: 'form-label' %>
+        <%= f.label :privacy, t('.privacy_label'), class: 'form-label', for: 'posts-privacy' %>
         <%= f.select :privacy, options_for_select([
           [t('.privacy_all'), ''],
           [t('.privacy_public'), 'public'],
           [t('.privacy_community'), 'community'],
           [t('.privacy_private'), 'private']
-        ], params[:privacy]), { include_blank: false }, class: 'form-select' %>
+        ], params[:privacy]), { include_blank: false }, id: 'posts-privacy', class: 'form-select' %>
       </div>
 
       <div class="mb-3">
-        <%= f.label :order_by, t('.order_by_label'), class: 'form-label' %>
+        <%= f.label :order_by, t('.order_by_label'), class: 'form-label', for: 'posts-order-by' %>
         <%= f.select :order_by, options_for_select([
           [t('.order_newest'), ''],
           [t('.order_oldest'), 'oldest']
-        ], params[:order_by]), { include_blank: false }, class: 'form-select' %>
+        ], params[:order_by]), { include_blank: false }, id: 'posts-order-by', class: 'form-select' %>
       </div>
 
       <div class="mb-3">
-        <%= f.label :per_page, t('.per_page_label'), class: 'form-label' %>
-        <%= f.select :per_page, options_for_select(['10', '20', '50'], params[:per_page] || '20'), { include_blank: false }, class: 'form-select' %>
+        <%= f.label :per_page, t('.per_page_label'), class: 'form-label', for: 'posts-per-page' %>
+        <%= f.select :per_page, options_for_select(['10', '20', '50'], params[:per_page] || '20'), { include_blank: false }, id: 'posts-per-page', class: 'form-select' %>
       </div>
 
       <div class="clearfix">

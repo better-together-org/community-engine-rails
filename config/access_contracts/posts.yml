@@ -3,6 +3,9 @@
 # The fixtures are posts by the record owner in a public community; the owner has blocked blocked_user.
 # Seed export: the web export of posts and replies follows these scopes for the manager who asks for it;
 # the operator's command-line export holds everything (spec/services/better_together/seeds).
+# Topics view (gate forum_views): lists only what the post scope already allows, to signed-in people. Its reply
+# counts, order and posters come from BetterTogether::TopicListing, held to CommentPolicy by
+# spec/services/better_together/topic_listing_spec.rb.
 subsystem: posts
 title: Posts
 summary: Posts, and the replies (comments) people write on them.
