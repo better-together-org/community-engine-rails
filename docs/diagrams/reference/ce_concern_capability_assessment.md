@@ -14,6 +14,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Api::Auth::RegistrationHelpers` | Registrationhelpers | `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::LocaleScoping` | Localescoping | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::OauthAuthorization` | Oauthauthorization | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Api::PublicationCredentialLimit` | Publicationcredentiallimit | `Api::V1::PublicationVolumesController`, `Api::V1::PublicationIssuesController`, `Api::V1::PublicationArticlesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `AppearancePreferenceParams` | Appearancepreferenceparams | `PeopleController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Attachments::Images` | Images | `Page`, `Post`, `Category` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Author` | Author | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:58:21Z",
+  "generated_at": "2026-12-24T16:56:34Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -36620,6 +36620,53 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::V1::PublicationArticlesController",
+          "label": "Api::V1::PublicationArticlesController",
+          "source_path": "app/controllers/better_together/api/v1/publication_articles_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::PublicationCredentialLimit"
+          ]
+        },
+        {
+          "name": "BetterTogether::Api::V1::PublicationIssuesController",
+          "label": "Api::V1::PublicationIssuesController",
+          "source_path": "app/controllers/better_together/api/v1/publication_issues_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::PublicationCredentialLimit"
+          ]
+        },
+        {
+          "name": "BetterTogether::Api::V1::PublicationVolumesController",
+          "label": "Api::V1::PublicationVolumesController",
+          "source_path": "app/controllers/better_together/api/v1/publication_volumes_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::PublicationCredentialLimit"
+          ]
+        },
+        {
+          "name": "BetterTogether::Api::V1::PublicationsController",
+          "label": "Api::V1::PublicationsController",
+          "source_path": "app/controllers/better_together/api/v1/publications_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization"
+          ]
+        },
+        {
           "name": "BetterTogether::Api::V1::QuotaBalancesController",
           "label": "Api::V1::QuotaBalancesController",
           "source_path": "app/controllers/better_together/api/v1/quota_balances_controller.rb",
@@ -37868,6 +37915,10 @@
             "Api::V1::QuotasController",
             "Api::V1::QuotaUsagesController",
             "Api::V1::QuotaBalancesController",
+            "Api::V1::PublicationsController",
+            "Api::V1::PublicationVolumesController",
+            "Api::V1::PublicationIssuesController",
+            "Api::V1::PublicationArticlesController",
             "Api::V1::PersonDeletionRequestsController",
             "Api::V1::PersonDataExportsController",
             "Api::V1::PersonCommunityMembershipsController",
@@ -37914,6 +37965,10 @@
             "Api::V1::QuotasController",
             "Api::V1::QuotaUsagesController",
             "Api::V1::QuotaBalancesController",
+            "Api::V1::PublicationsController",
+            "Api::V1::PublicationVolumesController",
+            "Api::V1::PublicationIssuesController",
+            "Api::V1::PublicationArticlesController",
             "Api::V1::PersonDeletionRequestsController",
             "Api::V1::PersonDataExportsController",
             "Api::V1::PersonCommunityMembershipsController",
@@ -37943,6 +37998,17 @@
             "Api::V1::CategoriesController",
             "Api::V1::BlocksController",
             "Api::V1::AuthorshipsController"
+          ]
+        },
+        {
+          "name": "BetterTogether::Api::PublicationCredentialLimit",
+          "label": "Api::PublicationCredentialLimit",
+          "capability": "Publicationcredentiallimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Api::V1::PublicationVolumesController",
+            "Api::V1::PublicationIssuesController",
+            "Api::V1::PublicationArticlesController"
           ]
         },
         {

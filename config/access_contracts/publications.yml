@@ -9,7 +9,14 @@ summary: Periodicals with volumes, issues and articles, and who may read or mana
 policy_pattern: ^publication(_volume|_issue|_article)?$
 deferred_policies: {}
 
-controllers: [better_together/publications, better_together/publication_volumes, better_together/publication_issues]
+controllers:
+  - better_together/publications
+  - better_together/publication_volumes
+  - better_together/publication_issues
+  - better_together/api/v1/publications
+  - better_together/api/v1/publication_volumes
+  - better_together/api/v1/publication_issues
+  - better_together/api/v1/publication_articles
 controller_allowlist: {}
 
 decisions: {}
@@ -24,7 +31,7 @@ resources:
     title: Publication
     states: [public, community, private, draft]
     permissions: [manage_community_content, manage_platform_settings, manage_platform]
-    controllers: []
+    controllers: [better_together/api/v1/publications]
     rules:
       - {id: content_manager, question: "Does the actor hold manage_community_content in the publication's community?", on_yes: allow}
       - {id: platform_published, question: "Does the actor hold manage_platform or manage_platform_settings, and are the publication and the record published and not private?", on_yes: allow}
@@ -87,7 +94,7 @@ resources:
     title: Publication volume
     states: [public, community, private, draft]
     permissions: [manage_community_content, manage_platform_settings, manage_platform]
-    controllers: []
+    controllers: [better_together/api/v1/publication_volumes]
     rules:
       - {id: content_manager, question: "Does the actor hold manage_community_content in the publication's community?", on_yes: allow}
       - {id: platform_published, question: "Does the actor hold manage_platform or manage_platform_settings, and are the publication and the record published and not private?", on_yes: allow}
@@ -151,7 +158,7 @@ resources:
     title: Publication issue
     states: [public, community, private, draft]
     permissions: [manage_community_content, manage_platform_settings, manage_platform]
-    controllers: []
+    controllers: [better_together/api/v1/publication_issues]
     rules:
       - {id: content_manager, question: "Does the actor hold manage_community_content in the publication's community?", on_yes: allow}
       - {id: platform_published, question: "Does the actor hold manage_platform or manage_platform_settings, and are the publication and the record published and not private?", on_yes: allow}
@@ -214,7 +221,7 @@ resources:
     title: Publication article
     states: [public, community, private, draft]
     permissions: [manage_community_content, manage_platform_settings, manage_platform]
-    controllers: []
+    controllers: [better_together/api/v1/publication_articles]
     rules:
       - {id: content_manager, question: "Does the actor hold manage_community_content in the publication's community?", on_yes: allow}
       - {id: platform_published, question: "Does the actor hold manage_platform or manage_platform_settings, and are the publication and the record published and not private?", on_yes: allow}

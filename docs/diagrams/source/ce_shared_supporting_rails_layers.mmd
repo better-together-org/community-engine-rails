@@ -146,6 +146,22 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
     }
+    class BetterTogether__Api__V1__PublicationArticlesController["Api::V1::PublicationArticlesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::PublicationCredentialLimit
+    }
+    class BetterTogether__Api__V1__PublicationIssuesController["Api::V1::PublicationIssuesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::PublicationCredentialLimit
+    }
+    class BetterTogether__Api__V1__PublicationVolumesController["Api::V1::PublicationVolumesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::PublicationCredentialLimit
+    }
+    class BetterTogether__Api__V1__PublicationsController["Api::V1::PublicationsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization
+    }
     class BetterTogether__Api__V1__QuotaBalancesController["Api::V1::QuotaBalancesController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
@@ -847,6 +863,10 @@ classDiagram
   BetterTogether__Api__V1__PersonCommunityMembershipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDataExportsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDeletionRequestsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationArticlesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationIssuesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationVolumesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaBalancesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaUsagesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotasController --|> BetterTogether__Api__ApplicationController

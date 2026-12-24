@@ -63,6 +63,12 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
   jsonapi_resources :quota_usages, only: %i[index show]
   jsonapi_resources :quota_balances, only: %i[index show]
 
+  # Publications
+  jsonapi_resources :publications
+  jsonapi_resources :publication_volumes
+  jsonapi_resources :publication_issues
+  jsonapi_resources :publication_articles
+
   # Pages and Content Blocks
   jsonapi_resources :pages
   jsonapi_resources :authorships
