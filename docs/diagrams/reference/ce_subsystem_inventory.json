@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T16:54:42Z",
+  "generated_at": "2026-12-24T02:53:28Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -1383,7 +1383,6 @@
           "validations": [
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
             "PresenceValidator: member, role, joinable",
-            "UniquenessValidator: role_id (scope=[:joinable_id, :member_id], conditions=dynamic)",
             "InclusionValidator: source (in=[\"direct\", \"registration\", \"invitation\", \"request\", \"trusted_domain\", \"entitlement\", \"wizard\", \"backfill\"])"
           ],
           "belongs_to": [
@@ -1979,7 +1978,6 @@
           ],
           "validations": [
             "PresenceValidator: member, role, joinable",
-            "UniquenessValidator: role_id (scope=[:joinable_id, :member_id], conditions=dynamic)",
             "InclusionValidator: source (in=[\"direct\", \"registration\", \"invitation\", \"request\", \"trusted_domain\", \"entitlement\", \"wizard\", \"backfill\"])"
           ],
           "belongs_to": [
@@ -16801,6 +16799,7 @@
             "BetterTogether::FriendlySlug",
             "BetterTogether::Geography::Geospatial::One",
             "BetterTogether::Geography::Placeable",
+            "BetterTogether::Geography::SettlementRecords",
             "BetterTogether::Identifier",
             "BetterTogether::PrimaryCommunity",
             "BetterTogether::Privacy",
@@ -16820,6 +16819,122 @@
               "target_subsystem": "platform_network"
             }
           ]
+        },
+        {
+          "name": "BetterTogether::Geography::SettlementIdentifier",
+          "label": "Geography::SettlementIdentifier",
+          "source_path": "app/models/better_together/geography/settlement_identifier.rb",
+          "table_name": "better_together_geography_settlement_identifiers",
+          "columns": [
+            [
+              "settlement_id",
+              "uuid FK"
+            ],
+            [
+              "scheme",
+              "string"
+            ],
+            [
+              "value",
+              "string"
+            ]
+          ],
+          "validations": [
+            "InclusionValidator: scheme (in=dynamic)",
+            "UniquenessValidator: scheme (scope=:settlement_id)",
+            "PresenceValidator: value",
+            "UniquenessValidator: value (scope=:scheme)"
+          ],
+          "belongs_to": [
+            {
+              "name": "settlement",
+              "foreign_key": "settlement_id",
+              "target": "BetterTogether::Geography::Settlement",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": []
+        },
+        {
+          "name": "BetterTogether::Geography::SettlementStatus",
+          "label": "Geography::SettlementStatus",
+          "source_path": "app/models/better_together/geography/settlement_status.rb",
+          "table_name": "better_together_geography_settlement_statuses",
+          "columns": [
+            [
+              "settlement_id",
+              "uuid FK"
+            ],
+            [
+              "authority",
+              "string"
+            ],
+            [
+              "license",
+              "string"
+            ],
+            [
+              "municipal_status",
+              "string"
+            ],
+            [
+              "name",
+              "string"
+            ],
+            [
+              "source_url",
+              "string"
+            ],
+            [
+              "valid_from",
+              "date"
+            ],
+            [
+              "valid_to",
+              "date"
+            ]
+          ],
+          "validations": [
+            "InclusionValidator: municipal_status (in=dynamic)",
+            "PresenceValidator: authority"
+          ],
+          "belongs_to": [
+            {
+              "name": "settlement",
+              "foreign_key": "settlement_id",
+              "target": "BetterTogether::Geography::Settlement",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": []
         },
         {
           "name": "BetterTogether::Geography::Space",
@@ -17211,6 +17326,8 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Geography::Space",
+            "Geography::SettlementStatus",
+            "Geography::SettlementIdentifier",
             "Geography::RegionSettlement",
             "Geography::LocatableLocation",
             "Geography::GeospatialSpace",
@@ -17315,6 +17432,15 @@
             "Geography::Settlement",
             "Geography::Region",
             "Address"
+          ]
+        },
+        {
+          "name": "BetterTogether::Geography::SettlementRecords",
+          "label": "Geography::SettlementRecords",
+          "capability": "Settlementrecords",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Geography::Settlement"
           ]
         },
         {
@@ -17467,6 +17593,8 @@
           "risk": "Seed portability can carry stale permissions or provenance unless metadata stays explicit.",
           "included_by": [
             "Geography::Space",
+            "Geography::SettlementStatus",
+            "Geography::SettlementIdentifier",
             "Geography::RegionSettlement",
             "Geography::LocatableLocation",
             "Geography::GeospatialSpace",
