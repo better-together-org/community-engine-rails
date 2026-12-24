@@ -15,7 +15,7 @@ module BetterTogether
     def show; end
 
     def create
-      @claim.person.update!(BetterTogether::NoticePreferences::KINDS.fetch(@claim.kind) => false)
+      @claim.person.switch_off_notice!(@claim.kind)
     end
 
     private

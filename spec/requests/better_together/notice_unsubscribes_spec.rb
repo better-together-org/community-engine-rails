@@ -26,6 +26,15 @@ RSpec.describe 'Notice unsubscribe links', :no_auth, :notices do
     expect(person.reload.notify_on_security).to be(true)
   end
 
+  it 'opts out even when the person record fails an unrelated validation' do
+    person.update_columns(preferences: person.preferences.merge('color_mode' => 'sepia'))
+    expect(person.reload).not_to be_valid
+
+    post better_together.notice_unsubscribe_path(token:, locale:)
+
+    expect(person.reload.notify_on_security).to be(false)
+  end
+
   it 'works on a private platform' do
     platform.update!(privacy: 'private')
 

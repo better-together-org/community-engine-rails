@@ -30,6 +30,12 @@ module BetterTogether
       end
     end
 
+    # Writes the preference alone, so a record that fails an unrelated validation can still opt out.
+    def switch_off_notice!(kind)
+      preferences = (notification_preferences || {}).merge(KINDS.fetch(kind.to_s).to_s => false)
+      update_columns(notification_preferences: preferences, updated_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
+    end
+
     def notice_enabled?(kind)
       notification_preferences.to_h.fetch(KINDS.fetch(kind.to_s).to_s, true) != false
     end

@@ -13,7 +13,8 @@ module BetterTogether
                               queue: :notifications
     deliver_by :email, mailer: 'BetterTogether::NoticeMailer', method: :notice, params: :email_params,
                        queue: :mailers do |config|
-      config.if = -> { recipient_has_email? && event.mailable? }
+      # Rechecked when the queued job runs, so unsubscribing also stops mail already waiting.
+      config.if = -> { recipient_has_email? && recipient.notice_enabled?(event.kind) && event.mailable? }
     end
 
     required_params :kind, :platform, :subject, :body
@@ -55,7 +56,14 @@ module BetterTogether
 
     def build_message(notification)
       for_locale = locale_for_notification(notification)
-      { title: title(for_locale), body: body(for_locale), url: }
+      {
+        title: toast_text(title(for_locale)),
+        body: toast_text(body(for_locale).truncate(140)),
+        # The browser shows a live notice only when this is present and not part of the current address.
+        identifier: url || "notice-#{notification.event_id}",
+        url: url&.gsub('"', '%22'),
+        unread_count: notification.recipient.notifications.unread.count
+      }
     end
 
     def email_params(notification)
@@ -67,6 +75,11 @@ module BetterTogether
     end
 
     private
+
+    # The live notice script inserts this text as HTML, so it must not be able to form tags.
+    def toast_text(text)
+      text.tr('<>', '‹›')
+    end
 
     def resolved_platform_id
       platform.id
