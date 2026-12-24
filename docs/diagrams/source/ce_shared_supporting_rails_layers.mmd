@@ -62,6 +62,10 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
     }
+    class BetterTogether__Api__V1__FollowsController["Api::V1::FollowsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization
+    }
     class BetterTogether__Api__V1__GeographyContinentsController["Api::V1::GeographyContinentsController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
@@ -243,6 +247,11 @@ classDiagram
     }
     class BetterTogether__FederationHubController["FederationHubController"] {
       <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__FollowsController["FollowsController"] {
+      <<Controller>>
+      models: Follow
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__FriendlyResourceController["FriendlyResourceController"] {
@@ -568,6 +577,12 @@ classDiagram
       concerns: BetterTogetherId, Seedable
       weak refs: target: federatable, owner: seeds
     }
+    class BetterTogether__Follow["Follow"] {
+      <<Model>>
+      table: better_together_follows
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: target: followable, owner: seeds
+    }
     class BetterTogether__InboundEmailMessage["InboundEmailMessage"] {
       <<Model>>
       table: better_together_inbound_email_messages
@@ -803,6 +818,7 @@ classDiagram
   BetterTogether__Api__V1__CommunitiesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__ConversationsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__EventsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__FollowsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__GeographyContinentsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__GeographyCountriesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__GeographyRegionsController --|> BetterTogether__Api__ApplicationController
@@ -848,6 +864,8 @@ classDiagram
   BetterTogether__Federation__LinkedSeedsController --|> BetterTogether__Federation__ApiController
   BetterTogether__Federation__OauthTokensController --|> BetterTogether__Federation__ApiController
   BetterTogether__FederationHubController --|> BetterTogether__ApplicationController
+  BetterTogether__FollowsController ..> BetterTogether__Follow : manages
+  BetterTogether__FollowsController --|> BetterTogether__ApplicationController
   BetterTogether__FriendlyResourceController --|> BetterTogether__ResourceController
   BetterTogether__Geography__ContinentsController --|> BetterTogether__ApplicationController
   BetterTogether__Geography__CountriesController --|> BetterTogether__FriendlyResourceController
@@ -938,6 +956,9 @@ classDiagram
   BetterTogether__FederatedPlatform --> BetterTogether__Community : community
   BetterTogether__FederatedPlatform --> BetterTogether__StorageConfiguration : active_storage_configuration
   BetterTogether__FederationContentGrant --> BetterTogether__PlatformConnection : platform_connection
+  BetterTogether__Follow --> BetterTogether__Platform : platform
+  BetterTogether__Follow --> BetterTogether__Person : person
+  BetterTogether__Follow --> BetterTogether__Community : community
   BetterTogether__InboundEmailMessage --> ActionMailbox__InboundEmail : inbound_email
   BetterTogether__InboundEmailMessage --> BetterTogether__Platform : platform
   BetterTogether__InboundEmailReplyToken --> BetterTogether__Person : recipient

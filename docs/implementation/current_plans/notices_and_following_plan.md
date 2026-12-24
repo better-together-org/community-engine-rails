@@ -50,6 +50,9 @@ Each criterion has a model, request, policy or job spec **and** an end-to-end br
 and follow its link. Nothing closes on a skipped or pending spec. The table of id to spec file is filled
 in by the PR that delivers the criterion.
 
+Following and muting (N3): AC-N13 to AC-N17 are in `spec/features/notices/following_spec.rb`, with model, policy,
+API and DOM contract specs for `Follow`.
+
 ## Design
 
 - `notification_preferences` gains `notify_on_outages`, `notify_on_security`, `notify_on_platform_updates`,

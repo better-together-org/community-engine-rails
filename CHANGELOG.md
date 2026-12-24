@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Following and muting
+
+- Members can follow a category in a community, watch a post, and mute a community's announcements. Posting or replying
+  watches the post; stopping stays stopped.
+- Followers are told once, with a title and link only, about posts and replies they can read. The `followed` notice switch
+  turns these off.
+- `GET/POST /api/v1/follows` for a person's own choices. Follows travel only in the operator's full seed export.
+- Migration adds `better_together_follows` and `posts.followers_notified_at` (already published posts count as announced).
+
 ### Broadcasts
 
 - Platform managers can send platform broadcasts (planned outages, security, platform updates) and community organizers announcements to their community, on screen and through `api/v1/broadcasts`, with preview, test send, scheduling and cancel.

@@ -88,8 +88,8 @@ classDiagram
       <<Model>>
       table: better_together_communities
       translates: description, name, slug
-      concerns: Base64ImageInput, BetterTogetherId, ContactData, Contactable +27
-      weak refs: owner: seeds, owner: contact_detail, owner: contacts, owner: event_hosts +19
+      concerns: Base64ImageInput, BetterTogetherId, ContactData, Contactable +28
+      weak refs: owner: seeds, owner: follows, owner: contact_detail, owner: contacts +20
     }
     class BetterTogether__CommunityInvitation["CommunityInvitation"] {
       <<Model>>
