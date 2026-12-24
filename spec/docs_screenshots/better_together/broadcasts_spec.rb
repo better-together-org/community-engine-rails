@@ -69,6 +69,15 @@ RSpec.describe 'Documentation screenshots for broadcasts',
     end
   end
 
+  it 'captures the host dashboard link' do
+    manager = create(:better_together_user, :confirmed, :platform_manager, password: 'SecureTest123!@#')
+    expect_capture('broadcast_host_link', '#host-broadcasts-link', 'Platform notices',
+                   ['Opens the list of platform broadcasts.'], role: 'platform_manager') do
+      sign_in(manager)
+      visit better_together.host_dashboard_path(locale:)
+    end
+  end
+
   it 'captures the compose form' do
     expect_capture('broadcast_compose', '#broadcast-form', 'Compose',
                    ['Write in one or more languages.', 'Leave the lists empty to reach every member.']) do

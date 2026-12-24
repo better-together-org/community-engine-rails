@@ -996,7 +996,7 @@ es:
         status: Estado
         test: Enviarme una copia de prueba
         time_zone: 'Zona horaria: %{zone}'
-      nav: Anuncios
+      nav: Difusiones
       new:
         title: Nueva difusión
       notices:

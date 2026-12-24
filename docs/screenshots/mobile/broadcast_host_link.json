@@ -1,0 +1,48 @@
+{
+  "name": "broadcast_host_link",
+  "device": "mobile",
+  "url": "/en/host",
+  "title": "Host Dashboard | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "notices",
+  "flow": "broadcast_host_link",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#host-broadcasts-link",
+      "title": "Platform notices",
+      "bullets": [
+        "Opens the list of platform broadcasts."
+      ],
+      "target": {
+        "x": 24.0,
+        "y": 259.390625,
+        "width": 114.5,
+        "height": 38.0,
+        "right": 138.5,
+        "bottom": 297.390625,
+        "center_x": 81.25,
+        "center_y": 278.390625
+      },
+      "avoid": {
+        "x": 24.0,
+        "y": 259.390625,
+        "width": 114.5,
+        "height": 38.0,
+        "right": 138.5,
+        "bottom": 297.390625,
+        "center_x": 81.25,
+        "center_y": 278.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 317.39,
+        "width": 270.0,
+        "height": 132,
+        "score": 959.609375
+      }
+    }
+  ]
+}

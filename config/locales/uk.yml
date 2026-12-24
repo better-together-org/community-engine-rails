@@ -984,7 +984,7 @@ uk:
         status: Стан
         test: Надіслати мені пробну копію
         time_zone: 'Часовий пояс: %{zone}'
-      nav: Оголошення
+      nav: Розсилки
       new:
         title: Нова розсилка
       notices:

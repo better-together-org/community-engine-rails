@@ -219,6 +219,9 @@ delivered once through `NoticeNotifier`, so the recipient switches above apply.
   mailing address. Nothing sends without confirmation or a mailing address.
 - API: `api/v1/broadcasts` (read), with create, update, `send`, `schedule` and `cancel` actions.
 
+- Seed packets carry the message, sender, community, status and counts, not who was picked. Planting sends
+  nothing: anything not already sent arrives canceled.
+
 Diagrams: [send flow](../../diagrams/source/notices_broadcast_send_flow.mmd),
 [models](../../diagrams/source/notices_following_models_erd.mmd).
 

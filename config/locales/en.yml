@@ -1001,7 +1001,7 @@ en:
         status: Status
         test: Send me a test copy
         time_zone: 'Time zone: %{zone}'
-      nav: Announcements
+      nav: Broadcasts
       new:
         title: New broadcast
       notices:

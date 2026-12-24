@@ -1000,7 +1000,7 @@ fr:
         status: État
         test: M’envoyer une copie d’essai
         time_zone: 'Fuseau horaire : %{zone}'
-      nav: Annonces
+      nav: Diffusions
       new:
         title: Nouvelle diffusion
       notices:
