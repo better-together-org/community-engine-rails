@@ -11,6 +11,19 @@ module NoticeHelpers
     user
   end
 
+  def notice_organizer(community, user = nil)
+    user ||= notice_member(BetterTogether::Platform.find_by(host: true))
+    role = BetterTogether::Role.find_by!(identifier: 'community_organizer', resource_type: 'BetterTogether::Community')
+    community.person_community_memberships.create!(member: user.person, role:, status: 'active')
+    user
+  end
+
+  def notice_community_member(community, user)
+    role = BetterTogether::Role.find_by!(identifier: 'community_member', resource_type: 'BetterTogether::Community')
+    community.person_community_memberships.create!(member: user.person, role:, status: 'active')
+    user
+  end
+
   def add_notice_mailing_address(community)
     community.create_contact_detail! unless community.contact_detail
     community.contact_detail.addresses.create!(attributes_for(:better_together_address, postal: true, primary_flag: true))

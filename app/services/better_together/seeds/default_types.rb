@@ -15,6 +15,7 @@ module BetterTogether
         register_redirects
         register_rbac
         register_people
+        register_notices
       end
 
       def self.register_content
@@ -295,8 +296,31 @@ module BetterTogether
         end
       end
 
+      # Broadcasts are history once they leave their platform: planting sends nothing, and whatever had not
+      # been sent arrives canceled, so it can never be sent from the copy. Who was picked is not carried.
+      def self.register_notices
+        Registry.register(:broadcast) do
+          model 'BetterTogether::Broadcast'
+          natural_key :created_at, within: :sender, via_attribute: true
+          attributes :kind, :status, :scheduled_at, :sent_at, :recipient_count, :created_at
+          translated :subject, :body
+          reference :sender, to: :person
+          reference :sent_by, to: :person, optional: true
+          reference :community, to: :community, optional: true
+          viewer_scoped
+          # On every write, not only the first: a later managed packet must not revive a canceled copy, and what
+          # was sent here stays sent.
+          before_save do |broadcast, _platform|
+            next broadcast.status = 'sent' if broadcast.status_in_database == 'sent'
+
+            broadcast.status = 'canceled' unless broadcast.sent?
+          end
+        end
+      end
+
       private_class_method :register_content, :register_discussions, :register_navigation, :register_files_and_events, :register_contacts,
-                           :register_redirects, :register_rbac, :register_people
+                           :register_redirects, :register_rbac, :register_people,
+                           :register_notices
     end
   end
 end

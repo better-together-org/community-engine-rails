@@ -1,0 +1,14 @@
+---
+title: Send now or later
+audience:
+- community_organizer
+- platform_organizer
+- end_user
+journey_step: Send now or later
+callouts:
+- :id: main
+  :title: Send now or later
+  :description: Nothing is sent until the box is ticked.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: broadcast_send
+device: desktop

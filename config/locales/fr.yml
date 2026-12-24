@@ -965,6 +965,69 @@ fr:
           le formulaire puis réessayez.
         submitted_too_quickly: Prenez un moment pour relire votre envoi avant de l'envoyer.
       trap_label: Laissez ce champ vide
+    broadcasts:
+      edit:
+        title: Modifier la diffusion
+      form:
+        audience: Destinataires
+        communities: Seulement ces communautés
+        community_audience_hint: Laissez vide pour joindre tous les membres de cette
+          communauté.
+        kind: Type d’avis
+        new_announcement: Nouvelle annonce
+        outage_hint: Réservez les avis de panne aux travaux planifiés.
+        people: Seulement ces personnes
+        people_hint: Seules les personnes dont vous pouvez voir le profil sont listées.
+        platform_audience_hint: Laissez les deux listes vides pour joindre tous les
+          membres de la plateforme.
+        save: Enregistrer le brouillon
+        unavailable_pick: Sélectionné auparavant, n’est plus disponible (désélectionnez
+          pour retirer)
+      index:
+        empty: Aucune diffusion à afficher.
+        new: Nouvelle diffusion
+        title: Diffusions
+      manage:
+        cancel: Annuler l’envoi programmé
+        confirm: J’ai vérifié le message et le nombre de destinataires
+        edit: Modifier la diffusion
+        footer_address: 'Les courriels indiqueront cette adresse postale : %{address}'
+        preview: Aperçu
+        recipients: Personnes dans le public visé
+        recipients_hint: Comprend les personnes qui ont désactivé ce type d’avis ;
+          elles ne reçoivent rien.
+        schedule: Programmer
+        schedule_heading: Envoyer plus tard
+        scheduled_at: Envoyer le
+        send_heading: Envoyer maintenant
+        send_now: Envoyer maintenant
+        status: État
+        test: M’envoyer une copie d’essai
+        time_zone: 'Fuseau horaire : %{zone}'
+      nav: Diffusions
+      new:
+        title: Nouvelle diffusion
+      notices:
+        canceled: L’envoi programmé a été annulé.
+        saved: Le brouillon a été enregistré.
+        scheduled: La diffusion est programmée.
+        sending: La diffusion est en cours d’envoi.
+        test_sent: Une copie d’essai a été envoyée à votre adresse courriel.
+      refused:
+        already_sent: Cette diffusion a déjà été envoyée ou annulée.
+        audience: Certaines personnes ou communautés choisies ne peuvent pas recevoir
+          ce message.
+        confirm: Confirmez d’abord que vous avez vérifié le message.
+        mailing_address: Ajoutez une adresse postale publique à la communauté avant
+          d’envoyer.
+        not_scheduled: Cette diffusion n’est pas programmée.
+        schedule_time: Choisissez une heure future.
+      statuses:
+        canceled: Annulée
+        draft: Brouillon
+        scheduled: Programmée
+        sending: Envoi en cours
+        sent: Envoyée
     buildings:
       add: Ajouter
       title: Bâtiments
@@ -4987,11 +5050,13 @@ fr:
       recurring_badge_aria_label: 'Se répète : %{summary}'
       recurring_badge_label: Se répète
       translated_field_hints:
+        body: Rédigez le message (au moins une langue doit être remplie)
         description: Description courte (au moins une langue doit être remplie)
         description_html: Description enrichie (mise en forme possible); au moins
           une langue doit être remplie)
         name: Entrez un nom (au moins une langue doit être remplie)
         slug: Identifiant URL-friendly (unique entre les langues)
+        subject: Un objet court et clair (au moins une langue doit être remplie)
       unpublished: Non publié
     short_links:
       edit:

@@ -73,6 +73,7 @@ module BetterTogether
     has_one :default_calendar, -> { where(name: 'Default') }, class_name: 'BetterTogether::Calendar'
     has_many :pages, class_name: 'BetterTogether::Page', dependent: :nullify
     has_many :posts, class_name: 'BetterTogether::Post', dependent: :nullify
+    has_many :broadcasts, class_name: 'BetterTogether::Broadcast', dependent: :destroy
 
     store_attributes :settings do
       contributors_display_visibility String, default: 'inherit'

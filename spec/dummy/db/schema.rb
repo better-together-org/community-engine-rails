@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_011422) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -247,6 +247,27 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_011422) do
     t.index ["creator_id"], name: "by_better_together_authorships_creator"
     t.index ["platform_id"], name: "index_better_together_authorships_on_platform_id"
     t.index ["role"], name: "by_better_together_authorships_role"
+  end
+
+  create_table "better_together_broadcasts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "kind", null: false
+    t.string "status", default: "draft", null: false
+    t.datetime "scheduled_at"
+    t.datetime "sent_at"
+    t.integer "recipient_count"
+    t.jsonb "audience", default: {}, null: false
+    t.uuid "community_id"
+    t.uuid "sender_id", null: false
+    t.uuid "sent_by_id"
+    t.uuid "platform_id", null: false
+    t.index ["community_id"], name: "index_better_together_broadcasts_on_community_id"
+    t.index ["platform_id", "status", "scheduled_at"], name: "index_bt_broadcasts_on_platform_status_schedule"
+    t.index ["platform_id"], name: "index_better_together_broadcasts_on_platform_id"
+    t.index ["sender_id"], name: "index_better_together_broadcasts_on_sender_id"
+    t.index ["sent_by_id"], name: "index_better_together_broadcasts_on_sent_by_id"
   end
 
   create_table "better_together_calendar_entries", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3018,6 +3039,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_011422) do
   add_foreign_key "better_together_ai_log_translations", "better_together_people", column: "initiator_id"
   add_foreign_key "better_together_ai_log_translations", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_authorships", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_broadcasts", "better_together_communities", column: "community_id"
+  add_foreign_key "better_together_broadcasts", "better_together_people", column: "sender_id"
+  add_foreign_key "better_together_broadcasts", "better_together_people", column: "sent_by_id", on_delete: :nullify
+  add_foreign_key "better_together_broadcasts", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_calendar_entries", "better_together_calendars", column: "calendar_id"
   add_foreign_key "better_together_calendar_entries", "better_together_events", column: "event_id"
   add_foreign_key "better_together_calendar_entries", "better_together_platforms", column: "platform_id"

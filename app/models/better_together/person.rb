@@ -79,6 +79,11 @@ module BetterTogether
       other.present? && block_related_person_ids.include?(other.id)
     end
 
+    has_many :sent_broadcasts, foreign_key: :sender_id, class_name: 'BetterTogether::Broadcast',
+                               inverse_of: :sender, dependent: :destroy
+    # No dependent option: the database clears sent_by, and the broadcast stays with its writer.
+    has_many :released_broadcasts, foreign_key: :sent_by_id, class_name: 'BetterTogether::Broadcast', # rubocop:disable Rails/HasManyOrHasOneDependent
+                                   inverse_of: :sent_by
     has_many :reports_made, foreign_key: :reporter_id, class_name: 'BetterTogether::Report', dependent: :destroy
     # Overrides Reportable's default (no dependent:) to preserve this model's pre-existing
     # cascade-delete behavior for reports filed against a person.
