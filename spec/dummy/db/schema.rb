@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2195,6 +2195,20 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.index ["url"], name: "index_better_together_platforms_on_url", unique: true
   end
 
+  create_table "better_together_post_read_states", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "person_id", null: false
+    t.uuid "post_id", null: false
+    t.uuid "platform_id", null: false
+    t.datetime "last_read_at", null: false
+    t.index ["person_id", "post_id", "platform_id"], name: "index_bt_post_read_states_on_person_post_platform", unique: true
+    t.index ["person_id"], name: "index_better_together_post_read_states_on_person_id"
+    t.index ["platform_id"], name: "index_better_together_post_read_states_on_platform_id"
+    t.index ["post_id"], name: "index_better_together_post_read_states_on_post_id"
+  end
+
   create_table "better_together_posts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -3288,6 +3302,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_platforms", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_platforms", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_platforms", "better_together_storage_configurations", column: "storage_configuration_id", deferrable: :deferred
+  add_foreign_key "better_together_post_read_states", "better_together_people", column: "person_id", on_delete: :cascade
+  add_foreign_key "better_together_post_read_states", "better_together_platforms", column: "platform_id", on_delete: :cascade
+  add_foreign_key "better_together_post_read_states", "better_together_posts", column: "post_id", on_delete: :cascade
   add_foreign_key "better_together_posts", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_posts", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_posts", "better_together_platforms", column: "platform_id"

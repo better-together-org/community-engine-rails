@@ -79,6 +79,7 @@ module BetterTogether
       other.present? && block_related_person_ids.include?(other.id)
     end
 
+    has_many :post_read_states, class_name: 'BetterTogether::PostReadState', dependent: :destroy, inverse_of: false
     has_many :reports_made, foreign_key: :reporter_id, class_name: 'BetterTogether::Report', dependent: :destroy
     # Overrides Reportable's default (no dependent:) to preserve this model's pre-existing
     # cascade-delete behavior for reports filed against a person.

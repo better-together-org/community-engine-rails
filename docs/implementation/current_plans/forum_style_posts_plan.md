@@ -94,6 +94,7 @@ spec. The table of id to spec file is filled in by the PR that delivers the crit
 - [Category colours](../../diagrams/source/forum_category_color_flow.mmd)
 - [Reply creation](../../diagrams/source/forum_reply_create_flow.mmd)
 - [Rich replies and reply-to](../../diagrams/source/forum_rich_reply_flow.mmd)
+- [New and unread](../../diagrams/source/forum_unread_flow.mmd)
 - [Reply moderation states](../../diagrams/source/forum_reply_states.mmd)
 - [Topics listing](../../diagrams/source/forum_topics_listing_flow.mmd)
 - [Seed export and planting](../../diagrams/source/forum_seed_export_flow.mmd)

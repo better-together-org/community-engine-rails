@@ -301,6 +301,7 @@ flowchart TB
     BetterTogether__PlatformSnippet_polymorphic_summary["PlatformSnippet\nowner: seeds"]
     BetterTogether__PlatformSnippetAudit_polymorphic_summary["PlatformSnippetAudit\nowner: seeds"]
     BetterTogether__PlatformTrustedDomain_polymorphic_summary["PlatformTrustedDomain\nowner: seeds"]
+    BetterTogether__PostReadState_polymorphic_summary["PostReadState\nowner: seeds"]
     BetterTogether__Quota_polymorphic_summary["Quota\ntarget: owner, owner: seeds"]
     BetterTogether__QuotaBalance_polymorphic_summary["QuotaBalance\nowner: seeds"]
     BetterTogether__QuotaGrant_polymorphic_summary["QuotaGrant\ntarget: owner, target: granted_by, owner: seeds"]
@@ -351,7 +352,8 @@ flowchart TB
     BetterTogether__PlatformIdentityProviderDomain_polymorphic_summary ~~~ BetterTogether__PlatformSnippet_polymorphic_summary
     BetterTogether__PlatformSnippet_polymorphic_summary ~~~ BetterTogether__PlatformSnippetAudit_polymorphic_summary
     BetterTogether__PlatformSnippetAudit_polymorphic_summary ~~~ BetterTogether__PlatformTrustedDomain_polymorphic_summary
-    BetterTogether__PlatformTrustedDomain_polymorphic_summary ~~~ BetterTogether__Quota_polymorphic_summary
+    BetterTogether__PlatformTrustedDomain_polymorphic_summary ~~~ BetterTogether__PostReadState_polymorphic_summary
+    BetterTogether__PostReadState_polymorphic_summary ~~~ BetterTogether__Quota_polymorphic_summary
     BetterTogether__Quota_polymorphic_summary ~~~ BetterTogether__QuotaBalance_polymorphic_summary
     BetterTogether__QuotaBalance_polymorphic_summary ~~~ BetterTogether__QuotaGrant_polymorphic_summary
     BetterTogether__QuotaGrant_polymorphic_summary ~~~ BetterTogether__QuotaReservation_polymorphic_summary

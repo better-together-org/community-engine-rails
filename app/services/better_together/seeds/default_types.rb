@@ -108,6 +108,15 @@ module BetterTogether
           reference :hidden_by, to: :person, optional: true
           viewer_scoped
         end
+        Registry.register(:post_read_state) do
+          model 'BetterTogether::PostReadState'
+          natural_key by_refs: %i[person post]
+          attributes :last_read_at
+          reference :person, to: :person
+          reference :post, to: :post
+          # Only the operator's full export carries what people have read.
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
+        end
         Registry.register(:comment_config) do
           model 'BetterTogether::CommentConfig'
           natural_key by_refs: %i[commentable]

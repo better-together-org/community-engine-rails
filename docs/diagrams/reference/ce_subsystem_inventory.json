@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T17:26:33Z",
+  "generated_at": "2026-12-24T18:09:40Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -4178,6 +4178,12 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::PostReadState",
+          "to": "BetterTogether::Person",
+          "label": "person (person_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::PersonMessagingGrant",
           "to": "BetterTogether::Person",
           "label": "grantor (grantor_id)",
@@ -8243,6 +8249,12 @@
         },
         {
           "from": "BetterTogether::Quota",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::PostReadState",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -14840,6 +14852,12 @@
           "to": "BetterTogether::Content::Link",
           "label": "link (link_id)",
           "source_subsystem": "metrics_search_ai"
+        },
+        {
+          "from": "BetterTogether::PostReadState",
+          "to": "BetterTogether::Post",
+          "label": "post (post_id)",
+          "source_subsystem": "shared_supporting"
         }
       ]
     },
@@ -33312,6 +33330,93 @@
           ]
         },
         {
+          "name": "BetterTogether::PostReadState",
+          "label": "PostReadState",
+          "source_path": "app/models/better_together/post_read_state.rb",
+          "table_name": "better_together_post_read_states",
+          "columns": [
+            [
+              "person_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "post_id",
+              "uuid FK"
+            ],
+            [
+              "last_read_at",
+              "datetime"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: last_read_at",
+            "UniquenessValidator: post_id (scope=[:person_id, :platform_id])"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "person",
+              "foreign_key": "person_id",
+              "target": "BetterTogether::Person",
+              "optional": false
+            },
+            {
+              "name": "post",
+              "foreign_key": "post_id",
+              "target": "BetterTogether::Post",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "person",
+              "foreign_key": "person_id",
+              "target": "BetterTogether::Person",
+              "optional": false,
+              "target_subsystem": "identity_access"
+            },
+            {
+              "name": "post",
+              "foreign_key": "post_id",
+              "target": "BetterTogether::Post",
+              "optional": false,
+              "target_subsystem": "content_publishing"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::Quota",
           "label": "Quota",
           "source_path": "app/models/better_together/quota.rb",
@@ -35487,6 +35592,17 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::V1::PostReadStatesController",
+          "label": "Api::V1::PostReadStatesController",
+          "source_path": "app/controllers/better_together/api/v1/post_read_states_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization"
+          ]
+        },
+        {
           "name": "BetterTogether::Api::V1::QuotaBalancesController",
           "label": "Api::V1::QuotaBalancesController",
           "source_path": "app/controllers/better_together/api/v1/quota_balances_controller.rb",
@@ -36692,6 +36808,7 @@
             "Api::V1::QuotasController",
             "Api::V1::QuotaUsagesController",
             "Api::V1::QuotaBalancesController",
+            "Api::V1::PostReadStatesController",
             "Api::V1::PersonDeletionRequestsController",
             "Api::V1::PersonDataExportsController",
             "Api::V1::PersonCommunityMembershipsController",
@@ -36738,6 +36855,7 @@
             "Api::V1::QuotasController",
             "Api::V1::QuotaUsagesController",
             "Api::V1::QuotaBalancesController",
+            "Api::V1::PostReadStatesController",
             "Api::V1::PersonDeletionRequestsController",
             "Api::V1::PersonDataExportsController",
             "Api::V1::PersonCommunityMembershipsController",
@@ -36815,6 +36933,7 @@
             "QuotaGrant",
             "QuotaBalance",
             "Quota",
+            "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
             "MessageRequest",
@@ -37613,6 +37732,7 @@
             "QuotaGrant",
             "QuotaBalance",
             "Quota",
+            "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
             "MessageRequest",
@@ -37819,6 +37939,7 @@
             "QuotaGrant",
             "QuotaBalance",
             "Quota",
+            "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
             "MessageRequest",
@@ -38521,6 +38642,24 @@
           "to": "BetterTogether::Role",
           "label": "role (role_id)",
           "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::PostReadState",
+          "to": "BetterTogether::Person",
+          "label": "person (person_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::PostReadState",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::PostReadState",
+          "to": "BetterTogether::Post",
+          "label": "post (post_id)",
+          "target_subsystem": "content_publishing"
         },
         {
           "from": "BetterTogether::Quota",

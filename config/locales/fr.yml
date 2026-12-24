@@ -1105,6 +1105,9 @@ fr:
       hide_replies: Masquer les réponses
       in_reply_to: En réponse à %{name}
       in_reply_to_earlier: En réponse à un commentaire précédent
+      jump_to_unread:
+        one: Aller à la réponse non lue
+        other: Aller à la première des %{count} réponses non lues
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
       removed: Cette réponse a été retirée.
       report: Signaler le commentaire
@@ -1112,6 +1115,7 @@ fr:
       section_heading: Commentaires
       show_replies: Afficher les réponses
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
+      unread: Nouvelle
     communities:
       form:
         allow_membership_requests: Autoriser les demandes d'adhésion
@@ -4325,12 +4329,17 @@ fr:
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
       topic:
+        jump_to_unread: Aller à la première réponse non lue
         last_activity: Dernière activité
+        new: Nouveau
         pinned: Épinglé
         posters: Participants à cette discussion
         replies:
           one: "%{count} réponse"
           other: "%{count} réponses"
+        unread:
+          one: "%{count} réponse non lue"
+          other: "%{count} réponses non lues"
       updated_on_short: Mis à jour
       view_post: Voir la publication
     primary: Principal

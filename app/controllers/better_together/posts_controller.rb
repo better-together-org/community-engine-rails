@@ -26,6 +26,11 @@ module BetterTogether
       load_authors
     end
 
+    def show
+      mark_discussion_read
+      super
+    end
+
     def create
       BetterTogether::Authorship.with_creator(helpers.current_person) do
         super
@@ -95,12 +100,38 @@ module BetterTogether
       current_user.present? && BetterTogether::FeatureGate.enabled?('forum_views', actor: current_user)
     end
 
+    # Remembers when the person opened this discussion, and which replies arrived since the time before. Hovering a
+    # link preloads the page, which is not reading it.
+    def mark_discussion_read
+      return unless forum_views? && @post.published_at&.past? && !prefetch?
+
+      earlier = BetterTogether::PostReadState.read!(current_user.person, @post)
+      @unread_reply_ids = unread_since(earlier)
+    end
+
+    def unread_since(earlier)
+      return [] unless earlier
+
+      BetterTogether::TopicListing.new(user: current_user)
+                                  .replies_since({ @post.id => earlier }, excluding: current_user.person)
+                                  .fetch(@post.id, [])
+    end
+
+    def prefetch?
+      [request.headers['Sec-Purpose'], request.headers['X-Sec-Purpose']].join.include?('prefetch')
+    end
+
     def list_as_topics
       listing = BetterTogether::TopicListing.new(user: current_user)
       ordered = listing.order(@posts, pins_first: params[:community_id].present?)
       @posts = ordered.page(params[:page]).per(@posts.limit_value).includes(post_index_includes)
-      @topic_summaries = listing.summaries(@posts.to_a)
+      summarise_topics(listing)
       prepare_start_a_topic
+    end
+
+    def summarise_topics(listing)
+      @topic_summaries = listing.summaries(@posts.to_a)
+      @unread_marks = BetterTogether::UnreadMarks.new(user: current_user).for(@posts.to_a)
     end
 
     # The button follows the same rule as the form, so it is checked on what it would create.

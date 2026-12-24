@@ -1087,6 +1087,11 @@ uk:
       hide_replies: Сховати відповіді
       in_reply_to: У відповідь %{name}
       in_reply_to_earlier: У відповідь на попередній коментар
+      jump_to_unread:
+        few: Перейти до першої з %{count} непрочитаних відповідей
+        many: Перейти до першої з %{count} непрочитаних відповідей
+        one: Перейти до непрочитаної відповіді
+        other: Перейти до першої з %{count} непрочитаних відповідей
       publishing_agreement_required_html: Ви повинні %{link}, перш ніж зможете коментувати.
       removed: Цю відповідь вилучено.
       report: Поскаржитися на коментар
@@ -1094,6 +1099,7 @@ uk:
       section_heading: Коментарі
       show_replies: Показати відповіді
       sign_in_to_comment: Увійдіть, щоб долучитися до розмови.
+      unread: Нова
     communities:
       form:
         allow_membership_requests: Дозволити запити на членство
@@ -4282,7 +4288,9 @@ uk:
       robot_authors: Автори-роботи
       save_post: Зберегти пост
       topic:
+        jump_to_unread: Перейти до першої непрочитаної відповіді
         last_activity: Остання активність
+        new: Нове
         pinned: Закріплено
         posters: Учасники обговорення
         replies:
@@ -4290,6 +4298,11 @@ uk:
           many: "%{count} відповідей"
           one: "%{count} відповідь"
           other: "%{count} відповідей"
+        unread:
+          few: "%{count} непрочитаних відповідей"
+          many: "%{count} непрочитаних відповідей"
+          one: "%{count} непрочитана відповідь"
+          other: "%{count} непрочитаних відповідей"
       updated_on_short: Оновлено
       view_post: Переглянути пост
     primary: Основний
