@@ -124,9 +124,10 @@ flowchart TB
     BetterTogether__Geography__GeospatialSpace_polymorphic_summary["Geography::GeospatialSpace\ntarget: geospatial, owner: seeds"]
     BetterTogether__Geography__LocatableLocation_polymorphic_summary["Geography::LocatableLocation\ntarget: locatable, target: location, owner: seeds"]
     BetterTogether__Geography__Map_polymorphic_summary["Geography::Map\nfamily: 5 models\ntarget: mappable, owner: seeds, owner: slugs, owner: views, owner: string_translations +6"]
-    BetterTogether__Geography__Region_polymorphic_summary["Geography::Region\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +5"]
+    BetterTogether__Geography__PlaceVersion_polymorphic_summary["Geography::PlaceVersion\ntarget: place, owner: seeds"]
+    BetterTogether__Geography__Region_polymorphic_summary["Geography::Region\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +6"]
     BetterTogether__Geography__RegionSettlement_polymorphic_summary["Geography::RegionSettlement\nowner: seeds"]
-    BetterTogether__Geography__Settlement_polymorphic_summary["Geography::Settlement\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +6"]
+    BetterTogether__Geography__Settlement_polymorphic_summary["Geography::Settlement\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +7"]
     BetterTogether__Geography__SettlementIdentifier_polymorphic_summary["Geography::SettlementIdentifier\nowner: seeds"]
     BetterTogether__Geography__SettlementStatus_polymorphic_summary["Geography::SettlementStatus\nowner: seeds"]
     BetterTogether__Geography__Space_polymorphic_summary["Geography::Space\nowner: seeds, owner: slugs, owner: string_translations"]
@@ -139,7 +140,8 @@ flowchart TB
     BetterTogether__Geography__CountryContinent_polymorphic_summary ~~~ BetterTogether__Geography__GeospatialSpace_polymorphic_summary
     BetterTogether__Geography__GeospatialSpace_polymorphic_summary ~~~ BetterTogether__Geography__LocatableLocation_polymorphic_summary
     BetterTogether__Geography__LocatableLocation_polymorphic_summary ~~~ BetterTogether__Geography__Map_polymorphic_summary
-    BetterTogether__Geography__Map_polymorphic_summary ~~~ BetterTogether__Geography__Region_polymorphic_summary
+    BetterTogether__Geography__Map_polymorphic_summary ~~~ BetterTogether__Geography__PlaceVersion_polymorphic_summary
+    BetterTogether__Geography__PlaceVersion_polymorphic_summary ~~~ BetterTogether__Geography__Region_polymorphic_summary
     BetterTogether__Geography__Region_polymorphic_summary ~~~ BetterTogether__Geography__RegionSettlement_polymorphic_summary
     BetterTogether__Geography__RegionSettlement_polymorphic_summary ~~~ BetterTogether__Geography__Settlement_polymorphic_summary
     BetterTogether__Geography__Settlement_polymorphic_summary ~~~ BetterTogether__Geography__SettlementIdentifier_polymorphic_summary

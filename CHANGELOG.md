@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Recipients can read and report what was sent to them.
 
 ### Added
+- Regions and settlements can record the name and boundary they had over a date range (`Geography::PlaceVersion`, `place.version_on(date)`, `place.current_version`). A host with its own version table renames it before this migration runs and keeps its rows.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
 - Replies can be edited by their author and hidden or restored by moderators; removing a reply now leaves a placeholder instead of deleting the row. Posts can be locked and pinned. Earlier words of reported content are kept on the safety case. The `comments` API gains update; the `posts` API gains `pinned_at`, `locked_at`, `reply_count` and `last_activity_at`.
 - Topics view on the posts index and community Posts tab, behind the `forum_views` feature gate (off by default): pinned posts first, then latest reply, with categories, posters and reply counts limited to replies the viewer may read, and a "Start a topic" button. Adds `posts.pinned_at`.

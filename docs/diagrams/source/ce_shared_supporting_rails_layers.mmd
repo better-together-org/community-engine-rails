@@ -552,7 +552,7 @@ classDiagram
     class BetterTogether__EventOccurrence["EventOccurrence"] {
       <<Model>>
       table: better_together_event_occurrences
-      concerns: BetterTogetherId, Commentable, Geography::Locatable::AddressData, Geography::Locatable::LocatedIn +3
+      concerns: BetterTogetherId, Commentable, Geography::Locatable::AddressData, Geography::Locatable::LocatedIn +4
       weak refs: owner: seeds, owner: comments, owner: comment_config, owner: map +2
     }
     class BetterTogether__EventSeriesSession["EventSeriesSession"] {
