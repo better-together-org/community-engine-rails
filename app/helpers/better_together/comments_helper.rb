@@ -6,6 +6,17 @@ module BetterTogether
   # background broadcast_append_to/broadcast_remove_to jobs (no Warden/current_user
   # there — see ApplicationHelper#safe_current_user/#safe_current_person).
   module CommentsHelper
+    # Groups replies by the one they answer; nil holds those that answer none the viewer can see.
+    def comment_threads(comments)
+      list = comments.to_a.sort_by(&:created_at)
+      shown = list.to_set(&:id)
+      list.group_by { |comment| comment.reply_to_id if shown.include?(comment.reply_to_id) }
+    end
+
+    def reply_total(comment, children)
+      children.fetch(comment.id, []).sum { |answer| 1 + reply_total(answer, children) }
+    end
+
     def rich_replies?
       user = safe_current_user
       user.present? && BetterTogether::FeatureGate.enabled?('rich_replies', actor: user)

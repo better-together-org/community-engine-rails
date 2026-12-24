@@ -118,6 +118,33 @@ RSpec.describe 'Rich replies and reply-to', :accessibility, :js, :no_auth, retry
                                  commenter_name: reader.person.name)])
   end
 
+  it 'AC-F11 nests answers under what they answer, and lets a thread be collapsed', :aggregate_failures do
+    first = create(:comment, commentable: post_record, creator: author.person, platform:, content: 'Who has seeds?')
+    answer = create(:comment, commentable: post_record, creator: reader.person, platform:, content: 'I do',
+                              reply_to: first)
+    create(:comment, commentable: post_record, creator: author.person, platform:, content: 'Which ones?',
+                     reply_to: answer)
+    other = create(:comment, commentable: post_record, creator: author.person, platform:, content: 'New subject')
+    open_post(reader)
+    first_thread = "##{ActionView::RecordIdentifier.dom_id(first, :thread)}"
+
+    expect(page).to have_css("#{first_thread} ##{answer.anchor_id}")
+    expect(page).to have_css("#{first_thread} .comment-replies .comment-replies .comment-body", text: 'Which ones?')
+    expect(page).to have_no_css("#{first_thread} ##{other.anchor_id}")
+    expect(page).to have_css("#{first_thread} > .comment-replies > summary [data-reply-count]", text: '2')
+    expect_no_axe_violations
+
+    find("#{first_thread} > .comment-replies > summary").click
+    expect(page).to have_no_text('Which ones?')
+    expect(page).to have_css("#{first_thread} > .comment-replies > summary",
+                             text: I18n.t('better_together.comments.show_replies'))
+    expect(page).to have_text('New subject')
+    expect_no_axe_violations
+
+    find("#{first_thread} > .comment-replies > summary").send_keys(:enter)
+    expect(page).to have_text('Which ones?')
+  end
+
   it 'AC-F12 shows an older plain reply as before' do
     create(:comment, commentable: post_record, creator: author.person, platform:, content: "Line one\nLine two")
     switch_rich_replies

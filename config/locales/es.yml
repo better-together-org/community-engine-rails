@@ -1097,6 +1097,7 @@ es:
         submit: Publicar comentario
       hidden: Esta respuesta está oculta.
       hide: Ocultar respuesta
+      hide_replies: Ocultar respuestas
       in_reply_to: En respuesta a %{name}
       in_reply_to_earlier: En respuesta a un comentario anterior
       publishing_agreement_required_html: Debes %{link} antes de poder comentar.
@@ -1104,6 +1105,7 @@ es:
       report: Reportar comentario
       restore: Restaurar respuesta
       section_heading: Comentarios
+      show_replies: Mostrar respuestas
       sign_in_to_comment: Inicia sesión para participar en la conversación.
     communities:
       form:

@@ -13,36 +13,37 @@
       "selector": ".comment-in-reply-to",
       "title": "Replying in context",
       "bullets": [
-        "An answer names the reply it answers and links to it",
+        "Answers sit under what they answer, joined by a line",
+        "Each thread can be hidden and shown",
         "Replies can hold formatting and images"
       ],
       "target": {
-        "x": 64.5,
-        "y": 1302.984375,
-        "width": 1296.0,
+        "x": 98.5,
+        "y": 756.984375,
+        "width": 1262.0,
         "height": 21.0,
         "right": 1360.5,
-        "bottom": 1323.984375,
-        "center_x": 712.5,
-        "center_y": 1313.484375
+        "bottom": 777.984375,
+        "center_x": 729.5,
+        "center_y": 767.484375
       },
       "avoid": {
-        "x": 64.5,
-        "y": 1302.984375,
-        "width": 1296.0,
+        "x": 98.5,
+        "y": 756.984375,
+        "width": 1262.0,
         "height": 21.0,
         "right": 1360.5,
-        "bottom": 1323.984375,
-        "center_x": 712.5,
-        "center_y": 1313.484375
+        "bottom": 777.984375,
+        "center_x": 729.5,
+        "center_y": 767.484375
       },
       "placement": {
         "side": "above",
-        "x": 522.5,
-        "y": 1098.98,
+        "x": 539.5,
+        "y": 500.98,
         "width": 380,
-        "height": 184,
-        "score": 1302.984375
+        "height": 236,
+        "score": 756.984375
       }
     }
   ]

@@ -8,9 +8,9 @@ module BetterTogether
     discard_on ActiveJob::DeserializationError
 
     def perform(comment)
-      html = BetterTogether::ApplicationController.render(partial: 'better_together/comments/comment',
+      html = BetterTogether::ApplicationController.render(partial: 'better_together/comments/thread',
                                                           locals: { comment: })
-      Turbo::StreamsChannel.broadcast_append_to(comment.commentable, target: comment.comments_stream_target,
+      Turbo::StreamsChannel.broadcast_append_to(comment.commentable, target: comment.thread_stream_target,
                                                                      content: html)
     end
   end

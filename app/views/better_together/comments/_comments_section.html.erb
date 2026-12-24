@@ -7,11 +7,12 @@
 
     <%= turbo_stream_from commentable %>
 
-    <div id="<%= commentable.comments_stream_target %>" data-controller="better_together--comments">
-      <%= render partial: 'better_together/comments/comment',
-                 collection: policy_scope(commentable.comments),
-                 as: :comment %>
-    </div>
+    <% threads = comment_threads(policy_scope(commentable.comments)) %>
+    <ol id="<%= commentable.comments_stream_target %>" class="comment-list list-unstyled"
+        data-controller="better_together--comments">
+      <%= render partial: 'better_together/comments/thread', collection: threads.fetch(nil, []), as: :comment,
+                 locals: { children: threads } %>
+    </ol>
 
     <% denial_reason = comment_denial_reason(commentable) %>
     <% if denial_reason.nil? %>

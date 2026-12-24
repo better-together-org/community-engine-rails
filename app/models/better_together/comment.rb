@@ -43,6 +43,11 @@ module BetterTogether
       content
     end
 
+    # Where a new reply appears in an open thread: under the one it answers, or at the end.
+    def thread_stream_target
+      reply_to ? ActionView::RecordIdentifier.dom_id(reply_to, :replies) : comments_stream_target
+    end
+
     # How formatting travels in seed packets. Images belong to the platform that holds them and are not carried.
     def rich_content_html
       rich_content.body&.to_trix_html if rich_content.present?

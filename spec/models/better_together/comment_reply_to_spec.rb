@@ -6,6 +6,16 @@ RSpec.describe BetterTogether::Comment do
   let(:post_record) { create(:post) }
   let(:first) { create(:comment, commentable: post_record, content: 'First') }
 
+  it 'sends a live answer to the thread it belongs in', :aggregate_failures do
+    answer = create(:comment, commentable: post_record, reply_to: first)
+
+    expect(first.thread_stream_target).to eq(first.comments_stream_target)
+    expect(answer.thread_stream_target).to eq(ActionView::RecordIdentifier.dom_id(first, :replies))
+    BetterTogether::CommentAppendJob.perform_now(answer)
+    sent = ActionCable.server.pubsub.broadcasts(post_record.to_gid_param).join
+    expect(sent).to include(answer.thread_stream_target, ActionView::RecordIdentifier.dom_id(answer, :thread))
+  end
+
   it 'refuses to answer a reply from another discussion' do
     elsewhere = create(:comment, commentable: create(:post), content: 'Elsewhere')
 

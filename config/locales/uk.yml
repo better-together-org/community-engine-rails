@@ -1084,6 +1084,7 @@ uk:
         submit: Опублікувати коментар
       hidden: Цю відповідь приховано.
       hide: Приховати відповідь
+      hide_replies: Сховати відповіді
       in_reply_to: У відповідь %{name}
       in_reply_to_earlier: У відповідь на попередній коментар
       publishing_agreement_required_html: Ви повинні %{link}, перш ніж зможете коментувати.
@@ -1091,6 +1092,7 @@ uk:
       report: Поскаржитися на коментар
       restore: Відновити відповідь
       section_heading: Коментарі
+      show_replies: Показати відповіді
       sign_in_to_comment: Увійдіть, щоб долучитися до розмови.
     communities:
       form:

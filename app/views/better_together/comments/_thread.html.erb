@@ -1,0 +1,19 @@
+<%# locals: (comment:, children: {}) %>
+<%# `children` maps a reply's id to the replies that answer it. Live updates render a thread with none. %>
+<% answers = children.fetch(comment.id, []) %>
+<li id="<%= dom_id(comment, :thread) %>" class="comment-thread">
+  <%= render 'better_together/comments/comment', comment: comment %>
+
+  <%# Hidden by CSS while empty, so a live reply has somewhere to arrive. %>
+  <details class="comment-replies" open>
+    <summary class="comment-replies-toggle small">
+      <span class="when-open"><%= t('better_together.comments.hide_replies') %></span>
+      <span class="when-closed"><%= t('better_together.comments.show_replies') %></span>
+      (<span data-reply-count><%= reply_total(comment, children) %></span>)
+    </summary>
+    <ol id="<%= dom_id(comment, :replies) %>" class="comment-list list-unstyled">
+      <%= render partial: 'better_together/comments/thread', collection: answers, as: :comment,
+                 locals: { children: children } %>
+    </ol>
+  </details>
+</li>

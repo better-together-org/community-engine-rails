@@ -45,12 +45,17 @@ RSpec.describe 'Documentation screenshots for rich replies',
 
   def thread
     @thread ||= begin
-      first = create(:comment, commentable: topic, creator: author, platform:, created_at: 2.hours.ago,
-                               content: nil, rich_content: '<div>I can bring <strong>tomato</strong> seedlings.</div>')
-      create(:comment, commentable: topic, creator: author, platform:, reply_to: first, created_at: 1.hour.ago,
-                       content: 'Saturday works for me.')
+      first = say(2.hours.ago, content: nil,
+                               rich_content: '<div>I can bring <strong>tomato</strong> seedlings.</div>')
+      second = say(1.hour.ago, content: 'Saturday works for me.', reply_to: first)
+      say(50.minutes.ago, content: 'Morning or afternoon?', reply_to: second)
+      say(40.minutes.ago, content: 'Separately: who has spare pots?')
       first
     end
+  end
+
+  def say(at, **words)
+    create(:comment, commentable: topic, creator: author, platform:, created_at: at, **words)
   end
 
   def metadata_for(flow)
@@ -64,6 +69,8 @@ RSpec.describe 'Documentation screenshots for rich replies',
     expect(page).to have_css(selector)
     page.execute_script("document.querySelectorAll('.alert').forEach((el) => el.remove())")
     wait_for_layout
+    # Instant, so nothing is still moving when the page is measured. Plain captures need it too.
+    page.execute_script('document.querySelector(".comments-section").scrollIntoView({ behavior: "instant" })')
   end
 
   # The banner and the editor change the layout when they arrive; callouts are placed after that.
@@ -91,7 +98,8 @@ RSpec.describe 'Documentation screenshots for rich replies',
     thread
     expect_both_captures('rich_replies_thread', path: better_together.post_path(topic, locale: I18n.default_locale),
                                                 selector: '.comment-in-reply-to', title: 'Replying in context',
-                                                bullets: ['An answer names the reply it answers and links to it',
+                                                bullets: ['Answers sit under what they answer, joined by a line',
+                                                          'Each thread can be hidden and shown',
                                                           'Replies can hold formatting and images'])
   end
 

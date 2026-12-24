@@ -29,6 +29,10 @@ RSpec.describe 'Rich replies DOM contract', :skip_host_setup, type: :request do 
     expect(page_html.at_css('#new_comment trix-editor#comment_rich_content')).to be_present
     expect(page_html.at_css('#new_comment #comment-answering')).to be_present
     expect(page_html.at_css("#new_comment input[name='comment[reply_to_id]']")['value']).to eq(first.id)
+    thread = "##{ActionView::RecordIdentifier.dom_id(first, :thread)}"
+    expect(page_html.at_css("#{thread} ##{ActionView::RecordIdentifier.dom_id(first, :replies)} ##{answer.anchor_id}"))
+      .to be_present
+    expect(page_html.at_css("#{thread} details.comment-replies[open] summary")).to be_present
     link = page_html.at_css("##{answer.anchor_id} .comment-in-reply-to a")
     expect(link['href']).to eq("##{first.anchor_id}")
   end

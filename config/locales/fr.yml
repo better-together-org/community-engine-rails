@@ -1102,6 +1102,7 @@ fr:
         submit: Publier le commentaire
       hidden: Cette réponse est masquée.
       hide: Masquer la réponse
+      hide_replies: Masquer les réponses
       in_reply_to: En réponse à %{name}
       in_reply_to_earlier: En réponse à un commentaire précédent
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
@@ -1109,6 +1110,7 @@ fr:
       report: Signaler le commentaire
       restore: Rétablir la réponse
       section_heading: Commentaires
+      show_replies: Afficher les réponses
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
     communities:
       form:

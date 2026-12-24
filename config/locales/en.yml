@@ -1101,6 +1101,7 @@ en:
         submit: Post comment
       hidden: This reply is hidden.
       hide: Hide reply
+      hide_replies: Hide replies
       in_reply_to: In reply to %{name}
       in_reply_to_earlier: In reply to an earlier comment
       publishing_agreement_required_html: You must %{link} before you can comment.
@@ -1108,6 +1109,7 @@ en:
       report: Report comment
       restore: Restore reply
       section_heading: Comments
+      show_replies: Show replies
       sign_in_to_comment: Sign in to join the conversation.
     communities:
       form:
