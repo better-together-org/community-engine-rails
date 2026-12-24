@@ -616,7 +616,8 @@ FORCE=1 THRESHOLD=0.0001 IDENTIFIER=corner-brook bin/rails better_together:geogr
 1. The OpenStreetMap object already recorded in `space.metadata['boundary_source']` (`osm_type`, `osm_id`) is fetched
    by id (`/lookup`, `NominatimOsmLookup`), so a re-import returns the same feature.
 2. Otherwise a name search with the parents appended ("Corner Brook, Newfoundland and Labrador, Canada"), taking the
-   first result with polygon geometry and preferring an administrative boundary over other polygons.
+   first result with polygon geometry and preferring an administrative boundary over other polygons. A settlement's
+   polygon must also hold the settlement's own point (within 100 m).
 
 Polygons are simplified by Nominatim (`polygon_threshold`, degrees; default 0.0005, about 50 m; set
 `NOMINATIM_POLYGON_THRESHOLD` or `THRESHOLD`) so a stored boundary is a few KB. When Nominatim has only a point (or
