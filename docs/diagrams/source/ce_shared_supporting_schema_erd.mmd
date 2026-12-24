@@ -12,6 +12,7 @@ erDiagram
   EXT_PERSON o|--o{ BROADCASTS : "sent_by / sent_by_id"
   EXT_NOTICED_EVENT ||--o{ NOTICED_NOTIFICATIONS : "event / event_id"
   EXT_PLATFORM o|--o{ NOTICED_NOTIFICATIONS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ COMMENT_CONFIGS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTACT_DETAILS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTENT_SECURITY_FINDINGS : "platform / platform_id"
   CONTENT_SECURITY_ITEMS ||--o{ CONTENT_SECURITY_FINDINGS : "item / item_id"
