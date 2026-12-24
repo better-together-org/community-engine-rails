@@ -1267,6 +1267,9 @@ fr:
             identifier_placeholder: "(facultatif)"
             privacy_hint: Choisissez qui peut voir ce bloc. Les blocs d'une page publique
               doivent être Publics.
+            tab_label_hint: Les blocs voisins qui ont un nom d’onglet s’affichent
+              sous forme d’onglets. Laissez vide pour un bloc normal.
+            tab_label_summary: Afficher comme onglet de la page
           image:
             library:
               empty: Aucun téléversement d'image révisé n'est encore disponible dans
@@ -3250,6 +3253,8 @@ fr:
       removed: Vous avez été retiré comme auteur sur %{page_title}
       removed_by: "%{actor_name} a retiré votre autorat sur %{page_title}"
     pages:
+      block_tabs:
+        label: Sections de la page
       form:
         create_page_before_adding_content: Créez une page avant d'ajouter du contenu
       index:

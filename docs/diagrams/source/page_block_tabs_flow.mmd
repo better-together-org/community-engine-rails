@@ -1,0 +1,8 @@
+flowchart TD
+  A[Visitor requests a page] --> B[Keep only the blocks this viewer may see]
+  B --> C{Neighbouring blocks with a tab label?}
+  C -- no --> D[Render the block as usual]
+  C -- yes --> E{Two or more different labels in the run?}
+  E -- no --> D
+  E -- yes --> F[One tab per label; blocks sharing a label share its panel]
+  F --> G[Reader switches tabs by click or arrow keys]

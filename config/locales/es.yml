@@ -1263,6 +1263,9 @@ es:
             identifier_placeholder: "(opcional)"
             privacy_hint: Elige quién puede ver este bloque. Los bloques de una página
               pública deben ser Públicos.
+            tab_label_hint: Los bloques contiguos con un nombre de pestaña se muestran
+              como pestañas. Déjelo vacío para un bloque normal.
+            tab_label_summary: Mostrar como pestaña de la página
           image:
             library:
               empty: Aún no hay cargas de imagen revisadas disponibles en tu biblioteca.
@@ -3229,6 +3232,8 @@ es:
       removed: Has sido eliminado como autor en %{page_title}
       removed_by: "%{actor_name} eliminó tu autoría en %{page_title}"
     pages:
+      block_tabs:
+        label: Secciones de la página
       form:
         create_page_before_adding_content: Crear página antes de agregar contenido
       index:
