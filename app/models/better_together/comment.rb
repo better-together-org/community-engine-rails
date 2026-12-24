@@ -22,9 +22,10 @@ module BetterTogether
 
     scope :oldest_first, -> { order(created_at: :asc) }
 
-    broadcasts_async_to :commentable, target: :comments_stream_target, on_destroy: true
-    # Open threads drop the old words as soon as a reply is edited, hidden, restored or removed.
+    # Open threads get new replies, and drop old words as soon as a reply is edited, hidden, restored or removed.
+    after_create_commit -> { BetterTogether::CommentAppendJob.perform_later(self) }
     after_update_commit :broadcast_replacement, if: :words_or_visibility_changed?
+    after_destroy_commit -> { broadcast_remove_to commentable }
 
     before_update :mark_edited, if: -> { content_changed? && !removed? }
 
@@ -82,9 +83,11 @@ module BetterTogether
       saved_change_to_content? || saved_change_to_hidden_at? || saved_change_to_removed_at?
     end
 
+    # Only the words are replaced, so each viewer keeps their own reply menu.
     def broadcast_replacement
-      broadcast_replace_later_to commentable, target: anchor_id, partial: 'better_together/comments/comment',
-                                              locals: { comment: self }
+      broadcast_replace_later_to commentable, target: ActionView::RecordIdentifier.dom_id(self, :body),
+                                              partial: 'better_together/comments/body',
+                                              locals: { comment: self, reveal: false }
     end
 
     def mark_edited
