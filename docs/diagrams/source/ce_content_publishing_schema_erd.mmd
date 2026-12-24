@@ -72,9 +72,13 @@ erDiagram
   COMMENTS {
     commentable_id uuid
     creator_id uuid
+    hidden_by_id uuid
     platform_id uuid
     commentable_type string
     content text
+    edited_at datetime
+    hidden_at datetime
+    removed_at datetime
   }
 
   CONTENT_BLOCKS {

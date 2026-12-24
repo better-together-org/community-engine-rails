@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 # Stakeholder criteria AC-F14 to AC-F17 and AC-S2: withdrawing words and keeping a thread healthy.
-RSpec.describe 'Forum moderation', :js, :skip_host_setup, retry: 0 do
+RSpec.describe 'Forum moderation', :js, :no_auth, :skip_host_setup, retry: 0 do
   include BetterTogether::CapybaraFeatureHelpers
 
   let(:platform) { configure_host_platform }

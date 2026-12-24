@@ -9,6 +9,7 @@ require 'rails_helper'
 RSpec.describe 'Documentation screenshots for reply and topic moderation',
                :docs_screenshot,
                :js,
+               :no_auth,
                :skip_host_setup,
                retry: 0,
                type: :feature do
