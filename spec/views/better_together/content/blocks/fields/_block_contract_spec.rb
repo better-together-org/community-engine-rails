@@ -28,6 +28,7 @@ RSpec.describe 'better_together/content/blocks/fields/_block.html.erb' do
   before do
     BetterTogether::Content::Block.load_all_subclasses
     view.define_singleton_method(:current_person) { nil }
+    view.define_singleton_method(:pundit_user) { nil }
     view.define_singleton_method(:policy_scope) do |_scope|
       BetterTogether::Community.none
     end
