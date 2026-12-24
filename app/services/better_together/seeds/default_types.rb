@@ -15,6 +15,7 @@ module BetterTogether
         register_redirects
         register_rbac
         register_people
+        PublicationTypes.register
         register_authorships
       end
 
@@ -296,14 +297,14 @@ module BetterTogether
         end
       end
 
-      # Who wrote, edited or illustrated a page. A planted credit is history, not news: nobody is notified.
+      # Who wrote, edited or illustrated a page or publication record. A planted credit is history, not news: nobody is notified.
       def self.register_authorships
         Registry.register(:authorship) do
           model 'BetterTogether::Authorship'
           natural_key by_refs: %i[author authorable], matching: %i[role contribution_type]
           attributes :role, :contribution_type, :pages
           reference :author, to: :person
-          reference :authorable, to: :page
+          reference :authorable, to: %i[page publication publication_issue publication_article]
           position :position
           before_save { |authorship, _platform| authorship.skip_notifications = true }
         end
