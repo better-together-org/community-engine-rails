@@ -15,7 +15,11 @@
           <h2 class="h5 mb-3"><%= t('better_together.safety_cases.show.intake') %></h2>
           <dl class="row mb-0">
             <dt class="col-sm-4"><%= t('better_together.safety_cases.attributes.reporter') %></dt>
-            <dd class="col-sm-8"><%= @safety_case.reporter.name %></dd>
+            <dd class="col-sm-8" id="safety-case-reporter"><%= @safety_case.reporter&.name || t('better_together.safety_cases.show.automated_reporter') %></dd>
+            <% if @safety_case.report.source_monitoring? && @safety_case.report.reportable %>
+              <dt class="col-sm-4"><%= t('better_together.safety_cases.show.flagged_item') %></dt>
+              <dd class="col-sm-8" id="safety-case-flagged-item"><%= @safety_case.report.reportable.model_name.human %></dd>
+            <% end %>
             <dt class="col-sm-4"><%= t('better_together.reports.attributes.category') %></dt>
             <dd class="col-sm-8"><%= safety_enum_label('report_categories', @safety_case.category) %></dd>
             <dt class="col-sm-4"><%= t('better_together.reports.attributes.harm_level') %></dt>

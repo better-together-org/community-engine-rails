@@ -92,6 +92,8 @@ This assessment is generated from the current live class set and the concern cap
 | `Metrics::Shareable` | Shareable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Metrics::Utf8UrlHandler` | Utf8urlhandler | `Metrics::PageView`, `Metrics::LinkClick` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Metrics::Viewable` | Viewable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Monitorable` | Monitorable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `MonitorsTranslations` | Monitorstranslations | `Content::Block`, `Content::VideoBlock`, `Content::Template`, `Content::StatisticsBlock`, `Content::RichText`, `Content::QuoteBlock` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NamespacedSlug` | Namespacedslug | `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NoticePreferences` | Noticepreferences | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NotificationReadable` | Notificationreadable | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |

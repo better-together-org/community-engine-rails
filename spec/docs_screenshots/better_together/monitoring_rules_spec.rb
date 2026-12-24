@@ -1,0 +1,64 @@
+# frozen_string_literal: true
+
+# Capture command (run from repo root):
+#   RUN_DOCS_SCREENSHOTS=1 bin/dc-run bundle exec prspec spec/docs_screenshots/better_together/monitoring_rules_spec.rb
+
+require 'rails_helper'
+
+RSpec.describe 'Documentation screenshots for monitoring rules',
+               :docs_screenshot,
+               :js,
+               :no_auth,
+               :skip_host_setup,
+               retry: 0,
+               type: :feature do
+  include BetterTogether::CapybaraFeatureHelpers
+
+  let(:platform) do
+    configure_host_platform.tap { |host| host.update!(privacy: 'public', requires_invitation: false) }
+  end
+  let(:password) { 'SecureTest123!@#' }
+  let(:manager) { find_or_create_test_user('manager@example.test', password, :platform_manager) }
+
+  before do
+    skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
+
+    Current.platform = platform
+    create(:better_together_monitoring_rule, platform:, kind: 'phrase', value: 'cheap pills', severity: 'high')
+    create(:better_together_monitoring_rule, platform:, kind: 'link_domain', value: 'bad.example')
+  end
+
+  after { Current.platform = nil }
+
+  def metadata_for(flow)
+    { locale: I18n.default_locale, role: 'platform_manager', feature_set: 'content_monitoring', flow:,
+      source_spec: self.class.metadata[:file_path] }
+  end
+
+  def expect_both_captures(name, path, selector:, title:, bullets:)
+    [[name, [{ id: name, selector:, title:, bullets: }]], ["#{name}_plain", []]].each do |file, callouts|
+      BetterTogether::CapybaraScreenshotEngine.capture(file, device: :both, metadata: metadata_for(file), callouts:) do
+        capybara_sign_in_user(manager.email, password)
+        visit path
+        expect(page).to have_css(selector)
+        page.execute_script("document.querySelectorAll('.alert').forEach((el) => el.remove())")
+        page.execute_script('document.querySelector(arguments[0]).scrollIntoView({ block: "center", behavior: "instant" })',
+                            selector)
+      end
+    end
+  end
+
+  it 'captures the watch list' do
+    expect_both_captures('monitoring_rules', better_together.safety_monitoring_rules_path(locale: I18n.default_locale),
+                         selector: '#monitoring-rules-table', title: 'What this platform watches for',
+                         bullets: ['Matched exactly, inside the platform', 'A match opens a safety case'])
+  end
+
+  it 'captures an automated case' do
+    comment = create(:comment, platform:, content: 'cheap pills')
+    safety_case = BetterTogether::Report.source_monitoring.where(reportable: comment).sole.safety_case
+    expect_both_captures('monitoring_case', better_together.safety_case_path(safety_case, locale: I18n.default_locale),
+                         selector: '#safety-case-reporter', title: 'Raised automatically',
+                         bullets: ['No person is named as reporter', 'The reason names the rule, not the words'])
+  end
+end

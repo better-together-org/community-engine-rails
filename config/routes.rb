@@ -586,6 +586,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                 resources :notes, only: [:create]
                 resources :agreements, only: %i[create update]
               end
+              resources :monitoring_rules, only: %i[index create edit update destroy]
             end
 
             # Platform list

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T18:57:18Z",
+  "generated_at": "2026-12-24T19:43:17Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -1044,6 +1044,7 @@
             "BetterTogether::InvitationParticipant",
             "BetterTogether::Member",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::NoticePreferences",
             "BetterTogether::PlatformScoped",
             "BetterTogether::PrimaryCommunity",
@@ -3172,6 +3173,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Monitorable",
+          "label": "Monitorable",
+          "capability": "Monitorable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Person"
+          ]
+        },
+        {
           "name": "BetterTogether::NoticePreferences",
           "label": "NoticePreferences",
           "capability": "Noticepreferences",
@@ -4538,6 +4548,7 @@
             "BetterTogether::Joinable",
             "BetterTogether::Metrics::Shareable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::Permissible",
             "BetterTogether::PlatformHost",
             "BetterTogether::PlatformScoped",
@@ -6717,6 +6728,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Monitorable",
+          "label": "Monitorable",
+          "capability": "Monitorable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Community"
+          ]
+        },
+        {
           "name": "BetterTogether::NotificationReadable",
           "label": "NotificationReadable",
           "capability": "Notificationreadable",
@@ -8322,6 +8342,12 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::MonitoringRule",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::MessageRequest",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -9077,6 +9103,7 @@
             "BetterTogether::CommentFormatting",
             "BetterTogether::Creatable",
             "BetterTogether::KeepsEvidence",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Reportable",
             "BetterTogether::Seedable"
@@ -9217,6 +9244,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -9359,6 +9388,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -9486,6 +9517,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -9682,6 +9715,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -9818,6 +9853,8 @@
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Content::ResourceBlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -9954,6 +9991,8 @@
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Content::ResourceBlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -10089,6 +10128,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -10225,6 +10266,8 @@
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Content::ResourceBlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -10373,6 +10416,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -10548,6 +10593,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -10683,6 +10730,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -10820,6 +10869,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -10967,6 +11018,8 @@
             "BetterTogether::Content::AttachableBlock",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -11102,6 +11155,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -11298,6 +11353,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -11440,6 +11497,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -11576,6 +11635,8 @@
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Content::ResourceBlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -11765,6 +11826,8 @@
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Content::ResourceBlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -11955,6 +12018,8 @@
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Content::ResourceBlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -12099,6 +12164,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -12264,6 +12331,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -12406,6 +12475,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -12533,6 +12604,8 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -12669,6 +12742,8 @@
             "BetterTogether::Content::AttachableBlock",
             "BetterTogether::Content::BlockAttributes",
             "BetterTogether::Creatable",
+            "BetterTogether::Monitorable",
+            "BetterTogether::MonitorsTranslations",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -12954,6 +13029,7 @@
             "BetterTogether::Identifier",
             "BetterTogether::Metrics::Shareable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::NamespacedSlug",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
@@ -13271,6 +13347,7 @@
             "BetterTogether::KeepsEvidence",
             "BetterTogether::Metrics::Shareable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PinnableTimestamps",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
@@ -13449,6 +13526,7 @@
             "BetterTogether::Creatable",
             "BetterTogether::FriendlySlug",
             "BetterTogether::Identifier",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -14074,6 +14152,74 @@
             "Post",
             "Page",
             "Category"
+          ]
+        },
+        {
+          "name": "BetterTogether::Monitorable",
+          "label": "Monitorable",
+          "capability": "Monitorable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Upload",
+            "Comment",
+            "Post",
+            "Page",
+            "Content::Block",
+            "Content::VideoBlock",
+            "Content::Template",
+            "Content::StatisticsBlock",
+            "Content::RichText",
+            "Content::QuoteBlock",
+            "Content::PostsBlock",
+            "Content::PeopleBlock",
+            "Content::NavigationAreaBlock",
+            "Content::MermaidDiagram",
+            "Content::Markdown",
+            "Content::ImageGalleryBlock",
+            "Content::IframeBlock",
+            "Content::Html",
+            "Content::Hero",
+            "Content::Image",
+            "Content::FileDownloadBlock",
+            "Content::EventsBlock",
+            "Content::Css",
+            "Content::CommunitiesBlock",
+            "Content::ChecklistBlock",
+            "Content::CallToActionBlock",
+            "Content::AlertBlock",
+            "Content::AccordionBlock"
+          ]
+        },
+        {
+          "name": "BetterTogether::MonitorsTranslations",
+          "label": "MonitorsTranslations",
+          "capability": "Monitorstranslations",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Content::Block",
+            "Content::VideoBlock",
+            "Content::Template",
+            "Content::StatisticsBlock",
+            "Content::RichText",
+            "Content::QuoteBlock",
+            "Content::PostsBlock",
+            "Content::PeopleBlock",
+            "Content::NavigationAreaBlock",
+            "Content::MermaidDiagram",
+            "Content::Markdown",
+            "Content::ImageGalleryBlock",
+            "Content::IframeBlock",
+            "Content::Html",
+            "Content::Hero",
+            "Content::Image",
+            "Content::FileDownloadBlock",
+            "Content::EventsBlock",
+            "Content::Css",
+            "Content::CommunitiesBlock",
+            "Content::ChecklistBlock",
+            "Content::CallToActionBlock",
+            "Content::AlertBlock",
+            "Content::AccordionBlock"
           ]
         },
         {
@@ -18474,6 +18620,7 @@
             "BetterTogether::Invitable",
             "BetterTogether::Metrics::Shareable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -19389,6 +19536,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Monitorable",
+          "label": "Monitorable",
+          "capability": "Monitorable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Event"
+          ]
+        },
+        {
           "name": "BetterTogether::NotificationReadable",
           "label": "NotificationReadable",
           "capability": "Notificationreadable",
@@ -19927,6 +20083,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Broadcastable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Reportable",
             "BetterTogether::Seedable"
@@ -19976,6 +20133,10 @@
               "string"
             ],
             [
+              "monitoring_digest",
+              "string"
+            ],
+            [
               "reportable_type",
               "string"
             ],
@@ -19984,26 +20145,23 @@
               "string"
             ],
             [
+              "source",
+              "string"
+            ],
+            [
               "private_details",
               "text"
-            ],
-            [
-              "reason",
-              "text"
-            ],
-            [
-              "consent_to_contact",
-              "boolean"
             ]
           ],
           "validations": [
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: reporter (if=:source_person?)",
             "PresenceValidator: reason",
             "PresenceValidator: category",
             "PresenceValidator: harm_level",
             "PresenceValidator: requested_outcome",
             "InclusionValidator: reportable_type (in=dynamic)",
-            "UniquenessValidator: reportable_id (scope=[:reporter_id, :reportable_type], message=dynamic)"
+            "UniquenessValidator: reportable_id (if=:source_person?, scope=[:reporter_id, :reportable_type], message=dynamic)"
           ],
           "belongs_to": [
             {
@@ -20016,7 +20174,7 @@
               "name": "reporter",
               "foreign_key": "reporter_id",
               "target": "BetterTogether::Person",
-              "optional": false
+              "optional": true
             }
           ],
           "polymorphic": [
@@ -20052,7 +20210,7 @@
               "name": "reporter",
               "foreign_key": "reporter_id",
               "target": "BetterTogether::Person",
-              "optional": false,
+              "optional": true,
               "target_subsystem": "identity_access"
             }
           ]
@@ -20669,6 +20827,15 @@
             "ReportsController",
             "MessagesController",
             "ConversationsController"
+          ]
+        },
+        {
+          "name": "BetterTogether::Monitorable",
+          "label": "Monitorable",
+          "capability": "Monitorable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Message"
           ]
         },
         {
@@ -21767,6 +21934,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::FriendlySlug",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -22437,6 +22605,7 @@
             "BetterTogether::Joatu::Exchange",
             "BetterTogether::Joatu::ResponseLinkable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -22826,6 +22995,7 @@
             "BetterTogether::Joatu::Exchange",
             "BetterTogether::Joatu::ResponseLinkable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -23088,6 +23258,7 @@
             "BetterTogether::Joatu::Exchange",
             "BetterTogether::Joatu::ResponseLinkable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -23355,6 +23526,7 @@
             "BetterTogether::Joatu::Exchange",
             "BetterTogether::Joatu::ResponseLinkable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -23625,6 +23797,7 @@
             "BetterTogether::Joatu::Exchange",
             "BetterTogether::Joatu::ResponseLinkable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -23895,6 +24068,7 @@
             "BetterTogether::Joatu::Exchange",
             "BetterTogether::Joatu::ResponseLinkable",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -24673,6 +24847,21 @@
             "Joatu::MembershipRequest",
             "Joatu::ConnectionRequest",
             "Joatu::Category"
+          ]
+        },
+        {
+          "name": "BetterTogether::Monitorable",
+          "label": "Monitorable",
+          "capability": "Monitorable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Joatu::Offer",
+            "Joatu::Request",
+            "Joatu::Agreement",
+            "Joatu::PersonLinkRequest",
+            "Joatu::PersonAccessGrantRequest",
+            "Joatu::MembershipRequest",
+            "Joatu::ConnectionRequest"
           ]
         },
         {
@@ -27330,6 +27519,7 @@
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
+            "BetterTogether::Monitorable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Reportable",
             "BetterTogether::Seedable",
@@ -31693,6 +31883,79 @@
           ]
         },
         {
+          "name": "BetterTogether::MonitoringRule",
+          "label": "MonitoringRule",
+          "source_path": "app/models/better_together/monitoring_rule.rb",
+          "table_name": "better_together_monitoring_rules",
+          "columns": [
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "category",
+              "string"
+            ],
+            [
+              "kind",
+              "string"
+            ],
+            [
+              "severity",
+              "string"
+            ],
+            [
+              "value",
+              "string"
+            ],
+            [
+              "active",
+              "boolean"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "InclusionValidator: kind (in=[\"term\", \"phrase\", \"link_domain\"])",
+            "InclusionValidator: severity (in=[\"low\", \"high\"])",
+            "InclusionValidator: category (in=[\"spam_or_scam\", \"harassment\", \"hate_speech\", \"discrimination\", \"fraud\", \"other\"])",
+            "PresenceValidator: value",
+            "UniquenessValidator: value (scope=[:platform_id, :kind], case_sensitive=false)",
+            "FormatValidator: value (if=:kind_link_domain?, allow_blank=true, with=/\\A[\\p{Alnum}-]+(\\.[\\p{Alnum}-]+)+\\z/)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::NewMessageNotifier",
           "label": "NewMessageNotifier",
           "source_path": "app/notifiers/better_together/new_message_notifier.rb",
@@ -36023,6 +36286,17 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::V1::MonitoringRulesController",
+          "label": "Api::V1::MonitoringRulesController",
+          "source_path": "app/controllers/better_together/api/v1/monitoring_rules_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization"
+          ]
+        },
+        {
           "name": "BetterTogether::Api::V1::NavigationAreasController",
           "label": "Api::V1::NavigationAreasController",
           "source_path": "app/controllers/better_together/api/v1/navigation_areas_controller.rb",
@@ -37209,6 +37483,21 @@
           ]
         },
         {
+          "name": "BetterTogether::Safety::MonitoringRulesController",
+          "label": "Safety::MonitoringRulesController",
+          "source_path": "app/controllers/better_together/safety/monitoring_rules_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::SeedCatalogController",
           "label": "SeedCatalogController",
           "source_path": "app/controllers/better_together/seed_catalog_controller.rb",
@@ -37426,6 +37715,7 @@
             "Api::V1::NotificationsController",
             "Api::V1::NavigationItemsController",
             "Api::V1::NavigationAreasController",
+            "Api::V1::MonitoringRulesController",
             "Api::V1::MetricsSummaryController",
             "Api::V1::MessagesController",
             "Api::V1::MembershipRequestsController",
@@ -37475,6 +37765,7 @@
             "Api::V1::NotificationsController",
             "Api::V1::NavigationItemsController",
             "Api::V1::NavigationAreasController",
+            "Api::V1::MonitoringRulesController",
             "Api::V1::MetricsSummaryController",
             "Api::V1::MessagesController",
             "Api::V1::MembershipRequestsController",
@@ -37547,6 +37838,7 @@
             "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "MonitoringRule",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -37597,6 +37889,7 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Safety::MonitoringRulesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Metrics::UserAccountReportsController",
@@ -37836,6 +38129,7 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Safety::MonitoringRulesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Metrics::UserAccountReportsController",
@@ -37916,6 +38210,7 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Safety::MonitoringRulesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Metrics::UserAccountReportsController",
@@ -37996,6 +38291,7 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Safety::MonitoringRulesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Metrics::UserAccountReportsController",
@@ -38099,6 +38395,7 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Safety::MonitoringRulesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Metrics::UserAccountReportsController",
@@ -38208,6 +38505,15 @@
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform"
+          ]
+        },
+        {
+          "name": "BetterTogether::Monitorable",
+          "label": "Monitorable",
+          "capability": "Monitorable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Broadcast"
           ]
         },
         {
@@ -38368,6 +38674,7 @@
             "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "MonitoringRule",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -38586,6 +38893,7 @@
             "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "MonitoringRule",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -38606,6 +38914,7 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Safety::MonitoringRulesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Metrics::UserAccountReportsController",
@@ -39134,6 +39443,12 @@
         },
         {
           "from": "BetterTogether::MessageRequest",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::MonitoringRule",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

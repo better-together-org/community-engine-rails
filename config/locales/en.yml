@@ -3064,6 +3064,44 @@ en:
       ends_at_before_starts_at: must be after the start time
       host_single: can only be set for a single record
       protected_destroy: This record is protected and cannot be deleted.
+    monitoring_rules:
+      add: Add rule
+      attributes:
+        actions: Actions
+        active: Active
+        kind: Kind
+        severity: Severity
+        value: Watch for
+      back: Safety cases
+      created: Rule added.
+      delete: Delete
+      delete_named: Delete the rule for %{value}
+      destroyed: Rule deleted.
+      edit: Edit
+      edit_named: Edit the rule for %{value}
+      edit_title: Edit monitoring rule
+      explanation: Words, phrases and link domains your platform watches for in what
+        members write. A match opens a safety case. Nothing is sent outside this platform.
+        With no active rule, nothing is checked.
+      kinds:
+        link_domain: Link domain
+        phrase: Phrase
+        term: Word
+      matched: 'Automated check matched: %{matches}'
+      matches:
+        link_domain: a link to %{value}
+        many_links: many links
+        phrase: the phrase “%{value}”
+        posting_rate: a very high posting rate
+        repetition: repeated text
+        term: the word “%{value}”
+      none: There are no rules yet, so nothing is checked.
+      save: Save rule
+      severities:
+        high: High
+        low: Low
+      title: Monitoring rules
+      updated: Rule saved.
     navigation_areas:
       edit:
         title: Edit Navigation Area
@@ -4777,11 +4815,13 @@ en:
         add_agreement: Create agreement
         add_note: Add note
         agreements: Restorative agreements
+        automated_reporter: Automated check
         back: Back to queue
         completed_at: Completed at
         evidence: Earlier versions
         evidence_hint: Kept when reported content is edited or removed. Visible to
           safety reviewers only.
+        flagged_item: Flagged item
         intake: Report intake
         manage: Case management
         notes: Internal notes

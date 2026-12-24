@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_190000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1563,6 +1563,20 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
     t.index ["platform_id"], name: "idx_on_platform_id_119e41a660"
   end
 
+  create_table "better_together_monitoring_rules", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.string "kind", null: false
+    t.string "value", null: false
+    t.string "category", null: false
+    t.string "severity", default: "low", null: false
+    t.boolean "active", default: true, null: false
+    t.index ["platform_id", "kind", "value"], name: "index_bt_monitoring_rules_on_platform_kind_value", unique: true
+    t.index ["platform_id"], name: "index_better_together_monitoring_rules_on_platform_id"
+  end
+
   create_table "better_together_navigation_areas", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -2428,7 +2442,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.uuid "reporter_id", null: false
+    t.uuid "reporter_id"
     t.uuid "reportable_id", null: false
     t.string "reportable_type", null: false
     t.text "reason"
@@ -2440,9 +2454,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
     t.boolean "consent_to_restorative_process", default: false, null: false
     t.boolean "retaliation_risk", default: false, null: false
     t.uuid "platform_id"
+    t.string "source", default: "person", null: false
+    t.string "monitoring_digest"
     t.index ["category"], name: "index_better_together_reports_on_category"
     t.index ["harm_level"], name: "index_better_together_reports_on_harm_level"
     t.index ["platform_id"], name: "index_better_together_reports_on_platform_id"
+    t.index ["reportable_type", "reportable_id"], name: "index_bt_reports_on_monitored_record", unique: true, where: "((source)::text = 'monitoring'::text)"
     t.index ["reporter_id", "reportable_type", "reportable_id"], name: "index_better_together_reports_uniqueness", unique: true
     t.index ["reporter_id"], name: "index_better_together_reports_on_reporter_id"
   end
@@ -3254,6 +3271,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
   add_foreign_key "better_together_metrics_short_link_visits", "better_together_short_links", column: "short_link_id"
   add_foreign_key "better_together_metrics_user_account_reports", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_metrics_user_account_reports", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_monitoring_rules", "better_together_platforms", column: "platform_id", on_delete: :cascade
   add_foreign_key "better_together_navigation_areas", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_navigation_items", "better_together_navigation_areas", column: "navigation_area_id"
   add_foreign_key "better_together_navigation_items", "better_together_navigation_items", column: "parent_id"

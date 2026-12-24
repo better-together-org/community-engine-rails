@@ -1,0 +1,10 @@
+flowchart TD
+  S[Member text is saved] --> K{Planting, or no active rule on the platform?}
+  K -- yes --> N[Nothing happens]
+  K -- no --> M[Match words, phrases, link domains and spam signals, in every language]
+  M -- no match --> N
+  M -- match --> D{Same words already flagged?}
+  D -- yes --> N
+  D -- no --> R[One report for the record, no reporter, no copy of the words]
+  R --> C[Safety case, reopened if closed]
+  C --> V[Reviewers notified as for any report]

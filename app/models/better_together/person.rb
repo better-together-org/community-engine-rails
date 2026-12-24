@@ -25,6 +25,9 @@ module BetterTogether
     include Privacy
     include Quotas::Owner
     include Reportable
+    include Monitorable
+
+    monitors :name, :description
     include Seedable
     include TimezoneAttributeAliasing
     include Viewable

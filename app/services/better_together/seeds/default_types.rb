@@ -79,6 +79,12 @@ module BetterTogether
           attachment :cover_image
           position :position
         end
+        Registry.register(:monitoring_rule) do
+          model 'BetterTogether::MonitoringRule'
+          natural_key :kind, :value
+          attributes :kind, :value, :category, :severity, :active
+          viewer_scoped
+        end
         Registry.register(:post) do
           model 'BetterTogether::Post'
           attributes :privacy, :published_at, :pinned_at, :locked_at, :contributors_display_visibility

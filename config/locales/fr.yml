@@ -3122,6 +3122,44 @@ fr:
       ends_at_before_starts_at: debe ser después de la hora de inicio
       host_single: solo se puede establecer para un registro
       protected_destroy: Este registro está protegido y no se puede eliminar.
+    monitoring_rules:
+      add: Ajouter une règle
+      attributes:
+        actions: Actions
+        active: Active
+        kind: Type
+        severity: Gravité
+        value: À surveiller
+      back: Dossiers de sécurité
+      created: Règle ajoutée.
+      delete: Supprimer
+      delete_named: Supprimer la règle pour %{value}
+      destroyed: Règle supprimée.
+      edit: Modifier
+      edit_named: Modifier la règle pour %{value}
+      edit_title: Modifier la règle de surveillance
+      explanation: Mots, expressions et domaines de liens que la plateforme surveille
+        dans ce qu’écrivent ses membres. Une correspondance ouvre un dossier de sécurité.
+        Rien n’est envoyé hors de la plateforme. Sans règle active, rien n’est vérifié.
+      kinds:
+        link_domain: Domaine de lien
+        phrase: Expression
+        term: Mot
+      matched: 'La vérification automatique a trouvé : %{matches}'
+      matches:
+        link_domain: un lien vers %{value}
+        many_links: beaucoup de liens
+        phrase: l’expression « %{value} »
+        posting_rate: un rythme de publication très élevé
+        repetition: du texte répété
+        term: le mot « %{value} »
+      none: Il n’y a encore aucune règle, donc rien n’est vérifié.
+      save: Enregistrer la règle
+      severities:
+        high: Élevée
+        low: Faible
+      title: Règles de surveillance
+      updated: Règle enregistrée.
     navigation_areas:
       edit:
         title: Modifier la zone de navigation
@@ -4908,11 +4946,13 @@ fr:
         add_agreement: Créer un accord
         add_note: Ajouter une note
         agreements: Accords restauratifs
+        automated_reporter: Vérification automatique
         back: Retour à la file
         completed_at: Terminé le
         evidence: Versions antérieures
         evidence_hint: Conservées lorsqu’un contenu signalé est modifié ou retiré.
           Visibles uniquement par les responsables de la sécurité.
+        flagged_item: Élément signalé
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes

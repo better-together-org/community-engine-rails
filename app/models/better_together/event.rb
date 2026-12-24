@@ -24,6 +24,9 @@ module BetterTogether
     include Privacy
     include RecurringSchedulable
     include Reportable
+    include Monitorable
+
+    monitors :name, :description
     include Searchable
     include Seedable
     include Shortlinkable
