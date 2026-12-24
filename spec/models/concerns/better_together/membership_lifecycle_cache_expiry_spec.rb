@@ -28,6 +28,26 @@ RSpec.describe BetterTogether::MembershipLifecycle, 'permission cache expiry' do
         expect(job).to have_been_enqueued.with(record.member_id).at(ends_at + 1.second).once
       end
 
+      it 'still schedules when the record is saved again in the same transaction' do
+        record = nil
+
+        ActiveRecord::Base.transaction do
+          record = create(factory, ends_at:)
+          record.update!(ended_reason: 'planned')
+        end
+
+        expect(job).to have_been_enqueued.with(record.member_id).at(ends_at + 1.second).once
+      end
+
+      it 'schedules nothing when the transaction rolls back' do
+        ActiveRecord::Base.transaction(requires_new: true) do
+          create(factory, ends_at:)
+          raise ActiveRecord::Rollback
+        end
+
+        expect(job).not_to have_been_enqueued
+      end
+
       it 'schedules nothing for a term without future dates' do
         create(factory, starts_at: 2.days.ago, ends_at: 1.day.ago)
 
