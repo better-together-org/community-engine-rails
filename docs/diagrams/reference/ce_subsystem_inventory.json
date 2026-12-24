@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:35:19Z",
+  "generated_at": "2026-12-24T05:04:37Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8396,7 +8396,7 @@
             "FormatValidator: role (with=/\\A[a-z0-9_]+\\z/)",
             "PresenceValidator: contribution_type",
             "FormatValidator: contribution_type (with=/\\A[a-z0-9_]+\\z/)",
-            "UniquenessValidator: author_id (if=:credit_identity_changed?, scope=[:author_type, :authorable_type, :authorable_id, :role, :contribution_type], message=:already_credited)"
+            "FormatValidator: pages (if=:details_changed?, allow_blank=true, with=/\\A[0-9ivxlcdm ,\\-\\u2013]*\\z/i)"
           ],
           "belongs_to": [
             {

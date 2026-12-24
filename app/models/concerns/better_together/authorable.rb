@@ -5,6 +5,7 @@ module BetterTogether
   module Authorable # rubocop:todo Metrics/ModuleLength
     extend ActiveSupport::Concern
 
+    CONTRIBUTION_IDENTITY_ATTRIBUTES = %w[author_id author_type role contribution_type].freeze
     CONTRIBUTOR_DISPLAY_VISIBILITIES = %w[inherit on off].freeze
     EFFECTIVE_CONTRIBUTOR_DISPLAY_VISIBILITIES = %w[on off].freeze
 
@@ -33,6 +34,7 @@ module BetterTogether
       has_many :contributions,
                -> { positioned },
                as: :authorable,
+               inverse_of: :authorable,
                class_name: 'BetterTogether::Authorship'
       has_many :authorships,
                -> { positioned },
@@ -226,7 +228,7 @@ module BetterTogether
     def contributions_are_listed_once
       # target holds new nested rows even when the saved ones were never loaded.
       rows = association(:contributions).target.reject(&:marked_for_destruction?)
-      return unless rows.group_by { |row| contribution_identity(row) }.values.any? { |same| repeated_new_row?(same) }
+      return unless rows.group_by { |row| contribution_identity(row) }.values.any? { |same| repeated_edit?(same) }
 
       errors.add(:base, :duplicate_contribution)
     end
@@ -236,8 +238,9 @@ module BetterTogether
        row.contribution_type.presence || BetterTogether::Authorship::CONTENT_CONTRIBUTION]
     end
 
-    def repeated_new_row?(rows)
-      rows.size > 1 && rows.any?(&:new_record?)
+    # Rows already stored twice do not block unrelated edits.
+    def repeated_edit?(rows)
+      rows.size > 1 && rows.any? { |row| row.new_record? || row.changed.intersect?(CONTRIBUTION_IDENTITY_ATTRIBUTES) }
     end
 
     def contributor_visibility_platform

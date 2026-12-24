@@ -93,10 +93,14 @@ module BetterTogether
 
         BetterTogether::PostPolicy.new(user, BetterTogether::Post.new).create? ||
           BetterTogether::PagePolicy.new(user, BetterTogether::Page.new).create? ||
-          BetterTogether::Authorship.exists?(
-            author_type: agent.class.name, author_id: agent.id,
-            role: [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::EDITOR_ROLE]
-          )
+          credited_writer_here?
+      end
+
+      def credited_writer_here?
+        BetterTogether::Authorship.exists?(
+          author_type: agent.class.name, author_id: agent.id, platform_id: Current.platform&.id,
+          role: [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::EDITOR_ROLE]
+        )
       end
 
       def editor_access?

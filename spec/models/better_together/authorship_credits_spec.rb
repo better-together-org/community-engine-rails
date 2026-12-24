@@ -41,6 +41,33 @@ RSpec.describe BetterTogether::Authorship do
     end
   end
 
+  describe 'saving several rows at once' do
+    let(:other) { create(:better_together_person) }
+    let!(:first) { described_class.create!(authorable: page_record, author: person, role: 'editor') }
+    let!(:second) { described_class.create!(authorable: page_record, author: other, role: 'editor') }
+
+    let(:save_rows) do
+      lambda do |*rows|
+        BetterTogether::Page.find(page_record.id).tap { |record| record.contributions_attributes = rows }.save
+      end
+    end
+
+    it 'accepts removing a credit and giving its person to another row' do
+      expect(save_rows.call({ id: second.id, _destroy: '1' }, { id: first.id, author_id: other.id })).to be(true)
+      expect(first.reload.author_id).to eq(other.id)
+    end
+
+    it 'accepts two rows swapping people' do
+      expect(save_rows.call({ id: first.id, author_id: other.id }, { id: second.id, author_id: person.id })).to be(true)
+    end
+
+    it 'refuses two saved rows edited into the same credit' do
+      third = described_class.create!(authorable: page_record, author: person, role: 'artist')
+
+      expect(save_rows.call({ id: first.id, role: 'reviewer' }, { id: third.id, role: 'reviewer' })).to be(false)
+    end
+  end
+
   describe 'platform' do
     let(:other_platform) { create(:better_together_platform) }
 

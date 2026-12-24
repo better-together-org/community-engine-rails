@@ -111,6 +111,14 @@ RSpec.describe 'Content Blocks Resource Search' do
         expect(values).to include(visible_person.id)
         expect(values).not_to include(hidden_person.id)
       end
+
+      it 'labels a person found by handle with their name' do
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', search: visible_person.identifier, locale: I18n.default_locale
+        )
+
+        expect(JSON.parse(response.body).pluck('text')).to include(a_string_including('Visible Writer'))
+      end
     end
   end
 end

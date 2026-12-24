@@ -199,7 +199,7 @@ module BetterTogether
         Registry.register(:authorship) do
           model 'BetterTogether::Authorship'
           natural_key by_refs: %i[author authorable], matching: %i[role]
-          attributes :role, :contribution_type
+          attributes :role, :contribution_type, :pages
           reference :author, to: :person
           reference :authorable, to: :page
           position :position
