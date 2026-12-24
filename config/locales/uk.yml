@@ -1055,6 +1055,8 @@ uk:
         inherit: Будь-хто, хто може це бачити
     comment_mailer:
       added:
+        answered_intro: 'Хтось відповів на ваш коментар:'
+        answered_subject: Хтось відповів на ваш коментар
         greeting: Вітаємо, %{recipient_name},
         intro: 'У вас новий коментар до вашого контенту:'
         signature_html: "— Команда %{platform}"
@@ -1062,6 +1064,9 @@ uk:
         view_link: Переглянути коментар
     comments:
       accept_agreement_link: прийняти угоду про публікацію контенту
+      answer: Відповісти
+      answer_cancel: Скасувати відповідь
+      answering: Відповідь для %{name}
       delete: Видалити коментар
       deleted_author: Колишній учасник
       denial_reasons:
@@ -1079,6 +1084,8 @@ uk:
         submit: Опублікувати коментар
       hidden: Цю відповідь приховано.
       hide: Приховати відповідь
+      in_reply_to: У відповідь %{name}
+      in_reply_to_earlier: У відповідь на попередній коментар
       publishing_agreement_required_html: Ви повинні %{link}, перш ніж зможете коментувати.
       removed: Цю відповідь вилучено.
       report: Поскаржитися на коментар
@@ -3107,6 +3114,7 @@ uk:
       title: 404 - Page Not Found
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} відповідає на ваш коментар"
         body: "%{content}"
         title: "%{commenter_name} прокоментував(ла) ваш контент"
       event_invitation:

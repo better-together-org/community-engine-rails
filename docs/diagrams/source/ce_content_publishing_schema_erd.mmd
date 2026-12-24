@@ -9,6 +9,7 @@ erDiagram
   EXT_PLATFORM o|--o{ COMMENTS : "platform / platform_id"
   EXT_PERSON o|--o{ COMMENTS : "creator / creator_id"
   EXT_PERSON o|--o{ COMMENTS : "hidden_by / hidden_by_id"
+  COMMENTS o|--o{ COMMENTS : "reply_to / reply_to_id"
   EXT_PLATFORM o|--o{ CONTENT_BLOCKS : "platform / platform_id"
   EXT_PERSON o|--o{ CONTENT_BLOCKS : "creator / creator_id"
   PAGES ||--o{ CONTENT_PAGE_BLOCKS : "page / page_id"
@@ -74,6 +75,7 @@ erDiagram
     creator_id uuid
     hidden_by_id uuid
     platform_id uuid
+    reply_to_id uuid
     commentable_type string
     content text
     edited_at datetime

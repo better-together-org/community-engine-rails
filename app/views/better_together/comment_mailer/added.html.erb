@@ -2,7 +2,7 @@
 
 <p><%= t('.greeting', recipient_name: @recipient.name) %></p>
 
-<p><%= t('.intro') %></p>
+<p><%= t(@answered ? '.answered_intro' : '.intro') %></p>
 
 <% if @comment.creator.present? %>
   <%= render partial: 'better_together/people/mention', locals: { person: @comment.creator } %>

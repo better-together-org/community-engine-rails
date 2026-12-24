@@ -1067,6 +1067,8 @@ es:
         inherit: Cualquiera que pueda ver esto
     comment_mailer:
       added:
+        answered_intro: 'Alguien respondió a tu comentario:'
+        answered_subject: Alguien respondió a tu comentario
         greeting: Hola %{recipient_name},
         intro: 'Tienes un nuevo comentario en tu contenido:'
         signature_html: "— El equipo de %{platform}"
@@ -1074,6 +1076,9 @@ es:
         view_link: Ver comentario
     comments:
       accept_agreement_link: aceptar el acuerdo de publicación de contenido
+      answer: Responder
+      answer_cancel: Cancelar respuesta
+      answering: Respondiendo a %{name}
       delete: Eliminar comentario
       deleted_author: Miembro anterior
       denial_reasons:
@@ -1092,6 +1097,8 @@ es:
         submit: Publicar comentario
       hidden: Esta respuesta está oculta.
       hide: Ocultar respuesta
+      in_reply_to: En respuesta a %{name}
+      in_reply_to_earlier: En respuesta a un comentario anterior
       publishing_agreement_required_html: Debes %{link} antes de poder comentar.
       removed: Esta respuesta fue retirada.
       report: Reportar comentario
@@ -3096,6 +3103,7 @@ es:
       title: 404 - Página no encontrada
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} respondió a tu comentario"
         body: "%{content}"
         title: "%{commenter_name} comentó en tu contenido"
       event_invitation:

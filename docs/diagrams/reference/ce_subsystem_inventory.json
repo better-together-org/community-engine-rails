@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:14:52Z",
+  "generated_at": "2026-12-24T14:54:08Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8885,6 +8885,10 @@
               "uuid FK"
             ],
             [
+              "reply_to_id",
+              "uuid FK"
+            ],
+            [
               "commentable_type",
               "string"
             ],
@@ -8928,6 +8932,12 @@
               "foreign_key": "hidden_by_id",
               "target": "BetterTogether::Person",
               "optional": true
+            },
+            {
+              "name": "reply_to",
+              "foreign_key": "reply_to_id",
+              "target": "BetterTogether::Comment",
+              "optional": true
             }
           ],
           "polymorphic": [
@@ -8947,6 +8957,12 @@
               "direction": "has_many",
               "name": "reports_received",
               "as": "reportable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_rich_content",
+              "as": "record",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             }
           ],

@@ -8,7 +8,9 @@
       <p class="text-body-secondary fst-italic mb-1 comment-hidden"><%= t('better_together.comments.hidden') %></p>
     <% end %>
     <% if !comment.hidden? || reveal %>
-      <div class="comment-body"><%= simple_format(h(comment.content)) %></div>
+      <div class="comment-body">
+        <%= comment.rich_content.present? ? comment.rich_content : simple_format(h(comment.content)) %>
+      </div>
     <% end %>
   <% end %>
 <% end %>

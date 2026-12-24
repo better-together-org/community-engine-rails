@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Replies can answer another reply (`comments.reply_to_id`, also in the `comments` API): the thread links to it and its author is told once. Behind the `rich_replies` feature gate (off by default) replies can hold formatting and images; `content` stays their plain words. The `posts` API no longer accepts sorting by `reply_count` or `last_activity_at`.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
 - Replies can be edited by their author and hidden or restored by moderators; removing a reply now leaves a placeholder instead of deleting the row. Posts can be locked and pinned. Earlier words of reported content are kept on the safety case. The `comments` API gains update; the `posts` API gains `pinned_at`, `locked_at`, `reply_count` and `last_activity_at`.
 - Topics view on the posts index and community Posts tab, behind the `forum_views` feature gate (off by default): pinned posts first, then latest reply, with categories, posters and reply counts limited to replies the viewer may read, and a "Start a topic" button. Adds `posts.pinned_at`.
@@ -17,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settlements can record dated municipal statuses (`Geography::SettlementStatus`) and external identifiers (`Geography::SettlementIdentifier`). Hosts extend the vocabularies with `BetterTogether.settlement_municipal_statuses`, `settlement_incorporated_statuses` and `settlement_identifier_schemes`. The migration keeps tables a host already created.
 
 ### Fixed
+- Images inside rich text now have alternative text (their caption, or else the file name).
+- Creating a reply through the `comments` API returns the created reply instead of `data: null`.
 - The Sidekiq Scheduler schedule now loads when the worker starts instead of while the app initializes. Loading it early opened the Redis pool before host initializers ran, so workers on Sidekiq 8.1.8 crashed at boot in apps that set `config.redis`.
 - Shipped factories that use `HostRoles` (users, invitations, community invitations, trusted domains) now load the helper themselves, so host app specs that use `create(:user, :platform_manager)` no longer fail with `uninitialized constant HostRoles`.
 - Migration `ScopeRolesAndPermissionsByPlatform` now backfills the platform of slug history rows for roles and permissions (the slug migration ran before they had a platform) and no longer fails when copying slug rows that share a key.

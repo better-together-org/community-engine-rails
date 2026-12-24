@@ -1,0 +1,37 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe BetterTogether::Comment do
+  let(:post_record) { create(:post) }
+  let(:first) { create(:comment, commentable: post_record, content: 'First') }
+
+  it 'refuses to answer a reply from another discussion' do
+    elsewhere = create(:comment, commentable: create(:post), content: 'Elsewhere')
+
+    expect(build(:comment, commentable: post_record, reply_to: elsewhere)).not_to be_valid
+  end
+
+  it 'keeps the answer when the answered reply is destroyed' do
+    answer = create(:comment, commentable: post_record, reply_to: first)
+    first.destroy!
+
+    expect(answer.reload.reply_to_id).to be_nil
+  end
+
+  it 'takes its plain words from the formatted text, and drops both when removed', :aggregate_failures do
+    reply = create(:comment, commentable: post_record, content: nil, rich_content: '<div><strong>Bold</strong> words</div>')
+    expect(reply.content).to eq('Bold words')
+
+    reply.remove!
+    expect(reply.reload.content).to be_blank
+    expect(reply.rich_content).to be_blank
+  end
+
+  it 'carries formatting as HTML for seed packets' do
+    copy = build(:comment, commentable: post_record, content: nil)
+    copy.rich_content_html = '<div><em>Soft</em></div>'
+
+    expect(copy.rich_content_html).to include('<em>Soft</em>')
+  end
+end

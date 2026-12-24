@@ -101,8 +101,9 @@ module BetterTogether
         Registry.register(:comment) do
           model 'BetterTogether::Comment'
           natural_key :created_at, within: :commentable, via_attribute: true
-          attributes :content, :created_at, :edited_at, :hidden_at, :removed_at
+          attributes :content, :rich_content_html, :created_at, :edited_at, :hidden_at, :removed_at
           reference :commentable, to: :post
+          reference :reply_to, to: :comment, optional: true
           reference :creator, to: :person, optional: true
           reference :hidden_by, to: :person, optional: true
           viewer_scoped

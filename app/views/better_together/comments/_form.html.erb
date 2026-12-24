@@ -19,14 +19,30 @@
       </div>
     <% end %>
 
+    <% if comment.reply_to && !comment.reply_to.removed? %>
+      <p class="small text-body-secondary mb-1" id="comment-answering">
+        <%= t('better_together.comments.answering',
+              name: comment.reply_to.creator&.name || t('better_together.comments.deleted_author')) %>
+        <%= link_to t('better_together.comments.answer_cancel'), polymorphic_path(commentable, anchor: 'new_comment'),
+                    class: 'ms-1' %>
+      </p>
+      <%= form.hidden_field :reply_to_id, value: comment.reply_to_id %>
+    <% end %>
+
     <div class="mb-2">
       <%# Explicit id/for: this app's form_with config doesn't auto-generate field ids. %>
-      <%= form.label :content, t('better_together.comments.form.label', default: 'Add a comment'),
-                      for: 'comment_content', class: 'visually-hidden' %>
-      <%= form.text_area :content, id: 'comment_content',
-                          class: "form-control#{' is-invalid' if comment.errors[:content].present?}", rows: 2,
-                          required: true,
-                          placeholder: t('better_together.comments.form.placeholder', default: 'Write a comment…') %>
+      <% if rich_replies? %>
+        <span class="visually-hidden" id="comment_rich_content_label"><%= t('better_together.comments.form.label') %></span>
+        <%= form.rich_text_area :rich_content, id: 'comment_rich_content', class: 'form-control trix-content',
+                                aria: { labelledby: 'comment_rich_content_label' } %>
+      <% else %>
+        <%= form.label :content, t('better_together.comments.form.label', default: 'Add a comment'),
+                        for: 'comment_content', class: 'visually-hidden' %>
+        <%= form.text_area :content, id: 'comment_content',
+                            class: "form-control#{' is-invalid' if comment.errors[:content].present?}", rows: 2,
+                            required: true,
+                            placeholder: t('better_together.comments.form.placeholder', default: 'Write a comment…') %>
+      <% end %>
     </div>
 
     <%= form.submit t('better_together.comments.form.submit', default: 'Post comment'), class: 'btn btn-primary btn-sm' %>

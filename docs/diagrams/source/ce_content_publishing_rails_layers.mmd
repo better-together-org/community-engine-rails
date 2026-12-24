@@ -74,7 +74,7 @@ classDiagram
       <<Model>>
       table: better_together_comments
       concerns: BetterTogetherId, BlockFilterable, Broadcastable, Creatable +4
-      weak refs: target: commentable, owner: seeds, owner: reports_received
+      weak refs: target: commentable, owner: seeds, owner: reports_received, owner: rich_text_rich_content
     }
     class BetterTogether__Content__Block["Content::Block\n(shared table family)"] {
       <<Model>>
@@ -148,6 +148,7 @@ classDiagram
   BetterTogether__Comment --> BetterTogether__Platform : platform
   BetterTogether__Comment --> BetterTogether__Person : creator
   BetterTogether__Comment --> BetterTogether__Person : hidden_by
+  BetterTogether__Comment --> BetterTogether__Comment : reply_to
   BetterTogether__Content__Block --> BetterTogether__Platform : platform
   BetterTogether__Content__Block --> BetterTogether__Person : creator
   BetterTogether__Content__PageBlock --> BetterTogether__Page : page

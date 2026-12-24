@@ -36,6 +36,11 @@ module BetterTogether
         filter :privacy
         filter :creator_id
 
+        # The reply figures are worked out per caller, so they are not columns to sort by.
+        def self.sortable_fields(context)
+          super - %i[reply_count last_activity_at]
+        end
+
         # Custom attribute methods
         def cover_image_url
           attachment_url(:cover_image)

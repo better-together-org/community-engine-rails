@@ -15,7 +15,10 @@
 
     <% denial_reason = comment_denial_reason(commentable) %>
     <% if denial_reason.nil? %>
-      <%= render 'better_together/comments/form', commentable: commentable, comment: BetterTogether::Comment.new %>
+      <%# Choosing "Reply" on a comment reloads the thread with that comment named in the form. %>
+      <% answered = params[:reply_to].present? && policy_scope(commentable.comments).find_by(id: params[:reply_to]) %>
+      <%= render 'better_together/comments/form', commentable: commentable,
+                 comment: BetterTogether::Comment.new(reply_to: answered || nil) %>
     <% elsif denial_reason == :publishing_agreement_required %>
       <p class="text-muted small" id="comments-publishing-agreement-required">
         <%= t('better_together.comments.publishing_agreement_required_html',
