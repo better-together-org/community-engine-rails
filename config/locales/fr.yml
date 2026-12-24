@@ -4353,6 +4353,19 @@ fr:
         platform: Cette plateforme n'est pas publique, donc ce contenu n'est visible
           que comme %{level} pour le moment. Il sera publié au niveau choisi dès que
           la plateforme deviendra publique.
+    publications:
+      breadcrumb: Fil d’Ariane
+      contents: Sommaire
+      draft: Brouillon
+      file: Lire ce numéro
+      issue_number: Numéro %{number}
+      no_issues: Aucun numéro n’a encore été publié.
+      none: Il n’y a pas encore de publications.
+      page_number: Page %{number}
+      read_from_page: Lire %{title} à partir de la page %{number}
+      report: Signaler ce numéro
+      title: Publications
+      volume_number: Volume %{number}
     quota_grants:
       created: Dérogation de quota créée.
       edit:

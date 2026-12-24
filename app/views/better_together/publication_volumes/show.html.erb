@@ -1,0 +1,22 @@
+<% content_for :page_title, "#{volume_label(@volume)} | #{@publication.title}" %>
+<% content_for :meta_description, publication_summary(@volume.description) if @volume.description.present? %>
+
+<div class="container my-4" id="<%= dom_id(@volume) %>">
+  <%= render 'better_together/publications/breadcrumbs', publication: @publication, current: volume_label(@volume) %>
+
+  <header class="mb-4">
+    <h1><%= @volume.title.presence || volume_label(@volume) %></h1>
+    <div class="trix-content"><%= @volume.description %></div>
+  </header>
+
+  <% if @issues.empty? %>
+    <p class="text-body-secondary"><%= t('better_together.publications.no_issues') %></p>
+  <% end %>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    <% @issues.each do |issue| %>
+      <div class="col">
+        <%= render 'better_together/publication_issues/publication_issue', publication_issue: issue %>
+      </div>
+    <% end %>
+  </div>
+</div>

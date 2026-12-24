@@ -4243,6 +4243,19 @@ en:
         platform: This platform is not public, so this content is only visible as
           %{level} for now. It goes live at the privacy you choose once the platform
           becomes public.
+    publications:
+      breadcrumb: Breadcrumb
+      contents: Contents
+      draft: Draft
+      file: Read this issue
+      issue_number: Issue %{number}
+      no_issues: No issues have been published yet.
+      none: There are no publications yet.
+      page_number: Page %{number}
+      read_from_page: Read %{title} from page %{number}
+      report: Report this issue
+      title: Publications
+      volume_number: Volume %{number}
     quota_grants:
       created: Quota grant created.
       edit:

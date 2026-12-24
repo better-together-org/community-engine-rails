@@ -1,0 +1,12 @@
+---
+title: Publications
+audience:
+- public
+journey_step: Read an issue
+callouts:
+- :id: publications_index
+  :title: Publications
+  :description: Each publication the visitor may read.
+accessibility_notes: Headings, breadcrumbs and links are keyboard reachable.
+slug: publications_index_plain
+device: desktop

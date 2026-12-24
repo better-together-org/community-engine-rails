@@ -9,6 +9,9 @@ module BetterTogether
     include Publishable
     include Translatable
     include PublicationPlatformConsistency
+    include SitemapRefreshable
+    include Reportable
+    include Searchable
 
     belongs_to :volume, class_name: 'BetterTogether::PublicationVolume', foreign_key: :publication_volume_id,
                         inverse_of: :issues
@@ -43,6 +46,15 @@ module BetterTogether
 
     def to_s
       title.presence || "#{self.class.model_name.human} #{number}"
+    end
+
+    searchable pg_search: {
+      against: [:number],
+      using: { tsearch: { prefix: true, dictionary: 'simple' } }
+    }
+
+    def as_indexed_json
+      { title: to_s, overview: overview&.to_plain_text }
     end
 
     private

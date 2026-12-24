@@ -372,6 +372,21 @@ classDiagram
       models: PlatformTrustedDomain
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__PublicationIssuesController["PublicationIssuesController"] {
+      <<Controller>>
+      models: PublicationIssue
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
+    class BetterTogether__PublicationVolumesController["PublicationVolumesController"] {
+      <<Controller>>
+      models: PublicationVolume
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
+    class BetterTogether__PublicationsController["PublicationsController"] {
+      <<Controller>>
+      models: Publication
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
     class BetterTogether__QuotaGrantsController["QuotaGrantsController"] {
       <<Controller>>
       models: QuotaGrant
@@ -663,22 +678,22 @@ classDiagram
       <<Model>>
       table: better_together_publications
       translates: description, slug, title
-      concerns: Attachments::Images, Authorable, BetterTogetherId, FriendlySlug +9
+      concerns: Attachments::Images, Authorable, BetterTogetherId, FriendlySlug +11
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
     }
     class BetterTogether__PublicationArticle["PublicationArticle"] {
       <<Model>>
       table: better_together_publication_articles
       translates: slug, summary, title
-      concerns: Authorable, BetterTogetherId, FriendlySlug, Identifier +4
-      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +16
+      concerns: Authorable, BetterTogetherId, FriendlySlug, Identifier +6
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
     }
     class BetterTogether__PublicationIssue["PublicationIssue"] {
       <<Model>>
       table: better_together_publication_issues
       translates: overview, title
-      concerns: Attachments::Images, Authorable, BetterTogetherId, PlatformScoped +7
-      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +16
+      concerns: Attachments::Images, Authorable, BetterTogetherId, PlatformScoped +10
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
     }
     class BetterTogether__PublicationVolume["PublicationVolume"] {
       <<Model>>
@@ -889,6 +904,12 @@ classDiagram
   BetterTogether__PlatformSnippetsController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformTrustedDomainsController ..> BetterTogether__PlatformTrustedDomain : manages
   BetterTogether__PlatformTrustedDomainsController --|> BetterTogether__ApplicationController
+  BetterTogether__PublicationIssuesController ..> BetterTogether__PublicationIssue : manages
+  BetterTogether__PublicationIssuesController --|> BetterTogether__ApplicationController
+  BetterTogether__PublicationVolumesController ..> BetterTogether__PublicationVolume : manages
+  BetterTogether__PublicationVolumesController --|> BetterTogether__ApplicationController
+  BetterTogether__PublicationsController ..> BetterTogether__Publication : manages
+  BetterTogether__PublicationsController --|> BetterTogether__ApplicationController
   BetterTogether__QuotaGrantsController ..> BetterTogether__QuotaGrant : manages
   BetterTogether__QuotaGrantsController --|> BetterTogether__ApplicationController
   BetterTogether__RedirectsController ..> BetterTogether__Redirect : manages

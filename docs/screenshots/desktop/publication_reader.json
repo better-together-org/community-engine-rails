@@ -1,0 +1,47 @@
+{
+  "name": "publication_reader",
+  "device": "desktop",
+  "url": "/en/publications/field-notes/volumes/4/issues/2",
+  "title": "Autumn issue | Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
+  "callouts": [
+    {
+      "selector": ".pdf-reader-block[data-ready]",
+      "title": "Publications",
+      "bullets": [
+        "The file opens under its button."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 0.0,
+        "width": 1296.0,
+        "height": 1299.4375,
+        "right": 1360.5,
+        "bottom": 1299.4375,
+        "center_x": 712.5,
+        "center_y": 649.71875
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 0.0,
+        "width": 1296.0,
+        "height": 1299.4375,
+        "right": 1360.5,
+        "bottom": 1299.4375,
+        "center_x": 712.5,
+        "center_y": 649.71875
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 132
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<% content_for :page_title, t('better_together.publications.title') %>
+
+<div class="container my-4" id="publications">
+  <h1 class="mb-4"><%= t('better_together.publications.title') %></h1>
+
+  <% if @publications.empty? %>
+    <p class="text-body-secondary"><%= t('better_together.publications.none') %></p>
+  <% else %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <% @publications.each do |publication| %>
+        <div class="col"><%= render 'better_together/publications/publication', publication: %></div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

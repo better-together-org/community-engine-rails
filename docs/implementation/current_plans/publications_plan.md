@@ -99,7 +99,7 @@ where behaviour changes.
 | P1 | authorship changes, proven on pages and posts |
 | P2 | the four models, platform isolation, policies, access contract |
 | P3 | seed types, web and full export |
-| P4 | public pages, reader, credits, SEO, sitemap, search |
+| P4 | public pages, reader, credits, SEO, sitemap, search (one page per issue, no tabs) |
 | P5 | management forms |
 | P6 | profile section, contributor index, publication issues block |
 | P7 | API resources |
@@ -115,7 +115,7 @@ plain; changed views also have before and after. A gap blocks the merge.
 | P1 | an editor credits contributors | credit save and validation; grouped display; contributor search; authorship model | page and post forms (contributors), pages and posts with bylines, profile contributions tab, people block |
 | P2 | who may create and publish each record | policy decision tree; platform isolation; four-model diagram | none (no views) |
 | P3 | an operator moves a periodical to another platform | export; planting, repeat and refusal paths | export screens, if changed |
-| P4 | a reader finds and reads an issue | page request and privacy checks; PDF delivery; search and sitemap | publication list, publication, volume, issue (each tab), article reference, reader, search results, empty states |
+| P4 | a reader finds and reads an issue | page request and privacy checks; PDF delivery; search and sitemap | publication list, publication, volume, issue, article reference, reader, search results, empty states |
 | P5 | a volunteer editor adds an issue, start to publish | form save with nested contents rows; errors | every new and edit form, contents editor, error, warning and delete states |
 | P6 | a contributor's work appears on their profile | profile and index queries; block rendering | profile section, contributor index, block and its editor |
 | P7 | an integrator manages an issue by API | API authorization and agent credentials | none (no views) |

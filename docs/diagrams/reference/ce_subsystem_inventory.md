@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T11:08:21Z`.
+Generated from live Rails reflections at `2026-12-24T12:40:57Z`.
 
 ## Identity, access, and memberships
 
@@ -844,6 +844,9 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | PlatformIdentityProvidersController | `BetterTogether::ApplicationController` | `PlatformIdentityProvider` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | PlatformSnippetsController | `BetterTogether::ApplicationController` | `PlatformSnippet` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | PlatformTrustedDomainsController | `BetterTogether::ApplicationController` | `PlatformTrustedDomain` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
+| PublicationIssuesController | `BetterTogether::ApplicationController` | `PublicationIssue` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`PublicationPages` |
+| PublicationVolumesController | `BetterTogether::ApplicationController` | `PublicationVolume` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`PublicationPages` |
+| PublicationsController | `BetterTogether::ApplicationController` | `Publication` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`PublicationPages` |
 | QuotaGrantsController | `BetterTogether::ApplicationController` | `QuotaGrant` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | RedirectsController | `BetterTogether::ApplicationController` | `Redirect` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | ReportFollowupsController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
@@ -939,8 +942,8 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 - `PlatformSnippetAudit`: `seeds` (has_many)
 - `PlatformTrustedDomain`: `seeds` (has_many)
 - `Publication`: `seeds` (has_many), `contributions` (has_many), `authorships` (has_many), `author_contributions` (has_many), `editor_contributions` (has_many), `reviewer_contributions` (has_many), `translator_contributions` (has_many), `idea_source_contributions` (has_many), `moderator_contributions` (has_many), `photographer_contributions` (has_many), `artist_contributions` (has_many), `cover_artist_contributions` (has_many), `slugs` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_description` (has_one), `rich_text_description_en` (has_one), `rich_text_description_fr` (has_one), `rich_text_description_es` (has_one), `rich_text_description_uk` (has_one), `cover_image_attachment` (has_one)
-- `PublicationArticle`: `seeds` (has_many), `contributions` (has_many), `authorships` (has_many), `author_contributions` (has_many), `editor_contributions` (has_many), `reviewer_contributions` (has_many), `translator_contributions` (has_many), `idea_source_contributions` (has_many), `moderator_contributions` (has_many), `photographer_contributions` (has_many), `artist_contributions` (has_many), `cover_artist_contributions` (has_many), `slugs` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_summary` (has_one), `rich_text_summary_en` (has_one), `rich_text_summary_fr` (has_one), `rich_text_summary_es` (has_one), `rich_text_summary_uk` (has_one)
-- `PublicationIssue`: `seeds` (has_many), `contributions` (has_many), `authorships` (has_many), `author_contributions` (has_many), `editor_contributions` (has_many), `reviewer_contributions` (has_many), `translator_contributions` (has_many), `idea_source_contributions` (has_many), `moderator_contributions` (has_many), `photographer_contributions` (has_many), `artist_contributions` (has_many), `cover_artist_contributions` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_overview` (has_one), `rich_text_overview_en` (has_one), `rich_text_overview_fr` (has_one), `rich_text_overview_es` (has_one), `rich_text_overview_uk` (has_one), `cover_image_attachment` (has_one)
+- `PublicationArticle`: `seeds` (has_many), `contributions` (has_many), `authorships` (has_many), `author_contributions` (has_many), `editor_contributions` (has_many), `reviewer_contributions` (has_many), `translator_contributions` (has_many), `idea_source_contributions` (has_many), `moderator_contributions` (has_many), `photographer_contributions` (has_many), `artist_contributions` (has_many), `cover_artist_contributions` (has_many), `slugs` (has_many), `reports_received` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_summary` (has_one), `rich_text_summary_en` (has_one), `rich_text_summary_fr` (has_one), `rich_text_summary_es` (has_one), `rich_text_summary_uk` (has_one)
+- `PublicationIssue`: `seeds` (has_many), `contributions` (has_many), `authorships` (has_many), `author_contributions` (has_many), `editor_contributions` (has_many), `reviewer_contributions` (has_many), `translator_contributions` (has_many), `idea_source_contributions` (has_many), `moderator_contributions` (has_many), `photographer_contributions` (has_many), `artist_contributions` (has_many), `cover_artist_contributions` (has_many), `reports_received` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_overview` (has_one), `rich_text_overview_en` (has_one), `rich_text_overview_fr` (has_one), `rich_text_overview_es` (has_one), `rich_text_overview_uk` (has_one), `cover_image_attachment` (has_one)
 - `PublicationVolume`: `seeds` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_description` (has_one), `rich_text_description_en` (has_one), `rich_text_description_fr` (has_one), `rich_text_description_es` (has_one), `rich_text_description_uk` (has_one), `cover_image_attachment` (has_one)
 - `Quota`: `owner` (belongs_to), `seeds` (has_many)
 - `QuotaBalance`: `seeds` (has_many)
@@ -967,4 +970,6 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 
 ### Concern notes
 
-- No additional live concern configuration notes were extracted for this subsystem.
+- Searchable: pg_search=true, scope=pg_search_query, global_search=true
+- Searchable: pg_search=true, scope=pg_search_query, global_search=true
+- Searchable: pg_search=true, scope=pg_search_query, global_search=true

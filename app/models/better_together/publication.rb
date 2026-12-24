@@ -10,6 +10,8 @@ module BetterTogether
     include Publishable
     include Translatable
     include PublicationPlatformConsistency
+    include SitemapRefreshable
+    include Searchable
 
     belongs_to :community, class_name: 'BetterTogether::Community'
     has_many :volumes, class_name: 'BetterTogether::PublicationVolume', inverse_of: :publication,
@@ -32,6 +34,15 @@ module BetterTogether
     end
 
     def to_s = title
+
+    searchable pg_search: {
+      against: [:identifier],
+      using: { tsearch: { prefix: true, dictionary: 'simple' } }
+    }
+
+    def as_indexed_json
+      { title: title, description: description&.to_plain_text }
+    end
 
     private
 

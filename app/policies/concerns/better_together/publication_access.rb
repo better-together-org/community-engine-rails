@@ -11,6 +11,8 @@ module BetterTogether
 
     def index? = true
     def show? = on_this_platform? && (manage? || readable?)
+    # Attached covers are served only to someone who may read the record.
+    alias download? show?
     def create? = user.present? && on_this_platform? && manage?
     alias new? create?
     def update? = user.present? && record_on_current_platform? && manage?

@@ -45,32 +45,6 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
 
   after { Current.platform = nil }
 
-  # Two pages of text in a standard font, which the viewer draws with its own vendored fonts.
-  def sample_pdf
-    objects = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R 5 0 R]/Count 2>>']
-    %w[one two].each_with_index do |word, index|
-      stream = "BT /F1 36 Tf 60 700 Td (Spring newsletter, page #{word}) Tj ET"
-      objects << "<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents #{4 + (index * 2)} 0 R" \
-                 '/Resources<</Font<</F1<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>>>>>'
-      objects << "<</Length #{stream.bytesize}>>\nstream\n#{stream}\nendstream"
-    end
-    assemble(objects)
-  end
-
-  def assemble(objects)
-    pdf = +"%PDF-1.4\n"
-    offsets = write_objects(pdf, objects)
-    xref = pdf.bytesize
-    pdf << "xref\n0 #{objects.size + 1}\n0000000000 65535 f \n"
-    offsets.each { |offset| pdf << format("%010d 00000 n \n", offset) }
-    pdf << "trailer\n<</Size #{objects.size + 1}/Root 1 0 R>>\nstartxref\n#{xref}\n%%EOF"
-  end
-
-  # Returns the byte position of each object, which the cross-reference table needs.
-  def write_objects(pdf, objects)
-    objects.each_with_index.map { |o, i| pdf.bytesize.tap { pdf << "#{i + 1} 0 obj\n#{o}\nendobj\n" } }
-  end
-
   # Narrow screens follow the link to the full-window viewer, so only wide ones open it on the page.
   def show
     visit "/#{locale}/#{page_record.slug}"

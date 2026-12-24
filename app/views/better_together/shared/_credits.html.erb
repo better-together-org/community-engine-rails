@@ -1,0 +1,20 @@
+<%# locals: (record:) %>
+<% credits = publication_credits(record) %>
+<% return if credits.empty? || !contributor_display_visible_for?(record) %>
+
+<dl class="credits row row-cols-auto g-3 mb-0" id="<%= dom_id(record, :credits) %>">
+  <% credits.each do |role, actors| %>
+    <div class="col credits__role">
+      <dt class="small text-body-secondary mb-0"><%= record.contribution_role_label(role) %></dt>
+      <dd class="d-flex flex-wrap mb-0">
+        <% actors.each do |actor| %>
+          <% if actor.is_a?(BetterTogether::Robot) %>
+            <%= render 'better_together/robots/mention', robot: actor %>
+          <% else %>
+            <%= render 'better_together/people/mention', person: actor %>
+          <% end %>
+        <% end %>
+      </dd>
+    </div>
+  <% end %>
+</dl>
