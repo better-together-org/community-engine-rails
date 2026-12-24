@@ -63,6 +63,10 @@ module BetterTogether
         platform_content_manager? || content_writer?
       end
 
+      def search_blocks?
+        platform_content_manager?
+      end
+
       class Scope < Scope # rubocop:todo Style/Documentation
         def resolve
           ordered = platform_scoped.includes(:pages)
@@ -93,10 +97,14 @@ module BetterTogether
 
         BetterTogether::PostPolicy.new(user, BetterTogether::Post.new).create? ||
           BetterTogether::PagePolicy.new(user, BetterTogether::Page.new).create? ||
-          BetterTogether::Authorship.exists?(
-            author_type: agent.class.name, author_id: agent.id,
-            role: [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::EDITOR_ROLE]
-          )
+          credited_writer_here?
+      end
+
+      def credited_writer_here?
+        BetterTogether::Authorship.exists?(
+          author_type: agent.class.name, author_id: agent.id, platform_id: Current.platform&.id,
+          role: [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::EDITOR_ROLE]
+        )
       end
 
       def editor_access?

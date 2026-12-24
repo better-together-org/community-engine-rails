@@ -87,6 +87,8 @@
                           'data-better_together--contribution-assignments-target': 'personSelect',
                           'data-better_together--slim-select-options-value': {
                             keepSelection: true,
+                            settings: { allowDeselect: true, searchPlaceholder: t('better_together.contributions.form.search_people'),
+                                        searchHighlight: true, closeOnSelect: true, openPosition: 'down', addToBody: false },
                             ajax: { url: resource_search_content_blocks_path(resource_class: 'BetterTogether::Person',
                                                                             locale: I18n.locale) }
                           }.to_json %>

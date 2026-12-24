@@ -58,5 +58,17 @@ RSpec.describe 'BetterTogether::Api::V1::Authorships', :no_auth do
       expect(JSON.parse(response.body).dig('data', 'attributes', 'pages')).to eq('12-15')
       expect(BetterTogether::Authorship.find_by(author: robot, role: 'photographer').pages).to eq('12-15')
     end
+
+    it "refuses to credit another platform's page (AC-P10)" do
+      elsewhere = create(:better_together_page, platform: create(:better_together_platform))
+      attributes = { author_id: robot.id, author_type: 'BetterTogether::Robot', authorable_id: elsewhere.id,
+                     authorable_type: 'BetterTogether::Page', role: 'editor' }
+
+      expect do
+        post '/api/v1/authorships', params: { data: { type: 'authorships', attributes: } }.to_json,
+                                    headers: platform_manager_headers.merge(jsonapi_headers)
+      end.not_to change(BetterTogether::Authorship, :count)
+      expect(response).to have_http_status(:forbidden)
+    end
   end
 end

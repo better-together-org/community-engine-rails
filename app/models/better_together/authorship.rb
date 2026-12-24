@@ -80,10 +80,7 @@ module BetterTogether
 
     validates :role, presence: true, format: { with: /\A[a-z0-9_]+\z/ }
     validates :contribution_type, presence: true, format: { with: /\A[a-z0-9_]+\z/ }
-    validates :author_id,
-              uniqueness: { scope: %i[author_type authorable_type authorable_id role contribution_type],
-                            message: :already_credited },
-              if: :credit_identity_changed?
+    validate :credit_not_already_held, if: :credit_identity_changed?
     validates :pages, length: { maximum: 50 }, format: { with: PAGES_FORMAT }, allow_blank: true,
                       if: :details_changed?
     validate :platform_matches_authorable, if: -> { new_record? || platform_id_changed? }
@@ -122,10 +119,33 @@ module BetterTogether
       ]
     end
 
-    private
+    protected
 
     def credit_identity_changed?
       new_record? || %w[author_id author_type role contribution_type].any? { |name| attribute_changed?(name) }
+    end
+
+    private
+
+    def credit_not_already_held
+      return if author_id.blank?
+
+      held = self.class.where(same_credit_conditions).where.not(id: [id, *replaced_credit_ids].compact)
+      errors.add(:author_id, :already_credited) if held.exists?
+    end
+
+    def same_credit_conditions
+      { author_id:, author_type:, authorable_type:, authorable_id:, role:, contribution_type: }
+    end
+
+    # Saved credits that the same form save removes or rewrites; their stored values no longer count.
+    # The record itself checks the submitted rows against each other.
+    def replaced_credit_ids
+      return [] unless association(:authorable).loaded? && authorable.respond_to?(:contributions)
+
+      authorable.association(:contributions).target
+                .select { |row| row.persisted? && (row.marked_for_destruction? || row.credit_identity_changed?) }
+                .map(&:id)
     end
 
     def authorable_platform_id
