@@ -1031,6 +1031,21 @@ en:
         completed_message: Checklist complete
         items_title: Items
         no_items: No items to display
+    color_field:
+      help: 'Six-digit hex code such as #0072B2. Leave empty for no colour.'
+      picker: Pick a colour
+      preview: 'Preview:'
+      preview_name: Category name
+      swatches:
+        blue: Blue
+        green: Green
+        grey: Grey
+        orange: Orange
+        purple: Purple
+        red: Red
+        sky: Sky
+        yellow: Yellow
+      use_color: Use a colour
     color_mode:
       announce:
         dark: 'Colour mode: dark.'

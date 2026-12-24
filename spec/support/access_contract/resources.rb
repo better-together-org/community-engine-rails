@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe]
+       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, CategoryProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -353,6 +353,33 @@ module AccessContractProbe
           join_tenant_members(platform)
           [privacy, make_privacy(platform, privacy)]
         end
+      end
+    end
+
+    # One category of the platform under test.
+    class CategoryProbe < Base
+      KEY = 'category'
+      POLICY = 'BetterTogether::CategoryPolicy'
+      MODEL = 'BetterTogether::Category'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, _state)
+        return BetterTogether::Category.new if target == :new
+
+        @category
+      end
+
+      def owner_for(_state) = nil
+
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      private
+
+      def build_fixtures
+        @category = create(:category, platform: BetterTogether::Platform.find_by!(host: true))
       end
     end
 
