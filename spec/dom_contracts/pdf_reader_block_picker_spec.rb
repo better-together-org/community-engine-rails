@@ -27,5 +27,7 @@ RSpec.describe 'PDF reader block picker DOM contract', :as_platform_manager, typ
     expect(values).to include(imported.id, placed.id)
     expect(values).not_to include(other_private.id, picture.id)
     expect(select.at_css('option[selected]')['value']).to eq(placed.id)
+    # A private file placed by someone else stays selected without showing its name.
+    expect(select.at_css('option[selected]').text).to eq('Current file')
   end
 end
