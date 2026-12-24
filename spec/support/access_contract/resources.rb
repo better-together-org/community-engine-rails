@@ -364,7 +364,7 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
-        'download' => %i[download? subject], 'scope' => :scope
+        'download' => %i[download? subject], 'scope' => :scope, 'selectable' => :selectable
       }.freeze
 
       def record_for(target, state)
@@ -392,6 +392,13 @@ module AccessContractProbe
       end
 
       private
+
+      def policy_result(actor, spec, state)
+        return super unless spec == :selectable
+
+        resolved = policy_class::SelectableScope.new(actor, model_class).resolve
+        resolved.where(id: record_for(:subject, state).id).exists? ? 'allow' : 'deny'
+      end
 
       def build_fixtures
         @owner = world.new_user
