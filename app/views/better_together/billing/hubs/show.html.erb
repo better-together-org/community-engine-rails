@@ -115,7 +115,8 @@
               <p id="billing-hub-portal-hint" class="text-body-secondary mb-0"><%= t('better_together.billing.hub.portal_hint') %></p>
             </div>
             <%= button_to t('better_together.billing.hub.portal_button'), billing_portal_path(locale: I18n.locale), method: :post,
-                          id: 'billing-hub-portal-button', class: 'btn btn-outline-primary', form: { id: 'billing-hub-portal-form' } %>
+                          id: 'billing-hub-portal-button', class: 'btn btn-outline-primary',
+                          form: { id: 'billing-hub-portal-form', data: { turbo: false } } %>
           </div>
         </div>
       </section>
