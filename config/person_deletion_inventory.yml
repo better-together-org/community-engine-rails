@@ -383,6 +383,16 @@ entries:
     reverse_association: created_safety_agreements
     concern: BetterTogether::GovernanceParticipant
 
+  - key: BetterTogether::Comment#hidden_by
+    kind: model_reference
+    owner: person
+    model: BetterTogether::Comment
+    association: hidden_by
+    foreign_key: hidden_by_id
+    action: anonymize
+    reverse_association: hidden_comments
+    concern: BetterTogether::GovernanceParticipant
+
   - key: BetterTogether::Safety::Case#assigned_reviewer
     kind: model_reference
     owner: person

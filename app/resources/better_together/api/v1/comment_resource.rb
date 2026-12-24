@@ -7,7 +7,7 @@ module BetterTogether
       class CommentResource < ::BetterTogether::Api::ApplicationResource
         model_name '::BetterTogether::Comment'
 
-        attributes :content, :commentable_type, :commentable_id
+        attributes :content, :commentable_type, :commentable_id, :edited_at, :removed_at, :hidden_at
 
         has_one :creator, class_name: 'Person'
 
@@ -27,7 +27,13 @@ module BetterTogether
         end
 
         def self.updatable_fields(_context)
-          []
+          %i[content]
+        end
+
+        # Removing a reply clears its words and leaves the placeholder, as on the site.
+        def _remove
+          _model.remove!
+          :completed
         end
 
         # The visibility scope checks each commented record, so it only ever runs over one reply or one

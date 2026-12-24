@@ -1084,13 +1084,22 @@ en:
       denial_reasons:
         community_required: Only community members can comment on this post.
         disabled: Comments are disabled for this post.
+        locked: This discussion is locked. No new replies.
+      edit: Edit reply
+      edited: Edited
       form:
+        edit_label: Edit your reply
         error_summary: This comment could not be posted
         label: Add a comment
         placeholder: Write a comment…
+        save: Save reply
         submit: Post comment
+      hidden: This reply is hidden.
+      hide: Hide reply
       publishing_agreement_required_html: You must %{link} before you can comment.
+      removed: This reply was removed.
       report: Report comment
+      restore: Restore reply
       section_heading: Comments
       sign_in_to_comment: Sign in to join the conversation.
     communities:
@@ -4179,6 +4188,17 @@ en:
         search_button: Search
         search_label: Search
         search_placeholder: Search by title or content...
+      moderation:
+        actions:
+          lock: Lock
+          pin: Pin
+          unlock: Unlock
+          unpin: Unpin
+        lock: Discussion locked.
+        locked: Locked
+        pin: Post pinned.
+        unlock: Discussion unlocked.
+        unpin: Post unpinned.
       new_post: New Post
       none_body: There are no posts to show right now.
       none_title: No posts yet
@@ -4622,6 +4642,10 @@ en:
         add_note: Add note
         agreements: Restorative agreements
         back: Back to queue
+        completed_at: Completed at
+        evidence: Earlier versions
+        evidence_hint: Kept when reported content is edited or removed. Visible to
+          safety reviewers only.
         intake: Report intake
         manage: Case management
         notes: Internal notes

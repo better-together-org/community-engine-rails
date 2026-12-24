@@ -50,7 +50,7 @@ RSpec.describe 'BetterTogether::Api::V1::Comments (AC-F13, AC-X5)', :no_auth do
 
     delete "#{url}/#{reply.id}", headers: api_auth_headers(moderator, token: api_sign_in_and_get_token(moderator))
 
-    expect(BetterTogether::Comment.where(id: reply.id)).not_to exist
+    expect(reply.reload).to have_attributes(content: '', removed_at: be_present)
   end
 
   it 'refuses a reply when the post does not take replies', :aggregate_failures do
@@ -96,6 +96,19 @@ RSpec.describe 'BetterTogether::Api::V1::Comments (AC-F13, AC-X5)', :no_auth do
     expect(BetterTogether::Comment.where(id: reply.id)).to exist
 
     delete "#{url}/#{reply.id}", headers: headers
-    expect(BetterTogether::Comment.where(id: reply.id)).not_to exist
+    expect(reply.reload).to have_attributes(content: '', removed_at: be_present)
+  end
+
+  it 'lets only the author edit a reply', :aggregate_failures do
+    reply = BetterTogether::Comment.create!(commentable: topic, creator: user.person, content: 'Before')
+    other = create(:better_together_user, :confirmed)
+    change = { data: { type: 'comments', id: reply.id, attributes: { content: 'After' } } }.to_json
+
+    patch "#{url}/#{reply.id}", params: change,
+                                headers: api_auth_headers(other, token: api_sign_in_and_get_token(other))
+    expect(reply.reload.content).to eq('Before')
+
+    patch "#{url}/#{reply.id}", params: change, headers: headers
+    expect(reply.reload).to have_attributes(content: 'After', edited_at: be_present)
   end
 end

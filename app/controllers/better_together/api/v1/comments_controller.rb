@@ -3,12 +3,12 @@
 module BetterTogether
   module Api
     module V1
-      # JSONAPI replies: list, read, create and remove.
+      # JSONAPI replies: list, read, create, edit and remove.
       class CommentsController < BetterTogether::Api::ApplicationController
         include BetterTogether::PerUserThrottling
 
         require_oauth_scopes :read_posts, :read, only: %i[index show]
-        require_oauth_scopes :write_posts, :write, only: %i[create destroy]
+        require_oauth_scopes :write_posts, :write, only: %i[create update destroy]
 
         throttle_per_user :comment_create, only: :create
 

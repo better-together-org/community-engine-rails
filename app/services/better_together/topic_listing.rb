@@ -88,7 +88,7 @@ module BetterTogether
 
     def visible_replies(post_ids)
       replies = BetterTogether::Comment.where(platform_id: platform&.id, commentable_type: BetterTogether::Post.name,
-                                              commentable_id: post_ids)
+                                              commentable_id: post_ids, hidden_at: nil, removed_at: nil)
                                        .where.not(commentable_id: closed_to_viewer)
       agent ? replies.excluding_blocked_for(agent) : replies
     end

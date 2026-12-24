@@ -350,9 +350,20 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
         resources :person_platform_integrations
 
-        resources :posts
+        resources :posts do
+          member do
+            %w[lock unlock pin unpin].each do |change|
+              patch change, to: "post_moderation##{change}"
+            end
+          end
+        end
 
-        resources :comments, only: %i[create destroy]
+        resources :comments, only: %i[create edit update destroy] do
+          member do
+            patch :hide
+            patch :restore
+          end
+        end
         # Pages: open to any authenticated user at the routing layer, same as
         # events/posts/communities above — PagePolicy already does the
         # fine-grained per-action authorization (platform/community content

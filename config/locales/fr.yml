@@ -1085,13 +1085,22 @@ fr:
         community_required: Seuls les membres de la communauté peuvent commenter cette
           publication.
         disabled: Les commentaires sont désactivés pour cette publication.
+        locked: Cette discussion est verrouillée. Aucune nouvelle réponse.
+      edit: Modifier la réponse
+      edited: Modifié
       form:
+        edit_label: Modifiez votre réponse
         error_summary: Ce commentaire n'a pas pu être publié
         label: Ajouter un commentaire
         placeholder: Écrivez un commentaire…
+        save: Enregistrer la réponse
         submit: Publier le commentaire
+      hidden: Cette réponse est masquée.
+      hide: Masquer la réponse
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
+      removed: Cette réponse a été retirée.
       report: Signaler le commentaire
+      restore: Rétablir la réponse
       section_heading: Commentaires
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
     communities:
@@ -4288,6 +4297,17 @@ fr:
         search_button: Rechercher
         search_label: Recherche
         search_placeholder: Rechercher par titre ou contenu...
+      moderation:
+        actions:
+          lock: Verrouiller
+          pin: Épingler
+          unlock: Déverrouiller
+          unpin: Désépingler
+        lock: Discussion verrouillée.
+        locked: Verrouillé
+        pin: Publication épinglée.
+        unlock: Discussion déverrouillée.
+        unpin: Publication désépinglée.
       new_post: Nouvelle publication
       none_body: Il n'y a pas de publications à afficher pour le moment.
       none_title: Pas encore de publications
@@ -4747,6 +4767,10 @@ fr:
         add_note: Ajouter une note
         agreements: Accords restauratifs
         back: Retour à la file
+        completed_at: Terminé le
+        evidence: Versions antérieures
+        evidence_hint: Conservées lorsqu’un contenu signalé est modifié ou retiré.
+          Visibles uniquement par les responsables de la sécurité.
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes

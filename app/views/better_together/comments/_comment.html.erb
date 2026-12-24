@@ -7,6 +7,9 @@
       <strong class="me-2"><%= t('better_together.comments.deleted_author', default: 'Former member') %></strong>
     <% end %>
     <small class="text-muted ms-2"><%= l(comment.created_at, format: :short) %></small>
+    <% if comment.edited_at && !comment.removed? %>
+      <small class="text-muted ms-2 comment-edited"><%= t('better_together.comments.edited') %></small>
+    <% end %>
 
     <div class="ms-auto">
       <%# comment_action_items adds delete (creator/moderator); shared/content_actions itself adds
@@ -19,5 +22,17 @@
     </div>
   </div>
 
-  <div class="comment-body"><%= simple_format(h(comment.content)) %></div>
+  <%= turbo_frame_tag dom_id(comment, :body) do %>
+    <% if comment.removed? %>
+      <p class="text-body-secondary fst-italic mb-0 comment-removed"><%= t('better_together.comments.removed') %></p>
+    <% else %>
+      <% if comment.hidden? %>
+        <p class="text-body-secondary fst-italic mb-1 comment-hidden"><%= t('better_together.comments.hidden') %></p>
+      <% end %>
+      <%# Hidden words render only for a signed-in reader the policy allows, never in a live broadcast. %>
+      <% if !comment.hidden? || (safe_current_user && BetterTogether::CommentPolicy.new(safe_current_user, comment).show?) %>
+        <div class="comment-body"><%= simple_format(h(comment.content)) %></div>
+      <% end %>
+    <% end %>
+  <% end %>
 </div>

@@ -7,16 +7,15 @@ module BetterTogether
   # there — see ApplicationHelper#safe_current_user/#safe_current_person).
   module CommentsHelper
     def comment_action_items(comment)
-      return [] unless can_delete_comment?(comment)
-
-      [delete_comment_action_item(comment)]
-    end
-
-    def can_delete_comment?(comment)
       user = safe_current_user
-      return false unless user.present? && safe_current_person.present?
+      return [] unless user.present? && safe_current_person.present?
 
-      BetterTogether::CommentPolicy.new(user, comment).destroy?
+      policy = BetterTogether::CommentPolicy.new(user, comment)
+      [
+        (edit_comment_action_item(comment) if policy.update?),
+        (hide_comment_action_item(comment) if policy.hide?),
+        (delete_comment_action_item(comment) if policy.destroy?)
+      ].compact
     end
 
     # Returns a symbol explaining why the current person can't post a new comment on
@@ -28,6 +27,7 @@ module BetterTogether
     def comment_denial_reason(commentable)
       return nil if policy(BetterTogether::Comment.new(commentable:)).create?
       return :sign_in_required unless current_user.present?
+      return :locked if commentable.try(:locked?)
 
       permission_reason = comment_permission_denial_reason(commentable)
       return permission_reason if permission_reason
@@ -45,6 +45,18 @@ module BetterTogether
       when 'disabled' then :disabled
       when 'community' then :community_required
       end
+    end
+
+    def edit_comment_action_item(comment)
+      { id: 'edit', href: edit_comment_path(comment), icon: 'fa-pen', label: t('better_together.comments.edit'),
+        data: { turbo_frame: dom_id(comment, :body) } }
+    end
+
+    def hide_comment_action_item(comment)
+      action = comment.hidden? ? 'restore' : 'hide'
+      { id: action, href: public_send("#{action}_comment_path", comment),
+        icon: comment.hidden? ? 'fa-eye' : 'fa-eye-slash', label: t("better_together.comments.#{action}"),
+        data: { turbo_method: :patch } }
     end
 
     def delete_comment_action_item(comment)
