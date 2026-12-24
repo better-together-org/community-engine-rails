@@ -9,10 +9,16 @@
     <% end %>
   </dd>
   <dt class="col-sm-3"><%= t('better_together.broadcasts.manage.recipients') %></dt>
-  <dd class="col-sm-9" id="broadcast-recipient-count">
-    <%= broadcast.sent? ? broadcast.recipient_count : broadcast.recipients.count %>
+  <dd class="col-sm-9">
+    <span id="broadcast-recipient-count"><%= broadcast.sent? ? broadcast.recipient_count : broadcast.recipients.count %></span>
+    <div class="form-text"><%= t('better_together.broadcasts.manage.recipients_hint') %></div>
   </dd>
 </dl>
+
+<% if broadcast.sending? %>
+  <%= button_to t('better_together.broadcasts.manage.cancel'), cancel_broadcast_path(broadcast, locale: I18n.locale),
+                class: 'btn btn-outline-danger mb-3', id: 'broadcast-cancel', form: { data: { turbo: false } } %>
+<% end %>
 
 <h2 class="h5"><%= t('better_together.broadcasts.manage.preview') %></h2>
 <div id="broadcast-preview">

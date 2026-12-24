@@ -12,10 +12,21 @@ module BetterTogether
 
       event = broadcast.with_lock { deliver(broadcast) if broadcast.due? }
       # Queued after the commit, so the delivery job can always read the notices.
-      Noticed::EventJob.perform_later(event) if event
+      dispatch(broadcast, event) if event
     end
 
     private
+
+    # If the notices cannot be queued for delivery, the send is undone so that a retry delivers them.
+    def dispatch(broadcast, event)
+      Noticed::EventJob.perform_later(event)
+    rescue StandardError
+      broadcast.with_lock do
+        event.destroy!
+        broadcast.update!(status: 'sending', sent_at: nil, recipient_count: 0)
+      end
+      raise
+    end
 
     # The saved notice event, or nil when nothing was sent.
     def deliver(broadcast)

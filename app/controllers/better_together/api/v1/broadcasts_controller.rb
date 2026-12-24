@@ -26,8 +26,10 @@ module BetterTogether
         end
 
         def update
-          authorize_broadcast(:update?)
-          save(:ok)
+          @broadcast.with_lock do
+            authorize_broadcast(:update?)
+            save(:ok)
+          end
         end
 
         # POST /api/v1/broadcasts/:id/send with {"meta": {"confirm": true}}

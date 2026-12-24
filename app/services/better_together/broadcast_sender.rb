@@ -29,19 +29,21 @@ module BetterTogether
     end
 
     def send_now
-      claim(status: 'sending', scheduled_at: nil)
-      BroadcastDeliveryJob.perform_later(broadcast.id)
+      hand_over(status: 'sending', scheduled_at: nil) { BroadcastDeliveryJob.perform_later(broadcast.id) }
     end
 
     def schedule(time)
       raise Refused, :schedule_time unless time && time > Time.current
 
-      claim(status: 'scheduled', scheduled_at: time)
-      BroadcastDeliveryJob.set(wait_until: time).perform_later(broadcast.id)
+      hand_over(status: 'scheduled', scheduled_at: time) do
+        BroadcastDeliveryJob.set(wait_until: time).perform_later(broadcast.id)
+      end
     end
 
     def cancel
-      updated = transition(%w[scheduled], status: 'canceled')
+      # 'sending' too, so a send whose job was lost can be stopped. A running delivery holds the row lock and
+      # leaves it sent, so it cannot be canceled from under the job.
+      updated = transition(%w[scheduled sending], status: 'canceled')
       raise Refused, :not_scheduled unless updated
     end
 
@@ -54,6 +56,18 @@ module BetterTogether
     private
 
     attr_reader :broadcast, :by
+
+    # Claims the broadcast and queues its job; if queuing fails the claim is undone, so it can be tried again.
+    def hand_over(attributes)
+      previous = broadcast.slice(:status, :scheduled_at, :sent_by_id).symbolize_keys
+      claim(attributes)
+      begin
+        yield
+      rescue StandardError
+        transition([attributes[:status]], previous)
+        raise
+      end
+    end
 
     def claim(attributes)
       check_mailing_address

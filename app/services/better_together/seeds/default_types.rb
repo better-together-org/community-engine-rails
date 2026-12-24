@@ -308,7 +308,13 @@ module BetterTogether
           reference :sent_by, to: :person, optional: true
           reference :community, to: :community, optional: true
           viewer_scoped
-          before_save { |broadcast, _platform| broadcast.status = 'canceled' if broadcast.new_record? && !broadcast.sent? }
+          # On every write, not only the first: a later managed packet must not revive a canceled copy, and what
+          # was sent here stays sent.
+          before_save do |broadcast, _platform|
+            next broadcast.status = 'sent' if broadcast.status_in_database == 'sent'
+
+            broadcast.status = 'canceled' unless broadcast.sent?
+          end
         end
       end
 

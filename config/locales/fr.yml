@@ -981,6 +981,8 @@ fr:
         platform_audience_hint: Laissez les deux listes vides pour joindre tous les
           membres de la plateforme.
         save: Enregistrer le brouillon
+        unavailable_pick: Sélectionné auparavant, n’est plus disponible (désélectionnez
+          pour retirer)
       index:
         empty: Aucune diffusion à afficher.
         new: Nouvelle diffusion
@@ -991,7 +993,9 @@ fr:
         edit: Modifier la diffusion
         footer_address: 'Les courriels indiqueront cette adresse postale : %{address}'
         preview: Aperçu
-        recipients: Nombre de destinataires
+        recipients: Personnes dans le public visé
+        recipients_hint: Comprend les personnes qui ont désactivé ce type d’avis ;
+          elles ne reçoivent rien.
         schedule: Programmer
         schedule_heading: Envoyer plus tard
         scheduled_at: Envoyer le

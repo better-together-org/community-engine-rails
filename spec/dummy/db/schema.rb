@@ -3041,7 +3041,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
   add_foreign_key "better_together_authorships", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_broadcasts", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_broadcasts", "better_together_people", column: "sender_id"
-  add_foreign_key "better_together_broadcasts", "better_together_people", column: "sent_by_id"
+  add_foreign_key "better_together_broadcasts", "better_together_people", column: "sent_by_id", on_delete: :nullify
   add_foreign_key "better_together_broadcasts", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_calendar_entries", "better_together_calendars", column: "calendar_id"
   add_foreign_key "better_together_calendar_entries", "better_together_events", column: "event_id"

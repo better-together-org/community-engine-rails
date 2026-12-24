@@ -982,6 +982,7 @@ en:
         platform_audience_hint: Leave both lists empty to reach every member of the
           platform.
         save: Save draft
+        unavailable_pick: Picked before, no longer available (deselect to remove)
       index:
         empty: There are no broadcasts to show.
         new: New broadcast
@@ -992,7 +993,9 @@ en:
         edit: Edit broadcast
         footer_address: 'Emails will show this mailing address: %{address}'
         preview: Preview
-        recipients: Number of recipients
+        recipients: People in the audience
+        recipients_hint: Includes people who have switched this kind of notice off;
+          they receive nothing.
         schedule: Schedule
         schedule_heading: Send later
         scheduled_at: Send at

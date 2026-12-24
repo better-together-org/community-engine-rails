@@ -38,8 +38,11 @@ module BetterTogether
     end
 
     def update
-      authorize @broadcast
-      save_and_show(:edit)
+      # Checked again under a row lock, so an edit cannot land on a broadcast that was just sent or scheduled.
+      @broadcast.with_lock do
+        authorize @broadcast
+        save_and_show(:edit)
+      end
     end
 
     def deliver

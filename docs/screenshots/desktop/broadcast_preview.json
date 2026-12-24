@@ -1,7 +1,7 @@
 {
   "name": "broadcast_preview",
   "device": "desktop",
-  "url": "/en/broadcasts/d75af7a3-9024-4675-8e81-47dae41d77d3",
+  "url": "/en/broadcasts/ff0432d7-a8b5-45c8-96df-de724db5d92a",
   "title": "Spring clean-up on Saturday | Test Host Community",
   "locale": "en",
   "role": "community_organizer",
@@ -19,29 +19,29 @@
         "x": 60.0,
         "y": 205.59375,
         "width": 1320.0,
-        "height": 64.0,
+        "height": 89.0,
         "right": 1380.0,
-        "bottom": 269.59375,
+        "bottom": 294.59375,
         "center_x": 720.0,
-        "center_y": 237.59375
+        "center_y": 250.09375
       },
       "avoid": {
         "x": 60.0,
         "y": 205.59375,
         "width": 1320.0,
-        "height": 64.0,
+        "height": 89.0,
         "right": 1380.0,
-        "bottom": 269.59375,
+        "bottom": 294.59375,
         "center_x": 720.0,
-        "center_y": 237.59375
+        "center_y": 250.09375
       },
       "placement": {
         "side": "below",
         "x": 530.0,
-        "y": 289.59,
+        "y": 314.59,
         "width": 380,
         "height": 158,
-        "score": 1187.40625
+        "score": 1162.40625
       }
     }
   ]

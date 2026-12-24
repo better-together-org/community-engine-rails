@@ -43,7 +43,7 @@ module BetterTogether
     end
 
     def cancel?
-      create? && record.scheduled?
+      create? && (record.scheduled? || record.sending?)
     end
 
     # What the person sends, was sent, or may read as a platform manager.

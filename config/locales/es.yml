@@ -977,6 +977,8 @@ es:
         platform_audience_hint: Deje ambas listas vacías para llegar a todos los miembros
           de la plataforma.
         save: Guardar borrador
+        unavailable_pick: Seleccionado antes, ya no disponible (deseleccione para
+          quitar)
       index:
         empty: No hay difusiones para mostrar.
         new: Nueva difusión
@@ -987,7 +989,9 @@ es:
         edit: Editar difusión
         footer_address: 'Los correos mostrarán esta dirección postal: %{address}'
         preview: Vista previa
-        recipients: Número de destinatarios
+        recipients: Personas en el público
+        recipients_hint: Incluye a quienes desactivaron este tipo de aviso; no reciben
+          nada.
         schedule: Programar
         schedule_heading: Enviar más tarde
         scheduled_at: Enviar el

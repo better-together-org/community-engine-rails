@@ -19,6 +19,9 @@ class CreateBetterTogetherBroadcasts < ActiveRecord::Migration[7.2]
 
     add_index :better_together_broadcasts, %i[platform_id status scheduled_at],
               name: 'index_bt_broadcasts_on_platform_status_schedule'
+    # Deleting whoever pressed send must not be blocked by, or take, someone else's broadcast.
+    remove_foreign_key :better_together_broadcasts, column: :sent_by_id
+    add_foreign_key :better_together_broadcasts, :better_together_people, column: :sent_by_id, on_delete: :nullify
   end
 
   def down

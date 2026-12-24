@@ -20,6 +20,13 @@ module BetterTogether
       scoped(BetterTogether::Person).where(id: reachable.select(:id))
     end
 
+    # Saved picks that are no longer on offer (they left, or this sender cannot see them). The form keeps them
+    # listed, so a save never drops them without the sender saying so.
+    def unavailable_ids(key)
+      offered = key.to_s == 'community_ids' ? communities : people
+      broadcast.audience_ids(key) - ids_within(offered, broadcast.audience_ids(key))
+    end
+
     # Narrows the broadcast to the requested audience. A pick the sender may not make marks the broadcast
     # invalid: dropping it silently could leave an empty list, which means everyone.
     def apply(requested)
@@ -40,8 +47,13 @@ module BetterTogether
         'community_ids' => ids_within(communities, requested['community_ids']),
         'person_ids' => ids_within(people, requested['person_ids'])
       }
-      broadcast.unreachable_picks = requested.any? { |key, ids| ids.size != picked[key].size }
-      broadcast.audience = picked
+      broadcast.unreachable_picks = beyond_reach?(requested, picked)
+      # A refused request is shown back as it was made, so resubmitting cannot quietly widen it.
+      broadcast.audience = broadcast.unreachable_picks ? requested : picked
+    end
+
+    def beyond_reach?(requested, picked)
+      requested.any? { |key, ids| ids.size != picked[key].size }
     end
 
     def well_formed?(requested)

@@ -1,5 +1,11 @@
 <%# locals: (broadcast:) -%>
 
+<% stale = t('better_together.broadcasts.form.unavailable_pick') %>
+<% options = ->(records, key) do
+     safe_join([options_from_collection_for_select(records, :id, :name, broadcast.audience_ids(key)),
+                options_for_select(picker.unavailable_ids(key).map { |id| [stale, id] }, broadcast.audience_ids(key))])
+   end %>
+
 <%= form_with model: broadcast, scope: :broadcast, local: true, id: 'broadcast-form',
               url: broadcast.persisted? ? broadcast_path(broadcast, locale: I18n.locale) : broadcasts_path(locale: I18n.locale),
               data: { turbo: false } do |form| %>
@@ -42,7 +48,7 @@
       <div class="mb-3">
         <%= label_tag 'broadcast_community_ids', t('better_together.broadcasts.form.communities'), class: 'form-label' %>
         <%= select_tag 'broadcast[community_ids][]',
-                       options_from_collection_for_select(picker.communities, :id, :name, broadcast.audience_ids(:community_ids)),
+                       options.call(picker.communities, :community_ids),
                        multiple: true, id: 'broadcast_community_ids', class: 'form-select', size: 6,
                        aria: { describedby: 'broadcast-audience-hint' } %>
       </div>
@@ -50,7 +56,7 @@
     <div class="mb-3">
       <%= label_tag 'broadcast_person_ids', t('better_together.broadcasts.form.people'), class: 'form-label' %>
       <%= select_tag 'broadcast[person_ids][]',
-                     options_from_collection_for_select(picker.people, :id, :name, broadcast.audience_ids(:person_ids)),
+                     options.call(picker.people, :person_ids),
                      multiple: true, id: 'broadcast_person_ids', class: 'form-select', size: 8,
                      aria: { describedby: 'broadcast-audience-hint broadcast-people-hint' } %>
       <div class="form-text" id="broadcast-people-hint"><%= t('better_together.broadcasts.form.people_hint') %></div>
