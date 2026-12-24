@@ -40,7 +40,7 @@ module BetterTogether
     end
 
     def openly_published?
-      visibility_source.published? && visibility_source.privacy != 'private'
+      [publication, visibility_source].all? { |shown| shown.published? && shown.privacy != 'private' }
     end
 
     def readable?

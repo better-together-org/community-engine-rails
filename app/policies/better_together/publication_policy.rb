@@ -11,7 +11,7 @@ module BetterTogether
 
       def resolve
         table = BetterTogether::Publication.arel_table
-        readable = published_and_visible(table)
+        readable = published_and_visible(table, BetterTogether::Publication.where(community_id: member_community_ids))
         platform_scoped.where(id: readable.select(:id)).or(platform_scoped.where(id: managed_publication_ids))
       end
     end

@@ -651,6 +651,34 @@ classDiagram
       concerns: BetterTogetherId, Seedable
       weak refs: owner: seeds
     }
+    class BetterTogether__Publication["Publication"] {
+      <<Model>>
+      table: better_together_publications
+      translates: description, slug, title
+      concerns: Attachments::Images, Authorable, BetterTogetherId, FriendlySlug +9
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
+    }
+    class BetterTogether__PublicationArticle["PublicationArticle"] {
+      <<Model>>
+      table: better_together_publication_articles
+      translates: slug, summary, title
+      concerns: Authorable, BetterTogetherId, FriendlySlug, Identifier +5
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
+    }
+    class BetterTogether__PublicationIssue["PublicationIssue"] {
+      <<Model>>
+      table: better_together_publication_issues
+      translates: overview, title
+      concerns: Attachments::Images, Authorable, BetterTogetherId, PlatformScoped +8
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
+    }
+    class BetterTogether__PublicationVolume["PublicationVolume"] {
+      <<Model>>
+      table: better_together_publication_volumes
+      translates: description, title
+      concerns: Attachments::Images, BetterTogetherId, PlatformScoped, PublicationPlatformConsistency +3
+      weak refs: owner: seeds, owner: string_translations, owner: rich_text_translations, owner: rich_text_description +5
+    }
     class BetterTogether__Quota["Quota"] {
       <<Model>>
       table: better_together_quotas
@@ -947,6 +975,15 @@ classDiagram
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Platform : platform
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Role : role
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Person : created_by
+  BetterTogether__Publication --> BetterTogether__Platform : platform
+  BetterTogether__Publication --> BetterTogether__Community : community
+  BetterTogether__PublicationArticle --> BetterTogether__Platform : platform
+  BetterTogether__PublicationArticle --> BetterTogether__PublicationIssue : issue
+  BetterTogether__PublicationIssue --> BetterTogether__Platform : platform
+  BetterTogether__PublicationIssue --> BetterTogether__PublicationVolume : volume
+  BetterTogether__PublicationIssue --> BetterTogether__Upload : upload
+  BetterTogether__PublicationVolume --> BetterTogether__Platform : platform
+  BetterTogether__PublicationVolume --> BetterTogether__Publication : publication
   BetterTogether__Quota --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Quota : quota

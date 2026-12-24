@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:04:37Z",
+  "generated_at": "2026-12-24T05:28:52Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8232,6 +8232,36 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::PublicationVolume",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::PublicationIssue",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::PublicationArticle",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::Publication",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::Publication",
+          "to": "BetterTogether::Community",
+          "label": "community (community_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::PhoneNumber",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -14965,6 +14995,12 @@
           "to": "BetterTogether::Content::Link",
           "label": "link (link_id)",
           "source_subsystem": "metrics_search_ai"
+        },
+        {
+          "from": "BetterTogether::PublicationIssue",
+          "to": "BetterTogether::Upload",
+          "label": "upload (upload_id)",
+          "source_subsystem": "shared_supporting"
         }
       ]
     },
@@ -33424,6 +33460,788 @@
           ]
         },
         {
+          "name": "BetterTogether::Publication",
+          "label": "Publication",
+          "source_path": "app/models/better_together/publication.rb",
+          "table_name": "better_together_publications",
+          "columns": [
+            [
+              "community_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "identifier",
+              "string"
+            ],
+            [
+              "privacy",
+              "string"
+            ],
+            [
+              "published_at",
+              "datetime"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "ExclusionValidator: friendly_id (in=dynamic)",
+            "PresenceValidator: slug",
+            "UniquenessValidator: slug (if=dynamic, scope=:platform_id)",
+            "UniquenessValidator: slug (unless=dynamic)",
+            "PresenceValidator: identifier (unless=:skip_validate_identifier?)",
+            "PresenceValidator: privacy",
+            "InclusionValidator: privacy (in=[\"public\", \"community\", \"private\"])"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "community",
+              "foreign_key": "community_id",
+              "target": "BetterTogether::Community",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "authorships",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "author_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "editor_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reviewer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "translator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "idea_source_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "moderator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "slugs",
+              "as": "sluggable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "rich_text_translations",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_en",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_fr",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_es",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_uk",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "cover_image_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "description",
+            "slug",
+            "title"
+          ],
+          "concerns": [
+            "BetterTogether::Attachments::Images",
+            "BetterTogether::Authorable",
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::FriendlySlug",
+            "BetterTogether::Identifier",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Privacy",
+            "BetterTogether::PrivacyCeilingValidatable",
+            "BetterTogether::PublicationPlatformConsistency",
+            "BetterTogether::Publishable",
+            "BetterTogether::RemoveableAttachment",
+            "BetterTogether::Seedable",
+            "BetterTogether::Translatable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "community",
+              "foreign_key": "community_id",
+              "target": "BetterTogether::Community",
+              "optional": false,
+              "target_subsystem": "platform_network"
+            }
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationArticle",
+          "label": "PublicationArticle",
+          "source_path": "app/models/better_together/publication_article.rb",
+          "table_name": "better_together_publication_articles",
+          "columns": [
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "publication_issue_id",
+              "uuid FK"
+            ],
+            [
+              "identifier",
+              "string"
+            ],
+            [
+              "position",
+              "integer"
+            ],
+            [
+              "start_page",
+              "integer"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "ExclusionValidator: friendly_id (in=dynamic)",
+            "PresenceValidator: slug",
+            "UniquenessValidator: slug (if=dynamic, scope=:platform_id)",
+            "UniquenessValidator: slug (unless=dynamic)",
+            "PresenceValidator: identifier (unless=:skip_validate_identifier?)",
+            "PresenceValidator: title",
+            "NumericalityValidator: start_page (allow_nil=true, only_integer=true, greater_than=0)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "issue",
+              "foreign_key": "publication_issue_id",
+              "target": "BetterTogether::PublicationIssue",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "authorships",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "author_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "editor_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reviewer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "translator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "idea_source_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "moderator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "slugs",
+              "as": "sluggable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reports_received",
+              "as": "reportable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "rich_text_translations",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_summary",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_summary_en",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_summary_fr",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_summary_es",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_summary_uk",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "slug",
+            "summary",
+            "title"
+          ],
+          "concerns": [
+            "BetterTogether::Authorable",
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::FriendlySlug",
+            "BetterTogether::Identifier",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::PublicationPlatformConsistency",
+            "BetterTogether::Reportable",
+            "BetterTogether::Seedable",
+            "BetterTogether::Translatable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationIssue",
+          "label": "PublicationIssue",
+          "source_path": "app/models/better_together/publication_issue.rb",
+          "table_name": "better_together_publication_issues",
+          "columns": [
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "publication_volume_id",
+              "uuid FK"
+            ],
+            [
+              "upload_id",
+              "uuid FK"
+            ],
+            [
+              "privacy",
+              "string"
+            ],
+            [
+              "number",
+              "integer"
+            ],
+            [
+              "page_count",
+              "integer"
+            ],
+            [
+              "published_at",
+              "datetime"
+            ],
+            [
+              "issue_date",
+              "date"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: privacy",
+            "InclusionValidator: privacy (in=[\"public\", \"community\", \"private\"])",
+            "ContentTypeValidator: cover_image (in=[\"image/jpeg\", \"image/png\", \"image/gif\", \"image/webp\", \"image/svg+xml\"])",
+            "SizeValidator: cover_image (less_than=104857600, message=\"is too large\")",
+            "PresenceValidator: number",
+            "NumericalityValidator: number (only_integer=true, greater_than=0)",
+            "UniquenessValidator: number (scope=:publication_volume_id)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "volume",
+              "foreign_key": "publication_volume_id",
+              "target": "BetterTogether::PublicationVolume",
+              "optional": false
+            },
+            {
+              "name": "upload",
+              "foreign_key": "upload_id",
+              "target": "BetterTogether::Upload",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "authorships",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "author_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "editor_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reviewer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "translator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "idea_source_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "moderator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reports_received",
+              "as": "reportable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "rich_text_translations",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_overview",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_overview_en",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_overview_fr",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_overview_es",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_overview_uk",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "cover_image_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "overview",
+            "title"
+          ],
+          "concerns": [
+            "BetterTogether::Attachments::Images",
+            "BetterTogether::Authorable",
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Privacy",
+            "BetterTogether::PrivacyCeilingValidatable",
+            "BetterTogether::PublicationPlatformConsistency",
+            "BetterTogether::Publishable",
+            "BetterTogether::RemoveableAttachment",
+            "BetterTogether::Reportable",
+            "BetterTogether::Seedable",
+            "BetterTogether::Translatable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "upload",
+              "foreign_key": "upload_id",
+              "target": "BetterTogether::Upload",
+              "optional": true,
+              "target_subsystem": "content_publishing"
+            }
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationVolume",
+          "label": "PublicationVolume",
+          "source_path": "app/models/better_together/publication_volume.rb",
+          "table_name": "better_together_publication_volumes",
+          "columns": [
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "publication_id",
+              "uuid FK"
+            ],
+            [
+              "number",
+              "integer"
+            ],
+            [
+              "year",
+              "integer"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "ContentTypeValidator: cover_image (in=[\"image/jpeg\", \"image/png\", \"image/gif\", \"image/webp\", \"image/svg+xml\"])",
+            "SizeValidator: cover_image (less_than=104857600, message=\"is too large\")",
+            "PresenceValidator: number",
+            "NumericalityValidator: number (only_integer=true, greater_than=0)",
+            "UniquenessValidator: number (scope=:publication_id)",
+            "NumericalityValidator: year (allow_nil=true, only_integer=true, greater_than=0)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "publication",
+              "foreign_key": "publication_id",
+              "target": "BetterTogether::Publication",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "rich_text_translations",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_en",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_fr",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_es",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_uk",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "cover_image_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "description",
+            "title"
+          ],
+          "concerns": [
+            "BetterTogether::Attachments::Images",
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::PublicationPlatformConsistency",
+            "BetterTogether::RemoveableAttachment",
+            "BetterTogether::Seedable",
+            "BetterTogether::Translatable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::Quota",
           "label": "Quota",
           "source_path": "app/models/better_together/quota.rb",
@@ -36840,6 +37658,28 @@
           ]
         },
         {
+          "name": "BetterTogether::Attachments::Images",
+          "label": "Attachments::Images",
+          "capability": "Images",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationVolume",
+            "PublicationIssue",
+            "Publication"
+          ]
+        },
+        {
+          "name": "BetterTogether::Authorable",
+          "label": "Authorable",
+          "capability": "Adds author/authorship associations and creator-aware authorship workflow.",
+          "risk": "Author visibility and blocked-author behavior must stay aligned with policy scopes.",
+          "included_by": [
+            "PublicationIssue",
+            "PublicationArticle",
+            "Publication"
+          ]
+        },
+        {
           "name": "BetterTogether::BetterTogetherId",
           "label": "BetterTogetherId",
           "capability": "Bettertogetherid",
@@ -36884,6 +37724,10 @@
             "QuotaReservation",
             "QuotaBalance",
             "Quota",
+            "PublicationVolume",
+            "PublicationIssue",
+            "PublicationArticle",
+            "Publication",
             "PhoneNumber",
             "PersonMessagingGrant",
             "MessageRequest",
@@ -37069,7 +37913,9 @@
             "FederatedPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
-            "Infrastructure::Building"
+            "Infrastructure::Building",
+            "PublicationArticle",
+            "Publication"
           ]
         },
         {
@@ -37149,7 +37995,9 @@
             "FederatedPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
-            "Infrastructure::Building"
+            "Infrastructure::Building",
+            "PublicationArticle",
+            "Publication"
           ]
         },
         {
@@ -37666,6 +38514,10 @@
             "QuotaReservation",
             "QuotaBalance",
             "Quota",
+            "PublicationVolume",
+            "PublicationIssue",
+            "PublicationArticle",
+            "Publication",
             "PhoneNumber",
             "PersonMessagingGrant",
             "MessageRequest",
@@ -37768,6 +38620,8 @@
             "Infrastructure::Building",
             "WebsiteLink",
             "SocialMediaAccount",
+            "PublicationIssue",
+            "Publication",
             "PhoneNumber",
             "EmailAddress"
           ]
@@ -37787,6 +38641,8 @@
             "Infrastructure::Building",
             "WebsiteLink",
             "SocialMediaAccount",
+            "PublicationIssue",
+            "Publication",
             "PhoneNumber",
             "EmailAddress"
           ]
@@ -37801,6 +38657,28 @@
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform"
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationPlatformConsistency",
+          "label": "PublicationPlatformConsistency",
+          "capability": "Publicationplatformconsistency",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationVolume",
+            "PublicationIssue",
+            "PublicationArticle",
+            "Publication"
+          ]
+        },
+        {
+          "name": "BetterTogether::Publishable",
+          "label": "Publishable",
+          "capability": "Adds publication timing/state helpers for user-facing publishing flows.",
+          "risk": "Publish state can leak intent or draft timing if query scopes ignore privacy.",
+          "included_by": [
+            "PublicationIssue",
+            "Publication"
           ]
         },
         {
@@ -37824,7 +38702,20 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "PublicationVolume",
+            "PublicationIssue",
+            "Publication"
+          ]
+        },
+        {
+          "name": "BetterTogether::Reportable",
+          "label": "Reportable",
+          "capability": "Reportable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationIssue",
+            "PublicationArticle"
           ]
         },
         {
@@ -37872,6 +38763,10 @@
             "QuotaReservation",
             "QuotaBalance",
             "Quota",
+            "PublicationVolume",
+            "PublicationIssue",
+            "PublicationArticle",
+            "Publication",
             "PhoneNumber",
             "PersonMessagingGrant",
             "MessageRequest",
@@ -37985,7 +38880,11 @@
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
-            "ShortLink"
+            "ShortLink",
+            "PublicationVolume",
+            "PublicationIssue",
+            "PublicationArticle",
+            "Publication"
           ]
         },
         {
@@ -38568,6 +39467,42 @@
           "to": "BetterTogether::Role",
           "label": "role (role_id)",
           "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::Publication",
+          "to": "BetterTogether::Community",
+          "label": "community (community_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::Publication",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::PublicationArticle",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::PublicationIssue",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::PublicationIssue",
+          "to": "BetterTogether::Upload",
+          "label": "upload (upload_id)",
+          "target_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::PublicationVolume",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
         },
         {
           "from": "BetterTogether::Quota",

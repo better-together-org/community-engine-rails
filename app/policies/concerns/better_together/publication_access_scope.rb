@@ -27,10 +27,21 @@ module BetterTogether
       permitted_to?('manage_platform_settings', current_platform) || permitted_to?('manage_platform', current_platform)
     end
 
-    # Published records the actor may read, before parents are considered.
-    def published_and_visible(table)
-      relation = platform_scoped.published
-      relation.where(visible_privacy_query(table))
+    # Published records the actor may read, before parents are considered. Members also read
+    # their community's community-level records; a platform manager, any that is not private.
+    def published_and_visible(table, in_member_communities)
+      published = platform_scoped.published
+      choices = [published.where(visible_privacy_query(table)),
+                 published.where(privacy: 'community').merge(in_member_communities)]
+      choices << published.where.not(privacy: 'private') if platform_content_manager?
+
+      choices.map { |choice| platform_scoped.where(id: choice.select(:id)) }.reduce(:or)
+    end
+
+    def member_community_ids
+      return [] unless agent
+
+      agent.person_community_memberships.active.pluck(:joinable_id)
     end
   end
 end

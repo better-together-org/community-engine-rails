@@ -1,0 +1,34 @@
+erDiagram
+  Community ||--o{ Publication : publishes
+  Publication ||--o{ PublicationVolume : has
+  PublicationVolume ||--o{ PublicationIssue : has
+  PublicationIssue ||--o{ PublicationArticle : contains
+  Upload |o--o{ PublicationIssue : "PDF of"
+  Publication ||--o{ Authorship : credits
+  PublicationIssue ||--o{ Authorship : credits
+  PublicationArticle ||--o{ Authorship : credits
+  Publication {
+    uuid platform_id
+    string identifier "unique per platform"
+    string privacy
+    datetime published_at
+  }
+  PublicationVolume {
+    uuid platform_id
+    integer number "unique per publication"
+    integer year
+  }
+  PublicationIssue {
+    uuid platform_id
+    integer number "unique per volume"
+    date issue_date
+    integer page_count
+    string privacy
+    datetime published_at
+  }
+  PublicationArticle {
+    uuid platform_id
+    string identifier "unique per platform"
+    integer start_page
+    integer position
+  }
