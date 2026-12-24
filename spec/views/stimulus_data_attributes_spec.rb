@@ -8,7 +8,9 @@ RSpec.describe 'Stimulus attribute names' do # rubocop:disable RSpec/DescribeCla
     suffix = '(?:target|value|class|param|outlet)'
     Regexp.union(
       /(?<!data-)(['"])better_together--[\w-]+-#{suffix}\1\s*(?::|=>)/,
-      /better_together__profile_url_preview_#{suffix}:/
+      /better_together__profile_url_preview_#{suffix}:/,
+      # One hyphen after the namespace names no controller.
+      /data-better_together-[a-z]/
     )
   end
 

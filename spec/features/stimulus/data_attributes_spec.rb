@@ -36,4 +36,14 @@ RSpec.describe 'Stimulus data attributes', :as_platform_manager, :js, retry: 0 d
     choose_value('navigation_item_privacy', 'private')
     expect(page).to have_css(strategy, visible: :visible)
   end
+
+  it 'marks a language tab as translated once its field has text' do
+    visit better_together.new_post_path(locale:)
+    tab = find('button[id^="title_fr_"]')
+    expect(tab[:class]).not_to include('text-success')
+
+    tab.click
+    fill_in 'post[title_fr]', with: 'Bonjour'
+    expect(page).to have_css('button[id^="title_fr_"].text-success')
+  end
 end
