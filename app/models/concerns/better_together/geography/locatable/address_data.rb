@@ -3,9 +3,11 @@
 module BetterTogether
   module Geography
     module Locatable
-      # Write-only +address_data+ for a record with a `location` (a has_one LocatableLocation).
+      # Location inputs for a record with a `location` (a has_one LocatableLocation): the write-only +address_data+
+      # below, and +settlement_identifier+ (SettlementLocation).
       module AddressData
         extend ActiveSupport::Concern
+        include SettlementLocation
 
         ADDRESS_FIELDS = %w[name line1 line2 city_name state_province_name postal_code country_name].freeze
         ADDRESS_MATCH_FIELDS = %w[line1 city_name postal_code country_name].freeze
@@ -25,7 +27,7 @@ module BetterTogether
         def address_data=(spec)
           @address_data_error = nil
           if spec.blank?
-            location&.mark_for_destruction
+            clear_location
           else
             locate_at_address(spec)
           end
@@ -44,7 +46,7 @@ module BetterTogether
           return @address_data_error = 'must be an address with line1' if attrs['line1'].blank?
 
           name = attrs.delete('name') # a location is shown only when it has a name
-          place = location || build_location
+          place = location_to_assign
           place.assign_attributes(location: address_for(attrs), name: name.presence || place.name)
         end
 
