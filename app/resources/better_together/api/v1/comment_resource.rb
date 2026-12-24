@@ -40,7 +40,8 @@ module BetterTogether
           return replies.where(platform_id: Current.platform&.id) if params[:action] == 'destroy'
 
           context[:policy_used]&.call
-          Pundit.policy_scope!(context[:current_user], replies)
+          # The scope preloads creators for the site's list; here that join would repeat every row.
+          Pundit.policy_scope!(context[:current_user], replies).except(:includes)
         end
 
         def self.narrowing(params)

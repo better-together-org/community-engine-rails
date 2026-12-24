@@ -80,7 +80,7 @@ module BetterTogether
         end
         Registry.register(:post) do
           model 'BetterTogether::Post'
-          attributes :privacy, :published_at, :contributors_display_visibility
+          attributes :privacy, :published_at, :pinned_at, :contributors_display_visibility
           translated :title, :content
           attachment :cover_image
           # Required: a post whose community is not in the packet is left out, never moved to another community.

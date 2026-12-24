@@ -42,6 +42,10 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
     }
+    class BetterTogether__Api__V1__CategoriesController["Api::V1::CategoriesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization
+    }
     class BetterTogether__Api__V1__CommentsController["Api::V1::CommentsController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, PerUserThrottling
@@ -794,6 +798,7 @@ classDiagram
   BetterTogether__Api__V1__AuthorshipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__BlocksController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__BroadcastsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CategoriesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__CommentsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__CommunitiesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__ConversationsController --|> BetterTogether__Api__ApplicationController

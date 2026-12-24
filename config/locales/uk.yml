@@ -1038,7 +1038,7 @@ uk:
         time-and-place: Час і місце
       view_call_for_interest: Переглянути заклик до зацікавленості
     categories:
-      back_to_categories: Назад до категорій
+      back_to_categories: Назад до категорій порожнім, щоб не використовувати колір.'
       index:
         new_btn_text: Нова категорія
       save_category: Зберегти категорію
@@ -1079,6 +1079,22 @@ uk:
         completed_message: Чек-лист завершено
         items_title: Елементи
         no_items: Немає елементів для відображення
+    color_field:
+      help: 'Шістнадцятковий код із шести знаків, наприклад #0072B2. Залиште порожнім,
+        щоб не використовувати колір.'
+      picker: Вибрати колір
+      preview: 'Попередній перегляд:'
+      preview_name: Назва категорії
+      swatches:
+        blue: Синій
+        green: Зелений
+        grey: Сірий
+        orange: Помаранчевий
+        purple: Фіолетовий
+        red: Червоний
+        sky: Блакитний
+        yellow: Жовтий
+      use_color: Використовувати колір
     color_mode:
       announce:
         dark: 'Режим кольорів: темний.'
@@ -4298,11 +4314,13 @@ uk:
           many: "%{count} постів"
           one: "%{count} пост"
           other: "%{count} постів"
+        start_topic_btn_text: Створити тему
         table_headers:
           authors: Автори
           categories: Категорії
           community: Спільнота
           published: Опубліковано
+          replies: Відповіді
           title: Заголовок
         toggle_filters: Фільтри
       labels:
@@ -4331,6 +4349,15 @@ uk:
       published_on: Опубліковано %{date}
       robot_authors: Автори-роботи
       save_post: Зберегти пост
+      topic:
+        last_activity: Остання активність
+        pinned: Закріплено
+        posters: Учасники обговорення
+        replies:
+          few: "%{count} відповіді"
+          many: "%{count} відповідей"
+          one: "%{count} відповідь"
+          other: "%{count} відповідей"
       updated_on_short: Оновлено
       view_post: Переглянути пост
     primary: Основний
@@ -5188,6 +5215,7 @@ uk:
         list: Список
         map: Мапа
         table: Таблиця
+        topics: Теми
     weather:
       panel:
         current:

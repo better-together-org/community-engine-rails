@@ -1057,7 +1057,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1098,6 +1098,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'
@@ -4343,11 +4359,13 @@ fr:
         result_count:
           one: "%{count} publication"
           other: "%{count} publications"
+        start_topic_btn_text: Lancer un sujet
         table_headers:
           authors: Auteurs
           categories: Catégories
           community: Communauté
           published: Publié
+          replies: Réponses
           title: Titre
         toggle_filters: Filtres
       labels:
@@ -4376,6 +4394,13 @@ fr:
       published_on: Publié %{date}
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
+      topic:
+        last_activity: Dernière activité
+        pinned: Épinglé
+        posters: Participants à cette discussion
+        replies:
+          one: "%{count} réponse"
+          other: "%{count} réponses"
       updated_on_short: Mis à jour
       view_post: Voir la publication
     primary: Principal
@@ -5249,6 +5274,7 @@ fr:
         list: Liste
         map: Carte
         table: Tableau
+        topics: Sujets
     weather:
       panel:
         current:
