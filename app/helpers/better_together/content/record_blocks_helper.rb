@@ -116,8 +116,10 @@ module BetterTogether
       def event_block_collection(block)
         order_scope = case block.event_scope
                       when 'upcoming' then ->(s) { s.merge(current_or_coming_events).reorder(starts_at: :asc) }
-                      when 'recent'   then ->(s) { s.where.not(id: current_or_coming_events).reorder(starts_at: :desc) }
-                      else                 ->(s) { s.reorder(starts_at: :desc) }
+                      when 'recent'   then lambda { |s|
+                        s.where.not(starts_at: nil).where.not(id: current_or_coming_events).reorder(starts_at: :desc)
+                      }
+                      else ->(s) { s.reorder(starts_at: :desc) }
                       end
         resource_block_collection(block, BetterTogether::Event, extra_scope: order_scope)
       end
