@@ -47,9 +47,23 @@ RSpec.describe 'Reading publications', :accessibility, :js, retry: 0 do
     expect(page).to have_css('.pdf-reader-block[data-ready="true"]')
     expect_accessible_and_fitting
 
+    page_link = I18n.t('better_together.publications.page_number', number: 3)
+    click_link page_link
+    expect(page).to have_css('.pdf-reader-block__frame iframe[src$="#page=3"]')
+
+    find('.pdf-reader-block__open').click
+    click_link page_link
+    expect(page).to have_css('.pdf-reader-block__frame iframe[src$="#page=3"]')
+  end
+
+  it 'follows a page link to the full-window viewer on a narrow screen (AC-P2)' do
+    resize(360, 800)
+    visit better_together.publication_issue_path('field-notes', 4, 2, locale:)
+    expect(page).to have_css('.pdf-reader-block[data-ready="true"]')
+
     click_link I18n.t('better_together.publications.page_number', number: 3)
 
-    expect(page).to have_css('.pdf-reader-block__frame iframe[src$="#page=3"]')
+    expect(page).to have_current_path(/pdfjs.*#page=3|#page=3/, url: true)
   end
 
   %i[es fr uk].each do |other_locale|

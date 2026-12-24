@@ -678,7 +678,7 @@ classDiagram
       <<Model>>
       table: better_together_publications
       translates: description, slug, title
-      concerns: Attachments::Images, Authorable, BetterTogetherId, FriendlySlug +10
+      concerns: Attachments::Images, Authorable, BetterTogetherId, FriendlySlug +11
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
     }
     class BetterTogether__PublicationArticle["PublicationArticle"] {
@@ -692,7 +692,7 @@ classDiagram
       <<Model>>
       table: better_together_publication_issues
       translates: overview, title
-      concerns: Attachments::Images, Authorable, BetterTogetherId, PlatformScoped +9
+      concerns: Attachments::Images, Authorable, BetterTogetherId, PlatformScoped +10
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
     }
     class BetterTogether__PublicationVolume["PublicationVolume"] {

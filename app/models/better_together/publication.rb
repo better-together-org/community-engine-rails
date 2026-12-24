@@ -10,6 +10,7 @@ module BetterTogether
     include Publishable
     include Translatable
     include PublicationPlatformConsistency
+    include SitemapRefreshable
     include Searchable
 
     belongs_to :community, class_name: 'BetterTogether::Community'

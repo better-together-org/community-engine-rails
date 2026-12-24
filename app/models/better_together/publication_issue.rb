@@ -9,6 +9,7 @@ module BetterTogether
     include Publishable
     include Translatable
     include PublicationPlatformConsistency
+    include SitemapRefreshable
     include Reportable
     include Searchable
 

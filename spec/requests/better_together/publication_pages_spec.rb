@@ -25,7 +25,7 @@ RSpec.describe 'Publication pages' do
   it 'shows an issue with its reader, contents, page links and credits (AC-P2, AC-P7)' do
     get issue_path
 
-    expect(response.body).to include('pdf-reader-block', 'href="#page-3"', 'Chanterelle season', 'Ann Writer')
+    expect(response.body).to include('pdf-reader-block', '#page=3', 'Chanterelle season', 'Ann Writer')
     expect(response.body).not_to include('publication-report')
   end
 
@@ -37,7 +37,48 @@ RSpec.describe 'Publication pages' do
     expect(response).to have_http_status(:ok)
     page = Nokogiri::HTML(response.body)
     expect(page.css('.pdf-reader-block')).to be_empty
-    expect(page.css('a[href="#page-3"]')).to be_empty
+    expect(page.css('a[data-pdf-reader]')).to be_empty
+  end
+
+  it 'names no contributor when the community has turned that off' do
+    records[:publication].community.update!(contributors_display_visibility: 'off')
+
+    get issue_path
+
+    expect(response.body).to include('Chanterelle season')
+    expect(response.body).not_to include('Ann Writer')
+  end
+
+  it 'offers no reader for a file that is not a PDF' do
+    issue.upload.file.blob.update!(content_type: 'text/plain')
+
+    get issue_path
+
+    expect(Nokogiri::HTML(response.body).css('.pdf-reader-block, a[data-pdf-reader]')).to be_empty
+  end
+
+  it 'stops serving a cover to strangers once the issue is a draft' do
+    png = Base64.decode64('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
+    issue.cover_image.attach(io: StringIO.new(png), filename: 'cover.png', content_type: 'image/png')
+    cover = Rails.application.routes.url_helpers.rails_blob_path(issue.cover_image, only_path: true)
+
+    get cover
+    expect(response).not_to have_http_status(:unauthorized)
+
+    issue.update!(published_at: nil)
+    get cover
+    expect(response).to have_http_status(:unauthorized)
+  end
+
+  it 'refreshes the sitemap when an issue is unpublished' do
+    BetterTogether::SitemapRefreshable.enabled = true
+    allow(BetterTogether::SitemapRefreshJob).to receive(:enqueue_unless_pending)
+
+    issue.update!(published_at: nil)
+
+    expect(BetterTogether::SitemapRefreshJob).to have_received(:enqueue_unless_pending).with(issue.platform_id)
+  ensure
+    BetterTogether::SitemapRefreshable.enabled = nil
   end
 
   it 'does not find drafts, private publications or another platform (AC-P10)' do

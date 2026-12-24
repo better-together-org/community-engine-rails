@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:17:31Z",
+  "generated_at": "2026-12-24T12:40:57Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -33684,6 +33684,7 @@
             "BetterTogether::RemoveableAttachment",
             "BetterTogether::Searchable",
             "BetterTogether::Seedable",
+            "BetterTogether::SitemapRefreshable",
             "BetterTogether::Translatable"
           ],
           "concern_notes": [
@@ -34129,6 +34130,7 @@
             "BetterTogether::Reportable",
             "BetterTogether::Searchable",
             "BetterTogether::Seedable",
+            "BetterTogether::SitemapRefreshable",
             "BetterTogether::Translatable"
           ],
           "concern_notes": [
@@ -38934,6 +38936,16 @@
             "FeatureAccessGrant",
             "EmailAddress",
             "ContactDetail"
+          ]
+        },
+        {
+          "name": "BetterTogether::SitemapRefreshable",
+          "label": "SitemapRefreshable",
+          "capability": "Sitemaprefreshable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationIssue",
+            "Publication"
           ]
         },
         {

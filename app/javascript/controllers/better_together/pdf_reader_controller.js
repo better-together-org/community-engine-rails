@@ -9,23 +9,27 @@ export default class extends Controller {
   connect() {
     this.openLabel = this.openTarget.textContent
     this.element.dataset.ready = "true"
-    this.followHash = () => this.openAtHash()
-    window.addEventListener("hashchange", this.followHash)
-    this.openAtHash()
-  }
-
-  disconnect() {
-    window.removeEventListener("hashchange", this.followHash)
-  }
-
-  openAtHash() {
+    this.followPageLink = (event) => this.openFromLink(event)
+    document.addEventListener("click", this.followPageLink)
     const wanted = /^#page-(\d+)$/.exec(window.location.hash)
     if (!wanted) return
 
     this.openTarget.href = `${this.openTarget.href.split("#")[0]}#page=${wanted[1]}`
-    if (this.viewer) this.viewer.src = this.openTarget.href
-    if (this.narrow) return
+    if (!this.narrow) this.show()
+  }
 
+  disconnect() {
+    document.removeEventListener("click", this.followPageLink)
+  }
+
+  // A link naming this reader opens it at that page. On narrow screens the link is followed instead.
+  openFromLink(event) {
+    const link = event.target.closest(`a[data-pdf-reader="${this.frameTarget.id}"]`)
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || this.narrow) return
+
+    event.preventDefault()
+    this.openTarget.href = link.href
+    this.viewer = null
     this.show()
     this.element.scrollIntoView({ block: "start" })
   }

@@ -1,6 +1,5 @@
 <%# locals: (upload:, label:, frame_id:, start_page: nil) %>
-<% viewer = "#{BetterTogether::PdfjsAssets::VIEWER_PATH}?#{{ file: better_together.short_file_path(upload) }.to_query}" %>
-<% viewer = "#{viewer}#page=#{start_page.to_i}" if start_page.present? %>
+<% viewer = pdf_viewer_path(upload, page: start_page) %>
 <div class="pdf-reader-block"
      data-controller="better_together--pdf-reader"
      data-better_together--pdf-reader-title-value="<%= t('better_together.content.blocks.pdf_reader_block.frame_title', name: label) %>"

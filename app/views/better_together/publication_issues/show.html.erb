@@ -2,7 +2,7 @@
 <% content_for :meta_description, publication_summary(@issue.overview) if @issue.overview.present? %>
 <% content_for :og_image, main_app.url_for(@issue.cover_image) if @issue.cover_image.attached? %>
 <% upload = @issue.upload %>
-<% readable = upload&.attached? && policy(upload).download? %>
+<% readable = readable_pdf?(upload) %>
 
 <div class="container my-4" id="<%= dom_id(@issue) %>">
   <%= render 'better_together/publications/breadcrumbs',
@@ -38,7 +38,8 @@
               <% if article.start_page %>
                 <% page_label = t('better_together.publications.page_number', number: article.start_page) %>
                 <% if readable %>
-                  <%= link_to page_label, "#page-#{article.start_page}",
+                  <%= link_to page_label, pdf_viewer_path(upload, page: article.start_page),
+                              data: { turbo: false, pdf_reader: dom_id(@issue, :reader) },
                               aria: { label: t('better_together.publications.read_from_page',
                                                title: article.title, number: article.start_page) } %>
                 <% else %>
