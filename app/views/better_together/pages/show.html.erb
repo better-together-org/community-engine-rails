@@ -66,6 +66,8 @@
     <% page_block_groups(@content_blocks).each do |kind, group| %>
       <% if kind == :tabs %>
         <%= render 'better_together/pages/block_tabs', tabs: group %>
+      <% elsif kind == :cards %>
+        <%= render 'better_together/pages/card_grid', cards: group %>
       <% else %>
         <%= render 'better_together/pages/block', content_block: group %>
       <% end %>
