@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `Geography::BoundaryCredit.for_space` gives the translated OpenStreetMap (ODbL) credit for an imported boundary, ready for the map's `boundary_attribution`. A forced boundary re-import that finds no polygon now keeps the recorded source of the boundary it already has.
+- Settlements can record dated municipal statuses (`Geography::SettlementStatus`) and external identifiers (`Geography::SettlementIdentifier`). Hosts extend the vocabularies with `BetterTogether.settlement_municipal_statuses`, `settlement_incorporated_statuses` and `settlement_identifier_schemes`. The migration keeps tables a host already created.
+
 ### Fixed
 - The Sidekiq Scheduler schedule now loads when the worker starts instead of while the app initializes. Loading it early opened the Redis pool before host initializers ran, so workers on Sidekiq 8.1.8 crashed at boot in apps that set `config.redis`.
 - Shipped factories that use `HostRoles` (users, invitations, community invitations, trusted domains) now load the helper themselves, so host app specs that use `create(:user, :platform_manager)` no longer fail with `uninitialized constant HostRoles`.

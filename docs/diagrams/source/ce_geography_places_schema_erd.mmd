@@ -21,6 +21,8 @@ erDiagram
   EXT_COMMUNITY ||--o{ SETTLEMENTS : "community / community_id"
   COUNTRIES o|--o{ SETTLEMENTS : "country / country_id"
   STATES o|--o{ SETTLEMENTS : "state / state_id"
+  SETTLEMENTS ||--o{ SETTLEMENT_IDENTIFIERS : "settlement / settlement_id"
+  SETTLEMENTS ||--o{ SETTLEMENT_STATUSES : "settlement / settlement_id"
   EXT_PERSON o|--o{ SPACES : "creator / creator_id"
   EXT_COMMUNITY ||--o{ STATES : "community / community_id"
   COUNTRIES ||--o{ STATES : "country / country_id"
@@ -117,6 +119,23 @@ erDiagram
     identifier string
     privacy string
     protected boolean
+  }
+
+  SETTLEMENT_IDENTIFIERS {
+    settlement_id uuid
+    scheme string
+    value string
+  }
+
+  SETTLEMENT_STATUSES {
+    settlement_id uuid
+    authority string
+    license string
+    municipal_status string
+    name string
+    source_url string
+    valid_from date
+    valid_to date
   }
 
   SPACES {

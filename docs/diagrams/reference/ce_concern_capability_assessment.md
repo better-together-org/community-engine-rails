@@ -59,6 +59,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Geography::Locatable::One` | One | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Geography::Mappable` | Mappable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Geography::Placeable` | Placeable | `Geography::Settlement`, `Geography::Region`, `Address` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Geography::SettlementRecords` | Settlementrecords | `Geography::Settlement` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `GovernanceParticipant` | Governanceparticipant | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `HostsEvents` | Hostsevents | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Identifier` | Adds canonical identifiers and slug/lookup helpers used across APIs and UI. | `ResourcePermission`, `Role`, `Person` | Identifier reuse across platforms or mirrors can blur provenance without explicit platform context. |

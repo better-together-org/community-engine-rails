@@ -2216,6 +2216,8 @@ uk:
           heading: Section feedback
           label: Section feedback
     geography:
+      boundary_credit:
+        openstreetmap: 'Межа: OpenStreetMap'
       locatable_location:
         errors:
           no_location_source: Потрібно вказати або ім'я, або місцезнаходження

@@ -1,0 +1,12 @@
+---
+title: Choosing a file for a download block
+audience:
+- content_editor
+journey_step: As a steward, I swap the document a page offers.
+callouts:
+- :id: picker
+  :title: File picker
+  :description: The placed file stays selected.
+accessibility_notes: The list has a visible label.
+slug: file_download_block_picker
+device: desktop
