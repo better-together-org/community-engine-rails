@@ -95,9 +95,9 @@ export default class extends Controller {
   }
 
   getOwnedTabs() {
-    const tabs = this.tabTargets.length > 0
-      ? this.tabTargets
-      : Array.from(this.element.querySelectorAll('[data-bs-toggle="tab"]'));
+    // Host apps add tabs through extension partials, which may not declare a target.
+    const toggles = this.element.querySelectorAll('[data-bs-toggle="tab"]');
+    const tabs = [...new Set([...this.tabTargets, ...toggles])];
 
     return tabs.filter((tab) => this.ownedByThisController(tab));
   }

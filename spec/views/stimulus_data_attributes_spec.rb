@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe 'Stimulus attribute names' do # rubocop:disable RSpec/DescribeClass
+  # A `better_together--x-target` key inside `data:` renders as `data-better-together--…` and matches nothing.
+  let(:broken) do
+    /(?<!data-)'better_together--[\w-]+-(?:target|value)'\s*(?::|=>)|better_together__profile_url_preview_target:/
+  end
+
+  it 'writes underscore controller attributes literally in every view and helper' do
+    root = BetterTogether::Engine.root
+    offenders = Dir[root.join('app/**/*.{erb,rb}')].select { |file| File.read(file).match?(broken) }
+
+    expect(offenders).to be_empty
+  end
+end
