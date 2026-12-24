@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:50:57Z",
+  "generated_at": "2026-12-24T09:24:58Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -34991,6 +34991,18 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::V1::CommentsController",
+          "label": "Api::V1::CommentsController",
+          "source_path": "app/controllers/better_together/api/v1/comments_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::PerUserThrottling"
+          ]
+        },
+        {
           "name": "BetterTogether::Api::V1::CommunitiesController",
           "label": "Api::V1::CommunitiesController",
           "source_path": "app/controllers/better_together/api/v1/communities_controller.rb",
@@ -36483,6 +36495,7 @@
             "Api::V1::EventsController",
             "Api::V1::ConversationsController",
             "Api::V1::CommunitiesController",
+            "Api::V1::CommentsController",
             "Api::V1::CategoriesController",
             "Api::V1::BlocksController",
             "Api::V1::AuthorshipsController"
@@ -36528,6 +36541,7 @@
             "Api::V1::EventsController",
             "Api::V1::ConversationsController",
             "Api::V1::CommunitiesController",
+            "Api::V1::CommentsController",
             "Api::V1::CategoriesController",
             "Api::V1::BlocksController",
             "Api::V1::AuthorshipsController"
@@ -37224,7 +37238,8 @@
           "capability": "Peruserthrottling",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "CommentsController"
+            "CommentsController",
+            "Api::V1::CommentsController"
           ]
         },
         {
