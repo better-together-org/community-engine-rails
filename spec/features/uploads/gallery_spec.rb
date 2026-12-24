@@ -11,6 +11,10 @@ RSpec.describe 'uploads gallery', :js do # rubocop:disable Metrics/BlockLength
   before do
     configure_host_platform
     login_as_platform_manager
+    # Content blocks are kept between browser tests, and public image blocks show in the upload library.
+    leftover = BetterTogether::Content::Image.ids
+    BetterTogether::Content::PageBlock.where(block_id: leftover).delete_all
+    BetterTogether::Content::Image.where(id: leftover).delete_all
     # Malware scanning is disabled by default (ENV-gated) — this spec exercises
     # the content-security review/release workflow, so it must be enabled.
     allow(BetterTogether::ContentSecurity::Configuration).to receive_messages(enabled?: true, enabled_for_surface?: true)

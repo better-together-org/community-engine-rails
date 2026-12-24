@@ -168,9 +168,10 @@ module BetterTogether
             end
             concat(
               content_tag(:span, class: 'small') do
-                names = hosts.take(max_avatars).map(&:name).join(', ')
+                # Each avatar link already names its host, so the written list is for sighted readers only.
+                names = content_tag(:span, hosts.take(max_avatars).map(&:name).join(', '), 'aria-hidden': 'true')
                 overflow = hosts.count > max_avatars ? " + #{hosts.count - max_avatars} more" : ''
-                "#{names}#{overflow}"
+                safe_join([names, overflow])
               end
             )
           end
