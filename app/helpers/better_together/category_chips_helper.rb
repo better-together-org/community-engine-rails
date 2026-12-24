@@ -6,7 +6,7 @@ module BetterTogether
     # A category's name on its colour. Without a colour it is a neutral badge. The border keeps the chip
     # visible in forced-colour modes.
     def category_chip(category, rounded: true, style: 'secondary', link: nil)
-      colored = category.color.present?
+      colored = hex_color?(category)
       options = {
         class: ['badge category-chip icon-above-stretched-link', ('rounded-pill' if rounded),
                 ("text-bg-#{style}" unless colored), ('text-decoration-none' if link)].compact.join(' '),
@@ -16,9 +16,15 @@ module BetterTogether
     end
 
     def category_chip_style(category)
-      return 'border: 1px solid transparent;' unless category.color.present? && category.color.match?(/\A#\h{6}\z/)
+      return 'border: 1px solid transparent;' unless hex_color?(category)
 
       "background-color: #{category.color}; color: #{category.color_text}; border: 1px solid transparent;"
+    end
+
+    private
+
+    def hex_color?(category)
+      category.color.to_s.match?(/\A#\h{6}\z/)
     end
   end
 end

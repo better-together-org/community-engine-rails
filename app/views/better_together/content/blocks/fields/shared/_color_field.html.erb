@@ -2,6 +2,7 @@
     preview chip can be offered. %>
 <%# locals: (scope:, attribute:, label: nil, value: nil, hex_entry: false, swatches: {}, preview: nil) %>
 <% field_id = "#{scope}_#{attribute}".parameterize(separator: '_') %>
+<% hex = value.to_s.match?(/\A#\h{6}\z/) %>
 
 <div id="<%= field_id %>_color_field" class="mb-3" data-controller="better_together--color-picker">
   <%= label_tag (hex_entry ? field_id : "#{attribute}_color_picker"), (label || attribute.to_s.humanize), class: 'form-label' %>
@@ -27,7 +28,7 @@
              data-action="better_together--color-picker#toggle" data-better_together--color-picker-target="toggle" <%= 'checked' if value.present? %>>
     </div>
 
-    <%= color_field_tag "#{attribute}_color_picker", value.presence || ('#0072b2' if hex_entry), class: 'form-control form-control-color',
+    <%= color_field_tag "#{attribute}_color_picker", hex_entry && !hex ? '#0072b2' : value.presence, class: 'form-control form-control-color',
                         'aria-label': t('better_together.color_field.picker'), disabled: value.blank?,
                         data: { action: 'better_together--color-picker#updateColor' },
                         'data-better_together--color-picker-target' => 'input' %>
@@ -49,9 +50,9 @@
   <% if preview %>
     <p class="mt-2 mb-0">
       <%= t('better_together.color_field.preview') %>
-      <span class="badge rounded-pill category-chip color-preview <%= 'text-bg-secondary' if value.blank? %>"
+      <span class="badge rounded-pill category-chip color-preview <%= 'text-bg-secondary' unless hex %>"
             data-better_together--color-picker-target="preview"
-            <% if value.present? %>style="background-color: <%= value %>; color: <%= BetterTogether::ColorContrast.text_color_for(value) %>;"<% end %>><%= preview %></span>
+            <% if hex %>style="background-color: <%= value %>; color: <%= BetterTogether::ColorContrast.text_color_for(value) %>;"<% end %>><%= preview %></span>
     </p>
   <% end %>
 </div>

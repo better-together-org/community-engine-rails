@@ -15,6 +15,16 @@ RSpec.describe 'Category colour field DOM contract', :as_platform_manager, type:
     expect(response.body).to include('pattern="#[0-9A-Fa-f]{6}"')
   end
 
+  it 'shows the form again, not an error page, for a value that is not a colour', :aggregate_failures do
+    category = create(:category, color: nil)
+
+    patch "/#{I18n.default_locale}/host/categories/#{category.slug}", params: { category: { color: 'blue' } }
+
+    expect(response).not_to have_http_status(:internal_server_error)
+    expect(response.body).to include('value="blue"')
+    expect(category.reload.color).to be_blank
+  end
+
   it 'renders the preview, swatches, enable switch and labelled inputs', :aggregate_failures do
     category = create(:category, color: '#0072B2')
 

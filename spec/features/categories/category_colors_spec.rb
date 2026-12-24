@@ -72,6 +72,7 @@ RSpec.describe 'Category colours', :as_platform_manager, :js, retry: 0 do
     capybara_sign_in_user(user.email, 'SecureTest123!@#')
     visit better_together.edit_category_path(category, locale:)
 
-    expect(page).to have_no_css('#category-color-field')
+    expect(page).to have_no_field('category_color')
+    expect(page).to have_no_css('#category_color_color_field')
   end
 end

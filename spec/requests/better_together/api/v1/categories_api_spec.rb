@@ -60,4 +60,25 @@ RSpec.describe 'BetterTogether::Api::V1::Categories (AC-F8, AC-X5)', :no_auth do
 
     expect(response).to have_http_status(:unauthorized)
   end
+
+  def create_category(type)
+    post url, headers: headers_for(editor), params: {
+      data: { type: 'categories', attributes: { name: 'Meetings', category_type: type } }
+    }.to_json
+  end
+
+  it 'creates the category type asked for, and refuses an unknown one', :aggregate_failures do
+    grant_content_publishing_agreement(editor.person)
+    expect { create_category('BetterTogether::EventCategory') }.to change(BetterTogether::EventCategory, :count).by(1)
+    expect(response).to have_http_status(:created)
+
+    expect { create_category('BetterTogether::EventCategories') }.not_to change(BetterTogether::Category, :count)
+    expect(response).to have_http_status(:bad_request)
+  end
+
+  it 'ignores a sort that has no column behind it' do
+    get url, params: { sort: 'name' }, headers: headers_for(editor)
+
+    expect(response).to have_http_status(:bad_request)
+  end
 end

@@ -35,6 +35,9 @@ module BetterTogether
     validates :type, presence: true
     validates :color, format: { with: /\A#\h{6}\z/ }, allow_blank: true
 
+    # Cached cards draw the colour, so records in this category are touched when it changes.
+    after_update_commit :touch_categorized, if: :saved_change_to_color?
+
     def self.permitted_attributes(id: false, destroy: false)
       super + %i[
         type icon color
@@ -87,5 +90,14 @@ module BetterTogether
     end
 
     configure_attachment_cleanup
+
+    private
+
+    def touch_categorized
+      rows = BetterTogether::Categorization.where(category_id: id).pluck(:categorizable_type, :categorizable_id)
+      rows.group_by(&:first).each do |type, pairs|
+        ActiveRecord::Base.polymorphic_class_for(type).where(id: pairs.map(&:last)).touch_all
+      end
+    end
   end
 end

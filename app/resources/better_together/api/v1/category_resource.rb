@@ -21,7 +21,11 @@ module BetterTogether
         end
 
         def category_type=(value)
-          return unless _model.new_record? && BetterTogether::Post.allowed_category_classes.include?(value)
+          return unless _model.new_record? && value.present?
+
+          unless BetterTogether::Post.allowed_category_classes.include?(value)
+            raise JSONAPI::Exceptions::InvalidFieldValue.new(:category_type, value)
+          end
 
           _model.type = value
         end
@@ -33,6 +37,11 @@ module BetterTogether
 
           options[:context][:policy_used]&.call
           _model_class.none
+        end
+
+        # Neither is a column on the categories table.
+        def self.sortable_fields(context)
+          super - %i[name category_type]
         end
 
         def self.creatable_fields(_context)

@@ -40,8 +40,10 @@ export default class extends Controller {
       this.toggleTarget.checked = false;
       this.disableColorPicker();
     } else {
+      // Show the stored value as it is; copying the picker here would replace a refused value with black.
       this.toggleTarget.checked = true;
-      this.enableColorPicker();
+      this.inputTarget.disabled = false;
+      this.showColor();
     }
   }
 
