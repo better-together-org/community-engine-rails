@@ -1,0 +1,12 @@
+---
+title: A link that no longer works
+audience:
+- end_user
+journey_step: A link that no longer works
+callouts:
+- :id: main
+  :title: A link that no longer works
+  :description: Altered or expired links are refused.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: notice_unsubscribe_invalid
+device: mobile

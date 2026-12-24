@@ -361,6 +361,8 @@ export default class extends Controller {
       ...options
     });
 
+    this.nameFromLabel();
+
     // Ensure SlimSelect reflects any pre-selected options rendered by the server
     // (useful when Turbo or server-side rendering supplies selected attributes)
     try {
@@ -389,6 +391,24 @@ export default class extends Controller {
       // Fail silently - SlimSelect might not support set() in some versions
       console.warn('Unable to refresh SlimSelect selected values:', e);
     }
+  }
+
+  // SlimSelect calls the control "Combobox" and puts the listbox role on a wrapper that also
+  // holds the search box. Name it from the field's label and give the role to the option list.
+  nameFromLabel() {
+    const { main, content } = this.slimSelect.render;
+    const name = this.element.getAttribute('aria-label') || this.element.labels?.[0]?.textContent.trim();
+
+    content.list.id ||= `${content.main.dataset.id}-options`;
+    content.list.setAttribute('role', 'listbox');
+    content.main.removeAttribute('role');
+    content.main.removeAttribute('aria-label');
+    main.main.setAttribute('aria-controls', content.list.id);
+    if (this.element.multiple) content.list.setAttribute('aria-multiselectable', 'true');
+    if (!name) return;
+
+    main.main.setAttribute('aria-label', name);
+    content.list.setAttribute('aria-label', name);
   }
 
   // Builds the synthetic "Create new ..." rows appended to every AJAX result set

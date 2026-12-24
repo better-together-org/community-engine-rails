@@ -1,5 +1,9 @@
 <h1><%= t('host_dashboard.index.title') %></h1>
 
+<% if policy(BetterTogether::Broadcast.new(platform: Current.platform, kind: 'platform_update')).create? %>
+  <p><%= link_to t('better_together.broadcasts.nav'), broadcasts_path(locale: I18n.locale), id: 'host-broadcasts-link', class: 'btn btn-outline-primary' %></p>
+<% end %>
+
 <%# Background jobs summary (manage_platform_jobs only). %>
 <%= render partial: 'better_together/host_jobs/summary_panel', locals: { context: 'overview' } if host_jobs_visible? %>
 

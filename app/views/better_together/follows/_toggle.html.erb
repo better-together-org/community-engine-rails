@@ -1,0 +1,16 @@
+<%# locals: (followable:, kind:, community: nil) %>
+<% platform = BetterTogether::PlatformRecordPolicy.resolve_current_platform %>
+<% follow = BetterTogether::Follow.where(person_id: current_person.id, platform_id: platform.id)
+                                  .of(followable, community: community).first %>
+<%# Announcements arrive unless muted; posts and categories are quiet until followed. %>
+<% active = kind == :announcements ? !follow&.muted? : follow&.following? %>
+<%= button_to better_together.follows_path(locale: I18n.locale),
+              params: { followable_type: followable.class.base_class.name, followable_id: followable.id,
+                        community_id: community&.id, state: active ? 'muted' : 'following' },
+              class: "btn btn-sm #{active ? 'btn-primary' : 'btn-outline-primary'} follow-toggle",
+              id: "follow-toggle-#{followable.id}",
+              form: { class: 'd-inline-block' } do %>
+  <i class="fa-solid <%= active ? 'fa-bell-slash' : 'fa-bell' %> me-1" aria-hidden="true"></i>
+  <%= t("better_together.follows.#{kind}.#{active ? 'stop' : 'start'}",
+        name: followable.try(:name) || followable.try(:title)) %>
+<% end %>

@@ -23,6 +23,7 @@ module BetterTogether
         # Notification preference attributes
         attribute :notify_by_email
         attribute :show_conversation_details
+        attributes(*BetterTogether::NoticePreferences::ATTRIBUTES)
 
         # Attachment URLs
         attribute :profile_image_url
@@ -82,6 +83,10 @@ module BetterTogether
           @model.show_conversation_details
         end
 
+        BetterTogether::NoticePreferences::ATTRIBUTES.each do |preference|
+          define_method(preference) { @model.public_send(preference) }
+        end
+
         def profile_image_url
           attachment_url(:profile_image)
         end
@@ -105,7 +110,7 @@ module BetterTogether
         PRIVATE_FIELDS = %i[
           email locale time_zone receive_messages_from_members federate_content
           notify_by_email show_conversation_details communities person_community_memberships
-        ].freeze
+        ].concat(BetterTogether::NoticePreferences::ATTRIBUTES).freeze
 
         def fetchable_fields
           return super if private_fields_visible?

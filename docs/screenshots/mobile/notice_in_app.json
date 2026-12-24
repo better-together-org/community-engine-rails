@@ -1,0 +1,48 @@
+{
+  "name": "notice_in_app",
+  "device": "mobile",
+  "url": "/en/notifications",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "notices",
+  "flow": "notice_in_app",
+  "source_spec": "./spec/docs_screenshots/better_together/notice_preferences_spec.rb",
+  "callouts": [
+    {
+      "selector": "#notifications",
+      "title": "A notice in the app",
+      "bullets": [
+        "Notices appear with other notifications."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 181.390625,
+        "width": 476.0,
+        "height": 344.5625,
+        "right": 488.0,
+        "bottom": 525.953125,
+        "center_x": 250.0,
+        "center_y": 353.671875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 181.390625,
+        "width": 476.0,
+        "height": 344.5625,
+        "right": 488.0,
+        "bottom": 525.953125,
+        "center_x": 250.0,
+        "center_y": 353.671875
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 545.95,
+        "width": 270.0,
+        "height": 190,
+        "score": 731.046875
+      }
+    }
+  ]
+}

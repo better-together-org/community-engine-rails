@@ -1,0 +1,13 @@
+---
+title: Watch a discussion
+audience:
+- end_user
+- community_organizer
+journey_step: Watch a discussion
+callouts:
+- :id: main
+  :title: Watch a discussion
+  :description: Get told about new replies. Replying starts watching too.
+accessibility_notes: Controls are labelled buttons, reachable by keyboard.
+slug: follow_post
+device: mobile

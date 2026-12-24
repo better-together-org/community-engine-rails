@@ -15,6 +15,15 @@ entries:
     owner: person
     action: anonymize
 
+  - key: BetterTogether::PostReadState#person
+    kind: model_reference
+    owner: person
+    model: BetterTogether::PostReadState
+    association: person
+    foreign_key: person_id
+    action: destroy
+    reverse_association: post_read_states
+
   - key: person.identifications
     kind: owner_association
     owner: person
@@ -26,6 +35,15 @@ entries:
     owner: person
     association: contact_detail
     action: destroy
+
+  - key: BetterTogether::Follow#person
+    kind: model_reference
+    owner: person
+    model: BetterTogether::Follow
+    association: person
+    foreign_key: person_id
+    action: destroy
+    reverse_association: follows
 
   - key: person.notifications
     kind: owner_association
@@ -383,6 +401,16 @@ entries:
     reverse_association: created_safety_agreements
     concern: BetterTogether::GovernanceParticipant
 
+  - key: BetterTogether::Comment#hidden_by
+    kind: model_reference
+    owner: person
+    model: BetterTogether::Comment
+    association: hidden_by
+    foreign_key: hidden_by_id
+    action: anonymize
+    reverse_association: hidden_comments
+    concern: BetterTogether::GovernanceParticipant
+
   - key: BetterTogether::Safety::Case#assigned_reviewer
     kind: model_reference
     owner: person
@@ -551,3 +579,21 @@ entries:
     owner: person
     action: anonymize
     concern: BetterTogether::CreatedRecords
+
+  - key: BetterTogether::Broadcast#sender
+    kind: model_reference
+    owner: person
+    model: BetterTogether::Broadcast
+    association: sender
+    foreign_key: sender_id
+    action: anonymize
+    reverse_association: sent_broadcasts
+
+  - key: BetterTogether::Broadcast#sent_by
+    kind: model_reference
+    owner: person
+    model: BetterTogether::Broadcast
+    association: sent_by
+    foreign_key: sent_by_id
+    action: anonymize
+    reverse_association: released_broadcasts

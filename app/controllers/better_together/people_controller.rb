@@ -4,6 +4,12 @@ module BetterTogether
   class PeopleController < FriendlyResourceController # rubocop:todo Style/Documentation, Metrics/ClassLength
     include AppearancePreferenceParams
 
+    # Checkbox preferences, cast here so an unchecked "0" is saved as false.
+    TOGGLE_PARAMS = [
+      :notify_by_email, :show_conversation_details, :notify_on_comments, :receive_messages_from_members,
+      *BetterTogether::NoticePreferences::ATTRIBUTES
+    ].freeze
+
     before_action :set_person, only: %i[show edit update destroy]
 
     # GET /people
@@ -57,17 +63,10 @@ module BetterTogether
         # Ensure boolean toggles are respected even when unchecked ("0")
         toggles = {}
         person_params_raw = params[:person] || {}
-        if person_params_raw.key?(:notify_by_email)
-          toggles[:notify_by_email] = ActiveModel::Type::Boolean.new.cast(person_params_raw[:notify_by_email])
-        end
-        if person_params_raw.key?(:show_conversation_details)
-          toggles[:show_conversation_details] = ActiveModel::Type::Boolean.new.cast(person_params_raw[:show_conversation_details])
-        end
-        if person_params_raw.key?(:notify_on_comments)
-          toggles[:notify_on_comments] = ActiveModel::Type::Boolean.new.cast(person_params_raw[:notify_on_comments])
-        end
-        if person_params_raw.key?(:receive_messages_from_members)
-          toggles[:receive_messages_from_members] = ActiveModel::Type::Boolean.new.cast(person_params_raw[:receive_messages_from_members])
+        TOGGLE_PARAMS.each do |toggle|
+          next unless person_params_raw.key?(toggle)
+
+          toggles[toggle] = ActiveModel::Type::Boolean.new.cast(person_params_raw[toggle])
         end
 
         if @person.update(person_params.merge(toggles))
@@ -172,7 +171,7 @@ module BetterTogether
     def person_params
       params.require(:person).permit(
         :name, :description, :profile_image, :slug, :locale, :notify_by_email,
-        :show_conversation_details, :notify_on_comments, :profile_image, :cover_image,
+        :show_conversation_details, :notify_on_comments, *BetterTogether::NoticePreferences::ATTRIBUTES, :profile_image, :cover_image,
         :remove_profile_image, :remove_cover_image,
         *resource_class.permitted_attributes
       ).merge(appearance_params(@person))

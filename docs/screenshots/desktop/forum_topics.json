@@ -1,0 +1,49 @@
+{
+  "name": "forum_topics",
+  "device": "desktop",
+  "url": "/en/posts?community_id=community-28de006a53ec434ce07f",
+  "title": "Posts | Test Host Community",
+  "locale": "en",
+  "role": "community_member",
+  "feature_set": "forum_topics",
+  "flow": "forum_topics",
+  "source_spec": "./spec/docs_screenshots/better_together/forum_topics_spec.rb",
+  "callouts": [
+    {
+      "selector": "#topics-list",
+      "title": "Topics",
+      "bullets": [
+        "Pinned topics first, then the latest reply.",
+        "Counts cover only replies this member can read."
+      ],
+      "target": {
+        "x": 402.0,
+        "y": 224.0,
+        "width": 966.0,
+        "height": 308.75,
+        "right": 1368.0,
+        "bottom": 532.75,
+        "center_x": 885.0,
+        "center_y": 378.375
+      },
+      "avoid": {
+        "x": 402.0,
+        "y": 224.0,
+        "width": 966.0,
+        "height": 308.75,
+        "right": 1368.0,
+        "bottom": 532.75,
+        "center_x": 885.0,
+        "center_y": 378.375
+      },
+      "placement": {
+        "side": "below",
+        "x": 695.0,
+        "y": 552.75,
+        "width": 380,
+        "height": 184,
+        "score": 924.25
+      }
+    }
+  ]
+}

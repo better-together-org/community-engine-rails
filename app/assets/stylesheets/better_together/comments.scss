@@ -1,0 +1,59 @@
+// Threads: a line and an indent show which reply answers which.
+.comment-list {
+  margin-bottom: 0;
+}
+
+.comment-thread {
+  margin-bottom: 1rem;
+}
+
+.comment-replies {
+  &:not(:has(.comment-thread)) {
+    display: none;
+  }
+
+  > .comment-list {
+    border-left: 2px solid var(--bs-border-color);
+    margin-left: 0.5rem;
+    padding-left: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  &:hover > .comment-list {
+    border-left-color: var(--bs-secondary-color);
+  }
+}
+
+.comment-replies-toggle {
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+  padding: 0.25rem 0;
+  width: fit-content;
+
+  .when-closed {
+    display: none;
+  }
+
+  .comment-replies:not([open]) > & {
+    .when-open {
+      display: none;
+    }
+
+    .when-closed {
+      display: inline;
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .comment-replies > .comment-list {
+    margin-left: 1rem;
+    padding-left: 1rem;
+  }
+}
+
+// Past four levels, deeper answers keep the line but stop moving right.
+.comment-replies .comment-replies .comment-replies .comment-replies .comment-replies > .comment-list {
+  margin-left: 0;
+  padding-left: 0.25rem;
+}

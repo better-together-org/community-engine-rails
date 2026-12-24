@@ -1,0 +1,11 @@
+{
+  "name": "follow_community_plain",
+  "device": "desktop",
+  "url": "/en/c/community-7ab0609db05419e6e0b0",
+  "title": "Harbour Neighbours | Communities | Test Host Community",
+  "locale": "en",
+  "role": "community_member",
+  "feature_set": "notices",
+  "flow": "follow_community",
+  "source_spec": "./spec/docs_screenshots/better_together/follows_spec.rb"
+}

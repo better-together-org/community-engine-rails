@@ -1,4 +1,4 @@
-<%# locals: (comment:) %>
+<%# locals: (comment:, live: false) %>
 <div id="<%= comment.anchor_id %>" class="comment mb-3" data-comment-id="<%= comment.id %>">
   <div class="comment-header d-flex align-items-center">
     <% if comment.creator.present? %>
@@ -7,6 +7,13 @@
       <strong class="me-2"><%= t('better_together.comments.deleted_author', default: 'Former member') %></strong>
     <% end %>
     <small class="text-muted ms-2"><%= l(comment.created_at, format: :short) %></small>
+    <%# Set by the post page for what arrived since this reader's last visit; live updates have none. %>
+    <% if @unread_reply_ids&.include?(comment.id) %>
+      <span class="badge text-bg-primary ms-2 comment-unread"><%= t('better_together.comments.unread') %></span>
+    <% end %>
+    <% if comment.edited_at && !comment.removed? %>
+      <small class="text-muted ms-2 comment-edited"><%= t('better_together.comments.edited') %></small>
+    <% end %>
 
     <div class="ms-auto">
       <%# comment_action_items adds delete (creator/moderator); shared/content_actions itself adds
@@ -19,5 +26,21 @@
     </div>
   </div>
 
-  <div class="comment-body"><%= simple_format(h(comment.content)) %></div>
+  <%# Named only when the viewer can see the answered reply's author. %>
+  <% if comment.reply_to && !comment.removed? %>
+    <% answered = comment.reply_to %>
+    <p class="small text-body-secondary mb-1 comment-in-reply-to">
+      <i class="fa-solid fa-reply me-1" aria-hidden="true"></i>
+      <%# A live update has no viewer to check blocks against, so it names nobody. %>
+      <% author_shown = !live && answered.creator && !answered.removed? && !answered.hidden? &&
+                        !safe_current_person&.block_between?(answered.creator) %>
+      <%= link_to author_shown ? t('better_together.comments.in_reply_to', name: answered.creator.name)
+                               : t('better_together.comments.in_reply_to_earlier'), "##{answered.anchor_id}" %>
+    </p>
+  <% end %>
+
+  <%# Hidden words render only for a signed-in reader the policy allows, never in a live update. %>
+  <%= render 'better_together/comments/body', comment: comment,
+             reveal: comment.hidden? && safe_current_user.present? &&
+                     BetterTogether::CommentPolicy.new(safe_current_user, comment).show? %>
 </div>

@@ -1,0 +1,14 @@
+flowchart TD
+  P[Post published, now or at its scheduled time] --> J[FollowNoticeJob]
+  R[Reply created] --> W[Replier starts watching unless stopped before]
+  W --> J
+  J --> Q{Already announced, planted or mirrored?}
+  Q -- yes --> X[Nothing]
+  Q -- no --> C[Post: followers of its categories in its community<br/>Reply: watchers of the post]
+  C --> M{Current platform member who may read it?}
+  M -- no --> X
+  M -- yes --> B{Blocked, own action, or an author already told?}
+  B -- yes --> X
+  B -- no --> F{Followed notices on?}
+  F -- no --> X
+  F -- yes --> G[One notice per person: title and link only]

@@ -1,0 +1,187 @@
+# Access contract: posts subsystem (posts and replies). Records current behaviour before the forum work.
+# Rows are matched top to bottom; the first row covering a persona and state wins.
+# The fixtures are posts by the record owner in a public community; the owner has blocked blocked_user.
+# Seed export: the web export of posts and replies follows these scopes for the manager who asks for it;
+# the operator's command-line export holds everything (spec/services/better_together/seeds).
+# Topics view (gate forum_views): lists only what the post scope already allows, to signed-in people. Its reply
+# counts, order and posters come from BetterTogether::TopicListing, held to CommentPolicy by
+# spec/services/better_together/topic_listing_spec.rb.
+# A reply may answer another reply in the same discussion. Formatting (gate rich_replies) is part of the reply and
+# follows the same show and update rules; the answered author is told only if they may read the answer.
+# Removal clears a reply's words and keeps a placeholder. A hidden reply is listed only to its author and to
+# moderators, and a locked post takes no new replies or edits
+# (spec/policies/better_together/comment_moderation_policy_spec.rb).
+# Read marks are personal: each person sees and writes only their own, and only for posts they can read. They are
+# recorded only while forum_views is on for that person, and are deleted with the account.
+subsystem: posts
+title: Posts
+summary: Posts, and the replies (comments) people write on them.
+
+policy_pattern: ^(post|comment|post_read_state)$
+deferred_policies: {}
+
+controllers:
+  - better_together/posts
+  - better_together/post_moderation
+  - better_together/comments
+  - better_together/api/v1/posts
+  - better_together/api/v1/comments
+  - better_together/api/v1/post_read_states
+  - better_together/post_read_states
+controller_allowlist: {}
+
+decisions:
+  POSTS-1:
+    kind: known_deviation
+    title: Community content managers can open private posts
+    app_does: PostPolicy#show? lets anyone holding manage_community_content in the post's community open its private posts.
+    privacy_rule: A private post is visible to its creator only.
+    source: Posts onboarding, 2026-12-23.
+opt_in_permissions: {}
+
+resources:
+  post:
+    model: BetterTogether::Post
+    policy: BetterTogether::PostPolicy
+    classification: platform_shared
+    title: Post
+    states: [public, community, private, draft]
+    permissions: [manage_community_content, manage_platform, manage_platform_settings]
+    controllers: [better_together/posts, better_together/post_moderation, better_together/api/v1/posts]
+    rules:
+      - {id: author, question: "Is the actor the post's creator or a credited editor?", on_yes: allow}
+      - {id: content_manager, question: "Does the actor manage content in the post's community?", on_yes: allow}
+      - {id: platform_editorial, question: "Is the actor a platform manager, and is the post published and not private?", on_yes: allow}
+      - {id: privacy_gate, question: "Is the post published and public?", on_yes: allow}
+      - {id: community_scope, question: "Is the post published, community-level, and the actor an active member of its community?", on_yes: allow}
+      - {id: publisher, question: "Is the actor an active member of the community who accepted the publishing agreement?", on_yes: allow}
+      - {id: open_index, question: "May anyone open the index, with the scope filtering rows?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: allow, rule: open_index, reason: "Everyone may open the index; the scope filters the rows."}
+      show:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: author, reason: "Authors always see their own post."}
+          - {personas: [community_organizer], states: [private], outcome: deny, rule: default_deny, deviation: {actual: allow, actual_rule: content_manager, decision: POSTS-1}}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers see the posts and drafts of their community."}
+          - {states: [public], outcome: allow, rule: privacy_gate, reason: "A published public post is readable by anyone. A block by the author does not hide it from the blocked person."}
+          - {personas: [community_member, community_contributor], states: [community], outcome: allow, rule: community_scope, reason: "Members of the community read its community-level posts."}
+          - {personas: [platform_manager, platform_steward], states: [community], outcome: allow, rule: platform_editorial, reason: "Platform managers read published posts that are not private."}
+          - {outcome: deny, rule: default_deny, reason: "Drafts and private posts stay with their author and the community content managers."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [community_member, community_contributor], outcome: allow, rule: publisher, reason: "Active members who accepted the publishing agreement may post."}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers may post in their community."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: platform_editorial, reason: "Platform managers may post."}
+          - {outcome: deny, rule: default_deny, reason: "Visitors and non-members cannot post."}
+      update:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: author, reason: "Authors manage their own post."}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers manage posts in their community."}
+          - {personas: [platform_manager, platform_steward], states: [public, community], outcome: allow, rule: platform_editorial, reason: "Platform managers manage published posts that are not private."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else may change the post."}
+      destroy:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: author, reason: "Authors manage their own post."}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers manage posts in their community."}
+          - {personas: [platform_manager, platform_steward], states: [public, community], outcome: allow, rule: platform_editorial, reason: "Platform managers manage published posts that are not private."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else may change the post."}
+      scope:
+        rows:
+          - {states: [draft], outcome: deny, rule: default_deny, reason: "Drafts are not listed in the general scope, even to their author."}
+          - {states: [public], outcome: allow, rule: privacy_gate, reason: "Published public posts are listed to everyone."}
+          - {personas: [record_owner], states: [community, private], outcome: allow, rule: author, reason: "Authors are listed their own published posts."}
+          - {personas: [community_member, community_contributor, community_organizer], states: [community], outcome: allow, rule: community_scope, reason: "Members are listed their community posts."}
+          - {personas: [platform_manager, platform_steward], states: [community], outcome: allow, rule: platform_editorial, reason: "Platform managers are listed published posts that are not private."}
+          - {outcome: deny, rule: default_deny, reason: "Private posts are listed to their author only."}
+      lock:
+        rows:
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers lock and unlock discussions."}
+          - {personas: [platform_manager, platform_steward], states: [public, community], outcome: allow, rule: platform_editorial, reason: "Platform managers lock discussions they can read."}
+          - {outcome: deny, rule: default_deny, reason: "The author cannot lock or unlock."}
+      pin:
+        rows:
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers pin and unpin."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else pins."}
+  comment:
+    model: BetterTogether::Comment
+    policy: BetterTogether::CommentPolicy
+    classification: platform_shared
+    title: Reply
+    states: [public, community, private]
+    permissions: [manage_community_content, manage_platform, manage_platform_settings]
+    controllers: [better_together/comments, better_together/api/v1/comments]
+    rules:
+      - {id: own_reply, question: "Did the actor write the reply?", on_yes: allow}
+      - {id: post_visible, question: "Can the actor see the published post in the posts scope, and do the post's reply visibility settings allow it?", on_yes: allow}
+      - {id: may_reply, question: "Is the actor signed in, not blocked by the post's creator, agreed to the publishing terms (or a platform manager), able to see the post, and allowed by its reply settings?", on_yes: allow}
+      - {id: moderator, question: "Does the actor manage content in the post's community, or manage the platform?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {states: [public], outcome: allow, rule: post_visible, reason: "Replies on a public post are readable by anyone."}
+          - {personas: [record_owner], states: [community, private], outcome: allow, rule: post_visible, reason: "Anyone who can see the post reads its replies."}
+          - {personas: [community_member, community_contributor, community_organizer, platform_manager, platform_steward], states: [community], outcome: allow, rule: post_visible, reason: "Anyone who can see the post reads its replies."}
+          - {outcome: deny, rule: default_deny, reason: "Replies follow the visibility of the post."}
+      create:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: may_reply, reason: "The author may reply on their own post."}
+          - {personas: [anonymous, blocked_user], outcome: deny, rule: default_deny, reason: "Visitors, and people the post creator blocked, cannot reply."}
+          - {states: [public], outcome: allow, rule: may_reply, reason: "Signed-in people who accepted the terms may reply on a public post."}
+          - {personas: [community_member, community_contributor, community_organizer, platform_manager, platform_steward], states: [community], outcome: allow, rule: may_reply, reason: "People who can see a community post may reply."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody replies to a post they cannot see."}
+      update:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_reply, reason: "People edit their own reply while the discussion is open and the reply is not hidden."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else rewrites a reply."}
+      hide:
+        rows:
+          - {personas: [community_organizer], states: [public, community], outcome: allow, rule: moderator, reason: "Community content managers hide replies on posts of their community that they can read."}
+          - {personas: [platform_manager, platform_steward], states: [public, community], outcome: allow, rule: moderator, reason: "Platform managers hide replies on posts they can read."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else hides a reply."}
+      destroy:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_reply, reason: "People may delete their own reply."}
+          - {personas: [community_organizer, platform_manager, platform_steward], outcome: allow, rule: moderator, reason: "Community content managers and platform managers may delete any reply, including on a private post they cannot read."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else may delete a reply."}
+      scope:
+        rows:
+          - {states: [public], outcome: allow, rule: post_visible, reason: "Replies on a public post are readable by anyone."}
+          - {personas: [record_owner], states: [community, private], outcome: allow, rule: post_visible, reason: "Anyone who can see the post reads its replies."}
+          - {personas: [community_member, community_contributor, community_organizer, platform_manager, platform_steward], states: [community], outcome: allow, rule: post_visible, reason: "Anyone who can see the post reads its replies."}
+          - {outcome: deny, rule: default_deny, reason: "Replies follow the visibility of the post."}
+  post_read_state:
+    model: BetterTogether::PostReadState
+    policy: BetterTogether::PostReadStatePolicy
+    classification: personal
+    title: Read mark
+    states: [public, community, private]
+    permissions: []
+    controllers: [better_together/post_read_states, better_together/api/v1/post_read_states]
+    rules:
+      - {id: own_mark, question: "Is it the actor's own read mark?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "People read their own marks."}
+          - {outcome: deny, rule: default_deny, reason: "No role reads what someone else has read."}
+      create:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "People mark posts they can read."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody marks for someone else."}
+      destroy:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "People remove their own marks."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody removes another person's marks."}
+      scope:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "A list holds only the actor's own marks."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else's marks are listed."}
