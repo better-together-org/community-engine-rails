@@ -31,7 +31,8 @@ class AddPlatformToBetterTogetherCommentConfigs < ActiveRecord::Migration[7.2]
     fallback = BetterTogether::Platform.where(host: true).pick(:id)
     configs.find_each do |config|
       owner = config.commentable
-      platform_id = (owner.platform_id if owner.respond_to?(:platform_id)) || fallback
+      owner = owner.try(:event) unless owner.respond_to?(:platform_id)
+      platform_id = owner.try(:platform_id) || fallback
       config.update_columns(platform_id:) if platform_id # rubocop:disable Rails/SkipsModelValidations
     end
   end

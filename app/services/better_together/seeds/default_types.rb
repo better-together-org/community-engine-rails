@@ -134,7 +134,24 @@ module BetterTogether
           Pundit.policy_scope!(viewer, model).reorder(nil).reselect(model.arel_table[:id])
         end
         kept = pages.where(id: ids.call(BetterTogether::Page))
-        kept.where(community_id: nil).or(kept.where(community_id: ids.call(BetterTogether::Community)))
+        communities = exportable_communities(BetterTogether::Community.all, viewer, Current.platform)
+        kept.where(community_id: nil).or(kept.where(community_id: communities.select(:id)))
+      end
+
+      # Communities the viewer can see, and the platform's own: managers already read its posts and pages.
+      def self.exportable_communities(rows, viewer, platform)
+        visible = Pundit.policy_scope!(viewer, BetterTogether::Community)
+                        .reorder(nil).reselect(BetterTogether::Community.arel_table[:id])
+        rows.where(id: visible).or(rows.where(id: platform.community_id))
+      end
+
+      # Public accounts, and private ones of a community or platform the viewer may edit.
+      def self.viewable_accounts(rows, viewer)
+        ids = rows.includes(contact_detail: :contactable).select do |account|
+          owner = account.contact_detail&.contactable
+          account.privacy == 'public' || (owner && Pundit.policy!(viewer, owner).update?)
+        end
+        rows.where(id: ids.map(&:id))
       end
 
       def self.category_types
@@ -185,7 +202,7 @@ module BetterTogether
       def self.register_contacts
         Registry.register(:community) do
           model 'BetterTogether::Community'
-          viewer_scoped
+          viewer_scoped { |rows, viewer, platform| BetterTogether::Seeds::DefaultTypes.exportable_communities(rows, viewer, platform) }
           attributes :privacy
           translated :name, :description
           attachment :cover_image
@@ -201,6 +218,7 @@ module BetterTogether
           model 'BetterTogether::SocialMediaAccount'
           natural_key :platform_name, within: :contact_detail
           attributes :platform_name, :handle, :url, :privacy
+          viewer_scoped { |rows, viewer, _platform| BetterTogether::Seeds::DefaultTypes.viewable_accounts(rows, viewer) }
           reference :contact_detail, to: :contact_detail
         end
         Registry.register(:platform) do

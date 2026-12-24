@@ -86,7 +86,8 @@ module BetterTogether
 
       def write_type(definition, records)
         # A record left out loses its key, so nothing written after it can point at it.
-        entries = records.filter_map { |record| entry_for(definition, record) || @keys.delete(record.id).then { nil } }
+        kept = complete_records(definition, records)
+        entries = kept.filter_map { |record| entry_for(definition, record) }
         omitted = records.size - entries.size
         @warnings << "#{definition.name}: #{omitted} left out because something they belong to is not in the packet" if omitted.positive?
         return if entries.empty?
@@ -95,6 +96,18 @@ module BetterTogether
         file = "records/#{definition.name}.yml"
         File.write(@root.join(file), { 'version' => '2.0', 'type' => definition.name.to_s, 'records' => entries }.to_yaml)
         @record_files << file
+      end
+
+      # Drops records that need something outside the packet, repeating until none that is left points at
+      # one dropped here (a navigation item's parent, for example).
+      def complete_records(definition, records)
+        loop do
+          dropped = records.select { |record| refs_for(definition, record) == :incomplete }
+          return records if dropped.empty?
+
+          dropped.each { |record| @keys.delete(record.id) }
+          records -= dropped
+        end
       end
 
       def entry_for(definition, record)
@@ -166,7 +179,7 @@ module BetterTogether
           end
           key = type && @keys[target.id]
           # With a viewer, a record in a community they cannot see is left out, never moved to another one.
-          return :incomplete if key.nil? && @viewer && ref.types.include?(:community)
+          return :incomplete if key.nil? && @viewer && type == :community
 
           next if key.nil? && ref.optional
           return :incomplete unless key
