@@ -1,0 +1,80 @@
+# Content monitoring plan
+
+Spam and abuse checks for member-written plain and rich text, in the style of upload scanning. Image hash
+matching is not part of this work, and malware scanning of uploads stays as it is.
+
+This branch contains `feat/forum-posts` and `feat/notices-and-following` so it covers their text. It merges
+after them.
+
+## Design
+
+**Coverage.** A `Monitorable` concern declares the text attributes of posts, replies, direct messages, pages,
+communities, profiles, events, offers and requests, upload titles and broadcasts, in every language. A coverage
+spec fails when a member-written text attribute is neither monitored nor exempted with a reason.
+
+**Two passes.**
+
+1. In the application, on save: a per-platform `MonitoringRule` list (terms, phrases, link domains; a category;
+   low or high severity) plus built-in spam signals (link count, repetition, posting rate), extending
+   `ContentSecurity::RuleEngine`. No network calls and no free-form regular expressions.
+2. Optional and asynchronous: a job sends text to a provider through the adapter registry. The engine ships a
+   generic signed-webhook adapter and its contract. No vendor is built in and the default is none.
+
+**Outcome.** A high-severity match is held until reviewed and the author is told. A low-severity match stays
+visible and is queued. Held content is absent from pages, search, notices, email, API, federation and exports
+to anyone who is not a reviewer. Notices go out only after the first pass. A provider outage holds nothing
+extra; items are marked unscanned and retried.
+
+**Review.** The existing safety queue, cases and reviewer notifications. An automated flag opens a case with no
+human reporter. The reviewer sees only the flagged text, not the surrounding conversation, and each reveal is
+logged. A false positive can be released.
+
+**Data control.**
+
+| Destination | What may be sent |
+|---|---|
+| Inside the application | everything |
+| Self-hosted provider | everything, including private content |
+| Third-party provider | only content shared with others, from members who have each consented. Never direct messages, private posts or private-community content |
+
+- The server operator defines providers, endpoints, secrets and whether each is self-hosted or third party. A
+  platform manager only chooses among them, so a third party cannot be relabelled from the web.
+- Consent uses the agreements system, is off by default and can be withdrawn.
+- Payloads carry the text and an opaque reference: no names, email, address or ids.
+- Existing content is not rescanned unless the operator runs a backfill task, local only by default.
+
+## Access rules
+
+| Thing | Who |
+|---|---|
+| Monitoring rules, provider choice | holders of `manage_platform_safety` on that platform |
+| Flagged items, including a flagged direct message | the same reviewers, flagged text only, reveal logged |
+| Held content | its author and safety reviewers |
+| Provider callback | a valid signature from the configured provider, once |
+| Third-party consent | each member, for their own content only |
+
+## Stories and acceptance criteria
+
+| Story | Criteria |
+|---|---|
+| Safety reviewer: spam and abuse reach me without a report | AC-S3 I manage the list; a match creates one case. AC-S4 I see the flagged text only, release or uphold it, and my reveal is logged |
+| Member: severe abuse is stopped, ordinary posts are not | AC-S5 A high-severity match is held, I am told, and it appears nowhere else. AC-S6 A low-severity match stays visible and is queued |
+| Platform manager: I add stronger scanning | AC-S7 I choose a provider the operator defined; results arrive asynchronously and act like local ones. AC-S8 Outage, duplicate or forged callbacks cause no wrong hold, release or second case |
+| Member: my words are not sent away without my say | AC-S9 Private content never reaches a third party. AC-S10 Nothing of mine reaches a third party without my consent, and withdrawing stops it. AC-S11 Payloads carry no identity. AC-S12 I can read what is checked and where it goes |
+
+Every new or changed view works at 360 px and by keyboard, passes axe, and is translated into `en`, `es`, `fr`
+and `uk`. Every new record is platform scoped, with two-platform specs.
+
+## Work PRs
+
+| Id | Content | Criteria |
+|---|---|---|
+| S1 | Monitorable coverage, rules, local pass, seed type, API | AC-S3, S6 |
+| S2 | Holding, review screens | AC-S4, S5 |
+| S3 | Provider adapter, signed webhook and callback, retries | AC-S7, S8, S11 |
+| S4 | Third-party consent, privacy notice, backfill task | AC-S9, S10, S12 |
+
+## Reuse
+
+`ContentSecurity::RuleEngine`, `Report` and `Safety::Case`, `SafetyReportNotificationService`,
+`manage_platform_safety`, `BetterTogether.register_adapter`, agreements, `PlatformRecord`, the seed registry.
