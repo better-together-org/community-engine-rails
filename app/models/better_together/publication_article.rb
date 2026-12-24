@@ -7,6 +7,8 @@ module BetterTogether
     include Identifier
     include Translatable
     include PublicationPlatformConsistency
+    include Reportable
+    include Searchable
 
     belongs_to :issue, class_name: 'BetterTogether::PublicationIssue', foreign_key: :publication_issue_id,
                        inverse_of: :articles
@@ -31,6 +33,15 @@ module BetterTogether
     end
 
     def to_s = title
+
+    searchable pg_search: {
+      against: [:identifier],
+      using: { tsearch: { prefix: true, dictionary: 'simple' } }
+    }
+
+    def as_indexed_json
+      { title: title, summary: summary&.to_plain_text }
+    end
 
     private
 

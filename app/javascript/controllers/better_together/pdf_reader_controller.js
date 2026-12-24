@@ -9,11 +9,25 @@ export default class extends Controller {
   connect() {
     this.openLabel = this.openTarget.textContent
     this.element.dataset.ready = "true"
+    this.followHash = () => this.openAtHash()
+    window.addEventListener("hashchange", this.followHash)
+    this.openAtHash()
+  }
+
+  disconnect() {
+    window.removeEventListener("hashchange", this.followHash)
+  }
+
+  openAtHash() {
     const wanted = /^#page-(\d+)$/.exec(window.location.hash)
     if (!wanted) return
 
     this.openTarget.href = `${this.openTarget.href.split("#")[0]}#page=${wanted[1]}`
-    if (!this.narrow) this.show()
+    if (this.viewer) this.viewer.src = this.openTarget.href
+    if (this.narrow) return
+
+    this.show()
+    this.element.scrollIntoView({ block: "start" })
   }
 
   toggle(event) {

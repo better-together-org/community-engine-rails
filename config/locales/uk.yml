@@ -4317,6 +4317,19 @@ uk:
         platform: Ця платформа не є публічною, тому цей вміст наразі видимий лише
           як %{level}. Він стане доступним із вибраним рівнем, щойно платформа стане
           публічною.
+    publications:
+      breadcrumb: Навігаційний ланцюжок
+      contents: Зміст
+      draft: Чернетка
+      file: Читати цей випуск
+      issue_number: Випуск %{number}
+      no_issues: Ще не опубліковано жодного випуску.
+      none: Видань ще немає.
+      page_number: Сторінка %{number}
+      read_from_page: Читати %{title} зі сторінки %{number}
+      report: Поскаржитися на цей випуск
+      title: Видання
+      volume_number: Том %{number}
     quota_grants:
       created: Грант квоти створено.
       edit:

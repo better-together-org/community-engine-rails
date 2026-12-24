@@ -9,7 +9,7 @@ summary: Periodicals with volumes, issues and articles, and who may read or mana
 policy_pattern: ^publication(_volume|_issue|_article)?$
 deferred_policies: {}
 
-controllers: []
+controllers: [better_together/publications, better_together/publication_volumes, better_together/publication_issues]
 controller_allowlist: {}
 
 decisions: {}
@@ -39,6 +39,14 @@ resources:
           - {personas: [record_owner], outcome: na}
           - {outcome: allow, rule: open_index, reason: "Anyone may open the list; the scope filters the rows."}
       show:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {states: [public], outcome: allow, rule: published_public, reason: "Published public records reach everyone."}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Content managers read everything in their community, drafts included."}
+          - {states: [community], personas: [platform_manager, platform_steward], outcome: allow, rule: platform_published, reason: "Platform managers read published records that are not private."}
+          - {states: [community], personas: [community_member, community_contributor], outcome: allow, rule: published_community, reason: "Community-level records are for members."}
+          - {outcome: deny, rule: default_deny, reason: "Drafts and private records stay with the community's content managers."}
+      download:
         rows:
           - {personas: [record_owner], outcome: na}
           - {states: [public], outcome: allow, rule: published_public, reason: "Published public records reach everyone."}
@@ -94,6 +102,14 @@ resources:
           - {personas: [record_owner], outcome: na}
           - {outcome: allow, rule: open_index, reason: "Anyone may open the list; the scope filters the rows."}
       show:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {states: [public], outcome: allow, rule: published_public, reason: "Published public records reach everyone."}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Content managers read everything in their community, drafts included."}
+          - {states: [community], personas: [platform_manager, platform_steward], outcome: allow, rule: platform_published, reason: "Platform managers read published records that are not private."}
+          - {states: [community], personas: [community_member, community_contributor], outcome: allow, rule: published_community, reason: "Community-level records are for members."}
+          - {outcome: deny, rule: default_deny, reason: "Drafts and private records stay with the community's content managers."}
+      download:
         rows:
           - {personas: [record_owner], outcome: na}
           - {states: [public], outcome: allow, rule: published_public, reason: "Published public records reach everyone."}
@@ -157,6 +173,14 @@ resources:
           - {states: [community], personas: [platform_manager, platform_steward], outcome: allow, rule: platform_published, reason: "Platform managers read published records that are not private."}
           - {states: [community], personas: [community_member, community_contributor], outcome: allow, rule: published_community, reason: "Community-level records are for members."}
           - {outcome: deny, rule: default_deny, reason: "Drafts and private records stay with the community's content managers."}
+      download:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {states: [public], outcome: allow, rule: published_public, reason: "Published public records reach everyone."}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Content managers read everything in their community, drafts included."}
+          - {states: [community], personas: [platform_manager, platform_steward], outcome: allow, rule: platform_published, reason: "Platform managers read published records that are not private."}
+          - {states: [community], personas: [community_member, community_contributor], outcome: allow, rule: published_community, reason: "Community-level records are for members."}
+          - {outcome: deny, rule: default_deny, reason: "Drafts and private records stay with the community's content managers."}
       create:
         states: [new]
         rows:
@@ -205,6 +229,14 @@ resources:
           - {personas: [record_owner], outcome: na}
           - {outcome: allow, rule: open_index, reason: "Anyone may open the list; the scope filters the rows."}
       show:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {states: [public], outcome: allow, rule: published_public, reason: "Published public records reach everyone."}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Content managers read everything in their community, drafts included."}
+          - {states: [community], personas: [platform_manager, platform_steward], outcome: allow, rule: platform_published, reason: "Platform managers read published records that are not private."}
+          - {states: [community], personas: [community_member, community_contributor], outcome: allow, rule: published_community, reason: "Community-level records are for members."}
+          - {outcome: deny, rule: default_deny, reason: "Drafts and private records stay with the community's content managers."}
+      download:
         rows:
           - {personas: [record_owner], outcome: na}
           - {states: [public], outcome: allow, rule: published_public, reason: "Published public records reach everyone."}

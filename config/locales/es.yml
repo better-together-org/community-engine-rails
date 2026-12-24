@@ -4318,6 +4318,19 @@ es:
         platform: Esta plataforma no es pública, así que este contenido solo es visible
           como %{level} por ahora. Se publicará con la privacidad elegida cuando la
           plataforma sea pública.
+    publications:
+      breadcrumb: Ruta de navegación
+      contents: Contenido
+      draft: Borrador
+      file: Leer este número
+      issue_number: Número %{number}
+      no_issues: Todavía no se ha publicado ningún número.
+      none: Todavía no hay publicaciones.
+      page_number: Página %{number}
+      read_from_page: Leer %{title} desde la página %{number}
+      report: Denunciar este número
+      title: Publicaciones
+      volume_number: Volumen %{number}
     quota_grants:
       created: Concesión de cuota creada.
       edit:

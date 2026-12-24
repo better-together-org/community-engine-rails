@@ -672,6 +672,11 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
       post 'invitations/:token/decline', to: 'invitations#decline', as: :decline_invitation
       resources :posts, only: %i[index show]
 
+      resources :publications, only: %i[index show]
+      get 'publications/:publication_id/volumes/:number', to: 'publication_volumes#show', as: :publication_volume
+      get 'publications/:publication_id/volumes/:volume_number/issues/:number',
+          to: 'publication_issues#show', as: :publication_issue
+
       # Configures file list and download paths
       resources :uploads, only: %i[index], path: :f, as: :file do
         member do

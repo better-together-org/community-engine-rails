@@ -1,0 +1,48 @@
+{
+  "name": "publication_volume",
+  "device": "mobile",
+  "url": "/en/publications/field-notes/volumes/4",
+  "title": "Volume 4, 2025 | Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
+  "callouts": [
+    {
+      "selector": ".row .card",
+      "title": "Publications",
+      "bullets": [
+        "The issues of one volume."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 223.390625,
+        "width": 476.0,
+        "height": 78.1875,
+        "right": 488.0,
+        "bottom": 301.578125,
+        "center_x": 250.0,
+        "center_y": 262.484375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 223.390625,
+        "width": 476.0,
+        "height": 78.1875,
+        "right": 488.0,
+        "bottom": 301.578125,
+        "center_x": 250.0,
+        "center_y": 262.484375
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 321.58,
+        "width": 270.0,
+        "height": 132,
+        "score": 955.421875
+      }
+    }
+  ]
+}

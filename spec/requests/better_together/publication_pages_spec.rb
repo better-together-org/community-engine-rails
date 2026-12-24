@@ -1,0 +1,93 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# AC-P1 (only what may be seen), AC-P2 (reader and page links), AC-P3 (search), AC-P10.
+RSpec.describe 'Publication pages' do
+  let(:locale) { I18n.default_locale }
+  let!(:records) { build_published_issue }
+  let(:issue) { records[:issue] }
+  let(:issue_path) { better_together.publication_issue_path('field-notes', 4, 2, locale:) }
+
+  it 'lists publications, volumes and published issues to a signed-out visitor' do
+    get better_together.publications_path(locale:)
+    expect(response.body).to include('Field Notes')
+
+    get better_together.publication_path('field-notes', locale:)
+    expect(response.body).to include('Autumn issue')
+    expect(response.body).not_to include('Unreleased winter')
+
+    get better_together.publication_volume_path('field-notes', 4, locale:)
+    expect(response.body).to include('Autumn issue')
+    expect(response.body).not_to include('Unreleased winter')
+  end
+
+  it 'shows an issue with its reader, contents, page links and credits (AC-P2, AC-P7)' do
+    get issue_path
+
+    expect(response.body).to include('pdf-reader-block', 'href="#page-3"', 'Chanterelle season', 'Ann Writer')
+    expect(response.body).not_to include('publication-report')
+  end
+
+  it 'offers no reader for a file the visitor may not download' do
+    BetterTogether::Upload.where(id: issue.upload_id).update_all(privacy: 'private')
+
+    get issue_path
+
+    expect(response).to have_http_status(:ok)
+    page = Nokogiri::HTML(response.body)
+    expect(page.css('.pdf-reader-block')).to be_empty
+    expect(page.css('a[href="#page-3"]')).to be_empty
+  end
+
+  it 'does not find drafts, private publications or another platform (AC-P10)' do
+    get better_together.publication_issue_path('field-notes', 4, 3, locale:)
+    expect(response).to have_http_status(:not_found)
+
+    records[:publication].update!(privacy: 'private')
+    get issue_path
+    expect(response).to have_http_status(:not_found)
+    get better_together.publications_path(locale:)
+    expect(response.body).not_to include('Field Notes')
+
+    elsewhere = create(:better_together_platform)
+    create(:better_together_publication, identifier: 'elsewhere', platform: nil,
+                                         community: create(:better_together_community, platform: elsewhere))
+    get better_together.publication_path('elsewhere', locale:)
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it 'finds an article by its title and links to its page (AC-P3)' do
+    get better_together.search_path(locale:, q: 'Chanterelle')
+
+    expect(response.body).to include('Chanterelle season', "#{issue_path}#page-3")
+  end
+
+  it 'leaves a draft out of search' do
+    get better_together.search_path(locale:, q: 'Unreleased')
+
+    expect(response.body).not_to include(better_together.publication_issue_path('field-notes', 4, 3, locale:))
+  end
+
+  it 'does not name a hidden issue on the report form' do
+    user = create(:better_together_user, :confirmed)
+    login(user.email, user.password)
+    draft = records[:volume].issues.find_by!(number: 3)
+
+    get better_together.new_report_path(locale:, reportable_type: draft.class.name, reportable_id: draft.id)
+
+    expect(response.body).not_to include('Unreleased winter')
+  end
+
+  it 'puts public publications and issues in the sitemap' do
+    host = BetterTogether::Platform.find_by(host: true)
+    paths = []
+    sitemap = double
+    allow(sitemap).to receive(:add) { |path, **| paths << path }
+
+    BetterTogether::SitemapHelper.add_publications(sitemap, locale, platform: host)
+
+    expect(paths).to include(issue_path, better_together.publication_path('field-notes', locale:))
+    expect(paths.join).not_to include('/issues/3')
+  end
+end

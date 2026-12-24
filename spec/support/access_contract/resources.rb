@@ -370,7 +370,8 @@ module AccessContractProbe
       MODEL = 'BetterTogether::Publication'
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
-        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'download' => %i[download? subject],
+        'scope' => :scope
       }.freeze
 
       private

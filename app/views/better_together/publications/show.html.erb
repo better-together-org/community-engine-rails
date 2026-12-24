@@ -1,0 +1,31 @@
+<% content_for :page_title, @publication.title %>
+<% content_for :meta_description, publication_summary(@publication.description) %>
+<% content_for :og_image, main_app.url_for(@publication.cover_image) if @publication.cover_image.attached? %>
+
+<div class="container my-4" id="<%= dom_id(@publication) %>">
+  <%= render 'better_together/publications/breadcrumbs', current: @publication.title %>
+
+  <header class="mb-4">
+    <h1><%= @publication.title %></h1>
+    <div class="trix-content"><%= @publication.description %></div>
+    <%= render 'better_together/shared/credits', record: @publication %>
+  </header>
+
+  <% if @issues.empty? %>
+    <p class="text-body-secondary"><%= t('better_together.publications.no_issues') %></p>
+  <% end %>
+  <% @volumes.each do |volume| %>
+    <section class="mb-4" id="<%= dom_id(volume) %>" aria-labelledby="<%= dom_id(volume, :heading) %>">
+      <h2 class="h4" id="<%= dom_id(volume, :heading) %>">
+        <%= link_to volume_label(volume), volume_page_path(volume) %>
+      </h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        <% @issues.fetch(volume.id, []).each do |issue| %>
+          <div class="col">
+            <%= render 'better_together/publication_issues/publication_issue', publication_issue: issue %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>

@@ -1,0 +1,48 @@
+{
+  "name": "publications_index",
+  "device": "desktop",
+  "url": "/en/publications",
+  "title": "Publications | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
+  "callouts": [
+    {
+      "selector": "#publications .card",
+      "title": "Publications",
+      "bullets": [
+        "Each publication the visitor may read."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 156.0,
+        "width": 416.0,
+        "height": 66.0,
+        "right": 488.0,
+        "bottom": 222.0,
+        "center_x": 280.0,
+        "center_y": 189.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 156.0,
+        "width": 416.0,
+        "height": 66.0,
+        "right": 488.0,
+        "bottom": 222.0,
+        "center_x": 280.0,
+        "center_y": 189.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 90.0,
+        "y": 242.0,
+        "width": 380,
+        "height": 132,
+        "score": 1235.0
+      }
+    }
+  ]
+}
