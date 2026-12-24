@@ -182,7 +182,20 @@ end
 
 Registered: `page`, `content_block`, `page_block`, `navigation_area`, `navigation_item`, `upload`, `event`, `community`, `contact_detail`, `social_media_account`, `platform` (lookup target only). `SocialMediaAccount::PLATFORMS` gains Flickr.
 
-`authorship` (who wrote, edited or illustrated a page) refs `author` (a `person`) and `authorable` (a `page`). One record per author, page and `role`: join types may name plain columns that tell two rows apart with `natural_key by_refs: [...], matching: [:role]`. Planting a credit sends no notification. Credits travel in a platform export with the people they name, and are left out when people are.
+`authorship` (who wrote, edited or illustrated a page or publication record) refs `author` (a `person`) and `authorable` (a `page`, `publication`, `publication_issue` or `publication_article`). One record per author, record, `role` and `contribution_type`: join types may name plain columns that tell two rows apart with `natural_key by_refs: [...], matching: [:role]`. Page numbers travel in `pages`. Planting a credit sends no notification. Credits travel in a platform export with the people they name, and are left out when people are.
+
+### Publications
+
+| Type | Found again by | Refs | Carries |
+|---|---|---|---|
+| `publication` | `identifier` | `community` | privacy, published_at, title, description, cover |
+| `publication_volume` | `number` within its publication | `publication` | number, year, title, description, cover |
+| `publication_issue` | `number` within its volume | `volume`, `upload` | number, issue_date, page_count, privacy, published_at, title, overview, cover |
+| `publication_article` | `identifier` | `issue` | start_page, position, title, summary |
+
+A web export keeps only what the person exporting may view: a draft issue, its articles and their credits are left out unless they manage that community's content. An issue whose file they may not download is exported without it. A full export carries everything. Planting is add-only and credits nobody by itself.
+
+![Publication export and planting](../../diagrams/exports/png/publication_seed_flow.png)
 
 ### Findings while registering (added to the numbered list)
 

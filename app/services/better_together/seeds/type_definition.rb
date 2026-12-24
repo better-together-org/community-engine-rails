@@ -41,6 +41,11 @@ module BetterTogether
         model_name.constantize
       end
 
+      # A number or other attribute that repeats across parents: its value alone names no record.
+      def keyed_within_parent?
+        !within.nil? && natural_key_via_attribute
+      end
+
       # Resolves the record a packet key stands for, scoped to the target platform.
       # `parent_refs` carries already-resolved records for `within:` and `by_refs:` types.
       # `attributes` supplies the match value for types whose natural key is an attribute (via_attribute),
