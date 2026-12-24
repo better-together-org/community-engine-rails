@@ -101,4 +101,16 @@ RSpec.describe BetterTogether::Authorship do
       I18n.with_locale(:fr) { expect(page_record.contribution_role_label('photographer')).to eq('Photographes') }
     end
   end
+
+  describe 'moving a credit to another record' do
+    it 'refuses one the person already holds there' do
+      person = create(:better_together_person)
+      first, second = create_list(:better_together_page, 2)
+      described_class.create!(author: person, authorable: second, role: 'editor')
+      moved = described_class.create!(author: person, authorable: first, role: 'editor')
+
+      expect(moved.update(authorable_id: second.id)).to be(false)
+      expect(moved.errors[:author_id]).to be_present
+    end
+  end
 end

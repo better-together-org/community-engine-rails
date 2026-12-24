@@ -70,5 +70,18 @@ RSpec.describe 'BetterTogether::Api::V1::Authorships', :no_auth do
       end.not_to change(BetterTogether::Authorship, :count)
       expect(response).to have_http_status(:forbidden)
     end
+
+    it "refuses to move a credit onto another platform's page (AC-P10)" do
+      here = create(:better_together_page)
+      elsewhere = create(:better_together_page, platform: create(:better_together_platform))
+      credit = BetterTogether::Authorship.create!(author: robot, authorable: here, role: 'editor')
+
+      patch "/api/v1/authorships/#{credit.id}",
+            params: { data: { type: 'authorships', id: credit.id, attributes: { authorable_id: elsewhere.id } } }.to_json,
+            headers: platform_manager_headers.merge(jsonapi_headers)
+
+      expect(credit.reload.authorable_id).to eq(here.id)
+      expect(response).not_to be_successful
+    end
   end
 end

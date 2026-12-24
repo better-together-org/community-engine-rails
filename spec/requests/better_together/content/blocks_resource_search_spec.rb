@@ -112,6 +112,22 @@ RSpec.describe 'Content Blocks Resource Search' do
         expect(values).not_to include(hidden_person.id)
       end
 
+      it "lets a sub-community's content manager search for people" do
+        manager = create(:better_together_user, :confirmed)
+        community = create(:better_together_community, platform: BetterTogether::Platform.find_by(host: true))
+        BetterTogether::PersonCommunityMembership.create!(
+          joinable: community, member: manager.person, status: 'active',
+          role: BetterTogether::Role.find_default('community_organizer', platform: community.platform)
+        )
+        login(manager.email, manager.password)
+
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
+        )
+
+        expect(response).to have_http_status(:ok)
+      end
+
       it 'does not search image blocks, whose pages the editor may not be able to open' do
         get better_together.resource_search_content_blocks_path(
           resource_class: 'BetterTogether::Content::Image', locale: I18n.default_locale

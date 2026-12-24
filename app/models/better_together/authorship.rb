@@ -83,7 +83,8 @@ module BetterTogether
     validate :credit_not_already_held, if: :credit_identity_changed?
     validates :pages, length: { maximum: 50 }, format: { with: PAGES_FORMAT }, allow_blank: true,
                       if: :details_changed?
-    validate :platform_matches_authorable, if: -> { new_record? || platform_id_changed? }
+    validate :platform_matches_authorable,
+             if: -> { new_record? || platform_id_changed? || authorable_id_changed? || authorable_type_changed? }
 
     # Notify authors when they are added to or removed from a Page
     after_commit :notify_added_to_page, on: :create
@@ -122,7 +123,9 @@ module BetterTogether
     protected
 
     def credit_identity_changed?
-      new_record? || %w[author_id author_type role contribution_type].any? { |name| attribute_changed?(name) }
+      new_record? || %w[author_id author_type role contribution_type authorable_id authorable_type].any? do |name|
+        attribute_changed?(name)
+      end
     end
 
     private
