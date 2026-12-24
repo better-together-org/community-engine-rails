@@ -1,0 +1,13 @@
+---
+title: Share buttons
+audience:
+- organizer
+- developer
+journey_step: Circles use the theme secondary colour.
+callouts:
+- :id: theme_share_buttons
+  :title: Share buttons
+  :description: Circles use the theme secondary colour.
+accessibility_notes: Each share button is a named link with a visible focus ring.
+slug: theme_share_buttons
+device: mobile

@@ -8,7 +8,7 @@ module BetterTogether
     COLOR_KEYS = %w[primary primary_text accent accent_dark page_bg band body_text link
                     navbar_bg navbar_link footer_bg footer_link].freeze
     # Colours a theme may leave out; the page falls back to its other colours for them.
-    OPTIONAL_COLOR_KEYS = %w[section_nav_bg section_nav_text section_nav_border].freeze
+    OPTIONAL_COLOR_KEYS = %w[section_nav_bg section_nav_text section_nav_border secondary secondary_text].freeze
     ALL_COLOR_KEYS = (COLOR_KEYS + OPTIONAL_COLOR_KEYS).freeze
     THEMES_PATH = BetterTogether::Engine.root.join('config/platform_themes.yml')
     FONT_STACKS = {
@@ -34,7 +34,8 @@ module BetterTogether
       ['accent_dark', 'page_bg', AA_NORMAL], ['accent', 'page_bg', AA_NON_TEXT]
     ].freeze
     # Checked only when a theme sets these colours.
-    OPTIONAL_CONTRAST_PAIRS = [['section_nav_text', 'section_nav_bg', AA_NORMAL]].freeze
+    OPTIONAL_CONTRAST_PAIRS = [['section_nav_text', 'section_nav_bg', AA_NORMAL],
+                               ['secondary_text', 'secondary', AA_NORMAL]].freeze
     ALL_CONTRAST_PAIRS = (CONTRAST_PAIRS + OPTIONAL_CONTRAST_PAIRS).freeze
     DEFAULT_PAGE_BG = '#ffffff'
     # Bootstrap 5.3 dark surfaces, used as the backdrop for pairs whose background is unset.
@@ -244,7 +245,7 @@ module BetterTogether
         backgrounds = backs.map { |back| surfaces[back] || page }
         [key, lift(light[key], target, backgrounds, minimum, scale)]
       end.to_h
-      out.merge!(derive_dark_primary(light))
+      out.merge!(derive_dark_primary(light), derive_dark_secondary(light))
     end
 
     def self.derive_dark_primary(light)
@@ -253,6 +254,13 @@ module BetterTogether
       primary = shift_lightness(light['primary'], 0.65)
       primary = shift_lightness(primary, hsl(primary)[2] + 0.03) while contrast_ratio('#000000', primary) < AA_NORMAL && hsl(primary)[2] < 1
       { 'primary' => primary, 'primary_text' => '#000000' }
+    end
+
+    def self.derive_dark_secondary(light)
+      return {} unless light['secondary']
+
+      secondary = lift(light['secondary'], 0.65, ['#000000'], AA_NORMAL)
+      { 'secondary' => secondary, 'secondary_text' => '#000000' }
     end
 
     # Raises lightness from +target+ until +hex+ meets +minimum+ against every background.
@@ -306,7 +314,7 @@ module BetterTogether
 
     # Tokens that also get an "r, g, b" companion (--bts-<key>-rgb) so Bootstrap's rgba(var(--bs-*-rgb), alpha)
     # utilities (links, secondary text, borders) follow the theme in either colour mode.
-    RGB_KEYS = %w[body_text page_bg link].freeze
+    RGB_KEYS = %w[body_text page_bg link primary secondary].freeze
 
     # Bootstrap 5.3's dark-mode emphasis, subtle and border colours. A theme whose own light page colour is dark (the
     # built-in dark theme) shown in light mode keeps Bootstrap's light-mode values for these, which leaves red or
@@ -338,9 +346,13 @@ module BetterTogether
     # light-only colours baked into the engine and host stylesheets, so a theme reads correctly whichever colour
     # mode is active (a dark theme shown in light mode, or a light theme in dark mode).
     RULES = {
-      'primary' => ':root { --bs-primary: var(--bts-primary); } ' \
+      'primary' => ':root { --bs-primary: var(--bts-primary); --bs-primary-rgb: var(--bts-primary-rgb); } ' \
                    '.btn-primary { --bs-btn-bg: var(--bts-primary); --bs-btn-border-color: var(--bts-primary); ' \
-                   '--bs-btn-color: var(--bts-primary-text, #fff); } ' \
+                   '--bs-btn-color: var(--bts-primary-text, #fff); --bs-btn-hover-bg: var(--bts-primary); ' \
+                   '--bs-btn-hover-border-color: var(--bts-primary); --bs-btn-hover-color: var(--bts-primary-text, #fff); ' \
+                   '--bs-btn-active-bg: var(--bts-primary); --bs-btn-active-border-color: var(--bts-primary); ' \
+                   '--bs-btn-active-color: var(--bts-primary-text, #fff); } ' \
+                   '.btn-primary:hover { filter: brightness(0.9); } ' \
                    '.nav-pills { --bs-nav-pills-link-active-bg: var(--bts-primary); ' \
                    '--bs-nav-pills-link-active-color: var(--bts-primary-text, #fff); } ' \
                    '.badge.text-bg-primary, .badge.bg-primary { background-color: var(--bts-primary) !important; ' \
@@ -348,7 +360,17 @@ module BetterTogether
       'accent' => ':focus-visible { outline: 2px solid var(--bts-accent); outline-offset: 2px; } ' \
                   '.alert-primary { --bs-alert-border-color: var(--bts-accent); }',
       'accent_dark' => '.btn-secondary { --bs-btn-bg: var(--bts-accent-dark); --bs-btn-border-color: var(--bts-accent-dark); ' \
-                       '--bs-btn-color: var(--bts-page-bg, #fff); }',
+                       '--bs-btn-color: var(--bts-page-bg, #fff); } ' \
+                       ':root { --bts-share-hover: var(--bts-accent-dark); ' \
+                       '--bts-share-hover-icon: var(--bts-page-bg, var(--bs-body-bg)); }',
+      'secondary' => ':root { --bs-secondary: var(--bts-secondary); --bs-secondary-rgb: var(--bts-secondary-rgb); } ' \
+                     '.btn-secondary { --bs-btn-bg: var(--bts-secondary); --bs-btn-border-color: var(--bts-secondary); ' \
+                     '--bs-btn-color: var(--bts-secondary-text, #fff); --bs-btn-hover-bg: var(--bts-secondary); ' \
+                     '--bs-btn-hover-border-color: var(--bts-secondary); ' \
+                     '--bs-btn-hover-color: var(--bts-secondary-text, #fff); ' \
+                     '--bs-btn-active-bg: var(--bts-secondary); --bs-btn-active-border-color: var(--bts-secondary); ' \
+                     '--bs-btn-active-color: var(--bts-secondary-text, #fff); } ' \
+                     '.btn-secondary:hover { filter: brightness(0.9); }',
       'page_bg' => ':root { --bs-body-bg: var(--bts-page-bg); --bs-body-bg-rgb: var(--bts-page-bg-rgb); } ' \
                    'body { background-color: var(--bts-page-bg); } ' \
                    '.dropdown-menu { --bs-dropdown-bg: var(--bts-page-bg); } ' \

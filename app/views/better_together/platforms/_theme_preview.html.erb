@@ -10,7 +10,8 @@
   #platform-theme-preview .bts-band { background: var(--bts-band, #f1f3f5); padding: 0.75rem 1rem; }
   #platform-theme-preview .bts-btn { border: 1px solid transparent; border-radius: var(--bts-radius, 0.375rem); padding: 0.375rem 0.75rem; font: inherit; }
   #platform-theme-preview .bts-btn-primary { background: var(--bts-primary, #1d4e89); border-color: var(--bts-primary, #1d4e89); color: var(--bts-primary-text, #fff); }
-  #platform-theme-preview .bts-btn-secondary { background: var(--bts-accent-dark, #174273); border-color: var(--bts-accent-dark, #174273); color: var(--bts-page-bg, #fff); }
+  #platform-theme-preview .bts-btn-secondary { background: var(--bts-secondary, var(--bts-accent-dark, #174273)); border-color: var(--bts-secondary, var(--bts-accent-dark, #174273)); color: var(--bts-secondary-text, var(--bts-page-bg, #fff)); }
+  #platform-theme-preview .bts-share { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--bts-secondary, #6c757d); color: var(--bts-secondary-text, #fff); }
   #platform-theme-preview .bts-card { border: 1px solid var(--bts-accent, #4a6fa5); border-radius: var(--bts-radius, 0.375rem); padding: 0.75rem; background: var(--bts-page-bg, #fff); }
   #platform-theme-preview .bts-input { display: block; width: 100%; border: 1px solid var(--bts-accent, #4a6fa5); border-radius: var(--bts-radius, 0.375rem); padding: 0.375rem 0.75rem; background: var(--bts-page-bg, #fff); color: var(--bts-body-text, #212529); font: inherit; }
   #platform-theme-preview .bts-alert { background: var(--bts-band, #f1f3f5); color: var(--bts-body-text, #212529); border-left: 4px solid var(--bts-accent, #4a6fa5); border-radius: var(--bts-radius, 0.375rem); padding: 0.5rem 0.75rem; }
@@ -54,6 +55,11 @@
         <button type="button" class="bts-btn bts-btn-primary" tabindex="-1"><%= t("#{scope}.preview_primary") %></button>
         <button type="button" class="bts-btn bts-btn-secondary" tabindex="-1"><%= t("#{scope}.preview_secondary") %></button>
         <span class="bts-badge"><%= t("#{scope}.preview_badge") %></span>
+      </p>
+      <p class="d-flex gap-2" id="platform-theme-preview-share">
+        <% %w[fas\ fa-link fas\ fa-envelope fab\ fa-facebook].each do |icon| %>
+          <span class="bts-share" aria-hidden="true"><i class="<%= icon %>"></i></span>
+        <% end %>
       </p>
       <div class="bts-alert mb-3" id="platform-theme-preview-alert"><%= t("#{scope}.preview_alert") %></div>
       <div class="row g-3">

@@ -4146,6 +4146,8 @@ uk:
           page_bg: Тло сторінки
           primary: Основний колір
           primary_text: Текст на основних кнопках
+          secondary: Вторинний колір
+          secondary_text: Текст на вторинному кольорі
           section_nav_bg: Тло меню розділу
           section_nav_border: Межа меню розділу
           section_nav_text: Текст меню розділу

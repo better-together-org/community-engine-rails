@@ -4190,6 +4190,8 @@ fr:
           page_bg: Fond de la page
           primary: Couleur principale
           primary_text: Texte des boutons principaux
+          secondary: Couleur secondaire
+          secondary_text: Texte sur la couleur secondaire
           section_nav_bg: Fond du menu de section
           section_nav_border: Bordure du menu de section
           section_nav_text: Texte du menu de section
