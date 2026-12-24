@@ -17,6 +17,8 @@ RSpec.describe 'Event card host accessibility', :accessibility, :js, :no_auth, r
       visit events_path(locale: I18n.default_locale)
 
       expect(page).to have_link('Harbour Growers', href: community_path(community, locale: I18n.default_locale))
+      # The host link shows itself when a keyboard user reaches it.
+      expect(page).to have_css("#event_#{event.id} .event-host a.visually-hidden-focusable")
       expect(page).to be_axe_clean.within("#event_#{event.id}")
                                   .according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
     end
