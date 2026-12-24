@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:55:34Z",
+  "generated_at": "2026-12-24T07:32:49Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -1044,6 +1044,7 @@
             "BetterTogether::InvitationParticipant",
             "BetterTogether::Member",
             "BetterTogether::Metrics::Viewable",
+            "BetterTogether::NoticePreferences",
             "BetterTogether::PlatformScoped",
             "BetterTogether::PrimaryCommunity",
             "BetterTogether::Privacy",
@@ -3171,6 +3172,15 @@
           ]
         },
         {
+          "name": "BetterTogether::NoticePreferences",
+          "label": "NoticePreferences",
+          "capability": "Noticepreferences",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Person"
+          ]
+        },
+        {
           "name": "BetterTogether::PerUserThrottling",
           "label": "PerUserThrottling",
           "capability": "Peruserthrottling",
@@ -4199,6 +4209,18 @@
           "from": "BetterTogether::InboundEmailReplyToken",
           "to": "BetterTogether::Person",
           "label": "recipient (recipient_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Person",
+          "label": "sender (sender_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Person",
+          "label": "sent_by (sent_by_id)",
           "source_subsystem": "shared_supporting"
         },
         {
@@ -7890,6 +7912,12 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::NoticeNotifier::Notification",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::NewMessageNotifier::Notification",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -8247,6 +8275,18 @@
           "from": "BetterTogether::InboundEmailMessage",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Community",
+          "label": "community (community_id)",
           "source_subsystem": "shared_supporting"
         },
         {
@@ -26844,6 +26884,160 @@
           ]
         },
         {
+          "name": "BetterTogether::Broadcast",
+          "label": "Broadcast",
+          "source_path": "app/models/better_together/broadcast.rb",
+          "table_name": "better_together_broadcasts",
+          "columns": [
+            [
+              "community_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "sender_id",
+              "uuid FK"
+            ],
+            [
+              "sent_by_id",
+              "uuid FK"
+            ],
+            [
+              "kind",
+              "string"
+            ],
+            [
+              "status",
+              "string"
+            ],
+            [
+              "recipient_count",
+              "integer"
+            ],
+            [
+              "scheduled_at",
+              "datetime"
+            ],
+            [
+              "sent_at",
+              "datetime"
+            ],
+            [
+              "audience",
+              "jsonb"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: subject, body",
+            "InclusionValidator: kind (in=dynamic)",
+            "InclusionValidator: status (in=[\"draft\", \"scheduled\", \"sending\", \"sent\", \"canceled\"])"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "community",
+              "foreign_key": "community_id",
+              "target": "BetterTogether::Community",
+              "optional": true
+            },
+            {
+              "name": "sender",
+              "foreign_key": "sender_id",
+              "target": "BetterTogether::Person",
+              "optional": false
+            },
+            {
+              "name": "sent_by",
+              "foreign_key": "sent_by_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reports_received",
+              "as": "reportable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "text_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "noticed_events",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "body",
+            "subject"
+          ],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Reportable",
+            "BetterTogether::Seedable",
+            "BetterTogether::Translatable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "community",
+              "foreign_key": "community_id",
+              "target": "BetterTogether::Community",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "sender",
+              "foreign_key": "sender_id",
+              "target": "BetterTogether::Person",
+              "optional": false,
+              "target_subsystem": "identity_access"
+            },
+            {
+              "name": "sent_by",
+              "foreign_key": "sent_by_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::CommentAddedNotifier",
           "label": "CommentAddedNotifier",
           "source_path": "app/notifiers/better_together/comment_added_notifier.rb",
@@ -26900,6 +27094,7 @@
             "MembershipRequestSubmittedNotifier",
             "MembershipUpdatedNotifier",
             "NewMessageNotifier",
+            "NoticeNotifier",
             "PageAuthorshipNotifier",
             "PersonPlatformIntegrationCreatedNotifier",
             "PlatformConnectionDigestNotifier",
@@ -26924,6 +27119,7 @@
             "BetterTogether::MembershipRequestSubmittedNotifier",
             "BetterTogether::MembershipUpdatedNotifier",
             "BetterTogether::NewMessageNotifier",
+            "BetterTogether::NoticeNotifier",
             "BetterTogether::PageAuthorshipNotifier",
             "BetterTogether::PersonPlatformIntegrationCreatedNotifier",
             "BetterTogether::PlatformConnectionDigestNotifier",
@@ -26933,7 +27129,7 @@
             "BetterTogether::SafetyReportSubmittedNotifier",
             "BetterTogether::TrustedDomainGrantNotifier"
           ],
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::CommentAddedNotifier::Notification",
@@ -27019,6 +27215,7 @@
             "MembershipRequestSubmittedNotifier::Notification",
             "MembershipUpdatedNotifier::Notification",
             "NewMessageNotifier::Notification",
+            "NoticeNotifier::Notification",
             "PageAuthorshipNotifier::Notification",
             "PersonPlatformIntegrationCreatedNotifier::Notification",
             "PlatformConnectionDigestNotifier::Notification",
@@ -27043,6 +27240,7 @@
             "BetterTogether::MembershipRequestSubmittedNotifier::Notification",
             "BetterTogether::MembershipUpdatedNotifier::Notification",
             "BetterTogether::NewMessageNotifier::Notification",
+            "BetterTogether::NoticeNotifier::Notification",
             "BetterTogether::PageAuthorshipNotifier::Notification",
             "BetterTogether::PersonPlatformIntegrationCreatedNotifier::Notification",
             "BetterTogether::PlatformConnectionDigestNotifier::Notification",
@@ -27052,7 +27250,7 @@
             "BetterTogether::SafetyReportSubmittedNotifier::Notification",
             "BetterTogether::TrustedDomainGrantNotifier::Notification"
           ],
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::CommentConfig",
@@ -27146,7 +27344,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::CommunityInvitationNotifier::Notification",
@@ -27220,7 +27418,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::ContactDetail",
@@ -27829,7 +28027,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::EventInvitationNotifier::Notification",
@@ -27903,7 +28101,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::EventOccurrence",
@@ -28048,7 +28246,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::EventReminderNotifier::Notification",
@@ -28122,7 +28320,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::EventSeriesSession",
@@ -28234,7 +28432,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::EventUpdateNotifier::Notification",
@@ -28308,7 +28506,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::FeatureAccessGrant",
@@ -28770,7 +28968,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::FederationVisibilityStatusNotifier::Notification",
@@ -28844,7 +29042,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::HostedPlatform",
@@ -29975,7 +30173,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::InvitationNotifierBase::Notification",
@@ -30049,7 +30247,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::JwtDenylist",
@@ -30151,7 +30349,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipCreatedNotifier::Notification",
@@ -30225,7 +30423,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipEvent",
@@ -30385,7 +30583,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipRemovedNotifier::Notification",
@@ -30459,7 +30657,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipRequestDeclinedNotifier",
@@ -30506,7 +30704,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipRequestDeclinedNotifier::Notification",
@@ -30580,7 +30778,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipRequestDigestNotifier",
@@ -30627,7 +30825,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipRequestDigestNotifier::Notification",
@@ -30701,7 +30899,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipRequestSubmittedNotifier",
@@ -30748,7 +30946,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipRequestSubmittedNotifier::Notification",
@@ -30822,7 +31020,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipUpdatedNotifier",
@@ -30869,7 +31067,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MembershipUpdatedNotifier::Notification",
@@ -30943,7 +31141,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::MessageRequest",
@@ -31085,7 +31283,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::NewMessageNotifier::Notification",
@@ -31159,7 +31357,126 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
+        },
+        {
+          "name": "BetterTogether::NoticeNotifier",
+          "label": "NoticeNotifier",
+          "source_path": "app/notifiers/better_together/notice_notifier.rb",
+          "table_name": "noticed_events",
+          "columns": [
+            [
+              "record_id",
+              "uuid FK"
+            ],
+            [
+              "record_type",
+              "string"
+            ],
+            [
+              "type",
+              "string"
+            ],
+            [
+              "notifications_count",
+              "integer"
+            ],
+            [
+              "params",
+              "jsonb"
+            ]
+          ],
+          "validations": [],
+          "belongs_to": [],
+          "polymorphic": [
+            {
+              "direction": "belongs_to",
+              "name": "record",
+              "foreign_key": "record_id",
+              "note": "Polymorphic target set at runtime; foreign-key integrity is not enforced by the database."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [],
+          "concern_notes": [],
+          "cross_subsystem_targets": [],
+          "shared_table_reference": "CommentAddedNotifier",
+          "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
+          "shared_table_group_size": 23
+        },
+        {
+          "name": "BetterTogether::NoticeNotifier::Notification",
+          "label": "NoticeNotifier::Notification",
+          "source_path": "../usr/local/bundle/gems/noticed-3.0.0/app/models/concerns/noticed/notification_methods.rb",
+          "table_name": "noticed_notifications",
+          "columns": [
+            [
+              "event_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "recipient_id",
+              "uuid FK"
+            ],
+            [
+              "recipient_type",
+              "string"
+            ],
+            [
+              "type",
+              "string"
+            ],
+            [
+              "read_at",
+              "datetime"
+            ],
+            [
+              "seen_at",
+              "datetime"
+            ]
+          ],
+          "validations": [],
+          "belongs_to": [
+            {
+              "name": "event",
+              "foreign_key": "event_id",
+              "target": "Noticed::Event",
+              "optional": false
+            },
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "belongs_to",
+              "name": "recipient",
+              "foreign_key": "recipient_id",
+              "note": "Polymorphic target set at runtime; foreign-key integrity is not enforced by the database."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ],
+          "shared_table_reference": "CommentAddedNotifier::Notification",
+          "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::OauthPlatform",
@@ -31680,7 +31997,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PageAuthorshipNotifier::Notification",
@@ -31754,7 +32071,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PersonMessagingGrant",
@@ -31884,7 +32201,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PersonPlatformIntegrationCreatedNotifier::Notification",
@@ -31958,7 +32275,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PhoneNumber",
@@ -32233,7 +32550,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PlatformConnectionDigestNotifier::Notification",
@@ -32307,7 +32624,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PlatformConnectionStatusNotifier",
@@ -32354,7 +32671,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PlatformConnectionStatusNotifier::Notification",
@@ -32428,7 +32745,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PlatformConnectionSubmittedNotifier",
@@ -32475,7 +32792,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PlatformConnectionSubmittedNotifier::Notification",
@@ -32549,7 +32866,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::PlatformDeletionRequest",
@@ -33702,7 +34019,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::SafetyReportDigestNotifier::Notification",
@@ -33776,7 +34093,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::SafetyReportSubmittedNotifier",
@@ -33823,7 +34140,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::SafetyReportSubmittedNotifier::Notification",
@@ -33897,7 +34214,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::SeedProvenance",
@@ -34358,7 +34675,7 @@
           "cross_subsystem_targets": [],
           "shared_table_reference": "CommentAddedNotifier",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::TrustedDomainGrantNotifier::Notification",
@@ -34432,7 +34749,7 @@
           ],
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
-          "shared_table_group_size": 22
+          "shared_table_group_size": 23
         },
         {
           "name": "BetterTogether::Weather::CurrentCondition",
@@ -34953,6 +35270,17 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::V1::BroadcastsController",
+          "label": "Api::V1::BroadcastsController",
+          "source_path": "app/controllers/better_together/api/v1/broadcasts_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization"
+          ]
+        },
+        {
           "name": "BetterTogether::Api::V1::CommunitiesController",
           "label": "Api::V1::CommunitiesController",
           "source_path": "app/controllers/better_together/api/v1/communities_controller.rb",
@@ -35339,6 +35667,23 @@
           "superclass": "BetterTogether::ApplicationController",
           "inferred_models": [
             "BetterTogether::BotDefense::Challenge"
+          ],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::BroadcastsController",
+          "label": "BroadcastsController",
+          "source_path": "app/controllers/better_together/broadcasts_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [
+            "BetterTogether::Broadcast"
           ],
           "concerns": [
             "BetterTogether::ConsentCookieSync",
@@ -35984,6 +36329,21 @@
           ]
         },
         {
+          "name": "BetterTogether::NoticeUnsubscribesController",
+          "label": "NoticeUnsubscribesController",
+          "source_path": "app/controllers/better_together/notice_unsubscribes_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::OmniauthCallbacksController",
           "label": "OmniauthCallbacksController",
           "source_path": "app/controllers/better_together/omniauth_callbacks_controller.rb",
@@ -36445,6 +36805,7 @@
             "Api::V1::EventsController",
             "Api::V1::ConversationsController",
             "Api::V1::CommunitiesController",
+            "Api::V1::BroadcastsController",
             "Api::V1::BlocksController",
             "Api::V1::AuthorshipsController"
           ]
@@ -36489,6 +36850,7 @@
             "Api::V1::EventsController",
             "Api::V1::ConversationsController",
             "Api::V1::CommunitiesController",
+            "Api::V1::BroadcastsController",
             "Api::V1::BlocksController",
             "Api::V1::AuthorshipsController"
           ]
@@ -36543,6 +36905,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "Broadcast",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -36620,6 +36983,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "NoticeUnsubscribesController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -36629,6 +36993,7 @@
             "EventOccurrencesController",
             "CookieConsentsController",
             "CommentsController",
+            "BroadcastsController",
             "ResourceController",
             "Federation::OauthTokensController",
             "Federation::LinkedSeedsController",
@@ -36845,6 +37210,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "NoticeUnsubscribesController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -36854,6 +37220,7 @@
             "EventOccurrencesController",
             "CookieConsentsController",
             "CommentsController",
+            "BroadcastsController",
             "ResourceController",
             "Federation::OauthTokensController",
             "Federation::LinkedSeedsController",
@@ -36920,6 +37287,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "NoticeUnsubscribesController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -36929,6 +37297,7 @@
             "EventOccurrencesController",
             "CookieConsentsController",
             "CommentsController",
+            "BroadcastsController",
             "ResourceController",
             "Federation::OauthTokensController",
             "Federation::LinkedSeedsController",
@@ -36995,6 +37364,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "NoticeUnsubscribesController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37004,6 +37374,7 @@
             "EventOccurrencesController",
             "CookieConsentsController",
             "CommentsController",
+            "BroadcastsController",
             "ResourceController",
             "Federation::OauthTokensController",
             "Federation::LinkedSeedsController",
@@ -37093,6 +37464,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "NoticeUnsubscribesController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37102,6 +37474,7 @@
             "EventOccurrencesController",
             "CookieConsentsController",
             "CommentsController",
+            "BroadcastsController",
             "ResourceController",
             "Federation::OauthTokensController",
             "Federation::LinkedSeedsController",
@@ -37325,6 +37698,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "Broadcast",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37482,6 +37856,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Reportable",
+          "label": "Reportable",
+          "capability": "Reportable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Broadcast"
+          ]
+        },
+        {
           "name": "BetterTogether::Seedable",
           "label": "Seedable",
           "capability": "Adds seed/import/export helper behavior for reusable content and onboarding flows.",
@@ -37531,6 +37914,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "Broadcast",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37578,6 +37962,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "NoticeUnsubscribesController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37587,6 +37972,7 @@
             "EventOccurrencesController",
             "CookieConsentsController",
             "CommentsController",
+            "BroadcastsController",
             "ResourceController",
             "Federation::OauthTokensController",
             "Federation::LinkedSeedsController",
@@ -37639,7 +38025,8 @@
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
-            "ShortLink"
+            "ShortLink",
+            "Broadcast"
           ]
         },
         {
@@ -37699,6 +38086,30 @@
           "from": "BetterTogether::AgentGrant",
           "to": "BetterTogether::Robot",
           "label": "robot (robot_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Community",
+          "label": "community (community_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Person",
+          "label": "sender (sender_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Person",
+          "label": "sent_by (sent_by_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::Broadcast",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
           "target_subsystem": "platform_network"
         },
         {
@@ -38027,6 +38438,12 @@
         },
         {
           "from": "BetterTogether::NewMessageNotifier::Notification",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::NoticeNotifier::Notification",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

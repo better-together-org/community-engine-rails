@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Broadcasts
+
+- Platform managers can send platform broadcasts (planned outages, security, platform updates) and community organizers announcements to their community, on screen and through `api/v1/broadcasts`, with preview, test send, scheduling and cancel.
+- New permissions `send_platform_broadcasts` (platform manager and steward) and `send_community_broadcasts` (community organizer), seeded by migration.
+- Recipients can read and report what was sent to them.
+
 ### Added
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
 - `Geography::BoundaryCredit.for_space` gives the translated OpenStreetMap (ODbL) credit for an imported boundary, ready for the map's `boundary_attribution`. A forced boundary re-import that finds no polygon now keeps the recorded source of the boundary it already has.

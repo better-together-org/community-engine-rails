@@ -978,6 +978,7 @@ en:
         new_announcement: New announcement
         outage_hint: Use outage notices for planned work only.
         people: Only these people
+        people_hint: Only people whose profiles you can see are listed.
         platform_audience_hint: Leave both lists empty to reach every member of the
           platform.
         save: Save draft

@@ -16,7 +16,7 @@
             <div>
               <%= link_to broadcast.subject, broadcast_path(broadcast, locale: I18n.locale), class: 'fw-semibold' %>
               <div class="small text-body-secondary">
-                <%= t("better_together.notice_kinds.#{broadcast.kind}") %> &middot;
+                <%= t("better_together.notice_kinds.#{broadcast.kind}").upcase_first %> &middot;
                 <%= broadcast.community&.name || broadcast.platform.name %>
               </div>
             </div>

@@ -87,6 +87,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Metrics::Utf8UrlHandler` | Utf8urlhandler | `Metrics::PageView`, `Metrics::LinkClick` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Metrics::Viewable` | Viewable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NamespacedSlug` | Namespacedslug | `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `NoticePreferences` | Noticepreferences | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NotificationReadable` | Notificationreadable | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PageBlockVisibility` | Pageblockvisibility | `PagesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PerUserThrottling` | Peruserthrottling | `PersonBlocksController`, `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |

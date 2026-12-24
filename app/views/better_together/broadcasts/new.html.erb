@@ -1,7 +1,8 @@
-<% content_for :page_title, t('.title') %>
+<% title = @broadcast.community ? t('better_together.broadcasts.form.new_announcement') : t('.title') %>
+<% content_for :page_title, title %>
 
 <div class="container my-4" id="broadcast-new">
-  <h1 class="h3"><%= t('.title') %></h1>
+  <h1 class="h3"><%= title %></h1>
   <% if @broadcast.community %>
     <p class="text-body-secondary"><%= @broadcast.community.name %></p>
   <% end %>

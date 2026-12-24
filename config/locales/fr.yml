@@ -977,6 +977,7 @@ fr:
         new_announcement: Nouvelle annonce
         outage_hint: Réservez les avis de panne aux travaux planifiés.
         people: Seulement ces personnes
+        people_hint: Seules les personnes dont vous pouvez voir le profil sont listées.
         platform_audience_hint: Laissez les deux listes vides pour joindre tous les
           membres de la plateforme.
         save: Enregistrer le brouillon

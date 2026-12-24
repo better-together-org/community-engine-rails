@@ -1,7 +1,9 @@
 erDiagram
   PLATFORM ||--o{ BROADCAST : owns
   PLATFORM ||--o{ FOLLOW : owns
-  PERSON ||--o{ BROADCAST : sends
+  PERSON ||--o{ BROADCAST : "writes"
+  PERSON |o--o{ BROADCAST : "sends"
+  BROADCAST ||--o{ NOTICE_EVENT : "delivered as"
   PERSON ||--o{ FOLLOW : has
   COMMUNITY |o--o{ BROADCAST : "audience of"
   COMMUNITY |o--o{ FOLLOW : scopes
@@ -10,11 +12,15 @@ erDiagram
   BROADCAST ||--o{ REPORT : "reported by"
   BROADCAST {
     uuid platform_id
-    uuid creator_id
+    uuid sender_id
+    uuid sent_by_id
+    uuid community_id
     string kind
     string status
+    jsonb audience
     datetime scheduled_at
     datetime sent_at
+    integer recipient_count
   }
   FOLLOW {
     uuid platform_id

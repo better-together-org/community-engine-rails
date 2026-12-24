@@ -6,6 +6,10 @@ erDiagram
   EXT_PERSON ||--o{ AGENT_GRANTS : "operator / operator_id"
   EXT_COMMUNITY o|--o{ AGENT_GRANTS : "community / community_id"
   EXT_PERSON o|--o{ AGENT_GRANTS : "granted_by / granted_by_id"
+  EXT_PLATFORM o|--o{ BROADCASTS : "platform / platform_id"
+  EXT_COMMUNITY o|--o{ BROADCASTS : "community / community_id"
+  EXT_PERSON ||--o{ BROADCASTS : "sender / sender_id"
+  EXT_PERSON o|--o{ BROADCASTS : "sent_by / sent_by_id"
   EXT_NOTICED_EVENT ||--o{ NOTICED_NOTIFICATIONS : "event / event_id"
   EXT_PLATFORM o|--o{ NOTICED_NOTIFICATIONS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTACT_DETAILS : "platform / platform_id"
@@ -130,6 +134,19 @@ erDiagram
     scopes string
     expires_at datetime
     revoked_at datetime
+  }
+
+  BROADCASTS {
+    community_id uuid
+    platform_id uuid
+    sender_id uuid
+    sent_by_id uuid
+    kind string
+    status string
+    recipient_count integer
+    scheduled_at datetime
+    sent_at datetime
+    audience jsonb
   }
 
   NOTICED_EVENTS {

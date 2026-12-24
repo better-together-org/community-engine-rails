@@ -5,7 +5,7 @@
     <div>
       <h1 class="h3 mb-1" id="broadcast-subject"><%= @broadcast.subject %></h1>
       <p class="text-body-secondary mb-0">
-        <%= t("better_together.notice_kinds.#{@broadcast.kind}") %> &middot;
+        <%= t("better_together.notice_kinds.#{@broadcast.kind}").upcase_first %> &middot;
         <%= @broadcast.community&.name || @broadcast.platform.name %>
         <% if @broadcast.sent_at %>
           &middot; <%= l(@broadcast.sent_at, format: :long) %>

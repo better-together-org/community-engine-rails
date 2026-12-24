@@ -20,7 +20,7 @@
     <div class="mb-3">
       <%= label_tag 'broadcast_kind', t('better_together.broadcasts.form.kind'), class: 'form-label' %>
       <%= form.select :kind,
-                      BetterTogether::Broadcast::PLATFORM_KINDS.map { |kind| [t("better_together.notice_kinds.#{kind}"), kind] },
+                      BetterTogether::Broadcast::PLATFORM_KINDS.map { |kind| [t("better_together.notice_kinds.#{kind}").upcase_first, kind] },
                       {}, class: 'form-select', id: 'broadcast_kind' %>
       <div class="form-text"><%= t('better_together.broadcasts.form.outage_hint') %></div>
     </div>
@@ -52,7 +52,8 @@
       <%= select_tag 'broadcast[person_ids][]',
                      options_from_collection_for_select(picker.people, :id, :name, broadcast.audience_ids(:person_ids)),
                      multiple: true, id: 'broadcast_person_ids', class: 'form-select', size: 8,
-                     aria: { describedby: 'broadcast-audience-hint' } %>
+                     aria: { describedby: 'broadcast-audience-hint broadcast-people-hint' } %>
+      <div class="form-text" id="broadcast-people-hint"><%= t('better_together.broadcasts.form.people_hint') %></div>
     </div>
   </fieldset>
 

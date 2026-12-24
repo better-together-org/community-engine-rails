@@ -973,6 +973,7 @@ es:
         new_announcement: Nuevo anuncio
         outage_hint: Use los avisos de interrupción solo para trabajos planificados.
         people: Solo estas personas
+        people_hint: Solo aparecen las personas cuyos perfiles puede ver.
         platform_audience_hint: Deje ambas listas vacías para llegar a todos los miembros
           de la plataforma.
         save: Guardar borrador

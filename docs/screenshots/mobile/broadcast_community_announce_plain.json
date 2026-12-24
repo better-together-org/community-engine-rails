@@ -1,0 +1,11 @@
+{
+  "name": "broadcast_community_announce_plain",
+  "device": "mobile",
+  "url": "/en/c/community-7b7fb2ca7eed5d7cb90a",
+  "title": "Harbour Neighbours | Communities | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_community_announce",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb"
+}

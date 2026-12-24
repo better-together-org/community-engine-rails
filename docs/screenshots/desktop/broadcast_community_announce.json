@@ -1,0 +1,48 @@
+{
+  "name": "broadcast_community_announce",
+  "device": "desktop",
+  "url": "/en/c/community-7b7fb2ca7eed5d7cb90a",
+  "title": "Harbour Neighbours | Communities | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_community_announce",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#community-announce-link",
+      "title": "Start an announcement",
+      "bullets": [
+        "Shown only to people who may announce to this community."
+      ],
+      "target": {
+        "x": 1171.734375,
+        "y": 509.0,
+        "width": 158.546875,
+        "height": 31.0,
+        "right": 1330.28125,
+        "bottom": 540.0,
+        "center_x": 1251.0078125,
+        "center_y": 524.5
+      },
+      "avoid": {
+        "x": 1171.734375,
+        "y": 509.0,
+        "width": 158.546875,
+        "height": 31.0,
+        "right": 1330.28125,
+        "bottom": 540.0,
+        "center_x": 1251.0078125,
+        "center_y": 524.5
+      },
+      "placement": {
+        "side": "left",
+        "x": 771.73,
+        "y": 445.5,
+        "width": 380,
+        "height": 158,
+        "score": 1171.734375
+      }
+    }
+  ]
+}
