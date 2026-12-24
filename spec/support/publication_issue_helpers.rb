@@ -16,6 +16,14 @@ module PublicationIssueHelpers
     { publication:, volume:, issue:, article:, writer: }
   end
 
+  # Makes the person a content manager of the publication's community.
+  def make_content_manager(person, publication)
+    BetterTogether::PersonCommunityMembership.create!(
+      joinable: publication.community, member: person, status: 'active',
+      role: BetterTogether::Role.find_default('community_organizer', platform: publication.community.platform)
+    )
+  end
+
   def pdf_upload(platform, privacy)
     upload = build(:better_together_upload, platform:, privacy:)
     upload.file.attach(io: StringIO.new(sample_pdf('Autumn issue')), filename: 'issue.pdf', content_type: 'application/pdf')

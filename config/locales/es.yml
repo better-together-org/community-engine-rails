@@ -4323,6 +4323,42 @@ es:
       contents: Contenido
       draft: Borrador
       file: Leer este número
+      form:
+        add_article: Añadir artículo
+        article_title: Título del artículo
+        cancel: Cancelar
+        delete_issue: Eliminar número
+        delete_issue_warning: "¿Eliminar este número y su índice?"
+        delete_publication: Eliminar publicación
+        delete_publication_warning: "¿Eliminar esta publicación con todos sus volúmenes,
+          números y artículos?"
+        delete_volume: Eliminar volumen
+        delete_volume_warning: "¿Eliminar este volumen con todos sus números y artículos?"
+        edit: Editar %{name}
+        edit_issue: Editar número
+        edit_publication: Editar publicación
+        edit_volume: Editar volumen
+        existing_file: Usar un archivo ya añadido
+        file: Archivo del número
+        file_not_available: no es un archivo que pueda usar
+        file_not_public: 'Los lectores aún no pueden abrir el archivo: no es público.'
+        issue_date: Fecha del número
+        issue_number: Número de la edición
+        new_article: Nuevo artículo
+        new_issue: Nuevo número
+        new_publication: Nueva publicación
+        new_volume: Nuevo volumen
+        no_file: Sin archivo
+        not_a_pdf: debe ser un PDF
+        order: Orden
+        page_count: Cantidad de páginas
+        published_at: Publicar el
+        remove_article: Quitar artículo
+        save: Guardar
+        send_file: O añadir un PDF
+        start_page: Página inicial
+        volume_number: Número de volumen
+        year: Año
       issue_number: Número %{number}
       no_issues: Todavía no se ha publicado ningún número.
       none: Todavía no hay publicaciones.

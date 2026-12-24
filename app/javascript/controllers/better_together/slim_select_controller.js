@@ -108,6 +108,20 @@ export default class extends Controller {
     this.initializeSlimSelect(value || {});
   }
 
+  // SlimSelect marks the whole dropdown, search box included, as a listbox with no name.
+  // Only the list of options is one, and it takes its name from the field's label.
+  describeDropdown(options) {
+    const content = this.slimSelect?.render?.content;
+    if (!content?.list) return;
+
+    const name = this.element.labels?.[0]?.textContent.trim() ||
+                 this.element.getAttribute('aria-label') ||
+                 options.settings?.searchPlaceholder;
+    content.main.removeAttribute('role');
+    content.list.setAttribute('role', 'listbox');
+    if (name) content.list.setAttribute('aria-label', name);
+  }
+
   initializeSlimSelect(optionsData) {
     const defaultOptions = {
       settings: {
@@ -367,6 +381,7 @@ export default class extends Controller {
       select: this.element,
       ...options
     });
+    this.describeDropdown(options);
 
     // Ensure SlimSelect reflects any pre-selected options rendered by the server
     // (useful when Turbo or server-side rendering supplies selected attributes)

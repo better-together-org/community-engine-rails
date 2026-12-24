@@ -6,10 +6,11 @@ module BetterTogether
     PERSON_AUTHOR_TYPE = 'BetterTogether::Person'
     ROBOT_AUTHOR_TYPE = 'BetterTogether::Robot'
 
-    def contributions_fieldset(form:, record:)
+    def contributions_fieldset(form:, record:, fieldset_id: nil)
       render 'better_together/shared/contributions_fields',
              form:,
              record:,
+             fieldset_id: fieldset_id || dom_id(record, :contributors),
              contribution_records: record.contribution_records_for_form,
              new_contribution: BetterTogether::Authorship.new(
                authorable: record,

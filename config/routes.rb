@@ -362,6 +362,23 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
         resources :posts
 
+        resources :publications, only: %i[new create edit update destroy]
+        scope 'publications/:publication_id' do
+          get 'volumes/new', to: 'publication_volumes#new', as: :new_publication_volume
+          post 'volumes', to: 'publication_volumes#create', as: :publication_volumes
+          get 'volumes/:number/edit', to: 'publication_volumes#edit', as: :edit_publication_volume
+          patch 'volumes/:number', to: 'publication_volumes#update'
+          delete 'volumes/:number', to: 'publication_volumes#destroy'
+
+          scope 'volumes/:volume_number' do
+            get 'issues/new', to: 'publication_issues#new', as: :new_publication_issue
+            post 'issues', to: 'publication_issues#create', as: :publication_issues
+            get 'issues/:number/edit', to: 'publication_issues#edit', as: :edit_publication_issue
+            patch 'issues/:number', to: 'publication_issues#update'
+            delete 'issues/:number', to: 'publication_issues#destroy'
+          end
+        end
+
         resources :comments, only: %i[create destroy]
         # Pages: open to any authenticated user at the routing layer, same as
         # events/posts/communities above — PagePolicy already does the

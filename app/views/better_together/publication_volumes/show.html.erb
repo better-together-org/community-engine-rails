@@ -9,6 +9,21 @@
     <div class="trix-content"><%= @volume.description %></div>
   </header>
 
+  <% if current_person && policy(@volume).update? %>
+    <div class="d-flex flex-wrap gap-2 mb-3 publication-actions">
+      <%= link_to t('better_together.publications.form.edit_volume'),
+                  better_together.edit_publication_volume_path(@publication.identifier, @volume.number,
+                                                               locale: I18n.locale),
+                  class: 'btn btn-outline-primary' %>
+      <% if policy(BetterTogether::PublicationIssue.new(volume: @volume)).create? %>
+        <%= link_to t('better_together.publications.form.new_issue'),
+                    better_together.new_publication_issue_path(@publication.identifier, @volume.number,
+                                                               locale: I18n.locale),
+                    class: 'btn btn-outline-primary' %>
+      <% end %>
+    </div>
+  <% end %>
+
   <% if @issues.empty? %>
     <p class="text-body-secondary"><%= t('better_together.publications.no_issues') %></p>
   <% end %>

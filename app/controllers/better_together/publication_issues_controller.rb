@@ -1,24 +1,99 @@
 # frozen_string_literal: true
 
 module BetterTogether
-  # One issue: its file in the reader and its contents.
+  # One issue: its file in the reader and its contents, and the form that manages both.
   class PublicationIssuesController < ApplicationController
     include PublicationPages
+    include PublicationIssueFile
 
     def show
-      @publication = publication_by(params[:publication_id])
-      @volume = @publication&.volumes&.find_by(number: params[:volume_number])
-      @issue = visible_or_not_found(@volume&.issues&.find_by(number: params[:number])) || return
+      @issue = visible_or_not_found(find_issue) || return
       @articles = listed_articles
     end
 
+    def new
+      return unless find_manageable_volume
+
+      @issue = @volume.issues.build(number: @volume.issues.maximum(:number).to_i + 1, privacy: 'private')
+      authorize @issue
+    end
+
+    def create
+      return unless find_manageable_volume
+
+      @issue = @volume.issues.build
+      @issue.assign_attributes(issue_params)
+      authorize @issue
+      return redirect_to_saved(created: true) if save_issue
+
+      render :new, status: :unprocessable_entity
+    end
+
+    def edit
+      @issue = manageable_or_not_found(find_issue, :update?) || return
+    end
+
+    def update
+      @issue = manageable_or_not_found(find_issue, :update?) || return
+      @issue.assign_attributes(issue_params)
+      return redirect_to_saved(created: false) if save_issue
+
+      render :edit, status: :unprocessable_entity
+    end
+
+    def destroy
+      issue = manageable_or_not_found(find_issue, :destroy?) || return
+      destroy_and_return(issue, publication_path(@publication.identifier, locale: I18n.locale))
+    end
+
     private
+
+    def find_volume
+      @publication = publication_by(params[:publication_id])
+      @volume = @publication&.volumes&.find_by(number: params[:volume_number])
+    end
+
+    def find_manageable_volume
+      manageable_or_not_found(find_volume, :update?)
+    end
+
+    def find_issue
+      find_volume&.issues&.find_by(number: params[:number])
+    end
 
     def listed_articles
       policy_scope(BetterTogether::PublicationArticle)
         .where(publication_issue_id: @issue.id)
         .reorder(position: :asc, start_page: :asc)
         .includes(:string_translations, contributions: :author)
+    end
+
+    def issue_params
+      permitted = BetterTogether::PublicationIssue.permitted_attributes(destroy: true) - [:publication_volume_id]
+      params.require(:publication_issue).permit(permitted)
+    end
+
+    def save_issue
+      check_chosen_file
+      attach_sent_file
+      if @file_error
+        @issue.valid?
+        @issue.errors.add(:upload_id, @file_error)
+        return false
+      end
+
+      @issue.save
+    end
+
+    def redirect_to_saved(created:)
+      flash[:warning] = t('better_together.publications.form.file_not_public') if file_hidden_from_readers?
+      redirect_to publication_issue_path(@publication.identifier, @volume.number, @issue.number,
+                                         locale: I18n.locale),
+                  notice: saved_notice(@issue, created:), status: :see_other
+    end
+
+    def file_hidden_from_readers?
+      @issue.privacy == 'public' && @issue.upload && @issue.upload.privacy != 'public'
     end
   end
 end

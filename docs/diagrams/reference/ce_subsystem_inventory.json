@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:40:57Z",
+  "generated_at": "2026-12-24T13:53:07Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8428,11 +8428,11 @@
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
             "NumericalityValidator: position (only_integer=true, greater_than_or_equal_to=0)",
             "InclusionValidator: author_type (in=[\"BetterTogether::Person\", \"BetterTogether::Robot\"])",
+            "PresenceValidator: author_id",
             "PresenceValidator: role",
             "FormatValidator: role (with=/\\A[a-z0-9_]+\\z/)",
             "PresenceValidator: contribution_type",
-            "FormatValidator: contribution_type (with=/\\A[a-z0-9_]+\\z/)",
-            "FormatValidator: pages (if=:details_changed?, allow_blank=true, with=/\\A[0-9ivxlcdm ,\\-\\u2013]*\\z/i)"
+            "FormatValidator: contribution_type (with=/\\A[a-z0-9_]+\\z/)"
           ],
           "belongs_to": [
             {
@@ -37317,11 +37317,13 @@
             "BetterTogether::PublicationIssue"
           ],
           "concerns": [
+            "BetterTogether::ChecksRequiredAgreements",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::PublicationIssueFile",
             "BetterTogether::PublicationPages",
             "BetterTogether::ThirdPartyTracking"
           ]
@@ -37335,6 +37337,7 @@
             "BetterTogether::PublicationVolume"
           ],
           "concerns": [
+            "BetterTogether::ChecksRequiredAgreements",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -37353,6 +37356,7 @@
             "BetterTogether::Publication"
           ],
           "concerns": [
+            "BetterTogether::ChecksRequiredAgreements",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -37877,6 +37881,9 @@
           "capability": "Checksrequiredagreements",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
+            "PublicationsController",
+            "PublicationVolumesController",
+            "PublicationIssuesController",
             "EventOccurrencesController",
             "CommentsController"
           ]
@@ -38793,6 +38800,15 @@
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform"
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationIssueFile",
+          "label": "PublicationIssueFile",
+          "capability": "Publicationissuefile",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationIssuesController"
           ]
         },
         {

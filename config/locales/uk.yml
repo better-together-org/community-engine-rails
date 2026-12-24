@@ -4322,6 +4322,42 @@ uk:
       contents: Зміст
       draft: Чернетка
       file: Читати цей випуск
+      form:
+        add_article: Додати статтю
+        article_title: Назва статті
+        cancel: Скасувати
+        delete_issue: Видалити випуск
+        delete_issue_warning: Видалити цей випуск і його зміст?
+        delete_publication: Видалити видання
+        delete_publication_warning: Видалити це видання з усіма томами, випусками
+          та статтями?
+        delete_volume: Видалити том
+        delete_volume_warning: Видалити цей том з усіма випусками та статтями?
+        edit: Редагувати %{name}
+        edit_issue: Редагувати випуск
+        edit_publication: Редагувати видання
+        edit_volume: Редагувати том
+        existing_file: Використати вже доданий файл
+        file: Файл випуску
+        file_not_available: не є файлом, який ви можете використати
+        file_not_public: 'Читачі ще не можуть відкрити файл: він не публічний.'
+        issue_date: Дата випуску
+        issue_number: Номер випуску
+        new_article: Нова стаття
+        new_issue: Новий випуск
+        new_publication: Нове видання
+        new_volume: Новий том
+        no_file: Без файлу
+        not_a_pdf: має бути PDF
+        order: Порядок
+        page_count: Кількість сторінок
+        published_at: Опублікувати
+        remove_article: Прибрати статтю
+        save: Зберегти
+        send_file: Або додати PDF
+        start_page: Початкова сторінка
+        volume_number: Номер тому
+        year: Рік
       issue_number: Випуск %{number}
       no_issues: Ще не опубліковано жодного випуску.
       none: Видань ще немає.

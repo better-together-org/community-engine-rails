@@ -3,6 +3,12 @@
 <div class="container my-4" id="publications">
   <h1 class="mb-4"><%= t('better_together.publications.title') %></h1>
 
+  <% if current_person && policy(BetterTogether::Publication).create? %>
+    <%= link_to t('better_together.publications.form.new_publication'),
+                better_together.new_publication_path(locale: I18n.locale),
+                class: 'btn btn-primary mb-3', id: 'new-publication-btn' %>
+  <% end %>
+
   <% if @publications.empty? %>
     <p class="text-body-secondary"><%= t('better_together.publications.none') %></p>
   <% else %>

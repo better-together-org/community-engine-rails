@@ -20,6 +20,15 @@
     <%= render 'better_together/shared/credits', record: @issue %>
   </header>
 
+  <% if current_person && policy(@issue).update? %>
+    <div class="d-flex flex-wrap gap-2 mb-3 publication-actions">
+      <%= link_to t('better_together.publications.form.edit_issue'),
+                  better_together.edit_publication_issue_path(@publication.identifier, @volume.number, @issue.number,
+                                                              locale: I18n.locale),
+                  class: 'btn btn-outline-primary' %>
+    </div>
+  <% end %>
+
   <% if readable %>
     <section class="mb-4" aria-label="<%= t('better_together.publications.file') %>">
       <%= render 'better_together/shared/pdf_reader',

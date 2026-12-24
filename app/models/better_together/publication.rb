@@ -23,14 +23,15 @@ module BetterTogether
     attachable_cover_image
     configure_attachment_cleanup
 
-    validates :title, presence: true
+    validates :community, :title, presence: true
 
     def self.contribution_roles
       [BetterTogether::Authorship::EDITOR_ROLE]
     end
 
+    # Redefining this replaces Translatable's list, so the localized names are added back.
     def self.extra_permitted_attributes
-      super + %i[community_id description cover_image remove_cover_image]
+      super + localized_attribute_list + %i[community_id description cover_image remove_cover_image]
     end
 
     def to_s = title
