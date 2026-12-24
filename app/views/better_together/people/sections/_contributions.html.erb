@@ -23,6 +23,10 @@
     </div>
   <% end %>
 
+  <% if @contributed_issues.any? %>
+    <%= render 'better_together/people/sections/publication_credits', issues: @contributed_issues, credits: @issue_credits %>
+  <% end %>
+
   <% if @contributed_posts.any? %>
     <div class="mb-4">
       <h3 class="h5"><%= BetterTogether::Post.model_name.human.pluralize %></h3>

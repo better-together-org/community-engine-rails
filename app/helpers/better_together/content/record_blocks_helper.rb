@@ -25,6 +25,7 @@ module BetterTogether
         case block
         when BetterTogether::Content::EventsBlock then event_block_collection(block)
         when BetterTogether::Content::PostsBlock then post_block_collection(block)
+        when BetterTogether::Content::PublicationIssuesBlock then publication_issues_block_collection(block)
         when BetterTogether::Content::PeopleBlock
           people_block_collection(block)
         when BetterTogether::Content::CommunitiesBlock
@@ -114,6 +115,20 @@ module BetterTogether
                       else                 ->(s) { s.reorder(starts_at: :desc) }
                       end
         resource_block_collection(block, BetterTogether::Event, extra_scope: order_scope)
+      end
+
+      # Published issues only, newest first; nothing when the viewer may not open the publication itself.
+      def publication_issues_block_collection(block)
+        issues = BetterTogether::PublicationIssue
+        publication = block.publication
+        return issues.none unless publication && policy(publication).show?
+
+        published_at = issues.arel_table[:published_at]
+        policy_scope(issues)
+          .where(publication_volume_id: publication.volumes.select(:id))
+          .where(published_at.lteq(Time.current))
+          .reorder(issue_date: :desc, number: :desc)
+          .limit(block.item_limit)
       end
 
       def post_block_collection(block)

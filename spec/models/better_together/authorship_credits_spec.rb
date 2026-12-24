@@ -93,8 +93,10 @@ RSpec.describe BetterTogether::Authorship do
       end
     end
 
-    it 'lists credits from pages and posts only' do
-      expect(BetterTogether::Authorable.listable_models).to eq([BetterTogether::Page, BetterTogether::Post])
+    it 'lists credits from pages, posts and publication records' do
+      expect(BetterTogether::Authorable.listable_models)
+        .to eq([BetterTogether::Page, BetterTogether::Post, BetterTogether::Publication,
+                BetterTogether::PublicationArticle, BetterTogether::PublicationIssue])
     end
 
     it 'translates role labels' do

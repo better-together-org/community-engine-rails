@@ -25,6 +25,10 @@ module BetterTogether
     validates :start_page, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
     validates :position, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
+    def self.credits_listable?
+      true
+    end
+
     def self.contribution_roles
       [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::TRANSLATOR_ROLE,
        BetterTogether::Authorship::PHOTOGRAPHER_ROLE, BetterTogether::Authorship::ARTIST_ROLE]

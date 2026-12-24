@@ -38,6 +38,10 @@ module BetterTogether
 
     validates :page_count, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
+    def self.credits_listable?
+      true
+    end
+
     def self.contribution_roles
       [BetterTogether::Authorship::EDITOR_ROLE, BetterTogether::Authorship::PHOTOGRAPHER_ROLE,
        BetterTogether::Authorship::ARTIST_ROLE, BetterTogether::Authorship::COVER_ARTIST_ROLE]

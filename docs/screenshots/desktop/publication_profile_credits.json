@@ -1,0 +1,48 @@
+{
+  "name": "publication_profile_credits",
+  "device": "desktop",
+  "url": "/en/p/person-50343a50d7d8ce721407",
+  "title": "Ann Writer | People | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "publication_profile_credits",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_profile_and_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".profile-publication-credits",
+      "title": "Publications",
+      "bullets": [
+        "Issues and articles the viewer may read, with the roles held."
+      ],
+      "target": {
+        "x": 88.0,
+        "y": 647.0,
+        "width": 1264.0,
+        "height": 187.1875,
+        "right": 1352.0,
+        "bottom": 834.1875,
+        "center_x": 720.0,
+        "center_y": 740.59375
+      },
+      "avoid": {
+        "x": 88.0,
+        "y": 647.0,
+        "width": 1264.0,
+        "height": 187.1875,
+        "right": 1352.0,
+        "bottom": 834.1875,
+        "center_x": 720.0,
+        "center_y": 740.59375
+      },
+      "placement": {
+        "side": "above",
+        "x": 530.0,
+        "y": 469.0,
+        "width": 380,
+        "height": 158,
+        "score": 647.0
+      }
+    }
+  ]
+}

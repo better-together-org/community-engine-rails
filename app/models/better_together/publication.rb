@@ -25,6 +25,10 @@ module BetterTogether
 
     validates :community, :title, presence: true
 
+    def self.credits_listable?
+      true
+    end
+
     def self.contribution_roles
       [BetterTogether::Authorship::EDITOR_ROLE]
     end
