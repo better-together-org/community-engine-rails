@@ -35,6 +35,15 @@ RSpec.describe 'Publication credits on profiles and pages', :no_auth do
       expect(entry.find('.profile-article-credits')).to have_link('Chanterelle season')
     end
 
+    it 'leaves out the roles where contributor display is off', :aggregate_failures do
+      BetterTogether::Platform.find_by(host: true).update!(contributors_display_visibility: 'off')
+
+      entry = profile.find('#contributions .profile-publication-credit')
+
+      expect(entry).to have_link('Autumn issue')
+      expect(entry).to have_no_css('.profile-issue-roles')
+    end
+
     it 'leaves out work in an issue the viewer may not read', :aggregate_failures do
       records[:issue].update!(published_at: nil)
 
@@ -60,6 +69,15 @@ RSpec.describe 'Publication credits on profiles and pages', :no_auth do
       expect(html).to have_link('Autumn issue')
       expect(html).to have_no_text('Unreleased winter')
       expect(html).to have_css('a.publication-issues-block-all')
+    end
+
+    it 'puts a dated issue ahead of an older undated one' do
+      create(:better_together_publication_issue, volume: records[:volume], number: 1, title: 'Undated old issue',
+                                                 issue_date: nil, published_at: 3.years.ago)
+      records[:issue].update!(issue_date: Date.current)
+      block.update!(item_limit: 1)
+
+      expect(block_page(block)).to have_link('Autumn issue')
     end
 
     it 'shows nothing of a publication the viewer may not open', :aggregate_failures do

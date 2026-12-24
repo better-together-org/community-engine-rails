@@ -242,7 +242,7 @@ module BetterTogether
       issues.where(id: credited_ids(BetterTogether::PublicationIssue))
             .or(issues.where(id: articles.select(:publication_issue_id)))
             .includes(volume: :publication)
-            .order(issue_date: :desc, number: :desc)
+            .newest_first
             .page(params[:contributed_issues_page]).per(PROFILE_TAB_PER_PAGE)
     end
 

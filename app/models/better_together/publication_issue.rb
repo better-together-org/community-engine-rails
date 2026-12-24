@@ -38,6 +38,12 @@ module BetterTogether
 
     validates :page_count, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
+    # By issue date, undated issues last; publication time separates volumes that share a number.
+    def self.newest_first
+      reorder(arel_table[:issue_date].desc.nulls_last, arel_table[:published_at].desc.nulls_last,
+              arel_table[:number].desc)
+    end
+
     def self.credits_listable?
       true
     end
