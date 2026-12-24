@@ -142,6 +142,8 @@ RSpec.describe BetterTogether::PublicationPolicy do
     )
 
     expect(allowed?(organizer, BetterTogether::Publication.new(community: other_community), :create)).to be(false)
+    claimed_here = BetterTogether::Publication.new(community: other_community, platform: host)
+    expect(allowed?(organizer, claimed_here, :create)).to be(false)
   end
 
   it 'does not let a platform manager create in another community by marking the record published' do
@@ -149,6 +151,8 @@ RSpec.describe BetterTogether::PublicationPolicy do
 
     expect(allowed?(manager, BetterTogether::Publication.new(community:, **published), :create)).to be(false)
     expect(allowed?(manager, BetterTogether::PublicationIssue.new(volume:, **published), :create)).to be(false)
+    unsaved = BetterTogether::Publication.new(community:, **published)
+    expect(allowed?(manager, BetterTogether::PublicationVolume.new(publication: unsaved), :create)).to be(false)
   end
 
   it 'lets an organizer open a blank publication before choosing its community' do

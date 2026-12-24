@@ -19,12 +19,11 @@ module BetterTogether
 
     private
 
-    # A new record that has no platform yet will take its publication's.
+    # The record and its parent, whichever already name a platform, must name this one.
     def on_this_platform?
       return true if record.is_a?(Class)
 
-      platform_id = record.platform_id || parent_platform_id
-      platform_id.nil? || platform_id == current_platform&.id
+      [record.platform_id, parent_platform_id].compact.all? { |id| id == current_platform&.id }
     end
 
     # A publication's parent is its community; everything else hangs from a publication.
@@ -61,8 +60,8 @@ module BetterTogether
     end
 
     def openly_published?
-      # What a new record says about itself cannot open the way to creating it.
-      return false if record.new_record? && visibility_source == record
+      # Unsaved values, the record's own or a parent's, cannot open the way to creating it.
+      return false if record.new_record? && [publication, visibility_source].any?(&:new_record?)
 
       [publication, visibility_source].all? { |shown| shown.published? && shown.privacy != 'private' }
     end
