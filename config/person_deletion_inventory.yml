@@ -27,11 +27,14 @@ entries:
     association: contact_detail
     action: destroy
 
-  - key: person.follows
-    kind: owner_association
+  - key: BetterTogether::Follow#person
+    kind: model_reference
     owner: person
-    association: follows
+    model: BetterTogether::Follow
+    association: person
+    foreign_key: person_id
     action: destroy
+    reverse_association: follows
 
   - key: person.notifications
     kind: owner_association

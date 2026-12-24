@@ -326,7 +326,7 @@ module BetterTogether
       def self.register_follows
         Registry.register(:follow) do
           model 'BetterTogether::Follow'
-          natural_key by_refs: %i[person followable]
+          natural_key by_refs: %i[person followable community]
           attributes :state
           reference :person, to: :person
           reference :followable, to: %i[post category community]

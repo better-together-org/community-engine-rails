@@ -29,6 +29,7 @@ RSpec.describe 'BetterTogether::Api::V1::Follows', :no_auth, :notices do
   it 'AC-X5 sets and changes a choice, keeping one row', :aggregate_failures do
     choose(member, topic, 'following')
     expect(response).to have_http_status(:created)
+    expect(JSON.parse(response.body).dig('data', 'attributes')).to include('followable_id' => topic.id)
     choose(member, topic, 'muted')
     expect(response).to have_http_status(:ok)
 

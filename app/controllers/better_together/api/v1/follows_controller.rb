@@ -39,7 +39,7 @@ module BetterTogether
 
         def render_follow(follow, status)
           attributes = %w[state followable_type followable_id community_id]
-                       .to_h { |name| [name.dasherize, follow.public_send(name)] }
+                       .to_h { |name| [name, follow.public_send(name)] }
           render json: { data: { id: follow.id, type: 'follows', attributes: } }, status:
         end
       end

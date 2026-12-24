@@ -28,7 +28,14 @@ module BetterTogether
       return false if excluding.any? { |other| person.block_between?(other) }
 
       user = person.user
-      user.present? && Pundit.policy_scope!(user, record.class.base_class).exists?(record.id)
+      user.present? && readable_by?(user)
+    end
+
+    # Checks only this record: the comment scope would inspect every discussion on the site.
+    def readable_by?(user)
+      return BetterTogether::CommentPolicy.new(user, record).show? if record.is_a?(BetterTogether::Comment)
+
+      Pundit.policy_scope!(user, BetterTogether::Post.where(id: record.id)).exists?
     end
   end
 end

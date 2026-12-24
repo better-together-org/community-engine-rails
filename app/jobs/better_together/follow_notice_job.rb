@@ -17,8 +17,16 @@ module BetterTogether
       return unless announceable?(post)
       return unless claim?(post)
 
+      tell_category_followers(post)
+    end
+
+    # A failed send gives the claim back, so the retry still tells followers.
+    def tell_category_followers(post)
       people = post.categories.flat_map { |category| post_followers(post, category) }.uniq
       notify(post, post, people, 'new_post')
+    rescue StandardError
+      BetterTogether::Post.where(id: post.id).update_all(followers_notified_at: nil) # rubocop:disable Rails/SkipsModelValidations
+      raise
     end
 
     def announceable?(post)
@@ -44,10 +52,14 @@ module BetterTogether
       return unless post.is_a?(BetterTogether::Post) && !comment.hidden? && !comment.removed?
       return if Noticed::Event.exists?(type: 'BetterTogether::NoticeNotifier', record: comment)
 
-      authors = [post.creator, *post.agent_authors].compact
-      people = BetterTogether::FollowAudience.new(comment, actor: comment.creator, excluding: authors,
-                                                           follows: BetterTogether::Follow.of(post)).people
-      notify(comment, post, people, 'new_reply')
+      notify(comment, post, watchers(comment, post), 'new_reply')
+    end
+
+    # Authors get the comment notice, and the answered reply's author the reply notice.
+    def watchers(comment, post)
+      told = [post.creator, *post.agent_authors, comment.try(:reply_to)&.creator].compact
+      BetterTogether::FollowAudience.new(comment, actor: comment.creator, excluding: told,
+                                                  follows: BetterTogether::Follow.of(post)).people
     end
 
     def notify(record, post, people, event)
