@@ -9,9 +9,10 @@ module BetterTogether
 
     def perform(comment)
       html = BetterTogether::ApplicationController.render(partial: 'better_together/comments/thread',
-                                                          locals: { comment: })
-      Turbo::StreamsChannel.broadcast_append_to(comment.commentable, target: comment.thread_stream_target,
-                                                                     content: html)
+                                                          locals: { comment:, live: true })
+      # A plain append would replace a thread already on the page, dropping the answers under it.
+      Turbo::StreamsChannel.broadcast_action_to(comment.commentable, action: :append_once,
+                                                                     target: comment.thread_stream_target, content: html)
     end
   end
 end

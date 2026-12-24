@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:54:08Z",
+  "generated_at": "2026-12-24T16:59:57Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8971,6 +8971,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockFilterable",
             "BetterTogether::Broadcastable",
+            "BetterTogether::CommentFormatting",
             "BetterTogether::Creatable",
             "BetterTogether::KeepsEvidence",
             "BetterTogether::PlatformScoped",
@@ -13638,6 +13639,15 @@
           "included_by": [
             "PostsController",
             "PagesController"
+          ]
+        },
+        {
+          "name": "BetterTogether::CommentFormatting",
+          "label": "CommentFormatting",
+          "capability": "Commentformatting",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Comment"
           ]
         },
         {
@@ -20088,6 +20098,12 @@
               "direction": "has_many",
               "name": "seeds",
               "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "evidence_files_attachments",
+              "as": "record",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             }
           ],

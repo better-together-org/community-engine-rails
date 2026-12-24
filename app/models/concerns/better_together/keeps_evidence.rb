@@ -13,6 +13,10 @@ module BetterTogether
 
     private
 
+    def file_evidence(reports, stored, blobs)
+      reports.each { |report| report.safety_case&.keep_evidence!(stored, record: self, blobs:) }
+    end
+
     def keep_evidence_of_change
       keep_evidence(only_if_changed: true)
     end
@@ -27,10 +31,12 @@ module BetterTogether
       return if reports.empty?
 
       # A fresh copy still reads the stored words; translations and rich text are written after this callback.
-      stored = self.class.unscoped.find(id).evidence_text
+      earlier = self.class.unscoped.find(id)
+      stored = earlier.evidence_text
       return if stored.blank? || (only_if_changed && stored == evidence_text)
 
-      reports.each { |report| report.safety_case&.keep_evidence!(stored) }
+      # Includers with files to keep define evidence_blobs.
+      file_evidence(reports, stored, earlier.try(:evidence_blobs).to_a)
     end
   end
 end

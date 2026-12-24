@@ -63,7 +63,7 @@ module BetterTogether
 
         # The API writes plain words; keeping old formatting would show something else on the site.
         def drop_formatting
-          _model.rich_content = nil if !_model.new_record? && _model.content_changed? && _model.rich_content.present?
+          _model.discard_formatting if !_model.new_record? && _model.content_changed? && _model.rich_content.present?
         end
 
         def set_creator

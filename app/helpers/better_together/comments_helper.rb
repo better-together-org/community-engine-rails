@@ -68,7 +68,12 @@ module BetterTogether
     def answerable?(user, comment)
       return false if comment.hidden? || comment.removed?
 
-      BetterTogether::CommentPolicy.new(user, BetterTogether::Comment.new(commentable: comment.commentable)).create?
+      # One answer per discussion, however many replies it has.
+      @answerable ||= {}
+      @answerable.fetch(comment.commentable_id) do
+        probe = BetterTogether::Comment.new(commentable: comment.commentable)
+        @answerable[comment.commentable_id] = BetterTogether::CommentPolicy.new(user, probe).create?
+      end
     end
 
     def reply_to_comment_action_item(comment)

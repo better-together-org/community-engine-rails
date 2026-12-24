@@ -71,7 +71,7 @@ classDiagram
       <<Model>>
       table: better_together_safety_cases
       concerns: BetterTogetherId, PlatformScoped, Seedable
-      weak refs: owner: seeds
+      weak refs: owner: seeds, owner: evidence_files_attachments
     }
     class BetterTogether__Safety__Note["Safety::Note"] {
       <<Model>>

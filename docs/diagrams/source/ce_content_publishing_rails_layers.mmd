@@ -73,7 +73,7 @@ classDiagram
     class BetterTogether__Comment["Comment"] {
       <<Model>>
       table: better_together_comments
-      concerns: BetterTogetherId, BlockFilterable, Broadcastable, Creatable +4
+      concerns: BetterTogetherId, BlockFilterable, Broadcastable, CommentFormatting +5
       weak refs: target: commentable, owner: seeds, owner: reports_received, owner: rich_text_rich_content
     }
     class BetterTogether__Content__Block["Content::Block\n(shared table family)"] {

@@ -74,10 +74,10 @@ RSpec.describe 'Rich replies and reply-to', :accessibility, :js, :no_auth, retry
     reply = BetterTogether::Comment.sole
     expect(reply.content).to eq('I have beans')
 
-    reply.update!(rich_content: '<div>Safe</div><script>alert(1)</script><img src="x" onerror="alert(1)">')
+    reply.update!(rich_content: '<div onclick="alert(1)">Safe</div><script>alert(1)</script>')
     visit better_together.post_path(post_record, locale:)
     expect(page).to have_css('.comment-body', text: 'Safe')
-    expect(page).to have_no_css('.comment-body script, .comment-body [onerror]', visible: :all)
+    expect(page).to have_no_css('.comment-body script, .comment-body [onclick]', visible: :all)
   end
 
   it 'AC-F10 shows an image in a reply, accessibly', :aggregate_failures do
@@ -143,6 +143,26 @@ RSpec.describe 'Rich replies and reply-to', :accessibility, :js, :no_auth, retry
 
     find("#{first_thread} > .comment-replies > summary").send_keys(:enter)
     expect(page).to have_text('Which ones?')
+  end
+
+  it 'AC-F11 keeps a thread and its answers when a late live copy of it arrives', :aggregate_failures do
+    first = create(:comment, commentable: post_record, creator: author.person, platform:, content: 'Who has seeds?')
+    create(:comment, commentable: post_record, creator: reader.person, platform:, content: 'I do', reply_to: first)
+    open_post(reader)
+    thread_id = ActionView::RecordIdentifier.dom_id(first, :thread)
+
+    page.execute_script(<<~JS, first.thread_stream_target, thread_id)
+      const late = `<li id="${arguments[1]}" class="comment-thread">late copy</li>`
+      const fresh = '<li id="thread_fresh" class="comment-thread">fresh reply</li>'
+      for (const item of [late, fresh]) {
+        window.Turbo.renderStreamMessage(
+          `<turbo-stream action="append_once" target="${arguments[0]}"><template>${item}</template></turbo-stream>`)
+      }
+    JS
+
+    expect(page).to have_css('#thread_fresh')
+    expect(page).to have_no_text('late copy')
+    expect(page).to have_text('I do')
   end
 
   it 'AC-F12 shows an older plain reply as before' do

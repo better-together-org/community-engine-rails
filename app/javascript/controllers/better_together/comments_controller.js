@@ -4,7 +4,21 @@ import { Controller } from "@hotwired/stimulus"
 // turbo_stream_from(commentable) subscription, and keeps the reply counts of each thread current.
 export default class extends Controller {
   connect() {
+    this.registerAppendOnce();
     this.observeComments();
+  }
+
+  // Appends a new thread unless it is already on the page, where replacing it would drop its answers.
+  registerAppendOnce() {
+    if (!window.Turbo) return;
+
+    window.Turbo.StreamActions.append_once ||= function () {
+      this.targetElements.forEach((target) => {
+        const content = this.templateContent;
+        const id = content.firstElementChild?.id;
+        if (!(id && document.getElementById(id))) target.append(content);
+      });
+    };
   }
 
   observeComments() {

@@ -1,8 +1,8 @@
-<%# locals: (comment:, children: {}) %>
+<%# locals: (comment:, children: {}, live: false) %>
 <%# `children` maps a reply's id to the replies that answer it. Live updates render a thread with none. %>
 <% answers = children.fetch(comment.id, []) %>
 <li id="<%= dom_id(comment, :thread) %>" class="comment-thread">
-  <%= render 'better_together/comments/comment', comment: comment %>
+  <%= render 'better_together/comments/comment', comment: comment, live: live %>
 
   <%# Hidden by CSS while empty, so a live reply has somewhere to arrive. %>
   <details class="comment-replies" open>
