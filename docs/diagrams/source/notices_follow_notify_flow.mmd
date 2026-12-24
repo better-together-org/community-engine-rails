@@ -1,0 +1,10 @@
+flowchart TD
+  A[Post published or reply created] --> B[Commit callback enqueues job]
+  B --> C[Followers of the post, category or community]
+  C --> D{Follower can see it?}
+  D -- no --> X[Skip]
+  D -- yes --> E{Blocked, muted or own action?}
+  E -- yes --> X
+  E -- no --> F{notify_on_followed on?}
+  F -- no --> X
+  F -- yes --> G[One notice per person per event]
