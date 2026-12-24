@@ -60,6 +60,8 @@ module BetterTogether
                polymorphic: true
 
     validates :author_type, inclusion: { in: AUTHOR_TYPES }
+    # A form row with nobody picked must be a form error, not a database one.
+    validates :author_id, presence: true
     alias contributor author
     alias contributable authorable
 

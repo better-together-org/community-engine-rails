@@ -19,6 +19,8 @@ module BetterTogether
     delegate :publication, :privacy, :published?, to: :issue, allow_nil: true
     delegate :community, to: :publication, allow_nil: true
 
+    before_validation { self.position ||= 0 }
+
     validates :title, presence: true
     validates :start_page, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
     validates :position, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
@@ -28,8 +30,9 @@ module BetterTogether
        BetterTogether::Authorship::PHOTOGRAPHER_ROLE, BetterTogether::Authorship::ARTIST_ROLE]
     end
 
+    # Redefining this replaces Translatable's list, so the localized names are added back.
     def self.extra_permitted_attributes
-      super + %i[publication_issue_id start_page position title summary]
+      super + localized_attribute_list + %i[publication_issue_id start_page position title summary]
     end
 
     def to_s = title

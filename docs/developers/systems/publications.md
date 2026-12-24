@@ -21,7 +21,34 @@ reader at that page.
 Publications, issues and articles are searchable, filtered by the same policy scopes. An article result links to its page
 in the issue. Public publications and issues are listed in the platform's sitemap. Signed-in people can report an issue.
 
+## Managing publications
+
+A community's content managers add and edit its publications, volumes and issues from the public pages. The issue form
+holds everything about one issue: its file (chosen from those already added, or sent with the form), its contents rows
+and their credits. Starting something new asks for the content publishing agreement, as posts do. An article's title is
+entered in the language the editor is working in.
+
+A file must be a PDF by content, and one the editor may use. A readers' file has to be public: a public issue pointing
+at a private file saves with a warning.
+
 ## Diagrams
+
+```mermaid
+flowchart TD
+  start([Content manager]) --> agreed{Publishing agreement accepted?}
+  agreed -->|No| agreement[Read and accept it] --> form
+  agreed -->|Yes| form[New issue form on the volume]
+  form --> file{Where is the PDF?}
+  file -->|Already added| choose[Choose it from the list]
+  file -->|On my computer| send[Attach it to the form]
+  choose --> rows[Add contents rows with pages and contributors]
+  send --> rows
+  rows --> save{Save}
+  save -->|Something is wrong| errors[Errors listed, entries and sent file kept] --> rows
+  save -->|Public issue, private file| warn[Saved, with a warning that readers cannot open the file]
+  save -->|Saved| page([Issue page])
+  warn --> page
+```
 
 ```mermaid
 flowchart TD
@@ -57,6 +84,7 @@ flowchart TD
   public --> xml[Publication and issue addresses]
 ```
 
+- Adding an issue: [source](../../diagrams/source/publication_editing_process.mmd), [PNG](../../diagrams/exports/png/publication_editing_process.png), [SVG](../../diagrams/exports/svg/publication_editing_process.svg)
 - Reading process: [source](../../diagrams/source/publication_reading_process.mmd), [PNG](../../diagrams/exports/png/publication_reading_process.png), [SVG](../../diagrams/exports/svg/publication_reading_process.svg)
 - Requests and privacy: [source](../../diagrams/source/publication_request_flow.mmd), [PNG](../../diagrams/exports/png/publication_request_flow.png), [SVG](../../diagrams/exports/svg/publication_request_flow.svg)
 - Records: [source](../../diagrams/source/publication_records_model.mmd) · Access: [source](../../diagrams/source/publication_access_flow.mmd) · Seeding: [source](../../diagrams/source/publication_seed_flow.mmd)

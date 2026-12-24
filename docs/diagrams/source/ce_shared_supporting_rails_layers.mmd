@@ -375,17 +375,17 @@ classDiagram
     class BetterTogether__PublicationIssuesController["PublicationIssuesController"] {
       <<Controller>>
       models: PublicationIssue
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +5
     }
     class BetterTogether__PublicationVolumesController["PublicationVolumesController"] {
       <<Controller>>
       models: PublicationVolume
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__PublicationsController["PublicationsController"] {
       <<Controller>>
       models: Publication
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__QuotaGrantsController["QuotaGrantsController"] {
       <<Controller>>

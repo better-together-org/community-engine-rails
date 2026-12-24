@@ -4358,6 +4358,45 @@ fr:
       contents: Sommaire
       draft: Brouillon
       file: Lire ce numéro
+      form:
+        add_article: Ajouter un article
+        article_title: Titre de l’article
+        cancel: Annuler
+        delete_issue: Supprimer le numéro
+        delete_issue_warning: Supprimer ce numéro et son sommaire ?
+        delete_publication: Supprimer la publication
+        delete_publication_warning: Supprimer cette publication avec tous ses volumes,
+          numéros et articles ?
+        delete_volume: Supprimer le volume
+        delete_volume_warning: Supprimer ce volume avec tous ses numéros et articles
+          ?
+        edit: Modifier %{name}
+        edit_issue: Modifier le numéro
+        edit_publication: Modifier la publication
+        edit_volume: Modifier le volume
+        existing_file: Utiliser un fichier déjà ajouté
+        file: Fichier du numéro
+        file_not_available: n’est pas un fichier que vous pouvez utiliser
+        file_not_public: 'Les lecteurs ne peuvent pas encore ouvrir le fichier : il
+          n’est pas public.'
+        issue_date: Date du numéro
+        issue_number: Numéro de l’édition
+        make_file_public: Rendre ce fichier public pour que le lectorat puisse l’ouvrir
+        new_article: Nouvel article
+        new_issue: Nouveau numéro
+        new_publication: Nouvelle publication
+        new_volume: Nouveau volume
+        no_file: Aucun fichier
+        not_a_pdf: doit être un PDF
+        order: Ordre
+        page_count: Nombre de pages
+        published_at: Publier le
+        remove_article: Retirer l’article
+        save: Enregistrer
+        send_file: Ou ajouter un PDF
+        start_page: Page de début
+        volume_number: Numéro du volume
+        year: Année
       issue_number: Numéro %{number}
       no_issues: Aucun numéro n’a encore été publié.
       none: Il n’y a pas encore de publications.

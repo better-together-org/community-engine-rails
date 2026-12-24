@@ -32,6 +32,10 @@ module BetterTogether
     validates :number, presence: true,
                        numericality: { only_integer: true, greater_than: 0 },
                        uniqueness: { scope: :publication_volume_id }
+    accepts_nested_attributes_for :articles, allow_destroy: true, reject_if: :blank_article_row?
+
+    validate :upload_must_be_a_pdf
+
     validates :page_count, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
     def self.contribution_roles
@@ -39,9 +43,16 @@ module BetterTogether
        BetterTogether::Authorship::ARTIST_ROLE, BetterTogether::Authorship::COVER_ARTIST_ROLE]
     end
 
+    # Redefining this replaces Translatable's list, so the localized names are added back.
     def self.extra_permitted_attributes
-      super + %i[publication_volume_id upload_id number issue_date page_count title overview cover_image
-                 remove_cover_image]
+      super + localized_attribute_list +
+        %i[publication_volume_id upload_id number issue_date page_count title overview cover_image remove_cover_image] +
+        [{ articles_attributes: nested_article_attributes }]
+    end
+
+    # A contents row belongs to the issue being edited and cannot be sent to another one.
+    def self.nested_article_attributes
+      BetterTogether::PublicationArticle.permitted_attributes(id: true, destroy: true) - %i[publication_issue_id]
     end
 
     def to_s
@@ -58,6 +69,17 @@ module BetterTogether
     end
 
     private
+
+    # A contents row the person added and then left empty.
+    def blank_article_row?(row)
+      row['id'].blank? && row.values_at('title', 'start_page').all?(&:blank?) && row['contributions_attributes'].blank?
+    end
+
+    def upload_must_be_a_pdf
+      return unless upload_id_changed? && upload&.attached? && upload.content_type != 'application/pdf'
+
+      errors.add(:upload_id, I18n.t('better_together.publications.form.not_a_pdf'))
+    end
 
     def platform_parent_name = :volume
     def platform_linked_names = %i[volume upload]

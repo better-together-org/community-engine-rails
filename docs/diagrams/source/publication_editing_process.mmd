@@ -1,0 +1,15 @@
+%% A content manager adds an issue
+flowchart TD
+  start([Content manager]) --> agreed{Publishing agreement accepted?}
+  agreed -->|No| agreement[Read and accept it] --> form
+  agreed -->|Yes| form[New issue form on the volume]
+  form --> file{Where is the PDF?}
+  file -->|Already added| choose[Choose it from the list]
+  file -->|On my computer| send[Attach it to the form]
+  choose --> rows[Add contents rows with pages and contributors]
+  send --> rows
+  rows --> save{Save}
+  save -->|Something is wrong| errors[Errors listed, entries and sent file kept] --> rows
+  save -->|Public issue, private file| warn[Saved, with a warning that readers cannot open the file]
+  save -->|Saved| page([Issue page])
+  warn --> page

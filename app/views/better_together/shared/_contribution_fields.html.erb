@@ -7,7 +7,7 @@
 <% person_options = selected_person ? [[selected_person.select_option_title, selected_person.id.to_s]] : [] %>
 <% input_id_prefix = form.object_name.to_s.gsub(/[^a-zA-Z0-9]+/, '_').gsub(/_+\z/, '') %>
 
-<div class="col-12 col-lg-6 nested-fields contribution-entry"
+<div class="col-12 col-lg-6 nested-fields contribution-entry<%= ' d-none' if form.object.marked_for_destruction? %>"
      data-new-record="<%= form.object.new_record? %>"
      data-better_together--contribution-assignments-target="entry">
   <div class="card border-0 bg-body-tertiary shadow-sm h-100">
@@ -105,7 +105,7 @@
                           'data-better_together--contribution-assignments-target': 'robotSelect' %>
         </div>
         <% if form.object.errors[:author_id].any? %>
-          <div class="invalid-feedback d-block">
+          <div class="invalid-feedback d-block text-danger-emphasis">
             <%= form.object.errors[:author_id].join(', ') %>
           </div>
         <% end %>
@@ -118,7 +118,7 @@
                         {},
                         class: "form-select#{' is-invalid' if form.object.errors[:role].any?}" %>
         <% if form.object.errors[:role].any? %>
-          <div class="invalid-feedback d-block">
+          <div class="invalid-feedback d-block text-danger-emphasis">
             <%= form.object.errors[:role].join(', ') %>
           </div>
         <% end %>
@@ -132,7 +132,7 @@
                             class: "form-control#{' is-invalid' if form.object.errors[:pages].any?}" %>
         <div class="form-text" id="<%= input_id_prefix %>_pages_help"><%= t('better_together.contributions.form.pages_help') %></div>
         <% if form.object.errors[:pages].any? %>
-          <div class="invalid-feedback d-block">
+          <div class="invalid-feedback d-block text-danger-emphasis">
             <%= form.object.errors[:pages].join(', ') %>
           </div>
         <% end %>

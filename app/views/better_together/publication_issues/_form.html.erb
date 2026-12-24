@@ -1,0 +1,88 @@
+<%= form_with(model: issue, url: url, skip_default_ids: false, id: dom_id(issue, :form), multipart: true) do |form| %>
+  <%= render 'layouts/better_together/errors', object: issue if issue.errors.any? %>
+
+  <div class="row g-3 mb-3">
+    <div class="col-sm-4">
+      <%= form.label :number, t('better_together.publications.form.issue_number'), class: 'form-label' %>
+      <%= form.number_field :number, min: 1, required: true, class: 'form-control' %>
+    </div>
+    <div class="col-sm-4">
+      <%= form.label :issue_date, t('better_together.publications.form.issue_date'), class: 'form-label' %>
+      <%= form.date_field :issue_date, class: 'form-control' %>
+    </div>
+    <div class="col-sm-4">
+      <%= form.label :page_count, t('better_together.publications.form.page_count'), class: 'form-label' %>
+      <%= form.number_field :page_count, min: 1, class: 'form-control' %>
+    </div>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_string_field', model: issue, form:, attribute: 'title' %>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_rich_text_field', model: issue, form:, attribute: 'overview' %>
+  </div>
+
+  <fieldset class="mb-3 publication-issue-file">
+    <legend class="h5"><%= t('better_together.publications.form.file') %></legend>
+    <% if issue.errors[:upload_id].any? %>
+      <div class="invalid-feedback d-block mb-2"><%= issue.errors[:upload_id].to_sentence %></div>
+    <% end %>
+    <div class="mb-2">
+      <%= form.label :upload_id, t('better_together.publications.form.existing_file'), class: 'form-label' %>
+      <%= form.select :upload_id,
+                      selectable_issue_files.map { |file| [file.name.presence || file.filename.to_s, file.id] },
+                      { include_blank: t('better_together.publications.form.no_file') }, class: 'form-select' %>
+    </div>
+    <div>
+      <%= form.label :file, t('better_together.publications.form.send_file'), class: 'form-label' %>
+      <%= file_field_tag 'publication_issue[file]', id: 'publication_issue_file', accept: 'application/pdf',
+                                                    class: 'form-control' %>
+    </div>
+  </fieldset>
+
+  <div class="mb-3">
+    <%= form.label :privacy, BetterTogether::PublicationIssue.human_attribute_name(:privacy), class: 'form-label' %>
+    <%= privacy_field(form:, klass: issue.class) %>
+  </div>
+    <% if issue.upload && issue.upload.privacy != 'public' && policy(issue.upload).update? %>
+      <div class="form-check mb-3 publication-make-file-public">
+        <%= check_box_tag 'publication_issue[make_file_public]', '1', false, class: 'form-check-input' %>
+        <%= label_tag 'publication_issue_make_file_public', t('better_together.publications.form.make_file_public'),
+                      class: 'form-check-label' %>
+      </div>
+    <% end %>
+  <div class="mb-3">
+    <%= hidden_field_tag 'publication_issue[sent_upload_id]', @sent_upload.id if @sent_upload %>
+    <%= form.label :published_at, t('better_together.publications.form.published_at'), class: 'form-label' %>
+    <%= form.datetime_field :published_at, include_seconds: false, class: 'form-control' %>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/fields/attachments/cover_image', form: form %>
+  </div>
+  <%= contributions_fieldset(form:, record: issue) %>
+
+  <section class="mb-4 publication-contents-rows" aria-labelledby="publication-contents-heading"
+           data-controller="better_together--dynamic-fields"
+           data-better_together--dynamic-fields-placeholder-value="NEW_ARTICLE">
+    <h2 class="h4" id="publication-contents-heading"><%= t('better_together.publications.contents') %></h2>
+    <div data-better_together--dynamic-fields-target="container">
+      <% issue.articles.each do |article| %>
+        <%= form.fields_for :articles, article do |article_form| %>
+          <%= render 'better_together/publication_issues/article_fields', form: article_form, article: %>
+        <% end %>
+      <% end %>
+    </div>
+    <template data-better_together--dynamic-fields-target="template">
+      <% blank = BetterTogether::PublicationArticle.new(issue:) %>
+      <%= form.fields_for :articles, blank, child_index: 'NEW_ARTICLE' do |article_form| %>
+        <%= render 'better_together/publication_issues/article_fields', form: article_form, article: blank %>
+      <% end %>
+    </template>
+    <button type="button" class="btn btn-outline-primary publication-article-add"
+            data-action="click->better_together--dynamic-fields#add">
+      <%= t('better_together.publications.form.add_article') %>
+    </button>
+  </section>
+
+  <%= render 'better_together/publications/form_actions', form:, cancel_path: %>
+<% end %>

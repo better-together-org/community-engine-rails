@@ -1,0 +1,13 @@
+<% content_for :page_title, t('better_together.publications.form.edit', name: volume_label(@volume)) %>
+<% path = better_together.publication_volume_path(@publication.identifier, @volume.number_in_database,
+                                                  locale: I18n.locale) %>
+
+<div class="container my-4">
+  <h1><%= t('better_together.publications.form.edit', name: volume_label(@volume)) %></h1>
+  <%= render 'form', volume: @volume, url: path, cancel_path: path %>
+  <% if policy(@volume).destroy? %>
+    <%= render 'better_together/publications/delete', path:,
+               label: t('better_together.publications.form.delete_volume'),
+               warning: t('better_together.publications.form.delete_volume_warning') %>
+  <% end %>
+</div>

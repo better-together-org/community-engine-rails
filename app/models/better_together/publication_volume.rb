@@ -24,8 +24,9 @@ module BetterTogether
                        uniqueness: { scope: :publication_id }
     validates :year, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
+    # Redefining this replaces Translatable's list, so the localized names are added back.
     def self.extra_permitted_attributes
-      super + %i[publication_id number year title description cover_image remove_cover_image]
+      super + localized_attribute_list + %i[publication_id number year title description cover_image remove_cover_image]
     end
 
     def to_s
