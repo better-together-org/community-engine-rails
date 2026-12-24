@@ -3,9 +3,11 @@
 module BetterTogether
   module Geography
     module Locatable
-      # Write-only +address_data+ for a record with a `location` (a has_one LocatableLocation).
+      # Location inputs for a record with a `location` (a has_one LocatableLocation): the write-only +address_data+
+      # below, and +settlement_identifier+ (SettlementLocation).
       module AddressData
         extend ActiveSupport::Concern
+        include SettlementLocation
 
         ADDRESS_FIELDS = %w[name line1 line2 city_name state_province_name postal_code country_name].freeze
         ADDRESS_MATCH_FIELDS = %w[line1 city_name postal_code country_name].freeze
