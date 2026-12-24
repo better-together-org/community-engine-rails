@@ -1380,7 +1380,7 @@ es:
         pdf_reader_block:
           close: Cerrar el lector
           current_file: Archivo actual
-          download: Descargar
+          download: Descargar PDF (%{size})
           empty: Este archivo no está disponible.
           frame_title: "%{name}, lector de PDF"
           fullscreen: Pantalla completa

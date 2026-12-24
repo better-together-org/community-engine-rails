@@ -10,7 +10,7 @@
                 aria: { controls: frame_id, expanded: false },
                 'data-better_together--pdf-reader-target': 'open',
                 'data-action': 'better_together--pdf-reader#toggle' %>
-    <%= link_to t('better_together.content.blocks.pdf_reader_block.download'),
+    <%= link_to t('better_together.content.blocks.pdf_reader_block.download', size: number_to_human_size(upload.byte_size)),
                 better_together.short_file_download_path(upload),
                 class: 'btn btn-outline-secondary pdf-reader-block__download' %>
     <button type="button" class="btn btn-outline-secondary pdf-reader-block__fullscreen" hidden
@@ -19,7 +19,7 @@
       <%= t('better_together.content.blocks.pdf_reader_block.fullscreen') %>
     </button>
     <span class="pdf-reader-block__meta small text-body-secondary">
-      <%= label %>, PDF, <%= number_to_human_size(upload.byte_size) %>
+      <%= label %>, PDF
     </span>
   </div>
   <div id="<%= frame_id %>" class="pdf-reader-block__frame mt-3" hidden
