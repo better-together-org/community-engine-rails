@@ -68,13 +68,15 @@ module BetterTogether
 
       def open_case(report, matches, worst, digest)
         report.assign_attributes(details(matches, worst, digest))
+        report.held_at = hold_time(report)
         report.save!
+        announce_hold(report) if report.held_at
       end
 
       # A new or worse match moves the case with it and tells reviewers again.
       def update_case(report, matches, worst, digest)
         escalated = report.harm_level != 'high' && worst.severity == 'high'
-        report.update!(details(matches, worst, digest))
+        update_report(report, matches, worst, digest)
         safety_case = report.safety_case
         return unless safety_case
 
@@ -83,10 +85,30 @@ module BetterTogether
         BetterTogether::SafetyReportNotificationService.new(report).notify_submission if reopened || escalated
       end
 
+      # A hold stays until a reviewer releases it, whatever the text now says.
+      def update_report(report, matches, worst, digest)
+        held_before = report.held_at
+        report.assign_attributes(details(matches, worst, digest))
+        report.held_at = held_before || hold_time(report)
+        report.save!
+        announce_hold(report) if report.held_at && !held_before
+      end
+
       def escalate(safety_case, report)
         safety_case.assign_attributes(category: report.category, harm_level: report.harm_level)
         safety_case.lane = safety_case.default_lane
         safety_case.save!
+      end
+
+      # Only a severe match holds, and only what a member posted; a release is a reviewer's to make.
+      def hold_time(report)
+        Time.current if report.harm_level == 'high' && record.is_a?(BetterTogether::Holdable)
+      end
+
+      def announce_hold(report)
+        column = BetterTogether::Holdable.writer_column(record.class)
+        writer = column && BetterTogether::Person.find_by(id: record[column])
+        BetterTogether::ContentHeldNotifier.with(record: report).deliver_later(writer) if writer
       end
 
       # No words from the record are copied here: reviewers read them from the record itself.

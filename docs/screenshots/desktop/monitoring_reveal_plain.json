@@ -1,0 +1,11 @@
+{
+  "name": "monitoring_reveal_plain",
+  "device": "desktop",
+  "url": "/en/host/safety/cases/03b88573-ca7c-42ec-b16a-28e2f9f59e06/flagged_content/reveal",
+  "title": "Flagged text | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_reveal_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb"
+}

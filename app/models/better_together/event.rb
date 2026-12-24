@@ -25,6 +25,7 @@ module BetterTogether
     include RecurringSchedulable
     include Reportable
     include Monitorable
+    include Holdable
 
     monitors :name, :description
     include Searchable

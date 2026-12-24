@@ -5,6 +5,7 @@ module BetterTogether
   class Broadcast < PlatformRecord
     include Reportable
     include Monitorable
+    include Holdable
 
     monitors :subject, :body
     include Translatable

@@ -10,7 +10,9 @@ module BetterTogether
       class_attribute :monitored_attributes, instance_writer: false, default: []
       class_attribute :monitoring_exemptions, instance_writer: false, default: {}
 
-      after_save_commit :check_monitored_text
+      # Inside the transaction, so a hold exists before anything that runs after commit can
+      # announce the record.
+      after_save :check_monitored_text
     end
 
     class_methods do
@@ -54,7 +56,8 @@ module BetterTogether
     end
 
     def check_monitored_text
-      BetterTogether::ContentMonitoring.check(self)
+      # A savepoint keeps a failed check from undoing the member's words.
+      self.class.transaction(requires_new: true) { BetterTogether::ContentMonitoring.check(self) }
     end
   end
 end

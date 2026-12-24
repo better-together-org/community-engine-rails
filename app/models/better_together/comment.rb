@@ -7,6 +7,7 @@ module BetterTogether
     include Creatable
     include Reportable
     include Monitorable
+    include Holdable
 
     monitors :content, :rich_content
     include CommentFormatting
@@ -70,7 +71,7 @@ module BetterTogether
     def shareable_content
       return I18n.t('better_together.comments.removed') if removed?
 
-      hidden? ? I18n.t('better_together.comments.hidden') : content
+      hidden? || held? ? I18n.t('better_together.comments.hidden') : content
     end
 
     # The words, and which files went with them.

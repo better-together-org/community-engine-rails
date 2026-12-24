@@ -4,6 +4,8 @@ module BetterTogether
   # Senders manage their platform's or community's broadcasts. Recipients read what was sent to them.
   # Platform managers read sent broadcasts as they read community content: public communities only.
   class BroadcastPolicy < PlatformRecordPolicy
+    prepend BetterTogether::HeldContentPolicy
+
     def index?
       user.present?
     end
@@ -48,6 +50,8 @@ module BetterTogether
 
     # What the person sends, was sent, or may read as a platform manager.
     class Scope < PlatformRecordPolicy::Scope
+      prepend BetterTogether::HeldContentScope
+
       def resolve
         return scope.none unless user.present? && agent
 

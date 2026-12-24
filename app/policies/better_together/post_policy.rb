@@ -3,6 +3,8 @@
 module BetterTogether
   # Access control for posts
   class PostPolicy < PlatformRecordPolicy
+    prepend BetterTogether::HeldContentPolicy
+
     include SelfServicePublishablePolicy
     include PlatformEditorialContent
 
@@ -50,6 +52,8 @@ module BetterTogether
 
     # Scope for resolving visible posts
     class Scope < PlatformRecordPolicy::Scope
+      prepend BetterTogether::HeldContentScope
+
       include PlatformEditorialContent
 
       # Managers see the platform's editorial posts (drafts and private included), published

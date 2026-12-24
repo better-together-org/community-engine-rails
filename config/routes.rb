@@ -585,6 +585,11 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                 resources :actions, only: [:create]
                 resources :notes, only: [:create]
                 resources :agreements, only: %i[create update]
+                resource :flagged_content, only: [] do
+                  post :reveal
+                  post :release
+                  post :uphold
+                end
               end
               resources :monitoring_rules, only: %i[index create edit update destroy]
             end

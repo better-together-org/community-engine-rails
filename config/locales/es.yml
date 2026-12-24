@@ -3121,7 +3121,13 @@ es:
       explanation: Palabras, frases y dominios de enlaces que la plataforma vigila
         en lo que escriben sus miembros. Una coincidencia abre un caso de seguridad.
         No se envía nada fuera de esta plataforma. Sin reglas activas no se comprueba
-        nada.
+        nada. Una coincidencia grave además retiene la publicación, respuesta o mensaje
+        hasta que se decida.
+      held: Retenido para revisión. Solo usted puede verlo hasta que decida una persona
+        revisora.
+      held_notice:
+        body: Una persona revisora lo examinará. Hasta entonces solo usted puede verlo.
+        title: Algo que publicó está retenido
       kinds:
         link_domain: Dominio de enlace
         phrase: Frase
@@ -3135,6 +3141,24 @@ es:
         repetition: texto repetido
         term: la palabra «%{value}»
       none: Todavía no hay reglas, así que no se comprueba nada.
+      review:
+        back: Volver al caso
+        dismiss: Descartar la marca
+        gone: El registro ya no existe.
+        hint: Este es solo el texto marcado, no la conversación que lo rodea.
+        is_held: 'Está retenido: solo lo ve quien lo escribió.'
+        is_visible: Se ve con normalidad.
+        logged: Su lectura queda registrada en el caso.
+        notes:
+          released: Liberó el contenido marcado.
+          revealed: Leyó el texto marcado.
+          upheld: Confirmó la marca.
+        release: Liberarlo
+        released: Liberado. El caso se cerró sin medidas.
+        reveal: Mostrar el texto marcado
+        title: Texto marcado
+        upheld: Confirmado. El caso está resuelto.
+        uphold: Confirmar la marca
       save: Guardar regla
       severities:
         high: Alta

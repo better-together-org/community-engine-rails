@@ -8,6 +8,8 @@ module BetterTogether
     discard_on ActiveJob::DeserializationError
 
     def perform(comment)
+      return if comment.held?
+
       html = BetterTogether::ApplicationController.render(partial: 'better_together/comments/thread',
                                                           locals: { comment:, live: true })
       # A plain append would replace a thread already on the page, dropping the answers under it.

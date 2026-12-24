@@ -77,11 +77,21 @@ and `uk`. Every new record is platform scoped, with two-platform specs.
 ## Built in S1
 
 - Nothing is checked on a platform until it has an active rule; adding one also turns on the spam signals.
-- An automated report holds which rule matched, never the words. Reviewers read them from the record (S2 adds
-  the logged reveal).
-- One automated report per record. It is reopened only when the words change and still match.
+- An automated report holds which rule matched, never the words. Reviewers read them from the case page, on
+  request, and each reading is noted on the case.
+- One automated report per record. A closed case reopens only for a new match.
 - Diagrams: [local pass](../../diagrams/source/content_monitoring_local_pass.mmd),
   [models](../../diagrams/source/content_monitoring_models.mmd).
+
+## Built in S2
+
+- Held: posts, replies, messages, events, pages, offers, requests, uploads and broadcasts. Profiles,
+  communities, agreements and content blocks are queued but never hidden.
+- A held record is readable only by its writer, whatever roles the viewer has. It is left out of feeds, the
+  sitemap, federation and seed packets (both export kinds).
+- Releasing does not send the notices that were held back, except for a broadcast, which is then delivered.
+- The writer is told in the application, not by email.
+- Files and images are still reachable by their own address while the record is held, unless a scan holds them.
 
 ## Reuse
 

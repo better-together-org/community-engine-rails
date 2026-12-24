@@ -10,8 +10,8 @@ module BetterTogether
       # next_occurrence_at (not starts_at): override- and recurrence-aware —
       # see Event#refresh_next_occurrence_at! — so a recurring event whose
       # original starts_at is long past still sorts correctly as upcoming.
-      @upcoming_events = @calendar.events.upcoming.order(:next_occurrence_at)
-      @past_events = @calendar.events.past.order(next_occurrence_at: :desc)
+      @upcoming_events = readable_events.upcoming.order(:next_occurrence_at)
+      @past_events = readable_events.past.order(next_occurrence_at: :desc)
       # Grid views (month/week/day) need every occurrence in range, not just
       # upcoming, since navigating to a past month/week/day must still show
       # its events — expanded via CalendarOccurrenceExpander so a recurring
@@ -20,7 +20,7 @@ module BetterTogether
       # bounded regardless of how far into the past/future the grid is
       # navigated.
       @calendar_events = BetterTogether::CalendarOccurrenceExpander.call(
-        events: @calendar.events.includes(:recurrence, cover_image_attachment: :blob),
+        events: readable_events.includes(:recurrence, cover_image_attachment: :blob),
         window_start: calendar_window_start,
         window_end: calendar_window_end
       )
@@ -53,7 +53,8 @@ module BetterTogether
         authorize @calendar
       end
 
-      events = @calendar.events.includes(:creator, :recurrence).order(:starts_at)
+      # A feed is read by calendar applications, so nothing held goes into it.
+      events = BetterTogether::Event.without_held(@calendar.events).includes(:creator, :recurrence).order(:starts_at)
 
       # HTTP caching for improved performance
       # Calendar apps typically poll feeds every 15-60 minutes
@@ -129,6 +130,10 @@ module BetterTogether
     end
 
     private
+
+    def readable_events
+      BetterTogether::Event.without_held(@calendar.events, except_author: helpers.current_person)
+    end
 
     # simple_calendar's month/week/day grids all read the same params[:start_date]
     # on this one page — a ±6 week window around it safely covers a full month

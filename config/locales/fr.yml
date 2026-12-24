@@ -3141,6 +3141,14 @@ fr:
       explanation: Mots, expressions et domaines de liens que la plateforme surveille
         dans ce qu’écrivent ses membres. Une correspondance ouvre un dossier de sécurité.
         Rien n’est envoyé hors de la plateforme. Sans règle active, rien n’est vérifié.
+        Une correspondance grave retient aussi la publication, la réponse ou le message
+        jusqu’à décision.
+      held: Retenu pour examen. Vous seul pouvez le voir jusqu’à la décision d’une
+        personne responsable.
+      held_notice:
+        body: Une personne responsable va l’examiner. D’ici là, vous seul pouvez la
+          voir.
+        title: Une de vos publications est retenue
       kinds:
         link_domain: Domaine de lien
         phrase: Expression
@@ -3154,6 +3162,24 @@ fr:
         repetition: du texte répété
         term: le mot « %{value} »
       none: Il n’y a encore aucune règle, donc rien n’est vérifié.
+      review:
+        back: Retour au dossier
+        dismiss: Écarter le signalement
+        gone: L’élément n’existe plus.
+        hint: Voici uniquement le texte signalé, sans la conversation qui l’entoure.
+        is_held: 'Il est retenu : seule la personne qui l’a écrit le voit.'
+        is_visible: Il est visible comme d’habitude.
+        logged: Sa lecture est consignée au dossier.
+        notes:
+          released: A libéré le contenu signalé.
+          revealed: A lu le texte signalé.
+          upheld: A maintenu le signalement.
+        release: Le libérer
+        released: Libéré. Le dossier est clos sans suite.
+        reveal: Afficher le texte signalé
+        title: Texte signalé
+        upheld: Maintenu. Le dossier est résolu.
+        uphold: Maintenir le signalement
       save: Enregistrer la règle
       severities:
         high: Élevée

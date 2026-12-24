@@ -3082,7 +3082,12 @@ en:
       edit_title: Edit monitoring rule
       explanation: Words, phrases and link domains your platform watches for in what
         members write. A match opens a safety case. Nothing is sent outside this platform.
-        With no active rule, nothing is checked.
+        With no active rule, nothing is checked. A severe match also holds a post,
+        reply or message until a reviewer decides.
+      held: Held for review. Only you can see this until a reviewer decides.
+      held_notice:
+        body: A reviewer will look at it. Until then only you can see it.
+        title: Something you posted is held
       kinds:
         link_domain: Link domain
         phrase: Phrase
@@ -3096,6 +3101,24 @@ en:
         repetition: repeated text
         term: the word “%{value}”
       none: There are no rules yet, so nothing is checked.
+      review:
+        back: Back to the case
+        dismiss: Dismiss the flag
+        gone: The record no longer exists.
+        hint: This is the flagged text only, not the conversation around it.
+        is_held: 'It is held: only its writer can see it.'
+        is_visible: It is visible as usual.
+        logged: Reading it is recorded on the case.
+        notes:
+          released: Released the flagged content.
+          revealed: Read the flagged text.
+          upheld: Upheld the flag.
+        release: Release it
+        released: Released. The case is closed with no action.
+        reveal: Show flagged text
+        title: Flagged text
+        upheld: Upheld. The case is resolved.
+        uphold: Uphold the flag
       save: Save rule
       severities:
         high: High

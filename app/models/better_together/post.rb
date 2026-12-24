@@ -22,6 +22,7 @@ module BetterTogether
     include Publishable
     include Reportable
     include Monitorable
+    include Holdable
 
     monitors :title, :content
     include Searchable

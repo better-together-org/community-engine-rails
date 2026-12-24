@@ -8,6 +8,9 @@ class ApplicationNotifier < Noticed::Event # rubocop:todo Style/Documentation
   # Robots are never notification recipients: they have no inbox, locale or email, so nothing is saved or queued
   # for them. Noticed aliases deliver_later to its own deliver, so both are overridden here.
   def deliver(recipients = nil, **)
+    # Nothing is announced about held content.
+    return self if record.try(:held?)
+
     requested = Array.wrap(recipients || evaluate_recipients)
     recipients = requested.grep_v(BetterTogether::Robot)
     # Only stop when robots were the whole audience; a notifier with no recipients keeps Noticed's behaviour.

@@ -42,6 +42,9 @@ module BetterTogether
     # Who raised it: a person, or the platform's monitoring, which names nobody.
     enum :source, { person: 'person', monitoring: 'monitoring' }, prefix: true
 
+    # Holds what it flagged out of view until a reviewer releases it.
+    scope :holding, -> { where.not(held_at: nil) }
+
     belongs_to :reporter, class_name: 'BetterTogether::Person', optional: true
     belongs_to :reportable, polymorphic: true
     has_one :safety_case, class_name: 'BetterTogether::Safety::Case', dependent: :destroy, inverse_of: :report
