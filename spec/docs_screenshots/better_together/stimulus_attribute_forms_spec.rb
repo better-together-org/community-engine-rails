@@ -31,7 +31,7 @@ RSpec.describe 'Stimulus attribute form screenshots', :docs_screenshot, :js,
       end
       select robot.name, from: find('select[name$="[author_id]"]', match: :first)[:id]
       scroll_to(find('select[name$="[author_id]"]', match: :first), align: :center)
-      expect(page).to have_select(find('select[name$="[author_id]"]', match: :first)[:id], selected: /Helper Robot/)
+      expect(find('select[name$="[author_id]"]', match: :first).value).to eq(robot.id.to_s)
     end
   end
 
