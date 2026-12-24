@@ -10,7 +10,7 @@
       <%= host.name %>
     </a>
   <% else %>
-    <a class="stretched-link visually-hidden" href="<%= policy(host).show? ? polymorphic_path(host) : nil %>">
+    <a class="stretched-link visually-hidden-focusable" href="<%= policy(host).show? ? polymorphic_path(host) : nil %>">
       <%= host.name %>
     </a>
   <% end %>
