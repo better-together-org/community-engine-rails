@@ -34,6 +34,19 @@ RSpec.describe 'Platform seed export' do # rubocop:disable RSpec/DescribeClass
       expect(response.media_type).to eq('application/gzip')
     end
 
+    it 'does not offer an export to a manager who did not prepare it', :aggregate_failures do
+      BetterTogether::Seeds::ExportJob.perform_now(tenant.id, host_manager.id)
+      state = tenant.reload.settings['seed_export'].merge('viewer_id' => SecureRandom.uuid)
+      tenant.update_column(:settings, tenant.settings.merge('seed_export' => state))
+
+      get better_together.seed_download_platform_path(tenant, locale:)
+      expect(response).to have_http_status(:not_found)
+
+      get better_together.platform_path(tenant, locale:)
+      expect(response.body).not_to include('seed-export-download-btn')
+      expect(response.body).to include('seed-export-start-btn')
+    end
+
     it 'has nothing to download before an export exists' do
       get better_together.seed_download_platform_path(tenant, locale:)
 
