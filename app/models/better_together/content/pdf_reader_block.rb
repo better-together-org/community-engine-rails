@@ -32,7 +32,7 @@ module BetterTogether
       def upload
         return nil if upload_id.blank?
 
-        BetterTogether::Upload.find_by(id: upload_id)
+        BetterTogether::Upload.in_current_platform(platform).find_by(id: upload_id)
       end
 
       def display_label
