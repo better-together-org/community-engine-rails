@@ -13,9 +13,12 @@ module BetterTogether
       LIST = File.expand_path('../../e2e/targets.yml', __dir__)
       Account = Struct.new(:email, :password, :name, keyword_init: true)
 
-      def self.current(env = ENV) = new(url: env['E2E_TARGET_URL'].to_s.strip, accounts_file: env['E2E_ACCOUNTS_FILE'].to_s.strip)
+      def self.current(env = ENV)
+        new(url: env['E2E_TARGET_URL'].to_s.strip, accounts_file: env['E2E_ACCOUNTS_FILE'].to_s.strip, env:)
+      end
 
-      def initialize(url:, accounts_file: '', list: LIST)
+      def initialize(url:, accounts_file: '', list: LIST, env: ENV)
+        @env = env
         @url = url.chomp('/')
         @accounts_file = accounts_file
         @list = list
@@ -32,11 +35,27 @@ module BetterTogether
 
       # Each call hands out another member who has not been used in this run; a purchase needs a fresh one.
       def next_buyer
-        @buyers ||= members.map { |data| account(data) }
-        @buyers.shift or raise Refused, 'no unused buyer left in E2E_ACCOUNTS_FILE'
+        pool.shift or raise Refused, 'no unused buyer left in E2E_ACCOUNTS_FILE'
       end
 
+      # Whether a signed-out visitor can read this app's catalog. A private platform sends them to sign in.
+      def public_catalog? = local? || entry.fetch('public_catalog', true)
+
+      # One queue of buyers per accounts file for the whole process, since each example builds its own Target.
+      def self.pools = @pools ||= {}
+
       private
+
+      def pool
+        self.class.pools[@accounts_file] ||= own_share(members).map { |data| account(data) }
+      end
+
+      # Parallel workers each take their own members, so two never buy as the same person.
+      def own_share(list)
+        workers = [@env.fetch('PARALLEL_TEST_GROUPS', '1').to_i, 1].max
+        worker = [@env.fetch('TEST_ENV_NUMBER', '1').to_i, 1].max - 1
+        list.select.with_index { |_member, index| index % workers == worker }
+      end
 
       def validate!
         uri = URI.parse(@url)

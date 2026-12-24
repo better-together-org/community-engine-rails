@@ -33,6 +33,14 @@ RSpec.shared_context 'with a live billing e2e world' do
   let(:other_plan) { target.catalog(:other_plan) }
   let(:extra_name) { target.catalog(:extra) }
 
+  # Saved here, before the sessions are cleared below; otherwise a failure leaves only a blank page.
+  after do |example|
+    next unless example.exception
+
+    base = BetterTogether::CapybaraFailureArtifacts.directory.join("live-#{BetterTogether::CapybaraFailureArtifacts.basename(example)}")
+    %i[screenshot html].each { |kind| BetterTogether::CapybaraFailureArtifacts.save(page, base, kind) }
+  end
+
   around do |example|
     run_server = Capybara.run_server
     app_host = Capybara.app_host

@@ -4,7 +4,7 @@ require 'rails_helper'
 
 # The guard that decides where the browser suite in spec/e2e may go.
 RSpec.describe BetterTogether::E2E::Target do
-  subject(:live) { described_class.new(url: 'https://test.communityengine.app/', accounts_file: path) }
+  subject(:live) { described_class.new(url: 'https://test.communityengine.app/', accounts_file: path, env: {}) }
 
   let(:path) { Rails.root.join("tmp/e2e_accounts_#{SecureRandom.hex(4)}.json").to_s }
   let(:accounts) do
@@ -29,6 +29,20 @@ RSpec.describe BetterTogether::E2E::Target do
   it 'hands out each buyer once', :aggregate_failures do
     expect(live.next_buyer.name).to eq('Buyer One')
     expect { live.next_buyer }.to raise_error(described_class::Refused, /no unused buyer/)
+  end
+
+  it 'does not hand the same buyer to the next example, which has its own target' do
+    live.next_buyer
+    again = described_class.new(url: 'https://test.communityengine.app', accounts_file: path, env: {})
+
+    expect { again.next_buyer }.to raise_error(described_class::Refused, /no unused buyer/)
+  end
+
+  it 'gives each parallel worker its own buyers' do
+    second = described_class.new(url: 'https://test.communityengine.app', accounts_file: path,
+                                 env: { 'PARALLEL_TEST_GROUPS' => '2', 'TEST_ENV_NUMBER' => '2' })
+
+    expect { second.next_buyer }.to raise_error(described_class::Refused, /no unused buyer/)
   end
 
   it 'refuses a host that is not listed' do

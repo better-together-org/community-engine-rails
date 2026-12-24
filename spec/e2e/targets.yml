@@ -3,6 +3,7 @@
 # here: they come from the file named by E2E_ACCOUNTS_FILE.
 test.communityengine.app:
   email_domains: [bettertogethersolutions.com]
+  public_catalog: false
   catalog:
     cash_plan: MVP1 cash plan
     free_plan: MVP1 free plan
