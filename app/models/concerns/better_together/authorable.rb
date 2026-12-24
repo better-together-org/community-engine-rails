@@ -177,8 +177,14 @@ module BetterTogether
     end
 
     def contribution_records_for_form
-      contribution_records = association(:contributions).loaded? ? contributions.to_a : contributions.includes(:author).to_a
+      loaded = association(:contributions).loaded? || contributions_typed?
+      contribution_records = loaded ? contributions.to_a : contributions.includes(:author).to_a
       contribution_records.sort_by { |contribution| [contribution.position || Float::INFINITY, contribution.id.to_s] }
+    end
+
+    # After a failed save the association holds what was typed, which a fresh query would drop.
+    def contributions_typed?
+      association(:contributions).target.any? { |c| c.new_record? || c.changed? || c.marked_for_destruction? }
     end
 
     def add_contributor(actor, role: BetterTogether::Authorship::AUTHOR_ROLE,

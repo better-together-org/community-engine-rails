@@ -4381,6 +4381,7 @@ fr:
           n’est pas public.'
         issue_date: Date du numéro
         issue_number: Numéro de l’édition
+        make_file_public: Rendre ce fichier public pour que le lectorat puisse l’ouvrir
         new_article: Nouvel article
         new_issue: Nouveau numéro
         new_publication: Nouvelle publication

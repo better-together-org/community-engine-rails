@@ -1,0 +1,48 @@
+{
+  "name": "publication_form_private_file",
+  "device": "desktop",
+  "url": "/en/publications/field-notes/volumes/4/issues/2/edit",
+  "title": "Edit Autumn issue | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "manage_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_forms_spec.rb",
+  "callouts": [
+    {
+      "selector": ".publication-make-file-public",
+      "title": "Publications",
+      "bullets": [
+        "Unticked unless the editor chooses it."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 361.59375,
+        "width": 1296.0,
+        "height": 24.0,
+        "right": 1360.5,
+        "bottom": 385.59375,
+        "center_x": 712.5,
+        "center_y": 373.59375
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 361.59375,
+        "width": 1296.0,
+        "height": 24.0,
+        "right": 1360.5,
+        "bottom": 385.59375,
+        "center_x": 712.5,
+        "center_y": 373.59375
+      },
+      "placement": {
+        "side": "below",
+        "x": 522.5,
+        "y": 405.59,
+        "width": 380,
+        "height": 132,
+        "score": 1071.40625
+      }
+    }
+  ]
+}

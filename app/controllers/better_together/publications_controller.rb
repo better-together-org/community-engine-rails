@@ -43,7 +43,7 @@ module BetterTogether
 
     def update
       @publication = manageable_or_not_found(publication_by(params[:id]), :update?) || return
-      return redirect_to_saved(created: false) if @publication.update(publication_params)
+      return redirect_to_saved(created: false) if @publication.update(keep_published_time(publication_params, @publication))
 
       render :edit, status: :unprocessable_entity
     end

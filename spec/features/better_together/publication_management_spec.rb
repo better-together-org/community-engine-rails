@@ -78,6 +78,18 @@ RSpec.describe 'Managing publications', :accessibility, :as_platform_manager, :j
     expect_accessible
   end
 
+  it 'offers to make a private file public, accessibly (AC-P13)' do
+    issue = create(:better_together_publication_issue, volume:, number: 2,
+                                                       upload: pdf_upload(host, 'private'))
+    person = BetterTogether::User.find_by!(email: 'manager@example.test').person
+    BetterTogether::Upload.where(id: issue.upload_id).update_all(creator_id: person.id)
+
+    visit better_together.edit_publication_issue_path('field-notes', 4, 2, locale:)
+
+    expect(page).to have_unchecked_field(label(:make_file_public))
+    expect_accessible
+  end
+
   it 'passes axe on the publication and volume forms (AC-P13)' do
     [better_together.new_publication_path(locale:), better_together.edit_publication_path('field-notes', locale:),
      better_together.new_publication_volume_path('field-notes', locale:),

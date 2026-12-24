@@ -35,7 +35,7 @@ module BetterTogether
 
     def update
       @issue = manageable_or_not_found(find_issue, :update?) || return
-      @issue.assign_attributes(issue_params)
+      @issue.assign_attributes(keep_published_time(issue_params, @issue))
       return redirect_to_saved(created: false) if save_issue
 
       render :edit, status: :unprocessable_entity
@@ -86,14 +86,23 @@ module BetterTogether
     end
 
     def redirect_to_saved(created:)
+      publish_file_if_asked
       flash[:warning] = t('better_together.publications.form.file_not_public') if file_hidden_from_readers?
       redirect_to publication_issue_path(@publication.identifier, @volume.number, @issue.number,
                                          locale: I18n.locale),
                   notice: saved_notice(@issue, created:), status: :see_other
     end
 
+    # Only on request, and only by someone who may change the file.
+    def publish_file_if_asked
+      return unless params.dig(:publication_issue, :make_file_public) == '1' && file_hidden_from_readers?
+
+      upload = @issue.upload
+      upload.update(privacy: 'public') if policy(upload).update?
+    end
+
     def file_hidden_from_readers?
-      @issue.privacy == 'public' && @issue.upload && @issue.upload.privacy != 'public'
+      @issue.privacy != 'private' && @issue.upload && @issue.upload.privacy != 'public'
     end
   end
 end

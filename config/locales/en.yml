@@ -4269,6 +4269,7 @@ en:
         file_not_public: 'Readers cannot open the file yet: it is not public.'
         issue_date: Issue date
         issue_number: Issue number
+        make_file_public: Make this file public, so readers can open it
         new_article: New article
         new_issue: New issue
         new_publication: New publication

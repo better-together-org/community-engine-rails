@@ -123,6 +123,53 @@ RSpec.describe 'Publication management' do
     expect(links).not_to include(a_string_ending_with('/issues/new'))
   end
 
+  it 'keeps contributor rows when the save fails (AC-P5)' do
+    sign_in_editor
+
+    post issues_path, params: new_issue_params(number: 2)
+
+    rows = Nokogiri::HTML(response.body).css('.publication-article-row .contribution-entry')
+    expect(rows.css("option[selected][value='#{writer.id}']")).not_to be_empty
+    expect(rows.css("input[value='2-4']")).to be_one
+  end
+
+  it 'shows the form again when a cover image was chosen and something is wrong' do
+    sign_in_editor
+    image = Rack::Test::UploadedFile.new(StringIO.new("\x89PNG\r\n\x1a\n".b), 'image/png', original_filename: 'c.png')
+
+    post issues_path, params: new_issue_params(number: 2, cover_image: image)
+
+    expect(response).to have_http_status(:unprocessable_content)
+  end
+
+  it 'makes a file public only when asked to' do
+    sign_in_editor
+    post issues_path, params: new_issue_params(privacy: 'private')
+    created = volume.issues.find_by!(number: 7)
+    edit = better_together.publication_issue_path('field-notes', 4, 7, locale:)
+
+    patch edit, params: { publication_issue: { privacy: 'public' } }
+    expect(created.upload.reload.privacy).to eq('private')
+    expect(flash[:warning]).to be_present
+
+    patch edit, params: { publication_issue: { privacy: 'public', make_file_public: '1' } }
+    expect(created.upload.reload.privacy).to eq('public')
+  end
+
+  it 'leaves the publishing time alone when the date field is sent back unchanged' do
+    sign_in_editor
+    issue = records[:issue]
+    issue.update_columns(published_at: Time.zone.parse('2025-03-04 10:15:42'))
+    get better_together.edit_publication_issue_path('field-notes', 4, 2, locale:)
+    shown = Nokogiri::HTML(response.body).at_css('#publication_issue_published_at')['value']
+
+    patch better_together.publication_issue_path('field-notes', 4, 2, locale:),
+          params: { publication_issue: { published_at: shown, page_count: 12 } }
+
+    expect(issue.reload.page_count).to eq(12)
+    expect(issue.published_at.sec).to eq(42)
+  end
+
   it 'edits and removes contents rows' do
     sign_in_editor
 

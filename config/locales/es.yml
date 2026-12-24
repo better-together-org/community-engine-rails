@@ -4344,6 +4344,7 @@ es:
         file_not_public: 'Los lectores aún no pueden abrir el archivo: no es público.'
         issue_date: Fecha del número
         issue_number: Número de la edición
+        make_file_public: Hacer público este archivo para que se pueda abrir
         new_article: Nuevo artículo
         new_issue: Nuevo número
         new_publication: Nueva publicación

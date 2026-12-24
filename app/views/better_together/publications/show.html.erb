@@ -15,11 +15,11 @@
     <div class="d-flex flex-wrap gap-2 mb-3 publication-actions">
       <%= link_to t('better_together.publications.form.edit_publication'),
                   better_together.edit_publication_path(@publication.identifier, locale: I18n.locale),
-                  class: 'btn btn-outline-primary' %>
+                  class: 'btn btn-outline-primary', id: 'edit-publication-btn' %>
       <% if policy(BetterTogether::PublicationVolume.new(publication: @publication)).create? %>
         <%= link_to t('better_together.publications.form.new_volume'),
                     better_together.new_publication_volume_path(@publication.identifier, locale: I18n.locale),
-                    class: 'btn btn-outline-primary' %>
+                    class: 'btn btn-outline-primary', id: 'new-publication-volume-btn' %>
       <% end %>
     </div>
   <% end %>

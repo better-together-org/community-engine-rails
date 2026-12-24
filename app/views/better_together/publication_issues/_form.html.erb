@@ -44,6 +44,13 @@
     <%= form.label :privacy, BetterTogether::PublicationIssue.human_attribute_name(:privacy), class: 'form-label' %>
     <%= privacy_field(form:, klass: issue.class) %>
   </div>
+    <% if issue.upload && issue.upload.privacy != 'public' && policy(issue.upload).update? %>
+      <div class="form-check mb-3 publication-make-file-public">
+        <%= check_box_tag 'publication_issue[make_file_public]', '1', false, class: 'form-check-input' %>
+        <%= label_tag 'publication_issue_make_file_public', t('better_together.publications.form.make_file_public'),
+                      class: 'form-check-label' %>
+      </div>
+    <% end %>
   <div class="mb-3">
     <%= form.label :published_at, t('better_together.publications.form.published_at'), class: 'form-label' %>
     <%= form.datetime_field :published_at, include_seconds: false, class: 'form-control' %>

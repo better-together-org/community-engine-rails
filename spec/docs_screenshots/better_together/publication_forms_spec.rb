@@ -25,6 +25,9 @@ RSpec.describe 'Documentation screenshots for publication forms', # rubocop:disa
     person = BetterTogether::User.find_by!(email: 'manager@example.test').person
     grant_content_publishing_agreement(person)
     publication = BetterTogether::Publication.find_by!(identifier: 'field-notes')
+    # The private-file offer is shown to whoever added the file.
+    upload = BetterTogether::PublicationIssue.find_by!(number: 2).upload
+    BetterTogether::Upload.where(id: upload.id).update_all(creator_id: person.id, privacy: 'private')
     return if person.person_community_memberships.exists?(joinable: publication.community)
 
     make_content_manager(person, publication)
@@ -85,6 +88,14 @@ RSpec.describe 'Documentation screenshots for publication forms', # rubocop:disa
       first('.publication-form-actions input[type=submit]').click
       expect(page).to have_css('#form_errors', wait: 30)
       scroll_to_css('#form_errors')
+    end
+  end
+
+  it 'captures the offer to make a file public' do # rubocop:disable RSpec/NoExpectationExample
+    capture_form('publication_form_private_file',
+                 better_together.edit_publication_issue_path('field-notes', 4, 2, locale:),
+                 '.publication-make-file-public', 'Unticked unless the editor chooses it.') do
+      scroll_to_css('.publication-issue-file')
     end
   end
 

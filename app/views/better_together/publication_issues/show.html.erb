@@ -25,7 +25,7 @@
       <%= link_to t('better_together.publications.form.edit_issue'),
                   better_together.edit_publication_issue_path(@publication.identifier, @volume.number, @issue.number,
                                                               locale: I18n.locale),
-                  class: 'btn btn-outline-primary' %>
+                  class: 'btn btn-outline-primary', id: 'edit-publication-issue-btn' %>
     </div>
   <% end %>
 

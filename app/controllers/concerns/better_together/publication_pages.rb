@@ -47,6 +47,13 @@ module BetterTogether
       end
     end
 
+    # The date field drops seconds, so an untouched time must not count as a change.
+    def keep_published_time(attributes, record)
+      stored = record.published_at
+      attributes.delete(:published_at) if stored && attributes[:published_at] == stored.in_time_zone.strftime('%Y-%m-%dT%H:%M')
+      attributes
+    end
+
     def saved_notice(record, created:)
       t(created ? 'flash.generic.created' : 'flash.generic.updated', resource: record.class.model_name.human)
     end

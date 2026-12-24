@@ -1,6 +1,6 @@
 <%# locals: (form:, article:) %>
 <% row = form.object_name.to_s.gsub(/[^a-zA-Z0-9]+/, '_').gsub(/_+\z/, '') %>
-<fieldset class="card mb-3 nested-fields publication-article-row" data-new-record="<%= article.new_record? %>">
+<fieldset class="card mb-3 nested-fields publication-article-row<%= ' d-none' if article.marked_for_destruction? %>" data-new-record="<%= article.new_record? %>">
   <div class="card-body">
     <%= form.hidden_field :_destroy %>
     <legend class="h6"><%= article.title.presence || t('better_together.publications.form.new_article') %></legend>
