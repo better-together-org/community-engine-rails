@@ -12,19 +12,34 @@ module BetterTogether
         before_action :refuse_agent_marks, only: :create
 
         rescue_from Pundit::NotAuthorizedError, ActiveRecord::RecordNotFound do
-          render json: { errors: [{ status: '404', title: 'Record not found' }] }, status: :not_found
+          render_not_found
         end
 
         def create
+          return render_not_found unless marking_allowed?
+
           post = BetterTogether::Post.find(params.dig(:data, :attributes, :post_id))
-          mark = BetterTogether::PostReadState.new(person: current_user.person, post:, platform: post.platform)
-          authorize mark, :create?
-          @policy_used = true
-          BetterTogether::PostReadState.read!(current_user.person, post)
+          record_mark(post)
           render_mark(BetterTogether::PostReadState.find_by!(person: current_user.person, post:))
         end
 
         private
+
+        def record_mark(post)
+          mark = BetterTogether::PostReadState.new(person: current_user.person, post:, platform: post.platform)
+          authorize mark, :create?
+          @policy_used = true
+          BetterTogether::PostReadState.read!(current_user.person, post)
+        end
+
+        # Needs a person, with the forum views switched on for them.
+        def marking_allowed?
+          current_user&.person.present? && BetterTogether::FeatureGate.enabled?('forum_views', actor: current_user)
+        end
+
+        def render_not_found
+          render json: { errors: [{ status: '404', title: 'Record not found' }] }, status: :not_found
+        end
 
         def refuse_agent_marks
           render_agent_forbidden if agent_credential?

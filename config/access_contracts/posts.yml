@@ -27,6 +27,7 @@ controllers:
   - better_together/api/v1/posts
   - better_together/api/v1/comments
   - better_together/api/v1/post_read_states
+  - better_together/post_read_states
 controller_allowlist: {}
 
 decisions:
@@ -163,7 +164,7 @@ resources:
     title: Read mark
     states: [public, community, private]
     permissions: []
-    controllers: [better_together/api/v1/post_read_states]
+    controllers: [better_together/post_read_states, better_together/api/v1/post_read_states]
     rules:
       - {id: own_mark, question: "Is it the actor's own read mark?", on_yes: allow}
       - {id: default_deny, question: "Nothing above matched", on_yes: deny}

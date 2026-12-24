@@ -55,6 +55,11 @@ RSpec.describe 'New and unread discussions', :accessibility, :js, :no_auth, retr
   def open_discussion
     visit better_together.post_path(post_record, locale:)
     expect(page).to have_css('.comments-section')
+    wait_until_read
+  end
+
+  def wait_until_read
+    expect(page).to have_css('#read-mark[data-read-marked]', visible: :all)
   end
 
   def expect_no_axe_violations
@@ -72,7 +77,10 @@ RSpec.describe 'New and unread discussions', :accessibility, :js, :no_auth, retr
     within(row) { expect(page).to have_css('.topic-new') }
     expect_no_axe_violations
 
-    open_discussion
+    # Opened from its title, which Turbo preloads on hover.
+    find("#{row} .topic-title").hover
+    find("#{row} .topic-title").click
+    wait_until_read
     expect(page).to have_no_css('.comment-unread')
     first = reply('Arrived later')
     reply('And another')
@@ -90,6 +98,14 @@ RSpec.describe 'New and unread discussions', :accessibility, :js, :no_auth, retr
     expect(page).to have_css("#first-unread-link[href='##{first.anchor_id}']")
     expect(page.current_url).to end_with("##{first.anchor_id}")
     expect_no_axe_violations
+    wait_until_read
+
+    within("##{first.anchor_id}") do
+      find('.bt-content-actions__trigger').click
+      click_link I18n.t('better_together.comments.answer')
+    end
+    expect(page).to have_css('#comment-answering')
+    expect(page).to have_css('.comment-unread', count: 2)
 
     open_topics
     within(row) { expect(page).to have_no_css('.topic-unread') }
@@ -107,11 +123,13 @@ RSpec.describe 'New and unread discussions', :accessibility, :js, :no_auth, retr
     expect(BetterTogether::PostReadStatePolicy.new(author, BetterTogether::PostReadState.sole).show?).to be(false)
   end
 
-  it 'AC-F18 records nothing while the topics view is off' do
+  it 'AC-F18 records nothing while the topics view is off', :aggregate_failures do
     switch_forum_views('off')
     sign_in(reader)
-    open_discussion
+    visit better_together.post_path(post_record, locale:)
 
+    expect(page).to have_css('.comments-section')
+    expect(page).to have_no_css('#read-mark', visible: :all)
     expect(BetterTogether::PostReadState.where(post: post_record)).to be_empty
   end
 end

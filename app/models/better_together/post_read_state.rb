@@ -11,14 +11,14 @@ module BetterTogether
 
     before_validation -> { self.last_read_at ||= Time.current }
 
-    # Marks the post read now and returns when it was read before, or nil the first time.
+    # Marks the post read now. One statement, so two tabs reading at once cannot collide.
     def self.read!(person, post)
-      state = find_or_initialize_by(person:, post:, platform: post.platform)
-      earlier = state.last_read_at
-      state.update!(last_read_at: Time.current)
-      earlier
-    rescue ActiveRecord::RecordNotUnique
-      retry
+      mark = { person_id: person.id, post_id: post.id, platform_id: post.platform_id, last_read_at: Time.current }
+      upsert(mark, unique_by: %i[person_id post_id platform_id]) # rubocop:disable Rails/SkipsModelValidations
+    end
+
+    def self.last_read_at(person, post)
+      where(person:, post:, platform_id: post.platform_id).pick(:last_read_at)
     end
   end
 end

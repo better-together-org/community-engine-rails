@@ -26,7 +26,7 @@ RSpec.describe 'Unread markers DOM contract', :skip_host_setup, type: :request d
   after { switch_forum_views('off') }
 
   it 'marks unread replies and links the first', :aggregate_failures do
-    get better_together.post_path(post_record, locale:)
+    post better_together.read_post_path(post_record.id, locale:)
     fresh = create(:comment, commentable: post_record, platform:, content: 'Fresh')
 
     post better_together.view_preferences_path(locale:),
@@ -39,9 +39,10 @@ RSpec.describe 'Unread markers DOM contract', :skip_host_setup, type: :request d
     expect(page_html.at_css('#first-unread-link')['href']).to eq("##{fresh.anchor_id}")
   end
 
-  it 'does not count a preloaded page as read' do
-    get better_together.post_path(post_record, locale:), headers: { 'X-Sec-Purpose' => 'prefetch' }
+  it 'records nothing by serving the page, which may only be a preload', :aggregate_failures do
+    get better_together.post_path(post_record, locale:)
 
+    expect(page_html.at_css('#read-mark')['data-better_together--read-mark-url-value']).to end_with('/read')
     expect(BetterTogether::PostReadState.where(post: post_record)).to be_empty
   end
 end

@@ -27,7 +27,7 @@ module BetterTogether
     end
 
     def show
-      mark_discussion_read
+      prepare_unread_marks
       super
     end
 
@@ -100,13 +100,31 @@ module BetterTogether
       current_user.present? && BetterTogether::FeatureGate.enabled?('forum_views', actor: current_user)
     end
 
-    # Remembers when the person opened this discussion, and which replies arrived since the time before. Hovering a
-    # link preloads the page, which is not reading it.
-    def mark_discussion_read
-      return unless forum_views? && @post.published_at&.past? && !prefetch?
+    # Shows what arrived since the last visit. The page itself reports the new visit once it is on screen, because
+    # a preload on hover is not reading it.
+    def prepare_unread_marks
+      return unless forum_views? && @post.published_at&.past?
 
-      earlier = BetterTogether::PostReadState.read!(current_user.person, @post)
-      @unread_reply_ids = unread_since(earlier)
+      @read_mark_url = read_post_path(@post.id)
+      @unread_reply_ids = unread_since(read_before)
+    end
+
+    # Choosing Reply reloads the page, so that visit keeps the time the reader arrived with.
+    def read_before
+      return arrived_after if replying_here?
+
+      at = BetterTogether::PostReadState.last_read_at(current_user.person, @post)
+      session[:read_before] = { 'post' => @post.id, 'at' => at&.iso8601(6) }
+      at
+    end
+
+    def replying_here?
+      params[:reply_to].present? && session[:read_before].to_h['post'] == @post.id
+    end
+
+    def arrived_after
+      kept = session[:read_before]['at']
+      kept && Time.zone.parse(kept)
     end
 
     def unread_since(earlier)
@@ -115,10 +133,6 @@ module BetterTogether
       BetterTogether::TopicListing.new(user: current_user)
                                   .replies_since({ @post.id => earlier }, excluding: current_user.person)
                                   .fetch(@post.id, [])
-    end
-
-    def prefetch?
-      [request.headers['Sec-Purpose'], request.headers['X-Sec-Purpose']].join.include?('prefetch')
     end
 
     def list_as_topics

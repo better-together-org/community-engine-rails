@@ -6,9 +6,12 @@ RSpec.describe BetterTogether::PostReadState do
   let(:post_record) { create(:better_together_post, published_at: 1.day.ago) }
   let(:person) { create(:better_together_person) }
 
-  it 'keeps one mark per person and post, and says when it was read before', :aggregate_failures do
-    expect(described_class.read!(person, post_record)).to be_nil
-    expect(described_class.read!(person, post_record)).to be_present
+  it 'keeps one mark per person and post, moved forward by each visit', :aggregate_failures do
+    described_class.read!(person, post_record)
+    first = described_class.last_read_at(person, post_record)
+    described_class.read!(person, post_record)
+
+    expect(described_class.last_read_at(person, post_record)).to be > first
     expect(described_class.where(person:, post: post_record).count).to eq(1)
   end
 
