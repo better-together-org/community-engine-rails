@@ -50,8 +50,8 @@ RSpec.describe 'Publication seed types' do # rubocop:disable RSpec/DescribeClass
   it 'plants the whole chain with its file and credits, and a rerun adds nothing', :aggregate_failures do
     path = export.path
 
-    2.times { expect(plant(path)[:errors]).to be_blank }
-
+    expect(plant(path)[:errors]).to be_blank
+    expect(plant(path)).to include(created: 0, skipped_edited: 0, errors: [])
     copy = planted(BetterTogether::PublicationArticle).sole
     expect([copy.identifier, copy.start_page, copy.position]).to eq(['spring-finds', 7, 1])
     expect([copy.issue.number, copy.issue.page_count, copy.issue.volume.number, copy.issue.volume.year])

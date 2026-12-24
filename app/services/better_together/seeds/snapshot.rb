@@ -24,15 +24,21 @@ module BetterTogether
       end
 
       # What the entry will write, in the same normalised form as `read`.
-      def proposed(scratch, definition, entry)
+      # `locate` finds the record behind a ref whose target is numbered within its own parent.
+      def proposed(scratch, definition, entry, locate: nil)
         RecordWriter.assign_fields(scratch, definition, entry)
         values = read(scratch, definition, keys_for(entry).grep_v(/\Aref:/))
-        entry.refs.each { |slot, ref| values["ref:#{slot}"] = ref.is_a?(Array) ? ref.map { |item| proposed_ref(item) } : proposed_ref(ref) }
+        entry.refs.each do |slot, ref|
+          values["ref:#{slot}"] = ref.is_a?(Array) ? ref.map { |item| proposed_ref(item, locate) } : proposed_ref(ref, locate)
+        end
         values
       end
 
-      def proposed_ref(ref)
-        "#{ref['type']}:#{Registry.fetch(ref['type']).stored_key(ref['key'])}"
+      def proposed_ref(ref, locate = nil)
+        definition = Registry.fetch(ref['type'])
+        return "#{ref['type']}:#{locate&.call(ref)&.id}" if definition.keyed_within_parent?
+
+        "#{ref['type']}:#{definition.stored_key(ref['key'])}"
       end
 
       # True when `current` holds everything `proposed` says. A hash-valued store (css_settings) is filled in
@@ -74,8 +80,10 @@ module BetterTogether
 
       def key_of(ref, target)
         type = ref.types.find { |t| target.is_a?(Registry.fetch(t).model) }
-        column = type && Registry.fetch(type).natural_key_columns.first
-        type ? "#{type}:#{target.public_send(column)}" : "#{target.class.name}:#{target.id}"
+        return "#{target.class.name}:#{target.id}" unless type
+
+        definition = Registry.fetch(type)
+        "#{type}:#{definition.keyed_within_parent? ? target.id : target.public_send(definition.natural_key_columns.first)}"
       end
 
       def normalise(value)
