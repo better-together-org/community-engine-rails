@@ -391,12 +391,12 @@ classDiagram
     class BetterTogether__PublicationIssuesController["PublicationIssuesController"] {
       <<Controller>>
       models: PublicationIssue
-      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +5
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +6
     }
     class BetterTogether__PublicationVolumesController["PublicationVolumesController"] {
       <<Controller>>
       models: PublicationVolume
-      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +5
     }
     class BetterTogether__PublicationsController["PublicationsController"] {
       <<Controller>>
@@ -708,7 +708,7 @@ classDiagram
       <<Model>>
       table: better_together_publication_issues
       translates: overview, title
-      concerns: Attachments::Images, Authorable, BetterTogetherId, PlatformScoped +10
+      concerns: Attachments::Images, Authorable, BetterTogetherId, Metrics::Shareable +11
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
     }
     class BetterTogether__PublicationVolume["PublicationVolume"] {

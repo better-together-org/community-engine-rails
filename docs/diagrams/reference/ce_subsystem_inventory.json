@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T17:52:35Z",
+  "generated_at": "2026-12-24T20:44:27Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -34408,6 +34408,7 @@
             "BetterTogether::Attachments::Images",
             "BetterTogether::Authorable",
             "BetterTogether::BetterTogetherId",
+            "BetterTogether::Metrics::Shareable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -37658,6 +37659,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PublicationIssueFile",
+            "BetterTogether::PublicationNeighbours",
             "BetterTogether::PublicationPages",
             "BetterTogether::ThirdPartyTracking"
           ]
@@ -37677,6 +37679,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::PublicationNeighbours",
             "BetterTogether::PublicationPages",
             "BetterTogether::ThirdPartyTracking"
           ]
@@ -38854,6 +38857,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Metrics::Shareable",
+          "label": "Metrics::Shareable",
+          "capability": "Shareable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationIssue"
+          ]
+        },
+        {
           "name": "BetterTogether::Metrics::Viewable",
           "label": "Metrics::Viewable",
           "capability": "Viewable",
@@ -39170,6 +39182,16 @@
           "capability": "Publicationissuefile",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
+            "PublicationIssuesController"
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationNeighbours",
+          "label": "PublicationNeighbours",
+          "capability": "Publicationneighbours",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationVolumesController",
             "PublicationIssuesController"
           ]
         },

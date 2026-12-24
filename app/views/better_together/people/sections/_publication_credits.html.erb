@@ -1,6 +1,13 @@
-<%# locals: (issues:, credits:) %>
+<%# locals: (issues:, credits:, totals:) %>
 <div class="mb-4 profile-publication-credits">
   <h3 class="h5"><%= BetterTogether::Publication.model_name.human(count: 2) %></h3>
+  <% if totals.any? %>
+    <p class="mb-1 profile-credit-totals">
+      <%= totals.sort_by { |_role, count| -count }.map do |role, count|
+            t('better_together.publications.role_total', role: publication_role_name(role), count:)
+          end.join(" \u00b7 ") %>
+    </p>
+  <% end %>
   <p class="text-body-secondary small mb-3">
     <%= t('better_together.people.show.memberships.showing_count', shown: issues.size, total: issues.total_count) %>
   </p>
@@ -12,7 +19,8 @@
           <%= [issue.publication.title, volume_label(issue.volume), issue_label(issue)].join(' · ') %>
         </p>
         <% if (roles = credits.issue_roles(issue)).any? && contributor_display_visible_for?(issue) %>
-          <p class="mb-1 profile-issue-roles"><%= roles.map { |role| issue.contribution_role_label(role) }.to_sentence %></p>
+          <p class="mb-1 profile-issue-roles"><%= t('better_together.publications.issue_roles',
+                                                  roles: roles.map { |role| publication_role_name(role) }.to_sentence) %></p>
         <% end %>
         <% if (articles = credits.articles(issue)).any? %>
           <ul class="mb-0 profile-article-credits">
@@ -20,7 +28,7 @@
               <li>
                 <%= link_to article.title, issue_page_path(issue, start_page: article.start_page) %>
                 <% if roles.any? && contributor_display_visible_for?(article) %>
-                  <span class="text-body-secondary">(<%= roles.map { |role| article.contribution_role_label(role) }.to_sentence %>)</span>
+                  <span class="text-body-secondary">(<%= roles.map { |role| publication_role_name(role) }.to_sentence %>)</span>
                 <% end %>
               </li>
             <% end %>

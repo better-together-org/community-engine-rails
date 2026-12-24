@@ -15,9 +15,11 @@ module BetterTogether
     def show
       @publication = visible_or_not_found(publication_by(params[:id])) || return
       @volumes = policy_scope(BetterTogether::PublicationVolume)
-                 .where(publication_id: @publication.id).reorder(number: :desc).to_a
+                 .where(publication_id: @publication.id).reorder(number: :desc)
+                 .includes(cover_image_attachment: :blob).to_a
       @issues = policy_scope(BetterTogether::PublicationIssue)
                 .where(publication_volume_id: @volumes.map(&:id)).reorder(number: :asc)
+                .includes(cover_image_attachment: :blob)
                 .group_by(&:publication_volume_id)
     end
 

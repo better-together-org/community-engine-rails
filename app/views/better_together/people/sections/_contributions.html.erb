@@ -24,7 +24,7 @@
   <% end %>
 
   <% if @contributed_issues.any? %>
-    <%= render 'better_together/people/sections/publication_credits', issues: @contributed_issues, credits: @issue_credits %>
+    <%= render 'better_together/people/sections/publication_credits', issues: @contributed_issues, credits: @issue_credits, totals: @credit_totals %>
   <% end %>
 
   <% if @contributed_posts.any? %>

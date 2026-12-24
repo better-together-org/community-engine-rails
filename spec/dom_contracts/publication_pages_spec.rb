@@ -18,7 +18,7 @@ RSpec.describe 'Publication pages DOM contract', type: :request do
 
     expect(rendered(better_together.publications_path(locale:)).css("#publications ##{dom_id(publication)}")).to be_one
     page = rendered(better_together.publication_path('field-notes', locale:))
-    expect(page.css("##{dom_id(volume)} ##{dom_id(issue)}")).to be_one
+    expect(page.css("#publication-volumes ##{dom_id(volume)}")).to be_one
     expect(rendered(better_together.publication_volume_path('field-notes', 4, locale:)).css("##{dom_id(issue)}")).to be_one
   end
 
@@ -27,6 +27,7 @@ RSpec.describe 'Publication pages DOM contract', type: :request do
     page = rendered(better_together.publication_issue_path('field-notes', 4, 2, locale:))
 
     expect(page.css('nav .breadcrumb-item').size).to eq(4)
+    expect(page.css('nav.publication-neighbours a.publication-all')).to be_one
     expect(page.css("##{dom_id(issue)} .pdf-reader-block a.pdf-reader-block__open[aria-controls='#{dom_id(issue, :reader)}']"))
       .to be_one
     expect(page.css("##{dom_id(issue, :credits)} dt")).to be_one

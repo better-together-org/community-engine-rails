@@ -11,6 +11,7 @@ module BetterTogether
     include PublicationPlatformConsistency
     include SitemapRefreshable
     include Reportable
+    include Metrics::Shareable
     include Searchable
 
     belongs_to :volume, class_name: 'BetterTogether::PublicationVolume', foreign_key: :publication_volume_id,

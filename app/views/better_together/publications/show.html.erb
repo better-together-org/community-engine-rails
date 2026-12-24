@@ -27,18 +27,14 @@
   <% if @issues.empty? %>
     <p class="text-body-secondary"><%= t('better_together.publications.no_issues') %></p>
   <% end %>
-  <% @volumes.each do |volume| %>
-    <section class="mb-4" id="<%= dom_id(volume) %>" aria-labelledby="<%= dom_id(volume, :heading) %>">
-      <h2 class="h4" id="<%= dom_id(volume, :heading) %>">
-        <%= link_to volume_label(volume), volume_page_path(volume) %>
-      </h2>
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
-        <% @issues.fetch(volume.id, []).each do |issue| %>
-          <div class="col">
-            <%= render 'better_together/publication_issues/publication_issue', publication_issue: issue %>
-          </div>
-        <% end %>
-      </div>
-    </section>
+  <% if @volumes.any? %>
+    <ul class="row row-cols-1 row-cols-md-2 list-unstyled g-3 mb-4" id="publication-volumes">
+      <% @volumes.each do |volume| %>
+        <li class="col">
+          <%= render 'better_together/publication_volumes/volume_card',
+                     volume:, issues: @issues.fetch(volume.id, []) %>
+        </li>
+      <% end %>
+    </ul>
   <% end %>
 </div>

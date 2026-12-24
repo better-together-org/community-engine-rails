@@ -5,10 +5,13 @@ module BetterTogether
   class PublicationIssuesController < ApplicationController
     include PublicationPages
     include PublicationIssueFile
+    include PublicationNeighbours
 
     def show
       @issue = visible_or_not_found(find_issue) || return
       @articles = listed_articles
+      @previous_issue, @next_issue = neighbouring_issues(@issue)
+      @shareable = BetterTogether::PublicationIssuePolicy.new(nil, @issue).show?
     end
 
     def new
