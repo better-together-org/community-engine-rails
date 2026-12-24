@@ -88,6 +88,8 @@ erDiagram
   EXT_PLATFORM o|--o{ PUBLICATION_ISSUES : "platform / platform_id"
   PUBLICATION_VOLUMES ||--o{ PUBLICATION_ISSUES : "volume / publication_volume_id"
   EXT_UPLOAD o|--o{ PUBLICATION_ISSUES : "upload / upload_id"
+  EXT_PLATFORM o|--o{ PUBLICATION_ISSUE_PAGES : "platform / platform_id"
+  PUBLICATION_ISSUES ||--o{ PUBLICATION_ISSUE_PAGES : "issue / publication_issue_id"
   EXT_PLATFORM o|--o{ PUBLICATION_VOLUMES : "platform / platform_id"
   PUBLICATIONS ||--o{ PUBLICATION_VOLUMES : "publication / publication_id"
   EXT_PLATFORM o|--o{ QUOTAS : "platform / platform_id"
@@ -491,6 +493,12 @@ erDiagram
     page_count integer
     published_at datetime
     issue_date date
+  }
+
+  PUBLICATION_ISSUE_PAGES {
+    platform_id uuid
+    publication_issue_id uuid
+    number integer
   }
 
   PUBLICATION_VOLUMES {

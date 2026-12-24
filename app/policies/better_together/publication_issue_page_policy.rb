@@ -1,0 +1,30 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  # A page picture follows its issue. It shows the file's content, so a restricted file hides it too.
+  class PublicationIssuePagePolicy < PlatformRecordPolicy
+    include PublicationAccess
+
+    # Pages of the issues the actor may read.
+    class Scope < PlatformRecordPolicy::Scope
+      def resolve
+        issues = PublicationIssuePolicy::Scope.new(robot || user, BetterTogether::PublicationIssue.all).resolve
+        platform_scoped.where(publication_issue_id: issues.select(:id))
+      end
+    end
+
+    def show? = super && file_readable?
+    alias download? show?
+
+    private
+
+    def publication = record.is_a?(Class) ? nil : record.publication
+    def visibility_source = record.issue
+    def parent_readable? = PublicationPolicy.new(robot || user, publication).show?
+
+    def file_readable?
+      file = record.is_a?(Class) ? nil : record.issue&.upload
+      file.nil? || UploadPolicy.new(robot || user, file).download?
+    end
+  end
+end

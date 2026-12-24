@@ -40,6 +40,25 @@
     </div>
   </fieldset>
 
+  <fieldset class="mb-3 publication-page-images">
+    <legend class="h5"><%= t('better_together.publications.form.page_images') %></legend>
+    <p class="form-text" id="publication-page-images-help">
+      <%= t('better_together.publications.form.page_images_help') %>
+      <%= t('better_together.publications.form.page_images_count', count: issue.pages.size) %>
+    </p>
+    <%= file_field_tag 'publication_issue[page_images][]', id: 'publication_issue_page_images', multiple: true,
+                                                          accept: 'image/*', class: 'form-control',
+                                                          aria: { label: t('better_together.publications.form.page_images'),
+                                                                  describedby: 'publication-page-images-help' } %>
+    <% if issue.persisted? && issue.pages.any? %>
+      <div class="form-check mt-2">
+        <%= check_box_tag 'publication_issue[remove_page_images]', '1', false, class: 'form-check-input' %>
+        <%= label_tag 'publication_issue_remove_page_images', t('better_together.publications.form.remove_page_images'),
+                      class: 'form-check-label' %>
+      </div>
+    <% end %>
+  </fieldset>
+
   <div class="mb-3">
     <%= form.label :privacy, BetterTogether::PublicationIssue.human_attribute_name(:privacy), class: 'form-label' %>
     <%= privacy_field(form:, klass: issue.class) %>

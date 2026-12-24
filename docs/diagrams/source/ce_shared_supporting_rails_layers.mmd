@@ -391,7 +391,7 @@ classDiagram
     class BetterTogether__PublicationIssuesController["PublicationIssuesController"] {
       <<Controller>>
       models: PublicationIssue
-      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +6
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +7
     }
     class BetterTogether__PublicationVolumesController["PublicationVolumesController"] {
       <<Controller>>
@@ -710,6 +710,12 @@ classDiagram
       translates: overview, title
       concerns: Attachments::Images, Authorable, BetterTogetherId, Metrics::Shareable +11
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
+    }
+    class BetterTogether__PublicationIssuePage["PublicationIssuePage"] {
+      <<Model>>
+      table: better_together_publication_issue_pages
+      concerns: BetterTogetherId, PlatformScoped, PublicationPlatformConsistency, Seedable
+      weak refs: owner: seeds, owner: image_attachment
     }
     class BetterTogether__PublicationVolume["PublicationVolume"] {
       <<Model>>
@@ -1034,6 +1040,8 @@ classDiagram
   BetterTogether__PublicationIssue --> BetterTogether__Platform : platform
   BetterTogether__PublicationIssue --> BetterTogether__PublicationVolume : volume
   BetterTogether__PublicationIssue --> BetterTogether__Upload : upload
+  BetterTogether__PublicationIssuePage --> BetterTogether__Platform : platform
+  BetterTogether__PublicationIssuePage --> BetterTogether__PublicationIssue : issue
   BetterTogether__PublicationVolume --> BetterTogether__Platform : platform
   BetterTogether__PublicationVolume --> BetterTogether__Publication : publication
   BetterTogether__Quota --> BetterTogether__Platform : platform

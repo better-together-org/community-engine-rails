@@ -6,10 +6,12 @@ module BetterTogether
     include PublicationPages
     include PublicationIssueFile
     include PublicationNeighbours
+    include PublicationIssuePageFiles
 
     def show
       @issue = visible_or_not_found(find_issue) || return
       @articles = listed_articles
+      load_contributors
       @previous_issue, @next_issue = neighbouring_issues(@issue)
       @shareable = BetterTogether::PublicationIssuePolicy.new(nil, @issue).show?
     end
@@ -71,6 +73,14 @@ module BetterTogether
         .includes(:string_translations, contributions: :author)
     end
 
+    def load_contributors
+      @page_images = readable_page_images
+      ActiveRecord::Associations::Preloader.new(records: [@issue], associations: { contributions: :author }).call
+      @contributors = BetterTogether::PublicationIssueContributors.new(@issue, @articles) do |record|
+        helpers.contributor_display_visible_for?(record)
+      end
+    end
+
     def issue_params
       permitted = BetterTogether::PublicationIssue.permitted_attributes(destroy: true) - [:publication_volume_id]
       params.require(:publication_issue).permit(permitted)
@@ -85,7 +95,7 @@ module BetterTogether
         return false
       end
 
-      @issue.save
+      save_issue_with_pages
     end
 
     def redirect_to_saved(created:)

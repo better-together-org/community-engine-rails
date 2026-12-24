@@ -4371,6 +4371,7 @@ fr:
       article_by: "%{title}, par %{names}"
       breadcrumb: Fil d’Ariane
       contents: Sommaire
+      contributors_tab: Collaborateurs
       download_pdf: Télécharger le PDF (%{size})
       draft: Brouillon
       edited_by: 'Édition : %{names}'
@@ -4407,8 +4408,19 @@ fr:
         not_a_pdf: doit être un PDF
         order: Ordre
         page_count: Nombre de pages
+        page_image_name: 'Ces noms de fichier ne se terminent pas par un numéro de
+          page : %{name}'
+        page_images: Images des pages
+        page_images_count:
+          one: 1 image de page actuellement.
+          other: "%{count} images de pages actuellement."
+          zero: Aucune image de page pour le moment.
+        page_images_help: Images de pages, affichées avec les collaborateurs de la
+          page. Terminez chaque nom de fichier par son numéro de page, par exemple
+          page-3.jpg.
         published_at: Publier le
         remove_article: Retirer l’article
+        remove_page_images: Retirer les images de pages actuelles
         save: Enregistrer
         send_file: Ou ajouter un PDF
         start_page: Page de début
@@ -4423,15 +4435,18 @@ fr:
       neighbours: Précédent et suivant
       no_issues: Aucun numéro n’a encore été publié.
       none: Il n’y a pas encore de publications.
+      overview_tab: Aperçu
       page_number: Page %{number}
       page_total:
         one: "%{count} page"
         other: "%{count} pages"
+      page_unknown: Page non précisée
       read_from_page: Lire %{title} à partir de la page %{number}
       report: Signaler ce numéro
       role_total: "%{role} : %{count}"
       title: Publications
       volume_number: Volume %{number}
+      whole_issue: Tout le numéro
     quota_grants:
       created: Dérogation de quota créée.
       edit:

@@ -21,6 +21,10 @@ module BetterTogether
              class_name: 'BetterTogether::PublicationArticle', inverse_of: :issue,
              foreign_key: :publication_issue_id, dependent: :destroy
 
+    has_many :pages, -> { order(:number) },
+             class_name: 'BetterTogether::PublicationIssuePage', inverse_of: :issue,
+             foreign_key: :publication_issue_id, dependent: :destroy
+
     translates :title, type: :string
     translates :overview, backend: :action_text
 
