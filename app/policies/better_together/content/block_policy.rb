@@ -57,8 +57,10 @@ module BetterTogether
         user.present?
       end
 
+      # Pickers are used wherever content is written. Each result list is still limited by the
+      # searched model's own policy scope.
       def resource_search?
-        platform_content_manager?
+        platform_content_manager? || content_writer?
       end
 
       class Scope < Scope # rubocop:todo Style/Documentation
@@ -85,6 +87,17 @@ module BetterTogether
       end
 
       private
+
+      def content_writer?
+        return false unless agent.present?
+
+        BetterTogether::PostPolicy.new(user, BetterTogether::Post.new).create? ||
+          BetterTogether::PagePolicy.new(user, BetterTogether::Page.new).create? ||
+          BetterTogether::Authorship.exists?(
+            author_type: agent.class.name, author_id: agent.id,
+            role: [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::EDITOR_ROLE]
+          )
+      end
 
       def editor_access?
         return true if platform_content_manager?

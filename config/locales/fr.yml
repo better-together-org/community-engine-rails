@@ -1468,6 +1468,8 @@ fr:
         entry_help: Choisissez un type de contributeur, un contributeur et un rôle.
         heading: Contributeurs
         new_entry: Nouveau contributeur
+        pages: Pages
+        pages_help: Numéros de page pour ce crédit, par exemple 12-15.
         person: Personne
         preview_heading: Aperçu de l'attribution des contributeurs
         preview_hint: Voici comment la mention des contributeurs apparaîtra lorsque
@@ -1476,7 +1478,20 @@ fr:
         remove: Retirer le contributeur
         robot: Robot
         role: Rôle
+        search_people: Rechercher une personne
         select_contributor: Sélectionner un contributeur
+      roles:
+        artist: Artistes
+        author: Auteurs
+        cover_artist: Artistes de couverture
+        editor: Rédacteurs en chef
+        exchange_initiator: Initiateurs de l’échange
+        exchange_participant: Participants à l’échange
+        idea_source: Sources d’idées
+        moderator: Modérateurs
+        photographer: Photographes
+        reviewer: Réviseurs
+        translator: Traducteurs
     conversation_mailer:
       new_message_notification:
         from_address: Nouveau message via %{from_address}
@@ -6017,11 +6032,13 @@ fr:
     messages:
       accepted: doit être accepté(e)
       already_confirmed: a déjà été confirmé(e)
+      already_credited: est déjà crédité dans ce rôle
       blank: doit être rempli(e)
       confirmation: ne concorde pas avec %{attribute}
       confirmation_period_expired: doit être confirmé(e) en %{period}, veuillez en
         demander un(e) autre
       denied_for_trusted_domain: ne peut pas être accordé par un domaine de courriel
+      duplicate_contribution: La même personne figure deux fois dans le même rôle
       empty: doit être rempli(e)
       equal_to: doit être égal à %{count}
       even: doit être pair
@@ -6048,6 +6065,8 @@ fr:
         one: 'une erreur a empêché ce (cet ou cette) %{resource} d’être enregistré(e) :'
         other: "%{count} erreurs ont empêché ce (cet ou cette) %{resource} d’être
           enregistré(e) :"
+      not_the_record_platform: doit être la même plateforme que celle de la fiche
+        créditée
       odd: doit être impair
       other_than: doit être différent de %{count}
       present: doit être vide

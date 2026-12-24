@@ -14,19 +14,20 @@ module BetterTogether
       reviewer: BetterTogether::Authorship::REVIEWER_ROLE,
       translator: BetterTogether::Authorship::TRANSLATOR_ROLE,
       idea_source: BetterTogether::Authorship::IDEA_SOURCE_ROLE,
-      moderator: BetterTogether::Authorship::MODERATOR_ROLE
+      moderator: BetterTogether::Authorship::MODERATOR_ROLE,
+      photographer: BetterTogether::Authorship::PHOTOGRAPHER_ROLE,
+      artist: BetterTogether::Authorship::ARTIST_ROLE,
+      cover_artist: BetterTogether::Authorship::COVER_ARTIST_ROLE
     }.freeze
 
-    CONTRIBUTION_ROLE_LABELS = {
-      'author' => 'Authors',
-      'editor' => 'Editors',
-      'reviewer' => 'Reviewers',
-      'translator' => 'Translators',
-      'idea_source' => 'Idea Sources',
-      'moderator' => 'Moderators',
-      'exchange_initiator' => 'Exchange Initiators',
-      'exchange_participant' => 'Exchange Participants'
-    }.freeze
+    DEFAULT_CONTRIBUTION_ROLES = (CONTRIBUTION_ROLE_CONFIG.values - [BetterTogether::Authorship::COVER_ARTIST_ROLE]).freeze
+
+    # Models whose credits are listed on profiles and in contributor lists.
+    def self.listable_models
+      Rails.application.eager_load! unless Rails.env.production?
+      ActiveRecord::Base.descendants.select { |model| model.include?(self) && model.credits_listable? }
+                        .map(&:base_class).uniq.sort_by(&:name)
+    end
 
     included do # rubocop:todo Metrics/BlockLength
       has_many :contributions,
@@ -56,6 +57,7 @@ module BetterTogether
                source: :author
 
       accepts_nested_attributes_for :contributions, allow_destroy: true
+      validate :contributions_are_listed_once
 
       CONTRIBUTION_ROLE_CONFIG.each do |association_name, role_value|
         plural_name = association_name.to_s.pluralize
@@ -83,6 +85,15 @@ module BetterTogether
     end
 
     class_methods do
+      # Roles offered when crediting this kind of record.
+      def contribution_roles
+        DEFAULT_CONTRIBUTION_ROLES
+      end
+
+      def credits_listable?
+        false
+      end
+
       def permitted_attributes(id: false, destroy: false, exclude_extra: false)
         super + [
           {
@@ -160,7 +171,7 @@ module BetterTogether
     end
 
     def contribution_role_label(role)
-      CONTRIBUTION_ROLE_LABELS.fetch(role.to_s, role.to_s.humanize)
+      I18n.t("better_together.contributions.roles.#{role}", default: role.to_s.humanize)
     end
 
     def contribution_records_for_form
@@ -210,6 +221,24 @@ module BetterTogether
     end
 
     private
+
+    # The uniqueness rule on Authorship cannot see two new rows saved together.
+    def contributions_are_listed_once
+      # target holds new nested rows even when the saved ones were never loaded.
+      rows = association(:contributions).target.reject(&:marked_for_destruction?)
+      return unless rows.group_by { |row| contribution_identity(row) }.values.any? { |same| repeated_new_row?(same) }
+
+      errors.add(:base, :duplicate_contribution)
+    end
+
+    def contribution_identity(row)
+      [row.author_type, row.author_id, row.role.presence || BetterTogether::Authorship::AUTHOR_ROLE,
+       row.contribution_type.presence || BetterTogether::Authorship::CONTENT_CONTRIBUTION]
+    end
+
+    def repeated_new_row?(rows)
+      rows.size > 1 && rows.any?(&:new_record?)
+    end
 
     def contributor_visibility_platform
       platform if respond_to?(:platform)

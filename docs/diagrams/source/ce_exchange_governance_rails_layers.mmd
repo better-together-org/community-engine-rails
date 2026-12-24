@@ -84,7 +84,7 @@ classDiagram
       table: better_together_joatu_agreements
       translates: slug
       concerns: Authorable, BetterTogetherId, FriendlySlug, Metrics::Viewable +7
-      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +9
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +12
     }
     class BetterTogether__Joatu__AgreementNotifier["Joatu::AgreementNotifier\n(shared table family)"] {
       <<Model>>
@@ -110,7 +110,7 @@ classDiagram
       table: better_together_joatu_offers
       translates: description, name, slug
       concerns: Authorable, BetterTogetherId, Categorizable, Creatable +12
-      weak refs: target: target, owner: seeds, owner: slugs, owner: contributions +19
+      weak refs: target: target, owner: seeds, owner: slugs, owner: contributions +22
     }
     class BetterTogether__Joatu__Request["Joatu::Request\n(shared table family)"] {
       <<Model>>
@@ -118,7 +118,7 @@ classDiagram
       variants: Joatu::ConnectionRequest, Joatu::MembershipRequest, Joatu::PersonAccessGrantRequest, Joatu::PersonLinkRequest
       translates: description, name, slug
       concerns: Authorable, BetterTogetherId, Categorizable, Creatable +12
-      weak refs: target: target, owner: seeds, owner: slugs, owner: contributions +19
+      weak refs: target: target, owner: seeds, owner: slugs, owner: contributions +22
     }
     class BetterTogether__Joatu__ResponseLink["Joatu::ResponseLink"] {
       <<Model>>

@@ -84,18 +84,32 @@ RSpec.describe 'Content Blocks Resource Search' do
       end
     end
 
-    context 'when not authorized', :as_user do
-      it 'returns not found status' do
-        # Same routing-layer gate as above: a signed-in non-manager also fails the
-        # `authenticated :user, ->(u) { u.permitted_to?('manage_platform') }` match,
-        # so the route 404s instead of reaching the controller's `authorize` call
-        # (which would otherwise be the source of a 403).
+    context 'when signed in without any writing role', :as_user do
+      it 'is refused' do
         get better_together.resource_search_content_blocks_path(
-          resource_class: 'BetterTogether::Community',
-          locale: I18n.default_locale
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
         )
 
-        expect(response).to have_http_status(:not_found)
+        expect(response).not_to have_http_status(:ok)
+      end
+    end
+
+    context 'when credited as an editor of a page', :as_user do
+      let(:editor) { BetterTogether::User.find_by(email: 'user@example.test').person }
+      let!(:visible_person) { create(:better_together_person, name: 'Visible Writer', privacy: 'public') }
+      let!(:hidden_person) { create(:better_together_person, name: 'Hidden Writer', privacy: 'private') }
+
+      before { BetterTogether::Authorship.create!(authorable: create(:better_together_page), author: editor, role: 'editor') }
+
+      it 'searches people, returning only those the editor may view (AC-P6, AC-P10)' do
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', search: 'Writer', locale: I18n.default_locale
+        )
+
+        expect(response).to have_http_status(:ok)
+        values = JSON.parse(response.body).pluck('value')
+        expect(values).to include(visible_person.id)
+        expect(values).not_to include(hidden_person.id)
       end
     end
   end

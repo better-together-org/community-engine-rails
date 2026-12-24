@@ -154,6 +154,16 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
       # These routes are only exposed for logged-in users
       authenticated :user do # rubocop:todo Metrics/BlockLength
+        # Record pickers, open to anyone who writes content; BlockPolicy decides. The path stays under
+        # host/ and is declared before the manager-only block routes so `:id` does not swallow it.
+        scope path: 'host' do
+          namespace :content do
+            resources :blocks, only: [] do
+              get :resource_search, on: :collection
+            end
+          end
+        end
+
         resources :short_links
 
         resources :agreements do
@@ -518,11 +528,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
             # Lists all used content blocks. Allows setting built-in system blocks.
             namespace :content do
-              resources :blocks do
-                collection do
-                  get :resource_search
-                end
-              end
+              resources :blocks
             end
 
             # management for built-in Nav Areas and adding new ones for page sidebars.

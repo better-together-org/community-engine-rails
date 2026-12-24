@@ -107,14 +107,14 @@ classDiagram
       table: better_together_pages
       translates: content, slug, title
       concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +24
-      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +21
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +24
     }
     class BetterTogether__Post["Post"] {
       <<Model>>
       table: better_together_posts
       translates: content, slug, title
       concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +27
-      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +22
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +25
     }
     class BetterTogether__Upload["Upload"] {
       <<Model>>

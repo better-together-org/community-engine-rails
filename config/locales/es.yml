@@ -1463,6 +1463,8 @@ es:
         entry_help: Elige un tipo de colaborador, el colaborador y el rol.
         heading: Colaboradores
         new_entry: Nuevo colaborador
+        pages: Páginas
+        pages_help: Números de página de este crédito, por ejemplo 12-15.
         person: Persona
         preview_heading: Vista previa de la atribución de colaboradores
         preview_hint: Así es como aparecerá la atribución de colaboradores cuando
@@ -1470,7 +1472,20 @@ es:
         remove: Quitar colaborador
         robot: Robot
         role: Rol
+        search_people: Buscar una persona
         select_contributor: Seleccionar colaborador
+      roles:
+        artist: Artistas
+        author: Autores
+        cover_artist: Artistas de portada
+        editor: Editores
+        exchange_initiator: Iniciadores del intercambio
+        exchange_participant: Participantes del intercambio
+        idea_source: Fuentes de ideas
+        moderator: Moderadores
+        photographer: Fotógrafos
+        reviewer: Revisores
+        translator: Traductores
     conversation_mailer:
       new_message_notification:
         from_address: Nuevo mensaje vía %{from_address}
@@ -5966,11 +5981,13 @@ es:
     messages:
       accepted: debe ser aceptado
       already_confirmed: ya ha sido confirmado, por favor intenta iniciar sesión
+      already_credited: ya figura con esta función
       blank: no puede estar en blanco
       confirmation: no coincide con %{attribute}
       confirmation_period_expired: necesita confirmarse dentro de %{period}, por favor
         solicita una nueva
       denied_for_trusted_domain: no puede otorgarse por un dominio de correo
+      duplicate_contribution: La misma persona figura dos veces con la misma función
       empty: no puede estar vacío
       equal_to: debe ser igual a %{count}
       even: debe ser par
@@ -5996,6 +6013,7 @@ es:
       not_saved:
         one: 'Ocurrió un error al tratar de guardar %{resource}:'
         other: 'Ocurrieron %{count} errores al tratar de guardar %{resource}:'
+      not_the_record_platform: debe ser la misma plataforma que la del registro acreditado
       odd: debe ser impar
       other_than: debe ser distinto de %{count}
       present: debe estar en blanco

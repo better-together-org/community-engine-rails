@@ -213,7 +213,11 @@ export default class extends Controller {
 
           // For single-select AJAX (not multiSelectJson), reset and reload fresh data
           // For multiSelectJson, preserve selected options and only reload to refresh the list
-          if (!isMultiSelectJson) {
+          // keepSelection: a form editing a saved choice must not lose it just by opening the list.
+          if (options.keepSelection && this.element.value === '') {
+            this.loadInitialResults(options.ajax.url);
+          }
+          if (!isMultiSelectJson && !options.keepSelection) {
             // Reset the select to empty state
             this.element.value = '';
 

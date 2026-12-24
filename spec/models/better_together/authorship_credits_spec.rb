@@ -1,0 +1,77 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe BetterTogether::Authorship do
+  let(:person) { create(:better_together_person) }
+  let(:page_record) { create(:better_together_page) }
+
+  describe 'pages' do
+    it 'stores page numbers in details and keeps other keys' do
+      credit = described_class.create!(authorable: page_record, author: person, details: { 'github_handle' => 'x' })
+      credit.update!(pages: ' 12-15, iv ')
+
+      expect(credit.reload.details).to eq('github_handle' => 'x', 'pages' => '12-15, iv')
+      credit.update!(pages: '')
+      expect(credit.reload.details).to eq('github_handle' => 'x')
+    end
+
+    it 'refuses text that is not page numbers' do
+      credit = described_class.new(authorable: page_record, author: person, pages: '<b>12</b>')
+
+      expect(credit).not_to be_valid
+      expect(credit.errors[:pages]).to be_present
+    end
+  end
+
+  describe 'one credit per contributor, role and kind' do
+    before { described_class.create!(authorable: page_record, author: person, role: 'photographer') }
+
+    it 'refuses the same credit again and allows another role' do
+      expect(described_class.new(authorable: page_record, author: person, role: 'photographer')).not_to be_valid
+      expect(described_class.new(authorable: page_record, author: person, role: 'artist')).to be_valid
+    end
+
+    it 'refuses two identical new rows saved with the record (AC-P9)' do
+      other = create(:better_together_person)
+      page_record.contributions_attributes = Array.new(2) { { author_id: other.id, author_type: other.class.name } }
+
+      expect(page_record).not_to be_valid
+      expect(page_record.errors[:base]).to include(I18n.t('errors.messages.duplicate_contribution'))
+    end
+  end
+
+  describe 'platform' do
+    let(:other_platform) { create(:better_together_platform) }
+
+    it "takes the credited record's platform, not the request's (AC-P10)" do
+      record = create(:better_together_page, platform: other_platform)
+
+      expect(described_class.create!(authorable: record, author: person, platform: nil).platform_id).to eq(other_platform.id)
+    end
+
+    it 'refuses a platform different from the record' do
+      credit = described_class.new(authorable: page_record, author: person, platform: other_platform)
+
+      expect(credit).not_to be_valid
+      expect(credit.errors[:platform]).to be_present
+    end
+  end
+
+  describe 'roles and listable records' do
+    it 'offers photographer and artist but not cover artist on pages and posts (AC-P7)' do
+      [BetterTogether::Page, BetterTogether::Post].each do |model|
+        expect(model.contribution_roles).to include('photographer', 'artist')
+        expect(model.contribution_roles).not_to include('cover_artist')
+      end
+    end
+
+    it 'lists credits from pages and posts only' do
+      expect(BetterTogether::Authorable.listable_models).to eq([BetterTogether::Page, BetterTogether::Post])
+    end
+
+    it 'translates role labels' do
+      I18n.with_locale(:fr) { expect(page_record.contribution_role_label('photographer')).to eq('Photographes') }
+    end
+  end
+end

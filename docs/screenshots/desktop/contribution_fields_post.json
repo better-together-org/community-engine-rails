@@ -1,0 +1,48 @@
+{
+  "name": "contribution_fields_post",
+  "device": "desktop",
+  "url": "/en/posts/sample-post-1/edit",
+  "title": "Edit Post | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_credits",
+  "flow": "credit_contributor",
+  "source_spec": "./spec/docs_screenshots/better_together/contribution_fields_spec.rb",
+  "callouts": [
+    {
+      "selector": ".contribution-entry",
+      "title": "Contributor",
+      "bullets": [
+        "Search for a person, choose a role and, if useful, the pages."
+      ],
+      "target": {
+        "x": 56.5,
+        "y": 526.0,
+        "width": 656.0,
+        "height": 404.1875,
+        "right": 712.5,
+        "bottom": 930.1875,
+        "center_x": 384.5,
+        "center_y": 728.09375
+      },
+      "avoid": {
+        "x": 56.5,
+        "y": 526.0,
+        "width": 656.0,
+        "height": 404.1875,
+        "right": 712.5,
+        "bottom": 930.1875,
+        "center_x": 384.5,
+        "center_y": 728.09375
+      },
+      "placement": {
+        "side": "right",
+        "x": 732.5,
+        "y": 649.09,
+        "width": 380,
+        "height": 158,
+        "score": 727.5
+      }
+    }
+  ]
+}

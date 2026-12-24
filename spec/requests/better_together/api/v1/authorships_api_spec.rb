@@ -46,5 +46,17 @@ RSpec.describe 'BetterTogether::Api::V1::Authorships', :no_auth do
       expect(authorship.role).to eq('author')
       expect(authorship.contribution_type).to eq('documentation')
     end
+
+    it 'stores and returns the page numbers of a credit (AC-P7)' do
+      attributes = { author_id: robot.id, author_type: 'BetterTogether::Robot', authorable_id: page.id,
+                     authorable_type: 'BetterTogether::Page', role: 'photographer', pages: '12-15' }
+
+      post '/api/v1/authorships', params: { data: { type: 'authorships', attributes: } }.to_json,
+                                  headers: platform_manager_headers.merge(jsonapi_headers)
+
+      expect(response).to have_http_status(:created)
+      expect(JSON.parse(response.body).dig('data', 'attributes', 'pages')).to eq('12-15')
+      expect(BetterTogether::Authorship.find_by(author: robot, role: 'photographer').pages).to eq('12-15')
+    end
   end
 end
