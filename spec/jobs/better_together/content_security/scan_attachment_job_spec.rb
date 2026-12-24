@@ -57,6 +57,18 @@ RSpec.describe BetterTogether::ContentSecurity::ScanAttachmentJob do
     expect(item.scan_events.last).to be_status_completed
   end
 
+  it 'tries again when the file is not in storage yet, instead of leaving it held' do
+    item = upload.content_security_item
+    result = BetterTogether::ContentSecurity::Scanner::Result.new(
+      status: :error, verdict: 'review_required', scanner_name: 'clamav',
+      error_class: 'ActiveStorage::FileNotFoundError', error_summary: 'ActiveStorage::FileNotFoundError'
+    )
+    allow(BetterTogether::ContentSecurity::Scanner).to receive(:scan_blob).and_return(result)
+
+    expect { described_class.perform_now(item.id) }.to have_enqueued_job(described_class).with(item.id)
+    expect(item.reload).to be_lifecycle_state_pending_scan
+  end
+
   it 'quarantines infected uploads and opens a safety case' do
     item = upload.content_security_item
     result = BetterTogether::ContentSecurity::Scanner::Result.new(
