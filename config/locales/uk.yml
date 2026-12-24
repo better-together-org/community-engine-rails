@@ -1454,6 +1454,8 @@ uk:
         entry_help: Виберіть тип учасника, самого учасника та роль.
         heading: Учасники внеску
         new_entry: Новий учасник
+        pages: Сторінки
+        pages_help: Номери сторінок для цієї згадки, наприклад 12-15.
         person: Людина
         preview_heading: Попередній перегляд атрибуції учасників
         preview_hint: Так виглядатиме позначення учасників, якщо його відображення
@@ -1462,7 +1464,20 @@ uk:
         remove: Видалити учасника
         robot: Робот
         role: Роль
+        search_people: Знайти особу
         select_contributor: Виберіть учасника
+      roles:
+        artist: Художники
+        author: Автори
+        cover_artist: Художники обкладинки
+        editor: Редактори
+        exchange_initiator: Ініціатори обміну
+        exchange_participant: Учасники обміну
+        idea_source: Джерела ідей
+        moderator: Модератори
+        photographer: Фотографи
+        reviewer: Рецензенти
+        translator: Перекладачі
     conversation_mailer:
       new_message_notification:
         from_address: Нове повідомлення через %{from_address}
@@ -5954,11 +5969,13 @@ uk:
     messages:
       accepted: має бути прийнято
       already_confirmed: вже підтверджено, будь ласка, спробуйте увійти
+      already_credited: уже вказано в цій ролі
       blank: не може бути пустим
       confirmation: не співпадає з %{attribute}
       confirmation_period_expired: потрібно підтвердити протягом %{period}, будь ласка
         запросіть новий
       denied_for_trusted_domain: не може надаватися поштовим доменом
+      duplicate_contribution: Того самого учасника вказано двічі в одній ролі
       empty: не може бути порожнім
       equal_to: має дорівнювати %{count}
       even: має бути парним
@@ -5986,6 +6003,7 @@ uk:
         many: "%{count} помилок заборонили збереження цього %{resource}:"
         one: '1 помилка заборонила збереження цього %{resource}:'
         other: "%{count} помилок заборонили збереження цього %{resource}:"
+      not_the_record_platform: має бути тією самою платформою, що й у запису
       odd: має бути непарним
       other_than: має бути іншим ніж %{count}
       present: має бути порожнім

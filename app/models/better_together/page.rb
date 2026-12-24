@@ -7,6 +7,10 @@ module BetterTogether
   class Page < PlatformRecord # rubocop:disable Metrics/ClassLength
     include Attachments::Images
     include Authorable
+
+    def self.credits_listable?
+      true
+    end
     include Base64ImageInput
     # When adding authors via `author_ids=` or association ops, controllers can
     # set BetterTogether::Authorship.creator_context_id = current_person.id

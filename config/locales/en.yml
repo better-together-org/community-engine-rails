@@ -1458,6 +1458,8 @@ en:
         entry_help: Choose a contributor type, contributor, and role.
         heading: Contributors
         new_entry: New contributor
+        pages: Pages
+        pages_help: Page numbers for this credit, such as 12-15.
         person: Person
         preview_heading: Preview contributor attribution
         preview_hint: This is how the contributor byline will appear when contributor
@@ -1465,7 +1467,20 @@ en:
         remove: Remove contributor
         robot: Robot
         role: Role
+        search_people: Search for a person
         select_contributor: Select contributor
+      roles:
+        artist: Artists
+        author: Authors
+        cover_artist: Cover artists
+        editor: Editors
+        exchange_initiator: Exchange initiators
+        exchange_participant: Exchange participants
+        idea_source: Idea sources
+        moderator: Moderators
+        photographer: Photographers
+        reviewer: Reviewers
+        translator: Translators
     conversation_mailer:
       new_message_notification:
         from_address: New message via %{from_address}
@@ -5850,11 +5865,13 @@ en:
     messages:
       accepted: must be accepted
       already_confirmed: was already confirmed, please try signing in
+      already_credited: is already credited in this role
       blank: can't be blank
       confirmation: doesn't match %{attribute}
       confirmation_period_expired: needs to be confirmed within %{period}, please
         request a new one
       denied_for_trusted_domain: cannot be granted by an email domain
+      duplicate_contribution: The same contributor is listed twice in one role
       empty: can't be empty
       equal_to: must be equal to %{count}
       even: must be even
@@ -5880,6 +5897,7 @@ en:
       not_saved:
         one: '1 error prohibited this %{resource} from being saved:'
         other: "%{count} errors prohibited this %{resource} from being saved:"
+      not_the_record_platform: must be the same platform as the credited record
       odd: must be odd
       other_than: must be other than %{count}
       present: must be blank

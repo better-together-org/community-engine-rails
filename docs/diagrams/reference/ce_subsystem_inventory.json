@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:53:28Z",
+  "generated_at": "2026-12-24T09:05:33Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8395,7 +8395,8 @@
             "PresenceValidator: role",
             "FormatValidator: role (with=/\\A[a-z0-9_]+\\z/)",
             "PresenceValidator: contribution_type",
-            "FormatValidator: contribution_type (with=/\\A[a-z0-9_]+\\z/)"
+            "FormatValidator: contribution_type (with=/\\A[a-z0-9_]+\\z/)",
+            "FormatValidator: pages (if=:details_changed?, allow_blank=true, with=/\\A[0-9ivxlcdm ,\\-\\u2013]*\\z/i)"
           ],
           "belongs_to": [
             {
@@ -12827,6 +12828,24 @@
             },
             {
               "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
               "name": "federation_content_grants",
               "as": "federatable",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
@@ -13120,6 +13139,24 @@
             {
               "direction": "has_many",
               "name": "moderator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
               "as": "authorable",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
@@ -21565,6 +21602,24 @@
             },
             {
               "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
               "name": "slugs",
               "as": "sluggable",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
@@ -22174,6 +22229,24 @@
             },
             {
               "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
               "name": "rich_text_translations",
               "as": "record",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
@@ -22563,6 +22636,24 @@
             },
             {
               "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
               "name": "rich_text_translations",
               "as": "record",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
@@ -22820,6 +22911,24 @@
             {
               "direction": "has_many",
               "name": "moderator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
               "as": "authorable",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
@@ -23087,6 +23196,24 @@
             {
               "direction": "has_many",
               "name": "moderator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
               "as": "authorable",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
@@ -23362,6 +23489,24 @@
             },
             {
               "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
               "name": "rich_text_translations",
               "as": "record",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
@@ -23627,6 +23772,24 @@
             {
               "direction": "has_many",
               "name": "moderator_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "photographer_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "artist_contributions",
+              "as": "authorable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "cover_artist_contributions",
               "as": "authorable",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },

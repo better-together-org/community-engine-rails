@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, UploadProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe, RecordPickerProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -303,6 +303,25 @@ module AccessContractProbe
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
         'respond_with_offer' => %i[respond_with_offer? subject], 'scope' => :scope
       }.freeze
+    end
+
+    # Who may call the record pickers. Results are limited separately by each searched model's own
+    # policy scope. Community personas belong to a community other than the host community.
+    class RecordPickerProbe < Base
+      KEY = 'record_picker'
+      POLICY = 'BetterTogether::Content::BlockPolicy'
+      MODEL = 'BetterTogether::Content::Block'
+      ACTIONS = {
+        'resource_search' => %i[resource_search? class], 'search_blocks' => %i[search_blocks? class]
+      }.freeze
+
+      def owner_for(_state) = world.new_user
+
+      private
+
+      def build_fixtures
+        world.join_personas(create(:better_together_community, platform: world.host, privacy: 'public'))
+      end
     end
 
     # Hosted tenant platforms in each privacy state. Persona users hold their roles on the host platform,
