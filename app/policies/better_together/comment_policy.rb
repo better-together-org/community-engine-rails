@@ -26,9 +26,10 @@ module BetterTogether
     end
     alias new? create?
 
-    # Only the author, and only while the words are still theirs to change.
+    # Only the author, only while the words are still theirs to change, and only where they could still post:
+    # otherwise an old reply would be a way to keep writing after being blocked or shut out.
     def update?
-      user.present? && creator_of?(record) && !record.hidden? && !record.removed? && !locked? && show?
+      creator_of?(record) && !record.hidden? && !record.removed? && create?
     end
     alias edit? update?
 

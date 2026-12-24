@@ -23,6 +23,8 @@ module BetterTogether
     scope :oldest_first, -> { order(created_at: :asc) }
 
     broadcasts_async_to :commentable, target: :comments_stream_target, on_destroy: true
+    # Open threads drop the old words as soon as a reply is edited, hidden, restored or removed.
+    after_update_commit :broadcast_replacement, if: :words_or_visibility_changed?
 
     before_update :mark_edited, if: -> { content_changed? && !removed? }
 
@@ -51,8 +53,10 @@ module BetterTogether
       update!(hidden_at: nil, hidden_by: nil)
     end
 
-    # What may be repeated outside the thread (notices, mail): never the words of a hidden reply.
+    # What may be repeated outside the thread (notices, mail): never the words of a hidden or removed reply.
     def shareable_content
+      return I18n.t('better_together.comments.removed') if removed?
+
       hidden? ? I18n.t('better_together.comments.hidden') : content
     end
 
@@ -73,6 +77,15 @@ module BetterTogether
     end
 
     private
+
+    def words_or_visibility_changed?
+      saved_change_to_content? || saved_change_to_hidden_at? || saved_change_to_removed_at?
+    end
+
+    def broadcast_replacement
+      broadcast_replace_later_to commentable, target: anchor_id, partial: 'better_together/comments/comment',
+                                              locals: { comment: self }
+    end
 
     def mark_edited
       self.edited_at = Time.current

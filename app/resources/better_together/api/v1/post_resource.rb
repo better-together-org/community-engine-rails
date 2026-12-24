@@ -82,7 +82,8 @@ module BetterTogether
 
         def topic_summary
           @topic_summary ||= BetterTogether::TopicListing.new(user: context[:current_user])
-                                                         .summaries([_model]).fetch(_model.id)
+                                                         .summaries([_model], posters: false)
+                                                         .fetch(_model.id)
         end
       end
     end

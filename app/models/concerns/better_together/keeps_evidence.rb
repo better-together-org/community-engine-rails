@@ -27,7 +27,7 @@ module BetterTogether
 
       # A fresh copy still reads the stored words; translations and rich text are written after this callback.
       stored = self.class.unscoped.find(id).evidence_text
-      return if stored == unless_same_as
+      return if stored.blank? || stored == unless_same_as
 
       reports.each { |report| report.safety_case&.keep_evidence!(stored) }
     end

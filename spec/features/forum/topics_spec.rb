@@ -138,8 +138,12 @@ RSpec.describe 'Forum topics', :js, :no_auth, :skip_host_setup, retry: 0 do
 
   it 'AC-X1 fits a phone without sideways scrolling' do
     open_topics
+    size = page.current_window.size
     page.current_window.resize_to(360, 800)
 
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+  ensure
+    # The browser is shared, so a phone-sized window would leak into later specs.
+    page.current_window.resize_to(*size) if size
   end
 end

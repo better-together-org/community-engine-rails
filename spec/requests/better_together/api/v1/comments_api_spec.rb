@@ -102,6 +102,7 @@ RSpec.describe 'BetterTogether::Api::V1::Comments (AC-F13, AC-X5)', :no_auth do
   it 'lets only the author edit a reply', :aggregate_failures do
     reply = BetterTogether::Comment.create!(commentable: topic, creator: user.person, content: 'Before')
     other = create(:better_together_user, :confirmed)
+    grant_content_publishing_agreement(other.person)
     change = { data: { type: 'comments', id: reply.id, attributes: { content: 'After' } } }.to_json
 
     patch "#{url}/#{reply.id}", params: change,

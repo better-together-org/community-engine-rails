@@ -46,6 +46,16 @@ RSpec.describe 'Category colours', :as_platform_manager, :js, retry: 0 do
     expect(page).to have_css('.category-chip.text-bg-secondary')
   end
 
+  it 'stays accessible on a phone (AC-X1)' do
+    size = page.current_window.size
+    page.current_window.resize_to(360, 800)
+    open_colour_field
+
+    expect_accessible
+  ensure
+    page.current_window.resize_to(*size) if size
+  end
+
   it 'refuses a value that is not a colour (AC-F7)', :aggregate_failures do
     visit better_together.edit_category_path(category, locale:)
     fill_in 'category_color', with: 'blue'

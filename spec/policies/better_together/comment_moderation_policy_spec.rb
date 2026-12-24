@@ -22,6 +22,7 @@ RSpec.describe 'Reply and topic moderation' do # rubocop:disable RSpec/DescribeC
   def member
     user = create(:better_together_user, :confirmed)
     create(:better_together_person_community_membership, joinable: community, member: user.person, status: 'active')
+    grant_content_publishing_agreement(user.person)
     user
   end
 
@@ -40,6 +41,24 @@ RSpec.describe 'Reply and topic moderation' do # rubocop:disable RSpec/DescribeC
 
     post_record.update!(locked_at: Time.current)
     expect(allows?(author, :update)).to be(false)
+  end
+
+  it 'refuses an edit from someone who could no longer post the reply', :aggregate_failures do
+    expect(allows?(author, :update)).to be(true)
+
+    post_record.create_comment_config!(permission: 'disabled')
+    expect(allows?(author, :update)).to be(false)
+
+    post_record.comment_config.update!(permission: 'community')
+    BetterTogether::PersonBlock.create!(blocker: post_record.creator, blocked: author.person)
+    expect(Pundit.policy!(author, reply.reload).update?).to be(false)
+  end
+
+  it 'tells open threads to drop words that are edited, hidden or removed' do
+    reply
+
+    expect { reply.update!(content: 'Changed') && reply.hide!(moderator.person) && reply.remove! }
+      .to have_enqueued_job(Turbo::Streams::ActionBroadcastJob).at_least(3).times
   end
 
   it 'marks an edited reply' do
@@ -99,6 +118,13 @@ RSpec.describe 'Reply and topic moderation' do # rubocop:disable RSpec/DescribeC
       reply.remove!
 
       expect(report.safety_case.reload.evidence.pluck('text')).to eq(['First words', 'Second words'])
+    end
+
+    it 'adds no blank entry when an already removed reply is destroyed' do
+      reply.remove!
+      reply.destroy!
+
+      expect(report.safety_case.reload.evidence.pluck('text')).to eq(['First words'])
     end
 
     it 'records nothing when the words do not change' do
