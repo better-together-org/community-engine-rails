@@ -13,3 +13,11 @@ ignore:
   # migration effort (devise_error_messages!, old sign_in scope syntax, etc.)
   # Tracked: https://github.com/better-together-org/community-engine-rails/issues
   - GHSA-57hq-95w6-v4fc
+
+  # GHSA-6ggc-xqfj-9wpf (CVE-2026-152881) - css_parser: quadratic parsing time on an unclosed parenthesis
+  # TEMPORARY, added 2026-12-23: no patched version exists. Remove this entry as soon as one is released.
+  # Exposure: premailer parses the styles of outgoing mail, and event reminder and update emails render the
+  # event's rich text description, which may carry inline styles. Someone who can edit an event could slow the
+  # job that sends that mail.
+  - GHSA-6ggc-xqfj-9wpf
+
