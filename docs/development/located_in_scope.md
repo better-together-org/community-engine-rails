@@ -24,7 +24,9 @@ Events and communities (and any model that includes `Geography::Locatable::Addre
 
 - reading it returns the identifier when the location is a settlement, else `null` (a street address reads `null`);
 - writing an identifier locates the record there; an unknown one is a validation error and nothing is created;
-- writing blank or `null` clears the location, whatever its type, so do not echo a read `null` back.
+- writing blank or `null` clears a settlement location only (`address_data: null` clears any location), so sending
+  back the `null` read for a street address changes nothing;
+- `settlement_identifier` and `address_data` may be sent together, in either order: the one with a value wins.
 
 ## Inheriting a place
 
