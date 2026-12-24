@@ -1,0 +1,85 @@
+<%# locals: (broadcast:) -%>
+
+<dl class="row mt-3" id="broadcast-summary">
+  <dt class="col-sm-3"><%= t('better_together.broadcasts.manage.status') %></dt>
+  <dd class="col-sm-9" id="broadcast-status">
+    <%= t("better_together.broadcasts.statuses.#{broadcast.status}") %>
+    <% if broadcast.scheduled? %>
+      (<%= l(broadcast.scheduled_at, format: :long) %>)
+    <% end %>
+  </dd>
+  <dt class="col-sm-3"><%= t('better_together.broadcasts.manage.recipients') %></dt>
+  <dd class="col-sm-9" id="broadcast-recipient-count">
+    <%= broadcast.sent? ? broadcast.recipient_count : broadcast.recipients.count %>
+  </dd>
+</dl>
+
+<h2 class="h5"><%= t('better_together.broadcasts.manage.preview') %></h2>
+<div id="broadcast-preview">
+  <% broadcast.localized_texts(:subject).each do |locale, subject| %>
+    <article class="card mb-3" id="broadcast-preview-<%= locale %>">
+      <div class="card-header"><%= t("locales.#{locale}", default: locale.upcase) %></div>
+      <div class="card-body" lang="<%= locale %>">
+        <h3 class="h6 card-title"><%= subject %></h3>
+        <%= simple_format(h(broadcast.localized_texts(:body)[locale].presence || broadcast.body)) %>
+      </div>
+    </article>
+  <% end %>
+</div>
+
+<% if broadcast.open? %>
+  <% if broadcast.mailing_address %>
+    <p class="small text-body-secondary" id="broadcast-mailing-address">
+      <%= t('better_together.broadcasts.manage.footer_address', address: broadcast.mailing_address) %>
+    </p>
+  <% else %>
+    <div class="alert alert-warning" id="broadcast-missing-address">
+      <%= t('better_together.broadcasts.refused.mailing_address') %>
+    </div>
+  <% end %>
+
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <% if policy(broadcast).edit? %>
+      <%= link_to t('better_together.broadcasts.manage.edit'), edit_broadcast_path(broadcast, locale: I18n.locale),
+                  class: 'btn btn-outline-secondary', id: 'broadcast-edit-link' %>
+    <% end %>
+    <%= button_to t('better_together.broadcasts.manage.test'), test_send_broadcast_path(broadcast, locale: I18n.locale),
+                  class: 'btn btn-outline-secondary', id: 'broadcast-test', form: { data: { turbo: false } } %>
+    <% if broadcast.scheduled? %>
+      <%= button_to t('better_together.broadcasts.manage.cancel'), cancel_broadcast_path(broadcast, locale: I18n.locale),
+                    class: 'btn btn-outline-danger', id: 'broadcast-cancel', form: { data: { turbo: false } } %>
+    <% end %>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <%= form_with url: deliver_broadcast_path(broadcast, locale: I18n.locale), method: :post, id: 'broadcast-send-form',
+                    class: 'card card-body h-100', data: { turbo: false } do %>
+        <h2 class="h5"><%= t('better_together.broadcasts.manage.send_heading') %></h2>
+        <div class="form-check mb-3">
+          <%= check_box_tag 'confirm', '1', false, class: 'form-check-input', id: 'send_confirm', required: true %>
+          <%= label_tag 'send_confirm', t('better_together.broadcasts.manage.confirm'), class: 'form-check-label' %>
+        </div>
+        <%= submit_tag t('better_together.broadcasts.manage.send_now'), class: 'btn btn-primary mt-auto align-self-start',
+                       id: 'broadcast-send', data: { disable_with: t('better_together.broadcasts.statuses.sending') } %>
+      <% end %>
+    </div>
+    <div class="col-12 col-lg-6">
+      <%= form_with url: schedule_broadcast_path(broadcast, locale: I18n.locale), method: :post,
+                    id: 'broadcast-schedule-form', class: 'card card-body h-100', data: { turbo: false } do %>
+        <h2 class="h5"><%= t('better_together.broadcasts.manage.schedule_heading') %></h2>
+        <div class="mb-3">
+          <%= label_tag 'scheduled_at', t('better_together.broadcasts.manage.scheduled_at'), class: 'form-label' %>
+          <%= datetime_local_field_tag 'scheduled_at', nil, class: 'form-control', required: true %>
+          <div class="form-text"><%= t('better_together.broadcasts.manage.time_zone', zone: Time.zone.name) %></div>
+        </div>
+        <div class="form-check mb-3">
+          <%= check_box_tag 'confirm', '1', false, class: 'form-check-input', id: 'schedule_confirm', required: true %>
+          <%= label_tag 'schedule_confirm', t('better_together.broadcasts.manage.confirm'), class: 'form-check-label' %>
+        </div>
+        <%= submit_tag t('better_together.broadcasts.manage.schedule'), class: 'btn btn-outline-primary align-self-start',
+                       id: 'broadcast-schedule' %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

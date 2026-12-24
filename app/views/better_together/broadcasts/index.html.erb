@@ -1,0 +1,31 @@
+<% content_for :page_title, t('.title') %>
+
+<div class="container my-4" id="broadcasts-index">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0"><%= t('.title') %></h1>
+    <% if @can_send_platform %>
+      <%= link_to t('.new'), new_broadcast_path(locale: I18n.locale), id: 'new-broadcast-link', class: 'btn btn-primary' %>
+    <% end %>
+  </div>
+
+  <% if @broadcasts.any? %>
+    <ul class="list-group" id="broadcasts-list">
+      <% @broadcasts.each do |broadcast| %>
+        <li class="list-group-item" id="<%= dom_id(broadcast) %>">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <%= link_to broadcast.subject, broadcast_path(broadcast, locale: I18n.locale), class: 'fw-semibold' %>
+              <div class="small text-body-secondary">
+                <%= t("better_together.notice_kinds.#{broadcast.kind}") %> &middot;
+                <%= broadcast.community&.name || broadcast.platform.name %>
+              </div>
+            </div>
+            <span class="badge text-bg-secondary"><%= t("better_together.broadcasts.statuses.#{broadcast.status}") %></span>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="alert alert-light border" id="broadcasts-empty"><%= t('.empty') %></p>
+  <% end %>
+</div>

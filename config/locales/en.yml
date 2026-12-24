@@ -967,6 +967,60 @@ en:
         submitted_too_quickly: Please take a moment to review your submission before
           sending it.
       trap_label: Leave this field blank
+    broadcasts:
+      edit:
+        title: Edit broadcast
+      form:
+        audience: Recipients
+        communities: Only these communities
+        community_audience_hint: Leave empty to reach every member of this community.
+        kind: Kind of notice
+        new_announcement: New announcement
+        outage_hint: Use outage notices for planned work only.
+        people: Only these people
+        platform_audience_hint: Leave both lists empty to reach every member of the
+          platform.
+        save: Save draft
+      index:
+        empty: There are no broadcasts to show.
+        new: New broadcast
+        title: Broadcasts
+      manage:
+        cancel: Cancel scheduled send
+        confirm: I have checked the message and the number of recipients
+        edit: Edit broadcast
+        footer_address: 'Emails will show this mailing address: %{address}'
+        preview: Preview
+        recipients: Number of recipients
+        schedule: Schedule
+        schedule_heading: Send later
+        scheduled_at: Send at
+        send_heading: Send now
+        send_now: Send now
+        status: Status
+        test: Send me a test copy
+        time_zone: 'Time zone: %{zone}'
+      nav: Announcements
+      new:
+        title: New broadcast
+      notices:
+        canceled: The scheduled send was cancelled.
+        saved: The draft was saved.
+        scheduled: The broadcast is scheduled.
+        sending: The broadcast is being sent.
+        test_sent: A test copy was sent to your email address.
+      refused:
+        already_sent: This broadcast has already been sent or cancelled.
+        confirm: Confirm that you have checked the message first.
+        mailing_address: Add a public mailing address to the community before sending.
+        not_scheduled: This broadcast is not scheduled.
+        schedule_time: Choose a time in the future.
+      statuses:
+        canceled: Cancelled
+        draft: Draft
+        scheduled: Scheduled
+        sending: Sending
+        sent: Sent
     buildings:
       add: Add
       title: Buildings
@@ -4858,11 +4912,13 @@ en:
       recurring_badge_aria_label: 'Repeats: %{summary}'
       recurring_badge_label: Repeats
       translated_field_hints:
+        body: Write the message (at least one language must be filled)
         description: Short description (at least one locale must be filled)
         description_html: Rich-text description (supports formatting; at least one
           locale must be filled)
         name: Enter a name (at least one locale must be filled)
         slug: URL‑friendly identifier (unique across locales)
+        subject: A short, clear subject (at least one language must be filled)
       unpublished: Unpublished
     short_links:
       edit:

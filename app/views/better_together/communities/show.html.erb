@@ -30,6 +30,11 @@
                    destroy_aria_label: t('better_together.communities.show.actions.destroy_aria') do %>
           <%= render 'shared/content_actions', record: @resource %>
         <% end %>
+        <% if policy(BetterTogether::Broadcast.new(platform: Current.platform, community: @resource)).create? %>
+          <%= link_to t('better_together.broadcasts.form.new_announcement'),
+                      new_broadcast_path(community_id: @resource.id, locale: I18n.locale),
+                      id: 'community-announce-link', class: 'btn btn-outline-primary btn-sm mt-2' %>
+        <% end %>
       </div>
     </div>
   </div>

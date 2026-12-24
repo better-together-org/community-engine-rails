@@ -264,6 +264,15 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           end
         end
 
+        resources :broadcasts, only: %i[index show new create edit update] do
+          member do
+            post :deliver
+            post :schedule
+            post :cancel
+            post :test_send
+          end
+        end
+
         resources :reports, only: %i[index show new create] do
           resource :followup, only: :create, controller: 'report_followups'
         end

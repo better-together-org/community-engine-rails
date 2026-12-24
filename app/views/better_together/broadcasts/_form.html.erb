@@ -1,0 +1,60 @@
+<%# locals: (broadcast:) -%>
+
+<%= form_with model: broadcast, scope: :broadcast, local: true, id: 'broadcast-form',
+              url: broadcast.persisted? ? broadcast_path(broadcast, locale: I18n.locale) : broadcasts_path(locale: I18n.locale),
+              data: { turbo: false } do |form| %>
+  <% if broadcast.errors.any? %>
+    <div class="alert alert-danger" role="alert" id="broadcast-errors">
+      <ul class="mb-0">
+        <% broadcast.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if broadcast.community %>
+    <%= hidden_field_tag :community_id, broadcast.community_id %>
+    <%= form.hidden_field :kind %>
+  <% else %>
+    <div class="mb-3">
+      <%= label_tag 'broadcast_kind', t('better_together.broadcasts.form.kind'), class: 'form-label' %>
+      <%= form.select :kind,
+                      BetterTogether::Broadcast::PLATFORM_KINDS.map { |kind| [t("better_together.notice_kinds.#{kind}"), kind] },
+                      {}, class: 'form-select', id: 'broadcast_kind' %>
+      <div class="form-text"><%= t('better_together.broadcasts.form.outage_hint') %></div>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_string_field', model: broadcast, form:, attribute: 'subject' %>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_text_field', model: broadcast, form:, attribute: 'body' %>
+  </div>
+
+  <fieldset class="mb-3">
+    <legend class="h6"><%= t('better_together.broadcasts.form.audience') %></legend>
+    <p class="form-text" id="broadcast-audience-hint">
+      <%= t("better_together.broadcasts.form.#{broadcast.community ? 'community' : 'platform'}_audience_hint") %>
+    </p>
+    <% unless broadcast.community %>
+      <div class="mb-3">
+        <%= label_tag 'broadcast_community_ids', t('better_together.broadcasts.form.communities'), class: 'form-label' %>
+        <%= select_tag 'broadcast[community_ids][]',
+                       options_from_collection_for_select(picker.communities, :id, :name, broadcast.audience_ids(:community_ids)),
+                       multiple: true, id: 'broadcast_community_ids', class: 'form-select', size: 6,
+                       aria: { describedby: 'broadcast-audience-hint' } %>
+      </div>
+    <% end %>
+    <div class="mb-3">
+      <%= label_tag 'broadcast_person_ids', t('better_together.broadcasts.form.people'), class: 'form-label' %>
+      <%= select_tag 'broadcast[person_ids][]',
+                     options_from_collection_for_select(picker.people, :id, :name, broadcast.audience_ids(:person_ids)),
+                     multiple: true, id: 'broadcast_person_ids', class: 'form-select', size: 8,
+                     aria: { describedby: 'broadcast-audience-hint' } %>
+    </div>
+  </fieldset>
+
+  <%= form.submit t('better_together.broadcasts.form.save'), class: 'btn btn-primary', id: 'broadcast-save' %>
+<% end %>

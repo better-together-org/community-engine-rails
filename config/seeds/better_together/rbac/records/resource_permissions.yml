@@ -331,3 +331,17 @@ records:
     resource_type: BetterTogether::Community
     protected: true
   position: 14
+- key: send_platform_broadcasts
+  attributes:
+    action: manage
+    target: platform_broadcasts
+    resource_type: BetterTogether::Platform
+    protected: true
+  position: 30
+- key: send_community_broadcasts
+  attributes:
+    action: manage
+    target: community_broadcasts
+    resource_type: BetterTogether::Community
+    protected: true
+  position: 15

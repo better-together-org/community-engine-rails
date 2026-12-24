@@ -961,6 +961,62 @@ es:
           e inténtalo de nuevo.
         submitted_too_quickly: Tómate un momento para revisar tu envío antes de enviarlo.
       trap_label: Deja este campo en blanco
+    broadcasts:
+      edit:
+        title: Editar difusión
+      form:
+        audience: Destinatarios
+        communities: Solo estas comunidades
+        community_audience_hint: Déjelo vacío para llegar a todos los miembros de
+          esta comunidad.
+        kind: Tipo de aviso
+        new_announcement: Nuevo anuncio
+        outage_hint: Use los avisos de interrupción solo para trabajos planificados.
+        people: Solo estas personas
+        platform_audience_hint: Deje ambas listas vacías para llegar a todos los miembros
+          de la plataforma.
+        save: Guardar borrador
+      index:
+        empty: No hay difusiones para mostrar.
+        new: Nueva difusión
+        title: Difusiones
+      manage:
+        cancel: Cancelar el envío programado
+        confirm: He revisado el mensaje y el número de destinatarios
+        edit: Editar difusión
+        footer_address: 'Los correos mostrarán esta dirección postal: %{address}'
+        preview: Vista previa
+        recipients: Número de destinatarios
+        schedule: Programar
+        schedule_heading: Enviar más tarde
+        scheduled_at: Enviar el
+        send_heading: Enviar ahora
+        send_now: Enviar ahora
+        status: Estado
+        test: Enviarme una copia de prueba
+        time_zone: 'Zona horaria: %{zone}'
+      nav: Anuncios
+      new:
+        title: Nueva difusión
+      notices:
+        canceled: El envío programado se canceló.
+        saved: El borrador se guardó.
+        scheduled: La difusión está programada.
+        sending: La difusión se está enviando.
+        test_sent: Se envió una copia de prueba a su correo electrónico.
+      refused:
+        already_sent: Esta difusión ya se envió o se canceló.
+        confirm: Primero confirme que ha revisado el mensaje.
+        mailing_address: Añada una dirección postal pública a la comunidad antes de
+          enviar.
+        not_scheduled: Esta difusión no está programada.
+        schedule_time: Elija una hora futura.
+      statuses:
+        canceled: Cancelada
+        draft: Borrador
+        scheduled: Programada
+        sending: Enviando
+        sent: Enviada
     buildings:
       add: Agregar
       title: Edificios
@@ -4946,11 +5002,13 @@ es:
       recurring_badge_aria_label: 'Se repite: %{summary}'
       recurring_badge_label: Se repite
       translated_field_hints:
+        body: Escriba el mensaje (debe completar al menos un idioma)
         description: Descripción corta (al menos un idioma debe completarse)
         description_html: Descripción enriquecida (formatos admitidos; al menos un
           idioma debe completarse)
         name: Ingrese un nombre (al menos un idioma debe completarse)
         slug: Identificador amigable para URL (único entre idiomas)
+        subject: Un asunto breve y claro (debe completar al menos un idioma)
       unpublished: Unpublished
     short_links:
       edit:

@@ -1,0 +1,10 @@
+<% content_for :page_title, t('.title') %>
+
+<div class="container my-4" id="broadcast-new">
+  <h1 class="h3"><%= t('.title') %></h1>
+  <% if @broadcast.community %>
+    <p class="text-body-secondary"><%= @broadcast.community.name %></p>
+  <% end %>
+
+  <%= render 'form', broadcast: @broadcast %>
+</div>
