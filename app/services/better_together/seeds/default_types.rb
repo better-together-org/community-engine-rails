@@ -91,7 +91,7 @@ module BetterTogether
         end
         Registry.register(:event) do
           model 'BetterTogether::Event'
-          attributes :privacy, :starts_at, :ends_at, :date_precision, :duration_minutes, :timezone, :registration_url, :status
+          attributes :privacy, :starts_at, :ends_at, :date_precision, :duration_minutes, :timezone, :registration_url, :status, :place_name
           translated :name, :description
           reference :main_page, to: :page, optional: true
           attachment :cover_image

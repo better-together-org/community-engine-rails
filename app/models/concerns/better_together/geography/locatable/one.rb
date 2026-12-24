@@ -85,6 +85,19 @@ module BetterTogether
           @address_data_error = 'is not valid JSON'
         end
 
+        # The name of a place given only as words, such as a park; nil for a structured location.
+        def place_name
+          location.name if location&.simple_location?
+        end
+
+        def place_name=(value)
+          if value.blank?
+            location&.mark_for_destruction if location&.simple_location?
+          else
+            (location || build_location).assign_attributes(location: nil, name: value.strip)
+          end
+        end
+
         private
 
         def address_data_must_be_valid

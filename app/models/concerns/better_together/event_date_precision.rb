@@ -80,9 +80,17 @@ module BetterTogether
 
     def whole_period(period)
       zone = ActiveSupport::TimeZone[timezone.to_s] || Time.zone
-      first = starts_at.in_time_zone(zone)
-      last = [ends_at&.in_time_zone(zone), first].compact.max
+      first = written_in(zone, :starts_at)
+      last = [written_in(zone, :ends_at), first].compact.max
       [first.public_send("beginning_of_#{period}"), last.public_send("end_of_#{period}").change(usec: 0)]
+    end
+
+    # A bare date ("2024-10-04") means that day where the event is, not midnight UTC.
+    def written_in(zone, attribute)
+      raw = public_send("#{attribute}_before_type_cast")
+      return zone.parse(raw.to_s) if raw.to_s.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+
+      public_send(attribute)&.in_time_zone(zone)
     end
 
     def year_dated_events_do_not_repeat
