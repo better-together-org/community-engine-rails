@@ -8,8 +8,12 @@ module BetterTogether
       LINK_LIMIT = 8
       REPEATED_CHARACTER = /(\S)\1{29,}/
       REPEATED_WORDS_FROM = 20
+      # The authority of a link, with or without a scheme, in any script.
+      HOST = %r{(?:https?://|(?<![[:alnum:]@./-])www\.)([^\s/?#"'<>\\]+)}i
 
-      def initialize(text, rules)
+      # +signals+ are the spam heuristics, which suit what members write but not code-like blocks.
+      def initialize(text, rules, signals: true)
+        @signals = signals
         @text = text.to_s
         @lowered = @text.downcase
         @rules = rules
@@ -29,10 +33,14 @@ module BetterTogether
       end
 
       def matched?(rule)
-        return hosts.any? { |host| host == rule.value || host.end_with?(".#{rule.value}") } if rule.kind_link_domain?
+        return linked?(unicode(rule.value)) if rule.kind_link_domain?
 
         words = rule.value.split.map { |word| Regexp.escape(word) }.join('\s+')
         lowered.match?(/(?<![[:alnum:]])#{words}(?![[:alnum:]])/)
+      end
+
+      def linked?(domain)
+        hosts.any? { |host| host == domain || host.end_with?(".#{domain}") }
       end
 
       def links
@@ -40,14 +48,25 @@ module BetterTogether
       end
 
       def hosts
-        @hosts ||= links.filter_map do |link|
-          URI.parse(link).host.to_s.downcase.delete_prefix('www.').presence
-        rescue URI::InvalidURIError
-          nil
-        end.uniq
+        @hosts ||= text.scan(HOST).filter_map { |(authority)| host_of(authority) }.uniq
+      end
+
+      # Drops any user name, port and trailing punctuation.
+      def host_of(authority)
+        host = authority.split('@').last.to_s.split(':').first.to_s.downcase
+        unicode(host.sub(/[^[:alnum:]]+\z/, '').delete_prefix('www.')).presence
+      end
+
+      # So an international domain matches however it was written.
+      def unicode(host)
+        Addressable::IDNA.to_unicode(host)
+      rescue Addressable::IDNA::PunycodeBigOutput, ArgumentError
+        host
       end
 
       def signal_matches
+        return [] unless @signals
+
         [signal('many_links', links.size > LINK_LIMIT), signal('repetition', repetitive?)].compact
       end
 

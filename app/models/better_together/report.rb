@@ -75,6 +75,7 @@ module BetterTogether
       return if safety_case.present?
 
       create_safety_case!(
+        platform:,
         category:,
         harm_level:,
         requested_outcome:,

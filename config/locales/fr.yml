@@ -4952,6 +4952,7 @@ fr:
         evidence: Versions antérieures
         evidence_hint: Conservées lorsqu’un contenu signalé est modifié ou retiré.
           Visibles uniquement par les responsables de la sécurité.
+        flagged_item: Élément signalé
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes

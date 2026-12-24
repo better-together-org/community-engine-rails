@@ -34,11 +34,15 @@ RSpec.describe BetterTogether::ContentMonitoring do
       expect(report.safety_case).to be_status_submitted
     end
 
-    it 'keeps to one case as the text changes, and reopens a closed one', :aggregate_failures do
+    it 'keeps to one case, reopened only by a new match', :aggregate_failures do
       comment = reply('cheap pills')
       flags_for(comment).sole.safety_case.update!(status: 'closed_no_action')
 
       comment.update!(content: 'cheap pills, really')
+      expect(flags_for(comment).sole.safety_case).to be_status_closed_no_action
+
+      rule('gardens')
+      comment.update!(content: 'cheap pills, gardens')
 
       expect(flags_for(comment).count).to eq(1)
       expect(flags_for(comment).sole.safety_case).to be_status_submitted
@@ -82,6 +86,37 @@ RSpec.describe BetterTogether::ContentMonitoring do
     expect(flags_for(reply('a threat')).sole.harm_level).to eq('high')
   end
 
+  it 'moves the case up and tells reviewers when an edit adds something severe', :aggregate_failures do
+    rule('lottery')
+    rule('threat', severity: 'high', category: 'harassment')
+    comment = reply('lottery')
+    notifications = instance_double(BetterTogether::SafetyReportNotificationService, notify_submission: true)
+    allow(BetterTogether::SafetyReportNotificationService).to receive(:new).and_return(notifications)
+
+    comment.update!(content: 'lottery and a threat')
+
+    expect(flags_for(comment).sole.safety_case).to have_attributes(category: 'harassment', harm_level: 'high')
+    expect(notifications).to have_received(:notify_submission).once
+  end
+
+  it 'gives the case the platform whose rules raised it' do
+    rule('gardens')
+    comment = reply('gardens')
+    Current.platform = create(:better_together_platform)
+    comment.update!(content: 'gardens again')
+
+    expect(flags_for(comment).sole.safety_case.platform).to eq(platform)
+  end
+
+  it 'finds a watched domain however the link is written' do
+    rule('spam.example', kind: 'link_domain')
+    rule('bücher.example', kind: 'link_domain')
+    texts = ['http://spam.example/café', 'see http://spam.example!', 'go to www.spam.example.',
+             'https://user@shop.spam.example:8080/x', 'https://xn--bcher-kva.example/a']
+
+    expect(texts.map { |text| flags_for(reply(text)).count }).to all(eq(1))
+  end
+
   describe 'spam signals (AC-S6)' do
     before { rule('unrelated') }
 
@@ -92,10 +127,17 @@ RSpec.describe BetterTogether::ContentMonitoring do
       expect(comment.reload).not_to be_hidden
     end
 
-    it 'queues a very high posting rate' do
-      comments = Array.new(16) { |i| reply("note #{i}") }
+    it 'queues a very high posting rate once' do
+      comments = Array.new(18) { |i| reply("note #{i}") }
 
-      expect(flags_for(comments.last).count).to eq(1)
+      expect(comments.map { |comment| flags_for(comment).count }.sum).to eq(1)
+    end
+
+    it 'does not count chat against its writer' do
+      sender = create(:better_together_person)
+      messages = Array.new(18) { |i| create(:better_together_message, sender:, content: "note #{i}") }
+
+      expect(messages.map { |message| flags_for(message).count }.sum).to eq(0)
     end
   end
 

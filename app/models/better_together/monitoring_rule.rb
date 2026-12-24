@@ -9,13 +9,11 @@ module BetterTogether
     SEVERITIES = %w[low high].freeze
     DOMAIN = /\A[\p{Alnum}-]+(\.[\p{Alnum}-]+)+\z/
 
-    enum :kind, KINDS.index_with(&:itself), prefix: true
-    enum :severity, SEVERITIES.index_with(&:itself), prefix: true
+    enum :kind, KINDS.index_with(&:itself), prefix: true, validate: true
+    enum :severity, SEVERITIES.index_with(&:itself), prefix: true, validate: true
 
     before_validation :normalize_value
 
-    validates :kind, inclusion: { in: KINDS }
-    validates :severity, inclusion: { in: SEVERITIES }
     validates :category, inclusion: { in: CATEGORIES }
     validates :value, presence: true, length: { in: 2..200 },
                       uniqueness: { scope: %i[platform_id kind], case_sensitive: false }

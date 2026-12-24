@@ -20,8 +20,8 @@ class CreateBetterTogetherMonitoringRules < ActiveRecord::Migration[7.2]
   end
 
   def down
+    refuse_to_discard_cases
     remove_index REPORTS, name: FLAG_UNIQUE if index_name_exists?(REPORTS, FLAG_UNIQUE)
-    execute "DELETE FROM #{REPORTS} WHERE reporter_id IS NULL" if column_exists?(REPORTS, :source)
     change_column_null REPORTS, :reporter_id, false
     remove_column REPORTS, :monitoring_digest if column_exists?(REPORTS, :monitoring_digest)
     remove_column REPORTS, :source if column_exists?(REPORTS, :source)
@@ -29,6 +29,14 @@ class CreateBetterTogetherMonitoringRules < ActiveRecord::Migration[7.2]
   end
 
   private
+
+  # Automated reports carry safety cases: rolling back must not delete that record.
+  def refuse_to_discard_cases
+    return unless column_exists?(REPORTS, :source)
+    return unless select_value("SELECT 1 FROM #{REPORTS} WHERE reporter_id IS NULL LIMIT 1")
+
+    raise ActiveRecord::IrreversibleMigration, 'Automated safety reports exist; remove them and their cases first'
+  end
 
   def create_rules
     return if table_exists?(RULES)

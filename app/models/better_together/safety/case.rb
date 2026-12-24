@@ -72,6 +72,18 @@ module BetterTogether
         end
       end
 
+      def default_lane
+        if %w[malware_detected scan_failure].include?(category)
+          'technical_security'
+        elsif urgent? || retaliation_risk?
+          'immediate_safety'
+        elsif %w[spam_or_scam fraud impersonation misinformation].include?(category)
+          'administrative'
+        else
+          'restorative'
+        end
+      end
+
       private
 
       # The scan record moves with the file, so a held file stays held.
@@ -83,15 +95,7 @@ module BetterTogether
       end
 
       def set_default_lane
-        self.lane = if %w[malware_detected scan_failure].include?(category)
-                      'technical_security'
-                    elsif urgent? || retaliation_risk?
-                      'immediate_safety'
-                    elsif %w[spam_or_scam fraud impersonation misinformation].include?(category)
-                      'administrative'
-                    else
-                      'restorative'
-                    end
+        self.lane = default_lane
       end
     end
   end

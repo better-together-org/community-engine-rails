@@ -14,9 +14,8 @@ module BetterTogether
       def call
         return if rules.empty?
 
-        text = record.monitored_text
-        matches = Matcher.new(text, rules).matches + rate_matches
-        flag(matches, Digest::SHA256.hexdigest(text)) if matches.any?
+        matches = Matcher.new(record.monitored_text, rules, signals: spam_signals?).matches + rate_matches
+        flag(matches) if matches.any?
       end
 
       private
@@ -31,24 +30,63 @@ module BetterTogether
         @rules ||= BetterTogether::MonitoringRule.active.where(platform_id: platform&.id).to_a
       end
 
-      def rate_matches
-        column = record.monitored_writer_column
-        return [] unless column && record.previously_new_record? && record[column]
-
-        recent = record.class.where(column => record[column], created_at: RATE_WINDOW.ago..).count
-        recent > RATE_LIMIT ? [Matcher::Match.new('posting_rate', nil, 'spam_or_scam', 'low')] : []
+      def spam_signals?
+        !record.is_a?(BetterTogether::Content::Block)
       end
 
-      # The same words are flagged once, so saving something unrelated does not reopen a case.
-      def flag(matches, digest)
+      # Chat is quick by nature, and only the record that crosses the limit is flagged.
+      def rate_matches
+        return [] unless rated? && recent_by_writer == RATE_LIMIT + 1
+
+        [Matcher::Match.new('posting_rate', nil, 'spam_or_scam', 'low')]
+      end
+
+      def rated?
+        column = record.monitored_writer_column
+        column && record.previously_new_record? && record[column] && !record.is_a?(BetterTogether::Message)
+      end
+
+      def recent_by_writer
+        column = record.monitored_writer_column
+        record.class.where(column => record[column], created_at: RATE_WINDOW.ago..).count
+      end
+
+      # The same matches are flagged once, so editing around them does not reopen a case.
+      def flag(matches)
         report = BetterTogether::Report.source_monitoring.find_or_initialize_by(reportable: record)
+        digest = digest_of(matches)
         return if report.monitoring_digest == digest
 
         worst = matches.find { |match| match.severity == 'high' } || matches.first
+        report.new_record? ? open_case(report, matches, worst, digest) : update_case(report, matches, worst, digest)
+        report
+      end
+
+      def digest_of(matches)
+        Digest::SHA256.hexdigest(matches.map { |match| "#{match.label}:#{match.value}" }.uniq.sort.join("\n"))
+      end
+
+      def open_case(report, matches, worst, digest)
         report.assign_attributes(details(matches, worst, digest))
         report.save!
-        reopen(report.safety_case)
-        report
+      end
+
+      # A new or worse match moves the case with it and tells reviewers again.
+      def update_case(report, matches, worst, digest)
+        escalated = report.harm_level != 'high' && worst.severity == 'high'
+        report.update!(details(matches, worst, digest))
+        safety_case = report.safety_case
+        return unless safety_case
+
+        reopened = reopen(safety_case)
+        escalate(safety_case, report) if escalated
+        BetterTogether::SafetyReportNotificationService.new(report).notify_submission if reopened || escalated
+      end
+
+      def escalate(safety_case, report)
+        safety_case.assign_attributes(category: report.category, harm_level: report.harm_level)
+        safety_case.lane = safety_case.default_lane
+        safety_case.save!
       end
 
       # No words from the record are copied here: reviewers read them from the record itself.
@@ -58,15 +96,18 @@ module BetterTogether
           monitoring_digest: digest }
       end
 
+      # Stored once and read by reviewers, so not written in the author's language.
       def reason(matches)
-        labels = matches.map do |match|
-          I18n.t("better_together.monitoring_rules.matches.#{match.label}", value: match.value)
+        I18n.with_locale(I18n.default_locale) do
+          labels = matches.map do |match|
+            I18n.t("better_together.monitoring_rules.matches.#{match.label}", value: match.value)
+          end
+          I18n.t('better_together.monitoring_rules.matched', matches: labels.uniq.to_sentence)
         end
-        I18n.t('better_together.monitoring_rules.matched', matches: labels.uniq.to_sentence)
       end
 
       def reopen(safety_case)
-        return unless safety_case&.status_resolved? || safety_case&.status_closed_no_action?
+        return false unless safety_case.status_resolved? || safety_case.status_closed_no_action?
 
         safety_case.update!(status: 'submitted', resolved_at: nil)
       end

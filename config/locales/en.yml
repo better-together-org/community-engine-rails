@@ -4821,6 +4821,7 @@ en:
         evidence: Earlier versions
         evidence_hint: Kept when reported content is edited or removed. Visible to
           safety reviewers only.
+        flagged_item: Flagged item
         intake: Report intake
         manage: Case management
         notes: Internal notes

@@ -4913,6 +4913,7 @@ es:
         evidence: Versiones anteriores
         evidence_hint: Se conservan cuando se edita o retira contenido denunciado.
           Solo las ven quienes revisan la seguridad.
+        flagged_item: Elemento marcado
         intake: Recepción del reporte
         manage: Gestión del caso
         notes: Notas internas
