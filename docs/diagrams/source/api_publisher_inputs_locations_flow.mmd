@@ -1,4 +1,7 @@
 flowchart LR
+  SI["settlement_identifier (Event, Community; read and write)"] --> SL["Geography::Locatable::SettlementLocation"]
+  SL --> LL
+  LL -. points at .-> ST["Geography::Settlement (unknown identifier is rejected)"]
   subgraph API["JSON:API write-only inputs"]
     A1["address_data (Event, Community)"]
     A2["contact_data (Community)"]
