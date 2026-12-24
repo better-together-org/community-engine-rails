@@ -120,6 +120,9 @@ module BetterTogether
       # Some models normalize a key in its writer (identifier parameterizes, for example), so a lookup
       # must use the form the writer would store, or a rerun never finds what it planted.
       def stored_form(column, value)
+        # A model that normalizes a key while validating, not in its writer, says so itself.
+        return model.stored_natural_key(column, value) if model.respond_to?(:stored_natural_key)
+
         probe = model.new
         probe.public_send("#{column}=", value)
         probe.public_send(column)
