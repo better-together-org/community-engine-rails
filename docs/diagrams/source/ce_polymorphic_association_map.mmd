@@ -93,7 +93,7 @@ flowchart TB
     BetterTogether__Categorization_polymorphic_summary["Categorization\ntarget: category, target: categorizable, owner: seeds"]
     BetterTogether__Category_polymorphic_summary["Category\nowner: seeds, owner: slugs, owner: views, owner: cover_image_attachment, owner: rich_text_translations +6"]
     BetterTogether__Comment_polymorphic_summary["Comment\ntarget: commentable, owner: seeds, owner: reports_received"]
-    BetterTogether__Content__Block_polymorphic_summary["Content::Block\nfamily: 24 models\nowner: seeds, owner: background_image_file_attachment, owner: reports_received, owner: string_translations, owner: text_translations +8"]
+    BetterTogether__Content__Block_polymorphic_summary["Content::Block\nfamily: 25 models\nowner: seeds, owner: background_image_file_attachment, owner: reports_received, owner: string_translations, owner: text_translations +8"]
     BetterTogether__Content__Link_polymorphic_summary["Content::Link\nowner: seeds"]
     BetterTogether__Content__PageBlock_polymorphic_summary["Content::PageBlock\nowner: seeds"]
     BetterTogether__Content__PlatformBlock_polymorphic_summary["Content::PlatformBlock\nowner: seeds"]
@@ -127,8 +127,6 @@ flowchart TB
     BetterTogether__Geography__Region_polymorphic_summary["Geography::Region\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +5"]
     BetterTogether__Geography__RegionSettlement_polymorphic_summary["Geography::RegionSettlement\nowner: seeds"]
     BetterTogether__Geography__Settlement_polymorphic_summary["Geography::Settlement\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +6"]
-    BetterTogether__Geography__SettlementIdentifier_polymorphic_summary["Geography::SettlementIdentifier\nowner: seeds"]
-    BetterTogether__Geography__SettlementStatus_polymorphic_summary["Geography::SettlementStatus\nowner: seeds"]
     BetterTogether__Geography__Space_polymorphic_summary["Geography::Space\nowner: seeds, owner: slugs, owner: string_translations"]
     BetterTogether__Geography__State_polymorphic_summary["Geography::State\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +5"]
     BetterTogether__Place_polymorphic_summary["Place\nowner: seeds, owner: slugs, owner: string_translations"]
@@ -142,9 +140,7 @@ flowchart TB
     BetterTogether__Geography__Map_polymorphic_summary ~~~ BetterTogether__Geography__Region_polymorphic_summary
     BetterTogether__Geography__Region_polymorphic_summary ~~~ BetterTogether__Geography__RegionSettlement_polymorphic_summary
     BetterTogether__Geography__RegionSettlement_polymorphic_summary ~~~ BetterTogether__Geography__Settlement_polymorphic_summary
-    BetterTogether__Geography__Settlement_polymorphic_summary ~~~ BetterTogether__Geography__SettlementIdentifier_polymorphic_summary
-    BetterTogether__Geography__SettlementIdentifier_polymorphic_summary ~~~ BetterTogether__Geography__SettlementStatus_polymorphic_summary
-    BetterTogether__Geography__SettlementStatus_polymorphic_summary ~~~ BetterTogether__Geography__Space_polymorphic_summary
+    BetterTogether__Geography__Settlement_polymorphic_summary ~~~ BetterTogether__Geography__Space_polymorphic_summary
     BetterTogether__Geography__Space_polymorphic_summary ~~~ BetterTogether__Geography__State_polymorphic_summary
     BetterTogether__Geography__State_polymorphic_summary ~~~ BetterTogether__Place_polymorphic_summary
   end
