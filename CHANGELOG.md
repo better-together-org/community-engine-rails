@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Images inside rich text now have alternative text (their caption, or else the file name).
 - Creating a reply through the `comments` API returns the created reply instead of `data: null`.
+- Cached permissions are rebuilt when a membership starts or ends by date (`ExpireMemberPermissionCacheJob`); before, a member could keep or lack access for up to 12 hours. On community memberships, `skip_notifications` now also covers the activation and role change notices.
+- A community membership can hold a role scoped to the community's own subtype (`CommunitySubtype`); before, the role was not found when looked up by id or read back. A subtype's roles are refused on other kinds of community.
 - The Sidekiq Scheduler schedule now loads when the worker starts instead of while the app initializes. Loading it early opened the Redis pool before host initializers ran, so workers on Sidekiq 8.1.8 crashed at boot in apps that set `config.redis`.
 - Shipped factories that use `HostRoles` (users, invitations, community invitations, trusted domains) now load the helper themselves, so host app specs that use `create(:user, :platform_manager)` no longer fail with `uninitialized constant HostRoles`.
 - Migration `ScopeRolesAndPermissionsByPlatform` now backfills the platform of slug history rows for roles and permissions (the slug migration ran before they had a platform) and no longer fails when copying slug rows that share a key.
