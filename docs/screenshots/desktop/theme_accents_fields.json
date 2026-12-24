@@ -1,0 +1,48 @@
+{
+  "name": "theme_accents_fields",
+  "device": "desktop",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_accents",
+  "flow": "theme_accents_fields",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_accents_spec.rb",
+  "callouts": [
+    {
+      "selector": "#platform_theme_nav_active_bg",
+      "title": "Menu, footer and heading",
+      "bullets": [
+        "Optional colours and choices, with contrast checks."
+      ],
+      "target": {
+        "x": 1091.5,
+        "y": 709.578125,
+        "width": 269.0,
+        "height": 38.0,
+        "right": 1360.5,
+        "bottom": 747.578125,
+        "center_x": 1226.0,
+        "center_y": 728.578125
+      },
+      "avoid": {
+        "x": 1091.5,
+        "y": 709.578125,
+        "width": 269.0,
+        "height": 38.0,
+        "right": 1360.5,
+        "bottom": 747.578125,
+        "center_x": 1226.0,
+        "center_y": 728.578125
+      },
+      "placement": {
+        "side": "left",
+        "x": 691.5,
+        "y": 633.58,
+        "width": 380,
+        "height": 190,
+        "score": 1091.5
+      }
+    }
+  ]
+}

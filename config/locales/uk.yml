@@ -4139,8 +4139,12 @@ uk:
           band: Тло смуг розділів
           body_text: Основний текст
           footer_bg: Тло підвалу
+          footer_border: Верхня межа нижнього колонтитула
           footer_link: Посилання підвалу
+          heading: Колір заголовків
           link: Колір посилань
+          nav_active_bg: Тло поточного пункту меню
+          nav_active_text: Текст поточного пункту меню
           navbar_bg: Тло навігації
           navbar_link: Текст і посилання навігації
           page_bg: Тло сторінки
@@ -4171,6 +4175,10 @@ uk:
         dark_source_label: Темні кольори
         default_mode_label: Типово для нових відвідувачів
         default_option: Типово
+        email_link_icon_label: Значок перед посиланнями на пошту
+        email_link_icon_options:
+          disabled: Приховано
+          enabled: Показано
         favicon_hint: Невеликий квадратний PNG, SVG або ICO, що показується на вкладці
           браузера.
         favicon_label: Фавікон
@@ -4182,6 +4190,10 @@ uk:
           tahoma: Tahoma
         header_banner_hint: Широке зображення для заголовка. Доступне темі як --bts-header-banner.
         header_banner_label: Банер заголовка
+        heading_size_label: Розмір заголовків
+        heading_size_options:
+          compact: Компактний
+          large: Великий
         hint: Задайте основні кольори, шрифт і стиль кутів. Залиште поле порожнім,
           щоб зберегти типове значення. Власний CSS нижче все ще може перевизначити
           ці налаштування.

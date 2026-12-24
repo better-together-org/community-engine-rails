@@ -4076,8 +4076,12 @@ en:
           band: Section band background
           body_text: Body text
           footer_bg: Footer background
+          footer_border: Footer top border
           footer_link: Footer links
+          heading: Heading colour
           link: Link colour
+          nav_active_bg: Current menu item background
+          nav_active_text: Current menu item text
           navbar_bg: Navigation background
           navbar_link: Navigation text and links
           page_bg: Page background
@@ -4108,6 +4112,10 @@ en:
         dark_source_label: Dark colours
         default_mode_label: Default for new visitors
         default_option: Default
+        email_link_icon_label: Icon before email links
+        email_link_icon_options:
+          disabled: Hidden
+          enabled: Shown
         favicon_hint: A small square PNG, SVG or ICO shown in the browser tab.
         favicon_label: Favicon
         font_label: Font
@@ -4119,6 +4127,10 @@ en:
         header_banner_hint: A wide image for the page header. Available to the theme
           as --bts-header-banner.
         header_banner_label: Header banner
+        heading_size_label: Heading size
+        heading_size_options:
+          compact: Compact
+          large: Large
         hint: Set the main colours, font and corner style. Leave a field empty to
           keep the default. The custom CSS below can still override anything set here.
         images_title: Images

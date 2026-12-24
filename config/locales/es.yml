@@ -4147,8 +4147,12 @@ es:
           band: Fondo de las franjas de sección
           body_text: Texto del cuerpo
           footer_bg: Fondo del pie de página
+          footer_border: Borde superior del pie
           footer_link: Enlaces del pie de página
+          heading: Color de los títulos
           link: Color de los enlaces
+          nav_active_bg: Fondo del elemento de menú actual
+          nav_active_text: Texto del elemento de menú actual
           navbar_bg: Fondo de la navegación
           navbar_link: Texto y enlaces de la navegación
           page_bg: Fondo de la página
@@ -4179,6 +4183,10 @@ es:
         dark_source_label: Colores oscuros
         default_mode_label: Predeterminado para visitantes nuevos
         default_option: Predeterminado
+        email_link_icon_label: Icono antes de los enlaces de correo
+        email_link_icon_options:
+          disabled: Oculto
+          enabled: Visible
         favicon_hint: Un PNG, SVG o ICO pequeño y cuadrado que se muestra en la pestaña
           del navegador.
         favicon_label: Favicon
@@ -4191,6 +4199,10 @@ es:
         header_banner_hint: Una imagen ancha para el encabezado. Disponible para el
           tema como --bts-header-banner.
         header_banner_label: Banner de encabezado
+        heading_size_label: Tamaño de los títulos
+        heading_size_options:
+          compact: Compacto
+          large: Grande
         hint: Defina los colores principales, la fuente y el estilo de las esquinas.
           Deje un campo vacío para conservar el valor predeterminado. El CSS personalizado
           de abajo aún puede reemplazar estos ajustes.
