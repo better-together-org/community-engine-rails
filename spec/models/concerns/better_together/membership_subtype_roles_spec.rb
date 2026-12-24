@@ -32,6 +32,14 @@ RSpec.describe BetterTogether::Membership, 'with community subtype roles' do # r
     expect(BetterTogether::PersonCommunityMembership.find(record.id).role).to eq(guild_role)
   end
 
+  it "grants the subtype role's permissions on that community" do
+    permission = create(:better_together_resource_permission, resource_type: 'BetterTogether::Community')
+    guild_role.assign_resource_permissions([permission.identifier])
+    membership(guild_community, guild_role).save!
+
+    expect(member.permitted_to?(permission.identifier, guild_community)).to be(true)
+  end
+
   it 'still holds an ordinary community role' do
     expect(membership(guild_community, create(:better_together_role, :community_role))).to be_valid
   end
