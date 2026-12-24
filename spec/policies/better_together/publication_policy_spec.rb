@@ -132,4 +132,27 @@ RSpec.describe BetterTogether::PublicationPolicy do
     expect(listed(member, BetterTogether::PublicationIssue)).to include(issue.id)
     expect(listed(nil, BetterTogether::PublicationIssue)).not_to include(issue.id)
   end
+
+  it "does not create a publication for another platform's community through this one (AC-P10)" do
+    other = create(:better_together_platform)
+    other_community = create(:better_together_community, platform: other)
+    BetterTogether::PersonCommunityMembership.create!(
+      joinable: other_community, member: organizer.person, status: 'active',
+      role: BetterTogether::Role.find_default('community_organizer', platform: other)
+    )
+
+    expect(allowed?(organizer, BetterTogether::Publication.new(community: other_community), :create)).to be(false)
+  end
+
+  it 'does not let a platform manager create in another community by marking the record published' do
+    published = { privacy: 'public', published_at: Time.current }
+
+    expect(allowed?(manager, BetterTogether::Publication.new(community:, **published), :create)).to be(false)
+    expect(allowed?(manager, BetterTogether::PublicationIssue.new(volume:, **published), :create)).to be(false)
+  end
+
+  it 'lets an organizer open a blank publication before choosing its community' do
+    expect(allowed?(organizer, BetterTogether::Publication.new, :new)).to be(true)
+    expect(allowed?(member, BetterTogether::Publication.new, :new)).to be(false)
+  end
 end

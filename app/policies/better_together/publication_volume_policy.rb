@@ -8,7 +8,7 @@ module BetterTogether
     # Volumes of the publications the actor may list.
     class Scope < PlatformRecordPolicy::Scope
       def resolve
-        publications = PublicationPolicy::Scope.new(user, BetterTogether::Publication.all).resolve
+        publications = PublicationPolicy::Scope.new(robot || user, BetterTogether::Publication.all).resolve
         platform_scoped.where(publication_id: publications.select(:id))
       end
     end

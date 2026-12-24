@@ -10,13 +10,16 @@ module BetterTogether
       include PublicationAccessScope
 
       def resolve
-        volumes = PublicationVolumePolicy::Scope.new(user, BetterTogether::PublicationVolume.all).resolve
         readable = published_and_visible(BetterTogether::PublicationIssue.arel_table, issues_of_member_communities)
-                   .where(publication_volume_id: volumes.select(:id))
+                   .where(publication_volume_id: listed_volume_ids)
         platform_scoped.where(id: readable.select(:id)).or(platform_scoped.where(id: managed_issue_ids))
       end
 
       private
+
+      def listed_volume_ids
+        PublicationVolumePolicy::Scope.new(robot || user, BetterTogether::PublicationVolume.all).resolve.select(:id)
+      end
 
       def issues_of_member_communities
         publications = BetterTogether::Publication.where(community_id: member_community_ids)
@@ -36,7 +39,7 @@ module BetterTogether
     def visibility_source = record
 
     def parent_readable?
-      PublicationPolicy.new(user, publication).show?
+      PublicationPolicy.new(robot || user, publication).show?
     end
   end
 end

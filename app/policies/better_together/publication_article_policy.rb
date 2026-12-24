@@ -8,7 +8,7 @@ module BetterTogether
     # Articles of the issues the actor may read.
     class Scope < PlatformRecordPolicy::Scope
       def resolve
-        issues = PublicationIssuePolicy::Scope.new(user, BetterTogether::PublicationIssue.all).resolve
+        issues = PublicationIssuePolicy::Scope.new(robot || user, BetterTogether::PublicationIssue.all).resolve
         platform_scoped.where(publication_issue_id: issues.select(:id))
       end
     end
@@ -17,6 +17,6 @@ module BetterTogether
 
     def publication = record.is_a?(Class) ? nil : record.publication
     def visibility_source = record.issue
-    def parent_readable? = PublicationPolicy.new(user, publication).show?
+    def parent_readable? = PublicationPolicy.new(robot || user, publication).show?
   end
 end

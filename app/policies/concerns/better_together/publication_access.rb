@@ -23,12 +23,17 @@ module BetterTogether
     def on_this_platform?
       return true if record.is_a?(Class)
 
-      platform_id = record.platform_id || publication&.platform_id
+      platform_id = record.platform_id || parent_platform_id
       platform_id.nil? || platform_id == current_platform&.id
     end
 
+    # A publication's parent is its community; everything else hangs from a publication.
+    def parent_platform_id
+      record == publication ? record.community&.platform_id : publication&.platform_id
+    end
+
     def manage?
-      return create_somewhere? if record.is_a?(Class) || publication.nil?
+      return create_somewhere? if record.is_a?(Class) || publication&.community.nil?
 
       community_content_manager?(publication.community) || platform_editorial_manager?
     end
@@ -56,6 +61,9 @@ module BetterTogether
     end
 
     def openly_published?
+      # What a new record says about itself cannot open the way to creating it.
+      return false if record.new_record? && visibility_source == record
+
       [publication, visibility_source].all? { |shown| shown.published? && shown.privacy != 'private' }
     end
 

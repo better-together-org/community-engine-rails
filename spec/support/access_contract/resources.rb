@@ -378,7 +378,8 @@ module AccessContractProbe
       def build_record(state) = publication_in(state)
 
       def new_record
-        BetterTogether::Publication.new(community: @community, platform: world.host)
+        BetterTogether::Publication.new(community: @community, platform: world.host, privacy: 'public',
+                                        published_at: Time.current)
       end
     end
 
@@ -413,7 +414,8 @@ module AccessContractProbe
       end
 
       def new_record
-        BetterTogether::PublicationIssue.new(volume: @records.fetch('public').volume, platform: world.host)
+        BetterTogether::PublicationIssue.new(volume: @records.fetch('public').volume, platform: world.host,
+                                             privacy: 'public', published_at: Time.current)
       end
     end
 

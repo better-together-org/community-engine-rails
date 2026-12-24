@@ -6079,8 +6079,8 @@ fr:
         other: "%{count} erreurs ont empêché ce (cet ou cette) %{resource} d’être
           enregistré(e) :"
       not_the_publication_platform: doit être sur la même plateforme que la publication
-        créditée
       not_the_record_platform: doit être la même plateforme que celle de la fiche
+        créditée
       odd: doit être impair
       other_than: doit être différent de %{count}
       present: doit être vide
