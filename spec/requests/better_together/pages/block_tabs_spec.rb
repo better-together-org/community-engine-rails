@@ -40,6 +40,19 @@ RSpec.describe 'Page block tabs', :as_platform_manager do # rubocop:disable RSpe
     end
   end
 
+  context 'with a partly translated page' do
+    let(:blocks) do
+      [block('In this issue', 'Overview'), block('People', 'Contributors'), block('More', 'Overview')].tap do |all|
+        all.first.update!(tab_label_fr: 'Aperçu')
+      end
+    end
+    let(:locale) { :fr }
+
+    it 'T2 keeps the same tabs in every language', :aggregate_failures do
+      expect(rendered.all('[role="tab"]').map(&:text)).to eq(%w[Aperçu Contributors])
+    end
+  end
+
   context 'with one label or none' do
     let(:blocks) { [block('First', 'Overview'), block('Second', 'Overview'), block('Third')] }
 

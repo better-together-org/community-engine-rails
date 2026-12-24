@@ -63,12 +63,27 @@ module BetterTogether
     # A run of neighbouring blocks with a tab label becomes [:tabs, { label => blocks }] when it holds at least two
     # labels; every other block stays [:block, block]. Blocks sharing a label share its tab.
     def page_block_groups(blocks)
-      blocks.chunk_while { |a, b| a.tab_label.present? && b.tab_label.present? }.flat_map do |run|
-        tabs = run.group_by(&:tab_label)
-        next run.map { |block| [:block, block] } unless tabs.keys.compact_blank.size > 1
-
-        [[:tabs, tabs]]
+      blocks.chunk_while { |a, b| tab_key(a).present? && tab_key(b).present? }.flat_map do |run|
+        tab_group(run)
       end
+    end
+
+    def tab_group(run)
+      tabs = run.group_by { |block| tab_key(block) }
+      return run.map { |block| [:block, block] } unless tabs.keys.compact.size > 1
+
+      [[:tabs, tabs.to_h { |key, grouped| [tab_title(grouped, key), grouped] }]]
+    end
+
+    # Group on the default language's label, so a partly translated page keeps the same tabs in every language.
+    def tab_key(block)
+      return unless block.tab_capable?
+
+      block.tab_label(locale: I18n.default_locale).presence || block.tab_label.presence
+    end
+
+    def tab_title(blocks, key)
+      blocks.filter_map { |block| block.tab_label(fallback: false).presence }.first || key
     end
 
     def page_show_cache_key(page)
