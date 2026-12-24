@@ -5,7 +5,6 @@ module BetterTogether
   class PublicationArticle < PlatformRecord
     include Authorable
     include Identifier
-    include Reportable
     include Translatable
     include PublicationPlatformConsistency
 
@@ -36,5 +35,11 @@ module BetterTogether
     private
 
     def platform_parent_name = :issue
+
+    def moved_to_another_publisher?
+      return false unless publication_issue_id_changed?
+
+      BetterTogether::PublicationIssue.find_by(id: publication_issue_id_was)&.publication&.id != publication&.id
+    end
   end
 end

@@ -36,5 +36,6 @@ module BetterTogether
     private
 
     def platform_parent_name = :community
+    def moved_to_another_publisher? = community_id_changed?
   end
 end

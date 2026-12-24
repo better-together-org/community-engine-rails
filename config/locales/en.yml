@@ -5879,6 +5879,7 @@ en:
       already_confirmed: was already confirmed, please try signing in
       already_credited: is already credited in this role
       blank: can't be blank
+      cannot_move: cannot be moved to another publication
       confirmation: doesn't match %{attribute}
       confirmation_period_expired: needs to be confirmed within %{period}, please
         request a new one
@@ -5909,6 +5910,7 @@ en:
       not_saved:
         one: '1 error prohibited this %{resource} from being saved:'
         other: "%{count} errors prohibited this %{resource} from being saved:"
+      not_the_publication_platform: must be on the same platform as the publication
       not_the_record_platform: must be the same platform as the credited record
       odd: must be odd
       other_than: must be other than %{count}

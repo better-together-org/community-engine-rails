@@ -110,4 +110,26 @@ RSpec.describe BetterTogether::PublicationPolicy do
       expect(listed(user, BetterTogether::Publication)).not_to include(elsewhere.id)
     end
   end
+
+  it "gives someone who manages another platform's community nothing there through this one (AC-P10)" do
+    other = create(:better_together_platform)
+    other_community = create(:better_together_community, platform: other, privacy: 'public')
+    BetterTogether::PersonCommunityMembership.create!(
+      joinable: other_community, member: organizer.person, status: 'active',
+      role: BetterTogether::Role.find_default('community_organizer', platform: other)
+    )
+    elsewhere = create(:better_together_publication, platform: nil, community: other_community, published_at: nil)
+
+    expect(allowed?(organizer, elsewhere, :show)).to be(false)
+    expect(allowed?(organizer, BetterTogether::PublicationVolume.new(publication: elsewhere), :create)).to be(false)
+  end
+
+  it "lists a private community's public records for its members" do
+    issue
+    community.update!(privacy: 'community')
+
+    expect(listed(member, BetterTogether::Publication)).to include(publication.id)
+    expect(listed(member, BetterTogether::PublicationIssue)).to include(issue.id)
+    expect(listed(nil, BetterTogether::PublicationIssue)).not_to include(issue.id)
+  end
 end

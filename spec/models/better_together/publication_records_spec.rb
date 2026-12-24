@@ -66,4 +66,26 @@ RSpec.describe BetterTogether::Publication do
                                                                                         .and change(BetterTogether::PublicationIssue,
                                                                                                     :count).by(-1)
   end
+
+  it 'does not let a record move to another publication or community' do
+    elsewhere = create(:better_together_publication_volume)
+
+    expect(issue.update(volume: elsewhere)).to be(false)
+    expect(issue.errors[:volume]).to be_present
+    expect(article.reload.update(issue: create(:better_together_publication_issue))).to be(false)
+    expect(publication.reload.update(community: create(:better_together_community))).to be(false)
+  end
+
+  it 'lets an issue move between volumes of its own publication' do
+    other = create(:better_together_publication_volume, publication:)
+
+    expect(issue.update(volume: other)).to be(true)
+  end
+
+  it 'keeps a community that still publishes from being deleted' do
+    community = publication.community
+
+    expect(community.destroy).to be(false)
+    expect(described_class.where(id: publication.id)).to exist
+  end
 end

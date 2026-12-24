@@ -5995,6 +5995,7 @@ es:
       already_confirmed: ya ha sido confirmado, por favor intenta iniciar sesión
       already_credited: ya figura con esta función
       blank: no puede estar en blanco
+      cannot_move: no se puede mover a otra publicación
       confirmation: no coincide con %{attribute}
       confirmation_period_expired: necesita confirmarse dentro de %{period}, por favor
         solicita una nueva
@@ -6025,6 +6026,7 @@ es:
       not_saved:
         one: 'Ocurrió un error al tratar de guardar %{resource}:'
         other: 'Ocurrieron %{count} errores al tratar de guardar %{resource}:'
+      not_the_publication_platform: debe estar en la misma plataforma que la publicación
       not_the_record_platform: debe ser la misma plataforma que la del registro acreditado
       odd: debe ser impar
       other_than: debe ser distinto de %{count}

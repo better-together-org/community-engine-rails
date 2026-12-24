@@ -5991,6 +5991,7 @@ uk:
       already_confirmed: вже підтверджено, будь ласка, спробуйте увійти
       already_credited: уже вказано в цій ролі
       blank: не може бути пустим
+      cannot_move: не можна перемістити до іншого видання
       confirmation: не співпадає з %{attribute}
       confirmation_period_expired: потрібно підтвердити протягом %{period}, будь ласка
         запросіть новий
@@ -6023,6 +6024,7 @@ uk:
         many: "%{count} помилок заборонили збереження цього %{resource}:"
         one: '1 помилка заборонила збереження цього %{resource}:'
         other: "%{count} помилок заборонили збереження цього %{resource}:"
+      not_the_publication_platform: має бути на тій самій платформі, що й видання
       not_the_record_platform: має бути тією самою платформою, що й у запису
       odd: має бути непарним
       other_than: має бути іншим ніж %{count}

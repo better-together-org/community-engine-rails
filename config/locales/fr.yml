@@ -6046,6 +6046,7 @@ fr:
       already_confirmed: a déjà été confirmé(e)
       already_credited: est déjà crédité dans ce rôle
       blank: doit être rempli(e)
+      cannot_move: ne peut pas être déplacé vers une autre publication
       confirmation: ne concorde pas avec %{attribute}
       confirmation_period_expired: doit être confirmé(e) en %{period}, veuillez en
         demander un(e) autre
@@ -6077,8 +6078,9 @@ fr:
         one: 'une erreur a empêché ce (cet ou cette) %{resource} d’être enregistré(e) :'
         other: "%{count} erreurs ont empêché ce (cet ou cette) %{resource} d’être
           enregistré(e) :"
-      not_the_record_platform: doit être la même plateforme que celle de la fiche
+      not_the_publication_platform: doit être sur la même plateforme que la publication
         créditée
+      not_the_record_platform: doit être la même plateforme que celle de la fiche
       odd: doit être impair
       other_than: doit être différent de %{count}
       present: doit être vide

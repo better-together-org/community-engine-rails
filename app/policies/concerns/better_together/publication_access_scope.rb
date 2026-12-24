@@ -32,7 +32,7 @@ module BetterTogether
     def published_and_visible(table, in_member_communities)
       published = platform_scoped.published
       choices = [published.where(visible_privacy_query(table)),
-                 published.where(privacy: 'community').merge(in_member_communities)]
+                 published.where(effective_community_query(table)).merge(in_member_communities)]
       choices << published.where.not(privacy: 'private') if platform_content_manager?
 
       choices.map { |choice| platform_scoped.where(id: choice.select(:id)) }.reduce(:or)

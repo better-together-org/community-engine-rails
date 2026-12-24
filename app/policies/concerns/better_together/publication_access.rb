@@ -10,14 +10,22 @@ module BetterTogether
     include PlatformEditorialContent
 
     def index? = true
-    def show? = manage? || readable?
-    def create? = user.present? && manage?
+    def show? = on_this_platform? && (manage? || readable?)
+    def create? = user.present? && on_this_platform? && manage?
     alias new? create?
     def update? = user.present? && record_on_current_platform? && manage?
     alias edit? update?
     def destroy? = update?
 
     private
+
+    # A new record that has no platform yet will take its publication's.
+    def on_this_platform?
+      return true if record.is_a?(Class)
+
+      platform_id = record.platform_id || publication&.platform_id
+      platform_id.nil? || platform_id == current_platform&.id
+    end
 
     def manage?
       return create_somewhere? if record.is_a?(Class) || publication.nil?
@@ -26,8 +34,16 @@ module BetterTogether
     end
 
     def create_somewhere?
-      community = current_platform&.community
-      platform_manager?(current_platform) || community_content_manager?(community)
+      platform_manager?(current_platform) || community_content_manager?(current_platform&.community) ||
+        manages_a_community_here?
+    end
+
+    def manages_a_community_here?
+      return false unless agent
+
+      agent.person_community_memberships.active.map(&:joinable).any? do |community|
+        community.platform_id == current_platform&.id && community_content_manager?(community)
+      end
     end
 
     def community_content_manager?(community)
@@ -44,8 +60,6 @@ module BetterTogether
     end
 
     def readable?
-      return false unless record_on_current_platform?
-
       visibility_source.published? && public_or_member_scoped_community?(visibility_source) && parent_readable?
     end
   end

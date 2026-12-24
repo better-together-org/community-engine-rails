@@ -7,7 +7,6 @@ module BetterTogether
     include Authorable
     include Privacy
     include Publishable
-    include Reportable
     include Translatable
     include PublicationPlatformConsistency
 
@@ -50,5 +49,10 @@ module BetterTogether
 
     def platform_parent_name = :volume
     def platform_linked_names = %i[volume upload]
+
+    def moved_to_another_publisher?
+      publication_volume_id_changed? &&
+        BetterTogether::PublicationVolume.find_by(id: publication_volume_id_was)&.publication_id != volume&.publication_id
+    end
   end
 end
