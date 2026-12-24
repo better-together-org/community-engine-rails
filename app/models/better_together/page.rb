@@ -74,6 +74,8 @@ module BetterTogether
 
     belongs_to :sidebar_nav, class_name: 'BetterTogether::NavigationArea', optional: true
 
+    # Declared so the model loads before the column exists (from-scratch migration runs).
+    attribute :section_nav_placement, :string, default: 'side'
     enum :section_nav_placement, { side: 'side', top: 'top' }, prefix: :section_nav, validate: true
     belongs_to :creator, class_name: 'BetterTogether::Person', optional: true, inverse_of: :created_pages
 
