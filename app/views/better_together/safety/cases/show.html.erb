@@ -36,6 +36,21 @@
         </div>
       </div>
 
+      <% if @safety_case.report.source_monitoring? %>
+        <div class="card shadow-sm border-0 mb-4" id="safety-case-flagged-content">
+          <div class="card-body">
+            <h2 class="h5 mb-1"><%= t('better_together.monitoring_rules.review.title') %></h2>
+            <p class="small text-body-secondary">
+              <%= t("better_together.monitoring_rules.review.#{@safety_case.report.held_at ? 'is_held' : 'is_visible'}") %>
+              <%= t('better_together.monitoring_rules.review.logged') %>
+            </p>
+            <%= button_to t('better_together.monitoring_rules.review.reveal'),
+                          reveal_safety_case_flagged_content_path(@safety_case, locale: I18n.locale),
+                          class: 'btn btn-outline-primary', id: 'reveal-flagged-content', form: { data: { turbo: false } } %>
+          </div>
+        </div>
+      <% end %>
+
       <% if @safety_case.evidence.any? %>
         <div class="card shadow-sm border-0 mb-4" id="safety-case-evidence">
           <div class="card-body">

@@ -4,6 +4,8 @@ module BetterTogether
   module Joatu
     # Access control for Joatu::Request
     class RequestPolicy < PlatformRecordPolicy
+      prepend BetterTogether::HeldContentPolicy
+
       # Public requests are browseable without authentication; Scope filters to public-only for guests.
       # ConnectionRequests and MembershipRequests are always excluded from the public path.
       def index? = true
@@ -51,6 +53,8 @@ module BetterTogether
       end
 
       class Scope < PlatformRecordPolicy::Scope # rubocop:todo Style/Documentation
+        prepend BetterTogether::HeldContentScope
+
         MEMBERSHIP_REQUEST_TYPE   = 'BetterTogether::Joatu::MembershipRequest'
         CONNECTION_REQUEST_TYPE   = 'BetterTogether::Joatu::ConnectionRequest'
         PRIVATE_REQUEST_TYPES     = [MEMBERSHIP_REQUEST_TYPE, CONNECTION_REQUEST_TYPE].freeze

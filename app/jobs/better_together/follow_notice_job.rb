@@ -7,6 +7,9 @@ module BetterTogether
     queue_as :notifications
 
     def perform(record)
+      # Not claimed while held, so a release can still tell followers.
+      return if record.held?
+
       Current.platform = record.platform
       record.is_a?(BetterTogether::Post) ? announce_post(record) : announce_reply(record)
     end

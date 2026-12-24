@@ -5,6 +5,7 @@ module BetterTogether
   class Message < PlatformRecord
     include Reportable
     include Monitorable
+    include Holdable
 
     monitors :content
     include Broadcastable
@@ -16,7 +17,13 @@ module BetterTogether
 
     validates :content, presence: true
 
-    broadcasts_async_to :conversation, target: 'conversation_messages'
+    # As broadcasts_async_to, except that a held message is never pushed to other participants.
+    after_create_commit -> { broadcast_append_later_to conversation, target: 'conversation_messages' }, unless: :held?
+    after_update_commit -> { broadcast_replace_later_to conversation }, unless: :held?
+    after_update_commit -> { broadcast_remove_to conversation }, if: :held?
+    after_destroy_commit -> { broadcast_remove_to conversation }
+
+    scope :readable_by, ->(person) { without_held(all, except_author: person) }
 
     # Attributes permitted for strong parameters
     def self.permitted_attributes

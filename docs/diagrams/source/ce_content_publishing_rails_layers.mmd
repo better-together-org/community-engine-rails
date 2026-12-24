@@ -73,7 +73,7 @@ classDiagram
     class BetterTogether__Comment["Comment"] {
       <<Model>>
       table: better_together_comments
-      concerns: BetterTogetherId, BlockFilterable, Broadcastable, CommentFormatting +6
+      concerns: BetterTogetherId, BlockFilterable, Broadcastable, CommentFormatting +7
       weak refs: target: commentable, owner: seeds, owner: reports_received, owner: rich_text_rich_content
     }
     class BetterTogether__Content__Block["Content::Block\n(shared table family)"] {
@@ -106,21 +106,21 @@ classDiagram
       <<Model>>
       table: better_together_pages
       translates: content, slug, title
-      concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +25
+      concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +26
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +21
     }
     class BetterTogether__Post["Post"] {
       <<Model>>
       table: better_together_posts
       translates: content, slug, title
-      concerns: AnnouncesToFollowers, Attachments::Images, Authorable, Base64ImageInput +31
+      concerns: AnnouncesToFollowers, Attachments::Images, Authorable, Base64ImageInput +32
       weak refs: owner: seeds, owner: follows, owner: contributions, owner: authorships +23
     }
     class BetterTogether__Upload["Upload"] {
       <<Model>>
       table: better_together_uploads
       translates: description, name, slug
-      concerns: BetterTogetherId, ContentSecurity::ScannableAttachment, Creatable, FriendlySlug +9
+      concerns: BetterTogetherId, ContentSecurity::ScannableAttachment, Creatable, FriendlySlug +10
       weak refs: owner: seeds, owner: slugs, owner: reports_received, owner: file_attachment +8
     }
   }

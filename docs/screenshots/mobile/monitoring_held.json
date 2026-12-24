@@ -1,0 +1,48 @@
+{
+  "name": "monitoring_held",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-1",
+  "title": "Get cheap pills | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_held",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb",
+  "callouts": [
+    {
+      "selector": ".held-notice",
+      "title": "What the writer sees",
+      "bullets": [
+        "Only the writer can see it until a decision"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 122.0,
+        "width": 461.0,
+        "height": 82.0,
+        "right": 473.0,
+        "bottom": 204.0,
+        "center_x": 242.5,
+        "center_y": 163.0
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 122.0,
+        "width": 461.0,
+        "height": 82.0,
+        "right": 473.0,
+        "bottom": 204.0,
+        "center_x": 242.5,
+        "center_y": 163.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 224.0,
+        "width": 270.0,
+        "height": 190,
+        "score": 1053.0
+      }
+    }
+  ]
+}

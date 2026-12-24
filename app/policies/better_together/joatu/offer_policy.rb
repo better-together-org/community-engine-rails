@@ -4,6 +4,8 @@ module BetterTogether
   module Joatu
     # Access control for Joatu::Offer
     class OfferPolicy < PlatformRecordPolicy
+      prepend BetterTogether::HeldContentPolicy
+
       # Public offers are browseable without authentication; Scope filters to public-only for guests.
       def index? = true
 
@@ -36,6 +38,8 @@ module BetterTogether
       end
 
       class Scope < PlatformRecordPolicy::Scope # rubocop:todo Style/Documentation
+        prepend BetterTogether::HeldContentScope
+
         # rubocop:todo-next Metrics/MethodLength
         def resolve # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
           return scope.none unless current_platform

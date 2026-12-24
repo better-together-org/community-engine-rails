@@ -8,6 +8,6 @@
     <% end %>
   </div>
   <div id="conversations_list" class="row row-cols-1 d-none d-lg-flex">
-    <%= render(partial: 'better_together/conversations/conversation_with_last_message', collection: @conversations.limit(5), as: :conversation, cache: true)  || render(partial: 'better_together/conversations/empty') %>
+    <%= render(partial: 'better_together/conversations/conversation_with_last_message', collection: @conversations.limit(5), as: :conversation)  || render(partial: 'better_together/conversations/empty') %>
   </div>
 </div>

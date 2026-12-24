@@ -1,0 +1,48 @@
+{
+  "name": "monitoring_reveal",
+  "device": "desktop",
+  "url": "/en/host/safety/cases/03b88573-ca7c-42ec-b16a-28e2f9f59e06/flagged_content/reveal",
+  "title": "Flagged text | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_reveal",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb",
+  "callouts": [
+    {
+      "selector": "#flagged-content-text",
+      "title": "The flagged text alone",
+      "bullets": [
+        "Release it or uphold the flag"
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 262.0,
+        "width": 1296.0,
+        "height": 96.0,
+        "right": 1368.0,
+        "bottom": 358.0,
+        "center_x": 720.0,
+        "center_y": 310.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 262.0,
+        "width": 1296.0,
+        "height": 96.0,
+        "right": 1368.0,
+        "bottom": 358.0,
+        "center_x": 720.0,
+        "center_y": 310.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 378.0,
+        "width": 380,
+        "height": 132,
+        "score": 1099.0
+      }
+    }
+  ]
+}

@@ -66,6 +66,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Geography::SettlementRecords` | Settlementrecords | `Geography::Settlement` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Geography::Versioned` | Versioned | `Geography::Settlement`, `Geography::Region` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `GovernanceParticipant` | Governanceparticipant | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Holdable` | Holdable | `Upload`, `Comment`, `Post`, `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `HostsEvents` | Hostsevents | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Identifier` | Adds canonical identifiers and slug/lookup helpers used across APIs and UI. | `Role`, `ResourcePermission`, `Person` | Identifier reuse across platforms or mirrors can blur provenance without explicit platform context. |
 | `Identity` | Identity | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |

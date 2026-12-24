@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_190000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2456,12 +2456,14 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_190000) do
     t.uuid "platform_id"
     t.string "source", default: "person", null: false
     t.string "monitoring_digest"
+    t.datetime "held_at"
     t.index ["category"], name: "index_better_together_reports_on_category"
     t.index ["harm_level"], name: "index_better_together_reports_on_harm_level"
     t.index ["platform_id"], name: "index_better_together_reports_on_platform_id"
     t.index ["reportable_type", "reportable_id"], name: "index_bt_reports_on_monitored_record", unique: true, where: "((source)::text = 'monitoring'::text)"
     t.index ["reporter_id", "reportable_type", "reportable_id"], name: "index_better_together_reports_uniqueness", unique: true
     t.index ["reporter_id"], name: "index_better_together_reports_on_reporter_id"
+    t.index ["reportable_type", "reportable_id"], name: "index_bt_reports_holding", where: "(held_at IS NOT NULL)"
   end
 
   create_table "better_together_resource_permissions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

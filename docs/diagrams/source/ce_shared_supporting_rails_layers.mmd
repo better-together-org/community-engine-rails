@@ -445,6 +445,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__Safety__FlaggedContentsController["Safety::FlaggedContentsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__Safety__MonitoringRulesController["Safety::MonitoringRulesController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -509,19 +513,19 @@ classDiagram
       <<Model>>
       table: better_together_broadcasts
       translates: body, subject
-      concerns: BetterTogetherId, Monitorable, PlatformScoped, Reportable +2
+      concerns: BetterTogetherId, Holdable, Monitorable, PlatformScoped +3
       weak refs: owner: seeds, owner: reports_received, owner: string_translations, owner: text_translations +1
     }
     class BetterTogether__CommentAddedNotifier["CommentAddedNotifier\n(shared table family)"] {
       <<Model>>
       table: noticed_events
-      variants: CommunityInvitationNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier, FederationVisibilityStatusNotifier +17
+      variants: CommunityInvitationNotifier, ContentHeldNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier +18
       weak refs: target: record
     }
     class BetterTogether__CommentAddedNotifier__Notification["CommentAddedNotifier::Notification\n(shared table family)"] {
       <<Model>>
       table: noticed_notifications
-      variants: CommunityInvitationNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification, FederationVisibilityStatusNotifier::Notification +17
+      variants: CommunityInvitationNotifier::Notification, ContentHeldNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification +18
       weak refs: target: recipient
     }
     class BetterTogether__CommentConfig["CommentConfig"] {
@@ -951,6 +955,7 @@ classDiagram
   BetterTogether__RobotsTxtController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__ActionsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__AgreementsController --|> BetterTogether__ApplicationController
+  BetterTogether__Safety__FlaggedContentsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__MonitoringRulesController --|> BetterTogether__ApplicationController
   BetterTogether__SeedCatalogController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController

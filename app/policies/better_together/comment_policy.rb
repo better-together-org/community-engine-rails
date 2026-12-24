@@ -3,6 +3,8 @@
 module BetterTogether
   # Access control for comments
   class CommentPolicy < PlatformRecordPolicy
+    prepend BetterTogether::HeldContentPolicy
+
     include SelfServicePublishablePolicy
 
     def show?
@@ -51,6 +53,8 @@ module BetterTogether
 
     # Scope for resolving visible comments
     class Scope < PlatformRecordPolicy::Scope
+      prepend BetterTogether::HeldContentScope
+
       def resolve
         # Richer than plain include_creator: the comment list renders each creator via
         # the people/mention partial, which needs the creator's translated slug (for

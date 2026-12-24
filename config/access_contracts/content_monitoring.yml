@@ -1,7 +1,10 @@
 # Access contract: content monitoring (watch list and automated reports).
 # See communities.yml for how rows are matched.
-# An automated report has no reporter: only safety reviewers see it (spec/policies/better_together/monitoring_report_policy_spec.rb).
+# An automated report has no reporter: only safety reviewers see it (spec/policies/better_together/report_policy_monitoring_spec.rb).
 # Checking runs inside the application; nothing is sent anywhere.
+# Held content: only its writer reads a held record, whatever roles the viewer has. Safety reviewers read the
+# flagged text alone through the case (each read noted on it), then release or uphold (CasePolicy#show? and
+# #update?). Proven in spec/policies/better_together/held_content_policy_spec.rb.
 subsystem: content_monitoring
 title: Content monitoring
 summary: The words and link domains a platform watches for, and who may see and change that list.
@@ -12,6 +15,7 @@ deferred_policies: {}
 controllers:
   - better_together/safety/monitoring_rules
   - better_together/api/v1/monitoring_rules
+  - better_together/safety/flagged_contents
 
 decisions: {}
 

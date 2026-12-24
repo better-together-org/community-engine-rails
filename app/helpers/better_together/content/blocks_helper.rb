@@ -106,7 +106,9 @@ module BetterTogether
         ids = block.parsed_resource_ids
 
         scope = if ids.any?
-                  resource_class.where(id: ids)
+                  picked = resource_class.where(id: ids)
+                  # Hand-picked records skip the policy scope, and a block's output may be cached for all.
+                  resource_class.include?(BetterTogether::Holdable) ? resource_class.without_held(picked) : picked
                 else
                   policy_scope(resource_class)
                 end

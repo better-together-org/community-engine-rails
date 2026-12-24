@@ -1,6 +1,6 @@
 <!-- app/views/conversations/_conversation.html.erb -->
 
-<%# locals: (conversation:, last_message: conversation.messages.last) %>
+<%# locals: (conversation:, last_message: conversation.messages.readable_by(current_person).last) %>
 
 <li id="<%= dom_id(conversation) %>" class="<%= dom_class(conversation) %> list-group-item rounded-0 <%= 'active' if conversation == @conversation %>">
   <%= link_to conversation_path(conversation), class: "stretched-link text-decoration-none d-flex justify-content-between" do %>

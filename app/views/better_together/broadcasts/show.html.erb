@@ -1,5 +1,6 @@
 <% content_for :page_title, @broadcast.subject %>
 
+<%= render 'better_together/shared/held_notice', record: @broadcast %>
 <div class="container my-4" id="broadcast-show">
   <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
     <div>

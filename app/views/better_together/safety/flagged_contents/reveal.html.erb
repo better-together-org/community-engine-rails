@@ -1,0 +1,30 @@
+<% content_for :page_title, t('better_together.monitoring_rules.review.title') %>
+
+<div class="container my-4" id="flagged-content">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0"><%= t('better_together.monitoring_rules.review.title') %></h1>
+    <%= link_to t('better_together.monitoring_rules.review.back'),
+                safety_case_path(@safety_case, locale: I18n.locale),
+                class: 'btn btn-outline-secondary', id: 'back-to-case' %>
+  </div>
+
+  <p><%= t('better_together.monitoring_rules.review.hint') %></p>
+  <p class="fw-semibold" id="flagged-content-state">
+    <%= t("better_together.monitoring_rules.review.#{@safety_case.report.held_at ? 'is_held' : 'is_visible'}") %>
+  </p>
+
+  <div class="card shadow-sm border-0 mb-3">
+    <div class="card-body text-break" id="flagged-content-text">
+      <%= @flagged_text ? simple_format(h(@flagged_text)) : t('better_together.monitoring_rules.review.gone') %>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2" id="flagged-content-actions">
+    <%= button_to t("better_together.monitoring_rules.review.#{@safety_case.report.held_at ? 'release' : 'dismiss'}"),
+                  release_safety_case_flagged_content_path(@safety_case, locale: I18n.locale),
+                  class: 'btn btn-outline-secondary', id: 'release-flagged-content' %>
+    <%= button_to t('better_together.monitoring_rules.review.uphold'),
+                  uphold_safety_case_flagged_content_path(@safety_case, locale: I18n.locale),
+                  class: 'btn btn-danger', id: 'uphold-flagged-content' %>
+  </div>
+</div>

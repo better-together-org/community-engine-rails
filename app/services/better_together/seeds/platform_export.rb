@@ -60,6 +60,8 @@ module BetterTogether
 
       def scope_for(definition)
         rows = owned_rows(definition)
+        # A packet is planted without its safety cases, so what is held would arrive readable.
+        rows = definition.model.without_held(rows) if definition.model.include?(BetterTogether::Holdable)
         return rows unless @viewer && definition.viewer_scoped
 
         return definition.viewer_scoped.call(rows, @viewer, @platform) if definition.viewer_scoped.respond_to?(:call)

@@ -9,6 +9,8 @@ module BetterTogether
     def perform(broadcast_id)
       broadcast = BetterTogether::Broadcast.find_by(id: broadcast_id)
       return unless broadcast
+      # Held until a reviewer releases it, which queues this again.
+      return if broadcast.held?
 
       event = broadcast.with_lock { deliver(broadcast) if broadcast.due? }
       # Queued after the commit, so the delivery job can always read the notices.

@@ -4,6 +4,8 @@ module BetterTogether
   module ContentMonitoring
     # Checks one saved record and opens, or adds to, the single automated safety case about it.
     class Check
+      include Reason
+
       RATE_WINDOW = 10.minutes
       RATE_LIMIT = 15
 
@@ -68,19 +70,32 @@ module BetterTogether
 
       def open_case(report, matches, worst, digest)
         report.assign_attributes(details(matches, worst, digest))
+        report.held_at = hold_time(report)
         report.save!
+        announce_hold(report) if report.held_at
       end
 
       # A new or worse match moves the case with it and tells reviewers again.
       def update_case(report, matches, worst, digest)
         escalated = report.harm_level != 'high' && worst.severity == 'high'
-        report.update!(details(matches, worst, digest))
+        update_report(report, matches, worst, digest)
         safety_case = report.safety_case
         return unless safety_case
 
         reopened = reopen(safety_case)
         escalate(safety_case, report) if escalated
-        BetterTogether::SafetyReportNotificationService.new(report).notify_submission if reopened || escalated
+        return unless reopened || escalated
+
+        after_save_is_committed { BetterTogether::SafetyReportNotificationService.new(report).notify_submission }
+      end
+
+      # A hold stays until a reviewer releases it, whatever the text now says.
+      def update_report(report, matches, worst, digest)
+        held_before = report.held_at
+        report.assign_attributes(details(matches, worst, digest))
+        report.held_at = held_before || hold_time(report)
+        report.save!
+        announce_hold(report) if report.held_at && !held_before
       end
 
       def escalate(safety_case, report)
@@ -89,21 +104,29 @@ module BetterTogether
         safety_case.save!
       end
 
+      # Only a severe match holds, and only what a member posted; a release is a reviewer's to make.
+      def hold_time(report)
+        Time.current if report.harm_level == 'high' && record.is_a?(BetterTogether::Holdable)
+      end
+
+      def announce_hold(report)
+        column = BetterTogether::Holdable.writer_column(record.class)
+        writer = column && BetterTogether::Person.find_by(id: record[column])
+        return unless writer
+
+        after_save_is_committed { BetterTogether::ContentHeldNotifier.with(record: report).deliver_later(writer) }
+      end
+
+      # The check runs inside the member's save; a delivery job must not run before its rows exist.
+      def after_save_is_committed(&)
+        ActiveRecord.after_all_transactions_commit(&)
+      end
+
       # No words from the record are copied here: reviewers read them from the record itself.
       def details(matches, worst, digest)
         { platform:, category: worst.category, harm_level: worst.severity == 'high' ? 'high' : 'low',
           requested_outcome: 'content_review', consent_to_contact: false, reason: reason(matches),
           monitoring_digest: digest }
-      end
-
-      # Stored once and read by reviewers, so not written in the author's language.
-      def reason(matches)
-        I18n.with_locale(I18n.default_locale) do
-          labels = matches.map do |match|
-            I18n.t("better_together.monitoring_rules.matches.#{match.label}", value: match.value)
-          end
-          I18n.t('better_together.monitoring_rules.matched', matches: labels.uniq.to_sentence)
-        end
       end
 
       def reopen(safety_case)

@@ -41,7 +41,7 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
         capybara_sign_in_user(manager.email, password)
         visit path
         expect(page).to have_css(selector)
-        page.execute_script("document.querySelectorAll('.alert').forEach((el) => el.remove())")
+        page.execute_script("document.querySelectorAll('.alert:not(.held-notice)').forEach((el) => el.remove())")
         page.execute_script('document.querySelector(arguments[0]).scrollIntoView({ block: "center", behavior: "instant" })',
                             selector)
       end
@@ -60,5 +60,30 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
     expect_both_captures('monitoring_case', better_together.safety_case_path(safety_case, locale: I18n.default_locale),
                          selector: '#safety-case-reporter', title: 'Raised automatically',
                          bullets: ['No person is named as reporter', 'The reason names the rule, not the words'])
+  end
+
+  it 'captures the reveal of held content and what its writer sees' do
+    held = create(:better_together_post, :published, :public, platform:, creator: manager.person,
+                                                              author: manager.person, title: 'Get cheap pills')
+    safety_case = BetterTogether::Report.holding.find_by!(reportable: held).safety_case
+    case_path = better_together.safety_case_path(safety_case, locale: I18n.default_locale)
+    expect_both_captures('monitoring_flagged', case_path,
+                         selector: '#safety-case-flagged-content', title: 'Read only when asked',
+                         bullets: ['The flagged text is not on the page', 'Each reading is noted on the case'])
+
+    [['monitoring_reveal', [{ id: 'reveal', selector: '#flagged-content-text', title: 'The flagged text alone',
+                              bullets: ['Release it or uphold the flag'] }]],
+     ['monitoring_reveal_plain', []]].each do |file, callouts|
+      BetterTogether::CapybaraScreenshotEngine.capture(file, device: :both, metadata: metadata_for(file), callouts:) do
+        capybara_sign_in_user(manager.email, password)
+        visit case_path
+        click_button I18n.t('better_together.monitoring_rules.review.reveal')
+        expect(page).to have_css('#flagged-content-text')
+      end
+    end
+
+    expect_both_captures('monitoring_held', better_together.post_path(held, locale: I18n.default_locale),
+                         selector: '.held-notice', title: 'What the writer sees',
+                         bullets: ['Only the writer can see it until a decision'])
   end
 end
