@@ -499,7 +499,7 @@ module BetterTogether
       vars = self.class.with_rgb_companions(values.slice(*ALL_COLOR_KEYS))
       vars['--bts-font'] = FONT_STACKS[self['font']] if self['font']
       vars['--bts-radius'] = RADII[self['radius']] if self['radius']
-      vars.merge!(size_variables)
+      vars.merge!(size_variables, nav_active_text_variables)
       vars
     end
 
@@ -523,6 +523,15 @@ module BetterTogether
     end
 
     private
+
+    # Without a chosen text colour, black or white, whichever reads on the highlight in both colour modes.
+    def nav_active_text_variables
+      background = self['nav_active_bg']
+      return {} if background.blank? || self['nav_active_text'].present?
+
+      text = %w[#000000 #ffffff].max_by { |colour| self.class.contrast_ratio(colour, background) }
+      { '--bts-nav-active-text' => text }
+    end
 
     def size_variables
       sizes = HEADING_SIZES.fetch(self['heading_size'], [])

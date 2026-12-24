@@ -36,6 +36,17 @@ module BetterTogether
       day_label(first, last)
     end
 
+    # When a reminder of this kind is due, or nil when it would make no sense. Day events get one, at 9:00 the day
+    # before; year events have no date to count down to.
+    def reminder_time(type)
+      return if starts_at.blank? || dated_to_year?
+
+      local = starts_at.in_time_zone(timezone)
+      return (type == '24_hours' ? local - 15.hours : nil) if dated_to_day?
+
+      { '24_hours' => local - 24.hours, '1_hour' => local - 1.hour, 'start_time' => local }[type]
+    end
+
     # What schema.org and similar formats want: a full time, a date, or a year.
     def machine_date(value)
       return if value.blank?
@@ -77,7 +88,8 @@ module BetterTogether
       return unless starts_at && (dated_to_day? || dated_to_year?)
 
       self.starts_at, self.ends_at = whole_period(dated_to_year? ? :year : :day)
-      self.duration_minutes = ((ends_at - starts_at) / 60.0).round
+      # Rounded down so start plus duration stays on the last day, which recurring events rely on.
+      self.duration_minutes = ((ends_at - starts_at) / 60.0).floor
     end
 
     def whole_period(period)

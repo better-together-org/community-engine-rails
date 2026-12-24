@@ -117,7 +117,7 @@
             <%= form.select :main_page_id,
               options_for_select(event_main_page_options(event), event.main_page_id),
               { include_blank: true },
-              class: 'form-select', id: 'event_main_page_id', data: { controller: 'better_together--slim_select' },
+              class: 'form-select', id: 'event_main_page_id', data: { controller: 'better_together--slim-select' },
               'aria-describedby': dom_id(event, :main_page_hint) %>
             <small class="form-text text-muted" id="<%= dom_id(event, :main_page_hint) %>"><%= t('better_together.events.hints.main_page') %></small>
             <% if event.errors[:main_page_id].any? %>
