@@ -391,7 +391,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_045348) do
     t.uuid "commentable_id", null: false
     t.string "permission", default: "inherit", null: false
     t.string "visibility", default: "inherit", null: false
+    t.uuid "platform_id"
     t.index ["commentable_type", "commentable_id"], name: "bt_comment_configs_on_commentable", unique: true
+    t.index ["platform_id"], name: "bt_comment_configs_on_platform"
   end
 
   create_table "better_together_comments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3095,6 +3097,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_045348) do
   add_foreign_key "better_together_checklist_items", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_checklists", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_checklists", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_comment_configs", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_comments", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_comments", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_communities", "better_together_people", column: "creator_id"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:25:50Z",
+  "generated_at": "2026-12-24T10:50:45Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -7278,12 +7278,6 @@
           "source_subsystem": "content_publishing"
         },
         {
-          "from": "BetterTogether::Category",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "content_publishing"
-        },
-        {
           "from": "BetterTogether::Categorization",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -7333,6 +7327,12 @@
         },
         {
           "from": "BetterTogether::Authorship",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Category",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "content_publishing"
@@ -8287,6 +8287,12 @@
         },
         {
           "from": "BetterTogether::InboundEmailMessage",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::CommentConfig",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -13670,9 +13676,9 @@
           "capability": "Images",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Category",
             "Page",
-            "Post"
+            "Post",
+            "Category"
           ]
         },
         {
@@ -13708,13 +13714,13 @@
             "Content::Link",
             "Upload",
             "Comment",
-            "Category",
             "Categorization",
             "CallForInterest",
             "Page",
             "Content::Block",
             "Post",
             "Authorship",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -13965,10 +13971,10 @@
           "risk": "Slug uniqueness and routing ambiguity become cross-domain concerns when federation is involved.",
           "included_by": [
             "Upload",
-            "Category",
             "CallForInterest",
             "Page",
-            "Post"
+            "Post",
+            "Category"
           ]
         },
         {
@@ -13987,10 +13993,10 @@
           "risk": "Identifier reuse across platforms or mirrors can blur provenance without explicit platform context.",
           "included_by": [
             "Upload",
-            "Category",
             "CallForInterest",
             "Page",
-            "Post"
+            "Post",
+            "Category"
           ]
         },
         {
@@ -14082,9 +14088,9 @@
           "capability": "Viewable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Category",
             "Page",
-            "Post"
+            "Post",
+            "Category"
           ]
         },
         {
@@ -14131,13 +14137,13 @@
           "included_by": [
             "Upload",
             "Comment",
-            "Category",
             "Categorization",
             "CallForInterest",
             "Page",
             "Content::Block",
             "Post",
             "Authorship",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14171,8 +14177,8 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Content::PageBlock",
-            "Category",
-            "Authorship"
+            "Authorship",
+            "Category"
           ]
         },
         {
@@ -14191,11 +14197,11 @@
           "risk": "Shared helpers can over-broaden access when “community” or admin semantics drift.",
           "included_by": [
             "Upload",
-            "Category",
             "CallForInterest",
             "Page",
             "Content::Block",
             "Post",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14229,11 +14235,11 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Upload",
-            "Category",
             "CallForInterest",
             "Page",
             "Content::Block",
             "Post",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14266,9 +14272,9 @@
           "capability": "Adds protected-record safeguards for records that should resist accidental mutation/deletion.",
           "risk": "Protected status can be mistaken for an authorization model when it is only a lifecycle safeguard.",
           "included_by": [
-            "Category",
             "Page",
             "Content::Block",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14312,11 +14318,11 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Upload",
-            "Category",
             "CallForInterest",
             "Page",
             "Content::Block",
             "Post",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14402,13 +14408,13 @@
             "Content::Link",
             "Upload",
             "Comment",
-            "Category",
             "Categorization",
             "CallForInterest",
             "Page",
             "Content::Block",
             "Post",
             "Authorship",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14488,11 +14494,11 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Upload",
-            "Category",
             "CallForInterest",
             "Page",
             "Content::Block",
             "Post",
+            "Category",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14534,9 +14540,9 @@
           "capability": "Adds view-tracking hooks and reader-facing display helpers.",
           "risk": "View analytics and cache helpers can become privacy-sensitive telemetry surfaces.",
           "included_by": [
-            "Category",
             "Page",
-            "Post"
+            "Post",
+            "Category"
           ]
         },
         {
@@ -27447,6 +27453,10 @@
               "uuid FK"
             ],
             [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
               "commentable_type",
               "string"
             ],
@@ -27460,9 +27470,17 @@
             ]
           ],
           "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
             "InclusionValidator: commentable_type (in=dynamic)"
           ],
-          "belongs_to": [],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            }
+          ],
           "polymorphic": [
             {
               "direction": "belongs_to",
@@ -27480,10 +27498,19 @@
           "translated_attributes": [],
           "concerns": [
             "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
-          "cross_subsystem_targets": []
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
         },
         {
           "name": "BetterTogether::CommunityInvitationNotifier",
@@ -36103,6 +36130,29 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::V1::CategoriesController",
+          "label": "Api::V1::CategoriesController",
+          "source_path": "app/controllers/better_together/api/v1/categories_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization"
+          ]
+        },
+        {
+          "name": "BetterTogether::Api::V1::CommentsController",
+          "label": "Api::V1::CommentsController",
+          "source_path": "app/controllers/better_together/api/v1/comments_controller.rb",
+          "superclass": "BetterTogether::Api::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::Api::LocaleScoping",
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::PerUserThrottling"
+          ]
+        },
+        {
           "name": "BetterTogether::Api::V1::CommunitiesController",
           "label": "Api::V1::CommunitiesController",
           "source_path": "app/controllers/better_together/api/v1/communities_controller.rb",
@@ -37595,6 +37645,8 @@
             "Api::V1::EventsController",
             "Api::V1::ConversationsController",
             "Api::V1::CommunitiesController",
+            "Api::V1::CommentsController",
+            "Api::V1::CategoriesController",
             "Api::V1::BlocksController",
             "Api::V1::AuthorshipsController"
           ]
@@ -37639,6 +37691,8 @@
             "Api::V1::EventsController",
             "Api::V1::ConversationsController",
             "Api::V1::CommunitiesController",
+            "Api::V1::CommentsController",
+            "Api::V1::CategoriesController",
             "Api::V1::BlocksController",
             "Api::V1::AuthorshipsController"
           ]
@@ -37691,7 +37745,6 @@
             "FederationContentGrant",
             "EventSeriesSession",
             "EventOccurrence",
-            "CommentConfig",
             "AgentGrant",
             "OperatorPlatform",
             "OauthPlatform",
@@ -37719,6 +37772,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "CommentConfig",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -38364,7 +38418,8 @@
           "capability": "Peruserthrottling",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "CommentsController"
+            "CommentsController",
+            "Api::V1::CommentsController"
           ]
         },
         {
@@ -38509,6 +38564,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "CommentConfig",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -38720,7 +38776,6 @@
             "FederationContentGrant",
             "EventSeriesSession",
             "EventOccurrence",
-            "CommentConfig",
             "AgentGrant",
             "OperatorPlatform",
             "OauthPlatform",
@@ -38748,6 +38803,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "CommentConfig",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -38924,6 +38980,12 @@
         },
         {
           "from": "BetterTogether::CommentAddedNotifier::Notification",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::CommentConfig",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

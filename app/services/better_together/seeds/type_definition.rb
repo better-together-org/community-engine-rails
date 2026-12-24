@@ -8,6 +8,8 @@ module BetterTogether
     # record is found again (natural key), what a packet may write, and what it points at.
     # Built through the Registry DSL, frozen once registered.
     class TypeDefinition
+      include TypeProfiles
+
       HOOKS = %i[before_resolve transform before_save after_plant export_scope].freeze
       Reference = Data.define(:name, :types, :optional, :many) do
         def initialize(name:, types:, optional:, many: false) = super
@@ -16,7 +18,7 @@ module BetterTogether
 
       attr_reader :name, :model_name, :natural_key_columns, :natural_key_via_attribute, :within, :by_refs, :matching_attributes, :platform_column,
                   :writable_attributes, :translated_attributes, :references, :attachments,
-                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile
+                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile, :viewer_scoped
 
       def initialize(name)
         @name = name.to_sym
@@ -32,6 +34,7 @@ module BetterTogether
         @attachments = {}
         @depends_on = []
         @hooks = {}
+        @viewer_scoped = false
       end
 
       def model
@@ -47,42 +50,16 @@ module BetterTogether
         return find_by_refs(scope, parent_refs, attributes) if by_refs.any?
 
         scope = scope.where(within_column => parent_refs.fetch(within).id) if within
+        # Subclasses may share a natural-key value (a category identifier is unique per type).
+        scope = scope.where(sti_column => attributes['type']) if natural_key_via_attribute && sti_column && attributes&.dig('type')
         column = natural_key_columns.first.to_s
         # An attribute with the key's own name overrides the key when written, so it is also what is stored.
         value = natural_key_via_attribute ? attributes&.dig(column) : (attributes&.dig(column) || key)
-        value.nil? ? nil : scope.find_by(natural_key_columns.first => stored_form(natural_key_columns.first, value))
+        value.nil? ? nil : scope.find_by(natural_key_columns.first => match_value(value))
       end
 
       def writable?(attribute)
         (writable_attributes + translated_attributes).include?(attribute.to_sym)
-      end
-
-      # What a record of the given subclass may carry: the type's own declarations plus whatever the
-      # `sti_profile` derives from that subclass (its translated fields, attachments and references).
-      # An unknown or missing subclass gets the base declarations only.
-      def writable_attributes_for(type)
-        writable_attributes + profile_for(type).fetch(:attributes, [])
-      end
-
-      def translated_attributes_for(type)
-        (translated_attributes + profile_for(type).fetch(:translated, [])).uniq
-      end
-
-      def attachments_for(type)
-        profile_for(type).fetch(:attachments, []).to_h { |name| [name.to_sym, Attachment.new(name.to_sym, false)] }.merge(attachments)
-      end
-
-      def references_for(type)
-        profile_for(type).fetch(:references, {}).to_h do |slot, spec|
-          [slot.to_sym, Reference.new(name: slot.to_sym, types: Array(spec[:to]).map(&:to_sym), optional: spec.fetch(:optional, true),
-                                      many: spec.fetch(:many, false))]
-        end.merge(references)
-      end
-
-      def profile_for(type)
-        return {} unless sti_profile && type.present? && sti_allowed&.call&.include?(type.to_s)
-
-        sti_profile.call(type.to_s.constantize)
       end
 
       def hook(name)
@@ -125,6 +102,15 @@ module BetterTogether
         probe.public_send(column)
       rescue StandardError
         value
+      end
+
+      # Packets carry times to the millisecond, so a time key matches anything stored within that millisecond.
+      def match_value(value)
+        stored = stored_form(natural_key_columns.first, value)
+        return stored unless stored.respond_to?(:utc)
+
+        from = stored.floor(3)
+        from...(from + 0.001)
       end
 
       def within_column
@@ -181,6 +167,13 @@ module BetterTogether
 
         def attachment(name, many: false)
           @definition.attachments[name.to_sym] = Attachment.new(name.to_sym, many)
+        end
+
+        # Records members can see only some of. An export made for a viewer carries just what their policy
+        # scope returns; the operator's full export ignores this.
+        # A block replaces the policy scope with its own rule: |rows, viewer, platform|.
+        def viewer_scoped(&rule)
+          @definition.instance_variable_set(:@viewer_scoped, rule || true)
         end
 
         def position(column)

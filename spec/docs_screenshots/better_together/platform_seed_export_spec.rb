@@ -18,7 +18,8 @@ RSpec.describe 'Documentation screenshots for platform seed export',
     skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
 
     Current.platform = host_platform
-    BetterTogether::Seeds::ExportJob.perform_now(tenant.id)
+    manager = BetterTogether.user_class.find_by!(email: 'manager@example.test')
+    BetterTogether::Seeds::ExportJob.perform_now(tenant.id, manager.id)
   end
 
   after do

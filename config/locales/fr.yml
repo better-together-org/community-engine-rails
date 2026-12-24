@@ -1002,7 +1002,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1043,6 +1043,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'
@@ -6757,11 +6773,12 @@ fr:
       host_dashboard: Tableau de Bord Hôte
     confirm_delete: Confirmer la suppression
     seed_export:
-      description: 'Téléchargez tout ce que possède cette plateforme sous forme de
-        paquet de semences : contenu, fichiers, navigation, redirections, rôles, ainsi
-        que ses personnes et adhésions. Les identifiants de connexion ne sont jamais
-        inclus. Vous pouvez importer le paquet lors de la mise en place d’une plateforme
-        sur un autre hôte.'
+      description: 'Téléchargez sous forme de paquet de semences ce que vous pouvez
+        consulter sur cette plateforme : contenu, fichiers, navigation, redirections,
+        rôles, personnes et adhésions. Le contenu privé que vous ne pouvez pas consulter
+        est omis ; l’opérateur du serveur peut faire une exportation complète. Les
+        identifiants de connexion ne sont jamais inclus. Vous pouvez importer le paquet
+        lors de la mise en place d’une plateforme sur un autre serveur.'
       download: Télécharger le paquet
       refresh: Actualiser
       start: Préparer l’exportation
