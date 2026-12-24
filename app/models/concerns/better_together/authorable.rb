@@ -227,7 +227,8 @@ module BetterTogether
     # The uniqueness rule on Authorship cannot see two new rows saved together.
     def contributions_are_listed_once
       # target holds new nested rows even when the saved ones were never loaded.
-      rows = association(:contributions).target.reject(&:marked_for_destruction?)
+      # Rows with nobody picked yet are reported by their own presence errors.
+      rows = association(:contributions).target.reject { |row| row.marked_for_destruction? || row.author_id.blank? }
       return unless rows.group_by { |row| contribution_identity(row) }.values.any? { |same| repeated_edit?(same) }
 
       errors.add(:base, :duplicate_contribution)

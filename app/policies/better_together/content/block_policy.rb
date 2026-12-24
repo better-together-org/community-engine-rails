@@ -97,7 +97,15 @@ module BetterTogether
 
         BetterTogether::PostPolicy.new(user, BetterTogether::Post.new).create? ||
           BetterTogether::PagePolicy.new(user, BetterTogether::Page.new).create? ||
+          community_content_manager_here? ||
           credited_writer_here?
+      end
+
+      # Content managers of any community of this platform, not only its host community.
+      def community_content_manager_here?
+        agent.person_community_memberships.active.map(&:joinable).any? do |community|
+          community.platform_id == Current.platform&.id && permitted_to?('manage_community_content', community)
+        end
       end
 
       def credited_writer_here?

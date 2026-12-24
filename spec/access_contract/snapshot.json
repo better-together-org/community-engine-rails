@@ -3979,6 +3979,66 @@
         }
       }
     },
+    "record_picker": {
+      "resource_search": {
+        "anonymous": {
+          "any": "deny"
+        },
+        "blocked_user": {
+          "any": "na"
+        },
+        "community_contributor": {
+          "any": "deny"
+        },
+        "community_member": {
+          "any": "deny"
+        },
+        "community_organizer": {
+          "any": "allow"
+        },
+        "platform_manager": {
+          "any": "allow"
+        },
+        "platform_steward": {
+          "any": "allow"
+        },
+        "record_owner": {
+          "any": "na"
+        },
+        "signed_in_non_member": {
+          "any": "deny"
+        }
+      },
+      "search_blocks": {
+        "anonymous": {
+          "any": "deny"
+        },
+        "blocked_user": {
+          "any": "na"
+        },
+        "community_contributor": {
+          "any": "deny"
+        },
+        "community_member": {
+          "any": "deny"
+        },
+        "community_organizer": {
+          "any": "deny"
+        },
+        "platform_manager": {
+          "any": "allow"
+        },
+        "platform_steward": {
+          "any": "allow"
+        },
+        "record_owner": {
+          "any": "na"
+        },
+        "signed_in_non_member": {
+          "any": "deny"
+        }
+      }
+    },
     "upload": {
       "create": {
         "anonymous": {
