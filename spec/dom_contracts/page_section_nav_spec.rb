@@ -36,6 +36,14 @@ RSpec.describe 'Section menu band DOM contract', :as_platform_manager, type: :re
     expect(html.at_css('#page-section-nav').text).not_to include('Hidden entry')
   end
 
+  it 'links the section name to its own page instead of listing it twice' do
+    nav.navigation_items.find_by(linkable: page_record).linkable.update!(title: section_name)
+    html = document
+
+    expect(html.css('#page-section-nav a').count { |link| link.text.strip == section_name }).to eq(1)
+    expect(html.at_css('#page-section-nav-name a[aria-current="page"]')).to be_present
+  end
+
   it 'keeps the side column by default' do
     page_record.update!(section_nav_placement: 'side')
     html = document
