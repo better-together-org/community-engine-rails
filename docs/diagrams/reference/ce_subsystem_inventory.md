@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T15:58:21Z`.
+Generated from live Rails reflections at `2026-12-24T16:56:34Z`.
 
 ## Identity, access, and memberships
 
@@ -791,6 +791,10 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | Api::V1::PersonCommunityMembershipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::PersonDataExportsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::PersonDeletionRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::V1::PublicationArticlesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit` |
+| Api::V1::PublicationIssuesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit` |
+| Api::V1::PublicationVolumesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit` |
+| Api::V1::PublicationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::QuotaBalancesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::QuotaUsagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::QuotasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |

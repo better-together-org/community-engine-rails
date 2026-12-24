@@ -37,6 +37,15 @@ at a private file saves with a warning.
 - **Contributor index:** the people block's contributors filter counts credits on publications, issues and articles as well as pages and posts.
 - **Publication issues block:** a page block listing the latest published issues of one publication (1 to 24, default 4). It shows nothing to a viewer who may not open the publication, and never reaches another platform's publication. It travels in seed packets as a `content_block` pointing at its `publication`.
 
+## API
+
+`publications`, `publication_volumes`, `publication_issues` and `publication_articles` under `/api/v1`, governed by the same policies as the screens.
+
+- A parent (`community_id`, `publication_id`, `publication_volume_id`, `publication_issue_id`) is named on create and cannot be changed.
+- `description`, `overview` and `summary` are HTML. `upload_id` must be a PDF the writer may choose, or the one the issue already has.
+- Credits are managed through the `authorships` endpoint.
+- A credential limited to one community reads only that community's publications and cannot create volumes, issues or articles.
+
 ## Diagrams
 
 ```mermaid
@@ -118,3 +127,22 @@ flowchart TD
 ```
 
 - [Mermaid source](../../diagrams/source/publication_credit_surfaces_process.mmd)
+
+### API requests
+
+```mermaid
+%% Publication records over the API
+flowchart TD
+  req["/api/v1/publication... request"] --> who{Signed in or agent token?}
+  who -->|No| deny401[401]
+  who -->|Yes| limited{Credential limited to one community?}
+  limited -->|Creating a volume, issue or article| deny403[403]
+  limited -->|Reading| narrow[Publications of that community only, no volumes, issues or articles]
+  limited -->|No| scope[Records through the policy scope]
+  narrow --> policy
+  scope --> policy{Policy allows the action?}
+  policy -->|No| nf[404]
+  policy -->|Yes| done[Read or saved, parent fixed at creation]
+```
+
+- [Mermaid source](../../diagrams/source/publication_api_flow.mmd)
