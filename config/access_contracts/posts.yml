@@ -14,6 +14,7 @@ controllers:
   - better_together/posts
   - better_together/comments
   - better_together/api/v1/posts
+  - better_together/api/v1/comments
 controller_allowlist: {}
 
 decisions:
@@ -93,7 +94,7 @@ resources:
     title: Reply
     states: [public, community, private]
     permissions: [manage_community_content, manage_platform, manage_platform_settings]
-    controllers: [better_together/comments]
+    controllers: [better_together/comments, better_together/api/v1/comments]
     rules:
       - {id: own_reply, question: "Did the actor write the reply?", on_yes: allow}
       - {id: post_visible, question: "Can the actor see the published post in the posts scope, and do the post's reply visibility settings allow it?", on_yes: allow}
