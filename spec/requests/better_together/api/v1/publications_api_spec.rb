@@ -2,6 +2,8 @@
 
 require 'rails_helper'
 
+RSpec::Matchers.define_negated_matcher :not_change, :change unless RSpec::Matchers.method_defined?(:not_change)
+
 # AC-P12: the API enforces the same rules as the screens.
 RSpec.describe 'BetterTogether::Api::V1 publication records', :no_auth do
   let(:host) { BetterTogether::Platform.find_by(host: true) }
@@ -74,6 +76,23 @@ RSpec.describe 'BetterTogether::Api::V1 publication records', :no_auth do
               user: member)
     expect(response).to have_http_status(:not_found)
     expect(issue.reload.title).to eq('Autumn issue')
+  end
+
+  it 'refuses a manager of another community creating under this publication', :aggregate_failures do
+    elsewhere = create(:better_together_publication, community: create(:better_together_community, platform: host))
+    outsider = create(:better_together_user, :confirmed)
+    make_content_manager(outsider.person, elsewhere)
+    grant_content_publishing_agreement(outsider.person)
+
+    expect do
+      send_data(:post, 'publication_volumes', { publication_id: publication.id, number: 9 }, user: outsider)
+      send_data(:post, 'publication_issues', { publication_volume_id: volume.id, number: 9 }, user: outsider)
+      send_data(:post, 'publication_articles', { publication_issue_id: issue.id, title: 'Theirs' }, user: outsider)
+    end.to not_change(BetterTogether::PublicationVolume.where(number: 9), :count)
+       .and not_change(BetterTogether::PublicationIssue, :count)
+       .and not_change(BetterTogether::PublicationArticle, :count)
+    send_data(:post, 'publications', { community_id: community.id, title: 'Theirs' }, user: outsider)
+    expect(response).not_to have_http_status(:created)
   end
 
   it 'does not let a record be moved to another parent', :aggregate_failures do
