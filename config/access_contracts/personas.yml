@@ -75,7 +75,7 @@ states:
     description: Soft-hidden or suspended by moderation. No pilot resource has this state yet.
   draft:
     label: Draft
-    description: Unpublished. No pilot resource has this state yet.
+    description: Unpublished, for example a publication issue that is not yet released.
   own:
     label: Own
     description: The record belongs to the actor (their own membership, block or invitation).

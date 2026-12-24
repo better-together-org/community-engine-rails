@@ -8,7 +8,8 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, UploadProbe, RecordPickerProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe, RecordPickerProbe, PublicationProbe, PublicationVolumeProbe,
+       PublicationIssueProbe, PublicationArticleProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -321,6 +322,119 @@ module AccessContractProbe
 
       def build_fixtures
         world.join_personas(create(:better_together_community, platform: world.host, privacy: 'public'))
+      end
+    end
+
+    # Publication records in one community, published at each privacy level or left as a draft. A record's
+    # state is set on the record that carries visibility: the publication, or for articles their issue.
+    class PublicationBase < Base
+      STATES = %w[public community private draft].freeze
+
+      def record_for(target, state)
+        return new_record if target == :new
+
+        @records.fetch(state)
+      end
+
+      def owner_for(_state) = world.new_user
+
+      # Publication records have no owner and no block relation.
+      def applicable?(persona, _state) = persona != 'record_owner'
+
+      private
+
+      def build_fixtures
+        @community = create(:better_together_community, creator: world.new_user.person, privacy: 'public')
+        world.join_personas(@community)
+        @records = STATES.to_h { |state| [state, build_record(state)] }
+      end
+
+      def publication_in(state)
+        record = create(:better_together_publication, community: @community, platform: world.host)
+        apply_state(record, state)
+      end
+
+      def apply_state(record, state)
+        if state == 'draft'
+          record.update_columns(published_at: nil)
+          record.reload
+        else
+          make_privacy(record, state)
+        end
+      end
+    end
+
+    class PublicationProbe < PublicationBase
+      KEY = 'publication'
+      POLICY = 'BetterTogether::PublicationPolicy'
+      MODEL = 'BetterTogether::Publication'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      private
+
+      def build_record(state) = publication_in(state)
+
+      def new_record
+        BetterTogether::Publication.new(community: @community, platform: world.host, privacy: 'public',
+                                        published_at: Time.current)
+      end
+    end
+
+    class PublicationVolumeProbe < PublicationBase
+      KEY = 'publication_volume'
+      POLICY = 'BetterTogether::PublicationVolumePolicy'
+      MODEL = 'BetterTogether::PublicationVolume'
+      ACTIONS = PublicationProbe::ACTIONS
+
+      private
+
+      def build_record(state)
+        create(:better_together_publication_volume, publication: publication_in(state))
+      end
+
+      def new_record
+        BetterTogether::PublicationVolume.new(publication: @records.fetch('public').publication, platform: world.host)
+      end
+    end
+
+    class PublicationIssueProbe < PublicationBase
+      KEY = 'publication_issue'
+      POLICY = 'BetterTogether::PublicationIssuePolicy'
+      MODEL = 'BetterTogether::PublicationIssue'
+      ACTIONS = PublicationProbe::ACTIONS
+
+      private
+
+      def build_record(state)
+        volume = create(:better_together_publication_volume, publication: publication_in('public'))
+        apply_state(create(:better_together_publication_issue, volume:), state)
+      end
+
+      def new_record
+        BetterTogether::PublicationIssue.new(volume: @records.fetch('public').volume, platform: world.host,
+                                             privacy: 'public', published_at: Time.current)
+      end
+    end
+
+    class PublicationArticleProbe < PublicationBase
+      KEY = 'publication_article'
+      POLICY = 'BetterTogether::PublicationArticlePolicy'
+      MODEL = 'BetterTogether::PublicationArticle'
+      ACTIONS = PublicationProbe::ACTIONS
+
+      private
+
+      def build_record(state)
+        volume = create(:better_together_publication_volume, publication: publication_in('public'))
+        issue = apply_state(create(:better_together_publication_issue, volume:), state)
+        create(:better_together_publication_article, issue:)
+      end
+
+      def new_record
+        BetterTogether::PublicationArticle.new(issue: @records.fetch('public').issue, platform: world.host)
       end
     end
 

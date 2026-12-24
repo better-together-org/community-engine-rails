@@ -1,0 +1,45 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  # An article listed in an issue's contents. Its visibility is the issue's.
+  class PublicationArticle < PlatformRecord
+    include Authorable
+    include Identifier
+    include Translatable
+    include PublicationPlatformConsistency
+
+    belongs_to :issue, class_name: 'BetterTogether::PublicationIssue', foreign_key: :publication_issue_id,
+                       inverse_of: :articles
+
+    translates :title, type: :string
+    translates :summary, backend: :action_text
+
+    delegate :publication, :privacy, :published?, to: :issue, allow_nil: true
+    delegate :community, to: :publication, allow_nil: true
+
+    validates :title, presence: true
+    validates :start_page, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+    validates :position, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+
+    def self.contribution_roles
+      [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::TRANSLATOR_ROLE,
+       BetterTogether::Authorship::PHOTOGRAPHER_ROLE, BetterTogether::Authorship::ARTIST_ROLE]
+    end
+
+    def self.extra_permitted_attributes
+      super + %i[publication_issue_id start_page position title summary]
+    end
+
+    def to_s = title
+
+    private
+
+    def platform_parent_name = :issue
+
+    def moved_to_another_publisher?
+      return false unless publication_issue_id_changed?
+
+      BetterTogether::PublicationIssue.find_by(id: publication_issue_id_was)&.publication&.id != publication&.id
+    end
+  end
+end

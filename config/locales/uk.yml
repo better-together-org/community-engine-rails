@@ -720,6 +720,26 @@ uk:
       better_together/platform_domain: Домен платформи
       better_together/platform_invitation: Запрошення платформи
       better_together/post: Публікація
+      better_together/publication:
+        few: Видання
+        many: Видань
+        one: Видання
+        other: Видання
+      better_together/publication_article:
+        few: Статті видання
+        many: Статей видання
+        one: Стаття видання
+        other: Статті видання
+      better_together/publication_issue:
+        few: Випуски видання
+        many: Випусків видання
+        one: Випуск видання
+        other: Випуски видання
+      better_together/publication_volume:
+        few: Томи видання
+        many: Томів видання
+        one: Том видання
+        other: Томи видання
       better_together/redirect: Перенаправлення
       better_together/resource_permission: Дозвіл ресурсу
       better_together/role: Роль
@@ -5971,6 +5991,7 @@ uk:
       already_confirmed: вже підтверджено, будь ласка, спробуйте увійти
       already_credited: уже вказано в цій ролі
       blank: не може бути пустим
+      cannot_move: не можна перемістити до іншого видання
       confirmation: не співпадає з %{attribute}
       confirmation_period_expired: потрібно підтвердити протягом %{period}, будь ласка
         запросіть новий
@@ -6003,6 +6024,7 @@ uk:
         many: "%{count} помилок заборонили збереження цього %{resource}:"
         one: '1 помилка заборонила збереження цього %{resource}:'
         other: "%{count} помилок заборонили збереження цього %{resource}:"
+      not_the_publication_platform: має бути на тій самій платформі, що й видання
       not_the_record_platform: має бути тією самою платформою, що й у запису
       odd: має бути непарним
       other_than: має бути іншим ніж %{count}

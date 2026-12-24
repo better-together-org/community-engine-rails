@@ -8,10 +8,10 @@ An access contract records what access we decided each persona should have to ea
 
 | Measure | Count |
 | --- | --- |
-| subsystems | 6 |
-| resources | 11 |
+| subsystems | 7 |
+| resources | 15 |
 | personas | 12 |
-| cells | 1737 |
+| cells | 2385 |
 | known deviations | 0 |
 | undecided | 0 |
 
@@ -38,7 +38,7 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `record_owner` | allow | mixed | mixed | mixed | allow | allow | n/a | n/a |
-| `blocked_user` | mixed | deny | mixed | mixed | deny | deny | n/a | n/a |
+| `blocked_user` | mixed | deny | mixed | mixed | mixed | deny | n/a | n/a |
 
 ### Actual (the probe snapshot)
 
@@ -59,7 +59,7 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `record_owner` | allow | mixed | mixed | mixed | allow | allow | n/a | n/a |
-| `blocked_user` | mixed | deny | mixed | mixed | deny | deny | n/a | n/a |
+| `blocked_user` | mixed | deny | mixed | mixed | mixed | deny | n/a | n/a |
 
 ## Pages
 
@@ -99,7 +99,7 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | --- | --- | --- |
 | `public` | yes | Content published for anyone, including signed-out visitors. |
 | `member_private` | no | Content shared inside a community or kept private to it (community records, memberships, invitations). |
-| `platform_shared` | yes | Posts shared with every signed-in member of the platform at public or community level. A private post is visible to its creator only; that state is tracked as a deviation until managers stop reading it. |
+| `platform_shared` | yes | Posts shared with every signed-in member of the platform at public or community level. A private post is visible to its creator only; that state is tracked as a deviation until managers stop reading it. Published publication records at public or community level follow the same rule for platform managers; their drafts and private records do not. |
 | `personal` | no | Data about one person (profile, contact details, blocks). |
 | `safety_sensitive` | no | Reports, disclosures and safety case data. Reviewed only through a logged safety review path. |
 | `system` | yes | Platform configuration and structure. |
