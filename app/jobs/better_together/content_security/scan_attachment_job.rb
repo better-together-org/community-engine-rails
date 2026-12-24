@@ -16,7 +16,8 @@ module BetterTogether
 
       def perform(item_id)
         item = BetterTogether::ContentSecurity::Item.find(item_id)
-        return if item_already_assessed?(item)
+        # A retried or re-queued job still releases a subject an earlier run left waiting.
+        return CleanSubjectRelease.call(item) if item_already_assessed?(item)
 
         started_at = Time.current
         result = BetterTogether::ContentSecurity::Scanner.scan_blob(item.blob)
@@ -72,9 +73,9 @@ module BetterTogether
       def apply_clean_result!(item, result)
         item.update!(
           lifecycle_state: 'clean', aggregate_verdict: 'clean',
-          scanner_name: result.scanner_name, scanned_at: Time.current,
-          released_at: Time.current, last_error_class: nil, last_error_summary: nil
-        )
+          scanner_name: result.scanner_name, scanned_at: Time.current, released_at: Time.current,
+          last_error_class: nil, last_error_summary: nil
+        ) && CleanSubjectRelease.call(item)
       end
 
       def apply_infected_result!(item, result, scan_event)
