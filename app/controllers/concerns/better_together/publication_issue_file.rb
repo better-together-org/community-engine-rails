@@ -29,7 +29,7 @@ module BetterTogether
       @file_error = t('better_together.publications.form.file_not_available')
     end
 
-    # A sent PDF is saved before the issue, so a mistake elsewhere on the form does not lose it.
+    # A sent PDF is saved, privately, before the issue, so a mistake elsewhere does not lose it.
     def attach_sent_file
       sent = params.dig(:publication_issue, :file)
       return if sent.blank?
@@ -37,14 +37,14 @@ module BetterTogether
       upload = build_issue_upload(sent)
       authorize upload, :create?
       return @file_error = t('better_together.publications.form.not_a_pdf') unless pdf?(sent)
-      return @issue.upload = upload if upload.save
+      return @issue.upload = @sent_upload = upload if upload.save
 
       @file_error = upload.errors.full_messages.to_sentence
     end
 
     def build_issue_upload(sent)
       BetterTogether::Upload.new(
-        file: sent, name: @issue.title.presence || sent.original_filename, privacy: @issue.privacy,
+        file: sent, name: @issue.title.presence || sent.original_filename, privacy: 'private',
         creator: helpers.current_person, platform: Current.platform
       )
     end

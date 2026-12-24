@@ -86,19 +86,27 @@ module BetterTogether
     end
 
     def redirect_to_saved(created:)
-      publish_file_if_asked
+      publish_file_if_due
       flash[:warning] = t('better_together.publications.form.file_not_public') if file_hidden_from_readers?
       redirect_to publication_issue_path(@publication.identifier, @volume.number, @issue.number,
                                          locale: I18n.locale),
                   notice: saved_notice(@issue, created:), status: :see_other
     end
 
-    # Only on request, and only by someone who may change the file.
-    def publish_file_if_asked
-      return unless params.dig(:publication_issue, :make_file_public) == '1' && file_hidden_from_readers?
+    # A sent file opens with a published public issue; one kept from before only on request.
+    def publish_file_if_due
+      asked = params.dig(:publication_issue, :make_file_public) == '1' && file_hidden_from_readers?
+      return unless asked || (@sent_upload && issue_open_to_everyone?)
 
-      upload = @issue.upload
-      upload.update(privacy: 'public') if policy(upload).update?
+      # Attaching the blob touched the row, so work from a fresh copy.
+      upload = @issue.upload.reload
+      return unless policy(upload).update?
+
+      upload.restore_attributes unless upload.update(privacy: 'public')
+    end
+
+    def issue_open_to_everyone?
+      @issue.privacy == 'public' && @issue.published_at&.past?
     end
 
     def file_hidden_from_readers?

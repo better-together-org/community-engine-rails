@@ -142,6 +142,26 @@ RSpec.describe 'Publication management' do
     expect(response).to have_http_status(:unprocessable_content)
   end
 
+  it 'keeps the file of an unpublished issue private' do
+    sign_in_editor
+
+    post issues_path, params: new_issue_params(published_at: '')
+
+    expect(volume.issues.find_by!(number: 7).upload.privacy).to eq('private')
+    expect(flash[:warning]).to be_present
+  end
+
+  it 'does not move a contents row to another issue' do
+    sign_in_editor
+    article = records[:article]
+    other = create(:better_together_publication_issue, volume:, number: 9)
+
+    patch better_together.publication_issue_path('field-notes', 4, 2, locale:),
+          params: { publication_issue: { articles_attributes: { '0' => { id: article.id, publication_issue_id: other.id } } } }
+
+    expect(article.reload.publication_issue_id).to eq(records[:issue].id)
+  end
+
   it 'makes a file public only when asked to' do
     sign_in_editor
     post issues_path, params: new_issue_params(privacy: 'private')

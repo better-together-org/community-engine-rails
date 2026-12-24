@@ -47,7 +47,12 @@ module BetterTogether
     def self.extra_permitted_attributes
       super + localized_attribute_list +
         %i[publication_volume_id upload_id number issue_date page_count title overview cover_image remove_cover_image] +
-        [{ articles_attributes: BetterTogether::PublicationArticle.permitted_attributes(id: true, destroy: true) }]
+        [{ articles_attributes: nested_article_attributes }]
+    end
+
+    # A contents row belongs to the issue being edited and cannot be sent to another one.
+    def self.nested_article_attributes
+      BetterTogether::PublicationArticle.permitted_attributes(id: true, destroy: true) - %i[publication_issue_id]
     end
 
     def to_s
