@@ -1,0 +1,34 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  # The one place a reply is made. Web forms and reply by email call it; the API resource is authorized by
+  # the same CommentPolicy and announces through it. The caller sets Current.platform.
+  class ReplyCreator
+    attr_reader :comment
+
+    def initialize(commentable:, user:, content:)
+      @user = user
+      @comment = commentable.comments.new(content:, creator: user&.person)
+    end
+
+    # Raises Pundit::NotAuthorizedError when this person may not reply. Returns the comment, saved or not.
+    def call
+      raise Pundit::NotAuthorizedError unless CommentPolicy.new(@user, comment).create?
+
+      self.class.announce(comment) if comment.save
+      comment
+    end
+
+    # Notifies the commentable's credited authors (not just its creator row), except the replier and
+    # anyone blocked either way.
+    def self.announce(comment)
+      commentable = comment.commentable
+      recipients = commentable.respond_to?(:agent_authors) ? commentable.agent_authors : [commentable.try(:creator)]
+      recipients = recipients.compact.uniq - [comment.creator]
+      recipients.reject! { |recipient| comment.creator&.block_between?(recipient) }
+      return if recipients.empty?
+
+      CommentAddedNotifier.with(record: comment, comment:).deliver_later(recipients)
+    end
+  end
+end
