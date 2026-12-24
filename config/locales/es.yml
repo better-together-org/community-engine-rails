@@ -1354,6 +1354,7 @@ es:
           select_prompt: "— Seleccionar un área de navegación —"
         pdf_reader_block:
           close: Cerrar el lector
+          current_file: Archivo actual
           download: Descargar
           empty: Este archivo no está disponible.
           frame_title: "%{name}, lector de PDF"
