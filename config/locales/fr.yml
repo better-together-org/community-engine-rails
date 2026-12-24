@@ -1140,6 +1140,8 @@ fr:
         inherit: Tous ceux qui peuvent voir ceci
     comment_mailer:
       added:
+        answered_intro: 'Quelqu’un a répondu à votre commentaire :'
+        answered_subject: Quelqu’un a répondu à votre commentaire
         greeting: Bonjour %{recipient_name},
         intro: 'Vous avez un nouveau commentaire sur votre contenu :'
         signature_html: "— L'équipe %{platform}"
@@ -1147,6 +1149,9 @@ fr:
         view_link: Voir le commentaire
     comments:
       accept_agreement_link: accepter l'accord de publication de contenu
+      answer: Répondre
+      answer_cancel: Annuler la réponse
+      answering: Réponse à %{name}
       delete: Supprimer le commentaire
       deleted_author: Ancien membre
       denial_reasons:
@@ -1165,12 +1170,20 @@ fr:
         submit: Publier le commentaire
       hidden: Cette réponse est masquée.
       hide: Masquer la réponse
+      hide_replies: Masquer les réponses
+      in_reply_to: En réponse à %{name}
+      in_reply_to_earlier: En réponse à un commentaire précédent
+      jump_to_unread:
+        one: Aller à la réponse non lue
+        other: Aller à la première des %{count} réponses non lues
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
       removed: Cette réponse a été retirée.
       report: Signaler le commentaire
       restore: Rétablir la réponse
       section_heading: Commentaires
+      show_replies: Afficher les réponses
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
+      unread: Nouvelle
     communities:
       form:
         allow_membership_requests: Autoriser les demandes d'adhésion
@@ -3235,6 +3248,7 @@ fr:
         title: Se désabonner
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} a répondu à votre commentaire"
         body: "%{content}"
         title: "%{commenter_name} a commenté votre contenu"
       event_invitation:
@@ -4438,12 +4452,17 @@ fr:
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
       topic:
+        jump_to_unread: Aller à la première réponse non lue
         last_activity: Dernière activité
+        new: Nouveau
         pinned: Épinglé
         posters: Participants à cette discussion
         replies:
           one: "%{count} réponse"
           other: "%{count} réponses"
+        unread:
+          one: "%{count} réponse non lue"
+          other: "%{count} réponses non lues"
       updated_on_short: Mis à jour
       view_post: Voir la publication
     primary: Principal

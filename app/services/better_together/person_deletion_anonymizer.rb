@@ -19,6 +19,7 @@ module BetterTogether
       purge_attachments!
       destroy_contact_detail!
       person.follows.destroy_all
+      person.post_read_states.destroy_all
 
       person.update!(anonymized_attributes)
     end

@@ -40,6 +40,10 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
   jsonapi_resources :follows, only: %i[index show]
   post 'follows', to: 'follows#create'
 
+  # Read marks (a person's own)
+  jsonapi_resources :post_read_states, only: %i[index show]
+  post 'post_read_states', to: 'post_read_states#create'
+
   # Conversations
   jsonapi_resources :conversations, only: %i[index show create update]
 

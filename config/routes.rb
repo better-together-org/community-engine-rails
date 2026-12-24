@@ -365,6 +365,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
         resources :posts do
           member do
+            post :read, to: 'post_read_states#create'
             %w[lock unlock pin unpin].each do |change|
               patch change, to: "post_moderation##{change}"
             end

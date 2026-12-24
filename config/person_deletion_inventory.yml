@@ -15,6 +15,15 @@ entries:
     owner: person
     action: anonymize
 
+  - key: BetterTogether::PostReadState#person
+    kind: model_reference
+    owner: person
+    model: BetterTogether::PostReadState
+    association: person
+    foreign_key: person_id
+    action: destroy
+    reverse_association: post_read_states
+
   - key: person.identifications
     kind: owner_association
     owner: person

@@ -105,11 +105,21 @@ module BetterTogether
         Registry.register(:comment) do
           model 'BetterTogether::Comment'
           natural_key :created_at, within: :commentable, via_attribute: true
-          attributes :content, :created_at, :edited_at, :hidden_at, :removed_at
+          attributes :content, :rich_content_html, :created_at, :edited_at, :hidden_at, :removed_at
           reference :commentable, to: :post
+          reference :reply_to, to: :comment, optional: true
           reference :creator, to: :person, optional: true
           reference :hidden_by, to: :person, optional: true
           viewer_scoped
+        end
+        Registry.register(:post_read_state) do
+          model 'BetterTogether::PostReadState'
+          natural_key by_refs: %i[person post]
+          attributes :last_read_at
+          reference :person, to: :person
+          reference :post, to: :post
+          # Only the operator's full export carries what people have read.
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
         end
         Registry.register(:comment_config) do
           model 'BetterTogether::CommentConfig'

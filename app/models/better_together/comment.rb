@@ -6,13 +6,16 @@ module BetterTogether
     include BlockFilterable
     include Creatable
     include Reportable
+    include CommentFormatting
     include Broadcastable
     include KeepsEvidence
 
     belongs_to :commentable, polymorphic: true
     belongs_to :hidden_by, class_name: 'BetterTogether::Person', optional: true
+    belongs_to :reply_to, class_name: 'BetterTogether::Comment', optional: true
 
     validates :content, presence: true, length: { maximum: 10_000 }, unless: :removed?
+    validate :reply_to_in_same_thread
     # Dynamic extension point, not a gem-owned allow-list: a host app opts a model into
     # comments by including BetterTogether::Commentable, nothing else. See
     # docs/developers/architecture/polymorphic_allowlist_extension_audit.md
@@ -27,10 +30,15 @@ module BetterTogether
     after_update_commit :broadcast_replacement, if: :words_or_visibility_changed?
     after_destroy_commit -> { broadcast_remove_to commentable }
 
-    before_update :mark_edited, if: -> { content_changed? && !removed? }
+    before_update :mark_edited, if: -> { (content_changed? || formatting_edited?) && !removed? }
 
     def to_s
       content
+    end
+
+    # Where a new reply appears in an open thread: under the one it answers, or at the end.
+    def thread_stream_target
+      reply_to ? ActionView::RecordIdentifier.dom_id(reply_to, :replies) : comments_stream_target
     end
 
     def hidden?
@@ -43,6 +51,7 @@ module BetterTogether
 
     # The words go and a placeholder stays, so replies around it still make sense.
     def remove!
+      discard_formatting
       update!(content: '', removed_at: Time.current)
     end
 
@@ -61,8 +70,9 @@ module BetterTogether
       hidden? ? I18n.t('better_together.comments.hidden') : content
     end
 
+    # The words, and which files went with them.
     def evidence_text
-      content
+      [content.presence, *evidence_blobs.map { |blob| "#{blob.filename} (#{blob.checksum})" }].compact.join("\n")
     end
 
     def comments_stream_target
@@ -79,8 +89,15 @@ module BetterTogether
 
     private
 
+    def reply_to_in_same_thread
+      return unless reply_to_id_changed? && reply_to_id
+      return if reply_to && reply_to.commentable_type == commentable_type && reply_to.commentable_id == commentable_id
+
+      errors.add(:reply_to, :invalid)
+    end
+
     def words_or_visibility_changed?
-      saved_change_to_content? || saved_change_to_hidden_at? || saved_change_to_removed_at?
+      @rich_changed || saved_change_to_content? || saved_change_to_hidden_at? || saved_change_to_removed_at?
     end
 
     # Only the words are replaced, so each viewer keeps their own reply menu.

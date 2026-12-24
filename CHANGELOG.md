@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Recipients can read and report what was sent to them.
 
 ### Added
+- With `forum_views` on, the topics view marks new topics and unread replies (with a link to the first one), and a post page marks the replies that arrived since the reader last opened it. Adds `post_read_states` (personal, deleted with the account) and its API.
+- Replies can answer another reply (`comments.reply_to_id`, also in the `comments` API): the thread nests it under what it answers, with a connecting line and a control to hide or show each thread, and its author is told once. Behind the `rich_replies` feature gate (off by default) replies can hold formatting and images; `content` stays their plain words. Only uploaded files can be embedded in a reply, and a reported reply's files stay on its safety case when it is changed or removed. The `posts` API no longer accepts sorting by `reply_count` or `last_activity_at`.
 - Regions and settlements can record the name and boundary they had over a date range (`Geography::PlaceVersion`, `place.version_on(date)`, `place.current_version`). A host with its own version table renames it before this migration runs and keeps its rows.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
 - Replies can be edited by their author and hidden or restored by moderators; removing a reply now leaves a placeholder instead of deleting the row. Posts can be locked and pinned. Earlier words of reported content are kept on the safety case. The `comments` API gains update; the `posts` API gains `pinned_at`, `locked_at`, `reply_count` and `last_activity_at`.
@@ -33,6 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settlements can record dated municipal statuses (`Geography::SettlementStatus`) and external identifiers (`Geography::SettlementIdentifier`). Hosts extend the vocabularies with `BetterTogether.settlement_municipal_statuses`, `settlement_incorporated_statuses` and `settlement_identifier_schemes`. The migration keeps tables a host already created.
 
 ### Fixed
+- Images inside rich text now have alternative text (their caption, or else the file name).
+- Creating a reply through the `comments` API returns the created reply instead of `data: null`.
 - The Sidekiq Scheduler schedule now loads when the worker starts instead of while the app initializes. Loading it early opened the Redis pool before host initializers ran, so workers on Sidekiq 8.1.8 crashed at boot in apps that set `config.redis`.
 - Shipped factories that use `HostRoles` (users, invitations, community invitations, trusted domains) now load the helper themselves, so host app specs that use `create(:user, :platform_manager)` no longer fail with `uninitialized constant HostRoles`.
 - Migration `ScopeRolesAndPermissionsByPlatform` now backfills the platform of slug history rows for roles and permissions (the slug migration ran before they had a platform) and no longer fails when copying slug rows that share a key.

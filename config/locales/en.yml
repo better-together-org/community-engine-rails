@@ -1136,6 +1136,8 @@ en:
         inherit: Anyone who can view this
     comment_mailer:
       added:
+        answered_intro: 'Someone replied to your comment:'
+        answered_subject: Someone replied to your comment
         greeting: Hello %{recipient_name},
         intro: 'You have a new comment on your content:'
         signature_html: "— The %{platform} team"
@@ -1143,6 +1145,9 @@ en:
         view_link: View comment
     comments:
       accept_agreement_link: accept the content publishing agreement
+      answer: Reply
+      answer_cancel: Cancel reply
+      answering: Replying to %{name}
       delete: Delete comment
       deleted_author: Former member
       denial_reasons:
@@ -1160,12 +1165,20 @@ en:
         submit: Post comment
       hidden: This reply is hidden.
       hide: Hide reply
+      hide_replies: Hide replies
+      in_reply_to: In reply to %{name}
+      in_reply_to_earlier: In reply to an earlier comment
+      jump_to_unread:
+        one: Jump to the unread reply
+        other: Jump to the first of %{count} unread replies
       publishing_agreement_required_html: You must %{link} before you can comment.
       removed: This reply was removed.
       report: Report comment
       restore: Restore reply
       section_heading: Comments
+      show_replies: Show replies
       sign_in_to_comment: Sign in to join the conversation.
+      unread: New
     communities:
       form:
         allow_membership_requests: Allow membership requests
@@ -3174,6 +3187,7 @@ en:
         title: Unsubscribe
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} replied to your comment"
         body: "%{content}"
         title: "%{commenter_name} commented on your content"
       event_invitation:
@@ -4323,12 +4337,17 @@ en:
       robot_authors: Robot Authors
       save_post: Save Post
       topic:
+        jump_to_unread: Go to the first unread reply
         last_activity: Last activity
+        new: New
         pinned: Pinned
         posters: People in this discussion
         replies:
           one: "%{count} reply"
           other: "%{count} replies"
+        unread:
+          one: "%{count} unread reply"
+          other: "%{count} unread replies"
       updated_on_short: Updated
       view_post: View Post
     primary: Primary

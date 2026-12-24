@@ -26,6 +26,11 @@ module BetterTogether
       load_authors
     end
 
+    def show
+      prepare_unread_marks
+      super
+    end
+
     def create
       BetterTogether::Authorship.with_creator(helpers.current_person) do
         super
@@ -95,12 +100,52 @@ module BetterTogether
       current_user.present? && BetterTogether::FeatureGate.enabled?('forum_views', actor: current_user)
     end
 
+    # Shows what arrived since the last visit. The page itself reports the new visit once it is on screen, because
+    # a preload on hover is not reading it.
+    def prepare_unread_marks
+      return unless forum_views? && @post.published_at&.past?
+
+      @read_mark_url = read_post_path(@post.id)
+      @unread_reply_ids = unread_since(read_before)
+    end
+
+    # Choosing Reply reloads the page, so that visit keeps the time the reader arrived with.
+    def read_before
+      return arrived_after if replying_here?
+
+      at = BetterTogether::PostReadState.last_read_at(current_user.person, @post)
+      session[:read_before] = { 'post' => @post.id, 'at' => at&.iso8601(6) }
+      at
+    end
+
+    def replying_here?
+      params[:reply_to].present? && session[:read_before].to_h['post'] == @post.id
+    end
+
+    def arrived_after
+      kept = session[:read_before]['at']
+      kept && Time.zone.parse(kept)
+    end
+
+    def unread_since(earlier)
+      return [] unless earlier
+
+      BetterTogether::TopicListing.new(user: current_user)
+                                  .replies_since({ @post.id => earlier }, excluding: current_user.person)
+                                  .fetch(@post.id, [])
+    end
+
     def list_as_topics
       listing = BetterTogether::TopicListing.new(user: current_user)
       ordered = listing.order(@posts, pins_first: params[:community_id].present?)
       @posts = ordered.page(params[:page]).per(@posts.limit_value).includes(post_index_includes)
-      @topic_summaries = listing.summaries(@posts.to_a)
+      summarise_topics(listing)
       prepare_start_a_topic
+    end
+
+    def summarise_topics(listing)
+      @topic_summaries = listing.summaries(@posts.to_a)
+      @unread_marks = BetterTogether::UnreadMarks.new(user: current_user).for(@posts.to_a)
     end
 
     # The button follows the same rule as the form, so it is checked on what it would create.

@@ -85,6 +85,7 @@ module BetterTogether
     has_many :released_broadcasts, foreign_key: :sent_by_id, class_name: 'BetterTogether::Broadcast', # rubocop:disable Rails/HasManyOrHasOneDependent
                                    inverse_of: :sent_by
     has_many :follows, class_name: 'BetterTogether::Follow', dependent: :destroy
+    has_many :post_read_states, class_name: 'BetterTogether::PostReadState', dependent: :destroy, inverse_of: false
     has_many :reports_made, foreign_key: :reporter_id, class_name: 'BetterTogether::Report', dependent: :destroy
     # Overrides Reportable's default (no dependent:) to preserve this model's pre-existing
     # cascade-delete behavior for reports filed against a person.

@@ -6,14 +6,18 @@
 # Topics view (gate forum_views): lists only what the post scope already allows, to signed-in people. Its reply
 # counts, order and posters come from BetterTogether::TopicListing, held to CommentPolicy by
 # spec/services/better_together/topic_listing_spec.rb.
+# A reply may answer another reply in the same discussion. Formatting (gate rich_replies) is part of the reply and
+# follows the same show and update rules; the answered author is told only if they may read the answer.
 # Removal clears a reply's words and keeps a placeholder. A hidden reply is listed only to its author and to
 # moderators, and a locked post takes no new replies or edits
 # (spec/policies/better_together/comment_moderation_policy_spec.rb).
+# Read marks are personal: each person sees and writes only their own, and only for posts they can read. They are
+# recorded only while forum_views is on for that person, and are deleted with the account.
 subsystem: posts
 title: Posts
 summary: Posts, and the replies (comments) people write on them.
 
-policy_pattern: ^(post|comment)$
+policy_pattern: ^(post|comment|post_read_state)$
 deferred_policies: {}
 
 controllers:
@@ -22,6 +26,8 @@ controllers:
   - better_together/comments
   - better_together/api/v1/posts
   - better_together/api/v1/comments
+  - better_together/api/v1/post_read_states
+  - better_together/post_read_states
 controller_allowlist: {}
 
 decisions:
@@ -151,3 +157,31 @@ resources:
           - {personas: [record_owner], states: [community, private], outcome: allow, rule: post_visible, reason: "Anyone who can see the post reads its replies."}
           - {personas: [community_member, community_contributor, community_organizer, platform_manager, platform_steward], states: [community], outcome: allow, rule: post_visible, reason: "Anyone who can see the post reads its replies."}
           - {outcome: deny, rule: default_deny, reason: "Replies follow the visibility of the post."}
+  post_read_state:
+    model: BetterTogether::PostReadState
+    policy: BetterTogether::PostReadStatePolicy
+    classification: personal
+    title: Read mark
+    states: [public, community, private]
+    permissions: []
+    controllers: [better_together/post_read_states, better_together/api/v1/post_read_states]
+    rules:
+      - {id: own_mark, question: "Is it the actor's own read mark?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "People read their own marks."}
+          - {outcome: deny, rule: default_deny, reason: "No role reads what someone else has read."}
+      create:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "People mark posts they can read."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody marks for someone else."}
+      destroy:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "People remove their own marks."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody removes another person's marks."}
+      scope:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_mark, reason: "A list holds only the actor's own marks."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else's marks are listed."}

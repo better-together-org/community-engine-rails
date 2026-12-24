@@ -30,6 +30,15 @@ module BetterTogether
       posts.to_h { |post| [post.id, summary(post, by_post.fetch(post.id, []), people)] }
     end
 
+    # Ids of readable replies written after each post was last read, oldest first, leaving out `excluding`'s own.
+    def replies_since(read_at, excluding:)
+      return {} if read_at.empty?
+
+      rows = visible_replies(read_at.keys).reorder(:created_at).pluck(:commentable_id, :id, :created_at, :creator_id)
+      unread = rows.select { |post_id, _, at, writer| at > read_at[post_id] && writer != excluding.id }
+      unread.group_by(&:first).transform_values { |group| group.map { |row| row[1] } }
+    end
+
     private
 
     attr_reader :agent, :platform

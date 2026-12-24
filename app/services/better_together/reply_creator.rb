@@ -6,9 +6,9 @@ module BetterTogether
   class ReplyCreator
     attr_reader :comment
 
-    def initialize(commentable:, user:, content:)
+    def initialize(commentable:, user:, **attributes)
       @user = user
-      @comment = commentable.comments.new(content:, creator: user&.person)
+      @comment = commentable.comments.new(**attributes, creator: user&.person)
     end
 
     # Raises Pundit::NotAuthorizedError when this person may not reply. Returns the comment, saved or not.
@@ -24,14 +24,34 @@ module BetterTogether
     def self.announce(comment)
       watch_and_tell_watchers(comment)
       commentable = comment.commentable
+      answered = tell_answered_author(comment)
       recipients = commentable.respond_to?(:agent_authors) ? commentable.agent_authors : [commentable.try(:creator)]
-      recipients = recipients.compact.uniq - [comment.creator]
+      recipients = recipients.compact.uniq - [comment.creator, answered]
       recipients.reject! { |recipient| comment.creator&.block_between?(recipient) }
+      tell(comment, recipients)
+    end
+
+    # Whoever wrote the answered reply hears that it was answered, once, even if they also wrote the post.
+    def self.tell_answered_author(comment)
+      person = comment.reply_to&.creator
+      return unless person && may_tell?(person, comment)
+
+      tell(comment, [person], answered: true)
+      person
+    end
+
+    def self.may_tell?(person, comment)
+      return false if person == comment.creator || comment.creator&.block_between?(person)
+
+      person.user.present? && CommentPolicy.new(person.user, comment).show?
+    end
+
+    def self.tell(comment, recipients, answered: false)
       return if recipients.empty?
 
       # The API and reply by email save inside a transaction; a worker must not look before it commits.
       ActiveRecord.after_all_transactions_commit do
-        CommentAddedNotifier.with(record: comment, comment:).deliver_later(recipients)
+        CommentAddedNotifier.with(record: comment, comment:, answered:).deliver_later(recipients)
       end
     end
 
@@ -44,5 +64,6 @@ module BetterTogether
       ActiveRecord.after_all_transactions_commit { BetterTogether::FollowNoticeJob.perform_later(comment) }
     end
     private_class_method :watch_and_tell_watchers
+    private_class_method :tell_answered_author, :may_tell?, :tell
   end
 end

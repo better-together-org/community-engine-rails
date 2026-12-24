@@ -26,6 +26,28 @@ RSpec.describe 'BetterTogether::Api::V1::Comments (AC-F13, AC-X5)', :no_auth do
     expect(BetterTogether::Comment.last.creator).to eq(user.person)
   end
 
+  it 'records which reply is answered', :aggregate_failures do
+    first = create(:comment, commentable: topic, content: 'First')
+    payload = { data: { type: 'comments', attributes: { content: 'Answer', commentable_type: 'BetterTogether::Post',
+                                                        commentable_id: topic.id, reply_to_id: first.id } } }
+
+    post url, params: payload.to_json, headers: headers
+
+    expect(response).to have_http_status(:created)
+    expect(BetterTogether::Comment.find_by!(content: 'Answer').reply_to).to eq(first)
+    expect(JSON.parse(response.body).dig('data', 'attributes', 'reply_to_id')).to eq(first.id)
+  end
+
+  it 'refuses to answer a reply from another post' do
+    elsewhere = create(:comment, commentable: create(:better_together_post, privacy: 'public'), content: 'Elsewhere')
+    payload = { data: { type: 'comments', attributes: { content: 'Answer', commentable_type: 'BetterTogether::Post',
+                                                        commentable_id: topic.id, reply_to_id: elsewhere.id } } }
+
+    post url, params: payload.to_json, headers: headers
+
+    expect(response).to have_http_status(:unprocessable_content)
+  end
+
   it 'lists the replies of one post' do
     BetterTogether::Comment.create!(commentable: topic, creator: user.person, content: 'Listed')
 

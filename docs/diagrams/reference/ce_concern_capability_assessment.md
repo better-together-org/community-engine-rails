@@ -29,6 +29,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Categorizable` | Adds category join models and category-aware filtering. | `Post`, `Page` | Cross-subsystem joins can become noisy when categories span multiple content families. |
 | `CategoryIdentifiers` | Categoryidentifiers | `Post`, `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `ChecksRequiredAgreements` | Checksrequiredagreements | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `CommentFormatting` | Commentformatting | `Comment` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Commentable` | Commentable | `Post` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Communicator` | Communicator | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `CommunityAssignable` | Communityassignable | `Post`, `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
