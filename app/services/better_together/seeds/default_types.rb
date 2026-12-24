@@ -16,6 +16,7 @@ module BetterTogether
         register_rbac
         register_people
         register_notices
+        register_follows
       end
 
       def self.register_content
@@ -87,6 +88,8 @@ module BetterTogether
           reference :community, to: :community
           reference :creator, to: :person, optional: true
           viewer_scoped
+          # A planted post is history: followers are not told about it, and planting it follows nothing.
+          before_save { |post, _platform| post.followers_notified_at ||= Time.current }
         end
         Registry.register(:categorization) do
           model 'BetterTogether::Categorization'
@@ -318,9 +321,22 @@ module BetterTogether
         end
       end
 
+      # Follows are personal: only the operator's full export carries them.
+      def self.register_follows
+        Registry.register(:follow) do
+          model 'BetterTogether::Follow'
+          natural_key by_refs: %i[person followable]
+          attributes :state
+          reference :person, to: :person
+          reference :followable, to: %i[post category community]
+          reference :community, to: :community, optional: true
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
+        end
+      end
+
       private_class_method :register_content, :register_discussions, :register_navigation, :register_files_and_events, :register_contacts,
                            :register_redirects, :register_rbac, :register_people,
-                           :register_notices
+                           :register_notices, :register_follows
     end
   end
 end

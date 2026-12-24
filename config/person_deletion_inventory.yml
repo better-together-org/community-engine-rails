@@ -27,6 +27,12 @@ entries:
     association: contact_detail
     action: destroy
 
+  - key: person.follows
+    kind: owner_association
+    owner: person
+    association: follows
+    action: destroy
+
   - key: person.notifications
     kind: owner_association
     owner: person

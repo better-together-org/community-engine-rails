@@ -2246,6 +2246,28 @@ en:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Turn announcements on
+        stop: Mute announcements
+      category:
+        start: Follow new posts in %{name}
+        stop: Stop following %{name}
+      community_panel:
+        heading: Following
+      flash:
+        failed: Your choice could not be saved.
+        saved: Your choice was saved.
+      notices:
+        new_post:
+          body: 'A new post was published in a category you follow: %{title}'
+          subject: 'New post: %{title}'
+        new_reply:
+          body: 'There is a new reply in a discussion you follow: %{title}'
+          subject: New reply in %{title}
+      post:
+        start: Follow replies
+        stop: Stop following replies
     geography:
       boundary_credit:
         openstreetmap: 'Boundary: OpenStreetMap'

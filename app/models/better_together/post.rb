@@ -5,6 +5,7 @@ require 'storext'
 module BetterTogether
   # Represents a blog post
   class Post < PlatformRecord # rubocop:todo Metrics/ClassLength
+    include AnnouncesToFollowers
     include Attachments::Images
     include Authorable
     include BlockFilterable

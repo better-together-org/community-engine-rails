@@ -2285,6 +2285,28 @@ uk:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Увімкнути оголошення
+        stop: Вимкнути оголошення
+      category:
+        start: Стежити за новими дописами в %{name}
+        stop: Не стежити за %{name}
+      community_panel:
+        heading: Стеження
+      flash:
+        failed: Не вдалося зберегти ваш вибір.
+        saved: Ваш вибір збережено.
+      notices:
+        new_post:
+          body: 'У категорії, за якою ви стежите, з’явився новий допис: %{title}'
+          subject: 'Новий допис: %{title}'
+        new_reply:
+          body: 'Є нова відповідь в обговоренні, за яким ви стежите: %{title}'
+          subject: Нова відповідь у %{title}
+      post:
+        start: Стежити за відповідями
+        stop: Не стежити за відповідями
     geography:
       boundary_credit:
         openstreetmap: 'Межа: OpenStreetMap'

@@ -57,6 +57,10 @@
                  open_membership_request_count: @open_membership_request_count %>
     <% end %>
 
+    <% if current_person %>
+      <%= render 'better_together/follows/community_panel', community: @community %>
+    <% end %>
+
     <%# With a geocoded place the map sits beside the tabs, as on the event page. %>
     <% mapped = @resource.spaces.any? %>
     <div class="row">

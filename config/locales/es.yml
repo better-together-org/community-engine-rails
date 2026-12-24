@@ -2266,6 +2266,28 @@ es:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Activar anuncios
+        stop: Silenciar anuncios
+      category:
+        start: Seguir publicaciones nuevas en %{name}
+        stop: Dejar de seguir %{name}
+      community_panel:
+        heading: Seguimiento
+      flash:
+        failed: No se pudo guardar tu elección.
+        saved: Se guardó tu elección.
+      notices:
+        new_post:
+          body: 'Se publicó algo nuevo en una categoría que sigues: %{title}'
+          subject: 'Nueva publicación: %{title}'
+        new_reply:
+          body: 'Hay una respuesta nueva en una conversación que sigues: %{title}'
+          subject: Nueva respuesta en %{title}
+      post:
+        start: Seguir respuestas
+        stop: Dejar de seguir respuestas
     geography:
       boundary_credit:
         openstreetmap: 'Límite: OpenStreetMap'

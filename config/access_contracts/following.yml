@@ -1,0 +1,44 @@
+# Access contract: following subsystem.
+# See communities.yml for how rows are matched.
+subsystem: following
+title: Following
+summary: What a person follows or mutes. Each row belongs to that person alone.
+
+policy_pattern: follow
+deferred_policies: {}
+
+controllers:
+  - better_together/follows
+  - better_together/api/v1/follows
+
+decisions: {}
+
+resources:
+  follow:
+    model: BetterTogether::Follow
+    policy: BetterTogether::FollowPolicy
+    classification: personal
+    title: Follow or mute
+    states: [following, muted]
+    permissions: []
+    controllers: [better_together/follows, better_together/api/v1/follows]
+    rules:
+      - {id: owner, question: "Is it the actor's own choice?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "People see their own choices."}
+          - {outcome: deny, rule: default_deny, reason: "No role reads what someone else follows."}
+      create:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Starting needs read access to the target; muting is always allowed."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody subscribes or mutes on another person's behalf."}
+      destroy:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "People remove their own choices."}
+          - {outcome: deny, rule: default_deny, reason: "No role removes another person's choice."}
+      scope:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Listing follows reading."}
+          - {outcome: deny, rule: default_deny, reason: "Listing follows reading."}

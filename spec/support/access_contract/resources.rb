@@ -9,7 +9,7 @@ module AccessContractProbe
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
        JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, PlatformBroadcastProbe, CommunityBroadcastProbe,
-       CategoryProbe]
+       CategoryProbe, FollowProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -404,6 +404,33 @@ module AccessContractProbe
         community = create(:better_together_community, platform: world.host, privacy: 'public')
         world.join_personas(community)
         community
+      end
+    end
+
+    # One person's follow of a public post, followed or muted.
+    class FollowProbe < Base
+      KEY = 'follow'
+      POLICY = 'BetterTogether::FollowPolicy'
+      MODEL = 'BetterTogether::Follow'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? subject], 'destroy' => %i[destroy? subject],
+        'scope' => :scope
+      }.freeze
+
+      def record_for(_target, state) = @follows.fetch(state)
+      def owner_for(_state) = @owner
+
+      private
+
+      def build_fixtures
+        @owner = world.new_user
+        community = create(:better_together_community, platform: world.host, privacy: 'public')
+        @follows = %w[following muted].to_h do |state|
+          post = create(:better_together_post, platform: world.host, community:, privacy: 'public',
+                                               published_at: 1.day.ago)
+          [state, BetterTogether::Follow.create!(platform: world.host, person: @owner.person, followable: post, state:)]
+        end
+        Current.platform = world.host
       end
     end
 
