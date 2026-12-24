@@ -40,8 +40,9 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | --- | --- | --- | --- | --- |
 | 1 | `public_file` | Is the file public? | allow |  |
 | 2 | `uploader` | Is the actor the person who uploaded the file? A file with no recorded uploader has none. | allow |  |
-| 3 | `signed_in` | Is the actor signed in? | allow |  |
-| 4 | `default_deny` | Nothing above matched | deny |  |
+| 3 | `platform_library` | Is the file public, and does the actor hold manage_platform or manage_platform_settings on the platform? | allow |  |
+| 4 | `signed_in` | Is the actor signed in? | allow |  |
+| 5 | `default_deny` | Nothing above matched | deny |  |
 
 ### index
 
@@ -208,5 +209,30 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 - allow via `uploader`: The file list holds the actor's own uploads. (record_owner)
 - deny via `default_deny`: Other people's files are not listed, whatever their privacy. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+
+</details>
+
+### selectable
+
+| Persona | public | community | private | unowned |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | allow <sub>platform_library</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | allow <sub>platform_library</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>uploader</sub> | allow <sub>uploader</sub> | allow <sub>uploader</sub> | n/a |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+
+<details><summary>Reasons</summary>
+
+- allow via `platform_library`: Those who manage the platform can place any of its public files, including imported ones. (platform_manager, platform_steward)
+- allow via `uploader`: Uploaders can place their own files in a block. (record_owner)
+- deny via `default_deny`: Other people's files are not offered, and private ones never are. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 
 </details>
