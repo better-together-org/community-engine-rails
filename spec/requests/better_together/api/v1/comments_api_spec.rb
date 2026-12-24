@@ -34,6 +34,25 @@ RSpec.describe 'BetterTogether::Api::V1::Comments (AC-F13, AC-X5)', :no_auth do
     expect(JSON.parse(response.body)['data'].map { |d| d['attributes']['content'] }).to eq(['Listed'])
   end
 
+  it 'lists nothing without saying whose replies are wanted' do
+    BetterTogether::Comment.create!(commentable: topic, creator: user.person, content: 'Unasked')
+
+    get url, headers: headers
+
+    expect(JSON.parse(response.body)['data']).to be_empty
+  end
+
+  it 'lets a moderator remove a reply from someone they have blocked' do
+    author = create(:better_together_person)
+    reply = BetterTogether::Comment.create!(commentable: topic, creator: author, content: 'Abusive')
+    moderator = create(:better_together_user, :confirmed, :platform_manager)
+    BetterTogether::PersonBlock.create!(blocker: moderator.person, blocked: author)
+
+    delete "#{url}/#{reply.id}", headers: api_auth_headers(moderator, token: api_sign_in_and_get_token(moderator))
+
+    expect(BetterTogether::Comment.where(id: reply.id)).not_to exist
+  end
+
   it 'refuses a reply when the post does not take replies', :aggregate_failures do
     topic.create_comment_config!(permission: 'disabled')
 

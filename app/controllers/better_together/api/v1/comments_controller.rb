@@ -17,6 +17,11 @@ module BetterTogether
 
         private
 
+        # CommentResource narrows its records by what is being asked for.
+        def context
+          super.merge(params:)
+        end
+
         def refuse_agent_replies
           render_agent_forbidden if agent_credential?
         end

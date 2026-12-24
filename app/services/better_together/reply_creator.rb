@@ -28,7 +28,10 @@ module BetterTogether
       recipients.reject! { |recipient| comment.creator&.block_between?(recipient) }
       return if recipients.empty?
 
-      CommentAddedNotifier.with(record: comment, comment:).deliver_later(recipients)
+      # The API and reply by email save inside a transaction; a worker must not look before it commits.
+      ActiveRecord.after_all_transactions_commit do
+        CommentAddedNotifier.with(record: comment, comment:).deliver_later(recipients)
+      end
     end
   end
 end
