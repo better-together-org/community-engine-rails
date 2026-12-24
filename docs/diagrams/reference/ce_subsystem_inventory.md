@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T17:26:33Z`.
+Generated from live Rails reflections at `2026-12-24T18:09:40Z`.
 
 ## Identity, access, and memberships
 
@@ -704,6 +704,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | PlatformSnippet | `better_together_platform_snippets` | `platform_id` (uuid FK)<br>`updated_by_id` (uuid FK)<br>`applies_to` (string)<br>`consent_category` (string)<br>`kind` (string)<br>`location` (string) | NumericalityValidator: position (only_integer=true, greater_than_or_equal_to=0)<br>PresenceValidator: name<br>InclusionValidator: location (in=["head_start", "head_end", "body_start", "body_end"])<br>InclusionValidator: kind (in=["script_inline", "script_src", "style_inline", "html_meta"])<br>InclusionValidator: consent_category (in=["none", "analytics", "marketing"])<br>InclusionValidator: applies_to (in=["all", "signed_out"]) | `BetterTogetherId`<br>`Positioned`<br>`Seedable` | `platform` -> `Platform` (platform_network)<br>`updated_by` -> `Person` (identity_access) |
 | PlatformSnippetAudit | `better_together_platform_snippet_audits` | `actor_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`snippet_id` (uuid FK)<br>`action` (string)<br>`snippet_name` (string)<br>`change_set` (jsonb) | InclusionValidator: action (in=["created", "updated", "enabled", "disabled", "destroyed"]) | `BetterTogetherId`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
 | PlatformTrustedDomain | `better_together_platform_trusted_domains` | `created_by_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`role_id` (uuid FK)<br>`domain` (string)<br>`note` (text)<br>`enabled` (boolean) | PresenceValidator: domain<br>FormatValidator: domain (with=/\A(?=.{1,253}\z)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]\z/, allow_blank=true)<br>UniquenessValidator: domain (scope=:platform_id) | `BetterTogetherId`<br>`Seedable` | `platform` -> `Platform` (platform_network)<br>`role` -> `Role` (identity_access)<br>`created_by` -> `Person` (identity_access) |
+| PostReadState | `better_together_post_read_states` | `person_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`post_id` (uuid FK)<br>`last_read_at` (datetime) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: last_read_at<br>UniquenessValidator: post_id (scope=[:person_id, :platform_id]) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network)<br>`person` -> `Person` (identity_access)<br>`post` -> `Post` (content_publishing) |
 | Quota | `better_together_quotas` | `owner_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`enforcement_mode` (string)<br>`owner_type` (string)<br>`period` (string)<br>`quota_type` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: quota_type<br>InclusionValidator: quota_type (in=dynamic)<br>PresenceValidator: limit<br>NumericalityValidator: limit (greater_than_or_equal_to=0)<br>UniquenessValidator: owner_id (scope=[:owner_type, :quota_type]) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
 | QuotaBalance | `better_together_quota_balances` | `platform_id` (uuid FK)<br>`quota_id` (uuid FK)<br>`period_key` (string)<br>`consumed` (integer)<br>`reserved` (integer)<br>`recalculated_at` (datetime) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: period_key<br>UniquenessValidator: quota_id (scope=:period_key)<br>NumericalityValidator: consumed, reserved (only_integer=true) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
 | QuotaGrant | `better_together_quota_grants` | `granted_by_id` (uuid FK)<br>`owner_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`granted_by_type` (string)<br>`owner_type` (string)<br>`quota_type` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: quota_type<br>InclusionValidator: quota_type (in=dynamic)<br>PresenceValidator: limit<br>NumericalityValidator: limit (greater_than_or_equal_to=0)<br>InclusionValidator: granted_by_type (allow_nil=true, in=["BetterTogether::Person", "BetterTogether::Robot"]) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
@@ -785,6 +786,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | Api::V1::PersonCommunityMembershipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::PersonDataExportsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::PersonDeletionRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::V1::PostReadStatesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::QuotaBalancesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::QuotaUsagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
 | Api::V1::QuotasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
@@ -935,6 +937,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 - `PlatformSnippet`: `seeds` (has_many)
 - `PlatformSnippetAudit`: `seeds` (has_many)
 - `PlatformTrustedDomain`: `seeds` (has_many)
+- `PostReadState`: `seeds` (has_many)
 - `Quota`: `owner` (belongs_to), `seeds` (has_many)
 - `QuotaBalance`: `seeds` (has_many)
 - `QuotaGrant`: `owner` (belongs_to), `granted_by` (belongs_to), `seeds` (has_many)

@@ -8,7 +8,8 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, CategoryProbe]
+       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, CategoryProbe,
+       PostReadStateProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -501,6 +502,29 @@ module AccessContractProbe
     end
 
     # The owner's replies on published posts at each privacy level. The state is the post's privacy.
+    class PostReadStateProbe < PublishingProbe
+      KEY = 'post_read_state'
+      POLICY = 'BetterTogether::PostReadStatePolicy'
+      MODEL = 'BetterTogether::PostReadState'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(_target, state)
+        @marks.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        build_actors
+        @marks = POST_PRIVACIES.to_h do |privacy|
+          post = build_post(privacy)
+          [privacy, BetterTogether::PostReadState.create!(person: @owner.person, post:, platform: world.host)]
+        end
+      end
+    end
+
     class CommentProbe < PublishingProbe
       KEY = 'comment'
       POLICY = 'BetterTogether::CommentPolicy'

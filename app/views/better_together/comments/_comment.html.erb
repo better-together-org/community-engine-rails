@@ -7,6 +7,10 @@
       <strong class="me-2"><%= t('better_together.comments.deleted_author', default: 'Former member') %></strong>
     <% end %>
     <small class="text-muted ms-2"><%= l(comment.created_at, format: :short) %></small>
+    <%# Set by the post page for what arrived since this reader's last visit; live updates have none. %>
+    <% if @unread_reply_ids&.include?(comment.id) %>
+      <span class="badge text-bg-primary ms-2 comment-unread"><%= t('better_together.comments.unread') %></span>
+    <% end %>
     <% if comment.edited_at && !comment.removed? %>
       <small class="text-muted ms-2 comment-edited"><%= t('better_together.comments.edited') %></small>
     <% end %>

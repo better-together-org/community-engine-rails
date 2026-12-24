@@ -11,6 +11,11 @@
   <% end %>
 <% end %>
 
+<% if @read_mark_url %>
+  <div id="read-mark" hidden data-controller="better_together--read-mark"
+       data-better_together--read-mark-url-value="<%= @read_mark_url %>"></div>
+<% end %>
+
 <%# Main content is contained for readable measure %>
 <div class="container my-4">
   <div class="row">

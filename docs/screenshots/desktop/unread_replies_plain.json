@@ -1,0 +1,11 @@
+{
+  "name": "unread_replies_plain",
+  "device": "desktop",
+  "url": "/en/posts/sample-post-1",
+  "title": "Spring seed swap | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "forum_unread",
+  "flow": "unread_replies_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/unread_spec.rb"
+}

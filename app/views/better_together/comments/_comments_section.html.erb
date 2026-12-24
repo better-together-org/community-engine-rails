@@ -5,6 +5,14 @@
       <%= t('better_together.comments.section_heading', default: 'Comments') %>
     </h4>
 
+    <% if @unread_reply_ids.present? %>
+      <p class="small mb-2">
+        <%= link_to t('better_together.comments.jump_to_unread', count: @unread_reply_ids.size),
+                    "##{ActionView::RecordIdentifier.dom_id(BetterTogether::Comment.new(id: @unread_reply_ids.first))}",
+                    id: 'first-unread-link', data: { turbo: false } %>
+      </p>
+    <% end %>
+
     <%= turbo_stream_from commentable %>
 
     <% threads = comment_threads(policy_scope(commentable.comments)) %>

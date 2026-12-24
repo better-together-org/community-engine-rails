@@ -1100,6 +1100,9 @@ es:
       hide_replies: Ocultar respuestas
       in_reply_to: En respuesta a %{name}
       in_reply_to_earlier: En respuesta a un comentario anterior
+      jump_to_unread:
+        one: Ir a la respuesta sin leer
+        other: Ir a la primera de %{count} respuestas sin leer
       publishing_agreement_required_html: Debes %{link} antes de poder comentar.
       removed: Esta respuesta fue retirada.
       report: Reportar comentario
@@ -1107,6 +1110,7 @@ es:
       section_heading: Comentarios
       show_replies: Mostrar respuestas
       sign_in_to_comment: Inicia sesión para participar en la conversación.
+      unread: Nueva
     communities:
       form:
         allow_membership_requests: Permitir solicitudes de membresía
@@ -4290,12 +4294,17 @@ es:
       robot_authors: Autores robot
       save_post: Guardar publicación
       topic:
+        jump_to_unread: Ir a la primera respuesta sin leer
         last_activity: Última actividad
+        new: Nuevo
         pinned: Fijado
         posters: Personas en esta conversación
         replies:
           one: "%{count} respuesta"
           other: "%{count} respuestas"
+        unread:
+          one: "%{count} respuesta sin leer"
+          other: "%{count} respuestas sin leer"
       updated_on_short: Actualizado
       view_post: Ver publicación
     primary: Primario
