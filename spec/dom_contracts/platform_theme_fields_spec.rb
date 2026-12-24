@@ -74,7 +74,7 @@ RSpec.describe 'Platform theme fields DOM contract', :as_platform_manager, type:
        platform-theme-preview-mode-light platform-theme-preview-mode-dark].each do |id|
       expect(doc.at_css("##{id}")).to be_present, "missing ##{id}"
     end
-    expect(doc.css('#platform-theme-dark-colors input').size).to eq(BetterTogether::PlatformThemeConfig::COLOR_KEYS.size)
+    expect(doc.css('#platform-theme-dark-colors input').size).to eq(BetterTogether::PlatformThemeConfig::ALL_COLOR_KEYS.size)
     expect(doc.at_css('#platform-theme-dark-colors')['hidden']).not_to be_nil
     expect(doc.css('#platform-theme-preview [aria-pressed]').map { |b| b['aria-pressed'] }).to eq(%w[true false])
     expect(doc.at_css('#platform-theme-preview-mode-dark')['style']).to include('min-height:44px')

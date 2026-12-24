@@ -72,6 +72,11 @@
     <% end %>
   <% end %>
 
+  <% section_band = @page.sidebar_nav.present? && @page.section_nav_top? %>
+  <% if section_band %>
+    <%= render 'better_together/pages/section_nav', nav: @page.sidebar_nav, current_page: @page %>
+  <% end %>
+
   <%= render layout: @layout do %>
     <%= render 'better_together/shared/breadcrumbs', trail: breadcrumb_trail_for(@page), current_url: @page.url %>
     <% if @page.template.present? && @content_blocks.size.zero? %>
@@ -113,7 +118,7 @@
           <% end %>
         </div>
       <% end %>
-      <% if @page.sidebar_nav.present? %>
+      <% if @page.sidebar_nav.present? && !section_band %>
         <%= render layout: 'better_together/pages/sidebar_layout', locals: { nav: @page.sidebar_nav, current_page: @page } do %>
           <%= yield :page_content %>
         <% end %>

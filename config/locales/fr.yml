@@ -3317,6 +3317,11 @@ fr:
         new_page: Nouvelle page
         search_by_slug: Rechercher par slug...
         search_by_title: Rechercher par titre...
+      section_nav:
+        placement_label: Position du menu de section
+        placements:
+          side: À côté de la page
+          top: Bandeau au-dessus du fil d’Ariane
     people:
       allow_messages_from_members: Autoriser les messages des membres de la plateforme
       calendar:
@@ -4185,6 +4190,9 @@ fr:
           page_bg: Fond de la page
           primary: Couleur principale
           primary_text: Texte des boutons principaux
+          section_nav_bg: Fond du menu de section
+          section_nav_border: Bordure du menu de section
+          section_nav_text: Texte du menu de section
         contrast_aaa: Conforme AAA
         contrast_fail: Sous AA, difficile à lire
         contrast_hint: Les rapports se mettent à jour pendant la saisie. Le texte
@@ -4267,6 +4275,7 @@ fr:
         preview_nav_two: À propos
         preview_primary: Action principale
         preview_secondary: Action secondaire
+        preview_section_name: À propos
         preview_site_name: Votre plateforme
         preview_text: Le texte courant repose sur le fond de la page, avec un
         preview_title: Aperçu

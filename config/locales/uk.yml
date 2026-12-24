@@ -3304,6 +3304,11 @@ uk:
         new_page: New page
         search_by_slug: Search by slug...
         search_by_title: Search by title...
+      section_nav:
+        placement_label: Розташування меню розділу
+        placements:
+          side: Поруч зі сторінкою
+          top: Смуга над навігаційним ланцюжком
     people:
       allow_messages_from_members: Allow messages from platform members
       calendar:
@@ -4141,6 +4146,9 @@ uk:
           page_bg: Тло сторінки
           primary: Основний колір
           primary_text: Текст на основних кнопках
+          section_nav_bg: Тло меню розділу
+          section_nav_border: Межа меню розділу
+          section_nav_text: Текст меню розділу
         contrast_aaa: Відповідає AAA
         contrast_fail: Нижче AA, важко читати
         contrast_hint: Співвідношення оновлюються під час введення. Звичайний текст
@@ -4221,6 +4229,7 @@ uk:
         preview_nav_two: Про нас
         preview_primary: Основна дія
         preview_secondary: Додаткова дія
+        preview_section_name: Про нас
         preview_site_name: Ваша платформа
         preview_text: Основний текст лежить на тлі сторінки, із
         preview_title: Перегляд

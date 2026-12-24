@@ -3259,6 +3259,11 @@ en:
         new_page: New page
         search_by_slug: Search by slug...
         search_by_title: Search by title...
+      section_nav:
+        placement_label: Section menu position
+        placements:
+          side: Beside the page
+          top: Band above the breadcrumbs
     people:
       allow_messages_from_members: Allow messages from platform members
       calendar:
@@ -4078,6 +4083,9 @@ en:
           page_bg: Page background
           primary: Primary colour
           primary_text: Text on primary buttons
+          section_nav_bg: Section menu background
+          section_nav_border: Section menu border
+          section_nav_text: Section menu text
         contrast_aaa: Passes AAA
         contrast_fail: Below AA, hard to read
         contrast_hint: Ratios update as you type. Normal text needs at least 4.5:1
@@ -4158,6 +4166,7 @@ en:
         preview_nav_two: About
         preview_primary: Primary action
         preview_secondary: Secondary action
+        preview_section_name: About
         preview_site_name: Your platform
         preview_text: Body text sits on the page background, with a
         preview_title: Preview

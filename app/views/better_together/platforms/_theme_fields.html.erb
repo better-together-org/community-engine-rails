@@ -58,7 +58,7 @@
   <%= render partial: 'better_together/platforms/theme_preview', locals: { platform: platform } %>
 
   <div class="row" id="platform-theme-colors">
-    <% cfg::COLOR_KEYS.each do |key| %>
+    <% cfg::ALL_COLOR_KEYS.each do |key| %>
       <div class="col-sm-6 col-lg-4 mb-3">
         <%= label_tag "platform_theme_#{key}", t("#{scope}.colors.#{key}"), class: 'form-label' %>
         <div class="input-group">
@@ -124,7 +124,7 @@
       </div>
     </div>
     <div id="platform-theme-dark-colors" class="row" data-better_together--platform-theme-target="darkFields" <%= 'hidden' unless config.custom_dark? %>>
-      <% cfg::COLOR_KEYS.each do |key| %>
+      <% cfg::ALL_COLOR_KEYS.each do |key| %>
         <div class="col-sm-6 col-lg-4 mb-3">
           <%= label_tag "platform_theme_dark_#{key}", t("#{scope}.dark_color_label", color: t("#{scope}.colors.#{key}")), class: 'form-label' %>
           <%= text_field_tag "platform[theme][dark_#{key}]", config["dark_#{key}"], id: "platform_theme_dark_#{key}", class: 'form-control font-monospace',
@@ -143,7 +143,7 @@
     <h3 id="platform-theme-contrast-heading" class="h6"><%= t("#{scope}.contrast_title") %></h3>
     <p class="form-text text-muted"><%= t("#{scope}.contrast_hint") %></p>
     <ul class="list-unstyled mb-0">
-      <% cfg::CONTRAST_PAIRS.each do |fg, bg, minimum| %>
+      <% cfg::ALL_CONTRAST_PAIRS.each do |fg, bg, minimum| %>
         <% ratio = cfg.contrast_ratio(config[fg], config[bg] || (bg == 'page_bg' ? cfg::DEFAULT_PAGE_BG : nil)) %>
         <% level = ratio && (ratio >= cfg::AAA_NORMAL && minimum >= cfg::AA_NORMAL ? 'aaa' : (ratio >= minimum ? 'pass' : 'fail')) %>
         <li id="platform-theme-contrast-<%= fg %>-<%= bg.dasherize %>" data-better_together--platform-theme-target="pair"

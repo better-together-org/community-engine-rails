@@ -7,6 +7,9 @@ module BetterTogether
   class PlatformThemeConfig # rubocop:disable Metrics/ClassLength
     COLOR_KEYS = %w[primary primary_text accent accent_dark page_bg band body_text link
                     navbar_bg navbar_link footer_bg footer_link].freeze
+    # Colours a theme may leave out; the page falls back to its other colours for them.
+    OPTIONAL_COLOR_KEYS = %w[section_nav_bg section_nav_text section_nav_border].freeze
+    ALL_COLOR_KEYS = (COLOR_KEYS + OPTIONAL_COLOR_KEYS).freeze
     THEMES_PATH = BetterTogether::Engine.root.join('config/platform_themes.yml')
     FONT_STACKS = {
       'system' => 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
@@ -15,10 +18,10 @@ module BetterTogether
       'monospace' => 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
     }.freeze
     RADII = { 'none' => '0', 'small' => '0.25rem', 'medium' => '0.5rem', 'large' => '1rem' }.freeze
-    DARK_COLOR_KEYS = COLOR_KEYS.map { |key| "dark_#{key}" }.freeze
+    DARK_COLOR_KEYS = ALL_COLOR_KEYS.map { |key| "dark_#{key}" }.freeze
     MODE_KEYS = %w[dark_mode default_mode dark_source].freeze
     COLOR_MODES = %w[auto light dark].freeze
-    KEYS = (COLOR_KEYS + DARK_COLOR_KEYS + MODE_KEYS + %w[font radius preset]).freeze
+    KEYS = (ALL_COLOR_KEYS + DARK_COLOR_KEYS + MODE_KEYS + %w[font radius preset]).freeze
     HEX = /\A#\h{6}\z/
     AA_NORMAL = 4.5
     AAA_NORMAL = 7.0
@@ -30,12 +33,16 @@ module BetterTogether
       ['body_text', 'band', AA_NORMAL], ['link', 'page_bg', AA_NORMAL], ['link', 'band', AA_NORMAL],
       ['accent_dark', 'page_bg', AA_NORMAL], ['accent', 'page_bg', AA_NON_TEXT]
     ].freeze
+    # Checked only when a theme sets these colours.
+    OPTIONAL_CONTRAST_PAIRS = [['section_nav_text', 'section_nav_bg', AA_NORMAL]].freeze
+    ALL_CONTRAST_PAIRS = (CONTRAST_PAIRS + OPTIONAL_CONTRAST_PAIRS).freeze
     DEFAULT_PAGE_BG = '#ffffff'
     # Bootstrap 5.3 dark surfaces, used as the backdrop for pairs whose background is unset.
     DARK_DEFAULT_PAGE_BG = '#212529'
     DARK_DEFAULT_BAND = '#2b3035'
     # Target lightness for derived dark backgrounds.
-    DARK_BACKGROUND_LIGHTNESS = { 'page_bg' => 0.09, 'band' => 0.14, 'navbar_bg' => 0.12, 'footer_bg' => 0.06 }.freeze
+    DARK_BACKGROUND_LIGHTNESS = { 'page_bg' => 0.09, 'band' => 0.14, 'navbar_bg' => 0.12, 'footer_bg' => 0.06,
+                                  'section_nav_bg' => 0.14 }.freeze
 
     THEME_ID_FORMAT = /\A[a-z][a-z0-9_]*\z/
 
@@ -85,7 +92,7 @@ module BetterTogether
     end
 
     def self.dark_problem(dark)
-      unknown = dark.keys - COLOR_KEYS
+      unknown = dark.keys - ALL_COLOR_KEYS
       return "unknown dark tokens #{unknown.join(', ')}" if unknown.any?
 
       invalid = dark.reject { |_, v| HEX.match?(v) }.keys
@@ -126,7 +133,8 @@ module BetterTogether
     # Contrast pairs of a theme below their minimum, as [foreground, background, ratio]; use in host specs.
     def self.contrast_failures(id)
       tokens = themes.fetch(id.to_s)
-      CONTRAST_PAIRS.filter_map do |fg, bg, minimum|
+      optional = OPTIONAL_CONTRAST_PAIRS.select { |fg, bg, _| tokens[fg] && tokens[bg] }
+      (CONTRAST_PAIRS + optional).filter_map do |fg, bg, minimum|
         ratio = contrast_ratio(tokens[fg], tokens[bg])
         [fg, bg, ratio] if ratio.nil? || ratio < minimum
       end
@@ -210,7 +218,7 @@ module BetterTogether
     # Derives a dark token set from light tokens. Only keys present in +light+ are produced, and every
     # pair in CONTRAST_PAIRS that involves them meets its minimum against the derived backgrounds.
     def self.derive_dark(light)
-      light = light.slice(*COLOR_KEYS).select { |_, v| HEX.match?(v.to_s) }
+      light = light.slice(*ALL_COLOR_KEYS).select { |_, v| HEX.match?(v.to_s) }
       dark = DARK_BACKGROUND_LIGHTNESS.filter_map do |key, lightness|
         [key, shift_lightness(light[key], lightness, saturation_scale: 0.6)] if light[key]
       end.to_h
@@ -223,7 +231,9 @@ module BetterTogether
     DARK_FOREGROUNDS = {
       'body_text' => [0.9, %w[page_bg band], AA_NORMAL, 0.3], 'link' => [0.72, %w[page_bg band], AA_NORMAL, 1.0],
       'accent_dark' => [0.7, %w[page_bg], AA_NORMAL, 1.0], 'accent' => [0.6, %w[page_bg], AA_NON_TEXT, 1.0],
-      'navbar_link' => [0.93, %w[navbar_bg], AA_NORMAL, 0.3], 'footer_link' => [0.93, %w[footer_bg], AA_NORMAL, 0.3]
+      'navbar_link' => [0.93, %w[navbar_bg], AA_NORMAL, 0.3],
+      'section_nav_text' => [0.93, %w[section_nav_bg], AA_NORMAL, 0.3],
+      'section_nav_border' => [0.6, %w[page_bg], AA_NON_TEXT, 1.0], 'footer_link' => [0.93, %w[footer_bg], AA_NORMAL, 0.3]
     }.freeze
 
     def self.derive_dark_foregrounds(light, dark, page, band)
@@ -406,7 +416,7 @@ module BetterTogether
     # Dark tokens by plain key. Only colours that have a light value get a dark one. Custom tokens win;
     # anything not supplied (or all of it, when deriving) comes from derive_dark.
     def dark_values
-      light = values.slice(*COLOR_KEYS)
+      light = values.slice(*ALL_COLOR_KEYS)
       derived = self.class.derive_dark(light)
       return derived unless custom_dark?
 
@@ -417,7 +427,7 @@ module BetterTogether
     # Dark pairs below their minimum, as [foreground_key, background_key, ratio].
     def low_contrast_pairs_dark
       dark = dark_values
-      CONTRAST_PAIRS.filter_map do |fg, bg, minimum|
+      ALL_CONTRAST_PAIRS.filter_map do |fg, bg, minimum|
         ratio = self.class.contrast_ratio(dark[fg], dark[bg] || (DARK_DEFAULT_PAGE_BG if bg == 'page_bg'))
         [fg, bg, ratio] if ratio && ratio < minimum
       end
@@ -427,14 +437,14 @@ module BetterTogether
 
     # Pairs below their minimum, as [foreground_key, background_key, ratio]; unset pairs are skipped.
     def low_contrast_pairs
-      CONTRAST_PAIRS.filter_map do |fg, bg, minimum|
+      ALL_CONTRAST_PAIRS.filter_map do |fg, bg, minimum|
         ratio = self.class.contrast_ratio(self[fg], self[bg] || (DEFAULT_PAGE_BG if bg == 'page_bg'))
         [fg, bg, ratio] if ratio && ratio < minimum
       end
     end
 
     def css_variables
-      vars = self.class.with_rgb_companions(values.slice(*COLOR_KEYS))
+      vars = self.class.with_rgb_companions(values.slice(*ALL_COLOR_KEYS))
       vars['--bts-font'] = FONT_STACKS[self['font']] if self['font']
       vars['--bts-radius'] = RADII[self['radius']] if self['radius']
       vars

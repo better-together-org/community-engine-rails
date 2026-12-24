@@ -6,6 +6,7 @@
   #platform-theme-preview .bts-preview a { color: var(--bts-link, #0b5394); }
   #platform-theme-preview .bts-nav { background: var(--bts-navbar-bg, #fff); color: var(--bts-navbar-link, #1d4e89); padding: 0.75rem 1rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
   #platform-theme-preview .bts-nav a, #platform-theme-preview .bts-nav strong { color: var(--bts-navbar-link, #1d4e89); }
+  #platform-theme-preview .bts-section-nav { background: var(--bts-section-nav-bg, var(--bts-band, #f1f3f5)); color: var(--bts-section-nav-text, var(--bts-body-text, #212529)); border-bottom: 3px solid var(--bts-section-nav-border, var(--bts-accent, #4a6fa5)); padding: 0.5rem 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
   #platform-theme-preview .bts-band { background: var(--bts-band, #f1f3f5); padding: 0.75rem 1rem; }
   #platform-theme-preview .bts-btn { border: 1px solid transparent; border-radius: var(--bts-radius, 0.375rem); padding: 0.375rem 0.75rem; font: inherit; }
   #platform-theme-preview .bts-btn-primary { background: var(--bts-primary, #1d4e89); border-color: var(--bts-primary, #1d4e89); color: var(--bts-primary-text, #fff); }
@@ -40,6 +41,11 @@
       <strong><%= platform.name.presence || t("#{scope}.preview_site_name") %></strong>
       <a href="#"><%= t("#{scope}.preview_nav_one") %></a>
       <a href="#"><%= t("#{scope}.preview_nav_two") %></a>
+    </div>
+    <div class="bts-section-nav" id="platform-theme-preview-section-nav">
+      <strong><%= t("#{scope}.preview_section_name") %></strong>
+      <span><%= t("#{scope}.preview_nav_one") %></span>
+      <span><%= t("#{scope}.preview_nav_two") %></span>
     </div>
     <div class="p-3" id="platform-theme-preview-body">
       <p class="h5 fw-bold"><%= t("#{scope}.preview_heading") %></p>

@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 const COLOR_KEYS = ["primary", "primary_text", "accent", "accent_dark", "page_bg", "band", "body_text", "link",
-                    "navbar_bg", "navbar_link", "footer_bg", "footer_link"]
+                    "navbar_bg", "navbar_link", "footer_bg", "footer_link", "section_nav_bg", "section_nav_text", "section_nav_border"]
 const FONTS = {
   system: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   tahoma: "Tahoma, Verdana, Segoe, sans-serif",
@@ -13,7 +13,7 @@ const RADII = { none: "0", small: "0.25rem", medium: "0.5rem", large: "1rem" }
 const MODE_KEYS = ["dark_mode", "default_mode"]
 // Pairs checked in the contrast list: foreground, background, minimum ratio.
 const PAIRS = [["primary_text", "primary", 4.5], ["navbar_link", "navbar_bg", 4.5], ["footer_link", "footer_bg", 4.5],
-               ["body_text", "page_bg", 4.5], ["body_text", "band", 4.5], ["link", "page_bg", 4.5], ["link", "band", 4.5],
+               ["body_text", "page_bg", 4.5], ["body_text", "band", 4.5], ["section_nav_text", "section_nav_bg", 4.5], ["link", "page_bg", 4.5], ["link", "band", 4.5],
                ["accent_dark", "page_bg", 4.5], ["accent", "page_bg", 3]]
 // Backdrop for the dark preview when a token is unset (Bootstrap 5.3 dark surfaces).
 const DARK_FALLBACK = { page_bg: "#212529", band: "#2b3035", body_text: "#dee2e6", link: "#6ea8fe", navbar_bg: "#212529",

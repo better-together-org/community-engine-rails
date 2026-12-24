@@ -3295,6 +3295,11 @@ es:
         new_page: Nueva página
         search_by_slug: Buscar por slug...
         search_by_title: Buscar por título...
+      section_nav:
+        placement_label: Posición del menú de sección
+        placements:
+          side: Al lado de la página
+          top: Franja sobre la ruta de navegación
     people:
       allow_messages_from_members: Permitir mensajes de miembros de la plataforma
       calendar:
@@ -4149,6 +4154,9 @@ es:
           page_bg: Fondo de la página
           primary: Color principal
           primary_text: Texto de los botones principales
+          section_nav_bg: Fondo del menú de sección
+          section_nav_border: Borde del menú de sección
+          section_nav_text: Texto del menú de sección
         contrast_aaa: Cumple AAA
         contrast_fail: Por debajo de AA, difícil de leer
         contrast_hint: Las proporciones se actualizan al escribir. El texto normal
@@ -4231,6 +4239,7 @@ es:
         preview_nav_two: Acerca de
         preview_primary: Acción principal
         preview_secondary: Acción secundaria
+        preview_section_name: Acerca de
         preview_site_name: Su plataforma
         preview_text: El texto del cuerpo está sobre el fondo de la página, con un
         preview_title: Vista previa
