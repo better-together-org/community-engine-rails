@@ -43,7 +43,7 @@ module BetterTogether
       I18n.with_locale(locale) do
         I18n.t(
           'better_together.notifications.comment_added.body',
-          content: comment.content.to_s.truncate(140),
+          content: comment.shareable_content.to_s.truncate(140),
           default: '%<content>s'
         )
       end

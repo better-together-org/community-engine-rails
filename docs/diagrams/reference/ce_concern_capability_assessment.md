@@ -76,6 +76,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Joatu::Exchange` | Exchange | `Joatu::Offer`, `Joatu::Request`, `Joatu::PersonLinkRequest`, `Joatu::PersonAccessGrantRequest`, `Joatu::MembershipRequest`, `Joatu::ConnectionRequest` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Joatu::ResponseLinkable` | Responselinkable | `Joatu::Offer`, `Joatu::Request`, `Joatu::PersonLinkRequest`, `Joatu::PersonAccessGrantRequest`, `Joatu::MembershipRequest`, `Joatu::ConnectionRequest` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Joinable` | Adds membership join models and membership-request helpers. | `Platform`, `Community` | Join/membership review surfaces can expose private community/member data if not scoped tightly. |
+| `KeepsEvidence` | Keepsevidence | `Comment`, `Post` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Labelable` | Labelable | `Address` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Member` | Adds person/community/platform membership associations and convenience helpers. | `Person` | Membership-derived access must stay community-scoped rather than falling back to global signed-in checks. |
 | `Membership` | Membership | `PersonPlatformMembership`, `PersonCommunityMembership` | Review the concern source for configuration-specific coupling or visibility implications. |

@@ -55,6 +55,7 @@ spec. The table of id to spec file is filled in by the PR that delivers the crit
 | Id | Spec |
 |---|---|
 | AC-F1 to AC-F5, AC-F9 | `spec/features/forum/topics_spec.rb`, `spec/services/better_together/topic_listing_spec.rb` |
+| AC-F14 to AC-F17, AC-S2 | `spec/features/forum/moderation_spec.rb`, `spec/policies/better_together/comment_moderation_policy_spec.rb` |
 
 ## Work order
 

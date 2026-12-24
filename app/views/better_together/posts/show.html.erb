@@ -96,6 +96,8 @@
               </div>
             </header>
 
+          <%= render 'better_together/posts/moderation', post: @post %>
+
           <section class="post-content trix-content mb-4" itemprop="articleBody">
             <%= @post.content %>
           </section>

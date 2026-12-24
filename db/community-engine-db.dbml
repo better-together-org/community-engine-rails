@@ -500,11 +500,16 @@ Table "better_together_comments" {
   "creator_id" uuid
   "content" text [not null, default: '']
   "platform_id" uuid
+  "edited_at" timestamp
+  "hidden_at" timestamp
+  "removed_at" timestamp
+  "hidden_by_id" uuid
 
   indexes {
     ("commentable_type", "commentable_id") [name: "bt_comments_on_commentable"]
     "creator_id" [name: "by_better_together_comments_creator"]
     "platform_id" [name: "index_better_together_comments_on_platform_id"]
+    "hidden_by_id" [name: "index_better_together_comments_on_hidden_by_id"]
   }
 }
 
@@ -2675,6 +2680,7 @@ Table "better_together_posts" {
   "platform_id" uuid [not null]
   "pinned_at" timestamp
   "followers_notified_at" timestamp
+  "locked_at" timestamp
   "source_id" varchar
   "source_updated_at" timestamp
   "last_synced_at" timestamp
@@ -3054,6 +3060,7 @@ Table "better_together_safety_cases" {
   "created_at" timestamp [not null]
   "updated_at" timestamp [not null]
   "platform_id" uuid
+  "evidence" jsonb [not null, default: '{}']
 
   indexes {
     "assigned_reviewer_id" [name: "index_better_together_safety_cases_on_assigned_reviewer_id"]
@@ -3752,6 +3759,8 @@ Ref: "better_together_checklists"."platform_id" > "better_together_platforms"."i
 Ref: "better_together_comment_configs"."platform_id" > "better_together_platforms"."id"
 
 Ref: "better_together_comments"."creator_id" > "better_together_people"."id"
+
+Ref: "better_together_comments"."hidden_by_id" > "better_together_people"."id"
 
 Ref: "better_together_comments"."platform_id" > "better_together_platforms"."id"
 

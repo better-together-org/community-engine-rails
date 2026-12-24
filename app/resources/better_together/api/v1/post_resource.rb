@@ -14,6 +14,9 @@ module BetterTogether
         attributes :slug, :identifier, :privacy,
                    :published_at
 
+        # Read only: moderation state, and reply figures that count only what the caller may read
+        attributes :pinned_at, :locked_at, :reply_count, :last_activity_at
+
         # Categories by identifier (unknown identifiers are rejected)
         attribute :category_identifiers
 
@@ -38,6 +41,14 @@ module BetterTogether
           attachment_url(:cover_image)
         end
 
+        def reply_count
+          topic_summary.replies
+        end
+
+        def last_activity_at
+          topic_summary.last_activity_at
+        end
+
         # A backfill or import sends created_at on create to keep the original date, and updated_at on create or update
         # to set it back (saving blocks and the cover touches the record, see Post#apply_pinned_updated_at).
         def created_at=(value)
@@ -57,12 +68,22 @@ module BetterTogether
 
         # Creatable and updatable fields. created_at is create-only: it is never rewritten afterwards.
         def self.creatable_fields(context)
-          super - %i[slug cover_image_url published_at] + %i[category_identifiers attachment_block_ids cover_image_data cover_image_filename
-                                                             video_block_id created_at updated_at]
+          read_only = %i[slug cover_image_url published_at pinned_at locked_at reply_count last_activity_at]
+
+          super - read_only + %i[category_identifiers attachment_block_ids cover_image_data cover_image_filename
+                                 video_block_id created_at updated_at]
         end
 
         def self.updatable_fields(context)
           creatable_fields(context) - %i[created_at video_block_id]
+        end
+
+        private
+
+        def topic_summary
+          @topic_summary ||= BetterTogether::TopicListing.new(user: context[:current_user])
+                                                         .summaries([_model], posters: false)
+                                                         .fetch(_model.id)
         end
       end
     end

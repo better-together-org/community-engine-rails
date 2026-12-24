@@ -429,6 +429,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_120500) do
     t.index ["commentable_type", "commentable_id"], name: "bt_comments_on_commentable"
     t.index ["creator_id"], name: "by_better_together_comments_creator"
     t.index ["platform_id"], name: "index_better_together_comments_on_platform_id"
+    t.datetime "edited_at"
+    t.datetime "hidden_at"
+    t.datetime "removed_at"
+    t.uuid "hidden_by_id"
+    t.index ["hidden_by_id"], name: "index_better_together_comments_on_hidden_by_id"
   end
 
   create_table "better_together_communities", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2221,6 +2226,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_120500) do
     t.uuid "platform_id", null: false
     t.datetime "pinned_at"
     t.datetime "followers_notified_at"
+    t.datetime "locked_at"
     t.string "source_id"
     t.datetime "source_updated_at"
     t.datetime "last_synced_at"
@@ -2546,6 +2552,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_120500) do
     t.index ["platform_id"], name: "index_better_together_safety_cases_on_platform_id"
     t.index ["report_id"], name: "index_better_together_safety_cases_on_report_id"
     t.index ["status"], name: "index_better_together_safety_cases_on_status"
+    t.jsonb "evidence", default: [], null: false
   end
 
   create_table "better_together_safety_notes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3081,6 +3088,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_120500) do
   add_foreign_key "better_together_checklists", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_checklists", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_comment_configs", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_comments", "better_together_people", column: "hidden_by_id", on_delete: :nullify
   add_foreign_key "better_together_comments", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_comments", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_communities", "better_together_people", column: "creator_id"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:44:01Z",
+  "generated_at": "2026-12-24T13:04:51Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -3627,6 +3627,12 @@
           "from": "BetterTogether::Comment",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Comment",
+          "to": "BetterTogether::Person",
+          "label": "hidden_by (hidden_by_id)",
           "source_subsystem": "content_publishing"
         },
         {
@@ -8952,6 +8958,10 @@
               "uuid FK"
             ],
             [
+              "hidden_by_id",
+              "uuid FK"
+            ],
+            [
               "platform_id",
               "uuid FK"
             ],
@@ -8962,11 +8972,23 @@
             [
               "content",
               "text"
+            ],
+            [
+              "edited_at",
+              "datetime"
+            ],
+            [
+              "hidden_at",
+              "datetime"
+            ],
+            [
+              "removed_at",
+              "datetime"
             ]
           ],
           "validations": [
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
-            "PresenceValidator: content",
+            "PresenceValidator: content (unless=:removed?)",
             "InclusionValidator: commentable_type (in=dynamic)"
           ],
           "belongs_to": [
@@ -8979,6 +9001,12 @@
             {
               "name": "creator",
               "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            },
+            {
+              "name": "hidden_by",
+              "foreign_key": "hidden_by_id",
               "target": "BetterTogether::Person",
               "optional": true
             }
@@ -9009,6 +9037,7 @@
             "BetterTogether::BlockFilterable",
             "BetterTogether::Broadcastable",
             "BetterTogether::Creatable",
+            "BetterTogether::KeepsEvidence",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Reportable",
             "BetterTogether::Seedable"
@@ -9025,6 +9054,13 @@
             {
               "name": "creator",
               "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            },
+            {
+              "name": "hidden_by",
+              "foreign_key": "hidden_by_id",
               "target": "BetterTogether::Person",
               "optional": true,
               "target_subsystem": "identity_access"
@@ -13193,6 +13229,7 @@
             "BetterTogether::FriendlySlug",
             "BetterTogether::Geography::Locatable::LocatedIn",
             "BetterTogether::Identifier",
+            "BetterTogether::KeepsEvidence",
             "BetterTogether::Metrics::Shareable",
             "BetterTogether::Metrics::Viewable",
             "BetterTogether::PinnableTimestamps",
@@ -13936,6 +13973,16 @@
           ]
         },
         {
+          "name": "BetterTogether::KeepsEvidence",
+          "label": "KeepsEvidence",
+          "capability": "Keepsevidence",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Comment",
+            "Post"
+          ]
+        },
+        {
           "name": "BetterTogether::MentionPrefetch",
           "label": "MentionPrefetch",
           "capability": "Mentionprefetch",
@@ -14490,6 +14537,12 @@
           "from": "BetterTogether::Comment",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::Comment",
+          "to": "BetterTogether::Person",
+          "label": "hidden_by (hidden_by_id)",
           "target_subsystem": "identity_access"
         },
         {
@@ -36724,6 +36777,21 @@
           ]
         },
         {
+          "name": "BetterTogether::PostModerationController",
+          "label": "PostModerationController",
+          "source_path": "app/controllers/better_together/post_moderation_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::QuotaGrantsController",
           "label": "QuotaGrantsController",
           "source_path": "app/controllers/better_together/quota_grants_controller.rb",
@@ -37265,6 +37333,7 @@
             "ReportFollowupsController",
             "RedirectsController",
             "QuotaGrantsController",
+            "PostModerationController",
             "PlatformTrustedDomainsController",
             "PlatformSnippetsController",
             "PlatformIdentityProvidersController",
@@ -37493,6 +37562,7 @@
             "ReportFollowupsController",
             "RedirectsController",
             "QuotaGrantsController",
+            "PostModerationController",
             "PlatformTrustedDomainsController",
             "PlatformSnippetsController",
             "PlatformIdentityProvidersController",
@@ -37571,6 +37641,7 @@
             "ReportFollowupsController",
             "RedirectsController",
             "QuotaGrantsController",
+            "PostModerationController",
             "PlatformTrustedDomainsController",
             "PlatformSnippetsController",
             "PlatformIdentityProvidersController",
@@ -37649,6 +37720,7 @@
             "ReportFollowupsController",
             "RedirectsController",
             "QuotaGrantsController",
+            "PostModerationController",
             "PlatformTrustedDomainsController",
             "PlatformSnippetsController",
             "PlatformIdentityProvidersController",
@@ -37750,6 +37822,7 @@
             "ReportFollowupsController",
             "RedirectsController",
             "QuotaGrantsController",
+            "PostModerationController",
             "PlatformTrustedDomainsController",
             "PlatformSnippetsController",
             "PlatformIdentityProvidersController",
@@ -38253,6 +38326,7 @@
             "ReportFollowupsController",
             "RedirectsController",
             "QuotaGrantsController",
+            "PostModerationController",
             "PlatformTrustedDomainsController",
             "PlatformSnippetsController",
             "PlatformIdentityProvidersController",

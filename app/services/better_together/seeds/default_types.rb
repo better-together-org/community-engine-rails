@@ -81,7 +81,7 @@ module BetterTogether
         end
         Registry.register(:post) do
           model 'BetterTogether::Post'
-          attributes :privacy, :published_at, :pinned_at, :contributors_display_visibility
+          attributes :privacy, :published_at, :pinned_at, :locked_at, :contributors_display_visibility
           translated :title, :content
           attachment :cover_image
           # Required: a post whose community is not in the packet is left out, never moved to another community.
@@ -105,9 +105,10 @@ module BetterTogether
         Registry.register(:comment) do
           model 'BetterTogether::Comment'
           natural_key :created_at, within: :commentable, via_attribute: true
-          attributes :content, :created_at
+          attributes :content, :created_at, :edited_at, :hidden_at, :removed_at
           reference :commentable, to: :post
           reference :creator, to: :person, optional: true
+          reference :hidden_by, to: :person, optional: true
           viewer_scoped
         end
         Registry.register(:comment_config) do

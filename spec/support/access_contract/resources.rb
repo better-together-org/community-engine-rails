@@ -559,7 +559,8 @@ module AccessContractProbe
       MODEL = 'BetterTogether::Post'
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
-        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope,
+        'lock' => %i[lock? subject], 'pin' => %i[pin? subject]
       }.freeze
 
       def record_for(target, state)
@@ -583,7 +584,8 @@ module AccessContractProbe
       POLICY = 'BetterTogether::CommentPolicy'
       MODEL = 'BetterTogether::Comment'
       ACTIONS = {
-        'show' => %i[show? subject], 'create' => %i[create? new], 'destroy' => %i[destroy? subject], 'scope' => :scope
+        'show' => %i[show? subject], 'create' => %i[create? new], 'update' => %i[update? subject],
+        'hide' => %i[hide? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
       }.freeze
 
       def record_for(target, state)
