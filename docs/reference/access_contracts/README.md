@@ -8,11 +8,11 @@ An access contract records what access we decided each persona should have to ea
 
 | Measure | Count |
 | --- | --- |
-| subsystems | 4 |
-| resources | 9 |
+| subsystems | 5 |
+| resources | 11 |
 | personas | 12 |
-| cells | 1485 |
-| known deviations | 0 |
+| cells | 1755 |
+| known deviations | 1 |
 | undecided | 0 |
 
 ## Persona by classification heatmaps
@@ -37,8 +37,8 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
-| `record_owner` | allow | mixed | mixed | mixed | allow | allow | n/a | n/a |
-| `blocked_user` | allow | deny | mixed | mixed | deny | deny | n/a | n/a |
+| `record_owner` | allow | mixed | mixed | mixed | allow | mixed | n/a | n/a |
+| `blocked_user` | allow | deny | mixed | mixed | mixed | deny | n/a | n/a |
 
 ### Actual (the probe snapshot)
 
@@ -58,8 +58,8 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
-| `record_owner` | allow | mixed | mixed | mixed | allow | allow | n/a | n/a |
-| `blocked_user` | allow | deny | mixed | mixed | deny | deny | n/a | n/a |
+| `record_owner` | allow | mixed | mixed | mixed | allow | mixed | n/a | n/a |
+| `blocked_user` | allow | deny | mixed | mixed | mixed | deny | n/a | n/a |
 
 ## Pages
 

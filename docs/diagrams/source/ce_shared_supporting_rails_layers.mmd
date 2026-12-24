@@ -38,6 +38,10 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
     }
+    class BetterTogether__Api__V1__CommentsController["Api::V1::CommentsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, PerUserThrottling
+    }
     class BetterTogether__Api__V1__CommunitiesController["Api::V1::CommunitiesController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
@@ -336,6 +340,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
+    class BetterTogether__NoticeUnsubscribesController["NoticeUnsubscribesController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__OmniauthCallbacksController["OmniauthCallbacksController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -457,19 +465,19 @@ classDiagram
     class BetterTogether__CommentAddedNotifier["CommentAddedNotifier\n(shared table family)"] {
       <<Model>>
       table: noticed_events
-      variants: CommunityInvitationNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier, FederationVisibilityStatusNotifier +16
+      variants: CommunityInvitationNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier, FederationVisibilityStatusNotifier +17
       weak refs: target: record
     }
     class BetterTogether__CommentAddedNotifier__Notification["CommentAddedNotifier::Notification\n(shared table family)"] {
       <<Model>>
       table: noticed_notifications
-      variants: CommunityInvitationNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification, FederationVisibilityStatusNotifier::Notification +16
+      variants: CommunityInvitationNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification, FederationVisibilityStatusNotifier::Notification +17
       weak refs: target: recipient
     }
     class BetterTogether__CommentConfig["CommentConfig"] {
       <<Model>>
       table: better_together_comment_configs
-      concerns: BetterTogetherId, Seedable
+      concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: target: commentable, owner: seeds
     }
     class BetterTogether__ContactDetail["ContactDetail"] {
@@ -769,6 +777,7 @@ classDiagram
   BetterTogether__Api__Oauth__ApplicationsController --|> BetterTogether__ApplicationController
   BetterTogether__Api__V1__AuthorshipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__BlocksController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CommentsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__CommunitiesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__ConversationsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__EventsController --|> BetterTogether__Api__ApplicationController
@@ -842,6 +851,7 @@ classDiagram
   BetterTogether__Metrics__UserAccountReportsController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupStepsController --|> BetterTogether__WizardStepsController
+  BetterTogether__NoticeUnsubscribesController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformDeletionRequestsController ..> BetterTogether__PlatformDeletionRequest : manages
   BetterTogether__PlatformDeletionRequestsController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformDomainsController --|> BetterTogether__ApplicationController
@@ -875,6 +885,7 @@ classDiagram
   BetterTogether__AgentGrant --> BetterTogether__Person : granted_by
   BetterTogether__CommentAddedNotifier__Notification --> Noticed__Event : event
   BetterTogether__CommentAddedNotifier__Notification --> BetterTogether__Platform : platform
+  BetterTogether__CommentConfig --> BetterTogether__Platform : platform
   BetterTogether__ContactDetail --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__ContentSecurity__Item : item
