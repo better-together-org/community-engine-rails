@@ -12,7 +12,7 @@ RSpec.describe 'Billing e2e: extras, settings and credit', :js, :no_auth, :skip_
     expect(page).to have_css('#billing-catalog-product-page', wait: 20)
   end
 
-  it 'tells a member without a plan what an extra needs instead of offering it' do
+  it 'tells a member without a plan what an extra needs instead of offering it', story: %w[1.10] do
     sign_in_to_target(buyer_account)
     open_extra
 
@@ -20,7 +20,7 @@ RSpec.describe 'Billing e2e: extras, settings and credit', :js, :no_auth, :skip_
     expect(page).to have_no_css('#billing-catalog-product-page a.btn-primary')
   end
 
-  it 'sells the extra along with the plan, on one order' do
+  it 'sells the extra along with the plan, on one order', story: %w[1.10 2.11] do
     sign_in_to_target(buyer_account)
     order = buy_plan(cash_plan, 'cash', add_on: extra_name)
 
@@ -29,7 +29,7 @@ RSpec.describe 'Billing e2e: extras, settings and credit', :js, :no_auth, :skip_
     expect(page).to have_css('main', text: cash_plan)
   end
 
-  it 'saves a payment method that is already set up' do
+  it 'saves a payment method that is already set up', story: %w[2.12] do
     sign_in_to_target(steward_account)
     visit_billing('processor_settings')
     find('#billing-processor-edit-cash').click
@@ -39,7 +39,7 @@ RSpec.describe 'Billing e2e: extras, settings and credit', :js, :no_auth, :skip_
     expect(page).to have_no_css('.alert-danger')
   end
 
-  it 'lets a member redeem a promotion code once, and refuses a made-up one', :aggregate_failures do
+  it 'lets a member redeem a promotion code once, and refuses a made-up one', :aggregate_failures, story: %w[4.11] do
     sign_in_to_target(steward_account)
     visit_billing('promotions/new')
     fill_in 'billing-promotion-name', with: "E2E #{SecureRandom.hex(3)}"
@@ -58,7 +58,7 @@ RSpec.describe 'Billing e2e: extras, settings and credit', :js, :no_auth, :skip_
     expect(page).to have_css("[id^='usable_']", text: '2.00', wait: 20)
   end
 
-  it 'shows a member the store credit a steward grants them' do
+  it 'shows a member the store credit a steward grants them', story: %w[4.11] do
     buyer = buyer_account
     sign_in_to_target(steward_account)
     visit_billing('credit_accounts')

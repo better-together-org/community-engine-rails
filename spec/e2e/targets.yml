@@ -9,3 +9,4 @@ test.communityengine.app:
     free_plan: MVP1 free plan
     other_plan: MVP1 Stripe plus
     extra: CE live test extra
+    platform_name: Community Engine
