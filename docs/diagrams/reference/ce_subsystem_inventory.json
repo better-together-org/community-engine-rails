@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:14:52Z",
+  "generated_at": "2026-12-24T16:59:57Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8885,6 +8885,10 @@
               "uuid FK"
             ],
             [
+              "reply_to_id",
+              "uuid FK"
+            ],
+            [
               "commentable_type",
               "string"
             ],
@@ -8928,6 +8932,12 @@
               "foreign_key": "hidden_by_id",
               "target": "BetterTogether::Person",
               "optional": true
+            },
+            {
+              "name": "reply_to",
+              "foreign_key": "reply_to_id",
+              "target": "BetterTogether::Comment",
+              "optional": true
             }
           ],
           "polymorphic": [
@@ -8948,6 +8958,12 @@
               "name": "reports_received",
               "as": "reportable",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_rich_content",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             }
           ],
           "translated_attributes": [],
@@ -8955,6 +8971,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockFilterable",
             "BetterTogether::Broadcastable",
+            "BetterTogether::CommentFormatting",
             "BetterTogether::Creatable",
             "BetterTogether::KeepsEvidence",
             "BetterTogether::PlatformScoped",
@@ -13622,6 +13639,15 @@
           "included_by": [
             "PostsController",
             "PagesController"
+          ]
+        },
+        {
+          "name": "BetterTogether::CommentFormatting",
+          "label": "CommentFormatting",
+          "capability": "Commentformatting",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Comment"
           ]
         },
         {
@@ -20072,6 +20098,12 @@
               "direction": "has_many",
               "name": "seeds",
               "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "evidence_files_attachments",
+              "as": "record",
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             }
           ],

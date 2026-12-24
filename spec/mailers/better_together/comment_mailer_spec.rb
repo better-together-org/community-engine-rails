@@ -13,6 +13,16 @@ RSpec.describe BetterTogether::CommentMailer do
   end
 
   describe '#added' do
+    it 'tells the author of an answered reply that their comment was answered', :aggregate_failures do
+      comment = create(:comment, commentable: create(:better_together_post))
+      recipient = create(:better_together_person)
+
+      mail = described_class.with(comment:, recipient:, answered: true).added
+
+      expect(mail.subject).to eq(I18n.t('better_together.comment_mailer.added.answered_subject'))
+      expect(mail.body.encoded).to include(I18n.t('better_together.comment_mailer.added.answered_intro'))
+    end
+
     context 'when the platform has an inbound-mail domain and inbound mail is enabled' do
       it 'sets a reply+<token>@ Reply-To header and issues a redeemable token' do
         community = create(:better_together_community, name: 'Comment Mailer Tenant')

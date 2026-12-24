@@ -5,6 +5,12 @@ features:
     default_rollout: 'off'
     owner_surface: ui
     category: content
+  - key: rich_replies
+    name: Rich Replies
+    description: Lets members format replies and add images to them.
+    default_rollout: 'off'
+    owner_surface: ui
+    category: content
   - key: developer_settings
     name: Developer Settings
     description: Exposes developer-focused account settings and token management UI.

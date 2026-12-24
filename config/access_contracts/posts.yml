@@ -6,6 +6,8 @@
 # Topics view (gate forum_views): lists only what the post scope already allows, to signed-in people. Its reply
 # counts, order and posters come from BetterTogether::TopicListing, held to CommentPolicy by
 # spec/services/better_together/topic_listing_spec.rb.
+# A reply may answer another reply in the same discussion. Formatting (gate rich_replies) is part of the reply and
+# follows the same show and update rules; the answered author is told only if they may read the answer.
 # Removal clears a reply's words and keeps a placeholder. A hidden reply is listed only to its author and to
 # moderators, and a locked post takes no new replies or edits
 # (spec/policies/better_together/comment_moderation_policy_spec.rb).

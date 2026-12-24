@@ -1,0 +1,50 @@
+{
+  "name": "rich_replies_thread",
+  "device": "desktop",
+  "url": "/en/posts/sample-post-2",
+  "title": "Spring seed swap | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "rich_replies",
+  "flow": "rich_replies_thread",
+  "source_spec": "./spec/docs_screenshots/better_together/rich_replies_spec.rb",
+  "callouts": [
+    {
+      "selector": ".comment-in-reply-to",
+      "title": "Replying in context",
+      "bullets": [
+        "Answers sit under what they answer, joined by a line",
+        "Each thread can be hidden and shown",
+        "Replies can hold formatting and images"
+      ],
+      "target": {
+        "x": 98.5,
+        "y": 756.984375,
+        "width": 1262.0,
+        "height": 21.0,
+        "right": 1360.5,
+        "bottom": 777.984375,
+        "center_x": 729.5,
+        "center_y": 767.484375
+      },
+      "avoid": {
+        "x": 98.5,
+        "y": 756.984375,
+        "width": 1262.0,
+        "height": 21.0,
+        "right": 1360.5,
+        "bottom": 777.984375,
+        "center_x": 729.5,
+        "center_y": 767.484375
+      },
+      "placement": {
+        "side": "above",
+        "x": 539.5,
+        "y": 500.98,
+        "width": 380,
+        "height": 236,
+        "score": 756.984375
+      }
+    }
+  ]
+}

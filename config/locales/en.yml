@@ -1072,6 +1072,8 @@ en:
         inherit: Anyone who can view this
     comment_mailer:
       added:
+        answered_intro: 'Someone replied to your comment:'
+        answered_subject: Someone replied to your comment
         greeting: Hello %{recipient_name},
         intro: 'You have a new comment on your content:'
         signature_html: "— The %{platform} team"
@@ -1079,6 +1081,9 @@ en:
         view_link: View comment
     comments:
       accept_agreement_link: accept the content publishing agreement
+      answer: Reply
+      answer_cancel: Cancel reply
+      answering: Replying to %{name}
       delete: Delete comment
       deleted_author: Former member
       denial_reasons:
@@ -1096,11 +1101,15 @@ en:
         submit: Post comment
       hidden: This reply is hidden.
       hide: Hide reply
+      hide_replies: Hide replies
+      in_reply_to: In reply to %{name}
+      in_reply_to_earlier: In reply to an earlier comment
       publishing_agreement_required_html: You must %{link} before you can comment.
       removed: This reply was removed.
       report: Report comment
       restore: Restore reply
       section_heading: Comments
+      show_replies: Show replies
       sign_in_to_comment: Sign in to join the conversation.
     communities:
       form:
@@ -3061,6 +3070,7 @@ en:
       title: 404 - Page Not Found
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} replied to your comment"
         body: "%{content}"
         title: "%{commenter_name} commented on your content"
       event_invitation:

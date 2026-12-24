@@ -77,6 +77,23 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, :no_auth do
     expect(post.comments.map(&:content)).to eq(['Reply to Open topic'])
   end
 
+  it 'replants a nested formatted thread as unchanged', :aggregate_failures do
+    base = open_post.comments.sole
+    answer = BetterTogether::Comment.create!(commentable: open_post, creator: author, platform: source,
+                                             reply_to: base, rich_content: '<div><strong>Bold</strong> answer</div>')
+    BetterTogether::Comment.create!(commentable: open_post, creator: author, platform: source, reply_to: answer,
+                                    content: 'Deeper')
+
+    export
+    reports = [plant, plant]
+
+    expect(reports.flat_map { |r| Array(r[:errors]) }).to be_empty
+    copies = planted(BetterTogether::Comment).where(content: ['Bold answer', 'Deeper']).index_by(&:content)
+    expect(copies['Deeper'].reply_to).to eq(copies['Bold answer'])
+    expect(copies['Bold answer'].rich_content.body.to_html).to include('<strong>Bold</strong>')
+    expect(reports.last.values_at(:updated, :skipped_edited)).to eq([0, 0])
+  end
+
   it 'leaves another platform’s discussions out' do
     other = create(:better_together_platform, type: 'BetterTogether::HostedPlatform')
     other_post = create(:better_together_post, platform: other, author:, creator_id: author.id, title: 'Elsewhere')

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_120000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -405,6 +405,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_120000) do
     t.uuid "creator_id"
     t.text "content", default: "", null: false
     t.uuid "platform_id"
+    t.uuid "reply_to_id"
     t.index ["commentable_type", "commentable_id"], name: "bt_comments_on_commentable"
     t.index ["creator_id"], name: "by_better_together_comments_creator"
     t.index ["platform_id"], name: "index_better_together_comments_on_platform_id"
@@ -413,6 +414,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_120000) do
     t.datetime "removed_at"
     t.uuid "hidden_by_id"
     t.index ["hidden_by_id"], name: "index_better_together_comments_on_hidden_by_id"
+    t.index ["reply_to_id"], name: "index_better_together_comments_on_reply_to_id"
   end
 
   create_table "better_together_communities", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3044,6 +3046,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_120000) do
   add_foreign_key "better_together_checklists", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_checklists", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_comment_configs", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_comments", "better_together_comments", column: "reply_to_id", on_delete: :nullify
   add_foreign_key "better_together_comments", "better_together_people", column: "hidden_by_id", on_delete: :nullify
   add_foreign_key "better_together_comments", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_comments", "better_together_platforms", column: "platform_id"

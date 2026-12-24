@@ -32,7 +32,7 @@ module BetterTogether
 
     def update
       authorize @comment
-      return render :edit, status: :unprocessable_entity unless @comment.update(content: comment_params[:content])
+      return render :edit, status: :unprocessable_entity unless @comment.update(words_params)
 
       respond_with_comment
     end
@@ -65,7 +65,8 @@ module BetterTogether
     end
 
     def save_reply
-      reply = ReplyCreator.new(commentable: @commentable, user: current_user, content: comment_params[:content])
+      reply = ReplyCreator.new(commentable: @commentable, user: current_user,
+                               reply_to_id: comment_params[:reply_to_id].presence, **words_params)
       @comment = reply.comment
       authorize @comment
       reply.call
@@ -96,7 +97,18 @@ module BetterTogether
     end
 
     def comment_params
-      params.require(:comment).permit(:content)
+      params.require(:comment).permit(:content, :rich_content, :reply_to_id)
+    end
+
+    # Formatting is accepted only where the gate allows it, or on a reply that already has some.
+    def words_params
+      return { rich_content: comment_params[:rich_content] } if comment_params.key?(:rich_content) && rich_allowed?
+
+      { content: comment_params[:content] }
+    end
+
+    def rich_allowed?
+      @comment&.rich_content.present? || helpers.rich_replies?
     end
   end
 end
