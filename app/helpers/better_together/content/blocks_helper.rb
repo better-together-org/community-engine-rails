@@ -102,6 +102,14 @@ module BetterTogether
 
       # Returns a privacy-scoped, optionally community-scoped, limited collection
       # for a resource collection block.
+      # What a block editor can choose, always including the file already placed so that saving never drops it.
+      def selectable_uploads(block)
+        selectable = BetterTogether::UploadPolicy::SelectableScope.new(pundit_user, BetterTogether::Upload)
+        uploads = selectable.resolve.includes(file_attachment: :blob).to_a
+        current = block.upload
+        current && uploads.exclude?(current) ? [current, *uploads] : uploads
+      end
+
       def resource_block_collection(block, resource_class, extra_scope: nil)
         ids = block.parsed_resource_ids
 
