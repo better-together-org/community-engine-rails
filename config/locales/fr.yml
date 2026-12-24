@@ -336,6 +336,11 @@ fr:
         notifications: Notifications
         notify_by_email: Recevoir des notifications par e-mail
         notify_on_comments: Me notifier des commentaires
+        notify_on_community_announcements: Annonces de la communauté
+        notify_on_followed: Mes abonnements
+        notify_on_outages: Avis d’interruption planifiée
+        notify_on_platform_updates: Nouvelles de la plateforme
+        notify_on_security: Mises à jour de sécurité
         person_community_memberships: Adhésions communautaires de personnes
         person_platform_memberships: Adhésions aux plateformes de personnes
         platform_roles: Rôles de plateforme
@@ -3089,6 +3094,34 @@ fr:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
       title: 404 - Page Not Found
+    notice_kinds:
+      community_announcement: annonces de la communauté
+      followed: nouvelles de vos abonnements
+      outage: avis d’interruption planifiée
+      platform_update: nouvelles de la plateforme
+      security: mises à jour de sécurité
+    notice_mailer:
+      notice:
+        greeting: Bonjour %{recipient_name},
+        sent_by: "%{sender_name} a envoyé ce message au titre des %{kind}."
+        unsubscribe: 'Me désabonner : %{kind}'
+        view_link: En savoir plus
+    notice_unsubscribes:
+      create:
+        done: Vous ne recevrez plus les %{kind}.
+        manage: Gérer tous vos avis
+        title: Vous êtes désabonné·e
+      invalid:
+        explanation: Le lien a peut-être expiré ou été copié en partie. Connectez-vous
+          pour modifier vos avis.
+        manage: Se connecter et gérer les avis
+        title: Ce lien ne fonctionne pas
+      show:
+        confirm: Me désabonner
+        effect: Ils cesseront par courriel et dans l’application. Les autres avis
+          ne changent pas.
+        question: Ne plus recevoir les %{kind} de %{platform} ?
+        title: Se désabonner
     notifications:
       comment_added:
         body: "%{content}"
@@ -3323,6 +3356,10 @@ fr:
           title: Messagerie
         no_form_context: Les préférences ne peuvent pas être affichées sans contexte
           de formulaire.
+        notices:
+          description: Choisissez les avis que vous recevez. En désactiver un l’arrête
+            dans l’application et par courriel.
+          title: Avis
         notifications:
           description: Gérez comment vous recevez les notifications concernant les
             conversations et les messages.
@@ -6227,6 +6264,16 @@ fr:
         notify_by_email: Envoyer un e-mail lorsqu'une conversation contient un message
           non lu.
         notify_on_comments: Envoyer un e-mail lorsque quelqu'un commente votre contenu.
+        notify_on_community_announcements: Annonces des responsables des communautés
+          dont je fais partie.
+        notify_on_followed: Nouvelles publications et réponses dans les sujets et
+          catégories que je suis.
+        notify_on_outages: Me prévenir avant une mise hors ligne pour des travaux
+          planifiés.
+        notify_on_platform_updates: M’informer du développement et des changements
+          de la plateforme.
+        notify_on_security: M’informer des questions de sécurité pouvant toucher mon
+          compte.
         profile_image: Téléchargez une image de profil pour la personne.
         show_conversation_details: Afficher le titre de la conversation et le nom
           de l'expediteur dans les notifications.

@@ -1,0 +1,12 @@
+---
+title: A notice in the app
+audience:
+- end_user
+journey_step: A notice in the app
+callouts:
+- :id: main
+  :title: A notice in the app
+  :description: Notices appear with other notifications.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: notice_in_app
+device: desktop

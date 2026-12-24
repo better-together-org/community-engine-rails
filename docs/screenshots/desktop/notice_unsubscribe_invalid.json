@@ -1,0 +1,48 @@
+{
+  "name": "notice_unsubscribe_invalid",
+  "device": "desktop",
+  "url": "/en/notices/unsubscribe/not-a-token",
+  "title": "This link does not work | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "notices",
+  "flow": "notice_unsubscribe_invalid",
+  "source_spec": "./spec/docs_screenshots/better_together/notice_preferences_spec.rb",
+  "callouts": [
+    {
+      "selector": "#notice-unsubscribe-invalid",
+      "title": "A link that no longer works",
+      "bullets": [
+        "Altered or expired links are refused."
+      ],
+      "target": {
+        "x": 60.0,
+        "y": 146.0,
+        "width": 1320.0,
+        "height": 105.59375,
+        "right": 1380.0,
+        "bottom": 251.59375,
+        "center_x": 720.0,
+        "center_y": 198.796875
+      },
+      "avoid": {
+        "x": 60.0,
+        "y": 146.0,
+        "width": 1320.0,
+        "height": 105.59375,
+        "right": 1380.0,
+        "bottom": 251.59375,
+        "center_x": 720.0,
+        "center_y": 198.796875
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 271.59,
+        "width": 380,
+        "height": 164,
+        "score": 1205.40625
+      }
+    }
+  ]
+}

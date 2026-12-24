@@ -9,7 +9,7 @@ sequenceDiagram
     A-->>M: Refused, nothing changed
   else valid
     A-->>M: Confirm page, nothing changed yet
-    M->>A: Confirm
+    M->>A: Confirm button, or one-click POST from the mail client
     A->>A: Turn off that one toggle
     A-->>M: Done, with link to settings
   end

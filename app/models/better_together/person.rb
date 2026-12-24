@@ -252,6 +252,8 @@ module BetterTogether
       notify_on_comments Boolean, default: true
     end
 
+    include BetterTogether::NoticePreferences
+
     # Ensure proper coercion and persistence for preferences store attributes
     def locale=(value)
       prefs = (preferences || {}).dup

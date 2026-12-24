@@ -336,6 +336,11 @@ en:
         notifications: Notifications
         notify_by_email: Receive email notifications
         notify_on_comments: Notify me about comments
+        notify_on_community_announcements: Community announcements
+        notify_on_followed: Things I follow
+        notify_on_outages: Planned outage notices
+        notify_on_platform_updates: Platform updates
+        notify_on_security: Security updates
         person_community_memberships: Person community memberships
         person_platform_memberships: Person platform memberships
         platform_roles: Platform roles
@@ -3035,6 +3040,33 @@ en:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
       title: 404 - Page Not Found
+    notice_kinds:
+      community_announcement: community announcements
+      followed: updates on things you follow
+      outage: planned outage notices
+      platform_update: platform updates
+      security: security updates
+    notice_mailer:
+      notice:
+        greeting: Hello %{recipient_name},
+        sent_by: "%{sender_name} sent this as one of its %{kind}."
+        unsubscribe: Unsubscribe from %{kind}
+        view_link: Read more
+    notice_unsubscribes:
+      create:
+        done: You will no longer receive %{kind}.
+        manage: Manage all your notice settings
+        title: You are unsubscribed
+      invalid:
+        explanation: The link may have expired or been copied incompletely. Sign in
+          to change your notice settings.
+        manage: Sign in and manage notices
+        title: This link does not work
+      show:
+        confirm: Unsubscribe
+        effect: This stops them by email and in the app. Other notices are not changed.
+        question: Stop receiving %{kind} from %{platform}?
+        title: Unsubscribe
     notifications:
       comment_added:
         body: "%{content}"
@@ -3265,6 +3297,10 @@ en:
             Enable to allow any community member to contact you.
           title: Messaging
         no_form_context: Preferences cannot be displayed without a form context.
+        notices:
+          description: Choose which notices you receive. Switching one off stops it
+            in the app and by email.
+          title: Notices
         notifications:
           description: Manage how you receive notifications about conversations and
             messages.
@@ -6057,6 +6093,13 @@ en:
         name: Enter the full name of the person.
         notify_by_email: Send an email when a conversation has an unread message.
         notify_on_comments: Send an email when someone comments on your content.
+        notify_on_community_announcements: Announcements from the organizers of communities
+          I belong to.
+        notify_on_followed: New posts and replies in the topics and categories I follow.
+        notify_on_outages: Tell me before the platform is taken offline for planned
+          work.
+        notify_on_platform_updates: Tell me about development and changes to the platform.
+        notify_on_security: Tell me about security matters that may affect my account.
         profile_image: Upload a profile image for the person.
         show_conversation_details: Show conversation title and sender name in notifications.
         slug: A URL-friendly identifier, typically auto-generated.

@@ -336,6 +336,11 @@ es:
         notifications: Notificaciones
         notify_by_email: Recibir notificaciones por correo electrónico
         notify_on_comments: Notificarme sobre comentarios
+        notify_on_community_announcements: Anuncios de la comunidad
+        notify_on_followed: Lo que sigo
+        notify_on_outages: Avisos de interrupciones programadas
+        notify_on_platform_updates: Novedades de la plataforma
+        notify_on_security: Avisos de seguridad
         person_community_memberships: Membresías de la comunidad de personas
         person_platform_memberships: Membresías de plataformas personales
         platform_roles: Roles de plataforma
@@ -3069,6 +3074,34 @@ es:
       description: La página que buscas pudo haber sido eliminada, cambiada o está
         temporalmente no disponible.
       title: 404 - Página no encontrada
+    notice_kinds:
+      community_announcement: anuncios de la comunidad
+      followed: novedades de lo que sigues
+      outage: avisos de interrupciones programadas
+      platform_update: novedades de la plataforma
+      security: avisos de seguridad
+    notice_mailer:
+      notice:
+        greeting: 'Hola, %{recipient_name}:'
+        sent_by: "%{sender_name} envió este mensaje como parte de sus %{kind}."
+        unsubscribe: Dejar de recibir %{kind}
+        view_link: Leer más
+    notice_unsubscribes:
+      create:
+        done: Ya no recibirás %{kind}.
+        manage: Gestionar todos tus avisos
+        title: Suscripción cancelada
+      invalid:
+        explanation: Puede que el enlace haya caducado o se haya copiado incompleto.
+          Inicia sesión para cambiar tus avisos.
+        manage: Iniciar sesión y gestionar avisos
+        title: Este enlace no funciona
+      show:
+        confirm: Cancelar suscripción
+        effect: Dejarán de llegar por correo y en la aplicación. Los demás avisos
+          no cambian.
+        question: "¿Dejar de recibir %{kind} de %{platform}?"
+        title: Cancelar suscripción
     notifications:
       comment_added:
         body: "%{content}"
@@ -3301,6 +3334,10 @@ es:
           title: Mensajería
         no_form_context: Las preferencias no se pueden mostrar sin un contexto de
           formulario.
+        notices:
+          description: Elige qué avisos recibes. Al desactivar uno, deja de llegar
+            en la aplicación y por correo.
+          title: Avisos
         notifications:
           description: Gestione cómo recibe notificaciones sobre conversaciones y
             mensajes.
@@ -6176,6 +6213,16 @@ es:
           un mensage no leído.
         notify_on_comments: Envía un correo electrónico cuando alguien comenta tu
           contenido.
+        notify_on_community_announcements: Anuncios de quienes organizan las comunidades
+          a las que pertenezco.
+        notify_on_followed: Publicaciones y respuestas nuevas en los temas y categorías
+          que sigo.
+        notify_on_outages: Avisarme antes de que la plataforma se desconecte por trabajos
+          programados.
+        notify_on_platform_updates: Informarme sobre el desarrollo y los cambios de
+          la plataforma.
+        notify_on_security: Informarme de asuntos de seguridad que puedan afectar
+          mi cuenta.
         profile_image: Sube una imagen de perfil para la persona.
         show_conversation_details: Mostrar el título de la conversación y el nombre
           del remitente en las notificaciones.

@@ -251,6 +251,12 @@ module BetterTogether
       end
     end
 
+    # Public postal address shown in the footer of notice emails sent for this community.
+    def notice_mailing_address
+      scope = postal_addresses.privacy_public
+      (scope.find_by(primary_flag: true) || scope.first)&.to_formatted_s(excluded: %i[display_label]).presence
+    end
+
     def to_s
       name
     end

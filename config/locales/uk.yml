@@ -336,6 +336,11 @@ uk:
         notifications: Сповіщення
         notify_by_email: Отримувати сповіщення електронною поштою
         notify_on_comments: Повідомляти мене про коментарі
+        notify_on_community_announcements: Оголошення спільноти
+        notify_on_followed: Те, за чим я стежу
+        notify_on_outages: Повідомлення про планові перерви
+        notify_on_platform_updates: Новини платформи
+        notify_on_security: Повідомлення про безпеку
         person_community_memberships: Членство особи в спільноті
         person_platform_memberships: Членство особи в платформі
         platform_roles: Ролі на платформі
@@ -3080,6 +3085,34 @@ uk:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
       title: 404 - Page Not Found
+    notice_kinds:
+      community_announcement: оголошення спільноти
+      followed: оновлення щодо того, за чим ви стежите
+      outage: повідомлення про планові перерви
+      platform_update: новини платформи
+      security: повідомлення про безпеку
+    notice_mailer:
+      notice:
+        greeting: Вітаємо, %{recipient_name}!
+        sent_by: "%{sender_name} надсилає це повідомлення в межах розділу «%{kind}»."
+        unsubscribe: 'Відписатися: %{kind}'
+        view_link: Докладніше
+    notice_unsubscribes:
+      create:
+        done: Ви більше не отримуватимете %{kind}.
+        manage: Керувати всіма сповіщеннями
+        title: Підписку скасовано
+      invalid:
+        explanation: Можливо, посилання застаріло або скопійоване неповністю. Увійдіть,
+          щоб змінити налаштування.
+        manage: Увійти та керувати сповіщеннями
+        title: Це посилання не працює
+      show:
+        confirm: Відписатися
+        effect: Вони більше не надходитимуть поштою та в застосунку. Інші сповіщення
+          не зміняться.
+        question: Припинити отримувати %{kind} від %{platform}?
+        title: Відписатися
     notifications:
       comment_added:
         body: "%{content}"
@@ -3310,6 +3343,10 @@ uk:
             зв'язатися з вами.
           title: Обмін повідомленнями
         no_form_context: Налаштування не можуть бути відображені без контексту форми.
+        notices:
+          description: Виберіть, які сповіщення отримувати. Вимкнене більше не надходитиме
+            ні в застосунку, ні поштою.
+          title: Сповіщення
         notifications:
           description: Керуйте тим, як ви отримуєте сповіщення про розмови та повідомлення.
           title: Сповіщення
@@ -6174,6 +6211,14 @@ uk:
         notify_by_email: Надсилати електронний лист, коли в розмові є непрочитане
           повідомлення.
         notify_on_comments: Надсилати електронний лист, коли хтось коментує ваш контент.
+        notify_on_community_announcements: Оголошення від організаторів спільнот,
+          до яких я належу.
+        notify_on_followed: Нові дописи та відповіді в темах і категоріях, за якими
+          я стежу.
+        notify_on_outages: Повідомляти мене перед плановим вимкненням платформи.
+        notify_on_platform_updates: Повідомляти про розвиток і зміни платформи.
+        notify_on_security: Повідомляти про питання безпеки, що можуть стосуватися
+          мого облікового запису.
         profile_image: Завантажте зображення профілю для особи.
         show_conversation_details: Показувати назву розмови та ім'я відправника в
           сповіщеннях.
