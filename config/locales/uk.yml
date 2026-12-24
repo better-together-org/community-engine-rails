@@ -4216,11 +4216,13 @@ uk:
           many: "%{count} постів"
           one: "%{count} пост"
           other: "%{count} постів"
+        start_topic_btn_text: Створити тему
         table_headers:
           authors: Автори
           categories: Категорії
           community: Спільнота
           published: Опубліковано
+          replies: Відповіді
           title: Заголовок
         toggle_filters: Фільтри
       labels:
@@ -4249,6 +4251,15 @@ uk:
       published_on: Опубліковано %{date}
       robot_authors: Автори-роботи
       save_post: Зберегти пост
+      topic:
+        last_activity: Остання активність
+        pinned: Закріплено
+        posters: Учасники обговорення
+        replies:
+          few: "%{count} відповіді"
+          many: "%{count} відповідей"
+          one: "%{count} відповідь"
+          other: "%{count} відповідей"
       updated_on_short: Оновлено
       view_post: Переглянути пост
     primary: Основний
@@ -5104,6 +5115,7 @@ uk:
         list: Список
         map: Мапа
         table: Таблиця
+        topics: Теми
     weather:
       panel:
         current:

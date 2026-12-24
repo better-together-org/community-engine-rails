@@ -1,4 +1,10 @@
 features:
+  - key: forum_views
+    name: Forum Views
+    description: Adds a topics view to posts, ordered by pinned posts and latest replies, for signed-in members.
+    default_rollout: 'off'
+    owner_surface: ui
+    category: content
   - key: developer_settings
     name: Developer Settings
     description: Exposes developer-focused account settings and token management UI.

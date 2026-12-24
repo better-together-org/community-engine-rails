@@ -4150,11 +4150,13 @@ en:
         result_count:
           one: "%{count} post"
           other: "%{count} posts"
+        start_topic_btn_text: Start a topic
         table_headers:
           authors: Authors
           categories: Categories
           community: Community
           published: Published
+          replies: Replies
           title: Title
         toggle_filters: Filters
       labels:
@@ -4183,6 +4185,13 @@ en:
       published_on: Published %{date}
       robot_authors: Robot Authors
       save_post: Save Post
+      topic:
+        last_activity: Last activity
+        pinned: Pinned
+        posters: People in this discussion
+        replies:
+          one: "%{count} reply"
+          other: "%{count} replies"
       updated_on_short: Updated
       view_post: View Post
     primary: Primary
@@ -5031,6 +5040,7 @@ en:
         list: List
         map: Map
         table: Table
+        topics: Topics
     weather:
       panel:
         current:
