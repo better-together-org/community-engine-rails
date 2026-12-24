@@ -31,6 +31,12 @@ entered in the language the editor is working in.
 A file must be a PDF by content, and one the editor may use. A readers' file has to be public: a public issue pointing
 at a private file saves with a warning.
 
+## Credits on profiles and pages
+
+- **Profile:** the Contributions tab lists issues the viewer may read in which the person is credited, on the issue or on one of its readable articles, with the roles held. Being credited gives the person no access of its own.
+- **Contributor index:** the people block's contributors filter counts credits on publications, issues and articles as well as pages and posts.
+- **Publication issues block:** a page block listing the latest published issues of one publication (1 to 24, default 4). It shows nothing to a viewer who may not open the publication, and never reaches another platform's publication. It travels in seed packets as a `content_block` pointing at its `publication`.
+
 ## Diagrams
 
 ```mermaid
@@ -88,3 +94,27 @@ flowchart TD
 - Reading process: [source](../../diagrams/source/publication_reading_process.mmd), [PNG](../../diagrams/exports/png/publication_reading_process.png), [SVG](../../diagrams/exports/svg/publication_reading_process.svg)
 - Requests and privacy: [source](../../diagrams/source/publication_request_flow.mmd), [PNG](../../diagrams/exports/png/publication_request_flow.png), [SVG](../../diagrams/exports/svg/publication_request_flow.svg)
 - Records: [source](../../diagrams/source/publication_records_model.mmd) · Access: [source](../../diagrams/source/publication_access_flow.mmd) · Seeding: [source](../../diagrams/source/publication_seed_flow.mmd)
+
+### Credits and issues elsewhere
+
+```mermaid
+%% Where publication credits and issues appear outside the publication pages
+flowchart TD
+  subgraph profile[A person's Contributions tab]
+    p1([Viewer opens a profile]) --> p2[Issues the viewer may read]
+    p2 --> p3{Person credited on the issue or a readable article?}
+    p3 -->|No| p4[Issue is left out]
+    p3 -->|Yes| p5[Issue with roles and credited articles]
+  end
+  subgraph index[Contributor index: people block]
+    i1([Viewer opens the page]) --> i2[Readable publications, issues, articles, pages and posts]
+    i2 --> i3[People credited on any of them]
+  end
+  subgraph block[Publication issues block]
+    b1([Viewer opens the page]) --> b2{May the viewer open the publication?}
+    b2 -->|No| b3[Say there are no issues]
+    b2 -->|Yes| b4[Latest published issues, up to the chosen number]
+  end
+```
+
+- [Mermaid source](../../diagrams/source/publication_credit_surfaces_process.mmd)

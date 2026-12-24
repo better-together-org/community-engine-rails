@@ -685,6 +685,7 @@ fr:
       better_together/content/people_block: Personnes
       better_together/content/platform_block: Plateforme
       better_together/content/posts_block: Publications
+      better_together/content/publication_issues_block: Numéros de publication
       better_together/content/quote_block: Citation
       better_together/content/rich_text: Texte Enrichi
       better_together/content/statistics_block: Statistiques
@@ -1408,6 +1409,10 @@ fr:
             newest: Plus récents d’abord
         posts_block:
           empty: Aucune publication à afficher.
+        publication_issues_block:
+          all_issues: Tous les numéros de %{name}
+          item_limit: Nombre de numéros à afficher
+          select_prompt: Choisissez une publication
         resource_block:
           all_communities: Toutes les communautés (à l'échelle de la plateforme)
           resource_ids_help: Si défini, seuls ces enregistrements seront affichés,

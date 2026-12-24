@@ -683,6 +683,7 @@ es:
       better_together/content/people_block: Personas
       better_together/content/platform_block: Plataforma
       better_together/content/posts_block: Publicaciones
+      better_together/content/publication_issues_block: Números de publicación
       better_together/content/quote_block: Cita
       better_together/content/rich_text: Texto enriquecido
       better_together/content/statistics_block: Estadísticas
@@ -1401,6 +1402,10 @@ es:
             newest: Más recientes primero
         posts_block:
           empty: No hay publicaciones para mostrar.
+        publication_issues_block:
+          all_issues: Todos los números de %{name}
+          item_limit: Cantidad de números que se muestran
+          select_prompt: Elige una publicación
         resource_block:
           all_communities: Todas las comunidades (en toda la plataforma)
           resource_ids_help: Si se establece, solo se mostrarán estos registros, ignorando

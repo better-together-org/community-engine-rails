@@ -81,7 +81,7 @@ module BetterTogether
         person_section :pages, -> { BetterTogether::Page.model_name.human.pluralize },
                        ->(_) { @authored_pages.any? }
         person_section :contributions, -> { t('better_together.people.show.contributions_tab') },
-                       ->(_) { @contributed_pages.any? || @contributed_posts.any? }
+                       ->(_) { @contributed_pages.any? || @contributed_posts.any? || @contributed_issues&.any? }
         register_person_private
       end
 

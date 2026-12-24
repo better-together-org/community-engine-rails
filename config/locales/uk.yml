@@ -672,6 +672,7 @@ uk:
       better_together/content/people_block: Люди
       better_together/content/platform_block: Платформа
       better_together/content/posts_block: Публікації
+      better_together/content/publication_issues_block: Випуски видання
       better_together/content/quote_block: Цитата
       better_together/content/rich_text: Багатий текст
       better_together/content/statistics_block: Статистика
@@ -1401,6 +1402,10 @@ uk:
             newest: Спочатку нові
         posts_block:
           empty: Немає публікацій для відображення.
+        publication_issues_block:
+          all_issues: Усі випуски «%{name}»
+          item_limit: Скільки випусків показувати
+          select_prompt: Виберіть видання
         resource_block:
           all_communities: Усі спільноти (на рівні платформи)
           resource_ids_help: Якщо встановлено, відображатимуться лише ці записи, ігноруючи

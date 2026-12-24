@@ -32,6 +32,11 @@ FactoryBot.define do
     posts_scope { 'published' }
   end
 
+  factory :content_publication_issues_block, class: 'BetterTogether::Content::PublicationIssuesBlock' do
+    privacy { 'public' }
+    item_limit { 4 }
+  end
+
   factory :content_checklist_block, class: 'BetterTogether::Content::ChecklistBlock' do
     privacy { 'public' }
     display_style { 'grid' }

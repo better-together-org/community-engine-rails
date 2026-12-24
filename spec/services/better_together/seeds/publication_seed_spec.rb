@@ -84,6 +84,17 @@ RSpec.describe 'Publication seed types' do # rubocop:disable RSpec/DescribeClass
     expect(export('organizer', viewer: organizer).counts[:publication_issue]).to eq(2)
   end
 
+  it 'plants a page block pointing at the planted publication' do
+    page = create(:better_together_page, platform: source, privacy: 'public', published_at: 1.day.ago)
+    page.page_blocks.create!(block: create(:content_publication_issues_block, publication:, item_limit: 2))
+
+    expect(plant(export.path)[:errors]).to be_blank
+
+    block = planted(BetterTogether::Content::Block).where(type: 'BetterTogether::Content::PublicationIssuesBlock').sole
+    expect(block.publication).to eq(planted(BetterTogether::Publication).sole)
+    expect(block.item_limit.to_i).to eq(2)
+  end
+
   it 'declares or explains every publication attribute' do
     carried_otherwise = %w[id lock_version created_at updated_at platform_id identifier community_id publication_id
                            publication_volume_id publication_issue_id upload_id]

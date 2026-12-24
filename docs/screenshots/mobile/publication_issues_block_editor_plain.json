@@ -1,0 +1,11 @@
+{
+  "name": "publication_issues_block_editor_plain",
+  "device": "mobile",
+  "url": "/en/host/content/blocks/1bdd1642-9119-446c-905c-948b1b21f62e/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "publication_issues_block_editor_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_profile_and_block_spec.rb"
+}

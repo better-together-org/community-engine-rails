@@ -1,0 +1,48 @@
+{
+  "name": "publication_issues_block_editor",
+  "device": "desktop",
+  "url": "/en/host/content/blocks/9bb296ac-44eb-4a0d-9699-bb70836c60f8/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "publication_issues_block_editor",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_profile_and_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".publication-issues-block-fields",
+      "title": "Publications",
+      "bullets": [
+        "Choose the publication and how many issues to show."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 420.0,
+        "width": 1296.0,
+        "height": 156.0,
+        "right": 1368.0,
+        "bottom": 576.0,
+        "center_x": 720.0,
+        "center_y": 498.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 420.0,
+        "width": 1296.0,
+        "height": 156.0,
+        "right": 1368.0,
+        "bottom": 576.0,
+        "center_x": 720.0,
+        "center_y": 498.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 596.0,
+        "width": 380,
+        "height": 132,
+        "score": 881.0
+      }
+    }
+  ]
+}

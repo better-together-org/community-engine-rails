@@ -694,6 +694,7 @@ en:
       better_together/content/people_block: People
       better_together/content/platform_block: Platform
       better_together/content/posts_block: Posts
+      better_together/content/publication_issues_block: Publication issues
       better_together/content/quote_block: Quote
       better_together/content/rich_text: Rich Text
       better_together/content/statistics_block: Statistics
@@ -1399,6 +1400,10 @@ en:
             newest: Newest first
         posts_block:
           empty: No posts to display.
+        publication_issues_block:
+          all_issues: All issues of %{name}
+          item_limit: Number of issues to show
+          select_prompt: Choose a publication
         resource_block:
           all_communities: All communities (platform-wide)
           resource_ids_help: If set, only these records will be displayed, ignoring

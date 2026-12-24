@@ -32,6 +32,8 @@ module BetterTogether
         end
         Registry.register(:content_block) do
           model 'BetterTogether::Content::Block'
+          # A block subclass may point at these; ordering reads only the references declared here.
+          depends_on :publication
           sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.content_block_types },
                      profile: ->(klass) { BetterTogether::Seeds::DefaultTypes.content_block_profile(klass) }
           attributes :privacy, :visible, :css_settings, :html_attributes, :content_data, :media_settings, :template_path
