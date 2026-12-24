@@ -5,7 +5,11 @@ require 'rails_helper'
 RSpec.describe 'Stimulus attribute names' do # rubocop:disable RSpec/DescribeClass
   # A `better_together--x-target` key inside `data:` renders as `data-better-together--…` and matches nothing.
   let(:broken) do
-    /(?<!data-)'better_together--[\w-]+-(?:target|value)'\s*(?::|=>)|better_together__profile_url_preview_target:/
+    suffix = '(?:target|value|class|param|outlet)'
+    Regexp.union(
+      /(?<!data-)(['"])better_together--[\w-]+-#{suffix}\1\s*(?::|=>)/,
+      /better_together__profile_url_preview_#{suffix}:/
+    )
   end
 
   it 'writes underscore controller attributes literally in every view and helper' do
