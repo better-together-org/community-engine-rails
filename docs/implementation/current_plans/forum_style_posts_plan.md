@@ -50,6 +50,13 @@ Each criterion has a model, request, policy or job spec **and** an end-to-end br
 `spec/features/forum/`, with the id in the example description. Nothing closes on a skipped or pending
 spec. The table of id to spec file is filled in by the PR that delivers the criterion.
 
+## Delivered criteria
+
+| Id | Spec |
+|---|---|
+| AC-F1 to AC-F5, AC-F9 | `spec/features/forum/topics_spec.rb`, `spec/services/better_together/topic_listing_spec.rb` |
+| AC-F14 to AC-F17, AC-S2 | `spec/features/forum/moderation_spec.rb`, `spec/policies/better_together/comment_moderation_policy_spec.rb` |
+
 ## Work order
 
 | Id | Content |
@@ -84,6 +91,7 @@ spec. The table of id to spec file is filled in by the PR that delivers the crit
 
 ## Diagrams
 
+- [Category colours](../../diagrams/source/forum_category_color_flow.mmd)
 - [Reply creation](../../diagrams/source/forum_reply_create_flow.mmd)
 - [Reply moderation states](../../diagrams/source/forum_reply_states.mmd)
 - [Topics listing](../../diagrams/source/forum_topics_listing_flow.mmd)

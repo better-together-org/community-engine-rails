@@ -32,11 +32,20 @@ module BetterTogether
     def deliver(broadcast)
       return cancel(broadcast) unless deliverable?(broadcast)
 
-      people = broadcast.recipients.to_a
+      people = audience(broadcast)
       event = broadcast.notifier.deliver(people, enqueue_job: false) if people.any?
       broadcast.update!(status: 'sent', sent_at: Time.current, recipient_count: people.size)
       Rails.logger.info("Broadcast #{broadcast.id} sent by #{broadcast.sent_by_id} to #{people.size} people")
       event if event&.persisted?
+    end
+
+    # Members who muted this community's announcements. The sender's count shows only the total delivered.
+    def audience(broadcast)
+      people = broadcast.recipients
+      return people.to_a unless broadcast.community
+
+      muted = BetterTogether::Follow.muted.where(platform_id: broadcast.platform_id).of(broadcast.community)
+      people.where.not(id: muted.select(:person_id)).to_a
     end
 
     def deliverable?(broadcast)

@@ -16,6 +16,7 @@ module BetterTogether
         register_rbac
         register_people
         register_notices
+        register_follows
       end
 
       def self.register_content
@@ -80,13 +81,15 @@ module BetterTogether
         end
         Registry.register(:post) do
           model 'BetterTogether::Post'
-          attributes :privacy, :published_at, :contributors_display_visibility
+          attributes :privacy, :published_at, :pinned_at, :locked_at, :contributors_display_visibility
           translated :title, :content
           attachment :cover_image
           # Required: a post whose community is not in the packet is left out, never moved to another community.
           reference :community, to: :community
           reference :creator, to: :person, optional: true
           viewer_scoped
+          # A planted post is history: followers are not told about it, and planting it follows nothing.
+          before_save { |post, _platform| post.followers_notified_at ||= Time.current }
         end
         Registry.register(:categorization) do
           model 'BetterTogether::Categorization'
@@ -102,9 +105,10 @@ module BetterTogether
         Registry.register(:comment) do
           model 'BetterTogether::Comment'
           natural_key :created_at, within: :commentable, via_attribute: true
-          attributes :content, :created_at
+          attributes :content, :created_at, :edited_at, :hidden_at, :removed_at
           reference :commentable, to: :post
           reference :creator, to: :person, optional: true
+          reference :hidden_by, to: :person, optional: true
           viewer_scoped
         end
         Registry.register(:comment_config) do
@@ -318,9 +322,22 @@ module BetterTogether
         end
       end
 
+      # Follows are personal: only the operator's full export carries them.
+      def self.register_follows
+        Registry.register(:follow) do
+          model 'BetterTogether::Follow'
+          natural_key by_refs: %i[person followable community]
+          attributes :state
+          reference :person, to: :person
+          reference :followable, to: %i[post category community]
+          reference :community, to: :community, optional: true
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
+        end
+      end
+
       private_class_method :register_content, :register_discussions, :register_navigation, :register_files_and_events, :register_contacts,
                            :register_redirects, :register_rbac, :register_people,
-                           :register_notices
+                           :register_notices, :register_follows
     end
   end
 end

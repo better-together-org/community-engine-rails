@@ -61,11 +61,7 @@
                 <% if @post.respond_to?(:categories) && @post.categories.any? %>
                   <div class="ms-sm-3">
                     <% @post.categories.each do |cat| %>
-                      <% if (policy(cat).show? rescue false) %>
-                        <%= link_to cat.to_s, cat, class: 'badge bg-secondary text-decoration-none me-1', title: cat.to_s %>
-                      <% else %>
-                        <span class="badge bg-secondary text-decoration-none me-1" aria-hidden="true"><%= cat.to_s %></span>
-                      <% end %>
+                      <%= category_chip(cat, link: (cat if policy(cat).show?)) %>
                     <% end %>
                   </div>
                 <% end %>
@@ -83,6 +79,11 @@
             </div>
 
             <div class="ms-2 d-flex align-items-start">
+              <% if current_person %>
+                <div class="post-follow mb-2">
+                  <%= render 'better_together/follows/toggle', followable: @post, kind: :post %>
+                </div>
+              <% end %>
               <%= render 'shared/resource_toolbar',
                          back_to_list_path: (policy(resource_class).index? ? posts_path : nil),
                          edit_path: policy(@post).edit? ? edit_post_path(@post) : nil,
@@ -94,6 +95,8 @@
               <% end %>
               </div>
             </header>
+
+          <%= render 'better_together/posts/moderation', post: @post %>
 
           <section class="post-content trix-content mb-4" itemprop="articleBody">
             <%= @post.content %>

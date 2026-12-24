@@ -8,7 +8,8 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, PlatformBroadcastProbe, CommunityBroadcastProbe]
+       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, PlatformBroadcastProbe, CommunityBroadcastProbe,
+       CategoryProbe, FollowProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -406,6 +407,60 @@ module AccessContractProbe
       end
     end
 
+    # One person's follow of a public post, followed or muted.
+    class FollowProbe < Base
+      KEY = 'follow'
+      POLICY = 'BetterTogether::FollowPolicy'
+      MODEL = 'BetterTogether::Follow'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? subject], 'destroy' => %i[destroy? subject],
+        'scope' => :scope
+      }.freeze
+
+      def record_for(_target, state) = @follows.fetch(state)
+      def owner_for(_state) = @owner
+
+      private
+
+      def build_fixtures
+        @owner = world.new_user
+        community = create(:better_together_community, platform: world.host, privacy: 'public')
+        @follows = %w[following muted].to_h do |state|
+          post = create(:better_together_post, platform: world.host, community:, privacy: 'public',
+                                               published_at: 1.day.ago)
+          [state, BetterTogether::Follow.create!(platform: world.host, person: @owner.person, followable: post, state:)]
+        end
+        Current.platform = world.host
+      end
+    end
+
+    # One category of the platform under test.
+    class CategoryProbe < Base
+      KEY = 'category'
+      POLICY = 'BetterTogether::CategoryPolicy'
+      MODEL = 'BetterTogether::Category'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, _state)
+        return BetterTogether::Category.new if target == :new
+
+        @category
+      end
+
+      def owner_for(_state) = nil
+
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      private
+
+      def build_fixtures
+        @category = create(:category, platform: BetterTogether::Platform.find_by!(host: true))
+      end
+    end
+
     # The contact detail of a public person and of a private person.
     class ContactDetailProbe < Base
       KEY = 'contact_detail'
@@ -504,7 +559,8 @@ module AccessContractProbe
       MODEL = 'BetterTogether::Post'
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
-        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope,
+        'lock' => %i[lock? subject], 'pin' => %i[pin? subject]
       }.freeze
 
       def record_for(target, state)
@@ -528,7 +584,8 @@ module AccessContractProbe
       POLICY = 'BetterTogether::CommentPolicy'
       MODEL = 'BetterTogether::Comment'
       ACTIONS = {
-        'show' => %i[show? subject], 'create' => %i[create? new], 'destroy' => %i[destroy? subject], 'scope' => :scope
+        'show' => %i[show? subject], 'create' => %i[create? new], 'update' => %i[update? subject],
+        'hide' => %i[hide? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
       }.freeze
 
       def record_for(target, state)

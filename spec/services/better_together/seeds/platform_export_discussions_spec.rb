@@ -77,6 +77,23 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, :no_auth do
     expect(post.comments.map(&:content)).to eq(['Reply to Open topic'])
   end
 
+  it 'keeps each community’s choice about the same category apart', :aggregate_failures do
+    second = create(:better_together_community, privacy: 'public').tap { |c| c.update_columns(platform_id: source.id) }
+    { community => 'following', second => 'muted' }.each do |home, state|
+      BetterTogether::Follow.create!(platform: source, person: author, followable: category, community: home, state:)
+    end
+    BetterTogether::Follow.watch!(author, open_post).update!(state: 'muted')
+    watched = BetterTogether::Follow.where(platform_id: source.id).count
+
+    export
+    reports = [plant, plant]
+
+    expect(reports.flat_map { |r| Array(r[:errors]) }).to be_empty
+    expect(planted(BetterTogether::Follow).count).to eq(watched)
+    in_category = planted(BetterTogether::Follow).where(followable_type: 'BetterTogether::Category')
+    expect(in_category.map(&:state)).to contain_exactly('following', 'muted')
+  end
+
   it 'leaves another platform’s discussions out' do
     other = create(:better_together_platform, type: 'BetterTogether::HostedPlatform')
     other_post = create(:better_together_post, platform: other, author:, creator_id: author.id, title: 'Elsewhere')

@@ -52,6 +52,12 @@ personas:
 
 # `na` marks a persona and state pair that cannot exist (a record owner viewing someone else's record).
 states:
+  following:
+    label: Following
+    description: A follow that is on.
+  muted:
+    label: Muted
+    description: A follow the person stopped or muted.
   public:
     label: Public
     description: Privacy is public.

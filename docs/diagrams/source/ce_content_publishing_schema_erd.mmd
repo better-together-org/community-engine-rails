@@ -8,6 +8,7 @@ erDiagram
   EXT_PLATFORM o|--o{ CATEGORIES : "platform / platform_id"
   EXT_PLATFORM o|--o{ COMMENTS : "platform / platform_id"
   EXT_PERSON o|--o{ COMMENTS : "creator / creator_id"
+  EXT_PERSON o|--o{ COMMENTS : "hidden_by / hidden_by_id"
   EXT_PLATFORM o|--o{ CONTENT_BLOCKS : "platform / platform_id"
   EXT_PERSON o|--o{ CONTENT_BLOCKS : "creator / creator_id"
   PAGES ||--o{ CONTENT_PAGE_BLOCKS : "page / page_id"
@@ -71,9 +72,13 @@ erDiagram
   COMMENTS {
     commentable_id uuid
     creator_id uuid
+    hidden_by_id uuid
     platform_id uuid
     commentable_type string
     content text
+    edited_at datetime
+    hidden_at datetime
+    removed_at datetime
   }
 
   CONTENT_BLOCKS {
@@ -135,7 +140,7 @@ erDiagram
     privacy string
     type string
     protected boolean
-    last_synced_at datetime
+    followers_notified_at datetime
   }
 
   UPLOADS {

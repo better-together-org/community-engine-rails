@@ -1057,7 +1057,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1098,6 +1098,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'
@@ -1137,13 +1153,22 @@ fr:
         community_required: Seuls les membres de la communauté peuvent commenter cette
           publication.
         disabled: Les commentaires sont désactivés pour cette publication.
+        locked: Cette discussion est verrouillée. Aucune nouvelle réponse.
+      edit: Modifier la réponse
+      edited: Modifié
       form:
+        edit_label: Modifiez votre réponse
         error_summary: Ce commentaire n'a pas pu être publié
         label: Ajouter un commentaire
         placeholder: Écrivez un commentaire…
+        save: Enregistrer la réponse
         submit: Publier le commentaire
+      hidden: Cette réponse est masquée.
+      hide: Masquer la réponse
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
+      removed: Cette réponse a été retirée.
       report: Signaler le commentaire
+      restore: Rétablir la réponse
       section_heading: Commentaires
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
     communities:
@@ -2266,6 +2291,29 @@ fr:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Activer les annonces
+        stop: Couper les annonces
+      category:
+        start: Suivre les nouvelles publications dans %{name}
+        stop: Ne plus suivre %{name}
+      community_panel:
+        heading: Suivi
+      flash:
+        failed: Votre choix n’a pas pu être enregistré.
+        saved: Votre choix a été enregistré.
+      notices:
+        new_post:
+          body: 'Une publication est parue dans une catégorie que vous suivez : %{title}'
+          subject: 'Nouvelle publication : %{title}'
+        new_reply:
+          body: 'Il y a une nouvelle réponse dans une discussion que vous suivez :
+            %{title}'
+          subject: Nouvelle réponse dans %{title}
+      post:
+        start: Suivre les réponses
+        stop: Ne plus suivre les réponses
     geography:
       boundary_credit:
         openstreetmap: 'Limite : OpenStreetMap'
@@ -4343,11 +4391,13 @@ fr:
         result_count:
           one: "%{count} publication"
           other: "%{count} publications"
+        start_topic_btn_text: Lancer un sujet
         table_headers:
           authors: Auteurs
           categories: Catégories
           community: Communauté
           published: Publié
+          replies: Réponses
           title: Titre
         toggle_filters: Filtres
       labels:
@@ -4370,12 +4420,30 @@ fr:
         search_button: Rechercher
         search_label: Recherche
         search_placeholder: Rechercher par titre ou contenu...
+      moderation:
+        actions:
+          lock: Verrouiller
+          pin: Épingler
+          unlock: Déverrouiller
+          unpin: Désépingler
+        lock: Discussion verrouillée.
+        locked: Verrouillé
+        pin: Publication épinglée.
+        unlock: Discussion déverrouillée.
+        unpin: Publication désépinglée.
       new_post: Nouvelle publication
       none_body: Il n'y a pas de publications à afficher pour le moment.
       none_title: Pas encore de publications
       published_on: Publié %{date}
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
+      topic:
+        last_activity: Dernière activité
+        pinned: Épinglé
+        posters: Participants à cette discussion
+        replies:
+          one: "%{count} réponse"
+          other: "%{count} réponses"
       updated_on_short: Mis à jour
       view_post: Voir la publication
     primary: Principal
@@ -4822,6 +4890,10 @@ fr:
         add_note: Ajouter une note
         agreements: Accords restauratifs
         back: Retour à la file
+        completed_at: Terminé le
+        evidence: Versions antérieures
+        evidence_hint: Conservées lorsqu’un contenu signalé est modifié ou retiré.
+          Visibles uniquement par les responsables de la sécurité.
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes
@@ -5249,6 +5321,7 @@ fr:
         list: Liste
         map: Carte
         table: Tableau
+        topics: Sujets
     weather:
       panel:
         current:

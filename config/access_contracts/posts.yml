@@ -3,6 +3,12 @@
 # The fixtures are posts by the record owner in a public community; the owner has blocked blocked_user.
 # Seed export: the web export of posts and replies follows these scopes for the manager who asks for it;
 # the operator's command-line export holds everything (spec/services/better_together/seeds).
+# Topics view (gate forum_views): lists only what the post scope already allows, to signed-in people. Its reply
+# counts, order and posters come from BetterTogether::TopicListing, held to CommentPolicy by
+# spec/services/better_together/topic_listing_spec.rb.
+# Removal clears a reply's words and keeps a placeholder. A hidden reply is listed only to its author and to
+# moderators, and a locked post takes no new replies or edits
+# (spec/policies/better_together/comment_moderation_policy_spec.rb).
 subsystem: posts
 title: Posts
 summary: Posts, and the replies (comments) people write on them.
@@ -12,6 +18,7 @@ deferred_policies: {}
 
 controllers:
   - better_together/posts
+  - better_together/post_moderation
   - better_together/comments
   - better_together/api/v1/posts
   - better_together/api/v1/comments
@@ -34,7 +41,7 @@ resources:
     title: Post
     states: [public, community, private, draft]
     permissions: [manage_community_content, manage_platform, manage_platform_settings]
-    controllers: [better_together/posts, better_together/api/v1/posts]
+    controllers: [better_together/posts, better_together/post_moderation, better_together/api/v1/posts]
     rules:
       - {id: author, question: "Is the actor the post's creator or a credited editor?", on_yes: allow}
       - {id: content_manager, question: "Does the actor manage content in the post's community?", on_yes: allow}
@@ -87,6 +94,15 @@ resources:
           - {personas: [community_member, community_contributor, community_organizer], states: [community], outcome: allow, rule: community_scope, reason: "Members are listed their community posts."}
           - {personas: [platform_manager, platform_steward], states: [community], outcome: allow, rule: platform_editorial, reason: "Platform managers are listed published posts that are not private."}
           - {outcome: deny, rule: default_deny, reason: "Private posts are listed to their author only."}
+      lock:
+        rows:
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers lock and unlock discussions."}
+          - {personas: [platform_manager, platform_steward], states: [public, community], outcome: allow, rule: platform_editorial, reason: "Platform managers lock discussions they can read."}
+          - {outcome: deny, rule: default_deny, reason: "The author cannot lock or unlock."}
+      pin:
+        rows:
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers pin and unpin."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else pins."}
   comment:
     model: BetterTogether::Comment
     policy: BetterTogether::CommentPolicy
@@ -115,6 +131,15 @@ resources:
           - {states: [public], outcome: allow, rule: may_reply, reason: "Signed-in people who accepted the terms may reply on a public post."}
           - {personas: [community_member, community_contributor, community_organizer, platform_manager, platform_steward], states: [community], outcome: allow, rule: may_reply, reason: "People who can see a community post may reply."}
           - {outcome: deny, rule: default_deny, reason: "Nobody replies to a post they cannot see."}
+      update:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_reply, reason: "People edit their own reply while the discussion is open and the reply is not hidden."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else rewrites a reply."}
+      hide:
+        rows:
+          - {personas: [community_organizer], states: [public, community], outcome: allow, rule: moderator, reason: "Community content managers hide replies on posts of their community that they can read."}
+          - {personas: [platform_manager, platform_steward], states: [public, community], outcome: allow, rule: moderator, reason: "Platform managers hide replies on posts they can read."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else hides a reply."}
       destroy:
         rows:
           - {personas: [record_owner], outcome: allow, rule: own_reply, reason: "People may delete their own reply."}

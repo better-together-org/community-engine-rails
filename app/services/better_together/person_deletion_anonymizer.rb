@@ -18,6 +18,7 @@ module BetterTogether
     def call
       purge_attachments!
       destroy_contact_detail!
+      person.follows.destroy_all
 
       person.update!(anonymized_attributes)
     end

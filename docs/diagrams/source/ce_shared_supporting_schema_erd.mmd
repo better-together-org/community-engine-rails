@@ -37,6 +37,9 @@ erDiagram
   EXT_COMMUNITY ||--o{ PLATFORMS : "community / community_id"
   EXT_STORAGE_CONFIGURATION o|--o{ PLATFORMS : "active_storage_configuration / storage_configuration_id"
   EXT_PLATFORM_CONNECTION ||--o{ FEDERATION_CONTENT_GRANTS : "platform_connection / platform_connection_id"
+  EXT_PLATFORM o|--o{ FOLLOWS : "platform / platform_id"
+  EXT_PERSON ||--o{ FOLLOWS : "person / person_id"
+  EXT_COMMUNITY o|--o{ FOLLOWS : "community / community_id"
   EXT_ACTION_MAILBOX_INBOUND_EMAIL o|--o{ INBOUND_EMAIL_MESSAGES : "inbound_email / inbound_email_id"
   EXT_PLATFORM o|--o{ INBOUND_EMAIL_MESSAGES : "platform / platform_id"
   EXT_PERSON ||--o{ INBOUND_EMAIL_REPLY_TOKENS : "recipient / recipient_id"
@@ -289,6 +292,15 @@ erDiagram
     platform_connection_id uuid
     federatable_type string
     status string
+  }
+
+  FOLLOWS {
+    community_id uuid
+    followable_id uuid
+    person_id uuid
+    platform_id uuid
+    followable_type string
+    state string
   }
 
   INBOUND_EMAIL_MESSAGES {

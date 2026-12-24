@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Following and muting
+
+- Members can follow a category in a community, watch a post, and mute a community's announcements. Posting or replying
+  watches the post; stopping stays stopped.
+- Followers are told once, with a title and link only, about posts and replies they can read. The `followed` notice switch
+  turns these off.
+- `GET/POST /api/v1/follows` for a person's own choices. Follows travel only in the operator's full seed export.
+- Migration adds `better_together_follows` and `posts.followers_notified_at` (already published posts count as announced).
+
 ### Broadcasts
 
 - Platform managers can send platform broadcasts (planned outages, security, platform updates) and community organizers announcements to their community, on screen and through `api/v1/broadcasts`, with preview, test send, scheduling and cancel.
@@ -17,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
+- Replies can be edited by their author and hidden or restored by moderators; removing a reply now leaves a placeholder instead of deleting the row. Posts can be locked and pinned. Earlier words of reported content are kept on the safety case. The `comments` API gains update; the `posts` API gains `pinned_at`, `locked_at`, `reply_count` and `last_activity_at`.
+- Topics view on the posts index and community Posts tab, behind the `forum_views` feature gate (off by default): pinned posts first, then latest reply, with categories, posters and reply counts limited to replies the viewer may read, and a "Start a topic" button. Adds `posts.pinned_at`.
 - `Geography::BoundaryCredit.for_space` gives the translated OpenStreetMap (ODbL) credit for an imported boundary, ready for the map's `boundary_attribution`. A forced boundary re-import that finds no polygon now keeps the recorded source of the boundary it already has.
 - Settlements can record dated municipal statuses (`Geography::SettlementStatus`) and external identifiers (`Geography::SettlementIdentifier`). Hosts extend the vocabularies with `BetterTogether.settlement_municipal_statuses`, `settlement_incorporated_statuses` and `settlement_identifier_schemes`. The migration keeps tables a host already created.
 

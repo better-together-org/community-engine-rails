@@ -1,0 +1,14 @@
+<%# locals: (comment:, reveal:) %>
+<%# Uses no engine helpers: live updates render this in a bare renderer with no viewer. %>
+<%= turbo_frame_tag dom_id(comment, :body) do %>
+  <% if comment.removed? %>
+    <p class="text-body-secondary fst-italic mb-0 comment-removed"><%= t('better_together.comments.removed') %></p>
+  <% else %>
+    <% if comment.hidden? %>
+      <p class="text-body-secondary fst-italic mb-1 comment-hidden"><%= t('better_together.comments.hidden') %></p>
+    <% end %>
+    <% if !comment.hidden? || reveal %>
+      <div class="comment-body"><%= simple_format(h(comment.content)) %></div>
+    <% end %>
+  <% end %>
+<% end %>

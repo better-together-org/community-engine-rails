@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_120500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -429,6 +429,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
     t.index ["commentable_type", "commentable_id"], name: "bt_comments_on_commentable"
     t.index ["creator_id"], name: "by_better_together_comments_creator"
     t.index ["platform_id"], name: "index_better_together_comments_on_platform_id"
+    t.datetime "edited_at"
+    t.datetime "hidden_at"
+    t.datetime "removed_at"
+    t.uuid "hidden_by_id"
+    t.index ["hidden_by_id"], name: "index_better_together_comments_on_hidden_by_id"
   end
 
   create_table "better_together_communities", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -812,6 +817,24 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
     t.index ["federatable_type", "federatable_id", "platform_connection_id"], name: "bt_federation_content_grants_unique_pair", unique: true
     t.index ["federatable_type", "federatable_id"], name: "bt_federation_content_grants_by_federatable"
     t.index ["platform_connection_id"], name: "bt_federation_content_grants_by_connection"
+  end
+
+  create_table "better_together_follows", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "state", default: "following", null: false
+    t.string "followable_type", null: false
+    t.uuid "followable_id", null: false
+    t.uuid "person_id", null: false
+    t.uuid "community_id"
+    t.uuid "platform_id", null: false
+    t.index ["community_id"], name: "index_better_together_follows_on_community_id"
+    t.index ["followable_type", "followable_id", "state"], name: "index_bt_follows_on_target"
+    t.index ["person_id"], name: "index_better_together_follows_on_person_id"
+    t.index ["platform_id", "person_id", "followable_type", "followable_id", "community_id"], name: "index_bt_follows_unique_in_community", unique: true, where: "(community_id IS NOT NULL)"
+    t.index ["platform_id", "person_id", "followable_type", "followable_id"], name: "index_bt_follows_unique_target", unique: true, where: "(community_id IS NULL)"
+    t.index ["platform_id"], name: "index_better_together_follows_on_platform_id"
   end
 
   create_table "better_together_geography_continents", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2201,6 +2224,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
     t.datetime "published_at"
     t.uuid "creator_id"
     t.uuid "platform_id", null: false
+    t.datetime "pinned_at"
+    t.datetime "followers_notified_at"
+    t.datetime "locked_at"
     t.string "source_id"
     t.datetime "source_updated_at"
     t.datetime "last_synced_at"
@@ -2211,6 +2237,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
     t.index ["creator_id"], name: "by_better_together_posts_creator"
     t.index ["federation_visibility"], name: "by_better_together_posts_federation_visibility"
     t.index ["identifier", "platform_id"], name: "idx_bt_posts_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
+    t.index ["platform_id", "pinned_at"], name: "index_bt_posts_on_platform_and_pinned_at"
     t.index ["platform_id", "source_id"], name: "index_bt_posts_on_platform_and_source_id", unique: true, where: "(source_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_posts_on_platform_id"
     t.index ["privacy"], name: "by_better_together_posts_privacy"
@@ -2525,6 +2552,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
     t.index ["platform_id"], name: "index_better_together_safety_cases_on_platform_id"
     t.index ["report_id"], name: "index_better_together_safety_cases_on_report_id"
     t.index ["status"], name: "index_better_together_safety_cases_on_status"
+    t.jsonb "evidence", default: [], null: false
   end
 
   create_table "better_together_safety_notes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3060,6 +3088,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
   add_foreign_key "better_together_checklists", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_checklists", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_comment_configs", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_comments", "better_together_people", column: "hidden_by_id", on_delete: :nullify
   add_foreign_key "better_together_comments", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_comments", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_communities", "better_together_people", column: "creator_id"
@@ -3105,6 +3134,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_065800) do
   add_foreign_key "better_together_feature_access_grants", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_federation_access_tokens", "better_together_platform_connections", column: "platform_connection_id"
   add_foreign_key "better_together_federation_content_grants", "better_together_platform_connections", column: "platform_connection_id"
+  add_foreign_key "better_together_follows", "better_together_communities", column: "community_id", on_delete: :cascade
+  add_foreign_key "better_together_follows", "better_together_people", column: "person_id"
+  add_foreign_key "better_together_follows", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_geography_continents", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_geography_countries", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_geography_country_continents", "better_together_geography_continents", column: "continent_id"

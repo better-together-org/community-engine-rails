@@ -1038,7 +1038,7 @@ uk:
         time-and-place: Час і місце
       view_call_for_interest: Переглянути заклик до зацікавленості
     categories:
-      back_to_categories: Назад до категорій
+      back_to_categories: Назад до категорій порожнім, щоб не використовувати колір.'
       index:
         new_btn_text: Нова категорія
       save_category: Зберегти категорію
@@ -1079,6 +1079,22 @@ uk:
         completed_message: Чек-лист завершено
         items_title: Елементи
         no_items: Немає елементів для відображення
+    color_field:
+      help: 'Шістнадцятковий код із шести знаків, наприклад #0072B2. Залиште порожнім,
+        щоб не використовувати колір.'
+      picker: Вибрати колір
+      preview: 'Попередній перегляд:'
+      preview_name: Назва категорії
+      swatches:
+        blue: Синій
+        green: Зелений
+        grey: Сірий
+        orange: Помаранчевий
+        purple: Фіолетовий
+        red: Червоний
+        sky: Блакитний
+        yellow: Жовтий
+      use_color: Використовувати колір
     color_mode:
       announce:
         dark: 'Режим кольорів: темний.'
@@ -1117,13 +1133,22 @@ uk:
       denial_reasons:
         community_required: Тільки члени спільноти можуть коментувати цю публікацію.
         disabled: Коментарі вимкнені для цієї публікації.
+        locked: Це обговорення заблоковано. Нові відповіді неможливі.
+      edit: Редагувати відповідь
+      edited: Відредаговано
       form:
+        edit_label: Відредагуйте свою відповідь
         error_summary: Не вдалося опублікувати коментар
         label: Додати коментар
         placeholder: Напишіть коментар…
+        save: Зберегти відповідь
         submit: Опублікувати коментар
+      hidden: Цю відповідь приховано.
+      hide: Приховати відповідь
       publishing_agreement_required_html: Ви повинні %{link}, перш ніж зможете коментувати.
+      removed: Цю відповідь вилучено.
       report: Поскаржитися на коментар
+      restore: Відновити відповідь
       section_heading: Коментарі
       sign_in_to_comment: Увійдіть, щоб долучитися до розмови.
     communities:
@@ -2269,6 +2294,28 @@ uk:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Увімкнути оголошення
+        stop: Вимкнути оголошення
+      category:
+        start: Стежити за новими дописами в %{name}
+        stop: Не стежити за %{name}
+      community_panel:
+        heading: Стеження
+      flash:
+        failed: Не вдалося зберегти ваш вибір.
+        saved: Ваш вибір збережено.
+      notices:
+        new_post:
+          body: 'У категорії, за якою ви стежите, з’явився новий допис: %{title}'
+          subject: 'Новий допис: %{title}'
+        new_reply:
+          body: 'Є нова відповідь в обговоренні, за яким ви стежите: %{title}'
+          subject: Нова відповідь у %{title}
+      post:
+        start: Стежити за відповідями
+        stop: Не стежити за відповідями
     geography:
       boundary_credit:
         openstreetmap: 'Межа: OpenStreetMap'
@@ -4298,11 +4345,13 @@ uk:
           many: "%{count} постів"
           one: "%{count} пост"
           other: "%{count} постів"
+        start_topic_btn_text: Створити тему
         table_headers:
           authors: Автори
           categories: Категорії
           community: Спільнота
           published: Опубліковано
+          replies: Відповіді
           title: Заголовок
         toggle_filters: Фільтри
       labels:
@@ -4325,12 +4374,32 @@ uk:
         search_button: Пошук
         search_label: Пошук
         search_placeholder: Шукати за заголовком або вмістом...
+      moderation:
+        actions:
+          lock: Заблокувати
+          pin: Закріпити
+          unlock: Розблокувати
+          unpin: Відкріпити
+        lock: Обговорення заблоковано.
+        locked: Заблоковано
+        pin: Допис закріплено.
+        unlock: Обговорення розблоковано.
+        unpin: Допис відкріплено.
       new_post: Новий пост
       none_body: Наразі немає постів для показу.
       none_title: Постів поки що немає
       published_on: Опубліковано %{date}
       robot_authors: Автори-роботи
       save_post: Зберегти пост
+      topic:
+        last_activity: Остання активність
+        pinned: Закріплено
+        posters: Учасники обговорення
+        replies:
+          few: "%{count} відповіді"
+          many: "%{count} відповідей"
+          one: "%{count} відповідь"
+          other: "%{count} відповідей"
       updated_on_short: Оновлено
       view_post: Переглянути пост
     primary: Основний
@@ -4765,6 +4834,10 @@ uk:
         add_note: Додати нотатку
         agreements: Відновні угоди
         back: Назад до черги
+        completed_at: Завершено
+        evidence: Попередні версії
+        evidence_hint: Зберігаються, коли вміст зі скаргою редагують або вилучають.
+          Бачать лише відповідальні за безпеку.
         intake: Прийом звіту
         manage: Керування справою
         notes: Внутрішні нотатки
@@ -5188,6 +5261,7 @@ uk:
         list: Список
         map: Мапа
         table: Таблиця
+        topics: Теми
     weather:
       panel:
         current:

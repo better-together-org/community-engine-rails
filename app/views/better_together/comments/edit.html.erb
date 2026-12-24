@@ -1,0 +1,13 @@
+<%= turbo_frame_tag dom_id(@comment, :body) do %>
+  <%= form_with model: @comment, url: comment_path(@comment), method: :patch, class: 'comment-edit-form' do |form| %>
+    <% if @comment.errors.any? %>
+      <div class="alert alert-danger py-2 px-3 mb-2" role="alert"><%= @comment.errors.full_messages.to_sentence %></div>
+    <% end %>
+    <%= form.label :content, t('better_together.comments.form.edit_label'),
+                   for: dom_id(@comment, :content), class: 'visually-hidden' %>
+    <%= form.text_area :content, id: dom_id(@comment, :content), class: 'form-control mb-2', rows: 3, required: true %>
+    <%= form.submit t('better_together.comments.form.save'), class: 'btn btn-primary btn-sm comment-save' %>
+    <%= link_to t('globals.cancel'), polymorphic_path(@comment.commentable, anchor: @comment.anchor_id),
+                class: 'btn btn-link btn-sm comment-cancel', data: { turbo_frame: '_top' } %>
+  <% end %>
+<% end %>

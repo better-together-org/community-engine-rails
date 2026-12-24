@@ -6,6 +6,7 @@ module BetterTogether
   # A gathering
   class Community < PlatformRecord # rubocop:todo Metrics/ClassLength
     include Base64ImageInput
+    include Followable
     include Contactable
     include ContactData
     include Geography::Locatable::AddressData

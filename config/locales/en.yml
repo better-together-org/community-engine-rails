@@ -1095,6 +1095,21 @@ en:
         completed_message: Checklist complete
         items_title: Items
         no_items: No items to display
+    color_field:
+      help: 'Six-digit hex code such as #0072B2. Leave empty for no colour.'
+      picker: Pick a colour
+      preview: 'Preview:'
+      preview_name: Category name
+      swatches:
+        blue: Blue
+        green: Green
+        grey: Grey
+        orange: Orange
+        purple: Purple
+        red: Red
+        sky: Sky
+        yellow: Yellow
+      use_color: Use a colour
     color_mode:
       announce:
         dark: 'Colour mode: dark.'
@@ -1133,13 +1148,22 @@ en:
       denial_reasons:
         community_required: Only community members can comment on this post.
         disabled: Comments are disabled for this post.
+        locked: This discussion is locked. No new replies.
+      edit: Edit reply
+      edited: Edited
       form:
+        edit_label: Edit your reply
         error_summary: This comment could not be posted
         label: Add a comment
         placeholder: Write a comment…
+        save: Save reply
         submit: Post comment
+      hidden: This reply is hidden.
+      hide: Hide reply
       publishing_agreement_required_html: You must %{link} before you can comment.
+      removed: This reply was removed.
       report: Report comment
+      restore: Restore reply
       section_heading: Comments
       sign_in_to_comment: Sign in to join the conversation.
     communities:
@@ -2231,6 +2255,28 @@ en:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Turn announcements on
+        stop: Mute announcements
+      category:
+        start: Follow new posts in %{name}
+        stop: Stop following %{name}
+      community_panel:
+        heading: Following
+      flash:
+        failed: Your choice could not be saved.
+        saved: Your choice was saved.
+      notices:
+        new_post:
+          body: 'A new post was published in a category you follow: %{title}'
+          subject: 'New post: %{title}'
+        new_reply:
+          body: 'There is a new reply in a discussion you follow: %{title}'
+          subject: New reply in %{title}
+      post:
+        start: Follow replies
+        stop: Stop following replies
     geography:
       boundary_credit:
         openstreetmap: 'Boundary: OpenStreetMap'
@@ -4230,11 +4276,13 @@ en:
         result_count:
           one: "%{count} post"
           other: "%{count} posts"
+        start_topic_btn_text: Start a topic
         table_headers:
           authors: Authors
           categories: Categories
           community: Community
           published: Published
+          replies: Replies
           title: Title
         toggle_filters: Filters
       labels:
@@ -4257,12 +4305,30 @@ en:
         search_button: Search
         search_label: Search
         search_placeholder: Search by title or content...
+      moderation:
+        actions:
+          lock: Lock
+          pin: Pin
+          unlock: Unlock
+          unpin: Unpin
+        lock: Discussion locked.
+        locked: Locked
+        pin: Post pinned.
+        unlock: Discussion unlocked.
+        unpin: Post unpinned.
       new_post: New Post
       none_body: There are no posts to show right now.
       none_title: No posts yet
       published_on: Published %{date}
       robot_authors: Robot Authors
       save_post: Save Post
+      topic:
+        last_activity: Last activity
+        pinned: Pinned
+        posters: People in this discussion
+        replies:
+          one: "%{count} reply"
+          other: "%{count} replies"
       updated_on_short: Updated
       view_post: View Post
     primary: Primary
@@ -4693,6 +4759,10 @@ en:
         add_note: Add note
         agreements: Restorative agreements
         back: Back to queue
+        completed_at: Completed at
+        evidence: Earlier versions
+        evidence_hint: Kept when reported content is edited or removed. Visible to
+          safety reviewers only.
         intake: Report intake
         manage: Case management
         notes: Internal notes
@@ -5113,6 +5183,7 @@ en:
         list: List
         map: Map
         table: Table
+        topics: Topics
     weather:
       panel:
         current:
