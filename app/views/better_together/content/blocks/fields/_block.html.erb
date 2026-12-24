@@ -48,12 +48,14 @@
     </div>
   </div>
 
-  <details class="mb-3 block-tab-label-field" <%= 'open' if block.tab_label.present? || block.errors[:tab_label].any? %>>
-    <summary class="block-tab-label-field__summary"><%= t('better_together.content.blocks.fields.block.tab_label_summary') %></summary>
-    <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field',
-               locals: { model: block, scope:, temp_id:, attribute: 'tab_label',
-                         help_text: t('better_together.content.blocks.fields.block.tab_label_hint') } %>
-  </details>
+  <% if block.tab_capable? %>
+    <details class="mb-3 block-tab-label-field" <%= 'open' if block.tab_label.present? || block.errors[:tab_label].any? %>>
+      <summary class="block-tab-label-field__summary"><%= t('better_together.content.blocks.fields.block.tab_label_summary') %></summary>
+      <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field',
+                 locals: { model: block, scope:, temp_id:, attribute: 'tab_label',
+                           help_text: t('better_together.content.blocks.fields.block.tab_label_hint') } %>
+    </details>
+  <% end %>
 
   <%= render partial: 'better_together/content/blocks/fields/shared/style', locals: { block:, scope:, temp_id: } unless block.general_styling_enabled == 'false' %>
   <% end %>
