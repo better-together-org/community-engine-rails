@@ -7,7 +7,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Documentation screenshots for switchable notices',
-               :docs_screenshot, :js, :notices, :skip_host_setup, retry: 0, type: :feature do
+               :docs_screenshot, :js, :no_auth, :notices, :skip_host_setup, retry: 0, type: :feature do
   include BetterTogether::CapybaraFeatureHelpers
 
   let(:platform) { configure_host_platform }
