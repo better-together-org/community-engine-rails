@@ -71,8 +71,6 @@ module BetterTogether
     end
 
     def available_people
-      skip_policy_scope if can_manage_platform_people?
-
       invited_ids = invited_person_ids
       people = build_available_people_query(invited_ids)
       people = apply_search_filter(people) if params[:search].present?
