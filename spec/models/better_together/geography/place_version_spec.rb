@@ -21,6 +21,12 @@ RSpec.describe BetterTogether::Geography::PlaceVersion do
         expect(loaded.version_on(Date.new(2011, 1, 1))).to eq(old)
       end
 
+      it "never returns another place's versions" do
+        other = create(factory)
+
+        expect([other.version_on(Date.new(2011, 1, 1)), other.current_version]).to eq([nil, nil])
+      end
+
       it 'is removed with its place' do
         expect { place.destroy! }.to change(described_class, :count).by(-2)
       end
@@ -46,5 +52,24 @@ RSpec.describe BetterTogether::Geography::PlaceVersion do
     expect(version.boundary.geometry_type.type_name).to eq('MultiPolygon')
     expect(version.area_km2.to_f).to be_within(5).of(81)
     expect(described_class.without_boundary.find(version.id).attributes).not_to have_key('boundary')
+  end
+
+  it 'refuses a geometry without a polygon and keeps the old boundary', :aggregate_failures do
+    ring = [[-58.0, 48.9], [-57.9, 48.9], [-57.9, 49.0], [-58.0, 48.9]]
+    version = create(:geography_place_version)
+    version.assign_boundary_from_geojson!({ type: 'Polygon', coordinates: [ring] })
+
+    expect { version.assign_boundary_from_geojson!({ type: 'Point', coordinates: [-58.0, 48.9] }) }
+      .to raise_error(ArgumentError)
+    expect(version.reload.area_km2).to be_positive
+    expect(version.boundary.num_geometries).to eq(1)
+  end
+
+  it 'marks the record changed when the boundary changes' do
+    version = create(:geography_place_version, updated_at: 1.day.ago)
+    ring = [[-58.0, 48.9], [-57.9, 48.9], [-57.9, 49.0], [-58.0, 48.9]]
+
+    expect { version.assign_boundary_from_geojson!({ type: 'Polygon', coordinates: [ring] }) }
+      .to change(version, :updated_at)
   end
 end
