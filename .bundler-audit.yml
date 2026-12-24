@@ -13,3 +13,6 @@ ignore:
   # migration effort (devise_error_messages!, old sign_in scope syntax, etc.)
   # Tracked: https://github.com/better-together-org/community-engine-rails/issues
   - GHSA-57hq-95w6-v4fc
+  # GHSA-6ggc-xqfj-9wpf: css_parser, no patched release yet (checked 2026-12-23). Remove when one ships;
+  # review by 2027-01-23.
+  - GHSA-6ggc-xqfj-9wpf
