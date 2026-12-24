@@ -28,6 +28,14 @@ RSpec.describe 'Billing past due subscription DOM contract', type: :request do #
     expect(text_of('subscription-through')).to include('February 28, 2027').and(satisfy { |t| !t.include?('March') })
   end
 
+  it 'shows no paid-up date once unpaid, when the vendor has moved past several renewals', :aggregate_failures do
+    term.pay_subscription.update_columns(status: 'unpaid') # rubocop:disable Rails/SkipsModelValidations
+
+    get "/#{locale}/billing/subscriptions/#{term.id}"
+
+    expect(text_of('subscription-through')).to include('—')
+  end
+
   it 'shows the status instead of a renewal date on the billing page' do
     get "/#{locale}/billing"
 

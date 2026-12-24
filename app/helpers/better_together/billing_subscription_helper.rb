@@ -28,6 +28,9 @@ module BetterTogether
     # The day the subscription is paid up to. A vendor moves the period on when it raises the renewal, paid or not.
     def billing_paid_through(term)
       subscription = term.pay_subscription
+      # Once unpaid, the vendor has moved the period on past renewals nobody paid, so no date can be trusted.
+      return if subscription.status == 'unpaid' && !term.local?
+
       return subscription.current_period_end if term.local? || !billing_renewal_unpaid?(subscription)
 
       subscription.current_period_start || subscription.current_period_end
