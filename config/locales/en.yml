@@ -740,6 +740,18 @@ en:
       better_together/platform_domain: Platform Domain
       better_together/platform_invitation: Platform Invitation
       better_together/post: Post
+      better_together/publication:
+        one: Publication
+        other: Publications
+      better_together/publication_article:
+        one: Publication article
+        other: Publication articles
+      better_together/publication_issue:
+        one: Publication issue
+        other: Publication issues
+      better_together/publication_volume:
+        one: Publication volume
+        other: Publication volumes
       better_together/redirect: Redirect
       better_together/resource_permission: Resource Permission
       better_together/role: Role

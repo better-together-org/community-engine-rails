@@ -731,6 +731,18 @@ fr:
       better_together/platform_domain: Domaine de plateforme
       better_together/platform_invitation: Invitation à la Plateforme
       better_together/post: Publication
+      better_together/publication:
+        one: Publication
+        other: Publications
+      better_together/publication_article:
+        one: Article de publication
+        other: Articles de publication
+      better_together/publication_issue:
+        one: Numéro de publication
+        other: Numéros de publication
+      better_together/publication_volume:
+        one: Volume de publication
+        other: Volumes de publication
       better_together/redirect: Redirection
       better_together/resource_permission: Autorisation des Ressources
       better_together/role: Rôle

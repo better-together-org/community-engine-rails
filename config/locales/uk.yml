@@ -720,6 +720,26 @@ uk:
       better_together/platform_domain: Домен платформи
       better_together/platform_invitation: Запрошення платформи
       better_together/post: Публікація
+      better_together/publication:
+        few: Видання
+        many: Видань
+        one: Видання
+        other: Видання
+      better_together/publication_article:
+        few: Статті видання
+        many: Статей видання
+        one: Стаття видання
+        other: Статті видання
+      better_together/publication_issue:
+        few: Випуски видання
+        many: Випусків видання
+        one: Випуск видання
+        other: Випуски видання
+      better_together/publication_volume:
+        few: Томи видання
+        many: Томів видання
+        one: Том видання
+        other: Томи видання
       better_together/redirect: Перенаправлення
       better_together/resource_permission: Дозвіл ресурсу
       better_together/role: Роль
