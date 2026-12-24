@@ -119,6 +119,7 @@ RSpec.describe 'Content Blocks Resource Search' do
           joinable: community, member: manager.person, status: 'active',
           role: BetterTogether::Role.find_default('community_organizer', platform: community.platform)
         )
+        logout
         login(manager.email, manager.password)
 
         get better_together.resource_search_content_blocks_path(
@@ -126,6 +127,24 @@ RSpec.describe 'Content Blocks Resource Search' do
         )
 
         expect(response).to have_http_status(:ok)
+      end
+
+      it "refuses someone who only manages another platform's community" do
+        other = create(:better_together_platform)
+        community = create(:better_together_community, platform: other)
+        manager = create(:better_together_user, :confirmed)
+        BetterTogether::PersonCommunityMembership.create!(
+          joinable: community, member: manager.person, status: 'active',
+          role: BetterTogether::Role.find_default('community_organizer', platform: other)
+        )
+        logout
+        login(manager.email, manager.password)
+
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
+        )
+
+        expect(response).not_to have_http_status(:ok)
       end
 
       it 'does not search image blocks, whose pages the editor may not be able to open' do

@@ -95,8 +95,10 @@ module BetterTogether
       def content_writer?
         return false unless agent.present?
 
-        BetterTogether::PostPolicy.new(user, BetterTogether::Post.new).create? ||
-          BetterTogether::PagePolicy.new(user, BetterTogether::Page.new).create? ||
+        # A blank record has no community, which would turn these checks into ones across every platform.
+        community = Current.platform&.community
+        BetterTogether::PostPolicy.new(user, BetterTogether::Post.new(community:)).create? ||
+          BetterTogether::PagePolicy.new(user, BetterTogether::Page.new(community:)).create? ||
           community_content_manager_here? ||
           credited_writer_here?
       end

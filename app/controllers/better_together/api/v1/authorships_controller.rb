@@ -37,7 +37,7 @@ module BetterTogether
           return false if attributes.blank? || attributes[:authorable_id].blank?
 
           record = credited_record(attributes[:authorable_type], attributes[:authorable_id])
-          record.respond_to?(:platform_id) && record.platform_id != Current.platform&.id
+          record.respond_to?(:platform_id) && record.platform_id.present? && record.platform_id != Current.platform&.id
         end
 
         def credited_record(type, id)
