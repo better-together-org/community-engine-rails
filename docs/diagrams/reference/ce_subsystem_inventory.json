@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:55:34Z",
+  "generated_at": "2026-12-24T01:33:39Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8245,6 +8245,12 @@
         },
         {
           "from": "BetterTogether::InboundEmailMessage",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::CommentConfig",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -27065,6 +27071,10 @@
               "uuid FK"
             ],
             [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
               "commentable_type",
               "string"
             ],
@@ -27078,9 +27088,17 @@
             ]
           ],
           "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
             "InclusionValidator: commentable_type (in=dynamic)"
           ],
-          "belongs_to": [],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            }
+          ],
           "polymorphic": [
             {
               "direction": "belongs_to",
@@ -27098,10 +27116,19 @@
           "translated_attributes": [],
           "concerns": [
             "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
-          "cross_subsystem_targets": []
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
         },
         {
           "name": "BetterTogether::CommunityInvitationNotifier",
@@ -36519,7 +36546,6 @@
             "FederationContentGrant",
             "EventSeriesSession",
             "EventOccurrence",
-            "CommentConfig",
             "AgentGrant",
             "OperatorPlatform",
             "OauthPlatform",
@@ -36543,6 +36569,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "CommentConfig",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37325,6 +37352,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "CommentConfig",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37507,7 +37535,6 @@
             "FederationContentGrant",
             "EventSeriesSession",
             "EventOccurrence",
-            "CommentConfig",
             "AgentGrant",
             "OperatorPlatform",
             "OauthPlatform",
@@ -37531,6 +37558,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "CommentConfig",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37703,6 +37731,12 @@
         },
         {
           "from": "BetterTogether::CommentAddedNotifier::Notification",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::CommentConfig",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

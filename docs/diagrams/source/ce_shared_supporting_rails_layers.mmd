@@ -469,7 +469,7 @@ classDiagram
     class BetterTogether__CommentConfig["CommentConfig"] {
       <<Model>>
       table: better_together_comment_configs
-      concerns: BetterTogetherId, Seedable
+      concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: target: commentable, owner: seeds
     }
     class BetterTogether__ContactDetail["ContactDetail"] {
@@ -875,6 +875,7 @@ classDiagram
   BetterTogether__AgentGrant --> BetterTogether__Person : granted_by
   BetterTogether__CommentAddedNotifier__Notification --> Noticed__Event : event
   BetterTogether__CommentAddedNotifier__Notification --> BetterTogether__Platform : platform
+  BetterTogether__CommentConfig --> BetterTogether__Platform : platform
   BetterTogether__ContactDetail --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__ContentSecurity__Item : item

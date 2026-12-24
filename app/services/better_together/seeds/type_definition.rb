@@ -16,7 +16,7 @@ module BetterTogether
 
       attr_reader :name, :model_name, :natural_key_columns, :natural_key_via_attribute, :within, :by_refs, :platform_column,
                   :writable_attributes, :translated_attributes, :references, :attachments,
-                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile
+                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile, :viewer_scoped
 
       def initialize(name)
         @name = name.to_sym
@@ -31,6 +31,7 @@ module BetterTogether
         @attachments = {}
         @depends_on = []
         @hooks = {}
+        @viewer_scoped = false
       end
 
       def model
@@ -49,7 +50,7 @@ module BetterTogether
         column = natural_key_columns.first.to_s
         # An attribute with the key's own name overrides the key when written, so it is also what is stored.
         value = natural_key_via_attribute ? attributes&.dig(column) : (attributes&.dig(column) || key)
-        value.nil? ? nil : scope.find_by(natural_key_columns.first => stored_form(natural_key_columns.first, value))
+        value.nil? ? nil : scope.find_by(natural_key_columns.first => match_value(value))
       end
 
       def writable?(attribute)
@@ -126,6 +127,15 @@ module BetterTogether
         value
       end
 
+      # Packets carry times to the millisecond, so a time key matches anything stored within that millisecond.
+      def match_value(value)
+        stored = stored_form(natural_key_columns.first, value)
+        return stored unless stored.respond_to?(:utc)
+
+        from = stored.floor(3)
+        from...(from + 0.001)
+      end
+
       def within_column
         model.reflect_on_association(within).foreign_key
       end
@@ -175,6 +185,12 @@ module BetterTogether
 
         def attachment(name, many: false)
           @definition.attachments[name.to_sym] = Attachment.new(name.to_sym, many)
+        end
+
+        # Records members can see only some of. An export made for a viewer carries just what their policy
+        # scope returns; the operator's full export ignores this.
+        def viewer_scoped
+          @definition.instance_variable_set(:@viewer_scoped, true)
         end
 
         def position(column)

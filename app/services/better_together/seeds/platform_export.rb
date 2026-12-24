@@ -11,6 +11,7 @@ module BetterTogether
     # blobs and a MANIFEST.json, so Seeds::Plant can rebuild the platform on another host. Only registered
     # seed types are written, only rows owned by the platform, and no credentials, tokens or secrets.
     # Rows that point at something outside the packet (for example a person on another platform) are left out.
+    # With a viewer (the web export), member content is limited to what that user's policy scopes return.
     class PlatformExport
       Result = Data.define(:path, :counts, :warnings)
 
@@ -21,11 +22,12 @@ module BetterTogether
         new(...).call
       end
 
-      def initialize(platform:, destination:, include_people: true, created_by: 'platform export')
+      def initialize(platform:, destination:, include_people: true, created_by: 'platform export', viewer: nil)
         @platform = platform
         @root = Pathname.new(destination.to_s).expand_path
         @include_people = include_people
         @created_by = created_by
+        @viewer = viewer
         @warnings = []
         @counts = {}
         @keys = {}
@@ -57,6 +59,14 @@ module BetterTogether
       end
 
       def scope_for(definition)
+        rows = owned_rows(definition)
+        return rows unless @viewer && definition.viewer_scoped
+
+        visible = Pundit.policy_scope!(@viewer, definition.model)
+        rows.where(id: visible.reorder(nil).reselect(definition.model.arel_table[:id]))
+      end
+
+      def owned_rows(definition)
         return definition.hook(:export_scope).call(@platform) if definition.hook(:export_scope)
 
         model = definition.model
@@ -73,7 +83,8 @@ module BetterTogether
       end
 
       def write_type(definition, records)
-        entries = records.filter_map { |record| entry_for(definition, record) }
+        # A record left out loses its key, so nothing written after it can point at it.
+        entries = records.filter_map { |record| entry_for(definition, record) || @keys.delete(record.id).then { nil } }
         return if entries.empty?
 
         @counts[definition.name] = entries.size
@@ -203,7 +214,7 @@ module BetterTogether
             'version' => '2.0',
             'seed' => { 'type' => 'BetterTogether::Seed', 'identifier' => id, 'created_by' => @created_by,
                         'created_at' => Time.current.utc.iso8601,
-                        'description' => "Full export of #{@platform.identifier}", 'origin' => { 'platforms' => [@platform.identifier] } },
+                        'description' => "#{@viewer ? 'Export' : 'Full export'} of #{@platform.identifier}", 'origin' => { 'platforms' => [@platform.identifier] } },
             'seed_pack' => { 'schema_version' => '1.0', 'pack_type' => 'platform_export', 'install_tier' => 'optional',
                              'selectable_in_setup_wizard' => false, 'dependencies' => [] },
             'packet' => { 'id' => id, 'version' => '1.0.0', 'mode' => 'add_only', 'default_locale' => I18n.default_locale.to_s,

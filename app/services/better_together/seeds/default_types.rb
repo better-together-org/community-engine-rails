@@ -8,6 +8,7 @@ module BetterTogether
     module DefaultTypes
       def self.register_all
         register_content
+        register_discussions
         register_navigation
         register_files_and_events
         register_contacts
@@ -19,6 +20,7 @@ module BetterTogether
       def self.register_content
         Registry.register(:page) do
           model 'BetterTogether::Page'
+          viewer_scoped
           attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title
           protectable
           translated :title, :content
@@ -61,6 +63,59 @@ module BetterTogether
         BetterTogether::Content::Block.descendants.map(&:name)
       end
 
+      # Categories, posts and replies. A reply has no identifier, so it is found again by its post and the
+      # moment it was written.
+      def self.register_discussions
+        Registry.register(:category) do
+          model 'BetterTogether::Category'
+          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.category_types }
+          attributes :privacy, :icon, :color
+          protectable
+          translated :name, :description
+          attachment :cover_image
+          position :position
+        end
+        Registry.register(:post) do
+          model 'BetterTogether::Post'
+          attributes :privacy, :published_at, :contributors_display_visibility
+          translated :title, :content
+          attachment :cover_image
+          # Required: a post whose community is not in the packet is left out, never moved to another community.
+          reference :community, to: :community
+          reference :creator, to: :person, optional: true
+          viewer_scoped
+        end
+        Registry.register(:categorization) do
+          model 'BetterTogether::Categorization'
+          natural_key by_refs: %i[category categorizable]
+          reference :category, to: :category
+          reference :categorizable, to: %i[post page event]
+          # A record's categories are read by the type name its class declares, not the polymorphic default.
+          before_save do |categorization, _platform|
+            owner = categorization.categorizable
+            categorization.category_type = owner.class.category_class_name if owner.class.respond_to?(:category_class_name)
+          end
+        end
+        Registry.register(:comment) do
+          model 'BetterTogether::Comment'
+          natural_key :created_at, within: :commentable, via_attribute: true
+          attributes :content, :created_at
+          reference :commentable, to: :post
+          reference :creator, to: :person, optional: true
+          viewer_scoped
+        end
+        Registry.register(:comment_config) do
+          model 'BetterTogether::CommentConfig'
+          natural_key by_refs: %i[commentable]
+          attributes :permission, :visibility
+          reference :commentable, to: :post
+        end
+      end
+
+      def self.category_types
+        %w[BetterTogether::Category BetterTogether::EventCategory BetterTogether::Joatu::Category]
+      end
+
       def self.register_navigation
         Registry.register(:navigation_area) do
           model 'BetterTogether::NavigationArea'
@@ -84,12 +139,14 @@ module BetterTogether
       def self.register_files_and_events
         Registry.register(:upload) do
           model 'BetterTogether::Upload'
+          viewer_scoped
           attributes :privacy
           translated :name, :description
           attachment :file
         end
         Registry.register(:event) do
           model 'BetterTogether::Event'
+          viewer_scoped
           attributes :privacy, :starts_at, :ends_at, :duration_minutes, :timezone, :registration_url, :status
           translated :name, :description
           attachment :cover_image
@@ -103,6 +160,7 @@ module BetterTogether
       def self.register_contacts
         Registry.register(:community) do
           model 'BetterTogether::Community'
+          viewer_scoped
           attributes :privacy
           translated :name, :description
           attachment :cover_image
@@ -168,6 +226,7 @@ module BetterTogether
       def self.register_people
         Registry.register(:person) do
           model 'BetterTogether::Person'
+          viewer_scoped
           attributes :privacy
           translated :name, :description
           attachment :profile_image
@@ -193,7 +252,7 @@ module BetterTogether
         end
       end
 
-      private_class_method :register_content, :register_navigation, :register_files_and_events, :register_contacts,
+      private_class_method :register_content, :register_discussions, :register_navigation, :register_files_and_events, :register_contacts,
                            :register_redirects, :register_rbac, :register_people
     end
   end

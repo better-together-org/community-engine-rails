@@ -36,7 +36,7 @@ module BetterTogether
     # Queues a full export; the platform page shows progress and then offers the download.
     def seed_export
       @platform.update_column(:settings, (@platform.settings || {}).merge('seed_export' => { 'status' => 'queued' })) # rubocop:disable Rails/SkipsModelValidations
-      BetterTogether::Seeds::ExportJob.perform_later(@platform.id)
+      BetterTogether::Seeds::ExportJob.perform_later(@platform.id, current_user.id)
       redirect_to platform_path(@platform, anchor: 'seed-export'), notice: t('platforms.seed_export.started'), status: :see_other
     end
 

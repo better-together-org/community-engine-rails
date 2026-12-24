@@ -5,8 +5,11 @@ module BetterTogether
   # Absence of a row means "inherit" for both dimensions — see Commentable's lazy
   # comment_permission/comment_visibility accessors, which read this default without
   # requiring a row to exist.
-  class CommentConfig < ApplicationRecord
+  class CommentConfig < PlatformRecord
     belongs_to :commentable, polymorphic: true
+
+    # Runs before PlatformScoped's ambient fallback: the settings belong to their record's platform.
+    before_validation :inherit_commentable_platform, prepend: true
 
     # prefix: true is required on both enums — they share value names (inherit/community),
     # which would otherwise collide on the generated inherit?/community? query methods.
@@ -28,6 +31,14 @@ module BetterTogether
       attrs += %i[id] if id
       attrs += %i[_destroy] if destroy
       attrs
+    end
+
+    private
+
+    def inherit_commentable_platform
+      return unless commentable.respond_to?(:platform_id) && commentable.platform_id.present?
+
+      self.platform_id = commentable.platform_id
     end
   end
 end
