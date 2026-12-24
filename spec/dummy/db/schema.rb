@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_130000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -896,6 +896,25 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_130000) do
     t.index ["mappable_type", "mappable_id"], name: "index_better_together_geography_maps_on_mappable"
     t.index ["platform_id"], name: "index_better_together_geography_maps_on_platform_id"
     t.index ["privacy"], name: "by_better_together_geography_maps_privacy"
+  end
+
+  create_table "better_together_geography_place_versions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "place_type", null: false
+    t.uuid "place_id", null: false
+    t.string "name", null: false
+    t.date "valid_from", null: false
+    t.date "valid_to"
+    t.geography "boundary", limit: {srid: 4326, type: "multi_polygon", geographic: true}
+    t.decimal "area_km2", precision: 12, scale: 2
+    t.string "authority", null: false
+    t.string "source_url"
+    t.string "source_sha256", limit: 64
+    t.string "license"
+    t.index ["boundary"], name: "by_geography_place_version_boundary", using: :gist
+    t.index ["place_type", "place_id", "valid_from"], name: "by_geography_place_version_start", unique: true
   end
 
   create_table "better_together_geography_region_settlements", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
