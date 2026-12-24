@@ -2,6 +2,7 @@
 
 module BetterTogether
   class PersonCommunityMembershipsController < ApplicationController # rubocop:todo Style/Documentation, Metrics/ClassLength
+    include AssignablePeople
     include MembershipLifecycleActions
 
     before_action :set_community
@@ -97,8 +98,11 @@ module BetterTogether
       @person_community_membership = @community.person_community_memberships.find(params[:id])
     end
 
+    # A member_id the actor could not have picked is dropped, so the membership fails validation.
     def person_community_membership_params
-      params.require(:person_community_membership).permit(:member_id, :role_id)
+      permitted = params.require(:person_community_membership).permit(:member_id, :role_id)
+      permitted[:member_id] = nil unless assignable_people_scope.exists?(id: permitted[:member_id])
+      permitted
     end
 
     def build_person_community_membership

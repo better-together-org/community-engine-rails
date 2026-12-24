@@ -563,7 +563,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 <details><summary>Reasons</summary>
 
-- allow via `role_permission`: Organizers add members. (community_organizer)
+- allow via `role_permission`: Organizers add members, choosing only from people they may see; platform managers from the platform's members. (community_organizer)
 - conditional via `self_service`: Joining oneself needs a self-service community; the fixture community requires an invitation. (record_owner)
 - deny via `default_deny`: Adding someone else needs a manage permission in that community. (anonymous, community_contributor, community_member, platform_manager, platform_steward, signed_in_non_member)
 

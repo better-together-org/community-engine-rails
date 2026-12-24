@@ -1,0 +1,48 @@
+{
+  "name": "community_add_member",
+  "device": "desktop",
+  "url": "/en/c/community-25c2b09311f01cca1430",
+  "title": "Harbour Arts Collective | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "community_add_member",
+  "flow": "add_member",
+  "source_spec": "./spec/docs_screenshots/better_together/community_add_member_spec.rb",
+  "callouts": [
+    {
+      "selector": "#addMemberModal .modal-content",
+      "title": "Person",
+      "bullets": [
+        "Lists only people you may pick."
+      ],
+      "target": {
+        "x": 470.0,
+        "y": 28.0,
+        "width": 500.0,
+        "height": 323.0,
+        "right": 970.0,
+        "bottom": 351.0,
+        "center_x": 720.0,
+        "center_y": 189.5
+      },
+      "avoid": {
+        "x": 470.0,
+        "y": 28.0,
+        "width": 500.0,
+        "height": 323.0,
+        "right": 970.0,
+        "bottom": 351.0,
+        "center_x": 720.0,
+        "center_y": 189.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 371.0,
+        "width": 380,
+        "height": 132,
+        "score": 1106.0
+      }
+    }
+  ]
+}

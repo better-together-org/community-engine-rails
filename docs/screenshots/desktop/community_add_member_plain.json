@@ -1,0 +1,11 @@
+{
+  "name": "community_add_member_plain",
+  "device": "desktop",
+  "url": "/en/c/community-a23b84830213d7cf51af",
+  "title": "Harbour Arts Collective | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "community_add_member",
+  "flow": "add_member_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/community_add_member_spec.rb"
+}
