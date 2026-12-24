@@ -72,6 +72,20 @@ RSpec.describe 'Held content', :accessibility, :js, :no_auth, retry: 0 do
     expect(post.reload).to be_held
   end
 
+  it 'AC-S5 shows the writer their own held reply, and no one else' do
+    post.update!(title: 'Gardens')
+    report.update!(held_at: nil)
+    comment = create(:comment, commentable: post, platform:, creator: writer.person, content: 'cheap pills reply')
+
+    as(writer)
+    visit better_together.post_path(post, locale:)
+    expect(page).to have_css("##{comment.anchor_id}", text: 'cheap pills reply')
+
+    as(member)
+    visit better_together.post_path(post, locale:)
+    expect(page).to have_no_text('cheap pills reply')
+  end
+
   it 'AC-X2 gives a member no way to read it through the case' do
     as(member)
     visit better_together.safety_case_path(report.safety_case, locale:)

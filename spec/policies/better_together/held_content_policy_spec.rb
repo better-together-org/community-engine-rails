@@ -89,6 +89,23 @@ RSpec.describe BetterTogether::HeldContentPolicy do
     expect(BetterTogether::Report.holding).to be_empty
   end
 
+  it 'keeps the words saved when the check fails in the database' do
+    allow(BetterTogether::ContentMonitoring::Check).to receive(:new) do
+      BetterTogether::MonitoringRule.connection.execute('SELECT * FROM no_such_table')
+    end
+
+    expect(post_saying('anything').reload).to be_persisted
+  end
+
+  it 'counts no held reply in the topics view' do
+    post = post_saying('Gardens')
+    create(:comment, commentable: post, platform:, creator: writer, content: 'a threat')
+
+    summary = BetterTogether::TopicListing.new(platform:, user: member).summaries([post])
+
+    expect(summary.fetch(post.id).replies).to eq(0)
+  end
+
   it 'releases and upholds, noting who decided', :aggregate_failures do
     released = post_saying('a threat')
     upheld = post_saying('another threat')

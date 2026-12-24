@@ -41,6 +41,6 @@
 
   <%# Hidden words render only for a signed-in reader the policy allows, never in a live update. %>
   <%= render 'better_together/comments/body', comment: comment,
-             reveal: comment.hidden? && safe_current_user.present? &&
+             reveal: (comment.hidden? || comment.held?) && safe_current_user.present? &&
                      BetterTogether::CommentPolicy.new(safe_current_user, comment).show? %>
 </div>

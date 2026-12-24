@@ -4,6 +4,8 @@ module BetterTogether
   module ContentMonitoring
     # Checks one saved record and opens, or adds to, the single automated safety case about it.
     class Check
+      include Reason
+
       RATE_WINDOW = 10.minutes
       RATE_LIMIT = 15
 
@@ -82,7 +84,9 @@ module BetterTogether
 
         reopened = reopen(safety_case)
         escalate(safety_case, report) if escalated
-        BetterTogether::SafetyReportNotificationService.new(report).notify_submission if reopened || escalated
+        return unless reopened || escalated
+
+        after_save_is_committed { BetterTogether::SafetyReportNotificationService.new(report).notify_submission }
       end
 
       # A hold stays until a reviewer releases it, whatever the text now says.
@@ -108,7 +112,14 @@ module BetterTogether
       def announce_hold(report)
         column = BetterTogether::Holdable.writer_column(record.class)
         writer = column && BetterTogether::Person.find_by(id: record[column])
-        BetterTogether::ContentHeldNotifier.with(record: report).deliver_later(writer) if writer
+        return unless writer
+
+        after_save_is_committed { BetterTogether::ContentHeldNotifier.with(record: report).deliver_later(writer) }
+      end
+
+      # The check runs inside the member's save; a delivery job must not run before its rows exist.
+      def after_save_is_committed(&)
+        ActiveRecord.after_all_transactions_commit(&)
       end
 
       # No words from the record are copied here: reviewers read them from the record itself.
@@ -116,16 +127,6 @@ module BetterTogether
         { platform:, category: worst.category, harm_level: worst.severity == 'high' ? 'high' : 'low',
           requested_outcome: 'content_review', consent_to_contact: false, reason: reason(matches),
           monitoring_digest: digest }
-      end
-
-      # Stored once and read by reviewers, so not written in the author's language.
-      def reason(matches)
-        I18n.with_locale(I18n.default_locale) do
-          labels = matches.map do |match|
-            I18n.t("better_together.monitoring_rules.matches.#{match.label}", value: match.value)
-          end
-          I18n.t('better_together.monitoring_rules.matched', matches: labels.uniq.to_sentence)
-        end
       end
 
       def reopen(safety_case)

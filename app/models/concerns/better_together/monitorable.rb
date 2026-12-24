@@ -56,8 +56,7 @@ module BetterTogether
     end
 
     def check_monitored_text
-      # A savepoint keeps a failed check from undoing the member's words.
-      self.class.transaction(requires_new: true) { BetterTogether::ContentMonitoring.check(self) }
+      BetterTogether::ContentMonitoring.check(self)
     end
   end
 end

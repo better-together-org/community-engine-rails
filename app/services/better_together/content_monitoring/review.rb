@@ -22,7 +22,7 @@ module BetterTogether
           report.update!(held_at: nil)
           close('closed_no_action', 'released')
         end
-        send_held_broadcast if was_held
+        send_what_was_held_back if was_held
       end
 
       def uphold
@@ -47,9 +47,15 @@ module BetterTogether
         safety_case.notes.create!(author: reviewer, visibility: 'internal_only', body:, platform: safety_case.platform)
       end
 
-      def send_held_broadcast
-        record = report.reportable
-        BetterTogether::BroadcastDeliveryJob.perform_later(record.id) if record.is_a?(BetterTogether::Broadcast)
+      # A broadcast still goes out, followers still hear of a post or reply, and open threads get the reply.
+      def send_what_was_held_back
+        case (record = report.reportable)
+        when BetterTogether::Broadcast then BetterTogether::BroadcastDeliveryJob.perform_later(record.id)
+        when BetterTogether::Post then BetterTogether::FollowNoticeJob.perform_later(record)
+        when BetterTogether::Comment
+          BetterTogether::CommentAppendJob.perform_later(record)
+          BetterTogether::FollowNoticeJob.perform_later(record)
+        end
       end
     end
   end
