@@ -7,6 +7,9 @@ module BetterTogether
       class PublicationArticlesController < BetterTogether::Api::ApplicationController
         include BetterTogether::Api::PublicationCredentialLimit
 
+        require_oauth_scopes :read, only: %i[index show]
+        require_oauth_scopes :write, only: %i[create update destroy]
+
         def index
           super
         end

@@ -5,6 +5,9 @@ module BetterTogether
     module V1
       # JSONAPI controller for publications; access is decided by its policy.
       class PublicationsController < BetterTogether::Api::ApplicationController
+        require_oauth_scopes :read, only: %i[index show]
+        require_oauth_scopes :write, only: %i[create update destroy]
+
         def index
           super
         end

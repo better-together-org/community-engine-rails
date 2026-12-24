@@ -43,7 +43,9 @@ at a private file saves with a warning.
 
 - A parent (`community_id`, `publication_id`, `publication_volume_id`, `publication_issue_id`) is named on create and cannot be changed.
 - `description`, `overview` and `summary` are HTML. `upload_id` must be a PDF the writer may choose, or the one the issue already has.
-- Credits are managed through the `authorships` endpoint.
+- Credits go through the `authorships` endpoint, which only platform managers may use; community content managers credit people on the screens.
+- An OAuth token needs the `read` scope to read and `write` to change records.
+- A platform manager who does not manage the community cannot unpublish or hide a record over the API; use the screens.
 - A credential limited to one community reads only that community's publications and cannot create volumes, issues or articles.
 
 ## Diagrams

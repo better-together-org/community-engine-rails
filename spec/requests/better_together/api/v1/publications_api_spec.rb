@@ -98,6 +98,22 @@ RSpec.describe 'BetterTogether::Api::V1 publication records', :no_auth do
     expect(issue.reload.upload_id).not_to eq(upload.id)
   end
 
+  it 'does not let a read-only token change anything', :aggregate_failures do
+    token = create(:better_together_oauth_access_token, resource_owner: manager, scopes: 'read')
+
+    delete "/api/v1/publication_issues/#{issue.id}",
+           headers: { 'Authorization' => "Bearer #{token.plaintext_token}", 'Accept' => 'application/vnd.api+json' }
+
+    expect(response).to have_http_status(:forbidden)
+    expect(issue.reload).to be_present
+  end
+
+  it 'refuses a sort by a translated field' do
+    get '/api/v1/publication_issues?sort=title', headers: headers_for(member)
+
+    expect(response).to have_http_status(:bad_request)
+  end
+
   describe 'an agent credential limited to one community' do
     let(:operator) { create(:better_together_user, :confirmed, :platform_manager).person }
     let(:robot) { create(:robot, platform: host) }

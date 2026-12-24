@@ -10,6 +10,11 @@ module BetterTogether
 
         class_attribute :parent_field, instance_writer: false
 
+        # Translated and rich text fields are not columns, so they cannot be sorted on.
+        def self.sortable_fields(context)
+          super.select { |field| field == :id || _model_class.column_names.include?(field.to_s) }
+        end
+
         def self.rich_text(name)
           attribute name
           define_method(name) { @model.public_send(name)&.body&.to_html }
