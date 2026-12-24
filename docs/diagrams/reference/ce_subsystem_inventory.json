@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T20:26:38Z",
+  "generated_at": "2026-12-24T20:44:27Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -34408,6 +34408,7 @@
             "BetterTogether::Attachments::Images",
             "BetterTogether::Authorable",
             "BetterTogether::BetterTogetherId",
+            "BetterTogether::Metrics::Shareable",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
@@ -38853,6 +38854,15 @@
             "Metrics::LinkClickReportsController",
             "Metrics::LinkCheckerReportsController",
             "Api::V1::MetricsSummaryController"
+          ]
+        },
+        {
+          "name": "BetterTogether::Metrics::Shareable",
+          "label": "Metrics::Shareable",
+          "capability": "Shareable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationIssue"
           ]
         },
         {

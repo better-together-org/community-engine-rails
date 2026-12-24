@@ -4335,7 +4335,6 @@ uk:
       article_by: "%{title} — %{names}"
       breadcrumb: Навігаційний ланцюжок
       contents: Зміст
-      download_issue: 'Завантажити PDF: %{name} (%{size})'
       download_pdf: Завантажити PDF (%{size})
       draft: Чернетка
       edited_by: 'Редакція: %{names}'

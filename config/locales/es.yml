@@ -4336,7 +4336,6 @@ es:
       article_by: "%{title}, por %{names}"
       breadcrumb: Ruta de navegación
       contents: Contenido
-      download_issue: Descargar PDF de %{name} (%{size})
       download_pdf: Descargar PDF (%{size})
       draft: Borrador
       edited_by: 'Edición: %{names}'

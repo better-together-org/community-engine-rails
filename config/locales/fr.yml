@@ -4371,7 +4371,6 @@ fr:
       article_by: "%{title}, par %{names}"
       breadcrumb: Fil d’Ariane
       contents: Sommaire
-      download_issue: Télécharger le PDF de %{name} (%{size})
       download_pdf: Télécharger le PDF (%{size})
       draft: Brouillon
       edited_by: 'Édition : %{names}'

@@ -238,9 +238,10 @@ module BetterTogether
     # Issues the viewer may read in which the person is credited, on the issue or on one of its articles.
     # Counts every visible credit, not only those on this page of the list.
     def publication_credit_totals
-      records = [BetterTogether::PublicationIssue, BetterTogether::PublicationArticle].flat_map do |model|
-        policy_scope(model).where(id: credited_ids(model)).to_a
-      end
+      records = {
+        BetterTogether::PublicationIssue => { volume: { publication: :community } },
+        BetterTogether::PublicationArticle => { issue: { volume: { publication: :community } } }
+      }.flat_map { |model, preload| policy_scope(model).where(id: credited_ids(model)).includes(preload).to_a }
       BetterTogether::PublicationCredits.totals(records, @person) { |record| helpers.contributor_display_visible_for?(record) }
     end
 

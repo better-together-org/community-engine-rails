@@ -4261,7 +4261,6 @@ en:
       article_by: "%{title}, by %{names}"
       breadcrumb: Breadcrumb
       contents: Contents
-      download_issue: Download PDF of %{name} (%{size})
       download_pdf: Download PDF (%{size})
       draft: Draft
       edited_by: Edited by %{names}

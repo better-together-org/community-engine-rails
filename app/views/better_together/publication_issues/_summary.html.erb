@@ -29,11 +29,9 @@
       </ul>
     <% end %>
     <% if readable_pdf?(issue.upload) %>
-      <%= link_to t('better_together.publications.download_pdf', size: number_to_human_size(issue.upload.byte_size)),
-                  better_together.short_file_download_path(issue.upload),
-                  class: 'publication-download',
-                  aria: { label: t('better_together.publications.download_issue', name: issue.to_s,
-                                                                                  size: number_to_human_size(issue.upload.byte_size)) } %>
+      <% download = t('better_together.publications.download_pdf', size: number_to_human_size(issue.upload.byte_size)) %>
+      <%= link_to download, better_together.short_file_download_path(issue.upload),
+                  class: 'publication-download', aria: { label: "#{download}: #{issue}" } %>
     <% end %>
   </div>
 </article>
