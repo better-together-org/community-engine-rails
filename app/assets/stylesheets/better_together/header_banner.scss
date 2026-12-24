@@ -1,0 +1,37 @@
+// Centred banner header (theme setting header_layout: banner).
+.bts-header-banner {
+  background: var(--bts-band, var(--bs-tertiary-bg));
+  margin: 0 calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+  padding: 1.5rem 1rem 1rem;
+}
+
+.bts-header-banner-social {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+
+  .social-media-links { flex-direction: column; gap: 0.6rem; }
+
+  a.nav-link {
+    align-items: center;
+    background: var(--bts-secondary, var(--bs-secondary));
+    border-radius: 50%;
+    color: var(--bts-secondary-text, #fff);
+    display: inline-flex;
+    font-size: 1.3rem;
+    height: 44px;
+    justify-content: center;
+    width: 44px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--bts-share-hover, var(--bs-emphasis-color));
+      color: var(--bts-share-hover-icon, var(--bs-body-bg));
+    }
+
+    &:focus-visible { outline: 3px solid var(--bts-accent, var(--bs-body-color)); outline-offset: 2px; }
+  }
+}
+
+// The banner is the home link, so the text or logo brand would repeat it.
+.bts-banner-header .navbar-brand { display: none; }

@@ -4155,6 +4155,11 @@ uk:
           section_nav_bg: Тло меню розділу
           section_nav_border: Межа меню розділу
           section_nav_text: Текст меню розділу
+        content_width_label: Ширина вмісту
+        content_width_options:
+          narrow: Вузька
+          standard: Стандартна
+          wide: Широка
         contrast_aaa: Відповідає AAA
         contrast_fail: Нижче AA, важко читати
         contrast_hint: Співвідношення оновлюються під час введення. Звичайний текст
@@ -4190,6 +4195,10 @@ uk:
           tahoma: Tahoma
         header_banner_hint: Широке зображення для заголовка. Доступне темі як --bts-header-banner.
         header_banner_label: Банер заголовка
+        header_layout_label: Макет верхнього колонтитула
+        header_layout_options:
+          banner: Банер по центру з соцмережами
+          standard: Стандартний
         heading_size_label: Розмір заголовків
         heading_size_options:
           compact: Компактний

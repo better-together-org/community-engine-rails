@@ -4199,6 +4199,11 @@ fr:
           section_nav_bg: Fond du menu de section
           section_nav_border: Bordure du menu de section
           section_nav_text: Texte du menu de section
+        content_width_label: Largeur du contenu
+        content_width_options:
+          narrow: Étroite
+          standard: Standard
+          wide: Large
         contrast_aaa: Conforme AAA
         contrast_fail: Sous AA, difficile à lire
         contrast_hint: Les rapports se mettent à jour pendant la saisie. Le texte
@@ -4234,6 +4239,10 @@ fr:
         header_banner_hint: Une image large pour l'en-tête. Disponible pour le thème
           sous --bts-header-banner.
         header_banner_label: Bannière d'en-tête
+        header_layout_label: Disposition de l’en-tête
+        header_layout_options:
+          banner: Bannière centrée avec liens sociaux
+          standard: Standard
         heading_size_label: Taille des titres
         heading_size_options:
           compact: Compacte

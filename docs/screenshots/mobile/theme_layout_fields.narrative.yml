@@ -1,0 +1,14 @@
+---
+title: Width and header layout
+audience:
+- organizer
+- developer
+journey_step: Two optional choices.
+callouts:
+- :id: theme_layout_fields
+  :title: Width and header layout
+  :description: Two optional choices.
+accessibility_notes: The banner is a named home link; social links are named and keyboard
+  focusable.
+slug: theme_layout_fields
+device: mobile

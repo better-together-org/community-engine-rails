@@ -4092,6 +4092,11 @@ en:
           section_nav_bg: Section menu background
           section_nav_border: Section menu border
           section_nav_text: Section menu text
+        content_width_label: Content width
+        content_width_options:
+          narrow: Narrow
+          standard: Standard
+          wide: Wide
         contrast_aaa: Passes AAA
         contrast_fail: Below AA, hard to read
         contrast_hint: Ratios update as you type. Normal text needs at least 4.5:1
@@ -4127,6 +4132,10 @@ en:
         header_banner_hint: A wide image for the page header. Available to the theme
           as --bts-header-banner.
         header_banner_label: Header banner
+        header_layout_label: Header layout
+        header_layout_options:
+          banner: Centred banner with social links
+          standard: Standard
         heading_size_label: Heading size
         heading_size_options:
           compact: Compact

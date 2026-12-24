@@ -20,8 +20,10 @@ module BetterTogether
     }.freeze
     RADII = { 'none' => '0', 'small' => '0.25rem', 'medium' => '0.5rem', 'large' => '1rem' }.freeze
     HEADING_SIZES = { 'compact' => %w[2rem 1.5rem 1.17rem], 'large' => %w[3rem 2.25rem 1.75rem] }.freeze
+    CONTENT_WIDTHS = { 'narrow' => '860px', 'standard' => '1000px', 'wide' => '1320px' }.freeze
     # Settings chosen from a fixed list, with the values each accepts.
-    CHOICES = { 'heading_size' => HEADING_SIZES.keys, 'email_link_icon' => %w[enabled disabled] }.freeze
+    CHOICES = { 'heading_size' => HEADING_SIZES.keys, 'email_link_icon' => %w[enabled disabled],
+                'content_width' => CONTENT_WIDTHS.keys, 'header_layout' => %w[standard banner] }.freeze
     DARK_COLOR_KEYS = ALL_COLOR_KEYS.map { |key| "dark_#{key}" }.freeze
     MODE_KEYS = %w[dark_mode default_mode dark_source].freeze
     COLOR_MODES = %w[auto light dark].freeze
@@ -441,6 +443,7 @@ module BetterTogether
       'heading_size' => ':where(main) h1 { font-size: var(--bts-h1-size); } ' \
                         ':where(main) h2 { font-size: var(--bts-h2-size); } ' \
                         ':where(main) h3 { font-size: var(--bts-h3-size); }',
+      'content_width' => 'main .container { max-width: min(100%, var(--bts-content-width)); }',
       'email_link_icon' => '.trix-content a[href^="mailto:"]:not(:has(i))::before, ' \
                            '.content_rich_text a[href^="mailto:"]:not(:has(i))::before { content: none; margin: 0; }',
       'font' => 'body, h1, h2, h3, h4, h5, h6, p { font-family: var(--bts-font); }',
@@ -496,7 +499,7 @@ module BetterTogether
       vars = self.class.with_rgb_companions(values.slice(*ALL_COLOR_KEYS))
       vars['--bts-font'] = FONT_STACKS[self['font']] if self['font']
       vars['--bts-radius'] = RADII[self['radius']] if self['radius']
-      vars.merge!(heading_size_variables)
+      vars.merge!(size_variables)
       vars
     end
 
@@ -521,9 +524,11 @@ module BetterTogether
 
     private
 
-    def heading_size_variables
-      sizes = HEADING_SIZES[self['heading_size']]
-      sizes ? sizes.each_with_index.to_h { |size, index| ["--bts-h#{index + 1}-size", size] } : {}
+    def size_variables
+      sizes = HEADING_SIZES.fetch(self['heading_size'], [])
+      variables = sizes.each_with_index.to_h { |size, index| ["--bts-h#{index + 1}-size", size] }
+      variables['--bts-content-width'] = CONTENT_WIDTHS[self['content_width']] if self['content_width']
+      variables
     end
 
     # Same custom properties under Bootstrap 5.3's dark colour mode.
@@ -535,7 +540,7 @@ module BetterTogether
     end
 
     def consumer_rules
-      rules = RULES.slice(*values.keys)
+      rules = RULES.slice(*values.keys) # header_layout has no rule: the header renders it
       rules = rules.except('email_link_icon') unless self['email_link_icon'] == 'disabled'
       rules.values.join("\n")
     end
