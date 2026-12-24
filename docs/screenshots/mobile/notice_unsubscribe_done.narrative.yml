@@ -1,0 +1,12 @@
+---
+title: Unsubscribed
+audience:
+- end_user
+journey_step: Unsubscribed
+callouts:
+- :id: main
+  :title: Unsubscribed
+  :description: Only that kind of notice is switched off.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: notice_unsubscribe_done
+device: mobile

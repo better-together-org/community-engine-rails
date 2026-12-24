@@ -101,7 +101,8 @@ module BetterTogether
         :federate_content,
         :notify_by_email,
         :show_conversation_details,
-        :notify_on_comments
+        :notify_on_comments,
+        *BetterTogether::NoticePreferences::ATTRIBUTES
       ).merge(appearance_params(@person))
     end
   end

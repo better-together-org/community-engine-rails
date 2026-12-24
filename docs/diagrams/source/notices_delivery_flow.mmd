@@ -1,0 +1,9 @@
+flowchart TD
+  A[NoticeNotifier: kind, platform, subject, body] --> B{Recipient has this kind on?}
+  B -- no --> C[Nothing: no list entry, no email]
+  B -- yes --> D[In-app entry and live badge]
+  D --> E{notify_by_email on and has an address?}
+  E -- no --> F[In-app only]
+  E -- yes --> G{Sender community has a public postal address?}
+  G -- no --> F
+  G -- yes --> H[Email: named sender, mailing address, unsubscribe link and headers]

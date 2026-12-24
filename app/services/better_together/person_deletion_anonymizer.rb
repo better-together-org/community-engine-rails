@@ -69,7 +69,7 @@ module BetterTogether
         'notify_by_email' => false,
         'show_conversation_details' => false,
         'notify_on_comments' => false
-      }
+      }.merge(BetterTogether::NoticePreferences::ATTRIBUTES.to_h { |attribute| [attribute.to_s, false] })
     end
   end
 end

@@ -30,8 +30,11 @@ controllers:
   - better_together/person_blocks
   - better_together/api/v1/people
   - better_together/api/v1/person_blocks
+  - better_together/notice_unsubscribes
 controller_allowlist:
   better_together/people#index: The index action scopes through resource_collection, which calls policy_scope.
+  better_together/notice_unsubscribes#show: A signed, expiring link is the authorization. It names one person, notice kind and platform, and GET changes nothing.
+  better_together/notice_unsubscribes#create: The same signed link switches off that one notice kind and reads or returns nothing else about the person.
 
 # PD-1, PD-2 and PD-5 were approved and enforced; no people decision is open.
 decisions: {}

@@ -1,0 +1,20 @@
+<p><%= t('.greeting', recipient_name: @recipient.name) %></p>
+
+<h1 id="notice-title" style="font-size: 20px;"><%= @title %></h1>
+
+<div id="notice-body"><%= simple_format(h(@body)) %></div>
+
+<% if @url %>
+  <p><%= link_to t('.view_link'), @url, id: 'notice-view-link' %></p>
+<% end %>
+
+<hr>
+
+<div id="notice-footer" style="font-size: 13px; color: #495057;">
+  <p><%= t('.sent_by', sender_name: @sender_name, kind: t("better_together.notice_kinds.#{@kind}")) %></p>
+  <p id="notice-mailing-address"><%= @mailing_address %></p>
+  <p>
+    <%= link_to t('.unsubscribe', kind: t("better_together.notice_kinds.#{@kind}")), @unsubscribe_url,
+                id: 'notice-unsubscribe-link' %>
+  </p>
+</div>

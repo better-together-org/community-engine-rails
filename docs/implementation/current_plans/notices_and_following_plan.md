@@ -85,6 +85,7 @@ People planted without preference data start with notice toggles off.
 ## Diagrams
 
 - [Broadcast send](../../diagrams/source/notices_broadcast_send_flow.mmd)
+- [Delivering a notice](../../diagrams/source/notices_delivery_flow.mmd)
 - [Unsubscribe](../../diagrams/source/notices_unsubscribe_flow.mmd)
 - [Follow and notify](../../diagrams/source/notices_follow_notify_flow.mmd)
 - [Models and associations](../../diagrams/source/notices_following_models_erd.mmd)
