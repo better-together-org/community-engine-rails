@@ -51,6 +51,10 @@ module BetterTogether
 
       before_validation :set_default_lane, on: :create
 
+      def keep_evidence!(text)
+        update!(evidence: evidence + [{ 'captured_at' => Time.current.iso8601, 'text' => text }])
+      end
+
       def urgent?
         harm_level == 'urgent'
       end

@@ -21,10 +21,11 @@ module BetterTogether
       published(ids).joins(activity_join(activity)).order(*ordering(activity, pins_first))
     end
 
-    def summaries(posts)
+    # `posters: false` skips loading people when only the figures are wanted.
+    def summaries(posts, posters: true)
       replies = visible_replies(posts.map(&:id)).reorder(:created_at).pluck(:commentable_id, :creator_id, :created_at)
       by_post = replies.group_by(&:first)
-      people = posters_by_id(posts, by_post)
+      people = posters ? posters_by_id(posts, by_post) : {}
 
       posts.to_h { |post| [post.id, summary(post, by_post.fetch(post.id, []), people)] }
     end
@@ -88,7 +89,7 @@ module BetterTogether
 
     def visible_replies(post_ids)
       replies = BetterTogether::Comment.where(platform_id: platform&.id, commentable_type: BetterTogether::Post.name,
-                                              commentable_id: post_ids)
+                                              commentable_id: post_ids, hidden_at: nil, removed_at: nil)
                                        .where.not(commentable_id: closed_to_viewer)
       agent ? replies.excluding_blocked_for(agent) : replies
     end

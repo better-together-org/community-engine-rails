@@ -73,7 +73,7 @@ classDiagram
     class BetterTogether__Comment["Comment"] {
       <<Model>>
       table: better_together_comments
-      concerns: BetterTogetherId, BlockFilterable, Broadcastable, Creatable +3
+      concerns: BetterTogetherId, BlockFilterable, Broadcastable, Creatable +4
       weak refs: target: commentable, owner: seeds, owner: reports_received
     }
     class BetterTogether__Content__Block["Content::Block\n(shared table family)"] {
@@ -113,7 +113,7 @@ classDiagram
       <<Model>>
       table: better_together_posts
       translates: content, slug, title
-      concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +27
+      concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +28
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +22
     }
     class BetterTogether__Upload["Upload"] {
@@ -147,6 +147,7 @@ classDiagram
   BetterTogether__Category --> BetterTogether__Platform : platform
   BetterTogether__Comment --> BetterTogether__Platform : platform
   BetterTogether__Comment --> BetterTogether__Person : creator
+  BetterTogether__Comment --> BetterTogether__Person : hidden_by
   BetterTogether__Content__Block --> BetterTogether__Platform : platform
   BetterTogether__Content__Block --> BetterTogether__Person : creator
   BetterTogether__Content__PageBlock --> BetterTogether__Page : page

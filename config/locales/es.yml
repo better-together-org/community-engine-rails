@@ -1080,13 +1080,22 @@ es:
         community_required: Solo los miembros de la comunidad pueden comentar en esta
           publicación.
         disabled: Los comentarios están deshabilitados para esta publicación.
+        locked: Esta conversación está cerrada. No admite nuevas respuestas.
+      edit: Editar respuesta
+      edited: Editado
       form:
+        edit_label: Edita tu respuesta
         error_summary: Este comentario no pudo ser publicado
         label: Añadir un comentario
         placeholder: Escribe un comentario…
+        save: Guardar respuesta
         submit: Publicar comentario
+      hidden: Esta respuesta está oculta.
+      hide: Ocultar respuesta
       publishing_agreement_required_html: Debes %{link} antes de poder comentar.
+      removed: Esta respuesta fue retirada.
       report: Reportar comentario
+      restore: Restaurar respuesta
       section_heading: Comentarios
       sign_in_to_comment: Inicia sesión para participar en la conversación.
     communities:
@@ -4253,6 +4262,17 @@ es:
         search_button: Buscar
         search_label: Búsqueda
         search_placeholder: Buscar por título o contenido...
+      moderation:
+        actions:
+          lock: Cerrar
+          pin: Fijar
+          unlock: Reabrir
+          unpin: Desfijar
+        lock: Conversación cerrada.
+        locked: Cerrado
+        pin: Publicación fijada.
+        unlock: Conversación reabierta.
+        unpin: Publicación desfijada.
       new_post: Nueva publicación
       none_body: No hay publicaciones para mostrar en este momento.
       none_title: Aún no hay publicaciones
@@ -4708,6 +4728,10 @@ es:
         add_note: Agregar nota
         agreements: Acuerdos restaurativos
         back: Volver a la cola
+        completed_at: Completado el
+        evidence: Versiones anteriores
+        evidence_hint: Se conservan cuando se edita o retira contenido denunciado.
+          Solo las ven quienes revisan la seguridad.
         intake: Recepción del reporte
         manage: Gestión del caso
         notes: Notas internas

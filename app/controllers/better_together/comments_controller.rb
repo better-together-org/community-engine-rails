@@ -12,7 +12,7 @@ module BetterTogether
     before_action :authenticate_user!
     before_action :disallow_robots
     before_action :check_content_publishing_agreement, only: :create
-    before_action :set_comment, only: :destroy
+    before_action :set_comment, only: %i[edit update destroy hide restore]
 
     def create
       @commentable = resolve_commentable
@@ -26,18 +26,43 @@ module BetterTogether
       end
     end
 
+    def edit
+      authorize @comment
+    end
+
+    def update
+      authorize @comment
+      return render :edit, status: :unprocessable_entity unless @comment.update(content: comment_params[:content])
+
+      respond_with_comment
+    end
+
     def destroy
       authorize @comment
-      @commentable = @comment.commentable
-      @comment.destroy
+      @comment.remove!
+      respond_with_comment
+    end
 
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to polymorphic_path(@commentable) }
-      end
+    def hide
+      authorize @comment
+      @comment.hide!(current_user.person)
+      respond_with_comment
+    end
+
+    def restore
+      authorize @comment
+      @comment.restore!
+      respond_with_comment
     end
 
     private
+
+    def respond_with_comment
+      respond_to do |format|
+        format.turbo_stream { render :replace }
+        format.html { redirect_to polymorphic_path(@comment.commentable, anchor: @comment.anchor_id) }
+      end
+    end
 
     def save_reply
       reply = ReplyCreator.new(commentable: @commentable, user: current_user, content: comment_params[:content])

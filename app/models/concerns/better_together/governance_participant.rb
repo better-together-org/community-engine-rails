@@ -23,6 +23,10 @@ module BetterTogether
                foreign_key: :created_by_id,
                class_name: 'BetterTogether::Safety::Agreement',
                inverse_of: :created_by
+      has_many :hidden_comments,
+               foreign_key: :hidden_by_id,
+               class_name: 'BetterTogether::Comment',
+               inverse_of: :hidden_by
       has_many :assigned_safety_cases,
                foreign_key: :assigned_reviewer_id,
                class_name: 'BetterTogether::Safety::Case',
