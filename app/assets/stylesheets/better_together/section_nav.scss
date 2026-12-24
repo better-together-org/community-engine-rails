@@ -16,6 +16,8 @@
     border: 0;
     color: var(--bts-section-nav-text, var(--bs-body-color));
     min-height: 2.75rem;
+    // The section name sits outside `.nav`, so it needs the same padding to stay level.
+    padding-block: 0.5rem;
 
     &:hover {
       text-decoration: underline;
