@@ -11,6 +11,8 @@ RSpec.describe 'Billing e2e: plans, grants and quotas', :js, :no_auth, :skip_hos
     %w[feature role storage].each do |kind|
       button = "#billing-grant-#{kind}-btn"
       before_count = all("[id^='grants_list'] li", wait: 0).size
+      # The list offers community roles too, which a grant on the platform itself refuses.
+      find('#billing-grant-role-role option[value^="platform_"]', match: :first).select_option if kind == 'role'
       click_and_confirm_if_asked(button)
       expect_notice
       open_record('plans', plan_name)
@@ -94,7 +96,8 @@ RSpec.describe 'Billing e2e: plans, grants and quotas', :js, :no_auth, :skip_hos
 
     visit "/#{billing_locale}/host/platforms"
     expect(page).to have_css('main', wait: 20)
-    click_link target.catalog(:platform_name), match: :first
+    name = target.catalog(:platform_name)
+    within('main') { find('tr', text: name, match: :first).find('a.btn-outline-info').click }
     find("a[href$='/quota_grants']", match: :first)[:href].then { |href| URI.parse(href).path }
   end
 

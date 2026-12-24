@@ -6,6 +6,10 @@ require 'rails_helper'
 RSpec.describe 'Billing e2e: storefront', :js, :no_auth, :skip_host_setup, retry: 0, type: :feature do # rubocop:disable RSpec/DescribeClass
   include_context 'with a billing e2e world'
 
+  before do |example|
+    skip 'this app is private: a visitor is sent to sign in' if example.metadata[:public_catalog] && !target.public_catalog?
+  end
+
   # A visitor can only read the catalog of a public platform.
   around do |example|
     next example.run unless BetterTogether::E2E::Target.current.local?
@@ -18,7 +22,7 @@ RSpec.describe 'Billing e2e: storefront', :js, :no_auth, :skip_host_setup, retry
     platform&.update!(privacy: was) if was
   end
 
-  it 'shows a visitor the listed plans, their prices and a product', :aggregate_failures, story: %w[1.1 1.2 P12] do
+  it 'shows a visitor the listed plans, their prices and a product', :aggregate_failures, :public_catalog, story: %w[1.1 1.2 P12] do
     visit_catalog_signed_out
 
     expect(page).to have_css('#billing-catalog-plans', text: cash_plan)
@@ -28,7 +32,7 @@ RSpec.describe 'Billing e2e: storefront', :js, :no_auth, :skip_host_setup, retry
     expect(page).to have_css('#billing-catalog-product-page', text: extra_name, wait: 20)
   end
 
-  it 'does not show a visitor an unlisted plan', story: %w[P12 1.1] do
+  it 'does not show a visitor an unlisted plan', :public_catalog, story: %w[P12 1.1] do
     sign_in_to_target(steward_account)
     hidden = create_plan(amount: '7.00', listed: false)
 
@@ -37,7 +41,7 @@ RSpec.describe 'Billing e2e: storefront', :js, :no_auth, :skip_host_setup, retry
     expect(page).to have_no_text(hidden)
   end
 
-  it 'asks a visitor to sign in only to buy, then brings them back to checkout', :aggregate_failures, story: %w[1.2] do
+  it 'asks a visitor to sign in only to buy, then brings them back to checkout', :aggregate_failures, :public_catalog, story: %w[1.2] do
     member = buyer_account
     visit_catalog_signed_out
     find('article.billing-catalog-plan', text: cash_plan, match: :first).find("a[href*='checkout'], [id^='buy_']", match: :first).click
