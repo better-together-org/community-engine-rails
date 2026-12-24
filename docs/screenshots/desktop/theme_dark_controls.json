@@ -1,0 +1,11 @@
+{
+  "name": "theme_dark_controls",
+  "device": "desktop",
+  "url": "/en",
+  "title": "Home | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "platform_theme",
+  "flow": "dark_controls",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_dark_controls_spec.rb"
+}
