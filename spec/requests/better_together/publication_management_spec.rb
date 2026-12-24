@@ -151,6 +151,16 @@ RSpec.describe 'Publication management' do
     expect(flash[:warning]).to be_present
   end
 
+  it 'opens the file when a failed attempt is corrected and sent again' do
+    sign_in_editor
+    post issues_path, params: new_issue_params(number: 2)
+    kept = Nokogiri::HTML(response.body).at_css('input[name="publication_issue[sent_upload_id]"]')['value']
+
+    post issues_path, params: new_issue_params(file: nil, upload_id: kept, sent_upload_id: kept)
+
+    expect(volume.issues.find_by!(number: 7).upload).to have_attributes(id: kept, privacy: 'public')
+  end
+
   it 'does not move a contents row to another issue' do
     sign_in_editor
     article = records[:article]

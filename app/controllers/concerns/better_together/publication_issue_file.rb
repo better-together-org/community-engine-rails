@@ -32,7 +32,7 @@ module BetterTogether
     # A sent PDF is saved, privately, before the issue, so a mistake elsewhere does not lose it.
     def attach_sent_file
       sent = params.dig(:publication_issue, :file)
-      return if sent.blank?
+      return recall_sent_file if sent.blank?
 
       upload = build_issue_upload(sent)
       authorize upload, :create?
@@ -40,6 +40,14 @@ module BetterTogether
       return @issue.upload = @sent_upload = upload if upload.save
 
       @file_error = upload.errors.full_messages.to_sentence
+    end
+
+    # A PDF sent with an attempt that failed comes back as a chosen file, and still counts as sent.
+    def recall_sent_file
+      id = params.dig(:publication_issue, :sent_upload_id)
+      return if id.blank? || id != @issue.upload_id
+
+      @sent_upload = @issue.upload if @issue.upload&.creator_id == helpers.current_person&.id
     end
 
     def build_issue_upload(sent)
