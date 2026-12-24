@@ -36,9 +36,9 @@ module BetterTogether
     private
 
     def inherit_commentable_platform
-      return unless commentable.respond_to?(:platform_id) && commentable.platform_id.present?
-
-      self.platform_id = commentable.platform_id
+      # An event session has no platform of its own; its event does.
+      owner = commentable.respond_to?(:platform_id) ? commentable : commentable.try(:event)
+      self.platform_id = owner.platform_id if owner.try(:platform_id).present?
     end
   end
 end

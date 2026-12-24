@@ -109,6 +109,30 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, :no_auth do
     expect(result.warnings.join).to include('left out')
   end
 
+  it 'keeps the platform’s own community for a manager who is not a member of it' do
+    source.primary_community.update_columns(platform_id: source.id, privacy: 'private')
+    outsider = create(:better_together_user, :confirmed).tap do |user|
+      role = BetterTogether::Role.find_default('platform_steward', platform: source)
+      source.person_platform_memberships.create!(member: user.person, role:, status: 'active')
+    end
+
+    export(viewer: outsider)
+
+    expect(YAML.load_file(File.join(export_path, 'records/community.yml'))['records']).not_to be_empty
+  end
+
+  it 'leaves no navigation item pointing at one left out' do
+    closed = create(:better_together_community, privacy: 'private').tap { |c| c.update_columns(platform_id: source.id) }
+    hidden = page_with_block('Hidden target', community: closed, privacy: 'community')
+    area = create(:better_together_navigation_area, platform: source)
+    parent = create(:better_together_navigation_item, navigation_area: area, platform: source, linkable: hidden.reload)
+    create(:better_together_navigation_item, navigation_area: area, platform: source, parent:)
+
+    export(viewer: manager)
+
+    expect(Array(plant[:errors])).to be_empty
+  end
+
   it 'keeps categories of different types that share an identifier', :aggregate_failures do
     BetterTogether::Joatu::Category.create!(platform: source, identifier: 'other', name: 'Other exchange')
     create(:event_category, platform: source, identifier: 'other', name: 'Other events')
