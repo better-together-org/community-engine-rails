@@ -93,7 +93,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 | `community_member` | allow <sub>privacy_gate</sub> | allow <sub>community_scope</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 | `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>community_scope</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | allow <sub>content_manager</sub> | allow <sub>content_manager</sub> | allow <sub>content_manager</sub> | allow <sub>content_manager</sub> |
+| `community_organizer` | allow <sub>content_manager</sub> | allow <sub>content_manager</sub> | deny (app: allow) [^1] | allow <sub>content_manager</sub> |
 | `platform_manager` | allow <sub>privacy_gate</sub> | allow <sub>platform_editorial</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 | `platform_steward` | allow <sub>privacy_gate</sub> | allow <sub>platform_editorial</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 | `safety_reviewer` (pending) | pending | pending | pending | pending |
@@ -102,11 +102,13 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | `record_owner` | allow <sub>author</sub> | allow <sub>author</sub> | allow <sub>author</sub> | allow <sub>author</sub> |
 | `blocked_user` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
+[^1]: POSTS-1, known deviation: Community content managers can open private posts.
+
 <details><summary>Reasons</summary>
 
 - allow via `author`: Authors always see their own post. (record_owner)
 - allow via `community_scope`: Members of the community read its community-level posts. (community_contributor, community_member)
-- allow via `content_manager`: Community content managers see everything in their community, drafts and private posts included. (community_organizer)
+- allow via `content_manager`: Community content managers see the posts and drafts of their community. (community_organizer)
 - allow via `platform_editorial`: Platform managers read published posts that are not private. (platform_manager, platform_steward)
 - allow via `privacy_gate`: A published public post is readable by anyone. A block by the author does not hide it from the blocked person. (anonymous, blocked_user, community_contributor, community_member, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: Drafts and private posts stay with their author and the community content managers. (anonymous, blocked_user, community_contributor, community_member, platform_manager, platform_steward, signed_in_non_member)
@@ -215,7 +217,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 - allow via `platform_editorial`: Platform managers are listed published posts that are not private. (platform_manager, platform_steward)
 - allow via `privacy_gate`: Published public posts are listed to everyone. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 - deny via `default_deny`: Drafts are not listed in the general scope, even to their author. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
-- deny via `default_deny`: Private posts are listed to their author only; community content managers open them by link. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `default_deny`: Private posts are listed to their author only. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 
 </details>
 

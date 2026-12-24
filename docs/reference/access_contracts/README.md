@@ -12,7 +12,7 @@ An access contract records what access we decided each persona should have to ea
 | resources | 11 |
 | personas | 12 |
 | cells | 1755 |
-| known deviations | 0 |
+| known deviations | 1 |
 | undecided | 0 |
 
 ## Persona by classification heatmaps

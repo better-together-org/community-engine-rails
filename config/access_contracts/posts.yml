@@ -14,7 +14,13 @@ controllers:
   - better_together/api/v1/posts
 controller_allowlist: {}
 
-decisions: {}
+decisions:
+  POSTS-1:
+    kind: known_deviation
+    title: Community content managers can open private posts
+    app_does: PostPolicy#show? lets anyone holding manage_community_content in the post's community open its private posts.
+    privacy_rule: A private post is visible to its creator only.
+    source: Posts onboarding, 2026-12-23.
 opt_in_permissions: {}
 
 resources:
@@ -44,7 +50,8 @@ resources:
       show:
         rows:
           - {personas: [record_owner], outcome: allow, rule: author, reason: "Authors always see their own post."}
-          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers see everything in their community, drafts and private posts included."}
+          - {personas: [community_organizer], states: [private], outcome: deny, rule: default_deny, deviation: {actual: allow, actual_rule: content_manager, decision: POSTS-1}}
+          - {personas: [community_organizer], outcome: allow, rule: content_manager, reason: "Community content managers see the posts and drafts of their community."}
           - {states: [public], outcome: allow, rule: privacy_gate, reason: "A published public post is readable by anyone. A block by the author does not hide it from the blocked person."}
           - {personas: [community_member, community_contributor], states: [community], outcome: allow, rule: community_scope, reason: "Members of the community read its community-level posts."}
           - {personas: [platform_manager, platform_steward], states: [community], outcome: allow, rule: platform_editorial, reason: "Platform managers read published posts that are not private."}
@@ -76,7 +83,7 @@ resources:
           - {personas: [record_owner], states: [community, private], outcome: allow, rule: author, reason: "Authors are listed their own published posts."}
           - {personas: [community_member, community_contributor, community_organizer], states: [community], outcome: allow, rule: community_scope, reason: "Members are listed their community posts."}
           - {personas: [platform_manager, platform_steward], states: [community], outcome: allow, rule: platform_editorial, reason: "Platform managers are listed published posts that are not private."}
-          - {outcome: deny, rule: default_deny, reason: "Private posts are listed to their author only; community content managers open them by link."}
+          - {outcome: deny, rule: default_deny, reason: "Private posts are listed to their author only."}
   comment:
     model: BetterTogether::Comment
     policy: BetterTogether::CommentPolicy
