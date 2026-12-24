@@ -47,6 +47,8 @@ module BetterTogether
         return find_by_refs(scope, parent_refs) if by_refs.any?
 
         scope = scope.where(within_column => parent_refs.fetch(within).id) if within
+        # Subclasses may share a natural-key value (a category identifier is unique per type).
+        scope = scope.where(sti_column => attributes['type']) if natural_key_via_attribute && sti_column && attributes&.dig('type')
         column = natural_key_columns.first.to_s
         # An attribute with the key's own name overrides the key when written, so it is also what is stored.
         value = natural_key_via_attribute ? attributes&.dig(column) : (attributes&.dig(column) || key)
@@ -189,8 +191,9 @@ module BetterTogether
 
         # Records members can see only some of. An export made for a viewer carries just what their policy
         # scope returns; the operator's full export ignores this.
-        def viewer_scoped
-          @definition.instance_variable_set(:@viewer_scoped, true)
+        # A block replaces the policy scope with its own rule: |rows, viewer, platform|.
+        def viewer_scoped(&rule)
+          @definition.instance_variable_set(:@viewer_scoped, rule || true)
         end
 
         def position(column)

@@ -56,6 +56,11 @@ RSpec.describe BetterTogether::Seeds::ExportJob do
     expect(described_class.directory(source)).not_to exist
   end
 
+  it 'records a failure for a job queued without a requester' do
+    expect { described_class.perform_now(source.id) }.to raise_error(ActiveRecord::RecordNotFound)
+    expect(described_class.state(source.reload)).to include(status: 'failed')
+  end
+
   it 'records a failure and re-raises' do
     allow(BetterTogether::Seeds::PlatformExport).to receive(:call).and_raise(StandardError, 'boom')
 

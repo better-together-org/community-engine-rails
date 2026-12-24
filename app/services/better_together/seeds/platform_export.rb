@@ -62,6 +62,8 @@ module BetterTogether
         rows = owned_rows(definition)
         return rows unless @viewer && definition.viewer_scoped
 
+        return definition.viewer_scoped.call(rows, @viewer, @platform) if definition.viewer_scoped.respond_to?(:call)
+
         visible = Pundit.policy_scope!(@viewer, definition.model)
         rows.where(id: visible.reorder(nil).reselect(definition.model.arel_table[:id]))
       end
@@ -85,6 +87,8 @@ module BetterTogether
       def write_type(definition, records)
         # A record left out loses its key, so nothing written after it can point at it.
         entries = records.filter_map { |record| entry_for(definition, record) || @keys.delete(record.id).then { nil } }
+        omitted = records.size - entries.size
+        @warnings << "#{definition.name}: #{omitted} left out because something they belong to is not in the packet" if omitted.positive?
         return if entries.empty?
 
         @counts[definition.name] = entries.size
@@ -102,6 +106,7 @@ module BetterTogether
         entry['attributes']['type'] = record.class.name if definition.sti_column
         translations = translations_for(definition, record)
         entry['translations'] = translations if translations.any?
+        warn_embeds(definition, entry['key'], translations)
         entry['refs'] = refs if refs.any?
         position = definition.position_column && record.public_send(definition.position_column)
         entry['position'] = position.to_i if position
@@ -160,11 +165,20 @@ module BetterTogether
             next
           end
           key = type && @keys[target.id]
+          # With a viewer, a record in a community they cannot see is left out, never moved to another one.
+          return :incomplete if key.nil? && @viewer && ref.types.include?(:community)
+
           next if key.nil? && ref.optional
           return :incomplete unless key
 
           out[slot.to_s] = { 'type' => type.to_s, 'key' => key }
         end
+      end
+
+      def warn_embeds(definition, key, translations)
+        return unless translations.values.any? { |fields| fields.values.any? { |v| v.include?('<action-text-attachment') } }
+
+        @warnings << "#{definition.name} #{key}: images or blocks embedded in the text are not carried"
       end
 
       def files_for(definition, record)

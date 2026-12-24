@@ -35,6 +35,7 @@ module BetterTogether
           attributes :privacy, :visible, :css_settings, :html_attributes, :content_data, :media_settings, :template_path
           translated :content
           attachment :background_image_file
+          viewer_scoped { |rows, viewer, platform| BetterTogether::Seeds::DefaultTypes.visible_blocks(rows, viewer, platform) }
         end
         Registry.register(:page_block) do
           model 'BetterTogether::Content::PageBlock'
@@ -69,7 +70,8 @@ module BetterTogether
         Registry.register(:category) do
           model 'BetterTogether::Category'
           sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.category_types }
-          attributes :privacy, :icon, :color
+          natural_key :identifier, via_attribute: true
+          attributes :identifier, :privacy, :icon, :color
           protectable
           translated :name, :description
           attachment :cover_image
@@ -112,6 +114,29 @@ module BetterTogether
         end
       end
 
+      # The same rule as downloading one upload: public, or the viewer's own.
+      def self.downloadable(rows, viewer)
+        rows.where(privacy: 'public').or(rows.where(creator_id: viewer.person&.id))
+      end
+
+      # Blocks on pages the viewer can see, plus their own blocks that are on no page at all.
+      def self.visible_blocks(rows, viewer, platform)
+        pages = BetterTogether::Page.where(platform_id: platform.id)
+        links = BetterTogether::Content::PageBlock
+        rows.where(id: links.where(page_id: exportable_pages(pages, viewer).select(:id)).select(:block_id))
+            .or(rows.where(creator_id: viewer.person&.id)
+                    .where.not(id: links.where(page_id: pages.select(:id)).select(:block_id)))
+      end
+
+      # Pages the export keeps: visible to the viewer and in no community, or one they can see.
+      def self.exportable_pages(pages, viewer)
+        ids = lambda do |model|
+          Pundit.policy_scope!(viewer, model).reorder(nil).reselect(model.arel_table[:id])
+        end
+        kept = pages.where(id: ids.call(BetterTogether::Page))
+        kept.where(community_id: nil).or(kept.where(community_id: ids.call(BetterTogether::Community)))
+      end
+
       def self.category_types
         %w[BetterTogether::Category BetterTogether::EventCategory BetterTogether::Joatu::Category]
       end
@@ -139,7 +164,7 @@ module BetterTogether
       def self.register_files_and_events
         Registry.register(:upload) do
           model 'BetterTogether::Upload'
-          viewer_scoped
+          viewer_scoped { |rows, viewer, _platform| BetterTogether::Seeds::DefaultTypes.downloadable(rows, viewer) }
           attributes :privacy
           translated :name, :description
           attachment :file

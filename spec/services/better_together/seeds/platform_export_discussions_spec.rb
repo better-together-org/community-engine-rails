@@ -85,6 +85,39 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, :no_auth do
     expect(export.counts).to include(post: 2, comment: 2)
   end
 
+  def written
+    Dir.glob(File.join(export_path, 'records/*.yml')).map { |f| File.read(f) }.join
+  end
+
+  def page_with_block(title, community:, privacy:)
+    page = create(:better_together_page, platform: source, community:, privacy:, title:, identifier: title.parameterize)
+    block = BetterTogether::Content::Markdown.create!(markdown_source: "#{title} body", privacy: 'public')
+    block.update_columns(platform_id: source.id)
+    page.page_blocks.create!(block:, position: 1)
+    page
+  end
+
+  it 'leaves out the blocks and communities a manager cannot see', :aggregate_failures do
+    closed = create(:better_together_community, privacy: 'private').tap { |c| c.update_columns(platform_id: source.id) }
+    page_with_block('Closed room', community: closed, privacy: 'community')
+    page_with_block('Open room', community:, privacy: 'public')
+
+    result = export(viewer: manager)
+
+    expect(written).to include('Open room body')
+    expect(written).not_to include('Closed room')
+    expect(result.warnings.join).to include('left out')
+  end
+
+  it 'keeps categories of different types that share an identifier', :aggregate_failures do
+    BetterTogether::Joatu::Category.create!(platform: source, identifier: 'other', name: 'Other exchange')
+    create(:event_category, platform: source, identifier: 'other', name: 'Other events')
+    export
+
+    expect(Array(plant[:errors])).to be_empty
+    expect(planted(BetterTogether::Category).where(identifier: 'other').count).to eq(2)
+  end
+
   it 'sends nothing when planting' do
     export
     ActionMailer::Base.deliveries.clear

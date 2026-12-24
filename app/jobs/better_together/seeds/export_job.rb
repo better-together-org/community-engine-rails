@@ -12,12 +12,19 @@ module BetterTogether
         (platform.settings || {})['seed_export']&.deep_symbolize_keys
       end
 
+      # An export holds what its requester may view, so only they are offered it.
+      def self.downloadable_by?(state, user)
+        state.present? && state[:status] == 'completed' && state[:viewer_id].present? && state[:viewer_id] == user&.id
+      end
+
       def self.directory(platform)
         Rails.root.join('tmp', 'seed_exports', platform.id.to_s)
       end
 
-      def perform(platform_id, viewer_id)
+      # A job queued without a viewer (before this argument existed) is recorded as failed.
+      def perform(platform_id, viewer_id = nil)
         @platform = Platform.find(platform_id)
+        @viewer_id = viewer_id
         record('running')
         result = as_viewer(viewer_id) { build }
         record('completed', file: result[:file], counts: result[:counts], warnings: result[:warnings].first(20))
@@ -51,7 +58,8 @@ module BetterTogether
       end
 
       def record(status, extra = {})
-        value = { 'status' => status, 'at' => Time.current.utc.iso8601 }.merge(extra.deep_stringify_keys)
+        value = { 'status' => status, 'at' => Time.current.utc.iso8601, 'viewer_id' => @viewer_id }
+        value.merge!(extra.deep_stringify_keys)
         @platform.update_column(:settings, (@platform.settings || {}).merge('seed_export' => value)) # rubocop:disable Rails/SkipsModelValidations
       end
     end

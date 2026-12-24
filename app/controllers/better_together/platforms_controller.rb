@@ -42,8 +42,10 @@ module BetterTogether
 
     def seed_download
       state = BetterTogether::Seeds::ExportJob.state(@platform)
-      path = state && state[:status] == 'completed' && BetterTogether::Seeds::ExportJob.directory(@platform).join(File.basename(state[:file].to_s))
-      return render_not_found unless path&.file?
+      return render_not_found unless BetterTogether::Seeds::ExportJob.downloadable_by?(state, current_user)
+
+      path = BetterTogether::Seeds::ExportJob.directory(@platform).join(File.basename(state[:file].to_s))
+      return render_not_found unless path.file?
 
       send_file path, type: 'application/gzip', disposition: 'attachment'
     end
