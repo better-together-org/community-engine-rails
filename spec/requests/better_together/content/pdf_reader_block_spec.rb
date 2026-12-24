@@ -46,6 +46,13 @@ RSpec.describe 'PDF reader block' do
     end
   end
 
+  it 'does not reach a file that belongs to another platform' do
+    other = create(:better_together_platform, :public)
+    BetterTogether::Upload.where(id: upload.id).update_all(platform_id: other.id)
+
+    expect(create(:content_pdf_reader_block, upload:).upload).to be_nil
+  end
+
   it 'refuses a file that is not a PDF', :aggregate_failures do
     text = create(:better_together_upload, creator: creator.person)
     text.file.attach(io: StringIO.new('notes'), filename: 'notes.txt', content_type: 'text/plain')
