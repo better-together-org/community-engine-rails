@@ -3329,6 +3329,7 @@ es:
         time_zone:
           title: Zona Horaria
       show:
+        contributions_tab: Contribuciones
         memberships:
           showing_count: Mostrando %{shown} de %{total}
       submit:

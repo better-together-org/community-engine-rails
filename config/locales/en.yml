@@ -3292,6 +3292,7 @@ en:
         time_zone:
           title: Time Zone
       show:
+        contributions_tab: Contributions
         memberships:
           showing_count: Showing %{shown} of %{total}
       submit:
