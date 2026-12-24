@@ -1,0 +1,41 @@
+---
+title: Post show decision tree (generated from the access contract)
+---
+flowchart TD
+  start(["show post"])
+  start --> r0
+  r0{"author: Is the actor the post's creator or a credited editor?"}
+  r0 -- yes --> r0o(["allow"])
+  class r0o out_allow
+  r0 -- no --> r1
+  r1{"content_manager: Does the actor manage content in the post's community?"}
+  r1 -- yes --> r1o(["allow"])
+  class r1o out_allow
+  r1 -- no --> r2
+  r2{"platform_editorial: Is the actor a platform manager, and is the post published and not private?"}
+  r2 -- yes --> r2o(["allow"])
+  class r2o out_allow
+  r2 -- no --> r3
+  r3{"privacy_gate: Is the post published and public?"}
+  r3 -- yes --> r3o(["allow"])
+  class r3o out_allow
+  r3 -- no --> r4
+  r4{"community_scope: Is the post published, community-level, and the actor an active member of its community?"}
+  r4 -- yes --> r4o(["allow"])
+  class r4o out_allow
+  r4 -- no --> r5
+  r5{"publisher: Is the actor an active member of the community who accepted the publishing agreement?"}
+  r5 -- yes --> r5o(["allow"])
+  class r5o out_allow
+  r5 -- no --> r6
+  r6{"open_index: May anyone open the index, with the scope filtering rows?"}
+  r6 -- yes --> r6o(["allow"])
+  class r6o out_allow
+  r6 -- no --> r7
+  r7["default_deny: Nothing above matched"]
+  r7 --> r7o(["deny"])
+  class r7o out_deny
+  classDef out_allow fill:#cfe8cf,stroke:#2e6b2e,color:#111
+  classDef out_deny fill:#f3d0d0,stroke:#8a2a2a,color:#111
+  classDef out_conditional fill:#f6e7b4,stroke:#8a6d1a,color:#111
+  classDef unintended stroke:#b00020,stroke-width:3px,stroke-dasharray:6 3,fill:#fde8ea,color:#111

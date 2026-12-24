@@ -1,0 +1,29 @@
+---
+title: Reply show decision tree (generated from the access contract)
+---
+flowchart TD
+  start(["show reply"])
+  start --> r0
+  r0{"own_reply: Did the actor write the reply?"}
+  r0 -- yes --> r0o(["allow"])
+  class r0o out_allow
+  r0 -- no --> r1
+  r1{"post_visible: Can the actor see the published post in the posts scope, and do the post's reply visibility settings allow it?"}
+  r1 -- yes --> r1o(["allow"])
+  class r1o out_allow
+  r1 -- no --> r2
+  r2{"may_reply: Is the actor signed in, not blocked by the post's creator, agreed to the publishing terms or a platform manager, able to see the post, and allowed by its reply settings?"}
+  r2 -- yes --> r2o(["allow"])
+  class r2o out_allow
+  r2 -- no --> r3
+  r3{"moderator: Does the actor manage content in the post's community, or manage the platform?"}
+  r3 -- yes --> r3o(["allow"])
+  class r3o out_allow
+  r3 -- no --> r4
+  r4["default_deny: Nothing above matched"]
+  r4 --> r4o(["deny"])
+  class r4o out_deny
+  classDef out_allow fill:#cfe8cf,stroke:#2e6b2e,color:#111
+  classDef out_deny fill:#f3d0d0,stroke:#8a2a2a,color:#111
+  classDef out_conditional fill:#f6e7b4,stroke:#8a6d1a,color:#111
+  classDef unintended stroke:#b00020,stroke-width:3px,stroke-dasharray:6 3,fill:#fde8ea,color:#111
