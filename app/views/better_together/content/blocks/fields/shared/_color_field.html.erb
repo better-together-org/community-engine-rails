@@ -1,19 +1,57 @@
-<%# Partial to render a color field with a toggle and a clear button %>
-<%# locals: (scope:, attribute:, label: nil, value: nil) %>
+<%# Colour field with an on/off switch. With hex_entry the stored value is typed or picked, and swatches and a
+    preview chip can be offered. %>
+<%# locals: (scope:, attribute:, label: nil, value: nil, hex_entry: false, swatches: {}, preview: nil) %>
+<% field_id = "#{scope}_#{attribute}".parameterize(separator: '_') %>
 
-<div class="mb-3" data-controller="better_together--color-picker">
-  <%= label_tag "#{scope}[#{attribute}]", (label || attribute.to_s.humanize), class: 'form-label' %>
+<div id="<%= field_id %>_color_field" class="mb-3" data-controller="better_together--color-picker">
+  <%= label_tag (hex_entry ? field_id : "#{attribute}_color_picker"), (label || attribute.to_s.humanize), class: 'form-label' %>
+
+  <% if swatches.any? %>
+    <div class="color-swatches d-flex flex-wrap gap-2 mb-2">
+      <% swatches.each do |key, hex| %>
+        <button type="button" class="btn btn-sm border border-2 color-swatch"
+                style="background-color: <%= hex %>; color: <%= BetterTogether::ColorContrast.text_color_for(hex) %>;"
+                aria-pressed="<%= value.to_s.casecmp?(hex) %>" data-color="<%= hex %>"
+                data-action="better_together--color-picker#choose"
+                data-better_together--color-picker-color-param="<%= hex %>"
+                data-better_together--color-picker-target="swatch">
+          <%= t("better_together.color_field.swatches.#{key}") %>
+        </button>
+      <% end %>
+    </div>
+  <% end %>
 
   <div class="input-group">
-    <!-- Form-switch to toggle color field -->
-    <div class="form-switch">
-      <input type="checkbox" class="form-check-input" data-action="better_together--#toggle" data-better_together--color-picker-target="toggle" <%= value.present? ? 'checked' : '' %> >
+    <div class="input-group-text form-switch">
+      <input type="checkbox" id="<%= field_id %>_enabled" class="form-check-input ms-0" aria-label="<%= t('better_together.color_field.use_color') %>"
+             data-action="better_together--color-picker#toggle" data-better_together--color-picker-target="toggle" <%= 'checked' if value.present? %>>
     </div>
 
-    <!-- Dummy color input field -->
-    <%= color_field_tag "#{attribute}_color_picker", value, class: "form-control", "data-better_together--color-picker-target" => "input", data: { action: "better_together--color-picker#updateColor" }, disabled: value.blank? %>
+    <%= color_field_tag "#{attribute}_color_picker", value.presence || ('#0072b2' if hex_entry), class: 'form-control form-control-color',
+                        'aria-label': t('better_together.color_field.picker'), disabled: value.blank?,
+                        data: { action: 'better_together--color-picker#updateColor' },
+                        'data-better_together--color-picker-target' => 'input' %>
 
-    <!-- Hidden field to store the actual color value -->
-    <%= hidden_field_tag "#{scope}[#{attribute}]", value, "data-better_together--color-picker-target" => "hiddenInput" %>
+    <% if hex_entry %>
+      <%= text_field_tag "#{scope}[#{attribute}]", value, id: field_id, class: 'form-control', placeholder: '#0072B2',
+                         maxlength: 7, pattern: '#[0-9A-Fa-f]{6}', autocomplete: 'off', 'aria-describedby': "#{field_id}_help",
+                         data: { action: 'input->better_together--color-picker#typed' },
+                         'data-better_together--color-picker-target' => 'hiddenInput' %>
+    <% else %>
+      <%= hidden_field_tag "#{scope}[#{attribute}]", value, 'data-better_together--color-picker-target' => 'hiddenInput' %>
+    <% end %>
   </div>
+
+  <% if hex_entry %>
+    <div id="<%= field_id %>_help" class="form-text"><%= t('better_together.color_field.help') %></div>
+  <% end %>
+
+  <% if preview %>
+    <p class="mt-2 mb-0">
+      <%= t('better_together.color_field.preview') %>
+      <span class="badge rounded-pill category-chip color-preview <%= 'text-bg-secondary' if value.blank? %>"
+            data-better_together--color-picker-target="preview"
+            <% if value.present? %>style="background-color: <%= value %>; color: <%= BetterTogether::ColorContrast.text_color_for(value) %>;"<% end %>><%= preview %></span>
+    </p>
+  <% end %>
 </div>

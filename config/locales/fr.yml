@@ -989,7 +989,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1030,6 +1030,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'

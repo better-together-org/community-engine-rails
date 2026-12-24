@@ -10,6 +10,12 @@ module BetterTogether
     include Protected
     include Translatable
 
+    # Offered on the form. Any #RRGGBB value is accepted; chips pick a readable text colour for it.
+    SWATCHES = {
+      blue: '#0072B2', sky: '#56B4E9', green: '#009E73', yellow: '#F0E442',
+      orange: '#E69F00', red: '#D55E00', purple: '#CC79A7', grey: '#555555'
+    }.freeze
+
     attachable_cover_image
 
     has_many :categorizations, dependent: :destroy
