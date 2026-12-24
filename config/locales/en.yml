@@ -576,6 +576,8 @@ en:
               year_cannot_repeat: cannot be year only for a repeating event
             event_hosts:
               too_short: Events must have at least one host
+            main_page_id:
+              other_platform: must be on the same platform as the event
         better_together/joatu/connection_request:
           attributes:
             base:
@@ -1261,7 +1263,16 @@ en:
           invalid_url_title: This embedded content has an invalid URL
           open_in_new_tab: Open embedded content in a new tab
         events_block:
+          card_image_shape: Picture shape
+          card_options: Event cards
           empty: No events to display.
+          shapes:
+            landscape: Wide
+            portrait: Tall (poster or cover)
+          show_hosts: Show hosts
+          show_location: Show the place
+          show_privacy: Show the privacy label
+          show_summary: Show the description with its links
         fields:
           block:
             identifier_hint: An optional identifier makes this block easier to find
@@ -1778,6 +1789,8 @@ en:
         ends_at: When the event concludes. Updates automatically when duration changes.
         location: Search for an existing address, building, or place. If it is not
           listed, choose "Create new address" or use your typed text as a custom name.
+        main_page: The page that tells this event's story, such as a report. The event
+          card opens it.
         name: A clear, descriptive title for your event
         slug: URL-friendly identifier for this event
         starts_at: When the event begins. All times are in the timezone selected above.
@@ -1829,6 +1842,7 @@ en:
         duration_minutes: Duration
         ends_at: Ends at
         location: Location
+        main_page: Main page
         privacy: Privacy
         starts_at: Starts at
         status: Status
@@ -1860,6 +1874,7 @@ en:
         status_label: Status
       location: Location
       login_required: Please log in to manage RSVPs.
+      main_page_link: Read the main page
       model_invalid: 'Validation failed: %{errors}'
       no_attendees: No attendees yet.
       no_description_available: No description available.

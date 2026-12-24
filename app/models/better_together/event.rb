@@ -10,6 +10,7 @@ module BetterTogether
     include Categorizable
     include Creatable
     include EventDatePrecision
+    include EventMainPage
     include EventHosting
     include EventSeries
     include Federatable
@@ -236,7 +237,7 @@ module BetterTogether
 
     def self.permitted_attributes(id: false, destroy: false)
       super + %i[
-        starts_at ends_at date_precision duration_minutes registration_url timezone status end_condition_error
+        starts_at ends_at date_precision main_page_id duration_minutes registration_url timezone status end_condition_error
         exception_dates_error
       ] + [
         {

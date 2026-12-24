@@ -16,10 +16,31 @@ module BetterTogether
     # hosts' versions: editing a host (name, profile image) or changing who hosts refreshes the card without the
     # event being saved. next_occurrence_at is refreshed with update_column, which does not touch updated_at.
     # A session's card also names its series (when show_series), so the series' version is part of the key.
-    def event_card_cache_key(event, show_series: true)
+    # The event's main page, when this viewer may read it; the card and the event page link to it.
+    def event_main_page(event)
+      page = event.main_page
+      page if page && policy(page).show?
+    end
+
+    # Where an event's card leads: the main page's public address, else the event itself.
+    def event_card_target(event)
+      page = event_main_page(event)
+      page ? better_together.render_page_path(page.slug) : event.becomes(event.class.base_class)
+    end
+
+    # Pages the editor may choose from: those on the event's platform that they can see.
+    def event_main_page_options(event)
+      platform_id = event.platform_id || Current.platform&.id
+      policy_scope(BetterTogether::Page).where(platform_id:).includes(:string_translations)
+                                        .map { |page| ["#{page.title} (#{page.slug})", page.id] }
+                                        .sort_by { |title, _id| title.downcase }
+    end
+
+    def event_card_cache_key(event, show_series: true, options: {})
       host_versions = event.event_hosts.map { |event_host| event_host.host&.cache_key_with_version }
       [event.cache_key_with_version, event.next_occurrence_at, host_versions, show_series,
-       event.parent_series&.cache_key_with_version]
+       event.parent_series&.cache_key_with_version,
+       event_main_page(event)&.cache_key_with_version, options]
     end
 
     # Intelligently displays event time based on duration and date span

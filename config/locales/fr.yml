@@ -574,6 +574,8 @@ fr:
                 récurrent
             event_hosts:
               too_short: Les événements doivent avoir au moins un hôte
+            main_page_id:
+              other_platform: doit être sur la même plateforme que l’événement
         better_together/joatu/connection_request:
           attributes:
             base:
@@ -1263,7 +1265,16 @@ fr:
           invalid_url_title: Ce contenu intégré possède une URL invalide
           open_in_new_tab: Ouvrir le contenu intégré dans un nouvel onglet
         events_block:
+          card_image_shape: Forme de l’image
+          card_options: Cartes d’événements
           empty: Aucun événement à afficher.
+          shapes:
+            landscape: Large
+            portrait: Haute (affiche ou couverture)
+          show_hosts: Afficher les hôtes
+          show_location: Afficher le lieu
+          show_privacy: Afficher le niveau de confidentialité
+          show_summary: Afficher la description avec ses liens
         fields:
           block:
             identifier_hint: Un identifiant facultatif permet de retrouver ce bloc
@@ -1797,6 +1808,8 @@ fr:
         location: Recherchez une adresse, un bâtiment ou un lieu existant. S'il n'est
           pas répertorié, choisissez « Créer une nouvelle adresse » ou utilisez le
           texte saisi comme nom personnalisé.
+        main_page: La page qui raconte cet événement, comme un compte rendu. La carte
+          de l’événement l’ouvre.
         name: Un titre clair et descriptif pour votre événement
         slug: Identifiant convivial pour l'URL de cet événement
         starts_at: Quand l'événement commence. Toutes les heures sont dans le fuseau
@@ -1852,6 +1865,7 @@ fr:
         duration_minutes: Durée
         ends_at: Se termine à
         location: Lieu
+        main_page: Page principale
         privacy: Confidentialité
         starts_at: Débute à
         status: Statut
@@ -1883,6 +1897,7 @@ fr:
         status_label: Statut
       location: Lieu
       login_required: Veuillez vous connecter pour gérer les confirmations de présence.
+      main_page_link: Lire la page principale
       model_invalid: 'La validation a échoué : %{errors}'
       no_attendees: Aucun participant pour l'instant
       no_description_available: Aucune description disponible.

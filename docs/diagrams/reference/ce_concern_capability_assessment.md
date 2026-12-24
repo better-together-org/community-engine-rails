@@ -45,6 +45,7 @@ This assessment is generated from the current live class set and the concern cap
 | `DeviseUser` | Deviseuser | `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventDatePrecision` | Eventdateprecision | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventHosting` | Eventhosting | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `EventMainPage` | Eventmainpage | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeries` | Eventseries | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeriesActions` | Eventseriesactions | `EventsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeriesDisposition` | Eventseriesdisposition | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:23:41Z",
+  "generated_at": "2026-12-24T11:51:12Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -14982,6 +14982,12 @@
       ],
       "inbound_references": [
         {
+          "from": "BetterTogether::Event",
+          "to": "BetterTogether::Page",
+          "label": "main_page (main_page_id)",
+          "source_subsystem": "events_calendar"
+        },
+        {
           "from": "BetterTogether::Agreement",
           "to": "BetterTogether::Page",
           "label": "page (page_id)",
@@ -18194,6 +18200,10 @@
               "uuid FK"
             ],
             [
+              "main_page_id",
+              "uuid FK"
+            ],
+            [
               "platform_id",
               "uuid FK"
             ],
@@ -18220,10 +18230,6 @@
             [
               "status",
               "string"
-            ],
-            [
-              "timezone",
-              "string"
             ]
           ],
           "validations": [
@@ -18247,6 +18253,12 @@
               "name": "creator",
               "foreign_key": "creator_id",
               "target": "BetterTogether::Person",
+              "optional": true
+            },
+            {
+              "name": "main_page",
+              "foreign_key": "main_page_id",
+              "target": "BetterTogether::Page",
               "optional": true
             }
           ],
@@ -18386,6 +18398,7 @@
             "BetterTogether::Creatable",
             "BetterTogether::EventDatePrecision",
             "BetterTogether::EventHosting",
+            "BetterTogether::EventMainPage",
             "BetterTogether::EventSeries",
             "BetterTogether::EventSeriesDisposition",
             "BetterTogether::Federatable",
@@ -18431,6 +18444,13 @@
               "target": "BetterTogether::Person",
               "optional": true,
               "target_subsystem": "identity_access"
+            },
+            {
+              "name": "main_page",
+              "foreign_key": "main_page_id",
+              "target": "BetterTogether::Page",
+              "optional": true,
+              "target_subsystem": "content_publishing"
             }
           ]
         },
@@ -19109,6 +19129,15 @@
           ]
         },
         {
+          "name": "BetterTogether::EventMainPage",
+          "label": "EventMainPage",
+          "capability": "Eventmainpage",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Event"
+          ]
+        },
+        {
           "name": "BetterTogether::EventSeries",
           "label": "EventSeries",
           "capability": "Eventseries",
@@ -19517,6 +19546,12 @@
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::Event",
+          "to": "BetterTogether::Page",
+          "label": "main_page (main_page_id)",
+          "target_subsystem": "content_publishing"
         },
         {
           "from": "BetterTogether::Event",

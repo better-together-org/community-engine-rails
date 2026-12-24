@@ -93,6 +93,7 @@ module BetterTogether
           model 'BetterTogether::Event'
           attributes :privacy, :starts_at, :ends_at, :date_precision, :duration_minutes, :timezone, :registration_url, :status
           translated :name, :description
+          reference :main_page, to: :page, optional: true
           attachment :cover_image
           # Events need a host; seeds have no creator, so the target platform's community hosts them.
           before_save do |event, platform|

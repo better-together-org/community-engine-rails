@@ -571,6 +571,8 @@ es:
               year_cannot_repeat: no puede ser solo el año en un evento que se repite
             event_hosts:
               too_short: Los eventos deben tener al menos un anfitrión
+            main_page_id:
+              other_platform: debe estar en la misma plataforma que el evento
         better_together/joatu/connection_request:
           attributes:
             base:
@@ -1259,7 +1261,16 @@ es:
           invalid_url_title: Este contenido incrustado tiene una URL no válida
           open_in_new_tab: Abrir contenido incrustado en una nueva pestaña
         events_block:
+          card_image_shape: Forma de la imagen
+          card_options: Tarjetas de eventos
           empty: No hay eventos para mostrar.
+          shapes:
+            landscape: Ancha
+            portrait: Alta (cartel o portada)
+          show_hosts: Mostrar anfitriones
+          show_location: Mostrar el lugar
+          show_privacy: Mostrar la etiqueta de privacidad
+          show_summary: Mostrar la descripción con sus enlaces
         fields:
           block:
             identifier_hint: Un identificador opcional facilita encontrar este bloque
@@ -1786,6 +1797,8 @@ es:
         location: Busca una dirección, un edificio o un lugar existente. Si no está
           en la lista, elige «Crear nueva dirección» o usa el texto que escribiste
           como nombre personalizado.
+        main_page: La página que cuenta la historia de este evento, como un informe.
+          La tarjeta del evento la abre.
         name: Un título claro y descriptivo para su evento
         slug: Identificador amigable para URL de este evento
         starts_at: Cuándo comienza el evento. Todas las horas están en la zona horaria
@@ -1840,6 +1853,7 @@ es:
         duration_minutes: Duración
         ends_at: Termina en
         location: Ubicación
+        main_page: Página principal
         privacy: Privacidad
         starts_at: Comienza en
         status: Estado
@@ -1872,6 +1886,7 @@ es:
       location: Ubicación
       login_required: Por favor, inicia sesión para gestionar las confirmaciones de
         asistencia.
+      main_page_link: Leer la página principal
       model_invalid: 'La validación falló: %{errors}'
       no_attendees: Aún no hay asistentes
       no_description_available: No hay descripción disponible.

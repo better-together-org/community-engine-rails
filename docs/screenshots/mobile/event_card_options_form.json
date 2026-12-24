@@ -1,0 +1,48 @@
+{
+  "name": "event_card_options_form",
+  "device": "mobile",
+  "url": "/en/events/07710abc-2f6a-47ba-904f-4ccecadfcba4/edit",
+  "title": "Edit Autumn gathering | Events | Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_card_options",
+  "flow": "event_card_options_form",
+  "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb",
+  "callouts": [
+    {
+      "selector": "#event-main-page-field",
+      "title": "Main page",
+      "bullets": [
+        "Choose the page this event card should open."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 549.390625,
+        "width": 485.0,
+        "height": 159.0,
+        "right": 485.0,
+        "bottom": 708.390625,
+        "center_x": 242.5,
+        "center_y": 628.890625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 549.390625,
+        "width": 485.0,
+        "height": 159.0,
+        "right": 485.0,
+        "bottom": 708.390625,
+        "center_x": 242.5,
+        "center_y": 628.890625
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 371.39,
+        "width": 270.0,
+        "height": 158,
+        "score": 549.390625
+      }
+    }
+  ]
+}
