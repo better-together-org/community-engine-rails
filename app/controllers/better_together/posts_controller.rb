@@ -97,10 +97,17 @@ module BetterTogether
 
     def list_as_topics
       listing = BetterTogether::TopicListing.new(user: current_user)
-      @posts = listing.order(@posts).page(params[:page]).per(@posts.limit_value).includes(post_index_includes)
+      ordered = listing.order(@posts, pins_first: params[:community_id].present?)
+      @posts = ordered.page(params[:page]).per(@posts.limit_value).includes(post_index_includes)
       @topic_summaries = listing.summaries(@posts.to_a)
-      # What "Start a topic" would create, so the button follows the same rule as the form.
+      prepare_start_a_topic
+    end
+
+    # The button follows the same rule as the form, so it is checked on what it would create.
+    def prepare_start_a_topic
       @new_topic = resource_class.new(community: community_context, platform: Current.platform)
+      @topic_member = current_user.person.person_community_memberships.active
+                                  .exists?(joinable_id: community_context&.id || Current.platform&.community_id)
     end
 
     # Inside one community, only the categories its posts use are offered.

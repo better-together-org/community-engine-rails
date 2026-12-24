@@ -12,20 +12,19 @@ module BetterTogether
       @platform = platform
     end
 
-    # Pinned first, then whatever was most recently written to. `posts` is already authorized and filtered.
-    def order(posts)
+    # Whatever was most recently written to, after pins when `pins_first` (a pin belongs to its community).
+    # `posts` is already authorized and filtered; drafts and scheduled posts are not topics yet.
+    def order(posts, pins_first: true)
       ids = matching_ids(posts)
       activity = latest_replies(ids).as('topic_activity')
 
-      BetterTogether::Post.where(id: ids)
-                          .joins(activity_join(activity))
-                          .order(table[:pinned_at].desc.nulls_last, last_activity(activity).desc, table[:id].asc)
+      published(ids).joins(activity_join(activity)).order(*ordering(activity, pins_first))
     end
 
     def summaries(posts)
       replies = visible_replies(posts.map(&:id)).reorder(:created_at).pluck(:commentable_id, :creator_id, :created_at)
       by_post = replies.group_by(&:first)
-      people = posters_by_id(by_post.values)
+      people = posters_by_id(posts, by_post)
 
       posts.to_h { |post| [post.id, summary(post, by_post.fetch(post.id, []), people)] }
     end
@@ -36,6 +35,15 @@ module BetterTogether
 
     def table
       BetterTogether::Post.arel_table
+    end
+
+    def published(ids)
+      BetterTogether::Post.where(id: ids).where(table[:published_at].lteq(Time.current))
+    end
+
+    def ordering(activity, pins_first)
+      latest_first = [last_activity(activity).desc, table[:id].asc]
+      pins_first ? [table[:pinned_at].desc.nulls_last, *latest_first] : latest_first
     end
 
     def matching_ids(posts)
@@ -50,16 +58,17 @@ module BetterTogether
       Summary.new(
         replies: replies.size,
         last_activity_at: replies.last&.last || post.published_at || post.created_at,
-        posters: recent_poster_ids(replies).filter_map { |id| people[id] }
+        posters: recent_poster_ids(replies, post).filter_map { |id| people[id] }
       )
     end
 
-    def recent_poster_ids(replies)
-      replies.reverse.filter_map { |reply| reply[1] }.uniq.first(POSTERS_SHOWN)
+    # The post's authors are shown separately, so they do not take a replier's place.
+    def recent_poster_ids(replies, post)
+      (replies.reverse.filter_map { |reply| reply[1] }.uniq - post.agent_authors.map(&:id)).first(POSTERS_SHOWN)
     end
 
-    def posters_by_id(groups)
-      ids = groups.flat_map { |replies| recent_poster_ids(replies) }.uniq
+    def posters_by_id(posts, replies_by_post)
+      ids = posts.flat_map { |post| recent_poster_ids(replies_by_post.fetch(post.id, []), post) }.uniq
       BetterTogether::Person.where(id: ids)
                             .includes(:string_translations, profile_image_attachment: :blob)
                             .index_by(&:id)

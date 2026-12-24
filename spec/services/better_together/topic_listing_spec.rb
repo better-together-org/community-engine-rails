@@ -76,6 +76,18 @@ RSpec.describe BetterTogether::TopicListing do
     expect(listing(member).order(posts).first).to eq(quiet)
   end
 
+  it 'keeps pins to their community listing' do
+    quiet.update!(pinned_at: Time.current)
+
+    expect(listing(member).order(posts, pins_first: false).first.title).to eq('Members only replies')
+  end
+
+  it 'leaves out drafts and scheduled posts' do
+    quiet.update!(published_at: 1.week.from_now)
+
+    expect(listing(member).order(posts)).not_to include(quiet)
+  end
+
   it 'never takes a time or a poster from a reply the viewer may not read', :aggregate_failures do
     summary = listing(outsider).summaries(posts.to_a).fetch(members_only.id)
 

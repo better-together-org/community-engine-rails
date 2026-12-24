@@ -79,13 +79,16 @@
         ], params[:privacy]), { include_blank: false }, id: 'posts-privacy', class: 'form-select' %>
       </div>
 
-      <div class="mb-3">
-        <%= f.label :order_by, t('.order_by_label'), class: 'form-label', for: 'posts-order-by' %>
-        <%= f.select :order_by, options_for_select([
-          [t('.order_newest'), ''],
-          [t('.order_oldest'), 'oldest']
-        ], params[:order_by]), { include_blank: false }, id: 'posts-order-by', class: 'form-select' %>
-      </div>
+      <%# Topics have a fixed order: pins, then latest activity. %>
+      <% unless @view_type == 'topics' %>
+        <div class="mb-3">
+          <%= f.label :order_by, t('.order_by_label'), class: 'form-label', for: 'posts-order-by' %>
+          <%= f.select :order_by, options_for_select([
+            [t('.order_newest'), ''],
+            [t('.order_oldest'), 'oldest']
+          ], params[:order_by]), { include_blank: false }, id: 'posts-order-by', class: 'form-select' %>
+        </div>
+      <% end %>
 
       <div class="mb-3">
         <%= f.label :per_page, t('.per_page_label'), class: 'form-label', for: 'posts-per-page' %>

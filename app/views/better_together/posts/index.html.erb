@@ -34,7 +34,8 @@
       <% end %>
     </div>
   </div>
-  <% if policy(@new_topic || resource_class).create? %>
+  <%# A member who has yet to accept the agreement cannot create, and needs the prompt to do so. %>
+  <% if @topic_member || policy(@new_topic || resource_class).create? %>
     <%= render 'better_together/shared/publishing_agreement_notice' %>
   <% end %>
 

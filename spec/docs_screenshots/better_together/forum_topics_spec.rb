@@ -7,11 +7,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Documentation screenshots for the topics view',
-               :docs_screenshot,
-               :js,
-               :skip_host_setup,
-               retry: 0,
-               type: :feature do
+               :docs_screenshot, :js, :no_auth, :skip_host_setup, retry: 0, type: :feature do
   include BetterTogether::CapybaraFeatureHelpers
 
   let(:platform) do

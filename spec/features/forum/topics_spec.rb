@@ -3,7 +3,8 @@
 require 'rails_helper'
 
 # Stakeholder criteria AC-F1 to AC-F5: browsing discussions as topics.
-RSpec.describe 'Forum topics', :js, :skip_host_setup, retry: 0 do
+# :no_auth stops the spec helpers signing in a default account over the one each example chooses.
+RSpec.describe 'Forum topics', :js, :no_auth, :skip_host_setup, retry: 0 do
   include BetterTogether::CapybaraFeatureHelpers
 
   let(:platform) { configure_host_platform }
@@ -124,6 +125,15 @@ RSpec.describe 'Forum topics', :js, :skip_host_setup, retry: 0 do
     Timeout.timeout(10) { sleep 0.2 until BetterTogether::Post.where(community:).count == 3 }
     visit better_together.posts_path(locale:, community_id: community.slug)
     expect(titles).to eq(['Rain barrels', 'Seed swap', 'Tool library'])
+  end
+
+  it 'offers no order choice, and prompts for the publishing agreement', :aggregate_failures do
+    BetterTogether::Agreement.find_or_create_by!(identifier: BetterTogether::PublicVisibilityGate::AGREEMENT_IDENTIFIER)
+    open_topics
+
+    expect(page).to have_no_css('#posts-order-by', visible: :all)
+    expect(page).to have_no_css('#start-topic-btn')
+    expect(page).to have_css('.agreement-modal-link')
   end
 
   it 'AC-X1 fits a phone without sideways scrolling' do

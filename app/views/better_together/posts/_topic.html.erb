@@ -18,10 +18,11 @@
         <dd class="d-flex flex-wrap gap-2 mb-0 topic-posters">
           <% if contributor_display_visible_for?(post) && post.agent_authors.any? %>
             <%= render 'better_together/shared/agent_authors', authors: post.agent_authors,
-                                                               flex_layout: 'flex-row', flex_align_items: 'center' %>
+                                                               flex_layout: 'flex-row', flex_align_items: 'center',
+                                                               id_prefix: dom_id(post, :mention) %>
           <% end %>
-          <% (topic.posters - post.agent_authors.to_a).each do |person| %>
-            <%= render 'better_together/people/mention', person: person %>
+          <% topic.posters.each do |person| %>
+            <%= render 'better_together/people/mention', person: person, id_prefix: dom_id(post, :mention) %>
           <% end %>
         </dd>
       </div>
