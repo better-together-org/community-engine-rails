@@ -79,6 +79,18 @@ RSpec.describe BetterTogether::Geography::BoundaryFetcher do
       expect(described_class.call(settlement).data['osm_id']).to eq(9)
     end
 
+    it 'rejects a settlement polygon that does not hold its point, even when the bounding box does', :aggregate_failures do
+      settlement.space.update!(latitude: 48.99, longitude: -57.99)
+      box = %w[48.9 49.0 -58.0 -57.9]
+      neighbour = hit(category: 'boundary', osm_id: 4).tap { |r| r.data['boundingbox'] = box }
+      square = { 'type' => 'Polygon',
+                 'coordinates' => [[[-58.0, 48.9], [-57.9, 48.9], [-57.9, 49.0], [-58.0, 49.0], [-58.0, 48.9]]] }
+      own = hit(category: 'boundary', geojson: square, osm_id: 5).tap { |r| r.data['boundingbox'] = box }
+      allow(Geocoder).to receive(:search).and_return([neighbour, own])
+
+      expect(described_class.call(settlement).data['osm_id']).to eq(5)
+    end
+
     it 'reports no polygon when only points come back' do
       point = hit(category: 'place', geojson: { 'type' => 'Point', 'coordinates' => [-57.9, 48.9] })
       allow(Geocoder).to receive(:search).and_return([point])
