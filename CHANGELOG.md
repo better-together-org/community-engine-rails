@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Regions and settlements can record the name and boundary they had over a date range (`Geography::PlaceVersion`, `place.version_on(date)`, `place.current_version`). A host with its own version table renames it before this migration runs and keeps its rows.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
 - `Geography::BoundaryCredit.for_space` gives the translated OpenStreetMap (ODbL) credit for an imported boundary, ready for the map's `boundary_attribution`. A forced boundary re-import that finds no polygon now keeps the recorded source of the boundary it already has.
 - Settlements can record dated municipal statuses (`Geography::SettlementStatus`) and external identifiers (`Geography::SettlementIdentifier`). Hosts extend the vocabularies with `BetterTogether.settlement_municipal_statuses`, `settlement_incorporated_statuses` and `settlement_identifier_schemes`. The migration keeps tables a host already created.
