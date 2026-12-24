@@ -151,6 +151,15 @@ RSpec.describe 'Publication management' do
     expect(flash[:warning]).to be_present
   end
 
+  it 'keeps the file private while the publication itself is not open' do
+    sign_in_editor
+    records[:publication].update!(privacy: 'private')
+
+    post issues_path, params: new_issue_params
+
+    expect(volume.issues.find_by!(number: 7).upload.privacy).to eq('private')
+  end
+
   it 'opens the file when a failed attempt is corrected and sent again' do
     sign_in_editor
     post issues_path, params: new_issue_params(number: 2)

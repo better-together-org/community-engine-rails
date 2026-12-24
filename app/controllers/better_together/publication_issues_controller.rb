@@ -106,7 +106,8 @@ module BetterTogether
     end
 
     def issue_open_to_everyone?
-      @issue.privacy == 'public' && @issue.published_at&.past?
+      # Asked as a signed-out visitor, so a private or unpublished publication counts too.
+      BetterTogether::PublicationIssuePolicy.new(nil, @issue).show?
     end
 
     def file_hidden_from_readers?
