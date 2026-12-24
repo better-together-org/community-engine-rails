@@ -20,9 +20,38 @@ module BetterTogether
       scoped(BetterTogether::Person).where(id: reachable.select(:id))
     end
 
+    # Narrows the broadcast to the requested audience. A pick the sender may not make marks the broadcast
+    # invalid: dropping it silently could leave an empty list, which means everyone.
+    def apply(requested)
+      unless well_formed?(requested)
+        broadcast.unreachable_picks = true
+        return
+      end
+
+      narrow(requested.to_h.stringify_keys.transform_values { |ids| ids.compact_blank.uniq })
+    end
+
     private
 
     attr_reader :broadcast, :user
+
+    def narrow(requested)
+      picked = {
+        'community_ids' => ids_within(communities, requested['community_ids']),
+        'person_ids' => ids_within(people, requested['person_ids'])
+      }
+      broadcast.unreachable_picks = requested.any? { |key, ids| ids.size != picked[key].size }
+      broadcast.audience = picked
+    end
+
+    def well_formed?(requested)
+      requested.respond_to?(:to_h) &&
+        requested.to_h.all? { |key, ids| BetterTogether::Broadcast::AUDIENCE_KEYS.include?(key.to_s) && ids.is_a?(Array) }
+    end
+
+    def ids_within(relation, ids)
+      relation.where(id: Array(ids)).map(&:id)
+    end
 
     def scoped(model)
       Pundit.policy_scope!(user, model)

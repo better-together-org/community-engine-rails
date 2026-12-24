@@ -1006,6 +1006,8 @@ es:
         test_sent: Se envió una copia de prueba a su correo electrónico.
       refused:
         already_sent: Esta difusión ya se envió o se canceló.
+        audience: Algunas de las personas o comunidades elegidas no pueden recibir
+          esto.
         confirm: Primero confirme que ha revisado el mensaje.
         mailing_address: Añada una dirección postal pública a la comunidad antes de
           enviar.

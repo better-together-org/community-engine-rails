@@ -22,10 +22,14 @@ module BetterTogether
 
     attribute :status, :string, default: 'draft'
 
+    # Set by BroadcastPicker when the sender asked for someone they may not pick.
+    attr_accessor :unreachable_picks
+
     validates :subject, :body, presence: true
     validates :kind, inclusion: { in: ->(broadcast) { broadcast.community ? COMMUNITY_KINDS : PLATFORM_KINDS } }
     validates :status, inclusion: { in: STATUSES }
     validate :community_belongs_to_platform
+    validate :picks_reachable
 
     before_validation :normalize_audience
 
@@ -91,6 +95,10 @@ module BetterTogether
       return unless community&.platform_id && community.platform_id != platform_id
 
       errors.add(:community, :invalid)
+    end
+
+    def picks_reachable
+      errors.add(:base, I18n.t('better_together.broadcasts.refused.audience')) if unreachable_picks
     end
 
     def normalize_audience

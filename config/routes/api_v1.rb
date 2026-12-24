@@ -49,6 +49,14 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
   # Invitations
   jsonapi_resources :invitations, only: %i[index show create update]
 
+  # Broadcasts: read through JSON:API, writes and sending through the shared services
+  jsonapi_resources :broadcasts, only: %i[index show]
+  post 'broadcasts', to: 'broadcasts#create'
+  patch 'broadcasts/:id', to: 'broadcasts#update'
+  post 'broadcasts/:id/send', to: 'broadcasts#deliver'
+  post 'broadcasts/:id/schedule', to: 'broadcasts#schedule'
+  post 'broadcasts/:id/cancel', to: 'broadcasts#cancel'
+
   # Metrics (custom summary endpoint, read-only)
   get 'metrics/summary', to: 'metrics_summary#show'
 

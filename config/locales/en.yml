@@ -1011,6 +1011,7 @@ en:
         test_sent: A test copy was sent to your email address.
       refused:
         already_sent: This broadcast has already been sent or cancelled.
+        audience: Some of the people or communities picked cannot receive this.
         confirm: Confirm that you have checked the message first.
         mailing_address: Add a public mailing address to the community before sending.
         not_scheduled: This broadcast is not scheduled.

@@ -1010,6 +1010,8 @@ fr:
         test_sent: Une copie d’essai a été envoyée à votre adresse courriel.
       refused:
         already_sent: Cette diffusion a déjà été envoyée ou annulée.
+        audience: Certaines personnes ou communautés choisies ne peuvent pas recevoir
+          ce message.
         confirm: Confirmez d’abord que vous avez vérifié le message.
         mailing_address: Ajoutez une adresse postale publique à la communauté avant
           d’envoyer.

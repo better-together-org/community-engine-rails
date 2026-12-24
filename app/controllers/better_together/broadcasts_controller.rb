@@ -88,7 +88,9 @@ module BetterTogether
     end
 
     def save_and_show(form)
-      @broadcast.assign_attributes(broadcast_params)
+      attributes = broadcast_params
+      picker.apply(attributes.slice(:community_ids, :person_ids).to_h)
+      @broadcast.assign_attributes(attributes.except(:community_ids, :person_ids))
       return show_notice(:saved) if @broadcast.save
 
       render form, status: :unprocessable_entity
@@ -96,17 +98,7 @@ module BetterTogether
 
     def broadcast_params
       texts = I18n.available_locales.flat_map { |locale| ["subject_#{locale}", "body_#{locale}"] }
-      attributes = params.require(:broadcast).permit(:kind, *texts, community_ids: [], person_ids: [])
-      audience = { 'community_ids' => attributes.delete(:community_ids), 'person_ids' => attributes.delete(:person_ids) }
-      attributes.to_h.merge(audience: pickable(audience))
-    end
-
-    # Only communities and people the sender can already see may be picked.
-    def pickable(audience)
-      {
-        'community_ids' => picker.communities.where(id: Array(audience['community_ids'])).map(&:id),
-        'person_ids' => picker.people.where(id: Array(audience['person_ids'])).map(&:id)
-      }
+      params.require(:broadcast).permit(:kind, *texts, community_ids: [], person_ids: [])
     end
 
     def picker
