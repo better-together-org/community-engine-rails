@@ -6669,10 +6669,11 @@ es:
       host_dashboard: Panel de Control del Anfitrión
     confirm_delete: Confirmar eliminación
     seed_export:
-      description: 'Descarga todo lo que posee esta plataforma como un paquete de
-        semillas: contenido, archivos, navegación, redirecciones, roles, y sus personas
-        y membresías. Las credenciales de acceso nunca se incluyen. Puedes importar
-        el paquete al aprovisionar una plataforma en otro anfitrión.'
+      description: 'Descarga como paquete semilla lo que puedes ver de esta plataforma:
+        contenido, archivos, navegación, redirecciones, roles, personas y membresías.
+        El contenido privado que no puedes ver se omite; quien opera el servidor puede
+        hacer una exportación completa. Nunca se incluyen las credenciales de acceso.
+        Puedes importar el paquete al crear una plataforma en otro servidor.'
       download: Descargar paquete
       refresh: Actualizar
       start: Preparar exportación

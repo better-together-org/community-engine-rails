@@ -6533,10 +6533,11 @@ en:
       host_dashboard: Host Dashboard
     confirm_delete: Confirm delete
     seed_export:
-      description: 'Download everything this platform owns as a seed packet: content,
-        files, navigation, redirects, roles, and its people and memberships. Sign-in
-        credentials are never included. You can import the packet when provisioning
-        a platform on another host.'
+      description: 'Download the parts of this platform that you can view as a seed
+        packet: content, files, navigation, redirects, roles, people and memberships.
+        Private content you cannot view is left out; the server operator can make
+        a full export. Sign-in credentials are never included. You can import the
+        packet when provisioning a platform on another host.'
       download: Download packet
       refresh: Refresh
       start: Prepare export

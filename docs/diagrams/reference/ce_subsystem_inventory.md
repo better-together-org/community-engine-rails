@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T05:40:51Z`.
+Generated from live Rails reflections at `2026-12-24T05:50:57Z`.
 
 ## Identity, access, and memberships
 
@@ -633,7 +633,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | AgentGrant | `better_together_agent_grants` | `community_id` (uuid FK)<br>`granted_by_id` (uuid FK)<br>`operator_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`robot_id` (uuid FK)<br>`scopes` (string) | PresenceValidator: robot, platform, operator | `BetterTogetherId`<br>`Seedable` | `robot` -> `Robot` (platform_network)<br>`platform` -> `Platform` (platform_network)<br>`operator` -> `Person` (identity_access)<br>`community` -> `Community` (platform_network)<br>`granted_by` -> `Person` (identity_access) |
 | CommentAddedNotifier | `noticed_events` | `record_id` (uuid FK)<br>`record_type` (string)<br>`type` (string)<br>`notifications_count` (integer)<br>`params` (jsonb)<br>STI variants: `CommunityInvitationNotifier`, `EventInvitationNotifier`, `EventReminderNotifier`, `EventUpdateNotifier`, `FederationVisibilityStatusNotifier`, `InvitationNotifierBase`, `MembershipCreatedNotifier`, `MembershipRemovedNotifier` +13 | PresenceValidator: record | — | — |
 | CommentAddedNotifier::Notification | `noticed_notifications` | `event_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`recipient_id` (uuid FK)<br>`recipient_type` (string)<br>`type` (string)<br>`read_at` (datetime)<br>STI variants: `CommunityInvitationNotifier::Notification`, `EventInvitationNotifier::Notification`, `EventReminderNotifier::Notification`, `EventUpdateNotifier::Notification`, `FederationVisibilityStatusNotifier::Notification`, `InvitationNotifierBase::Notification`, `MembershipCreatedNotifier::Notification`, `MembershipRemovedNotifier::Notification` +13 | — | — | `platform` -> `Platform` (platform_network) |
-| CommentConfig | `better_together_comment_configs` | `commentable_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`commentable_type` (string)<br>`permission` (string)<br>`visibility` (string) | InclusionValidator: commentable_type (in=dynamic) | `BetterTogetherId`<br>`Seedable` | — |
+| CommentConfig | `better_together_comment_configs` | `commentable_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`commentable_type` (string)<br>`permission` (string)<br>`visibility` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>InclusionValidator: commentable_type (in=dynamic) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
 | CommunityInvitationNotifier | `noticed_events` | Shares `noticed_events` columns with `CommentAddedNotifier` | Shares validation surface with `CommentAddedNotifier` | — | — |
 | CommunityInvitationNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
 | ContactDetail | `better_together_contact_details` | `contactable_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`contactable_type` (string)<br>`name` (string)<br>`role` (string)<br>`type` (string) | PresenceValidator: platform (unless=:platform_presence_optional?) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
