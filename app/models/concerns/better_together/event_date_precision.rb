@@ -9,6 +9,8 @@ module BetterTogether
     DATE_PRECISIONS = { time: 'time', day: 'day', year: 'year' }.freeze
 
     included do
+      # Declared so the model loads before the column exists (from-scratch migration runs).
+      attribute :date_precision, :string, default: 'time'
       enum :date_precision, DATE_PRECISIONS, prefix: :dated_to, validate: true
 
       validate :year_dated_events_do_not_repeat
