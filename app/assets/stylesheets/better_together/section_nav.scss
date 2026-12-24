@@ -4,6 +4,11 @@
   border-bottom: 3px solid var(--bts-section-nav-border, var(--bts-accent, var(--bs-border-color)));
   color: var(--bts-section-nav-text, var(--bs-body-color));
 
+  // Host stylesheets often space list items; the band keeps its items level with the name.
+  .nav-item {
+    margin: 0;
+  }
+
   .nav-link {
     --bs-nav-link-color: var(--bts-section-nav-text, var(--bs-body-color));
     --bs-nav-link-hover-color: var(--bts-section-nav-text, var(--bs-body-color));
