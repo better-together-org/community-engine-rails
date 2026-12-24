@@ -1,0 +1,13 @@
+---
+title: Contribution tabs
+audience:
+- organizer
+- developer
+journey_step: Each kind of contribution has its own tab, named with its count.
+callouts:
+- :id: tabs
+  :title: Contribution tabs
+  :description: Each kind of contribution has its own tab, named with its count.
+accessibility_notes: A labelled tab list with one selected tab.
+slug: profile_contribution_tabs
+device: mobile
