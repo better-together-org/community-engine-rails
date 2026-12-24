@@ -63,6 +63,10 @@ module BetterTogether
         platform_content_manager? || content_writer?
       end
 
+      def search_blocks?
+        platform_content_manager?
+      end
+
       class Scope < Scope # rubocop:todo Style/Documentation
         def resolve
           ordered = platform_scoped.includes(:pages)

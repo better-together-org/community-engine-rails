@@ -112,6 +112,25 @@ RSpec.describe 'Content Blocks Resource Search' do
         expect(values).not_to include(hidden_person.id)
       end
 
+      it 'does not search image blocks, whose pages the editor may not be able to open' do
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Content::Image', locale: I18n.default_locale
+        )
+
+        expect(response).not_to have_http_status(:ok)
+      end
+
+      it 'lists people by name before anything is typed' do
+        create(:better_together_person, name: 'Aaron First', privacy: 'public')
+
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
+        )
+
+        names = JSON.parse(response.body).pluck('text').map { |text| text.split(' - ').first }
+        expect(names.index('Aaron First')).to be < names.index('Visible Writer')
+      end
+
       it 'labels a person found by handle with their name' do
         get better_together.resource_search_content_blocks_path(
           resource_class: 'BetterTogether::Person', search: visible_person.identifier, locale: I18n.default_locale

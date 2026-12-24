@@ -174,6 +174,9 @@ export default class extends Controller {
               clearTimeout(this.searchDebounceTimer);
             }
 
+            // A search supersedes any initial list still loading.
+            this.requestSequence = (this.requestSequence || 0) + 1;
+
             this.searchDebounceTimer = setTimeout(() => {
               const url = new URL(options.ajax.url, window.location.origin);
 
@@ -452,6 +455,7 @@ export default class extends Controller {
     // Add timestamp to prevent caching
     fullUrl.searchParams.append('_', Date.now().toString());
     this.applyDependsOn(fullUrl, (this.currentOptions && this.currentOptions.ajax) || {});
+    const sequence = (this.requestSequence = (this.requestSequence || 0) + 1);
 
     return fetch(fullUrl.toString(), {
       method: 'GET',
@@ -464,6 +468,8 @@ export default class extends Controller {
     })
     .then(response => response.json())
     .then(data => {
+      if (sequence !== this.requestSequence) return data;
+
       // Clear existing options except the prompt
       const existingOptions = Array.from(this.element.options);
       const promptOption = existingOptions.find(opt => opt.value === '');
