@@ -105,11 +105,9 @@ module BetterTogether
       def resource_block_collection(block, resource_class, extra_scope: nil)
         ids = block.parsed_resource_ids
 
-        scope = if ids.any?
-                  resource_class.where(id: ids)
-                else
-                  policy_scope(resource_class)
-                end
+        # Chosen ids only narrow what the viewer may already see on this platform.
+        scope = policy_scope(resource_class)
+        scope = scope.where(id: ids) if ids.any?
 
         scope = apply_community_scope(scope, resource_class, block.scoped_community) if block.scoped_community.present?
 
