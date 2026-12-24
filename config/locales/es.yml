@@ -567,6 +567,8 @@ es:
       models:
         better_together/event:
           attributes:
+            date_precision:
+              year_cannot_repeat: no puede ser solo el año en un evento que se repite
             event_hosts:
               too_short: Los eventos deben tener al menos un anfitrión
         better_together/joatu/connection_request:
@@ -1758,12 +1760,23 @@ es:
       attendees: Asistentes
       back_to_events: Volver a eventos
       date_and_time: Fecha y Hora
+      date_precisions:
+        day: Solo la fecha
+        time: Fecha y hora
+        year: Solo el año
+      dates:
+        day: "%-d de %B de %Y"
+        day_without_year: "%-d de %B"
+        range: "%{from} al %{to}"
+        same_month: "%{first}-%{last} de %{month} de %{year}"
       delete_event: Eliminar Evento
       edit_event: Editar Evento
       form_errors_heading: 'Se produjeron los siguientes errores:'
       greater_than_or_equal_to: debe ser mayor que o igual a %{count}
       hints:
         create_permission_denied: Permiso de creación denegado
+        date_precision: Con solo la fecha o solo el año, las horas se ignoran. Use
+          solo el año para un evento pasado cuya fecha no se conoce.
         description: Proporcione detalles sobre qué pueden esperar los asistentes
           en este evento
         duration_minutes: Cuánto tiempo durará el evento. Cambia automáticamente cuando
@@ -1823,6 +1836,7 @@ es:
           other: "%{count} eventos"
         toggle_filters: Filtros
       labels:
+        date_precision: La fecha se muestra como
         duration_minutes: Duración
         ends_at: Termina en
         location: Ubicación

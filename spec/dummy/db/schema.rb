@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_23_163447) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_110201) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -727,6 +727,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_23_163447) do
     t.string "federation_visibility", limit: 50, default: "platform_default", null: false
     t.datetime "next_occurrence_at"
     t.boolean "series", default: false, null: false
+    t.string "date_precision", limit: 10, default: "time", null: false
     t.index ["creator_id"], name: "by_better_together_events_creator"
     t.index ["ends_at"], name: "bt_events_by_ends_at"
     t.index ["federation_visibility"], name: "by_better_together_events_federation_visibility"

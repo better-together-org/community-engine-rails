@@ -39,6 +39,20 @@
     <small class="form-text text-muted mt-2"><%= t('better_together.events.hints.timezone') %></small>
   </div>
 
+  <!-- How the date is shown -->
+  <div id="event-date-precision" class="col-12 mb-3 pb-3 border-bottom">
+    <%= form.label :date_precision, t('better_together.events.labels.date_precision'), class: 'form-label' %>
+    <%= form.select :date_precision,
+                    BetterTogether::Event.date_precisions.keys.map { |key| [t("better_together.events.date_precisions.#{key}"), key] },
+                    {}, id: 'event_date_precision', class: 'form-select', 'aria-describedby': 'event-date-precision-hint' %>
+    <% if event.errors[:date_precision].any? %>
+      <div class="invalid-feedback d-block">
+        <%= event.errors[:date_precision].join(", ") %>
+      </div>
+    <% end %>
+    <small id="event-date-precision-hint" class="form-text text-muted mt-2"><%= t('better_together.events.hints.date_precision') %></small>
+  </div>
+
   <!-- Start Datetime Field -->
   <div class="col-12 col-md-6 mb-3 pb-3 border-bottom">
     <%= required_label form, :starts_at, class: 'form-label' %>

@@ -1,0 +1,13 @@
+---
+title: How the date is shown
+audience:
+- organizer
+- developer
+journey_step: Choose date and time, date only, or year only.
+callouts:
+- :id: date_choice
+  :title: How the date is shown
+  :description: Choose date and time, date only, or year only.
+accessibility_notes: The choice is a labelled select with a hint.
+slug: event_date_precision_form
+device: mobile

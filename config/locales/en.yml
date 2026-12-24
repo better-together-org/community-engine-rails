@@ -572,6 +572,8 @@ en:
                 — add the origin in Platform settings or contact a developer
         better_together/event:
           attributes:
+            date_precision:
+              year_cannot_repeat: cannot be year only for a repeating event
             event_hosts:
               too_short: Events must have at least one host
         better_together/joatu/connection_request:
@@ -1753,12 +1755,23 @@ en:
       attendees: Attendees
       back_to_events: View Events
       date_and_time: Date & Time
+      date_precisions:
+        day: Date only
+        time: Date and time
+        year: Year only
+      dates:
+        day: "%B %-d, %Y"
+        day_without_year: "%B %-d"
+        range: "%{from} to %{to}"
+        same_month: "%{month} %{first}-%{last}, %{year}"
       delete_event: Delete Event
       edit_event: Edit Event
       form_errors_heading: 'The following errors occurred:'
       greater_than_or_equal_to: must be greater than or equal to %{count}
       hints:
         create_permission_denied: Create permission denied
+        date_precision: With date only or year only, clock times are ignored. Use
+          year only for a past event whose date is not known.
         description: Provide details about what attendees can expect at this event
         duration_minutes: How long the event will last. Changes automatically when
           start or end time changes.
@@ -1812,6 +1825,7 @@ en:
           other: "%{count} events"
         toggle_filters: Filters
       labels:
+        date_precision: Date shows as
         duration_minutes: Duration
         ends_at: Ends at
         location: Location

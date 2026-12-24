@@ -48,7 +48,7 @@
                     destroy_path: policy(@resource).destroy? && !@event.series? ? event_path(@resource) : nil,
                     destroy_confirm: t('globals.confirm_delete'),
                     destroy_aria_label: t('better_together.events.delete_event') do %>
-          <% if policy(@event).ics? && !@event.series? %>
+          <% if policy(@event).ics? && !@event.series? && !@event.dated_to_year? %>
             <%= link_to ics_event_path(@event), class: 'btn btn-outline-secondary btn-sm' do %>
               <i class="fas fa-calendar-plus me-2" aria-hidden="true"></i><%= t('better_together.events.add_to_calendar', default: 'Add to calendar (.ics)') %>
             <% end %>

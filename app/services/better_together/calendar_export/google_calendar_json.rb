@@ -14,7 +14,7 @@ module BetterTogether
         {
           kind: 'calendar#events',
           summary: 'Better Together Events',
-          items: events.map { |event| event_to_json(event) }
+          items: events.reject(&:dated_to_year?).map { |event| event_to_json(event) }
         }.to_json
       end
 
@@ -26,8 +26,8 @@ module BetterTogether
           id: event.id,
           summary: event.name,
           description: event_description(event),
-          start: event_datetime(event.starts_at, event.timezone),
-          end: event_datetime(event.ends_at, event.timezone),
+          start: event_datetime(event, event.starts_at),
+          end: event_datetime(event, event.ends_at, days_after: 1),
           creator: creator_json(event.creator),
           attendees: attendees_json(event),
           recurrence: recurrence_rules(event)
@@ -40,13 +40,14 @@ module BetterTogether
         event.description.to_plain_text
       end
 
-      def event_datetime(datetime, timezone)
+      # All-day events carry dates only, and Google's end date is the day after the last one.
+      def event_datetime(event, datetime, days_after: 0)
         return nil unless datetime
 
-        {
-          dateTime: datetime.iso8601,
-          timeZone: timezone || 'UTC'
-        }
+        zone = event.timezone || 'UTC'
+        return { date: (datetime.in_time_zone(zone).to_date + days_after).iso8601 } unless event.timed?
+
+        { dateTime: datetime.iso8601, timeZone: zone }
       end
 
       def creator_json(creator)

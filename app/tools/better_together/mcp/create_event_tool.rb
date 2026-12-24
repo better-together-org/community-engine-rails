@@ -70,6 +70,7 @@ module BetterTogether
           id: event.id,
           name: event.name,
           starts_at: event.starts_at&.iso8601,
+          date_precision: event.date_precision,
           ends_at: event.ends_at&.iso8601,
           privacy: event.privacy,
           url: BetterTogether::Engine.routes.url_helpers.event_path(event, locale: I18n.locale)

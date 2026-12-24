@@ -44,6 +44,7 @@ module BetterTogether
     def display_event_time(event, start_time: nil, end_time: nil) # rubocop:todo Metrics/CyclomaticComplexity, Metrics/AbcSize, Metrics/MethodLength, Metrics/PerceivedComplexity
       raw_start = start_time || event&.starts_at
       return '' unless raw_start
+      return event.dates_label(starts: raw_start, ends: end_time || event.ends_at) unless event.timed?
 
       # Convert times to event timezone for display
       event_tz = ActiveSupport::TimeZone[event.timezone] || Time.zone
@@ -99,7 +100,7 @@ module BetterTogether
     # @param show_offset [Boolean] Whether to show GMT offset
     # @return [String] HTML badge with timezone info
     def event_timezone_badge(event, show_offset: true)
-      return '' unless event&.timezone
+      return '' unless event&.timezone && event.timed?
 
       tz = ActiveSupport::TimeZone[event.timezone]
       return '' unless tz

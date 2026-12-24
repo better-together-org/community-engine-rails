@@ -567,6 +567,8 @@ uk:
       models:
         better_together/event:
           attributes:
+            date_precision:
+              year_cannot_repeat: не може бути лише роком для повторюваної події
             event_hosts:
               too_short: Події повинні мати принаймні одного господаря
         better_together/joatu/connection_request:
@@ -1753,12 +1755,23 @@ uk:
       attendees: Учасники
       back_to_events: Переглянути події
       date_and_time: Дата та Час
+      date_precisions:
+        day: Лише дата
+        time: Дата й час
+        year: Лише рік
+      dates:
+        day: "%-d %B %Y"
+        day_without_year: "%-d %B"
+        range: "%{from} – %{to}"
+        same_month: "%{first}-%{last} %{month} %{year}"
       delete_event: Видалити подію
       edit_event: Редагувати подію
       form_errors_heading: 'Виникли такі помилки:'
       greater_than_or_equal_to: повинно бути більше або дорівнювати %{count}
       hints:
         create_permission_denied: Дозвіл на створення відхилено
+        date_precision: Якщо вибрано лише дату або лише рік, час не враховується.
+          Лише рік підходить для минулої події, дата якої невідома.
         description: Надайте деталі про те, чого учасники можуть очікувати на цій
           події
         duration_minutes: Скільки часу триватиме подія. Змінюється автоматично при
@@ -1820,6 +1833,7 @@ uk:
           other: "%{count} події"
         toggle_filters: Фільтри
       labels:
+        date_precision: Як показувати дату
         duration_minutes: Тривалість
         ends_at: Закінчується о
         location: Місце

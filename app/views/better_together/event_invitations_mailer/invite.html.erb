@@ -17,7 +17,7 @@
     <% if @event.starts_at %>
       <p style="margin: 8px 0;">
         <strong><%= t('.when', default: 'When') %>:</strong> 
-        <%= l(@event.starts_at, format: :long) %>
+        <%= @event.dates_label %>
       </p>
     <% end %>
     

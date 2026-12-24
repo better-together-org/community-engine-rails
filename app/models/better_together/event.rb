@@ -9,6 +9,7 @@ module BetterTogether
     include BlockAttachments
     include Categorizable
     include Creatable
+    include EventDatePrecision
     include EventHosting
     include EventSeries
     include Federatable
@@ -235,7 +236,7 @@ module BetterTogether
 
     def self.permitted_attributes(id: false, destroy: false)
       super + %i[
-        starts_at ends_at duration_minutes registration_url timezone status end_condition_error
+        starts_at ends_at date_precision duration_minutes registration_url timezone status end_condition_error
         exception_dates_error
       ] + [
         {
@@ -346,7 +347,7 @@ module BetterTogether
 
     # Check if event requires reminder scheduling
     def requires_reminder_scheduling?
-      starts_at.present? && attendees.reload.any?
+      starts_at.present? && !dated_to_year? && attendees.reload.any?
     end
 
     # Get significant changes for notifications
@@ -532,7 +533,7 @@ module BetterTogether
 
     # Check if we should schedule reminders after commit (for creates with attendees)
     def should_schedule_reminders_after_commit?
-      starts_at.present? && attendees.reload.any?
+      starts_at.present? && !dated_to_year? && attendees.reload.any?
     end
 
     def ends_at_after_starts_at

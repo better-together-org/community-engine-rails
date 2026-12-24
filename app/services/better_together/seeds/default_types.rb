@@ -91,7 +91,7 @@ module BetterTogether
         end
         Registry.register(:event) do
           model 'BetterTogether::Event'
-          attributes :privacy, :starts_at, :ends_at, :duration_minutes, :timezone, :registration_url, :status
+          attributes :privacy, :starts_at, :ends_at, :date_precision, :duration_minutes, :timezone, :registration_url, :status
           translated :name, :description
           attachment :cover_image
           # Events need a host; seeds have no creator, so the target platform's community hosts them.

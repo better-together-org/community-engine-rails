@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:55:34Z",
+  "generated_at": "2026-12-24T11:23:41Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -2863,20 +2863,20 @@
             "PersonPlatformMembership",
             "GuestAccess",
             "RoleResourcePermission",
+            "Role",
             "ResourcePermission",
             "PersonDeletionRequest",
             "PersonDataExport",
             "PersonChecklistItem",
+            "PersonBlock",
+            "OauthApplication",
+            "OauthAccessToken",
+            "OauthAccessGrant",
+            "Identification",
             "Invitation",
             "PersonCommunityMembership",
-            "User",
-            "Role",
-            "PersonBlock",
             "Person",
-            "OauthAccessGrant",
-            "OauthAccessToken",
-            "OauthApplication",
-            "Identification",
+            "User",
             "OauthUser"
           ]
         },
@@ -2968,10 +2968,10 @@
           "capability": "Adds translated/human-friendly slugs for routes and lookup.",
           "risk": "Slug uniqueness and routing ambiguity become cross-domain concerns when federation is involved.",
           "included_by": [
-            "ResourcePermission",
-            "User",
             "Role",
+            "ResourcePermission",
             "Person",
+            "User",
             "OauthUser"
           ]
         },
@@ -2999,8 +2999,8 @@
           "capability": "Adds canonical identifiers and slug/lookup helpers used across APIs and UI.",
           "risk": "Identifier reuse across platforms or mirrors can blur provenance without explicit platform context.",
           "included_by": [
-            "ResourcePermission",
             "Role",
+            "ResourcePermission",
             "Person"
           ]
         },
@@ -3187,20 +3187,20 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "RoleResourcePermission",
+            "Role",
             "ResourcePermission",
             "PersonDeletionRequest",
             "PersonDataExport",
             "PersonChecklistItem",
+            "PersonBlock",
+            "OauthApplication",
+            "OauthAccessToken",
+            "OauthAccessGrant",
+            "Identification",
             "Invitation",
             "PersonCommunityMembership",
-            "User",
-            "Role",
-            "PersonBlock",
             "Person",
-            "OauthAccessGrant",
-            "OauthAccessToken",
-            "OauthApplication",
-            "Identification",
+            "User",
             "OauthUser"
           ]
         },
@@ -3210,8 +3210,8 @@
           "capability": "Positioned",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "ResourcePermission",
-            "Role"
+            "Role",
+            "ResourcePermission"
           ]
         },
         {
@@ -3247,8 +3247,8 @@
           "capability": "Adds protected-record safeguards for records that should resist accidental mutation/deletion.",
           "risk": "Protected status can be mistaken for an authorization model when it is only a lifecycle safeguard.",
           "included_by": [
-            "ResourcePermission",
-            "Role"
+            "Role",
+            "ResourcePermission"
           ]
         },
         {
@@ -3284,8 +3284,8 @@
           "capability": "Resourceful",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "ResourcePermission",
-            "Role"
+            "Role",
+            "ResourcePermission"
           ]
         },
         {
@@ -3302,20 +3302,20 @@
             "PersonPlatformMembership",
             "GuestAccess",
             "RoleResourcePermission",
+            "Role",
             "ResourcePermission",
             "PersonDeletionRequest",
             "PersonDataExport",
             "PersonChecklistItem",
+            "PersonBlock",
+            "OauthApplication",
+            "OauthAccessToken",
+            "OauthAccessGrant",
+            "Identification",
             "Invitation",
             "PersonCommunityMembership",
-            "User",
-            "Role",
-            "PersonBlock",
             "Person",
-            "OauthAccessGrant",
-            "OauthAccessToken",
-            "OauthApplication",
-            "Identification",
+            "User",
             "OauthUser"
           ]
         },
@@ -3359,10 +3359,10 @@
           "capability": "Translatable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "ResourcePermission",
-            "User",
             "Role",
+            "ResourcePermission",
             "Person",
+            "User",
             "OauthUser"
           ]
         },
@@ -3626,6 +3626,12 @@
           "source_subsystem": "content_publishing"
         },
         {
+          "from": "BetterTogether::Post",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
           "from": "BetterTogether::Page",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
@@ -3633,12 +3639,6 @@
         },
         {
           "from": "BetterTogether::Content::Block",
-          "to": "BetterTogether::Person",
-          "label": "creator (creator_id)",
-          "source_subsystem": "content_publishing"
-        },
-        {
-          "from": "BetterTogether::Post",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
           "source_subsystem": "content_publishing"
@@ -3687,6 +3687,12 @@
         },
         {
           "from": "BetterTogether::Content::PeopleBlock",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Content::PdfReaderBlock",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
           "source_subsystem": "content_publishing"
@@ -3896,6 +3902,12 @@
           "source_subsystem": "conversations_safety"
         },
         {
+          "from": "BetterTogether::Report",
+          "to": "BetterTogether::Person",
+          "label": "reporter (reporter_id)",
+          "source_subsystem": "conversations_safety"
+        },
+        {
           "from": "BetterTogether::Message",
           "to": "BetterTogether::Person",
           "label": "sender (sender_id)",
@@ -3911,12 +3923,6 @@
           "from": "BetterTogether::Conversation",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
-          "source_subsystem": "conversations_safety"
-        },
-        {
-          "from": "BetterTogether::Report",
-          "to": "BetterTogether::Person",
-          "label": "reporter (reporter_id)",
           "source_subsystem": "conversations_safety"
         },
         {
@@ -4124,12 +4130,6 @@
           "source_subsystem": "shared_supporting"
         },
         {
-          "from": "BetterTogether::OperatorPlatform",
-          "to": "BetterTogether::Person",
-          "label": "creator (creator_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
           "from": "BetterTogether::OauthPlatform",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
@@ -4143,6 +4143,12 @@
         },
         {
           "from": "BetterTogether::FederatedPlatform",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::OperatorPlatform",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
           "source_subsystem": "shared_supporting"
@@ -6323,13 +6329,13 @@
           "capability": "Bettertogetherid",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "StorageConfiguration",
             "Sitemap",
             "Robot",
             "PlatformDomain",
             "PlatformConnection",
             "PlatformInvitation",
             "FederationAccessToken",
+            "StorageConfiguration",
             "Platform",
             "WizardStepDefinition",
             "WizardStep",
@@ -6919,13 +6925,13 @@
           "capability": "Adds seed/import/export helper behavior for reusable content and onboarding flows.",
           "risk": "Seed portability can carry stale permissions or provenance unless metadata stays explicit.",
           "included_by": [
-            "StorageConfiguration",
             "Sitemap",
             "Robot",
             "PlatformDomain",
             "PlatformConnection",
             "PlatformInvitation",
             "FederationAccessToken",
+            "StorageConfiguration",
             "Platform",
             "WizardStepDefinition",
             "WizardStep",
@@ -7290,6 +7296,18 @@
           "source_subsystem": "content_publishing"
         },
         {
+          "from": "BetterTogether::Post",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Post",
+          "to": "BetterTogether::Community",
+          "label": "community (community_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
           "from": "BetterTogether::Page",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -7311,18 +7329,6 @@
           "from": "BetterTogether::Content::Block",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
-          "source_subsystem": "content_publishing"
-        },
-        {
-          "from": "BetterTogether::Post",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "content_publishing"
-        },
-        {
-          "from": "BetterTogether::Post",
-          "to": "BetterTogether::Community",
-          "label": "community (community_id)",
           "source_subsystem": "content_publishing"
         },
         {
@@ -7369,6 +7375,12 @@
         },
         {
           "from": "BetterTogether::Content::PeopleBlock",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Content::PdfReaderBlock",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "content_publishing"
@@ -7620,6 +7632,12 @@
           "source_subsystem": "conversations_safety"
         },
         {
+          "from": "BetterTogether::Report",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "conversations_safety"
+        },
+        {
           "from": "BetterTogether::Message",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -7633,12 +7651,6 @@
         },
         {
           "from": "BetterTogether::Conversation",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "conversations_safety"
-        },
-        {
-          "from": "BetterTogether::Report",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "conversations_safety"
@@ -8076,18 +8088,6 @@
           "source_subsystem": "shared_supporting"
         },
         {
-          "from": "BetterTogether::OperatorPlatform",
-          "to": "BetterTogether::Community",
-          "label": "community (community_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
-          "from": "BetterTogether::OperatorPlatform",
-          "to": "BetterTogether::StorageConfiguration",
-          "label": "active_storage_configuration (storage_configuration_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
           "from": "BetterTogether::OauthPlatform",
           "to": "BetterTogether::Community",
           "label": "community (community_id)",
@@ -8119,6 +8119,18 @@
         },
         {
           "from": "BetterTogether::FederatedPlatform",
+          "to": "BetterTogether::StorageConfiguration",
+          "label": "active_storage_configuration (storage_configuration_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::OperatorPlatform",
+          "to": "BetterTogether::Community",
+          "label": "community (community_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::OperatorPlatform",
           "to": "BetterTogether::StorageConfiguration",
           "label": "active_storage_configuration (storage_configuration_id)",
           "source_subsystem": "shared_supporting"
@@ -8208,6 +8220,18 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::QuotaUsage",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::QuotaGrant",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::QuotaBalance",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -8250,24 +8274,6 @@
           "source_subsystem": "shared_supporting"
         },
         {
-          "from": "BetterTogether::JwtDenylist",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
-          "from": "BetterTogether::QuotaUsage",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
-          "from": "BetterTogether::QuotaGrant",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
           "from": "BetterTogether::FeatureAccessGrant",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -8281,6 +8287,12 @@
         },
         {
           "from": "BetterTogether::ContactDetail",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::JwtDenylist",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -9049,7 +9061,8 @@
           ],
           "translated_attributes": [
             "accordion_items_json",
-            "heading"
+            "heading",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -9084,7 +9097,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::AlertBlock",
@@ -9191,7 +9204,8 @@
           ],
           "translated_attributes": [
             "body_text",
-            "heading"
+            "heading",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -9226,7 +9240,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Block",
@@ -9307,6 +9321,12 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
             {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
               "direction": "has_one",
               "name": "background_image_file_attachment",
               "as": "record",
@@ -9319,7 +9339,9 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             }
           ],
-          "translated_attributes": [],
+          "translated_attributes": [
+            "tab_label"
+          ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
@@ -9368,6 +9390,7 @@
             "Content::Markdown",
             "Content::MermaidDiagram",
             "Content::NavigationAreaBlock",
+            "Content::PdfReaderBlock",
             "Content::PeopleBlock",
             "Content::PostsBlock",
             "Content::QuoteBlock",
@@ -9394,6 +9417,7 @@
             "BetterTogether::Content::Markdown",
             "BetterTogether::Content::MermaidDiagram",
             "BetterTogether::Content::NavigationAreaBlock",
+            "BetterTogether::Content::PdfReaderBlock",
             "BetterTogether::Content::PeopleBlock",
             "BetterTogether::Content::PostsBlock",
             "BetterTogether::Content::QuoteBlock",
@@ -9402,7 +9426,7 @@
             "BetterTogether::Content::Template",
             "BetterTogether::Content::VideoBlock"
           ],
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::CallToActionBlock",
@@ -9514,7 +9538,8 @@
             "primary_button_url",
             "secondary_button_label",
             "secondary_button_url",
-            "subheading"
+            "subheading",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -9549,7 +9574,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::ChecklistBlock",
@@ -9649,6 +9674,7 @@
             }
           ],
           "translated_attributes": [
+            "tab_label",
             "view_more_url"
           ],
           "concerns": [
@@ -9685,7 +9711,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::CommunitiesBlock",
@@ -9785,6 +9811,7 @@
             }
           ],
           "translated_attributes": [
+            "tab_label",
             "view_more_url"
           ],
           "concerns": [
@@ -9821,7 +9848,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Css",
@@ -9902,6 +9929,12 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
             {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
               "direction": "has_one",
               "name": "background_image_file_attachment",
               "as": "record",
@@ -9921,7 +9954,8 @@
             }
           ],
           "translated_attributes": [
-            "content"
+            "content",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -9956,7 +9990,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::EventsBlock",
@@ -10056,6 +10090,7 @@
             }
           ],
           "translated_attributes": [
+            "tab_label",
             "view_more_url"
           ],
           "concerns": [
@@ -10092,7 +10127,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::FileDownloadBlock",
@@ -10205,7 +10240,8 @@
           ],
           "translated_attributes": [
             "description",
-            "label"
+            "label",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -10240,7 +10276,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Hero",
@@ -10379,7 +10415,8 @@
             "content",
             "cta_text",
             "cta_url",
-            "heading"
+            "heading",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::Base64ImageInput",
@@ -10415,7 +10452,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Html",
@@ -10496,6 +10533,12 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
             {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
               "direction": "has_one",
               "name": "background_image_file_attachment",
               "as": "record",
@@ -10515,7 +10558,8 @@
             }
           ],
           "translated_attributes": [
-            "content"
+            "content",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -10550,7 +10594,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::IframeBlock",
@@ -10652,6 +10696,7 @@
           "translated_attributes": [
             "caption",
             "iframe_url",
+            "tab_label",
             "title"
           ],
           "concerns": [
@@ -10687,7 +10732,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Image",
@@ -10797,7 +10842,8 @@
             "attribution",
             "attribution_url",
             "caption",
-            "link_url"
+            "link_url",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::Base64ImageInput",
@@ -10834,7 +10880,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::ImageGalleryBlock",
@@ -10934,7 +10980,8 @@
             }
           ],
           "translated_attributes": [
-            "heading"
+            "heading",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -10969,7 +11016,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Link",
@@ -11111,6 +11158,12 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
             {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
               "direction": "has_one",
               "name": "background_image_file_attachment",
               "as": "record",
@@ -11130,7 +11183,8 @@
             }
           ],
           "translated_attributes": [
-            "markdown_source"
+            "markdown_source",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -11165,7 +11219,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::MermaidDiagram",
@@ -11272,7 +11326,8 @@
           ],
           "translated_attributes": [
             "caption",
-            "diagram_source"
+            "diagram_source",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -11307,7 +11362,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::NavigationAreaBlock",
@@ -11407,6 +11462,7 @@
             }
           ],
           "translated_attributes": [
+            "tab_label",
             "view_more_url"
           ],
           "concerns": [
@@ -11443,7 +11499,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::PageBlock",
@@ -11497,6 +11553,142 @@
           ],
           "concern_notes": [],
           "cross_subsystem_targets": []
+        },
+        {
+          "name": "BetterTogether::Content::PdfReaderBlock",
+          "label": "Content::PdfReaderBlock",
+          "source_path": "app/models/better_together/content/pdf_reader_block.rb",
+          "table_name": "better_together_content_blocks",
+          "columns": [
+            [
+              "creator_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "identifier",
+              "string"
+            ],
+            [
+              "privacy",
+              "string"
+            ],
+            [
+              "type",
+              "string"
+            ],
+            [
+              "protected",
+              "boolean"
+            ],
+            [
+              "visible",
+              "boolean"
+            ],
+            [
+              "accessibility_attributes",
+              "jsonb"
+            ],
+            [
+              "content_area_settings",
+              "jsonb"
+            ],
+            [
+              "content_data",
+              "jsonb"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: privacy",
+            "InclusionValidator: privacy (in=[\"public\", \"community\", \"private\"])",
+            "InclusionValidator: protected (in=[true, false])",
+            "InclusionValidator: visible (in=[true, false])",
+            "ContentTypeValidator: background_image_file (in=[\"image/jpeg\", \"image/png\", \"image/gif\", \"image/webp\", \"image/svg+xml\"])",
+            "SizeValidator: background_image_file (less_than=20971520, message=\"is too large\")",
+            "InclusionValidator: container_class (allow_blank=true, in=[\"container\", \"container-fluid\"], message=\"must be a valid Bootstrap container class (container, container-fluid) or none.\")"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "creator",
+              "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "background_image_file_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reports_received",
+              "as": "reportable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "label",
+            "tab_label"
+          ],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::Content::BlockAttributes",
+            "BetterTogether::Creatable",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Privacy",
+            "BetterTogether::PrivacyCeilingValidatable",
+            "BetterTogether::Protected",
+            "BetterTogether::RemoveableAttachment",
+            "BetterTogether::Reportable",
+            "BetterTogether::Seedable",
+            "BetterTogether::Translatable",
+            "BetterTogether::Visible"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "creator",
+              "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            }
+          ],
+          "shared_table_reference": "Content::Block",
+          "shared_table_reference_name": "BetterTogether::Content::Block",
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::PeopleBlock",
@@ -11596,6 +11788,7 @@
             }
           ],
           "translated_attributes": [
+            "tab_label",
             "view_more_url"
           ],
           "concerns": [
@@ -11632,7 +11825,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::PlatformBlock",
@@ -11786,6 +11979,7 @@
             }
           ],
           "translated_attributes": [
+            "tab_label",
             "view_more_url"
           ],
           "concerns": [
@@ -11822,7 +12016,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::QuoteBlock",
@@ -11931,7 +12125,8 @@
             "attribution_name",
             "attribution_organization",
             "attribution_title",
-            "quote_text"
+            "quote_text",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -11966,7 +12161,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::RichText",
@@ -12047,6 +12242,12 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
             {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
               "direction": "has_one",
               "name": "background_image_file_attachment",
               "as": "record",
@@ -12096,7 +12297,8 @@
             }
           ],
           "translated_attributes": [
-            "content"
+            "content",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -12131,7 +12333,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::StatisticsBlock",
@@ -12238,7 +12440,8 @@
           ],
           "translated_attributes": [
             "heading",
-            "stats_json"
+            "stats_json",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -12273,7 +12476,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Template",
@@ -12354,6 +12557,12 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             },
             {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
               "direction": "has_one",
               "name": "background_image_file_attachment",
               "as": "record",
@@ -12366,7 +12575,9 @@
               "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
             }
           ],
-          "translated_attributes": [],
+          "translated_attributes": [
+            "tab_label"
+          ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Content::BlockAttributes",
@@ -12400,7 +12611,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::VideoBlock",
@@ -12500,7 +12711,8 @@
             }
           ],
           "translated_attributes": [
-            "caption"
+            "caption",
+            "tab_label"
           ],
           "concerns": [
             "BetterTogether::BetterTogetherId",
@@ -12536,7 +12748,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Page",
@@ -12775,6 +12987,7 @@
           ],
           "translated_attributes": [
             "content",
+            "seo_title",
             "slug",
             "title"
           ],
@@ -13442,7 +13655,8 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
-            "BetterTogether::ThirdPartyTracking"
+            "BetterTogether::ThirdPartyTracking",
+            "BetterTogether::UploadStreaming"
           ]
         }
       ],
@@ -13454,8 +13668,8 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Category",
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13464,8 +13678,8 @@
           "capability": "Adds author/authorship associations and creator-aware authorship workflow.",
           "risk": "Author visibility and blocked-author behavior must stay aligned with policy scopes.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13474,8 +13688,8 @@
           "capability": "Base64imageinput",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Page",
             "Post",
+            "Page",
             "Content::Hero",
             "Content::Image"
           ]
@@ -13494,9 +13708,9 @@
             "Category",
             "Categorization",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -13505,6 +13719,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -13557,8 +13772,8 @@
           "capability": "Adds category join models and category-aware filtering.",
           "risk": "Cross-subsystem joins can become noisy when categories span multiple content families.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13567,8 +13782,8 @@
           "capability": "Categoryidentifiers",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13596,8 +13811,8 @@
           "capability": "Communityassignable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13640,6 +13855,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -13690,9 +13906,9 @@
             "Upload",
             "Comment",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -13701,6 +13917,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -13725,8 +13942,8 @@
           "capability": "Federatable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13747,8 +13964,8 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13769,8 +13986,8 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13852,8 +14069,8 @@
           "capability": "Shareable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13863,8 +14080,8 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Category",
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -13914,9 +14131,9 @@
             "Category",
             "Categorization",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -13925,6 +14142,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -13972,9 +14190,9 @@
             "Upload",
             "Category",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -13982,6 +14200,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14009,9 +14228,9 @@
             "Upload",
             "Category",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14019,6 +14238,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14053,6 +14273,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14077,8 +14298,8 @@
           "capability": "Adds publication timing/state helpers for user-facing publishing flows.",
           "risk": "Publish state can leak intent or draft timing if query scopes ignore privacy.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -14090,9 +14311,9 @@
             "Upload",
             "Category",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14100,6 +14321,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14126,9 +14348,9 @@
           "included_by": [
             "Upload",
             "Comment",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14136,6 +14358,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14161,8 +14384,8 @@
           "risk": "Search can become a visibility bypass if model scopes and indexed payloads drift.",
           "included_by": [
             "CallForInterest",
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -14179,9 +14402,9 @@
             "Category",
             "Categorization",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -14190,6 +14413,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14214,8 +14438,8 @@
           "capability": "Shortlinkable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -14224,8 +14448,8 @@
           "capability": "Sitemaprefreshable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -14250,8 +14474,8 @@
           "capability": "Adds PublicActivity hooks and activity-feed integration.",
           "risk": "Activity streams can reveal private operations if trackable scoping is too broad.",
           "included_by": [
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -14263,9 +14487,9 @@
             "Upload",
             "Category",
             "CallForInterest",
+            "Post",
             "Page",
             "Content::Block",
-            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14273,6 +14497,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14292,14 +14517,23 @@
           ]
         },
         {
+          "name": "BetterTogether::UploadStreaming",
+          "label": "UploadStreaming",
+          "capability": "Uploadstreaming",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "UploadsController"
+          ]
+        },
+        {
           "name": "BetterTogether::Viewable",
           "label": "Viewable",
           "capability": "Adds view-tracking hooks and reader-facing display helpers.",
           "risk": "View analytics and cache helpers can become privacy-sensitive telemetry surfaces.",
           "included_by": [
             "Category",
-            "Page",
-            "Post"
+            "Post",
+            "Page"
           ]
         },
         {
@@ -14316,6 +14550,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14584,6 +14819,18 @@
         },
         {
           "from": "BetterTogether::Content::NavigationAreaBlock",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::Content::PdfReaderBlock",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::Content::PdfReaderBlock",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"
@@ -17951,6 +18198,10 @@
               "uuid FK"
             ],
             [
+              "date_precision",
+              "string"
+            ],
+            [
               "federation_visibility",
               "string"
             ],
@@ -17973,21 +18224,17 @@
             [
               "timezone",
               "string"
-            ],
-            [
-              "type",
-              "string"
             ]
           ],
           "validations": [
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "InclusionValidator: date_precision (in=[\"time\", \"day\", \"year\"])",
             "PresenceValidator: federation_visibility",
             "InclusionValidator: federation_visibility (in=[\"platform_default\", \"federate\", \"no_federate\"])",
             "ExclusionValidator: friendly_id (in=dynamic)",
             "PresenceValidator: slug",
             "UniquenessValidator: slug (if=dynamic, scope=:platform_id)",
-            "UniquenessValidator: slug (unless=dynamic)",
-            "PresenceValidator: identifier (unless=:skip_validate_identifier?)"
+            "UniquenessValidator: slug (unless=dynamic)"
           ],
           "belongs_to": [
             {
@@ -18137,6 +18384,7 @@
             "BetterTogether::BlockAttachments",
             "BetterTogether::Categorizable",
             "BetterTogether::Creatable",
+            "BetterTogether::EventDatePrecision",
             "BetterTogether::EventHosting",
             "BetterTogether::EventSeries",
             "BetterTogether::EventSeriesDisposition",
@@ -18840,6 +19088,15 @@
             "Calendar",
             "Event",
             "EventInvitation"
+          ]
+        },
+        {
+          "name": "BetterTogether::EventDatePrecision",
+          "label": "EventDatePrecision",
+          "capability": "Eventdateprecision",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Event"
           ]
         },
         {
@@ -20228,10 +20485,10 @@
             "Safety::Case",
             "Safety::Agreement",
             "Safety::Action",
+            "Report",
             "Message",
             "ConversationParticipant",
-            "Conversation",
-            "Report"
+            "Conversation"
           ]
         },
         {
@@ -20347,10 +20604,10 @@
             "Safety::Case",
             "Safety::Agreement",
             "Safety::Action",
+            "Report",
             "Message",
             "ConversationParticipant",
-            "Conversation",
-            "Report"
+            "Conversation"
           ]
         },
         {
@@ -20372,10 +20629,10 @@
             "Safety::Case",
             "Safety::Agreement",
             "Safety::Action",
+            "Report",
             "Message",
             "ConversationParticipant",
-            "Conversation",
-            "Report"
+            "Conversation"
           ]
         },
         {
@@ -36521,10 +36778,10 @@
             "EventOccurrence",
             "CommentConfig",
             "AgentGrant",
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
@@ -36536,6 +36793,8 @@
             "SocialMediaAccount",
             "ShortLink",
             "QuotaReservation",
+            "QuotaUsage",
+            "QuotaGrant",
             "QuotaBalance",
             "Quota",
             "PhoneNumber",
@@ -36543,12 +36802,10 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
-            "JwtDenylist",
-            "QuotaUsage",
-            "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
-            "ContactDetail"
+            "ContactDetail",
+            "JwtDenylist"
           ]
         },
         {
@@ -36683,10 +36940,10 @@
           "capability": "Adds creator ownership hooks and creator-aware defaults.",
           "risk": "Creator fallback behavior can accidentally widen operational visibility.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
@@ -36717,10 +36974,10 @@
           "capability": "Adds translated/human-friendly slugs for routes and lookup.",
           "risk": "Slug uniqueness and routing ambiguity become cross-domain concerns when federation is involved.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building"
@@ -36797,10 +37054,10 @@
           "capability": "Adds canonical identifiers and slug/lookup helpers used across APIs and UI.",
           "risk": "Identifier reuse across platforms or mirrors can blur provenance without explicit platform context.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building"
@@ -37037,10 +37294,10 @@
           "capability": "Adds membership join models and membership-request helpers.",
           "risk": "Join/membership review surfaces can expose private community/member data if not scoped tightly.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37162,10 +37419,10 @@
           "capability": "Viewable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37193,10 +37450,10 @@
           "capability": "Adds role/resource-permission linkage for policy checks and platform governance.",
           "risk": "Permission bundling can create god-mode reads unless capabilities are split carefully.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37223,10 +37480,10 @@
           "capability": "Platformcontentslots",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37235,10 +37492,10 @@
           "capability": "Platformcspconfiguration",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37247,10 +37504,10 @@
           "capability": "Platformcssblockmanagement",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37259,10 +37516,10 @@
           "capability": "Platformfederationstatus",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37271,10 +37528,10 @@
           "capability": "Platformhost",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37283,10 +37540,10 @@
           "capability": "Platformmembershipdisplay",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37295,10 +37552,10 @@
           "capability": "Platformregistrydefaults",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37318,6 +37575,8 @@
             "SocialMediaAccount",
             "ShortLink",
             "QuotaReservation",
+            "QuotaUsage",
+            "QuotaGrant",
             "QuotaBalance",
             "Quota",
             "PhoneNumber",
@@ -37325,12 +37584,10 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
-            "JwtDenylist",
-            "QuotaUsage",
-            "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
             "ContactDetail",
+            "JwtDenylist",
             "Activity"
           ]
         },
@@ -37340,10 +37597,10 @@
           "capability": "Platformsubtype",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37352,10 +37609,10 @@
           "capability": "Platformthemesettings",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37364,10 +37621,10 @@
           "capability": "Platformweathersetting",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37387,10 +37644,10 @@
           "capability": "Adds default/host community linkage and delegation helpers.",
           "risk": "Host-community fallbacks are powerful and need careful tenant/platform context boundaries.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building"
@@ -37413,10 +37670,10 @@
           "capability": "Adds privacy enum helpers and shared visibility semantics.",
           "risk": "Shared helpers can over-broaden access when “community” or admin semantics drift.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
@@ -37432,10 +37689,10 @@
           "capability": "Privacyceilingvalidatable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
@@ -37451,10 +37708,10 @@
           "capability": "Adds protected-record safeguards for records that should resist accidental mutation/deletion.",
           "risk": "Protected status can be mistaken for an authorization model when it is only a lifecycle safeguard.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37463,10 +37720,10 @@
           "capability": "Owner",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37475,10 +37732,10 @@
           "capability": "Removeableattachment",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37509,10 +37766,10 @@
             "EventOccurrence",
             "CommentConfig",
             "AgentGrant",
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
@@ -37524,6 +37781,8 @@
             "SocialMediaAccount",
             "ShortLink",
             "QuotaReservation",
+            "QuotaUsage",
+            "QuotaGrant",
             "QuotaBalance",
             "Quota",
             "PhoneNumber",
@@ -37531,12 +37790,10 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
-            "JwtDenylist",
-            "QuotaUsage",
-            "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
-            "ContactDetail"
+            "ContactDetail",
+            "JwtDenylist"
           ]
         },
         {
@@ -37620,10 +37877,10 @@
           "capability": "Adds consistent timezone aliases and coercion for scheduler-facing models.",
           "risk": "Hidden timezone aliasing can obscure which timestamps are canonical.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {
@@ -37632,10 +37889,10 @@
           "capability": "Translatable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform",
+            "OperatorPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
@@ -37648,10 +37905,10 @@
           "capability": "Adds view-tracking hooks and reader-facing display helpers.",
           "risk": "View analytics and cache helpers can become privacy-sensitive telemetry surfaces.",
           "included_by": [
-            "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "OperatorPlatform"
           ]
         },
         {

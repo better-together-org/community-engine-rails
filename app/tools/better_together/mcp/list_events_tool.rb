@@ -77,6 +77,7 @@ module BetterTogether
       def event_metadata(event)
         {
           starts_at: event.starts_at&.iso8601,
+          date_precision: event.date_precision,
           ends_at: event.ends_at&.iso8601,
           local_starts_at: event.local_starts_at&.iso8601,
           local_ends_at: event.local_ends_at&.iso8601,

@@ -1,0 +1,94 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  # An event can be dated to a clock time, to whole days, or only to a year. Day and year events are stored from the
+  # start of the first day or year to the end of the last one, so they stay current until that day or year is over.
+  module EventDatePrecision
+    extend ActiveSupport::Concern
+
+    DATE_PRECISIONS = { time: 'time', day: 'day', year: 'year' }.freeze
+
+    included do
+      enum :date_precision, DATE_PRECISIONS, prefix: :dated_to, validate: true
+
+      validate :year_dated_events_do_not_repeat
+
+      # Before the duration callbacks, which only fill in what is still blank.
+      before_validation :align_to_date_precision
+
+      scope :calendar_exportable, -> { where.not(date_precision: 'year') }
+    end
+
+    # True when a clock time means something for this event.
+    def timed? = !(dated_to_day? || dated_to_year?)
+
+    # The date as people read it: "October 2-4, 2026" for day events, "2009" for year events, else date and time.
+    def dates_label(starts: starts_at, ends: ends_at)
+      return if starts.blank?
+      return I18n.l(starts, format: :long) if timed?
+
+      first = local_date(starts)
+      last = [ends && local_date(ends), first].compact.max
+      return year_label(first, last) if dated_to_year?
+
+      day_label(first, last)
+    end
+
+    # What schema.org and similar formats want: a full time, a date, or a year.
+    def machine_date(value)
+      return if value.blank?
+      return value.iso8601 if timed?
+
+      dated_to_year? ? local_date(value).year.to_s : local_date(value).iso8601
+    end
+
+    private
+
+    def local_date(value)
+      value.in_time_zone(ActiveSupport::TimeZone[timezone.to_s] || Time.zone).to_date
+    end
+
+    def year_label(first, last)
+      return first.year.to_s if first.year == last.year
+
+      I18n.t('better_together.events.dates.range', from: first.year, to: last.year)
+    end
+
+    def day_label(first, last)
+      return full_date(first) if first == last
+      return same_month_label(first, last) if first.beginning_of_month == last.beginning_of_month
+
+      from = first.year == last.year ? short_date(first) : full_date(first)
+      I18n.t('better_together.events.dates.range', from:, to: full_date(last))
+    end
+
+    def same_month_label(first, last)
+      I18n.t('better_together.events.dates.same_month',
+             month: I18n.l(first, format: '%B'), first: first.day, last: last.day, year: first.year)
+    end
+
+    def short_date(date) = I18n.l(date, format: I18n.t('better_together.events.dates.day_without_year'))
+
+    def full_date(date) = I18n.l(date, format: I18n.t('better_together.events.dates.day'))
+
+    def align_to_date_precision
+      return unless starts_at && (dated_to_day? || dated_to_year?)
+
+      self.starts_at, self.ends_at = whole_period(dated_to_year? ? :year : :day)
+      self.duration_minutes = ((ends_at - starts_at) / 60.0).round
+    end
+
+    def whole_period(period)
+      zone = ActiveSupport::TimeZone[timezone.to_s] || Time.zone
+      first = starts_at.in_time_zone(zone)
+      last = [ends_at&.in_time_zone(zone), first].compact.max
+      [first.public_send("beginning_of_#{period}"), last.public_send("end_of_#{period}").change(usec: 0)]
+    end
+
+    def year_dated_events_do_not_repeat
+      return unless dated_to_year? && recurring?
+
+      errors.add(:date_precision, :year_cannot_repeat)
+    end
+  end
+end
