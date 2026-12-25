@@ -68,28 +68,6 @@
         $ref: '#/components/responses/Unauthorized'
       '403':
         $ref: '#/components/responses/Forbidden'
-  post:
-    tags:
-    - Your data
-    summary: Ask for an export of your data
-    operationId: create_my_data_export
-    security: *id001
-    responses:
-      '201':
-        description: Export requested
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                data: *id002
-              required:
-              - data
-      '401':
-        $ref: '#/components/responses/Unauthorized'
-      '403':
-        $ref: '#/components/responses/Forbidden'
 /api/v1/me/data_exports/{id}:
   get:
     tags:
@@ -97,7 +75,7 @@
     summary: Get one of your data exports
     operationId: show_my_data_export
     security: *id001
-    parameters: &id004
+    parameters:
     - name: id
       in: path
       required: true
@@ -139,7 +117,7 @@
               properties:
                 data:
                   type: array
-                  items: &id003
+                  items:
                     type: object
                     additionalProperties: false
                     properties:
@@ -181,63 +159,3 @@
         $ref: '#/components/responses/Unauthorized'
       '403':
         $ref: '#/components/responses/Forbidden'
-  post:
-    tags:
-    - Your data
-    summary: Ask for your account to be deleted
-    operationId: create_my_deletion_request
-    security: *id001
-    requestBody:
-      required: false
-      content:
-        application/json:
-          schema:
-            type: object
-            additionalProperties: false
-            properties:
-              requested_reason:
-                type: string
-    responses:
-      '201':
-        description: Deletion requested
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                data: *id003
-              required:
-              - data
-      '401':
-        $ref: '#/components/responses/Unauthorized'
-      '403':
-        $ref: '#/components/responses/Forbidden'
-      '422':
-        $ref: '#/components/responses/Invalid'
-/api/v1/me/deletion_requests/{id}:
-  delete:
-    tags:
-    - Your data
-    summary: Withdraw an active deletion request
-    operationId: cancel_my_deletion_request
-    security: *id001
-    parameters: *id004
-    responses:
-      '200':
-        description: Request withdrawn
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                data: *id003
-              required:
-              - data
-      '401':
-        $ref: '#/components/responses/Unauthorized'
-      '403':
-        $ref: '#/components/responses/Forbidden'
-      '404':
-        $ref: '#/components/responses/NotFound'

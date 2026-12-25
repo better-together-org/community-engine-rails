@@ -23,7 +23,7 @@ module BetterTogether
         name = component_name
         { "#{name}Attributes" => object(attribute_properties(schema.readable_attributes, :read)),
           "#{name}Resource" => resource_object(name),
-          "#{name}Create" => request_object(writable(schema.creatable_attributes), false),
+          "#{name}Create" => with_request_fields(request_object(writable(schema.creatable_attributes), false)),
           "#{name}Update" => request_object(writable(schema.updatable_attributes), true) }
       end
 
@@ -74,7 +74,7 @@ module BetterTogether
       def request_object(attributes, with_id)
         data = { 'type' => { 'const' => schema.type },
                  'attributes' => object(attribute_properties(attributes, :write)),
-                 'relationships' => { 'type' => 'object' } }
+                 'relationships' => request_relationships(with_id ? :update : :create) }
         data['id'] = { 'type' => 'string' } if with_id
         object({ 'data' => object(data, with_id ? %w[type id] : %w[type]) }, %w[data])
       end
@@ -84,7 +84,9 @@ module BetterTogether
       end
 
       def security(action)
-        Array(schema.settings['public']).include?(action) ? [] : [{ 'bearer_auth' => [] }, { 'oauth2' => scopes(action) }]
+        signed_in = [{ 'bearer_auth' => [] }, { 'oauth2' => scopes(action) }]
+        # A public operation still uses a credential when one is sent.
+        Array(schema.settings['public']).include?(action) ? [{}, *signed_in] : signed_in
       end
 
       def scopes(action)
@@ -104,6 +106,7 @@ module BetterTogether
         errors['401'] = 'Unauthorized' unless Array(schema.settings['public']).include?(action)
         errors['404'] = 'NotFound' unless action == 'index'
         errors['422'] = 'Invalid' if %w[create update].include?(action)
+        errors['429'] = 'TooManyRequests' if Array(schema.settings['rate_limited']).include?(action)
         errors
       end
 

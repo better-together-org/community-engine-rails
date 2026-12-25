@@ -49,6 +49,12 @@ module BetterTogether
         resource.updatable_fields({}).map(&:to_s) & attribute_names
       end
 
+      # Relationships a request may set.
+      def writable_relationships(action)
+        fields = action == :update ? resource.updatable_fields({}) : resource.creatable_fields({})
+        relationships.keys & fields.map(&:to_s)
+      end
+
       def property(attribute, direction)
         schema = declared_type(attribute) || inferred_type(attribute)
         raise Error, "#{name}: give #{attribute} a type in config/api_contract/resources/#{name}.yml" unless schema

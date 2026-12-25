@@ -140,6 +140,13 @@ components:
                   - 'null'
             relationships:
               type: object
+              properties:
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+                members:
+                  "$ref": "#/components/schemas/Relationship"
+                person_community_memberships:
+                  "$ref": "#/components/schemas/Relationship"
           required:
           - type
       required:
@@ -233,6 +240,13 @@ components:
                   - 'null'
             relationships:
               type: object
+              properties:
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+                members:
+                  "$ref": "#/components/schemas/Relationship"
+                person_community_memberships:
+                  "$ref": "#/components/schemas/Relationship"
             id:
               type: string
           required:
@@ -315,6 +329,9 @@ components:
                   type: string
             relationships:
               type: object
+              properties:
+                role:
+                  "$ref": "#/components/schemas/Relationship"
           required:
           - type
       required:
@@ -461,6 +478,14 @@ components:
               type: object
           required:
           - type
+        bot_defense:
+          type: object
+          description: Required unless the caller is a robot allowed to submit public forms.
+          properties:
+            token:
+              type: string
+            trap_values:
+              type: object
       required:
       - data
     MembershipRequestResource:
@@ -702,6 +727,13 @@ components:
                   type: string
             relationships:
               type: object
+              properties:
+                joinable:
+                  "$ref": "#/components/schemas/Relationship"
+                member:
+                  "$ref": "#/components/schemas/Relationship"
+                role:
+                  "$ref": "#/components/schemas/Relationship"
           required:
           - type
       required:
@@ -749,6 +781,13 @@ components:
                   type: string
             relationships:
               type: object
+              properties:
+                joinable:
+                  "$ref": "#/components/schemas/Relationship"
+                member:
+                  "$ref": "#/components/schemas/Relationship"
+                role:
+                  "$ref": "#/components/schemas/Relationship"
             id:
               type: string
           required:
@@ -808,6 +847,13 @@ components:
                   - 'null'
             relationships:
               type: object
+              properties:
+                communities:
+                  "$ref": "#/components/schemas/Relationship"
+                person_community_memberships:
+                  "$ref": "#/components/schemas/Relationship"
+                user:
+                  "$ref": "#/components/schemas/Relationship"
           required:
           - type
       required:
@@ -889,6 +935,13 @@ components:
                   - 'null'
             relationships:
               type: object
+              properties:
+                communities:
+                  "$ref": "#/components/schemas/Relationship"
+                person_community_memberships:
+                  "$ref": "#/components/schemas/Relationship"
+                user:
+                  "$ref": "#/components/schemas/Relationship"
             id:
               type: string
           required:
@@ -1040,6 +1093,8 @@ components:
         application/json:
           schema:
             "$ref": "#/components/schemas/Error"
+    TooManyRequests:
+      description: Too many requests; try again later
 paths:
   "/api/auth/confirmation":
     post:
@@ -1582,51 +1637,6 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
-    post:
-      tags:
-      - Invitations
-      summary: Create invitations
-      operationId: create_invitations
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      requestBody:
-        required: true
-        content:
-          application/vnd.api+json:
-            schema:
-              "$ref": "#/components/schemas/InvitationCreate"
-      responses:
-        '201':
-          description: Success
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                additionalProperties: false
-                properties:
-                  data:
-                    anyOf:
-                    - "$ref": "#/components/schemas/InvitationResource"
-                    - type: 'null'
-                  included:
-                    type: array
-                  links:
-                    type: object
-                  meta:
-                    type: object
-                required:
-                - data
-        '400':
-          "$ref": "#/components/responses/BadRequest"
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '403':
-          "$ref": "#/components/responses/Forbidden"
-        '404':
-          "$ref": "#/components/responses/NotFound"
-        '422':
-          "$ref": "#/components/responses/Invalid"
   "/api/v1/invitations/{id}":
     get:
       tags:
@@ -1737,72 +1747,6 @@ paths:
                       - id
                       - type
                       - attributes
-                required:
-                - data
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '403':
-          "$ref": "#/components/responses/Forbidden"
-    post:
-      tags:
-      - Your data
-      summary: Ask for an export of your data
-      operationId: create_my_data_export
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      responses:
-        '201':
-          description: Export requested
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties: false
-                properties:
-                  data:
-                    type: object
-                    additionalProperties: false
-                    properties:
-                      id:
-                        type: string
-                      type:
-                        const: person_data_exports
-                      attributes:
-                        type: object
-                        additionalProperties: false
-                        properties:
-                          status:
-                            type: string
-                          format:
-                            type: string
-                          requested_at:
-                            type:
-                            - string
-                            - 'null'
-                            format: date-time
-                          started_at:
-                            type:
-                            - string
-                            - 'null'
-                            format: date-time
-                          completed_at:
-                            type:
-                            - string
-                            - 'null'
-                            format: date-time
-                          error_message:
-                            type:
-                            - string
-                            - 'null'
-                          download_url:
-                            type:
-                            - string
-                            - 'null'
-                    required:
-                    - id
-                    - type
-                    - attributes
                 required:
                 - data
         '401':
@@ -1946,145 +1890,6 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
-    post:
-      tags:
-      - Your data
-      summary: Ask for your account to be deleted
-      operationId: create_my_deletion_request
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      requestBody:
-        required: false
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                requested_reason:
-                  type: string
-      responses:
-        '201':
-          description: Deletion requested
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties: false
-                properties:
-                  data:
-                    type: object
-                    additionalProperties: false
-                    properties:
-                      id:
-                        type: string
-                      type:
-                        const: person_deletion_requests
-                      attributes:
-                        type: object
-                        additionalProperties: false
-                        properties:
-                          status:
-                            type: string
-                          requested_reason:
-                            type:
-                            - string
-                            - 'null'
-                          requested_at:
-                            type:
-                            - string
-                            - 'null'
-                            format: date-time
-                          resolved_at:
-                            type:
-                            - string
-                            - 'null'
-                            format: date-time
-                          reviewer_notes:
-                            type:
-                            - string
-                            - 'null'
-                    required:
-                    - id
-                    - type
-                    - attributes
-                required:
-                - data
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '403':
-          "$ref": "#/components/responses/Forbidden"
-        '422':
-          "$ref": "#/components/responses/Invalid"
-  "/api/v1/me/deletion_requests/{id}":
-    delete:
-      tags:
-      - Your data
-      summary: Withdraw an active deletion request
-      operationId: cancel_my_deletion_request
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '200':
-          description: Request withdrawn
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties: false
-                properties:
-                  data:
-                    type: object
-                    additionalProperties: false
-                    properties:
-                      id:
-                        type: string
-                      type:
-                        const: person_deletion_requests
-                      attributes:
-                        type: object
-                        additionalProperties: false
-                        properties:
-                          status:
-                            type: string
-                          requested_reason:
-                            type:
-                            - string
-                            - 'null'
-                          requested_at:
-                            type:
-                            - string
-                            - 'null'
-                            format: date-time
-                          resolved_at:
-                            type:
-                            - string
-                            - 'null'
-                            format: date-time
-                          reviewer_notes:
-                            type:
-                            - string
-                            - 'null'
-                    required:
-                    - id
-                    - type
-                    - attributes
-                required:
-                - data
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '403':
-          "$ref": "#/components/responses/Forbidden"
-        '404':
-          "$ref": "#/components/responses/NotFound"
   "/api/v1/membership_requests":
     get:
       tags:
@@ -2166,7 +1971,10 @@ paths:
       summary: Create membership requests
       description: Open to people who are not signed in, with bot protection. First get a challenge from GET /bot-defense/challenges/membership_request_api, wait min_submit_seconds, then send bot_defense.token (and the named trap field, empty) beside data.
       operationId: create_membership_requests
-      security: []
+      security:
+      - {}
+      - bearer_auth: []
+      - oauth2: []
       requestBody:
         required: true
         content:
@@ -2202,32 +2010,9 @@ paths:
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
+        '429':
+          "$ref": "#/components/responses/TooManyRequests"
   "/api/v1/membership_requests/{id}":
-    delete:
-      tags:
-      - Membership requests
-      summary: Delete membership requests
-      operationId: destroy_membership_requests
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '204':
-          description: Deleted
-        '400':
-          "$ref": "#/components/responses/BadRequest"
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '403':
-          "$ref": "#/components/responses/Forbidden"
-        '404':
-          "$ref": "#/components/responses/NotFound"
     get:
       tags:
       - Membership requests
@@ -2585,66 +2370,7 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
-    post:
-      tags:
-      - Blocks
-      summary: Block a person
-      operationId: create_person_blocks
-      security:
-      - bearer_auth: []
-      - oauth2:
-        - write
-      requestBody:
-        required: true
-        content:
-          application/vnd.api+json:
-            schema:
-              "$ref": "#/components/schemas/PersonBlockCreate"
-      responses:
-        '201':
-          description: Person blocked
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties: false
-                required:
-                - data
-                properties:
-                  data:
-                    "$ref": "#/components/schemas/PersonBlockResource"
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '404':
-          "$ref": "#/components/responses/NotFound"
-        '422':
-          "$ref": "#/components/responses/Invalid"
   "/api/v1/person_blocks/{id}":
-    delete:
-      tags:
-      - Blocks
-      summary: Delete person blocks
-      operationId: destroy_person_blocks
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '204':
-          description: Deleted
-        '400':
-          "$ref": "#/components/responses/BadRequest"
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '403':
-          "$ref": "#/components/responses/Forbidden"
-        '404':
-          "$ref": "#/components/responses/NotFound"
     get:
       tags:
       - Blocks
@@ -2766,51 +2492,6 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
-    post:
-      tags:
-      - Memberships
-      summary: Create person community memberships
-      operationId: create_person_community_memberships
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      requestBody:
-        required: true
-        content:
-          application/vnd.api+json:
-            schema:
-              "$ref": "#/components/schemas/PersonCommunityMembershipCreate"
-      responses:
-        '201':
-          description: Success
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                additionalProperties: false
-                properties:
-                  data:
-                    anyOf:
-                    - "$ref": "#/components/schemas/PersonCommunityMembershipResource"
-                    - type: 'null'
-                  included:
-                    type: array
-                  links:
-                    type: object
-                  meta:
-                    type: object
-                required:
-                - data
-        '400':
-          "$ref": "#/components/responses/BadRequest"
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '403':
-          "$ref": "#/components/responses/Forbidden"
-        '404':
-          "$ref": "#/components/responses/NotFound"
-        '422':
-          "$ref": "#/components/responses/Invalid"
   "/api/v1/person_community_memberships/{id}":
     get:
       tags:

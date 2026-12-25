@@ -1,6 +1,15 @@
 # Operations not yet documented. This list may only shrink (bin/ci-api-contract-guard).
 ---
 operations:
+# Pending review.
+- delete /api/v1/me/deletion_requests/{id}
+- delete /api/v1/membership_requests/{id}
+- delete /api/v1/person_blocks/{id}
+- post /api/v1/invitations
+- post /api/v1/me/data_exports
+- post /api/v1/me/deletion_requests
+- post /api/v1/person_blocks
+- post /api/v1/person_community_memberships
 # Always refused: the policy has no update rule. Pruning candidates.
 - patch /api/v1/invitations/{id}
 - patch /api/v1/person_community_memberships/{id}

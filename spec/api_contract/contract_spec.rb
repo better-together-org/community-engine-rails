@@ -30,6 +30,7 @@ RSpec.describe 'API contract' do # rubocop:disable RSpec/DescribeClass
     expect(document.to_h.dig('paths', '/api/v1/roles', 'get', 'security').flat_map(&:keys))
       .to contain_exactly('bearer_auth', 'oauth2')
     expect(document.to_h.dig('paths', '/api/auth/sign-in', 'post', 'security')).to eq([])
+    expect(document.to_h.dig('paths', '/api/v1/membership_requests', 'post', 'security')).to include({})
   end
 
   it 'KEEP-3 rejects response fields the resource does not declare' do
