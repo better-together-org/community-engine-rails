@@ -104,8 +104,38 @@ and `uk`. Every new record is platform scoped, with two-platform specs.
 
 - Consent to a named third-party provider, recorded with the agreements system; withdrawal keeps the record.
 - Third parties receive posts, replies, offers and requests only. Pages and events have other editors.
+- Diagram: [what may reach a third party](../../diagrams/source/content_monitoring_third_party_consent.mmd).
 - Consent records are not carried in seed packets, so planting can never grant consent.
 - Backfill task, watch list only unless the operator asks for the provider.
+
+## Model audit
+
+| Model | Platform scope | Seed type | API | Policy |
+|---|---|---|---|---|
+| `MonitoringRule` (new) | `PlatformRecord` | `monitoring_rule`; web export for safety reviewers only | `monitoring_rules` | `MonitoringRulePolicy` |
+| `MonitoringScan` (new) | `PlatformRecord` | not carried | signed provider callback only | none; no screen or list |
+| `Report` (changed: source, digest, held) | `PlatformRecord`, the content's platform | not carried | existing | `ReportPolicy`: automated reports for safety reviewers only |
+| `AgreementParticipant` (changed: withdrawal) | `PlatformRecord` | not carried, so planting grants no consent | none | owner only |
+
+## Coverage
+
+| Id | Browser specs | Other specs |
+|---|---|---|
+| AC-S3 | `features/safety/monitoring_rules_spec.rb` | `models/better_together/content_monitoring_spec.rb`<br>`policies/better_together/report_policy_monitoring_spec.rb`<br>`requests/better_together/api/v1/monitoring_rules_api_spec.rb`<br>`services/better_together/seeds/platform_export_monitoring_spec.rb` |
+| AC-S4 | `features/safety/held_content_spec.rb` | - |
+| AC-S5 | `features/safety/held_content_spec.rb` | `policies/better_together/held_content_policy_spec.rb`<br>`requests/better_together/api/v1/held_content_api_spec.rb` |
+| AC-S6 | `features/safety/monitoring_providers_spec.rb` | `models/better_together/content_monitoring_spec.rb`<br>`policies/better_together/held_content_policy_spec.rb` |
+| AC-S7 | `features/safety/monitoring_rules_spec.rb` | `jobs/better_together/content_monitoring_scan_job_spec.rb`<br>`requests/better_together/content_monitoring_callbacks_spec.rb` |
+| AC-S8 | `features/safety/monitoring_providers_spec.rb` | `jobs/better_together/content_monitoring_scan_job_spec.rb`<br>`requests/better_together/content_monitoring_callbacks_spec.rb` |
+| AC-S9 | `features/safety/monitoring_providers_spec.rb` | `jobs/better_together/content_monitoring_scan_job_spec.rb`<br>`services/better_together/content_monitoring/consent_spec.rb` |
+| AC-S10 | `features/safety/content_checks_consent_spec.rb` | `services/better_together/content_monitoring/consent_spec.rb` |
+| AC-S11 | `features/safety/monitoring_providers_spec.rb` | `jobs/better_together/content_monitoring_scan_job_spec.rb` |
+| AC-S12 | `features/safety/content_checks_consent_spec.rb` | - |
+| AC-X1 | `features/categories/category_colors_spec.rb`<br>`features/forum/topics_spec.rb`<br>`features/narrow_screens_spec.rb`<br>`features/notices/broadcasts_spec.rb`<br>`features/notices/narrow_screens_spec.rb` | - |
+| AC-X2 | `features/notices/following_spec.rb`<br>`features/safety/held_content_spec.rb`<br>`features/safety/monitoring_rules_spec.rb` | `policies/better_together/follow_policy_spec.rb`<br>`policies/better_together/report_policy_monitoring_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb` |
+| AC-X3 | `features/notices/broadcast_safeguards_spec.rb`<br>`features/notices/broadcasts_spec.rb` | `models/better_together/follow_spec.rb`<br>`policies/better_together/broadcast_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb`<br>`services/better_together/seeds/platform_export_broadcasts_spec.rb` |
+| AC-X4 | `features/portability_and_api_parity_spec.rb` | `services/better_together/seeds/platform_export_broadcasts_spec.rb`<br>`services/better_together/seeds/platform_export_monitoring_spec.rb` |
+| AC-X5 | `features/portability_and_api_parity_spec.rb` | `requests/better_together/api/v1/broadcasts_api_spec.rb`<br>`requests/better_together/api/v1/categories_api_spec.rb`<br>`requests/better_together/api/v1/comments_api_spec.rb`<br>`requests/better_together/api/v1/follows_api_spec.rb`<br>`requests/better_together/api/v1/monitoring_rules_api_spec.rb`<br>`requests/better_together/api/v1/post_read_states_api_spec.rb` |
 
 ## Reuse
 
