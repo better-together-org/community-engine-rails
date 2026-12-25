@@ -17,8 +17,12 @@
     <% tabs.values.each_with_index do |blocks, index| %>
       <div class="tab-pane<%= ' show active' if index.zero? %>" id="<%= base %>-panel-<%= index %>"
            role="tabpanel" aria-labelledby="<%= base %>-tab-<%= index %>" tabindex="0">
-        <% blocks.each do |content_block| %>
-          <%= render 'better_together/pages/block', content_block: content_block %>
+        <% card_groups(blocks).each do |kind, group| %>
+          <% if kind == :cards %>
+            <%= render 'better_together/pages/card_grid', cards: group %>
+          <% else %>
+            <%= render 'better_together/pages/block', content_block: group %>
+          <% end %>
         <% end %>
       </div>
     <% end %>

@@ -1,0 +1,48 @@
+{
+  "name": "card_grid",
+  "device": "desktop",
+  "url": "/en/annual-reports",
+  "title": "Annual reports | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "card_block",
+  "flow": "card_grid",
+  "source_spec": "./spec/docs_screenshots/better_together/card_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".page-card-grid",
+      "title": "Card grid",
+      "bullets": [
+        "Neighbouring card blocks form a two column grid, one column on small screens."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 218.0,
+        "width": 1296.0,
+        "height": 301.59375,
+        "right": 1368.0,
+        "bottom": 519.59375,
+        "center_x": 720.0,
+        "center_y": 368.796875
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 218.0,
+        "width": 1296.0,
+        "height": 301.59375,
+        "right": 1368.0,
+        "bottom": 519.59375,
+        "center_x": 720.0,
+        "center_y": 368.796875
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 539.59,
+        "width": 380,
+        "height": 158,
+        "score": 937.40625
+      }
+    }
+  ]
+}
