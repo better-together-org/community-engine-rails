@@ -2,7 +2,9 @@
 # See communities.yml for how rows are matched.
 # An automated report has no reporter: only safety reviewers see it (spec/policies/better_together/report_policy_monitoring_spec.rb).
 # The watch list is checked inside the application. Member text leaves it only when a reviewer has chosen a
-# self-hosted provider, which gets the words and a random reference; third parties receive nothing.
+# provider, which gets the words and a random reference. A third party gets only published posts, replies,
+# offers and requests shared with others, from a member who consented to that service. A member gives and
+# withdraws consent for themselves only; no one can do it for them, and it has no API.
 # Provider choice: whoever may add a rule (MonitoringRulePolicy#create?). Providers, endpoints and whether each is
 # self-hosted are the server operator's, in code. The callback is open to the network and accepts only a fresh
 # signature from the named provider (spec/requests/better_together/content_monitoring_callbacks_spec.rb).
@@ -21,6 +23,7 @@ controllers:
   - better_together/api/v1/monitoring_rules
   - better_together/safety/flagged_contents
   - better_together/safety/monitoring_providers
+  - better_together/scanning_consents
 
 decisions: {}
 

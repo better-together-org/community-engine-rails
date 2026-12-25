@@ -17,8 +17,19 @@ BetterTogether::ContentMonitoring.register_provider(
 )
 ```
 
-A safety reviewer then chooses it under Safety cases, Monitoring rules. Only self-hosted providers receive
-anything; third-party ones receive nothing until members can consent.
+A safety reviewer then chooses it under Safety cases, Monitoring rules.
+
+A self-hosted provider receives everything members write. A third-party provider receives only published
+posts, replies, offers and requests that are shared with others, and only from members who have consented to
+that provider in their settings. It never receives direct messages, private posts, anything in a private
+community, held content, co-authored posts, offers or requests made in response to another, membership or
+connection requests, or pages and events (people other than their creator may edit them). Only text the
+writer saves themselves is sent; a scheduled post is sent when it is published.
+
+Existing content is not rescanned. To check it against the watch list, run
+`rake "better_together:content_monitoring:backfill[platform-identifier]"`. This opens cases without hiding
+anything. Add `PROVIDER=1` to send it to a self-hosted provider too; its severe verdicts hold as usual.
+Existing content never goes to a third party.
 
 Schedule `rake better_together:content_monitoring:retry_unscanned` (hourly is enough).
 

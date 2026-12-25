@@ -67,6 +67,15 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
     BetterTogether.clear_adapters!(:content_monitoring)
   end
 
+  it 'captures the content checks a member reads and controls' do
+    choose_scanner(BetterTogether::Platform.find_by!(host: true))
+    expect_both_captures('monitoring_consent', better_together.settings_path(locale: I18n.default_locale, anchor: 'preferences'),
+                         selector: '#content-checks', title: 'Your words, your say',
+                         bullets: ['Says what is checked and where it goes', 'Off until you agree, and you can withdraw'])
+  ensure
+    BetterTogether.clear_adapters!(:content_monitoring)
+  end
+
   it 'captures an automated case' do
     comment = create(:comment, platform:, content: 'cheap pills')
     safety_case = BetterTogether::Report.source_monitoring.where(reportable: comment).sole.safety_case

@@ -66,7 +66,7 @@ RSpec.describe 'Monitoring rules', :accessibility, :js, :no_auth, retry: 0 do
     expect(page).to have_css('#monitoring-rules-empty')
   end
 
-  it 'AC-S7 lets a reviewer choose a provider the operator defined, and no third party', :aggregate_failures do
+  it 'AC-S7 lets a reviewer choose a provider the operator defined, saying who runs it', :aggregate_failures do
     { 'ours' => :self_hosted, 'theirs' => :third_party }.each do |name, hosting|
       BetterTogether::ContentMonitoring.register_provider(
         BetterTogether::ContentMonitoring::WebhookProvider.new(name:, endpoint: "https://#{name}.example.test",
@@ -75,7 +75,8 @@ RSpec.describe 'Monitoring rules', :accessibility, :js, :no_auth, retry: 0 do
     end
     capybara_sign_in_user(manager.email, password)
     visit better_together.safety_monitoring_rules_path(locale:)
-    expect(page).to have_no_css('#monitoring-provider-select option', text: 'theirs')
+    third = I18n.t('better_together.monitoring_rules.provider.third_party', name: 'theirs')
+    expect(page).to have_css('#monitoring-provider-select option', text: third)
     expect_no_axe_violations
 
     select 'ours', from: I18n.t('better_together.monitoring_rules.provider.label')

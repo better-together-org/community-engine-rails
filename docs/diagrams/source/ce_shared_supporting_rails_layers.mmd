@@ -457,6 +457,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__ScanningConsentsController["ScanningConsentsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__SeedCatalogController["SeedCatalogController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -968,6 +972,7 @@ classDiagram
   BetterTogether__Safety__FlaggedContentsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__MonitoringProvidersController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__MonitoringRulesController --|> BetterTogether__ApplicationController
+  BetterTogether__ScanningConsentsController --|> BetterTogether__ApplicationController
   BetterTogether__SeedCatalogController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinksController ..> BetterTogether__ShortLink : manages

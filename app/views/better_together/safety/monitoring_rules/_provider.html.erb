@@ -1,4 +1,4 @@
-<% providers = BetterTogether::ContentMonitoring.providers.select(&:self_hosted?) %>
+<% providers = BetterTogether::ContentMonitoring.providers %>
 <% if providers.any? %>
   <div class="card shadow-sm border-0 mb-4" id="monitoring-provider">
     <div class="card-body">
@@ -10,7 +10,9 @@
           <label class="form-label" for="monitoring-provider-select"><%= t('better_together.monitoring_rules.provider.label') %></label>
           <%= select_tag :provider,
                          options_for_select([[t('better_together.monitoring_rules.provider.none'), '']] +
-                                              providers.map { |provider| [provider.label, provider.name] },
+                                              providers.map do |provider|
+                                                [provider.self_hosted? ? provider.label : t('better_together.monitoring_rules.provider.third_party', name: provider.label), provider.name]
+                                              end,
                                             (::Current.platform || ::Current.host_platform)&.content_monitoring_provider.to_s),
                          id: 'monitoring-provider-select', class: 'form-select' %>
         </div>

@@ -1,5 +1,5 @@
 flowchart TD
-  S[Member text is saved] --> P{Self-hosted provider chosen?}
+  S[Member text is saved] --> P{Provider chosen: self-hosted, or shared content with consent?}
   P -- yes --> J[Job sends the words and a random reference, signed]
   J -- service down --> UN[Marked unscanned and retried; nothing held]
   J -- verdict, at once or by signed callback --> ONCE{First verdict, and words unchanged?}

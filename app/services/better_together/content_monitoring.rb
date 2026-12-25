@@ -2,7 +2,8 @@
 
 module BetterTogether
   # Checks member-written text against the platform's watch list and a few spam signals, inside the
-  # application. A reviewer may also choose a self-hosted scanning provider. With neither, nothing is checked.
+  # application. A reviewer may also choose a scanning provider: a self-hosted one checks everything, a third
+  # party only what a consenting member has shared. With neither rules nor provider, nothing is checked.
   module ContentMonitoring
     SKIP = :better_together_content_monitoring_skip
 
@@ -25,15 +26,16 @@ module BetterTogether
     end
 
     # A failure here must never lose what the person wrote.
-    def self.check(record)
+    # Returns false when the check itself failed.
+    def self.check(record, **)
       return if ActiveSupport::IsolatedExecutionState[SKIP]
 
       # The savepoint is rolled back before the rescue, so a failed statement cannot abort the member's save.
-      record.class.transaction(requires_new: true) { Check.new(record).call }
+      record.class.transaction(requires_new: true) { Check.new(record, **).call }
     rescue StandardError => e
       Rails.logger.error("[ContentMonitoring] #{record.class.name} #{record.id}: #{e.class}: #{e.message}")
       Rails.error.report(e, handled: true)
-      nil
+      false
     end
   end
 end
