@@ -77,6 +77,8 @@ module BetterTogether
 
     accepts_nested_attributes_for :page_blocks, allow_destroy: true
 
+    validate :sidebar_nav_belongs_to_platform, if: :sidebar_nav_id_changed?
+
     translates :title, type: :string
     alias name title
 
@@ -261,6 +263,12 @@ module BetterTogether
     # to invalidate their navigation area cache. We only touch each distinct
     # navigation area once to avoid redundant writes when multiple items in
     # the same area link to this page.
+    def sidebar_nav_belongs_to_platform
+      return if sidebar_nav.nil? || [nil, platform_id].include?(sidebar_nav.platform_id)
+
+      errors.add(:sidebar_nav, :invalid)
+    end
+
     def touch_navigation_items
       return if BetterTogether.skip_navigation_touches
 
