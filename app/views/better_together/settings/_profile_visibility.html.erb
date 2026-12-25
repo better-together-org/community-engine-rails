@@ -1,0 +1,98 @@
+<% scope = 'better_together.settings.profile_visibility' %>
+<% current = person.privacy %>
+<% selected = @profile_visibility_choice.presence || current %>
+<% choices = BetterTogether::ProfileVisibility::Change::CHOICES %>
+<% ask_agreement = BetterTogether::ProfileVisibility.opening?(current, choices.last) && !BetterTogether::ProfileVisibility.agreement_accepted?(person) %>
+<div class="card border-0 shadow-sm" id="profile-visibility-settings">
+  <div class="card-body">
+    <h3 class="card-title h5">
+      <i class="fa-solid fa-shield-alt me-2" aria-hidden="true"></i>
+      <%= t('title', scope:) %>
+    </h3>
+
+    <p id="profile-visibility-current" data-visibility="<%= current %>">
+      <strong><%= t('current', scope:, level: t("levels.#{current}.name", scope:)) %></strong>
+      <%= t("levels.#{current}.description", scope:) %>
+    </p>
+    <p class="text-muted"><%= t('names_note', scope:) %></p>
+    <% unless choices.include?(current) %>
+      <p class="text-muted" id="profile-visibility-not-offered"><%= t('not_offered', scope:, level: t("levels.#{current}.name", scope:)) %></p>
+    <% end %>
+
+    <% if @profile_visibility_error %>
+      <div class="alert alert-danger" role="alert" id="profile-visibility-error">
+        <%= t("errors.#{@profile_visibility_error}", scope:) %>
+      </div>
+    <% end %>
+
+    <% if panel == :choose %>
+      <%= form_tag better_together.settings_profile_visibility_path(locale: I18n.locale),
+                   method: :patch, id: 'profile-visibility-form', data: { turbo: false } do %>
+        <fieldset class="mb-3">
+          <legend class="h6"><%= t('legend', scope:) %></legend>
+          <% BetterTogether::ProfileVisibility::Change::CHOICES.each do |level| %>
+            <div class="form-check mb-2">
+              <%= radio_button_tag :privacy, level, level == selected, class: 'form-check-input',
+                                   id: "profile-visibility-choice-#{level}", required: true,
+                                   aria: { describedby: "profile-visibility-help-#{level}" } %>
+              <label class="form-check-label fw-semibold" for="profile-visibility-choice-<%= level %>">
+                <%= t("levels.#{level}.name", scope:) %>
+              </label>
+              <div class="form-text" id="profile-visibility-help-<%= level %>">
+                <%= t("levels.#{level}.description", scope:) %>
+              </div>
+            </div>
+          <% end %>
+        </fieldset>
+
+        <div class="table-responsive" role="region" tabindex="0" aria-labelledby="profile-visibility-preview-caption">
+          <table class="table table-sm table-bordered align-top" id="profile-visibility-preview">
+            <caption class="caption-top" id="profile-visibility-preview-caption"><%= t('preview.caption', scope:) %></caption>
+            <thead>
+              <tr>
+                <th scope="col"><%= t('preview.audience', scope:) %></th>
+                <% BetterTogether::ProfileVisibility::Change::CHOICES.each do |level| %>
+                  <th scope="col"><%= t("levels.#{level}.name", scope:) %></th>
+                <% end %>
+              </tr>
+            </thead>
+            <tbody>
+              <% %w[signed_out members conversations].each do |audience| %>
+                <tr>
+                  <th scope="row"><%= t("preview.#{audience}.label", scope:) %></th>
+                  <% BetterTogether::ProfileVisibility::Change::CHOICES.each do |level| %>
+                    <td><%= t("preview.#{audience}.#{level}", scope:) %></td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="small" id="profile-visibility-contact-note"><%= t('contact_note', scope:) %></p>
+
+        <% if ask_agreement %>
+          <div class="border rounded p-3 mb-3" id="profile-visibility-agreement">
+            <p class="mb-2"><%= t('agreement.summary', scope:) %></p>
+            <div class="form-check">
+              <%= check_box_tag :accept_agreement, '1', false, class: 'form-check-input', id: 'accept_agreement' %>
+              <label class="form-check-label" for="accept_agreement"><%= t('agreement.accept', scope:) %></label>
+            </div>
+            <%= link_to t('agreement.read', scope:),
+                        better_together.agreement_path(BetterTogether::ProfileVisibility.agreement, locale: I18n.locale),
+                        target: '_blank', rel: 'noopener', class: 'small', id: 'profile-visibility-agreement-link' %>
+          </div>
+        <% end %>
+
+        <%= submit_tag t('save', scope:), class: 'btn btn-primary', id: 'profile-visibility-save' %>
+      <% end %>
+    <% end %>
+
+    <% unless current == 'private' %>
+      <%= button_to t('make_private', scope:),
+                    better_together.settings_profile_visibility_path(locale: I18n.locale, privacy: 'private'),
+                    method: :patch, id: 'profile-visibility-make-private', class: 'btn btn-outline-secondary mt-3',
+                    form: { data: { turbo: false } } %>
+    <% end %>
+  </div>
+</div>

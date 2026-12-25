@@ -4900,10 +4900,6 @@ en:
           save: Save Changes
           saved: Preference saved successfully.
           title: Preferences
-        privacy:
-          coming_soon: Privacy settings are coming soon.
-          description: Control your privacy and data sharing preferences.
-          title: Privacy Settings
         tabs:
           account: Account
           blocked_people: Blocked People
@@ -4922,6 +4918,62 @@ en:
           description: How much of your storage and other quota-governed limits you
             are currently using.
           title: Usage
+      profile_visibility:
+        agreement:
+          accept: I accept the Profile Publishing Agreement
+          read: Read the agreement (opens in a new tab)
+          summary: Opening your profile shows your name, picture, description and
+            the activity listed on your profile to the audience you choose. You can
+            return to private at any time. Copies others have already saved or shared
+            cannot be recalled.
+        change_link: Change profile visibility
+        contact_note: Contact details you have marked public are shown to the same
+          audience as your profile.
+        current: 'Current setting: %{level}.'
+        current_badge: Current
+        errors:
+          agreement_required: To open your profile, accept the Profile Publishing
+            Agreement. Nothing has changed.
+          invalid: Your choice could not be saved. Nothing has changed.
+          unknown_level: Choose one of the listed settings. Nothing has changed.
+        legend: Who can see your profile
+        levels:
+          community:
+            description: Signed-in members of this platform can open your profile
+              and find you.
+            name: Community
+          private:
+            description: Only you can open your profile. People you message see your
+              name and picture.
+            name: Private
+          public:
+            description: Anyone on the web can open your profile.
+            name: Public
+        make_private: Make my profile private
+        names_note: Your name already appears to other members on things you post.
+        not_offered: Your profile is currently %{level}, which is not offered here.
+          Choosing an option below makes it less open.
+        preview:
+          audience: Who is looking
+          caption: What each audience sees
+          conversations:
+            community: Profile page, name and picture
+            label: People you message
+            private: Your name and picture
+          members:
+            community: Profile page, directory entry, name and picture
+            label: Signed-in members
+            private: No profile page or directory entry
+          signed_out:
+            community: No profile page
+            label: Signed-out visitors
+            private: No profile page
+        save: Save visibility
+        saved:
+          community: Members of this platform can now open your profile.
+          private: Your profile is now private.
+          public: Your profile is now public.
+        title: Profile visibility
       usage:
         none: You have no recorded usage yet.
     setup_wizard_steps:

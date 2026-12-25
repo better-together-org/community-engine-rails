@@ -202,7 +202,7 @@ module BetterTogether
         <<~CONTENT
           Opening your profile shows your name, picture, description and the activity listed on your profile
           to the audience you choose. You can return to private at any time. Copies others have already saved
-          or shared cannot be recalled.
+          or shared cannot be recalled. Contact details you have marked public are shown to the same audience.
         CONTENT
       end
 

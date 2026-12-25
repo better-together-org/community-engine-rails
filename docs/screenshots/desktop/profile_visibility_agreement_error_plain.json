@@ -1,0 +1,11 @@
+{
+  "name": "profile_visibility_agreement_error_plain",
+  "device": "desktop",
+  "url": "/en/settings/profile_visibility",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_settings_spec.rb"
+}

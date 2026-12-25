@@ -1,0 +1,16 @@
+erDiagram
+  PERSON ||--o| USER : "signs in as"
+  PERSON ||--|| COMMUNITY : "personal community (lowered with the profile)"
+  PERSON ||--o{ AGREEMENT_PARTICIPANT : accepts
+  AGREEMENT ||--o{ AGREEMENT_PARTICIPANT : "acceptance evidence"
+  AGREEMENT ||--o{ AGREEMENT_TERM : contains
+  PERSON {
+    string privacy "private, community or public"
+  }
+  AGREEMENT {
+    string identifier "profile_publishing_agreement"
+  }
+  AGREEMENT_PARTICIPANT {
+    datetime accepted_at
+    string acceptance_method
+  }
