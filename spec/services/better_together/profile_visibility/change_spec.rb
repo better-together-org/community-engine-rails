@@ -58,10 +58,26 @@ RSpec.describe BetterTogether::ProfileVisibility::Change do
     expect(change('community', actor: other, accept_agreement: true).error).to eq(:not_allowed)
   end
 
-  it 'refuses when the gate is off for the platform (AC-V8, AC-V11)' do
+  it 'refuses to open a profile when the gate is off for the platform (AC-V8, AC-V11)' do
     host.update!(feature_gate_rollouts: {})
 
     expect(change('community', accept_agreement: true).error).to eq(:unavailable)
+  end
+
+  it 'still returns a profile to private when the gate has been turned off' do
+    change('community', accept_agreement: true)
+    host.update!(feature_gate_rollouts: {})
+
+    expect([change('private').success?, person.reload.privacy]).to eq([true, 'private'])
+  end
+
+  it 'builds a missing agreement in English while the member is the acting agent' do
+    BetterTogether::Agreement.where(identifier: 'profile_publishing_agreement').destroy_all
+
+    Current.set(agent: person) { I18n.with_locale(:fr) { change('community', accept_agreement: true) } }
+
+    built = BetterTogether::Agreement.find_by!(identifier: 'profile_publishing_agreement')
+    expect(I18n.with_locale(:en) { built.title }).to eq('Profile Publishing Agreement')
   end
 
   it 'does not offer public yet' do
@@ -82,6 +98,30 @@ RSpec.describe BetterTogether::ProfileVisibility::Change do
 
     it 'cannot open one with no actor and no agreement, as from a job or console' do
       expect(Current.set(agent: nil) { person.update(privacy: 'community') }).to be(false)
+    end
+
+    it 'cannot reopen one from a job after the person agreed and went private' do
+      change('community', accept_agreement: true)
+      change('private')
+
+      Current.set(agent: nil) { person.update(privacy: 'community') }
+
+      expect(person.reload.privacy).to eq('private')
+    end
+
+    it 'cannot open the profile of someone who has not confirmed their email yet' do
+      user.update_columns(confirmed_at: nil) # rubocop:disable Rails/SkipsModelValidations
+
+      expect(Current.set(agent: manager) { person.reload.update(privacy: 'community') }).to be(false)
+    end
+
+    it 'lets staff lower a public profile although neither accepted the content agreement' do
+      person.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
+      person.community.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
+
+      Current.set(agent: manager) { person.reload.update!(privacy: 'community') }
+
+      expect(person.community.reload.privacy).to eq('community')
     end
 
     it 'lets staff lower visibility (AC-V11)' do

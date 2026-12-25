@@ -434,13 +434,13 @@ module BetterTogether
       end
     end
 
-    # A claimed person opens their profile only themselves, after accepting the profile agreement.
-    # This replaces the content publishing agreement; unclaimed profiles keep that one.
+    # Once a profile has an account, confirmed or not, only its person opens it, after accepting the
+    # profile agreement. This replaces the content publishing agreement; other profiles keep that one.
     def require_publishing_agreement_for_public_visibility
-      return super if new_record? || !claimed?
+      return super if new_record? || user.blank?
       return unless opening_profile?
 
-      errors.add(:privacy, :only_self) if ::Current.agent && ::Current.agent != self
+      errors.add(:privacy, :only_self) unless ::Current.agent == self
       errors.add(:privacy, :agreement_required) unless BetterTogether::ProfileVisibility.agreement_accepted?(self)
     end
 
@@ -453,7 +453,7 @@ module BetterTogether
     def lower_personal_community_privacy
       return unless community && BetterTogether::ProfileVisibility.opening?(privacy, community.privacy)
 
-      community.update!(privacy:)
+      BetterTogether::PublicVisibilityGate.as_system { community.update!(privacy:) }
     end
 
     def after_record_created

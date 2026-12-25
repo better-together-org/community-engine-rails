@@ -43,21 +43,30 @@ module BetterTogether
 
       def refusal_reason
         return :not_allowed unless actor.present? && actor == person
-        return :unavailable unless BetterTogether::FeatureGate.enabled?(FEATURE_KEY, actor:)
         return :unknown_level unless CHOICES.include?(privacy)
+
+        opening_refusal if opening?
+      end
+
+      # The gate and consent guard opening only: returning to private always works.
+      def opening_refusal
+        return :unavailable unless BetterTogether::FeatureGate.enabled?(FEATURE_KEY, actor:)
 
         :agreement_required if consent_missing?
       end
 
+      def opening?
+        ProfileVisibility.opening?(person.privacy, privacy)
+      end
+
       def consent_missing?
-        ProfileVisibility.opening?(person.privacy, privacy) && !accept_agreement &&
-          !ProfileVisibility.agreement_accepted?(person)
+        !accept_agreement && !ProfileVisibility.agreement_accepted?(person)
       end
 
       # The acceptance and the change stand or fall together.
       def save
-        person.transaction do
-          record_acceptance if accept_agreement && ProfileVisibility.opening?(person.privacy, privacy)
+        person.transaction(requires_new: true) do
+          record_acceptance if accept_agreement && opening?
 
           ::Current.set(agent: actor) { person.update(privacy:) } || raise(ActiveRecord::Rollback)
         end || false

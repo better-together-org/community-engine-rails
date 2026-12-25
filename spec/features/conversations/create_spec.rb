@@ -53,8 +53,9 @@ RSpec.describe 'creating a new conversation', retry: 0 do
     scenario 'can create a conversation with a public person who opted into messages', :flaky, :js, :quarantine do
       target = create(:better_together_user, :confirmed)
       # Ensure target is public and opted-in to receive messages from members
-      target.person.reload.update!(privacy: 'public',
-                                   preferences: (target.person.preferences || {}).merge('receive_messages_from_members' => true)) # rubocop:disable Layout/LineLength
+      target.person.reload.update!(preferences: (target.person.preferences || {}).merge('receive_messages_from_members' => true)) # rubocop:disable Layout/LineLength
+      # Set directly: opening a claimed profile needs the person's own consent.
+      target.person.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
 
       # Ensure record is visible to application server before creating conversation
       ensure_record_visible(target)

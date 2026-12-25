@@ -14,8 +14,14 @@ module BetterTogether
 
     # Seeded with the other agreements; built on first use for hosts seeded before it existed.
     def self.agreement
-      BetterTogether::Agreement.find_by(identifier: AGREEMENT_IDENTIFIER) ||
-        BetterTogether::AgreementBuilder.build_profile_publishing_agreement
+      BetterTogether::Agreement.find_by(identifier: AGREEMENT_IDENTIFIER) || build_agreement
+    end
+
+    # A system seed in English: not the member's publication, nor in their locale.
+    def self.build_agreement
+      BetterTogether::PublicVisibilityGate.as_system do
+        I18n.with_locale(:en) { BetterTogether::AgreementBuilder.build_profile_publishing_agreement }
+      end
     end
 
     def self.agreement_accepted?(person)
