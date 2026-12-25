@@ -356,6 +356,16 @@ module BetterTogether
                              'footer .navbar-brand', '#app-footer a:not(.dropdown-item)', '#app-footer .nav-link',
                              '#app-footer .navbar-text'].join(', ').freeze
 
+    # Outline buttons keep the page's text colour, readable in either colour mode; the border carries the theme.
+    def self.outline_button_rule(token)
+      colour = "var(--bts-#{token})"
+      text = "var(--bts-#{token}-text, #fff)"
+      ".btn-outline-#{token} { --bs-btn-color: var(--bs-emphasis-color); --bs-btn-border-color: #{colour}; " \
+        "--bs-btn-hover-bg: #{colour}; --bs-btn-hover-border-color: #{colour}; --bs-btn-hover-color: #{text}; " \
+        "--bs-btn-active-bg: #{colour}; --bs-btn-active-border-color: #{colour}; --bs-btn-active-color: #{text}; }"
+    end
+    private_class_method :outline_button_rule
+
     # Each rule is emitted only when its token is set. They override the neutral Bootstrap colours and the
     # light-only colours baked into the engine and host stylesheets, so a theme reads correctly whichever colour
     # mode is active (a dark theme shown in light mode, or a light theme in dark mode).
@@ -370,7 +380,8 @@ module BetterTogether
                    '.nav-pills { --bs-nav-pills-link-active-bg: var(--bts-primary); ' \
                    '--bs-nav-pills-link-active-color: var(--bts-primary-text, #fff); } ' \
                    '.badge.text-bg-primary, .badge.bg-primary { background-color: var(--bts-primary) !important; ' \
-                   'color: var(--bts-primary-text, #fff) !important; }',
+                   'color: var(--bts-primary-text, #fff) !important; } ' \
+                   "#{outline_button_rule('primary')}",
       'accent' => ':focus-visible { outline: 2px solid var(--bts-accent); outline-offset: 2px; } ' \
                   '.alert-primary { --bs-alert-border-color: var(--bts-accent); }',
       'accent_dark' => '.btn-secondary { --bs-btn-bg: var(--bts-accent-dark); --bs-btn-border-color: var(--bts-accent-dark); ' \
@@ -384,7 +395,11 @@ module BetterTogether
                      '--bs-btn-hover-color: var(--bts-secondary-text, #fff); ' \
                      '--bs-btn-active-bg: var(--bts-secondary); --bs-btn-active-border-color: var(--bts-secondary); ' \
                      '--bs-btn-active-color: var(--bts-secondary-text, #fff); } ' \
-                     '.btn-secondary:hover { filter: brightness(0.9); }',
+                     '.btn-secondary:hover { filter: brightness(0.9); } ' \
+                     '.badge.text-bg-secondary, .badge.bg-secondary { ' \
+                     'background-color: var(--bts-secondary) !important; ' \
+                     'color: var(--bts-secondary-text, #fff) !important; } ' \
+                     "#{outline_button_rule('secondary')}",
       'page_bg' => ':root { --bs-body-bg: var(--bts-page-bg); --bs-body-bg-rgb: var(--bts-page-bg-rgb); } ' \
                    'body { background-color: var(--bts-page-bg); } ' \
                    '.dropdown-menu { --bs-dropdown-bg: var(--bts-page-bg); } ' \
