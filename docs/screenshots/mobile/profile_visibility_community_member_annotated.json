@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_community_member_annotated",
+  "device": "mobile",
+  "url": "/en/p/person-2bcf94056346992cd85e",
+  "title": "Neighbourly Member | People | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_community_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-name",
+      "title": "Community profile",
+      "bullets": [
+        "What a platform member sees when they share no community with the person."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 322.0,
+        "width": 408.0,
+        "height": 35.390625,
+        "right": 420.0,
+        "bottom": 357.390625,
+        "center_x": 216.0,
+        "center_y": 339.6953125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 322.0,
+        "width": 408.0,
+        "height": 35.390625,
+        "right": 420.0,
+        "bottom": 357.390625,
+        "center_x": 216.0,
+        "center_y": 339.6953125
+      },
+      "placement": {
+        "side": "below",
+        "x": 81.0,
+        "y": 377.39,
+        "width": 270.0,
+        "height": 210,
+        "score": 899.609375
+      }
+    }
+  ]
+}

@@ -80,7 +80,7 @@ module BetterTogether
         # Authenticated users can see:
         # 1. Their own profile
         # 2. Public profiles, within the platform ceiling
-        # 3. People in their shared communities (if those people have privacy_community or higher)
+        # 3. Community-level people, when the viewer is a member of this platform (see PlatformMembers)
         # Sharing a conversation grants identity only (see #show_identity?), never a listing.
 
         people_table = scope.arel_table
@@ -91,12 +91,8 @@ module BetterTogether
         # Add own profile
         query = query.or(people_table[:id].eq(agent.id))
 
-        # Add people in shared communities with community+ privacy
-        if shared_community_member_ids.any?
-          community_privacy_query = people_table[:privacy].in(%w[community public])
-                                                          .and(people_table[:id].in(shared_community_member_ids))
-          query = query.or(community_privacy_query)
-        end
+        members = BetterTogether::PlatformMembers.new(current_platform)
+        query = query.or(community_level(people_table, members)) if members.include?(agent)
 
         excluded_ids = blocked_person_ids
         query = query.and(people_table[:id].not_in(excluded_ids)) if excluded_ids.any?
@@ -120,32 +116,30 @@ module BetterTogether
 
       private
 
+      # Members see each other. Co-members of a shared community (including unclaimed profiles, which
+      # hold no platform membership) stay visible. Suspended and waiting people are listed to no one.
+      def community_level(people_table, members)
+        people_table[:privacy].in(%w[community public]).and(listable_ids(people_table[:id], members))
+      end
+
+      def listable_ids(person_id, members)
+        audience = person_id.in(members.people.select(:id).arel)
+        shared = person_id.in(shared_community_member_ids.arel)
+
+        audience.or(shared).and(person_id.not_in(members.barred.select(:id).arel))
+      end
+
+      def shared_community_member_ids
+        memberships = BetterTogether::PersonCommunityMembership.current
+
+        memberships.where(joinable_id: memberships.where(member_id: agent.id).select(:joinable_id)).select(:member_id)
+      end
+
       # IDs of people the agent has blocked or who have blocked the agent.
       def blocked_person_ids
         blocked_ids = agent.person_blocks.pluck(:blocked_id)
         blocker_ids = BetterTogether::PersonBlock.where(blocked_id: agent.id).pluck(:blocker_id)
         blocked_ids + blocker_ids
-      end
-
-      def shared_community_member_ids # rubocop:todo Metrics/MethodLength
-        return @shared_community_member_ids if defined?(@shared_community_member_ids)
-
-        @shared_community_member_ids = if agent.present?
-                                         # Get people who are members of communities that the current person is also a member of # rubocop:disable Layout/LineLength
-                                         agent_community_ids = agent.person_community_memberships.active.pluck(:joinable_id)
-                                         if agent_community_ids.any?
-                                           BetterTogether::PersonCommunityMembership
-                                             .active
-                                             .where(joinable_id: agent_community_ids)
-                                             .where.not(member_id: agent.id)
-                                             .pluck(:member_id)
-                                             .uniq
-                                         else
-                                           []
-                                         end
-                                       else
-                                         []
-                                       end
       end
     end
 

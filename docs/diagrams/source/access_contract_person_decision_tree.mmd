@@ -20,7 +20,7 @@ flowchart TD
   r3 -- yes --> r3o(["allow"])
   class r3o out_allow
   r3 -- no --> r4
-  r4{"shared_community: Is the profile community-level and does the actor share an active community with the person?"}
+  r4{"platform_member: Is the profile community-level or public on a non-public platform and is the actor a member of this platform PlatformMembers who also shares it with them as a member or a community co-member? Suspended, removed, unconfirmed and waiting people count on neither side."}
   r4 -- yes --> r4o(["allow"])
   class r4o out_allow
   r4 -- no --> r5

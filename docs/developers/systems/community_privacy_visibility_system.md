@@ -24,6 +24,10 @@ This PR completes the minimum coherent rollout for that contract across the shar
 | Platform / community manager | Yes | Yes | Yes |
 | Invite / host / other special cases | Existing policy-specific rules still apply | Existing policy-specific rules still apply | Existing policy-specific rules still apply |
 
+### People are the exception
+
+A `community` **profile** is visible to every member of the platform, not only to members of a shared community (`PersonPolicy` with `PlatformMembers`). A member has an extra platform role, or a current membership in one of the platform's communities or the baseline platform membership. Where joining needs approval, only the primary community (or a granted role) admits. A suspended, removed or unconfirmed person, and on an approval-gated platform a person whose join request is still waiting, is not a member: they see no community profiles and theirs is listed to no one. Co-members of a shared community stay visible to members, which keeps unclaimed profiles as they were. Blocks and the platform privacy ceiling still apply.
+
 ## Core Implementation
 
 ### Shared concern

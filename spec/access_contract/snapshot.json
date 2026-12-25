@@ -2174,13 +2174,13 @@
           "unclaimed": "allow"
         },
         "platform_manager": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
         },
         "platform_steward": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
@@ -2192,7 +2192,7 @@
           "unclaimed": "na"
         },
         "signed_in_non_member": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
@@ -2297,13 +2297,13 @@
           "unclaimed": "allow"
         },
         "platform_manager": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
         },
         "platform_steward": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
@@ -2315,7 +2315,7 @@
           "unclaimed": "na"
         },
         "signed_in_non_member": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
@@ -2353,13 +2353,13 @@
           "unclaimed": "allow"
         },
         "platform_manager": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
         },
         "platform_steward": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
@@ -2371,7 +2371,7 @@
           "unclaimed": "na"
         },
         "signed_in_non_member": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
@@ -2409,13 +2409,13 @@
           "unclaimed": "allow"
         },
         "platform_manager": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
         },
         "platform_steward": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"
@@ -2427,7 +2427,7 @@
           "unclaimed": "na"
         },
         "signed_in_non_member": {
-          "community": "deny",
+          "community": "allow",
           "private": "deny",
           "public": "allow",
           "unclaimed": "allow"

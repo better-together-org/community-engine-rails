@@ -205,6 +205,7 @@ module AccessContractProbe
       def build_fixtures
         @shared = create(:better_together_community, creator: world.new_user.person, privacy: 'private')
         world.join_personas(@shared)
+        world.join_platform_personas
         # A claimed profile has a confirmed user; its fixture is a public profile.
         @subjects = %w[public community private claimed].to_h do |state|
           privacy = state == 'claimed' ? 'public' : state
