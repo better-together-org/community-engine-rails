@@ -1,0 +1,9 @@
+---
+title: 'Hazard alerts: one plain'
+audience:
+- end_user
+journey_step: 'Hazard alerts: one plain'
+callouts: []
+accessibility_notes: Each level has a text label; colour is never the only cue.
+slug: hazard_alerts_one_plain
+device: mobile

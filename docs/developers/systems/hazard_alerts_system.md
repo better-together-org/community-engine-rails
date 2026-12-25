@@ -91,3 +91,43 @@ flowchart LR
 ```
 
 [Source](../../diagrams/source/hazard_alerts_provider_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_provider_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_provider_flow.svg)
+
+## Pages
+
+A covered settlement shows alerts above its page tabs and on its weather tab. Host stewards manage sources in the
+"Hazard alerts" section of the host dashboard's Weather tab. Partials take labels and colours from the provider's
+level scheme, so a new provider needs no view changes.
+
+### Resident flow
+
+```mermaid
+flowchart TD
+    A[Resident opens a settlement page] --> B{Covered by an enabled source?}
+    B -- no --> C[No alert section]
+    B -- yes --> D{Every source checked in the last 20 minutes and able to match?}
+    D -- no --> E[Out of date notice and official link]
+    D -- yes --> F{Any current alert?}
+    F -- no --> G[No alerts, with the time checked]
+    F -- yes --> H[Alerts, most serious first]
+    E --> I{Any stored alert?}
+    I -- yes --> H
+    H --> J[Read the full text or follow the official link]
+```
+
+[Source](../../diagrams/source/hazard_alerts_resident_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_resident_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_resident_flow.svg)
+
+### Steward flow
+
+```mermaid
+flowchart TD
+    A[Host steward opens the Weather tab] --> B[Hazard alerts section]
+    B --> C[Each source: settlements, last check, last error]
+    B --> D[Turn alerts or one source on or off]
+    D --> E[Confirm step]
+    E --> F[Switch saved and recorded in the change trail]
+    F --> G{Off?}
+    G -- yes --> H[No polling and nothing displayed]
+    G -- no --> I[Checked again within 5 minutes]
+```
+
+[Source](../../diagrams/source/hazard_alerts_steward_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_steward_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_steward_flow.svg)

@@ -503,6 +503,13 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
             get 'locations/:id/confirm', action: :confirm_location, as: 'confirm_host_dashboard_weather_location'
             patch 'locations/:id', action: :update_location, as: 'host_dashboard_weather_location'
           end
+
+          scope path: 'host/weather/alerts', controller: 'hazard_alerts_management' do
+            get 'switch/confirm', action: :confirm_feature, as: 'confirm_host_dashboard_hazard_alerts_feature'
+            patch 'switch', action: :update_feature, as: 'host_dashboard_hazard_alerts_feature'
+            get 'sources/:id/confirm', action: :confirm_source, as: 'confirm_host_dashboard_hazard_alerts_source'
+            patch 'sources/:id', action: :update_source, as: 'host_dashboard_hazard_alerts_source'
+          end
         end
 
         authenticated :user, ->(u) { u.platform_manager? } do # rubocop:todo Metrics/BlockLength

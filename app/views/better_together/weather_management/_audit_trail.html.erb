@@ -24,7 +24,9 @@
                 <td><%= render 'better_together/weather_management/time', time: entry.created_at %></td>
                 <td class="weather-audit-actor"><%= entry.owner&.name || t('host_dashboard.weather.audit.unknown_actor') %></td>
                 <td class="weather-audit-target">
-                  <%= t("host_dashboard.weather.audit.kinds.#{entry.key.to_s.split('.').second}", default: entry.key) %>:
+                  <% namespace, kind, = entry.key.to_s.split('.') %>
+                  <% kind = "hazard_#{kind}" if namespace == 'hazard_alerts' %>
+                  <%= t("host_dashboard.weather.audit.kinds.#{kind}", default: entry.key) %>:
                   <%= details['label'] %>
                 </td>
                 <td class="weather-audit-change">
