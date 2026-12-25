@@ -1375,7 +1375,10 @@ components:
           type:
           - string
           - 'null'
-        series: {}
+        series:
+          type:
+          - boolean
+          - 'null'
         series_identifier:
           type:
           - string
@@ -1460,7 +1463,10 @@ components:
                   type:
                   - string
                   - 'null'
-                series: {}
+                series:
+                  type:
+                  - boolean
+                  - 'null'
                 session_of: {}
                 settlement_identifier:
                   type:
@@ -1565,7 +1571,10 @@ components:
                   type:
                   - string
                   - 'null'
-                series: {}
+                series:
+                  type:
+                  - boolean
+                  - 'null'
                 session_of: {}
                 settlement_identifier:
                   type:
@@ -2318,14 +2327,11 @@ components:
           type: string
           format: date-time
         is_read:
-          type:
-          - boolean
-          - 'null'
+          type: boolean
         notification_type:
-          type:
-          - string
-          - 'null'
-        params: {}
+          type: string
+        params:
+          type: object
         read_at:
           type:
           - string

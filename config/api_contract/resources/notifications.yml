@@ -1,6 +1,9 @@
 # Hand-written parts of the notifications resource; the rest is read from its JSON:API resource class.
 tag: Notifications
 types:
-  is_read: boolean
-  notification_type: string
-  params: {}
+  is_read:
+    type: boolean
+  notification_type:
+    type: string
+  params:
+    type: object

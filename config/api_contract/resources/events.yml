@@ -8,7 +8,10 @@ write_only:
 - address_data
 types:
   hosts: {}
-  series: {}
+  series:
+    type:
+    - boolean
+    - 'null'
   session_of: {}
   address_data: object
   attachment_block_ids:
