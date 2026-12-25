@@ -24,6 +24,7 @@ module BetterTogether
       end
 
       def call
+        keep_credit_opt_out
         refusal = refusal_reason
         return Result.new(refusal) if refusal
         return Result.new(:invalid) unless save
@@ -36,6 +37,13 @@ module BetterTogether
       private
 
       attr_reader :person, :actor, :disclosure, :anonymous_credits, :accept_agreement, :context
+
+      # With the feature off the opt-out is not offered, so hiding your name must not depend on it.
+      def keep_credit_opt_out
+        return if BetterTogether::PersonIdentity.protection_on?
+
+        @anonymous_credits = anonymous_credits || person.anonymous_credits?
+      end
 
       def refusal_reason
         return :not_allowed unless actor.present? && actor == person

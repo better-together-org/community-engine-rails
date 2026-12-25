@@ -1,6 +1,7 @@
 <% scope = 'better_together.settings.profile_identity' %>
 <% offered = BetterTogether::PersonIdentity.protection_on? %>
-<% disclosure = person.identity_disclosure %>
+<% disclosure = @profile_identity_choice&.dig('identity_disclosure').presence || person.identity_disclosure %>
+<% hide_credits = @profile_identity_choice ? @profile_identity_choice['anonymous_credits'].present? : person.anonymous_credits? %>
 <% pseudonym = BetterTogether::PersonIdentity.new(person).pseudonym %>
 <div class="card border-0 shadow-sm mt-3" id="profile-identity-settings">
   <div class="card-body">
@@ -37,12 +38,14 @@
         <% end %>
       </fieldset>
 
+      <% if offered %>
       <div class="form-check mb-3">
-        <%= check_box_tag :anonymous_credits, '1', person.anonymous_credits?, class: 'form-check-input',
+        <%= check_box_tag :anonymous_credits, '1', hide_credits, class: 'form-check-input',
                           id: 'profile-identity-anonymous-credits', aria: { describedby: 'profile-identity-credits-help' } %>
         <label class="form-check-label" for="profile-identity-anonymous-credits"><%= t('credits.label', scope:) %></label>
         <div class="form-text" id="profile-identity-credits-help"><%= t('credits.help', scope:) %></div>
       </div>
+      <% end %>
 
       <% if offered && !BetterTogether::ProfileVisibility.agreement_accepted?(person) %>
         <div class="border rounded p-3 mb-3" id="profile-identity-agreement">

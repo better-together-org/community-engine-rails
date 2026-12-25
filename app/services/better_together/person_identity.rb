@@ -19,6 +19,8 @@ module BetterTogether
       @context = context.to_sym
     end
 
+    attr_reader :person
+
     def name_visible?
       return true unless protected?
 
@@ -62,7 +64,7 @@ module BetterTogether
 
     private
 
-    attr_reader :person, :own, :member, :context
+    attr_reader :own, :member, :context
 
     # Unclaimed profiles and copies from other platforms are governed elsewhere.
     def protected?

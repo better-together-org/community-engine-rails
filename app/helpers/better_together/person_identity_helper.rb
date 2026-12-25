@@ -14,9 +14,9 @@ module BetterTogether
       person_identity(actor, context:).name
     end
 
-    # Which answer cached fragments hold. A member whose picture others do not see gets their own copy.
+    # Which answer cached fragments hold. Anyone who sees themselves differently from others gets their own copy.
     def identity_audience
-      return 'outsiders' unless identity_member?
+      return identity_viewer ? "outsider:#{identity_viewer.id}" : 'outsiders' unless identity_member?
       return 'members' unless identity_viewer&.privacy_private?
 
       "member:#{identity_viewer.id}"

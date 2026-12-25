@@ -40,7 +40,7 @@ module BetterTogether
     def publication_credit_names(record, role)
       return unless contributor_display_visible_for?(record)
 
-      record.contribution_roles_with_contributors[role]&.map(&:name)&.to_sentence
+      record.contribution_roles_with_contributors[role]&.map { |actor| identity_name(actor, context: :credit) }&.to_sentence
     end
 
     # "Page 5", opening the reader there when the viewer may read the file.

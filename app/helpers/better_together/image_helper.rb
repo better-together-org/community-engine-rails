@@ -147,8 +147,10 @@ module BetterTogether
     # A decorative mark stays decorative; otherwise it is labelled like the byline beside it.
     def pseudonym_avatar_tag(identity, attributes)
       label = attributes[:alt] == '' ? '' : identity.name
+      # Many mail clients drop data URIs, so mail gets the hosted default figure.
+      source = mailer_view? ? default_profile_image_url(identity.person, 'jpg') : identity.avatar_data_uri
 
-      image_tag(identity.avatar_data_uri, **attributes, alt: label, title: identity.name)
+      image_tag(source, **attributes, alt: label, title: identity.name)
     end
 
     def profile_image_url(entity, size: 300, format: 'jpg')

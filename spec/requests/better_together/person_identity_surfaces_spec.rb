@@ -86,6 +86,30 @@ RSpec.describe 'How people are named to each audience', :no_auth do
     expect(Nokogiri::HTML(response.body).at_css('.comment').text).to include('Robin Example')
   end
 
+  it 'keeps the picked choice after a refused save, and hides a name with the feature off (AC-V5)' do
+    user = platform_member('identity-keeper@example.test')
+    login(user.email, 'SecureTest123!@#')
+
+    patch better_together.settings_profile_identity_path(locale:), params: { identity_disclosure: 'named' }
+    expect(Nokogiri::HTML(response.body).at_css('#profile-identity-choice-named')['checked']).to be_present
+
+    user.person.update_columns(identity_disclosure: 'named', anonymous_credits: true) # rubocop:disable Rails/SkipsModelValidations
+    platform.update!(feature_gate_rollouts: {})
+    patch better_together.settings_profile_identity_path(locale:), params: { identity_disclosure: 'anonymous' }
+
+    expect(user.person.reload).to have_attributes(identity_disclosure: 'anonymous', anonymous_credits: true)
+  end
+
+  it 'gives a signed-in non-member a cache key of their own (AC-V19)' do
+    outsider = create(:better_together_person)
+    helper = Class.new(ActionView::Base) { include BetterTogether::PersonIdentityHelper }
+    view = helper.empty
+    view.define_singleton_method(:safe_current_person) { outsider }
+    Current.platform = platform
+
+    expect(view.identity_audience).to eq("outsider:#{outsider.id}")
+  end
+
   it 'refuses identity changes while public profiles are off (AC-V8)' do
     user = create(:better_together_user, :confirmed, password: 'SecureTest123!@#')
     platform.update!(feature_gate_rollouts: {})

@@ -34,6 +34,7 @@ module BetterTogether
       else
         @person.reload
         @profile_identity_error = result.error
+        @profile_identity_choice = params.permit(:identity_disclosure, :anonymous_credits).to_h
         load_developer_tab_data
         render 'better_together/settings/index', status: :unprocessable_entity
       end

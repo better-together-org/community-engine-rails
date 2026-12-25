@@ -31,6 +31,9 @@ module BetterTogether
     end
 
     def warm_notification_fragments(notification)
+      # This renderer has no viewer, so its fragments are not the ones the recipient reads.
+      return if BetterTogether::PersonIdentity.protection_on?
+
       # Generate cache keys without actually rendering to check existence
       fragment_key = notification_fragment_cache_key(notification)
       type_key = notification_type_fragment_cache_key(notification)
