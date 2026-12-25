@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_000148) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1625,6 +1625,22 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.index ["uid"], name: "index_bt_oauth_apps_on_uid", unique: true
   end
 
+  create_table "better_together_oidc_signing_keys", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "kid", null: false
+    t.string "algorithm", default: "RS256", null: false
+    t.text "private_key"
+    t.string "status", default: "active", null: false
+    t.datetime "activated_at"
+    t.datetime "superseded_at"
+    t.uuid "platform_id", null: false
+    t.index ["kid"], name: "idx_bt_oidc_signing_keys_kid", unique: true
+    t.index ["platform_id"], name: "idx_bt_oidc_signing_keys_one_active", unique: true, where: "((status)::text = 'active'::text)"
+    t.index ["platform_id"], name: "idx_bt_oidc_signing_keys_platform"
+  end
+
   create_table "better_together_pages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -3191,6 +3207,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_oauth_applications", "better_together_people", column: "owner_id"
   add_foreign_key "better_together_oauth_applications", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_oauth_applications", "better_together_robots", column: "robot_id", on_delete: :cascade
+  add_foreign_key "better_together_oidc_signing_keys", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_pages", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_pages", "better_together_navigation_areas", column: "sidebar_nav_id"
   add_foreign_key "better_together_pages", "better_together_people", column: "creator_id"
