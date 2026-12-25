@@ -20,11 +20,12 @@ module BetterTogether
         notify_staff(BetterTogether::SupportReplyNotifier)
       end
 
-      # Holders of manage_platform_support on the recipient platform; the assignee alone once there is one.
+      # Holders of manage_platform_support on the recipient platform; the assignee alone while
+      # they are still one of them.
       def staff
-        return [request.assignee] if request.assignee
+        holders = members(permission: 'manage_platform_support')
+        return [request.assignee] if holders.include?(request.assignee)
 
-        holders = members.select { |person| person.permitted_to?('manage_platform_support', platform) }
         holders.presence || members(roles: FALLBACK_ROLES)
       end
 
@@ -36,11 +37,16 @@ module BetterTogether
         request.recipient_platform
       end
 
-      def members(roles: nil)
-        memberships = BetterTogether::PersonPlatformMembership.active.where(joinable: platform)
-                                                              .includes(:member)
+      def members(roles: nil, permission: nil)
+        memberships = BetterTogether::PersonPlatformMembership.active.where(joinable: platform).includes(:member)
         memberships = memberships.joins(:role).where(better_together_roles: { identifier: roles }) if roles
+        memberships = with_permission(memberships, permission) if permission
         memberships.map(&:member).uniq - [request.requester]
+      end
+
+      def with_permission(memberships, identifier)
+        memberships.joins(role: :resource_permissions)
+                   .where(better_together_resource_permissions: { identifier: })
       end
 
       def notify_staff(notifier)

@@ -15,9 +15,9 @@ module BetterTogether
     def create
       message = build_message
       authorize message
-      saved = BetterTogether::Support::ReplyCreator.new(message:).call
-      flash[saved ? :notice : :alert] = reply_flash(message, saved)
-      redirect_to support_request_path(@support_request)
+      return render_rejected(message) unless BetterTogether::Support::ReplyCreator.new(message:).call
+
+      redirect_to support_request_path(@support_request), notice: t('better_together.support.notices.replied')
     end
 
     # Files are served only through here, so the thread's access rules apply to them.
@@ -30,6 +30,16 @@ module BetterTogether
 
     private
 
+    # Shows the thread again with what was typed, so nothing is lost.
+    def render_rejected(message)
+      @reply_body = message.body
+      @messages = policy_scope(BetterTogether::SupportMessage)
+                  .where(support_request_id: @support_request.id)
+                  .includes(:author).with_attached_files.order(:created_at)
+      flash.now[:alert] = message.errors.full_messages.to_sentence
+      render 'better_together/support_requests/show', status: :unprocessable_entity
+    end
+
     def readable_message
       @support_request.messages.find(params[:id]).tap { |message| authorize message, :show? }
     end
@@ -41,17 +51,13 @@ module BetterTogether
     def build_message
       permitted = params.require(:support_message).permit(:body, files: [])
       @support_request.messages.new(body: permitted[:body], author: helpers.current_person).tap do |message|
-        files = Array(permitted[:files]).compact_blank
+        files = Array(permitted[:files]).grep(ActionDispatch::Http::UploadedFile)
         message.files.attach(files) if files.any?
       end
     end
 
     def released?(blob)
       BetterTogether::ContentSecurity::BlobAccessPolicy.catch_all_releasable?(blob)
-    end
-
-    def reply_flash(message, saved)
-      saved ? t('better_together.support.notices.replied') : message.errors.full_messages.to_sentence
     end
   end
 end

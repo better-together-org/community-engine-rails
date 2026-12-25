@@ -29,13 +29,14 @@ module BetterTogether
     def new
       @support_request = build_request
       authorize @support_request
+      @recipient_platform = recipient_platform
     end
 
     def create
       @support_request = build_request(request_params)
       authorize @support_request
       creator = BetterTogether::Support::RequestCreator.new(request: @support_request, **message_params)
-      return render :new, status: :unprocessable_entity unless creator.call
+      return render_new_with_errors unless creator.call
 
       redirect_to support_request_path(@support_request), notice: t('better_together.support.notices.created')
     end
@@ -49,6 +50,16 @@ module BetterTogether
     end
 
     private
+
+    def render_new_with_errors
+      @recipient_platform = recipient_platform
+      render :new, status: :unprocessable_entity
+    end
+
+    # Shown on the form so the person knows who will read what they write.
+    def recipient_platform
+      BetterTogether::Support::RecipientResolver.recipient_for(Current.platform, helpers.current_person)
+    end
 
     def change_status(status, permission)
       authorize @support_request, permission
@@ -72,7 +83,7 @@ module BetterTogether
 
     def message_params
       permitted = params.require(:support_request).permit(:body, files: [])
-      { body: permitted[:body], files: Array(permitted[:files]).compact_blank }
+      { body: permitted[:body], files: Array(permitted[:files]).grep(ActionDispatch::Http::UploadedFile) }
     end
   end
 end

@@ -24,7 +24,17 @@ module BetterTogether
     # A message always sits on its request's platform.
     before_validation -> { self.platform = support_request.platform if support_request }
 
+    # Moves the request up its lists. Not `touch: true`, which would bump the lock version and
+    # make two replies (or a reply and a file) collide.
+    after_create :mark_request_active
+
     private
+
+    def mark_request_active
+      # The SQL string form leaves lock_version alone; the hash form would increment it.
+      BetterTogether::SupportRequest.where(id: support_request_id)
+                                    .update_all(['updated_at = ?', Time.current]) # rubocop:disable Rails/SkipsModelValidations
+    end
 
     def files_within_limits
       return unless files.attached?

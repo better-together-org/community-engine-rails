@@ -5,7 +5,7 @@
   </nav>
   <h1 class="my-3 text-break" id="<%= dom_id(@support_request, :subject) %>"><%= @support_request.subject %></h1>
   <p>
-    <%= render 'status_badge', support_request: @support_request %>
+    <%= render 'better_together/support_requests/status_badge', support_request: @support_request %>
     <span class="ms-2"><%= t("better_together.support.categories.#{@support_request.category}") %></span>
   </p>
 
@@ -36,7 +36,7 @@
     <%= form_with url: better_together.support_request_messages_path(@support_request), scope: :support_message, id: 'support-reply-form', html: { multipart: true } do %>
       <div class="mb-3">
         <label class="form-label" for="support_message_body"><%= t('.reply_label') %></label>
-        <textarea class="form-control" id="support_message_body" name="support_message[body]" rows="4" maxlength="20000" required></textarea>
+        <textarea class="form-control" id="support_message_body" name="support_message[body]" rows="4" maxlength="20000" required><%= @reply_body %></textarea>
       </div>
       <div class="mb-3">
         <label class="form-label" for="support_message_files"><%= t('better_together.support.fields.files') %></label>

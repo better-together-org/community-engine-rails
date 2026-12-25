@@ -3,7 +3,7 @@
     <%= link_to t('better_together.support.show.heading'), better_together.support_path, id: 'support-hub-link' %>
   </nav>
   <h1 class="my-3"><%= t('.heading') %></h1>
-  <p id="support-request-recipient"><%= t('.recipient', platform: @support_request.recipient_platform&.name || Current.platform.name) %></p>
+  <p id="support-request-recipient"><%= t('.recipient', platform: @recipient_platform.name) %></p>
 
   <%= form_with model: @support_request, url: better_together.support_requests_path, id: 'support-request-form', html: { multipart: true } do |form| %>
     <% if @support_request.errors.any? || @support_request.messages.any? { |message| message.errors.any? } %>

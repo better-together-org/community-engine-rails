@@ -108,4 +108,48 @@ RSpec.describe 'Support requests', :as_user, :support_platforms do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('support-hub-sign-in')
   end
+
+  it 'shows support notices on the notifications page' do
+    staff = host_staff
+    perform_enqueued_jobs { post better_together.support_requests_path(locale:), params: create_params }
+
+    logout
+    login(staff.email, 'SecureTest123!@#')
+    get better_together.notifications_path(locale:)
+
+    expect(response).to have_http_status(:ok)
+    expect_html_content(I18n.t('better_together.support.notifications.request_opened'))
+  end
+
+  it 'sends a signed-out person to sign in, not to a missing page', :no_auth do
+    get better_together.support_request_path(SecureRandom.uuid, locale:)
+
+    expect(response).to redirect_to(better_together.new_user_session_path(locale:))
+  end
+
+  it 'keeps what was typed when a reply is rejected' do
+    file = Rack::Test::UploadedFile.new(StringIO.new('x'), 'application/zip', original_filename: 'a.zip')
+
+    post better_together.support_request_messages_path(my_request, locale:),
+         params: { support_message: { body: 'My long explanation', files: [file] } }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(response.body).to include('My long explanation')
+  end
+
+  it 'emails in the recipient’s language and moves the request up the list' do
+    me.update!(locale: 'fr')
+    request = my_request
+    request.update_columns(updated_at: 1.month.ago)
+
+    perform_enqueued_jobs do
+      BetterTogether::Support::ReplyCreator.new(
+        message: request.messages.new(body: 'Answer', author: host_staff.person)
+      ).call
+    end
+
+    mail = ActionMailer::Base.deliveries.find { |sent| sent.to.include?(me.email) }
+    expect(mail.subject).to eq(I18n.t('better_together.support.notifications.staff_replied', locale: :fr))
+    expect(request.reload.updated_at).to be > 1.minute.ago
+  end
 end
