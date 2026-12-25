@@ -44,13 +44,13 @@ module BetterTogether
         return unless person
 
         @my_offers.limit(5).each do |offer|
-          BetterTogether::Joatu::Matchmaker.match(offer).limit(3).each do |req|
+          BetterTogether::Joatu::Matchmaker.visible_matches(offer, current_user).limit(3).each do |req|
             @suggested_request_matches << [offer, req]
           end
         end
 
         @my_requests.limit(5).each do |req|
-          BetterTogether::Joatu::Matchmaker.match(req).limit(3).each do |offer|
+          BetterTogether::Joatu::Matchmaker.visible_matches(req, current_user).limit(3).each do |offer|
             @suggested_offer_matches << [req, offer]
           end
         end

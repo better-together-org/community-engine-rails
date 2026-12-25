@@ -1,9 +1,22 @@
 <!-- app/views/better_together/joatu/match_notifier/notifications/_notification.html.erb -->
+<% offer = notification.offer %>
+<% request_record = notification.request %>
+<% viewer = notification.recipient %>
+<% own_offer = offer.creator_id == viewer.id %>
+<%# Checked at display time too: older notifications and later privacy changes. %>
+<% counterpart = own_offer ? request_record : offer %>
+<% visible = BetterTogether::Joatu::Matchmaker.visible_to?(counterpart, viewer.user) %>
 <%= render layout: 'better_together/notifications/notification',
            locals: { notification: notification,
-                     notification_title: 'New match found',
-                     notification_url: notification.request } do %>
-  <p class="mb-1">
-    Your offer <em><%= notification.offer.name %></em> matches request <em><%= notification.request.name %></em>
+                     notification_title: t('better_together.joatu.matches.notification.title'),
+                     notification_url: visible ? request_record : (own_offer ? offer : request_record),
+                     content_cache_key: visible } do %>
+  <p class="joatu-match-summary mb-1">
+    <% if visible %>
+      <%= t("better_together.joatu.matches.notification.#{own_offer ? 'your_offer' : 'your_request'}_html",
+            offer: tag.em(offer.name), request: tag.em(request_record.name)) %>
+    <% else %>
+      <%= t('better_together.joatu.matches.notification.not_visible') %>
+    <% end %>
   </p>
 <% end %>

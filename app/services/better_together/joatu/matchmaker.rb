@@ -9,9 +9,17 @@ module BetterTogether
       # - If given an Offer   -> returns matching Requests
       # Candidates are restricted to the same platform as record - mutual aid
       # matching does not cross tenant boundaries.
+      # This is pair finding only. Use visible_matches or visible_to? before showing or
+      # sending a result to anyone. Membership requests are never matched.
+      def self.match(record)
+        return BetterTogether::Joatu::Offer.none if record.is_a?(BetterTogether::Joatu::MembershipRequest)
+
+        candidate_pairs(record)
+      end
+
       # rubocop:todo Metrics/MethodLength
       # rubocop:todo-next Metrics/CyclomaticComplexity
-      def self.match(record) # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
+      def self.candidate_pairs(record) # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
         offer_klass   = BetterTogether::Joatu::Offer
         request_klass = BetterTogether::Joatu::Request
         rl_klass      = BetterTogether::Joatu::ResponseLink
@@ -51,6 +59,7 @@ module BetterTogether
           exclude_block_related(candidates, record).distinct
         when offer_klass
           candidates = request_klass.status_open.where(platform_id: record.platform_id)
+                                    .where.not(type: BetterTogether::Joatu::MembershipRequest.name)
           if record.category_ids.any?
             candidates = candidates.joins(:categories)
                                    .where(BetterTogether::Joatu::Category.table_name => { id: record.category_ids })
@@ -83,6 +92,50 @@ module BetterTogether
         end
       end
       # rubocop:enable Metrics/MethodLength
+
+      # Matches of the record that this user could open themselves.
+      def self.visible_matches(record, user)
+        matches = match(record)
+
+        Current.set(platform: record.platform) do
+          next matches.where(id: visible_offer_ids(user)) if record.is_a?(BetterTogether::Joatu::Request)
+
+          matches.where(id: visible_request_ids(user))
+                 .or(matches.where(id: visible_connection_request_ids(record.platform, user)))
+        end
+      end
+
+      # Whether the user (nil for a guest) could open the offer or request.
+      def self.visible_to?(record, user)
+        Current.set(platform: record.platform) { policy_class(record).new(user, record).show? }
+      end
+
+      def self.policy_class(record)
+        case record
+        when BetterTogether::Joatu::Offer then BetterTogether::Joatu::OfferPolicy
+        when BetterTogether::Joatu::ConnectionRequest then BetterTogether::Joatu::ConnectionRequestPolicy
+        else BetterTogether::Joatu::RequestPolicy
+        end
+      end
+
+      def self.visible_offer_ids(user)
+        BetterTogether::Joatu::OfferPolicy::Scope.new(user, BetterTogether::Joatu::Offer).resolve.select(:id)
+      end
+
+      def self.visible_request_ids(user)
+        BetterTogether::Joatu::RequestPolicy::Scope.new(user, BetterTogether::Joatu::Request).resolve.select(:id)
+      end
+
+      # The request scope leaves out connection requests: network managers and owners may open them.
+      def self.visible_connection_request_ids(platform, user)
+        requests = BetterTogether::Joatu::ConnectionRequest.where(platform_id: platform.id)
+        return requests.none.select(:id) unless user
+
+        manager = user.permitted_to?('manage_network_connections', platform)
+        (manager ? requests : requests.where(creator_id: user.person&.id)).select(:id)
+      end
+
+      private_class_method :candidate_pairs, :policy_class, :visible_offer_ids, :visible_request_ids, :visible_connection_request_ids
 
       # Counterparts created by someone who blocked, or was blocked by, the record's creator.
       def self.exclude_block_related(candidates, record)

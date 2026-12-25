@@ -1,0 +1,120 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# A person is told about, or shown, a match only when they could open the other record themselves.
+RSpec.describe 'Joatu match visibility' do # rubocop:disable RSpec/DescribeClass
+  include ActiveJob::TestHelper
+
+  let(:offer_person) { create(:user, :confirmed).person }
+  let(:request_person) { create(:user, :confirmed).person }
+  let(:category) { create(:better_together_joatu_category) }
+
+  def offer(privacy)
+    create(:better_together_joatu_offer, creator: offer_person, privacy:, categories: [category])
+  end
+
+  def request(privacy)
+    create(:better_together_joatu_request, creator: request_person, privacy:, categories: [category])
+  end
+
+  def match_notices_for(person)
+    person.notifications.reload.select { |n| n.event.is_a?(BetterTogether::Joatu::MatchNotifier) }
+  end
+
+  describe 'notifications' do
+    it 'tells only the owner of a private request about a community offer' do
+      perform_enqueued_jobs do
+        request('private')
+        offer('community')
+      end
+
+      expect(match_notices_for(request_person).size).to eq(1)
+      expect(match_notices_for(offer_person)).to be_empty
+    end
+
+    it 'tells only the owner of a private offer about a community request' do
+      perform_enqueued_jobs do
+        offer('private')
+        request('community')
+      end
+
+      expect(match_notices_for(offer_person).size).to eq(1)
+      expect(match_notices_for(request_person)).to be_empty
+    end
+
+    it 'tells nobody when both are private' do
+      perform_enqueued_jobs do
+        request('private')
+        offer('private')
+      end
+
+      expect(match_notices_for(offer_person) + match_notices_for(request_person)).to be_empty
+    end
+
+    it 'tells both when both are community level' do
+      perform_enqueued_jobs do
+        request('community')
+        offer('community')
+      end
+
+      expect(match_notices_for(offer_person).size).to eq(1)
+      expect(match_notices_for(request_person).size).to eq(1)
+    end
+
+    it 'never emails a private request name to the other person' do
+      private_request = nil
+      perform_enqueued_jobs do
+        private_request = request('private')
+        offer('community')
+      end
+
+      mail_to_offerer = ActionMailer::Base.deliveries.select { |m| m.to.include?(offer_person.email) }
+      expect(mail_to_offerer.map { |m| m.body.encoded }.join).not_to include(private_request.name)
+    end
+  end
+
+  describe 'membership requests' do
+    # A signed-in applicant: rows without a creator are already dropped by the SQL inequality.
+    let(:membership) do
+      create(:better_together_joatu_membership_request, creator: request_person, status: 'open')
+    end
+    let(:membership_offer) do
+      create(:better_together_joatu_offer, creator: offer_person, privacy: 'community',
+                                           categories: [membership.categories.first])
+    end
+
+    it 'never matches them against offers' do
+      expect(membership).to be_status_open
+      expect(BetterTogether::Joatu::Matchmaker.match(membership_offer)).not_to include(membership)
+      expect(BetterTogether::Joatu::Matchmaker.match(membership)).to be_empty
+    end
+  end
+
+  describe '.visible_matches' do
+    it 'hides a private request from the offer owner' do
+      private_request = request('private')
+      community_offer = offer('community')
+
+      visible = BetterTogether::Joatu::Matchmaker.visible_matches(community_offer, offer_person.user)
+
+      expect(visible).not_to include(private_request)
+    end
+
+    it 'shows the request owner the community offer' do
+      private_request = request('private')
+      community_offer = offer('community')
+
+      visible = BetterTogether::Joatu::Matchmaker.visible_matches(private_request, request_person.user)
+
+      expect(visible).to include(community_offer)
+    end
+
+    it 'shows a signed-out visitor nothing that is not public' do
+      community_offer = offer('community')
+      request('community')
+
+      expect(BetterTogether::Joatu::Matchmaker.visible_matches(community_offer, nil)).to be_empty
+    end
+  end
+end

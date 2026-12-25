@@ -16,7 +16,8 @@ RSpec.describe 'Offers aggregated matches', :as_user do
     cat = create(:better_together_joatu_category)
 
     my_offer = create(:better_together_joatu_offer, creator: my_person, categories: [cat])
-    other_request = create(:better_together_joatu_request, categories: [cat])
+    other_request = create(:better_together_joatu_request, categories: [cat], privacy: 'community')
+    private_request = create(:better_together_joatu_request, categories: [cat], privacy: 'private')
 
     # Visit the offers index
     get better_together.joatu_offers_path(locale: I18n.locale)
@@ -25,5 +26,6 @@ RSpec.describe 'Offers aggregated matches', :as_user do
     expect(response.body).to include('Potential Matches')
     expect_html_content(other_request.name) # Use HTML assertion helper
     expect_html_content(my_offer.name) # Use HTML assertion helper
+    expect_no_html_content(private_request.name)
   end
 end
