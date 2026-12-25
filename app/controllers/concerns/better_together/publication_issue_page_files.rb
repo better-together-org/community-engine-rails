@@ -30,7 +30,7 @@ module BetterTogether
         raise ActiveRecord::Rollback unless saved
       end
       # The form counts what is stored, not what was rolled back.
-      @issue.pages.reset if !saved && @issue.persisted?
+      @issue.pages.reset unless saved
       saved
     end
 

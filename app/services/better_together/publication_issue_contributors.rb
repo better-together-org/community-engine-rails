@@ -61,7 +61,8 @@ module BetterTogether
     # "3, 8-10" as stored on a credit.
     def pages_in(text)
       text.to_s.scan(/(\d+)(?:\s*[-–]\s*(\d+))?/).flat_map do |first, last|
-        (first.to_i..(last || first).to_i).first(100)
+        # A shortened or reversed range ("112-15") still names its first page.
+        (first.to_i..[first.to_i, last.to_i].max).first(100)
       end.uniq
     end
 

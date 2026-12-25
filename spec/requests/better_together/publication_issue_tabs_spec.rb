@@ -80,9 +80,9 @@ RSpec.describe 'Publication issue tabs' do
 
   it 'lists an article credit under its own pages' do
     BetterTogether::Authorship.create!(authorable: records[:article], author: writer, role: 'photographer',
-                                       details: { 'pages' => '8' })
+                                       details: { 'pages' => '8, 112-15' })
 
-    expect(group_texts.map { |text| text.split.first(2).join(' ') }).to include('Page 8')
+    expect(group_texts.map { |text| text.split.first(2).join(' ') }).to include('Page 8', 'Page 112')
   end
 
   it 'opens on contributors when an issue has credits and no contents' do
