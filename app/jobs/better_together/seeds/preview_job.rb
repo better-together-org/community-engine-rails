@@ -8,7 +8,13 @@ module BetterTogether
 
       def perform(import_id)
         import = SeedImport.find_by(id: import_id)
-        return unless import && (import.staged? || import.previewing?)
+        import&.with_run_lock { run(import.reload) }
+      end
+
+      private
+
+      def run(import)
+        return unless import.staged? || import.previewing?
 
         import.update!(status: 'previewing', failure_reason: nil)
         report = Current.set(platform: import.platform) { plan(import) }
@@ -17,11 +23,9 @@ module BetterTogether
         import.fail!(e.message)
         import.discard_archive!
       rescue StandardError => e
-        import&.fail!(e.message)
+        import.fail!(e.message)
         raise
       end
-
-      private
 
       def plan(import)
         PacketStore.with_local_copy(import) { |path| Plant.call(path:, platform: import.platform, apply: false) }

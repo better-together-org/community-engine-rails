@@ -9,18 +9,23 @@ module BetterTogether
 
       def perform(import_id)
         import = SeedImport.find_by(id: import_id)
-        return unless import && (import.queued? || import.planting?)
+        import&.with_run_lock { run(import.reload) }
+      end
+
+      private
+
+      def run(import)
+        return import.discard_archive! if import.completed?
+        return unless import.queued? || import.planting?
 
         import.update!(status: 'planting', failure_reason: nil)
         record(import, Current.set(platform: import.platform) { plant(import) })
       rescue PacketArchive::Rejected, ArgumentError => e
         import.fail!(e.message)
       rescue StandardError => e
-        import&.fail!(e.message)
+        import.fail!(e.message)
         raise
       end
-
-      private
 
       def plant(import)
         PacketStore.with_local_copy(import) do |path|

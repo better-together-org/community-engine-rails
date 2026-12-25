@@ -3030,6 +3030,8 @@ en:
       create_steward_account:
         flash:
           please_address_errors: Please address the errors below.
+      seed_import_changed: The packet on this page was replaced. Check the preview
+        again.
       success_message: Your new platform has been provisioned successfully.
     not_found:
       description: The page you are looking for might have been removed, had its name

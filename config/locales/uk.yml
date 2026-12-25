@@ -3075,6 +3075,8 @@ uk:
       create_steward_account:
         flash:
           please_address_errors: Будь ласка, виправте помилки нижче.
+      seed_import_changed: Пакет на цій сторінці замінено. Перевірте попередній перегляд
+        ще раз.
       success_message: Вашу нову платформу успішно налаштовано.
     not_found:
       description: The page you are looking for might have been removed, had its name

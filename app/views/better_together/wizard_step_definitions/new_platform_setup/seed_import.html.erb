@@ -17,7 +17,7 @@
 
       <% import = @seed_import %>
       <% report = import&.report_data || {} %>
-      <% if import&.busy? && !import.stalled? %>
+      <% if import&.live? %>
         <div id="seed-import-progress" class="alert alert-info" role="status">
           <%= t(".status.#{import.status}") %>
           <%= link_to t('.buttons.refresh'), new_platform_setup_step_seed_import_path(platform_id: @platform.to_param), id: 'seed-import-refresh-btn', class: 'alert-link ms-2' %>
@@ -37,7 +37,7 @@
         </div>
         <% if import.retryable? %>
           <%= button_to t('.buttons.retry'), new_platform_setup_step_retry_seed_import_path(platform_id: @platform.to_param),
-                        method: :post, id: 'new-platform-setup-seed-import-retry-btn', class: 'btn btn-primary mb-3' %>
+                        method: :post, params: { import_id: import.id }, id: 'new-platform-setup-seed-import-retry-btn', class: 'btn btn-primary mb-3' %>
         <% end %>
       <% elsif import&.previewed? %>
         <div id="seed-import-plan" class="card mb-3">
@@ -60,11 +60,11 @@
         </div>
         <% if import.ready_to_plant? %>
           <%= button_to t('.buttons.import'), new_platform_setup_step_confirm_seed_import_path(platform_id: @platform.to_param),
-                        method: :post, id: 'new-platform-setup-seed-import-confirm-btn', class: 'btn btn-primary mb-3' %>
+                        method: :post, params: { import_id: import.id }, id: 'new-platform-setup-seed-import-confirm-btn', class: 'btn btn-primary mb-3' %>
         <% end %>
       <% end %>
 
-      <% unless import&.completed? || (import&.busy? && !import.stalled?) %>
+      <% unless import&.completed? || (import&.live?) %>
         <%= form_with url: new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
                       method: :post, multipart: true, id: 'seed-import-upload-form' do |f| %>
           <div class="mb-3">
@@ -81,7 +81,7 @@
 
       <%= button_to t('.buttons.continue'), new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
                     method: :post, params: { skip_step: '1' }, id: 'new-platform-setup-seed-import-skip-btn',
-                    class: 'btn btn-outline-secondary mt-3', disabled: import&.busy? && !import.stalled? %>
+                    class: 'btn btn-outline-secondary mt-3', disabled: import&.live? %>
     </div>
   </div>
 </div>

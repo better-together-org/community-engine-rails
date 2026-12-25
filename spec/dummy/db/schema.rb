@@ -3322,7 +3322,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_020426) do
   add_foreign_key "better_together_safety_notes", "better_together_people", column: "author_id"
   add_foreign_key "better_together_safety_notes", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_safety_notes", "better_together_safety_cases", column: "safety_case_id"
-  add_foreign_key "better_together_seed_imports", "better_together_people", column: "confirmer_id"
+  add_foreign_key "better_together_seed_imports", "better_together_people", column: "confirmer_id", on_delete: :nullify
   add_foreign_key "better_together_seed_imports", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_seed_plantings", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_seed_provenances", "better_together_platforms", column: "platform_id"

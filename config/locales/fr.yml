@@ -3084,6 +3084,8 @@ fr:
       create_steward_account:
         flash:
           please_address_errors: Veuillez corriger les erreurs ci-dessous.
+      seed_import_changed: Le paquet de cette page a été remplacé. Vérifiez de nouveau
+        l’aperçu.
       success_message: Votre nouvelle plateforme a été provisionnée avec succès.
     not_found:
       description: The page you are looking for might have been removed, had its name

@@ -15,12 +15,33 @@ RSpec.describe BetterTogether::SeedImport do
     expect(described_class.current_for(other.platform)).to eq(other)
   end
 
-  it 'is stalled only when a busy import has not reported for an hour', :aggregate_failures do
+  it 'is stalled only when a waiting import was not picked up for an hour', :aggregate_failures do
     expect(import).not_to be_stalled
     import.update_columns(updated_at: 2.hours.ago)
     expect(import).to be_stalled
     import.status = 'completed'
     expect(import).not_to be_stalled
+  end
+
+  it 'is never stalled while a job holds its lock, however long it takes', :aggregate_failures do
+    import.update_columns(status: 'planting', updated_at: 3.hours.ago)
+
+    import.with_run_lock do
+      expect(import).to be_running
+      expect(import).not_to be_stalled
+    end
+    expect(import).to be_stalled
+  end
+
+  it 'treats a started import with no job as stalled after a short grace', :aggregate_failures do
+    import.update_columns(status: 'planting', updated_at: 5.minutes.ago)
+    expect(import).to be_stalled
+  end
+
+  it 'keeps a completed import completed' do
+    import.update!(status: 'completed')
+
+    expect { import.fail!('late error') }.not_to(change { import.reload.status })
   end
 
   it 'is ready to plant only when previewed without errors', :aggregate_failures do

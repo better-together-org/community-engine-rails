@@ -477,7 +477,8 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       BetterTogether::Seeds::PreviewJob.perform_now(import.id)
 
       expect do
-        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:)
+        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:),
+             params: { import_id: import&.id }
       end.to have_enqueued_job(BetterTogether::Seeds::PlantJob).with(import.id)
 
       BetterTogether::Seeds::PlantJob.perform_now(import.id)
@@ -516,14 +517,53 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       expect(response.body).to include('new-platform-setup-seed-import-retry-btn')
 
       expect do
-        post better_together.new_platform_setup_step_retry_seed_import_path(platform_id: draft.to_param, locale:)
+        post better_together.new_platform_setup_step_retry_seed_import_path(platform_id: draft.to_param, locale:),
+             params: { import_id: import&.id }
       end.to have_enqueued_job(BetterTogether::Seeds::PreviewJob).with(import.id)
       expect(import.reload).to be_staged
     end
 
+    it 'refuses to confirm a packet that replaced the one on screen', :aggregate_failures do
+      upload.call(build_archive.call)
+      shown = BetterTogether::SeedImport.current_for(draft)
+      BetterTogether::Seeds::PreviewJob.perform_now(shown.id)
+      upload.call(build_archive.call) # another tab replaces the preview this one still shows
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+
+      expect do
+        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:),
+             params: { import_id: shown.id }
+      end.not_to have_enqueued_job(BetterTogether::Seeds::PlantJob)
+    end
+
+    it 'drops the staged archive when the operator moves on without importing', :aggregate_failures do
+      upload.call(build_archive.call)
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+
+      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
+           params: { skip_step: '1' }
+
+      expect(import.reload).to be_cancelled
+      expect(import.storage_key).to be_nil
+    end
+
+    it 'stays completed when the archive cannot be deleted', :aggregate_failures do
+      upload.call(build_archive.call)
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+      import.reload.update!(status: 'queued')
+      allow(BetterTogether::Seeds::PacketStore).to receive(:delete).and_raise(IOError, 'storage timeout')
+
+      BetterTogether::Seeds::PlantJob.perform_now(import.id)
+
+      expect(import.reload).to be_completed
+      expect(import.storage_key).to be_present
+      allow(BetterTogether::Seeds::PacketStore).to receive(:delete).and_call_original
+    end
+
     it 'does not queue anything when nothing is staged' do
       expect do
-        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:)
+        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:),
+             params: { import_id: import&.id }
       end.not_to have_enqueued_job(BetterTogether::Seeds::PlantJob)
     end
 
@@ -535,7 +575,8 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
 
       expect(response.body).not_to include('new-platform-setup-seed-import-confirm-btn')
       expect do
-        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:)
+        post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:),
+             params: { import_id: import&.id }
       end.not_to have_enqueued_job(BetterTogether::Seeds::PlantJob)
     end
   end

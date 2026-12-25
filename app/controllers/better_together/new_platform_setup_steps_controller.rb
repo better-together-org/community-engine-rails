@@ -204,15 +204,17 @@ module BetterTogether
     # Stores an uploaded packet and checks it in the background; a blank upload or "skip_step" moves on.
     def create_seed_import
       @platform = target_platform
-      return finish_seed_import_step if params[:skip_step].present? || params[:packet].blank?
+      return skip_seed_import if params[:skip_step].present? || params[:packet].blank?
+      return render_not_found unless wizard
 
+      authorize ::BetterTogether::SeedImport.new(platform: @platform), :create?
       stage_seed_import
     end
 
     # Plants the checked packet in the background. Only a preview with no errors can be confirmed.
     def confirm_seed_import
       @platform = target_platform
-      import = current_seed_import
+      import = shown_seed_import
       return redirect_to(seed_import_step_path) unless import&.ready_to_plant?
 
       authorize import, :update?
@@ -224,7 +226,7 @@ module BetterTogether
     # Checks a failed or stalled packet again; it is confirmed again before anything is written.
     def retry_seed_import
       @platform = target_platform
-      import = current_seed_import
+      import = shown_seed_import
       return redirect_to(seed_import_step_path) unless import&.retryable?
 
       authorize import, :update?
@@ -270,14 +272,40 @@ module BetterTogether
       redirect_to seed_import_step_path
     end
 
-    # A running import is left alone; anything else is replaced by the new upload.
+    # A running import is left alone; anything else is replaced, once the new upload is safely stored.
     def replace_seed_import
-      previous = current_seed_import
-      return if previous&.busy? && !previous.stalled?
+      return if current_seed_import&.live?
 
-      previous&.cancel!
       import = ::BetterTogether::Seeds::PacketStore.store!(@platform, params[:packet])
+      cancel_seed_imports_before(import)
       ::BetterTogether::Seeds::PreviewJob.perform_later(import.id)
+    end
+
+    def cancel_seed_imports_before(import)
+      @platform.with_lock do
+        ::BetterTogether::SeedImport.for_platform(@platform).where.not(status: %w[completed cancelled])
+                                    .where(created_at: ...import.created_at)
+                                    .reject(&:running?).each(&:cancel!)
+      end
+    end
+
+    # Moving on without importing drops whatever was staged, so no archive is left behind.
+    def skip_seed_import
+      import = current_seed_import
+      if import && !import.completed? && !import.live?
+        authorize import, :destroy?
+        import.cancel!
+      end
+      finish_seed_import_step
+    end
+
+    # The import the page was showing; nil when another upload has replaced it since.
+    def shown_seed_import
+      import = current_seed_import
+      return import if import && import.id == params[:import_id]
+
+      flash[:alert] = t('better_together.new_platform_setup_steps.seed_import_changed') if import
+      nil
     end
 
     def reject_seed_import(reason)
