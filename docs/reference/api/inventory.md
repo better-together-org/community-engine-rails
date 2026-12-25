@@ -21,7 +21,7 @@ this file as the live record.
 | Host metrics screens (HTML, out of scope) | 36 |
 | **All** | **456** |
 
-`PUT` and `PATCH` are counted separately. MCP exposes 27 tools in `app/tools/better_together/mcp/`, which are not routes.
+A `PUT`/`PATCH` pair that routes to one relationship action is counted once; elsewhere each verb is counted. MCP exposes 27 tools in `app/tools/better_together/mcp/`, which are not routes.
 
 ## Why the documentation page fails in host applications
 
