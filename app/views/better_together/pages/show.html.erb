@@ -66,10 +66,17 @@
     <% page_block_groups(@content_blocks).each do |kind, group| %>
       <% if kind == :tabs %>
         <%= render 'better_together/pages/block_tabs', tabs: group %>
+      <% elsif kind == :cards %>
+        <%= render 'better_together/pages/card_grid', cards: group %>
       <% else %>
         <%= render 'better_together/pages/block', content_block: group %>
       <% end %>
     <% end %>
+  <% end %>
+
+  <% section_band = @page.sidebar_nav.present? && @page.section_nav_top? %>
+  <% if section_band %>
+    <%= render 'better_together/pages/section_nav', nav: @page.sidebar_nav, current_page: @page %>
   <% end %>
 
   <%= render layout: @layout do %>
@@ -113,7 +120,7 @@
           <% end %>
         </div>
       <% end %>
-      <% if @page.sidebar_nav.present? %>
+      <% if @page.sidebar_nav.present? && !section_band %>
         <%= render layout: 'better_together/pages/sidebar_layout', locals: { nav: @page.sidebar_nav, current_page: @page } do %>
           <%= yield :page_content %>
         <% end %>

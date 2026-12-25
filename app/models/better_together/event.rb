@@ -10,6 +10,7 @@ module BetterTogether
     include Categorizable
     include Creatable
     include EventDatePrecision
+    include EventMainPage
     include EventHosting
     include EventSeries
     include Federatable
@@ -68,7 +69,7 @@ module BetterTogether
     # past, or cancelled AND upcoming. Prefixed accessors (status_draft?,
     # Event.status_confirmed, ...) avoid colliding with the timing-based
     # `draft` scope and `#draft?` predicate that other callers rely on.
-    STATUS_VALUES = { draft: 'draft', confirmed: 'confirmed', cancelled: 'cancelled' }.freeze
+    STATUS_VALUES = { draft: 'draft', confirmed: 'confirmed', cancelled: 'cancelled', not_held: 'not_held' }.freeze
     enum :status, STATUS_VALUES, prefix: :status
 
     searchable pg_search: {
@@ -114,6 +115,11 @@ module BetterTogether
     before_validation :sync_time_duration_relationship
 
     accepts_nested_attributes_for :event_hosts, allow_destroy: true, reject_if: :all_blank
+
+    # Cancelled or never held: the event does not take place either way.
+    def off?
+      status_cancelled? || status_not_held?
+    end
 
     # Timezone helper methods
 
@@ -236,7 +242,7 @@ module BetterTogether
 
     def self.permitted_attributes(id: false, destroy: false)
       super + %i[
-        starts_at ends_at date_precision duration_minutes registration_url timezone status end_condition_error
+        starts_at ends_at date_precision main_page_id duration_minutes registration_url timezone status end_condition_error
         exception_dates_error
       ] + [
         {

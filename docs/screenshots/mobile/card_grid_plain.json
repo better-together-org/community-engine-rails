@@ -1,0 +1,11 @@
+{
+  "name": "card_grid_plain",
+  "device": "mobile",
+  "url": "/en/annual-reports",
+  "title": "Annual reports | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "card_block",
+  "flow": "card_grid",
+  "source_spec": "./spec/docs_screenshots/better_together/card_block_spec.rb"
+}

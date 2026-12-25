@@ -40,6 +40,8 @@ module BetterTogether
 
     def card_image_tag(entity, options = {}) # rubocop:todo Metrics/MethodLength, Metrics/AbcSize
       image_classes = "card-img-top #{options[:class]}"
+      portrait = options[:shape] == 'portrait'
+      image_classes += ' card-img-portrait' if portrait
       image_style = options[:style].to_s
       image_width = options[:width] || 1200
       image_height = options[:height] || 800
@@ -55,7 +57,7 @@ module BetterTogether
 
       # Determine if entity has a card image
       if entity.respond_to?(:card_image) && entity.card_image&.attached?
-        attachment = card_image_attachment_for(entity, image_width, image_height)
+        attachment = portrait ? portrait_card_attachment(entity) : card_image_attachment_for(entity, image_width, image_height)
 
         image_tag(storage_proxy_url_for(attachment), **image_tag_attributes)
       elsif (category = first_category_with_cover_image(entity))
@@ -411,6 +413,12 @@ module BetterTogether
       else
         entity.cover_image.variant(resize_to_fill: [image_width, image_height])
       end
+    end
+
+    # Portrait cards show a whole poster or cover, so the image is scaled down but never cropped.
+    def portrait_card_attachment(entity)
+      image = entity.card_image
+      image.variable? ? image.variant(resize_to_limit: [800, 1200]) : image
     end
 
     def card_image_attachment_for(entity, image_width, image_height)

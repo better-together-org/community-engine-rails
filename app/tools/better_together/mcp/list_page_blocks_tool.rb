@@ -84,6 +84,8 @@ module BetterTogether
           "#{block.parsed_accordion_items.size} item(s) — #{block.heading.presence || '(no heading)'}"
         when BetterTogether::Content::AlertBlock
           "[#{block.alert_level}] #{block.body_text.to_s.truncate(80)}"
+        when BetterTogether::Content::CardBlock
+          block.heading.to_s.truncate(80)
         when BetterTogether::Content::CallToActionBlock
           block.heading.presence || block.primary_button_label.presence || '(empty CTA)'
         when BetterTogether::Content::QuoteBlock

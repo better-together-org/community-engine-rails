@@ -1,0 +1,11 @@
+{
+  "name": "event_card_options_block_plain",
+  "device": "mobile",
+  "url": "/en/host/content/blocks/e2bc22eb-0856-4957-9817-6bf5650e64a5/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_card_options",
+  "flow": "event_card_options_block",
+  "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb"
+}

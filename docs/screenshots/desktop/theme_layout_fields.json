@@ -1,0 +1,48 @@
+{
+  "name": "theme_layout_fields",
+  "device": "desktop",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_banner_header",
+  "flow": "theme_layout_fields",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_banner_header_spec.rb",
+  "callouts": [
+    {
+      "selector": "#platform_theme_header_layout",
+      "title": "Width and header layout",
+      "bullets": [
+        "Two optional choices."
+      ],
+      "target": {
+        "x": 832.0,
+        "y": 709.1875,
+        "width": 298.5,
+        "height": 38.0,
+        "right": 1130.5,
+        "bottom": 747.1875,
+        "center_x": 981.25,
+        "center_y": 728.1875
+      },
+      "avoid": {
+        "x": 832.0,
+        "y": 709.1875,
+        "width": 298.5,
+        "height": 38.0,
+        "right": 1130.5,
+        "bottom": 747.1875,
+        "center_x": 981.25,
+        "center_y": 728.1875
+      },
+      "placement": {
+        "side": "left",
+        "x": 432.0,
+        "y": 659.19,
+        "width": 380,
+        "height": 138,
+        "score": 832.0
+      }
+    }
+  ]
+}
