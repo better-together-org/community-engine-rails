@@ -31,12 +31,14 @@ module BetterTogether
         active.find_by!(platform:)
       end
 
-      # Supersedes the active key and returns its replacement.
-      def rotate!(platform)
+      # Supersedes the active key and returns its replacement. With revoke, for a key that may
+      # have leaked, every earlier key is withdrawn at once instead of staying published.
+      def rotate!(platform, revoke: false)
         transaction do
           # Lock the row without reloading: a loaded platform is often dirty from settings defaults.
           BetterTogether::Platform.where(id: platform.id).lock.pick(:id)
-          active.where(platform:).find_each { |key| key.update!(status: 'retiring', superseded_at: Time.current) }
+          active.where(platform:).find_each(&:supersede!)
+          retiring.where(platform:).find_each(&:retire!) if revoke
           create!(platform:)
         end
       end
@@ -50,13 +52,19 @@ module BetterTogether
       end
     end
 
+    # supersede! and retire! never read the private key, so a key that can no longer be
+    # decrypted can still be replaced.
+    def supersede!
+      update_columns(status: 'retiring', superseded_at: Time.current, updated_at: Time.current)
+    end
+
     def retire!
-      update!(status: 'retired', private_key: nil)
+      update_columns(status: 'retired', private_key: nil, updated_at: Time.current)
     end
 
     # Public key in JWK form, for the published key set.
     def public_jwk
-      jwk.export.merge(use: 'sig', alg: algorithm)
+      public_key.symbolize_keys
     end
 
     def jwk
@@ -72,6 +80,7 @@ module BetterTogether
     def generate_key_material
       self.private_key ||= OpenSSL::PKey::RSA.new(KEY_BITS).to_pem
       self.kid = jwk.kid
+      self.public_key = jwk.export.merge(use: 'sig', alg: ALGORITHM)
       self.activated_at ||= Time.current
     end
   end

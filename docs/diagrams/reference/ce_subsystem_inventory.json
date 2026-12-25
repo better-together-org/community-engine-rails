@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:59:02Z",
+  "generated_at": "2026-12-25T01:32:47Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -31572,6 +31572,10 @@
             [
               "superseded_at",
               "datetime"
+            ],
+            [
+              "public_key",
+              "jsonb"
             ]
           ],
           "validations": [

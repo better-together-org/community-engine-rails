@@ -3256,6 +3256,9 @@ fr:
         header_superseded: Remplacée
         none: Aucune clé de signature pour le moment. Elle est créée à la première
           demande d’une application.
+        revoke_btn: Remplacer une clé divulguée
+        revoke_confirm: Retirer immédiatement toutes les clés précédentes ? Les applications
+          rejetteront les jetons qu’elles ont signés, il faudra peut-être se reconnecter.
         rotate_btn: Renouveler la clé
         rotate_confirm: Créer une nouvelle clé de signature ? Les jetons signés avec
           la clé actuelle restent valides.
@@ -3270,6 +3273,8 @@ fr:
         unavailable: Activez la connexion pour d’autres applications pour créer et
           renouveler des clés.
       rotate:
+        revoked: Les clés précédentes sont retirées et une nouvelle clé de signature
+          est active.
         rotated: Une nouvelle clé de signature est active.
         unavailable: Activez la connexion pour d’autres applications pour créer et
           renouveler des clés.

@@ -70,8 +70,8 @@ RSpec.describe 'Documentation screenshots for the identity provider', # rubocop:
     BetterTogether::OidcSigningKey.current_for!(platform)
     BetterTogether::OidcSigningKey.rotate!(platform)
     callouts = [
-      { id: 'rotate', selector: '#rotate-oidc-signing-key-btn', title: 'Rotate key',
-        bullets: ['Creates a new signing key; tokens signed with the old one keep working.'] },
+      { id: 'actions', selector: '#oidc-signing-key-actions', title: 'Rotate or replace',
+        bullets: ['Rotate keeps old tokens working; replacing a leaked key withdraws them.'] },
       { id: 'keys', selector: '#oidc-signing-keys-table', title: 'Keys and status',
         bullets: ['Public key ids only. Private keys are never shown.'] }
     ]

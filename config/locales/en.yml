@@ -3199,6 +3199,9 @@ en:
         header_status: Status
         header_superseded: Replaced
         none: No signing key yet. One is created the first time an app asks for it.
+        revoke_btn: Replace a leaked key
+        revoke_confirm: Withdraw every earlier key now? Apps will reject tokens they
+          signed, so people may have to sign in again.
         rotate_btn: Rotate key
         rotate_confirm: Create a new signing key? Tokens signed with the current key
           keep working.
@@ -3212,6 +3215,7 @@ en:
         title: Signing keys
         unavailable: Turn on sign-in for other apps to create and rotate keys.
       rotate:
+        revoked: The earlier keys are withdrawn and a new signing key is active.
         rotated: A new signing key is now active.
         unavailable: Turn on sign-in for other apps to create and rotate keys.
     page_authorship_notifier:

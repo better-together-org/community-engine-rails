@@ -1974,6 +1974,7 @@ Table "better_together_oidc_signing_keys" {
   "kid" varchar [not null]
   "algorithm" varchar [not null, default: 'RS256']
   "private_key" text
+  "public_key" jsonb [not null, default: '{}']
   "status" varchar [not null, default: 'active']
   "activated_at" timestamp
   "superseded_at" timestamp

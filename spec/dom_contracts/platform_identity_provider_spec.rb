@@ -31,6 +31,7 @@ RSpec.describe 'Platform identity provider DOM contract', :as_platform_manager, 
 
     doc = Nokogiri::HTML(response.body)
     expect(doc.at_css('#rotate-oidc-signing-key-btn')).to be_present
+    expect(doc.at_css('#revoke-oidc-signing-keys-btn')).to be_present
     expect(doc.at_css("#oidc-signing-keys-table ##{ActionView::RecordIdentifier.dom_id(key)}")).to be_present
     expect(response.body).not_to include('PRIVATE KEY')
   end

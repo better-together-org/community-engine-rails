@@ -19,6 +19,7 @@ class CreateBetterTogetherOidcSigningKeys < ActiveRecord::Migration[7.2]
       t.string :kid, null: false
       t.string :algorithm, null: false, default: 'RS256'
       t.text :private_key
+      t.jsonb :public_key, null: false, default: {}
       t.string :status, null: false, default: 'active'
       t.datetime :activated_at
       t.datetime :superseded_at

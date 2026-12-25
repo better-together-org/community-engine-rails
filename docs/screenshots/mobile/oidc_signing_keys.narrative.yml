@@ -6,9 +6,10 @@ audience:
 - platform_steward
 - developer
 callouts:
-- :id: rotate
-  :title: Rotate key
-  :description: Creates a new signing key; tokens signed with the old one keep working.
+- :id: actions
+  :title: Rotate or replace
+  :description: Rotate keeps old tokens working; replacing a leaked key withdraws
+    them.
 - :id: keys
   :title: Keys and status
   :description: Public key ids only. Private keys are never shown.

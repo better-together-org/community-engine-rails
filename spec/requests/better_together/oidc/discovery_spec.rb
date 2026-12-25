@@ -49,6 +49,12 @@ RSpec.describe 'OpenID Connect discovery', :no_auth do
       expect(keys.flat_map(&:keys)).not_to include('d', 'p', 'q')
     end
 
+    it 'lets a browser app on any origin read the public documents' do
+      get '/.well-known/jwks.json', headers: { 'Origin' => 'https://app.example.test' }
+
+      expect(response.headers['Access-Control-Allow-Origin']).to eq('*')
+    end
+
     it "never publishes another platform's key" do
       other = BetterTogether::OidcSigningKey.current_for!(create(:better_together_platform))
       get '/.well-known/jwks.json'

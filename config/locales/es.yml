@@ -3235,6 +3235,10 @@ es:
         header_superseded: Sustituida
         none: Todavía no hay clave de firma. Se crea la primera vez que una aplicación
           la solicita.
+        revoke_btn: Reemplazar una clave filtrada
+        revoke_confirm: "¿Retirar ahora todas las claves anteriores? Las aplicaciones
+          rechazarán los tokens firmados con ellas, así que puede que las personas
+          tengan que volver a iniciar sesión."
         rotate_btn: Rotar clave
         rotate_confirm: "¿Crear una nueva clave de firma? Los tokens firmados con
           la clave actual seguirán funcionando."
@@ -3249,6 +3253,8 @@ es:
         unavailable: Active el inicio de sesión para otras aplicaciones para crear
           y rotar claves.
       rotate:
+        revoked: Las claves anteriores se han retirado y hay una nueva clave de firma
+          activa.
         rotated: Ya está activa una nueva clave de firma.
         unavailable: Active el inicio de sesión para otras aplicaciones para crear
           y rotar claves.

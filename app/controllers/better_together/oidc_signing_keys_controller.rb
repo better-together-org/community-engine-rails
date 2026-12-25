@@ -18,8 +18,10 @@ module BetterTogether
       authorize new_key
 
       if @platform.identity_provider_available?
-        OidcSigningKey.rotate!(@platform)
-        redirect_to platform_oidc_signing_keys_path(@platform), status: :see_other, notice: t('.rotated')
+        revoke = params[:revoke].present?
+        OidcSigningKey.rotate!(@platform, revoke:)
+        redirect_to platform_oidc_signing_keys_path(@platform), status: :see_other,
+                                                                notice: t(revoke ? '.revoked' : '.rotated')
       else
         redirect_to platform_oidc_signing_keys_path(@platform), status: :see_other, alert: t('.unavailable')
       end

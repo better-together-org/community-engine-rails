@@ -33,7 +33,9 @@ Token issuing with ID tokens and userinfo are delivered by the next stage of the
 `BetterTogether::OidcSigningKey` is scoped to a platform, with at most one `active` key. The first request for the key
 set creates it. `BetterTogether::Oidc::SigningKeyMaintenanceJob` runs daily: it rotates an active key older than 90
 days and retires a key 7 days after it was superseded, erasing its private half. A manager can rotate at any time from
-**Signing keys**.
+**Signing keys**, or revoke every earlier key at once (`rotate!(platform, revoke: true)`) if one may have leaked.
+The public half is stored apart from the encrypted private key, so a key that can no longer be decrypted can still be
+replaced.
 
 ```mermaid
 flowchart TD

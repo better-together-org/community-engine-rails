@@ -11,4 +11,9 @@ server to set its encryption keys first.
 ## Signing keys
 
 **Signing keys**, on the same tab, lists the keys that sign sign-in tokens. They are replaced automatically every
-90 days. Press **Rotate key** if you think a key may have been exposed; people already signed in stay signed in.
+90 days. **Rotate key** replaces the current key now and keeps the old one published for 7 days, so nobody is
+interrupted.
+
+If you think a key may have leaked, press **Replace a leaked key** instead. It withdraws every earlier key at once,
+so apps reject anything those keys signed and people may have to sign in again. Apps may cache the key list for a few
+minutes.

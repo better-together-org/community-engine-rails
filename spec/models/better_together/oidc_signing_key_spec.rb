@@ -61,6 +61,29 @@ RSpec.describe BetterTogether::OidcSigningKey do
     end
   end
 
+  describe '.rotate! with revoke' do
+    it 'withdraws every earlier key at once and erases its private half' do
+      old = described_class.current_for!(platform)
+      older = create(:better_together_oidc_signing_key, :retiring, platform:)
+
+      new_key = described_class.rotate!(platform, revoke: true)
+
+      expect([old, older].map { |key| key.reload.status }).to all(eq('retired'))
+      expect([old, older].map(&:private_key)).to all(be_nil)
+      expect(described_class.for_platform(platform).published).to contain_exactly(new_key)
+    end
+  end
+
+  describe 'a key that can no longer be decrypted' do
+    it 'is still published and can still be replaced' do
+      old = described_class.current_for!(platform)
+      described_class.where(id: old.id).update_all("private_key = 'not-a-ciphertext'")
+
+      expect(described_class.find(old.id).public_jwk[:kid]).to eq(old.kid)
+      expect { described_class.rotate!(platform, revoke: true) }.not_to raise_error
+    end
+  end
+
   describe 'retirement' do
     it 'erases the private key of a key superseded long enough ago' do
       old = create(:better_together_oidc_signing_key, :retiring, platform:, superseded_at: 8.days.ago)

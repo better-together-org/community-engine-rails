@@ -1632,6 +1632,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_000148) do
     t.string "kid", null: false
     t.string "algorithm", default: "RS256", null: false
     t.text "private_key"
+    t.jsonb "public_key", default: {}, null: false
     t.string "status", default: "active", null: false
     t.datetime "activated_at"
     t.datetime "superseded_at"
