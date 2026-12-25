@@ -3333,6 +3333,7 @@ uk:
         time_zone:
           title: Часовий пояс
       show:
+        contributions_tab: Внески
         memberships:
           showing_count: Показано %{shown} із %{total}
       submit:

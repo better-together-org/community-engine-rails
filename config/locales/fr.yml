@@ -3348,6 +3348,7 @@ fr:
         time_zone:
           title: Fuseau Horaire
       show:
+        contributions_tab: Contributions
         memberships:
           showing_count: Affichage de %{shown} sur %{total}
       submit:
