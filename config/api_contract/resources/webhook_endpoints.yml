@@ -1,0 +1,6 @@
+# Hand-written parts of the webhook_endpoints resource; the rest is read from its JSON:API resource class.
+tag: Webhooks
+write_only:
+- secret
+types:
+  secret: string

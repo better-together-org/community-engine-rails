@@ -91,9 +91,16 @@ module BetterTogether
 
       def inferred_type(attribute)
         column = model.columns_hash[attribute]
-        return nullable(COLUMN_TYPES.fetch(column.type), column.null) if column && COLUMN_TYPES.key?(column.type)
+        return column_type(column) if column && COLUMN_TYPES.key?(column.type)
 
         nullable(COLUMN_TYPES[:string], true) if translated?(attribute)
+      end
+
+      def column_type(column)
+        type = COLUMN_TYPES.fetch(column.type)
+        # PostgreSQL array columns serialize as lists of the element type.
+        type = { 'type' => 'array', 'items' => type } if column.respond_to?(:array) && column.array
+        nullable(type, column.null)
       end
 
       def translated?(attribute)

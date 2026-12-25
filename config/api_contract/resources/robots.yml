@@ -1,0 +1,4 @@
+# Hand-written parts of the robots resource; the rest is read from its JSON:API resource class.
+tag: Robots
+types:
+  settings: object
