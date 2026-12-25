@@ -28,7 +28,14 @@ module BetterTogether
     def self.panel_for(person)
       return :choose if BetterTogether::FeatureGate.enabled?(FEATURE_KEY, actor: person)
 
-      :revert_only if person.privacy != 'private' && agreement_accepted?(person)
+      :revert_only if person.privacy != 'private' && agreed_before?(person)
+    end
+
+    # Any acceptance, current or since superseded: they used this feature, so keep their way back.
+    def self.agreed_before?(person)
+      BetterTogether::AgreementParticipant.joins(:agreement).exists?(
+        participant: person, better_together_agreements: { identifier: AGREEMENT_IDENTIFIER }
+      )
     end
 
     def self.agreement_accepted?(person)

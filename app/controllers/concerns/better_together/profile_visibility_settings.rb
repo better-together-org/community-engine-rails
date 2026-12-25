@@ -5,6 +5,11 @@ module BetterTogether
   module ProfileVisibilitySettings
     extend ActiveSupport::Concern
 
+    # A reload or language switch after a failed save arrives here by GET.
+    def show_profile_visibility
+      redirect_to settings_path(locale: I18n.locale, anchor: 'privacy')
+    end
+
     def update_profile_visibility
       result = change_profile_visibility
 

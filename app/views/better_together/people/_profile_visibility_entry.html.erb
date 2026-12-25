@@ -8,11 +8,11 @@
       <% (levels | [person.privacy]).each do |level| %>
         <li>
           <strong><%= t("levels.#{level}.name", scope:) %></strong>
-          <% if level == person.privacy %><span class="badge text-bg-primary"><%= t('current_badge', scope:) %></span><% end %>
+          <% if level == person.privacy %><span class="badge text-bg-primary profile-visibility-status-badge"><%= t('current_badge', scope:) %></span><% end %>
           <span class="d-block form-text"><%= t("levels.#{level}.description", scope:) %></span>
         </li>
       <% end %>
     </ul>
-    <%= link_to t('change_link', scope:), better_together.settings_path(locale: I18n.locale, anchor: 'privacy') %>
+    <%= link_to t('change_link', scope:), better_together.settings_path(locale: I18n.locale, anchor: 'privacy'), id: 'profile-form-visibility-link' %>
   </section>
 <% end %>

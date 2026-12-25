@@ -1,7 +1,8 @@
 <% scope = 'better_together.settings.profile_visibility' %>
 <% current = person.privacy %>
 <% selected = @profile_visibility_choice.presence || current %>
-<% accepted = BetterTogether::ProfileVisibility.agreement_accepted?(person) %>
+<% choices = BetterTogether::ProfileVisibility::Change::CHOICES %>
+<% ask_agreement = BetterTogether::ProfileVisibility.opening?(current, choices.last) && !BetterTogether::ProfileVisibility.agreement_accepted?(person) %>
 <div class="card border-0 shadow-sm" id="profile-visibility-settings">
   <div class="card-body">
     <h3 class="card-title h5">
@@ -14,6 +15,9 @@
       <%= t("levels.#{current}.description", scope:) %>
     </p>
     <p class="text-muted"><%= t('names_note', scope:) %></p>
+    <% unless choices.include?(current) %>
+      <p class="text-muted" id="profile-visibility-not-offered"><%= t('not_offered', scope:, level: t("levels.#{current}.name", scope:)) %></p>
+    <% end %>
 
     <% if @profile_visibility_error %>
       <div class="alert alert-danger" role="alert" id="profile-visibility-error">
@@ -29,7 +33,7 @@
           <% BetterTogether::ProfileVisibility::Change::CHOICES.each do |level| %>
             <div class="form-check mb-2">
               <%= radio_button_tag :privacy, level, level == selected, class: 'form-check-input',
-                                   id: "profile-visibility-choice-#{level}",
+                                   id: "profile-visibility-choice-#{level}", required: true,
                                    aria: { describedby: "profile-visibility-help-#{level}" } %>
               <label class="form-check-label fw-semibold" for="profile-visibility-choice-<%= level %>">
                 <%= t("levels.#{level}.name", scope:) %>
@@ -65,7 +69,7 @@
           </table>
         </div>
 
-        <% unless accepted %>
+        <% if ask_agreement %>
           <div class="border rounded p-3 mb-3" id="profile-visibility-agreement">
             <p class="mb-2"><%= t('agreement.summary', scope:) %></p>
             <div class="form-check">
@@ -74,7 +78,7 @@
             </div>
             <%= link_to t('agreement.read', scope:),
                         better_together.agreement_path(BetterTogether::ProfileVisibility.agreement, locale: I18n.locale),
-                        target: '_blank', rel: 'noopener', class: 'small' %>
+                        target: '_blank', rel: 'noopener', class: 'small', id: 'profile-visibility-agreement-link' %>
           </div>
         <% end %>
 

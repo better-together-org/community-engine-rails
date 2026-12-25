@@ -418,6 +418,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
         resources :person_deletion_requests, only: %i[create destroy]
         resources :platform_deletion_requests, only: %i[new create destroy]
         patch 'settings/preferences', to: 'settings#update_preferences', as: :update_settings_preferences
+        get 'settings/profile_visibility', to: 'settings#show_profile_visibility'
         patch 'settings/profile_visibility', to: 'settings#update_profile_visibility',
                                              as: :settings_profile_visibility
         patch 'settings/cookie_consent', to: 'cookie_consents#update', as: :settings_cookie_consent
