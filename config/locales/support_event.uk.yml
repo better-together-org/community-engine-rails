@@ -2,5 +2,7 @@ uk:
   activerecord:
     models:
       better_together/support_event:
-        one: Support event
-        other: Support events
+        one: Подія підтримки
+        few: Події підтримки
+        many: Подій підтримки
+        other: Події підтримки

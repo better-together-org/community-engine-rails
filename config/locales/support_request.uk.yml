@@ -2,5 +2,7 @@ uk:
   activerecord:
     models:
       better_together/support_request:
-        one: Support request
-        other: Support requests
+        one: Запит про допомогу
+        few: Запити про допомогу
+        many: Запитів про допомогу
+        other: Запити про допомогу

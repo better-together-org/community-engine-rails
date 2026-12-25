@@ -35,7 +35,7 @@ module BetterTogether
     alias add_internal_note? update?
 
     def escalate?
-      recipient_staff? && !record.sent_to_operator? &&
+      recipient_staff? && !record.sent_to_operator? && !record.status_closed? && !escalation_in_progress? &&
         BetterTogether::Support::RecipientResolver.operator_for(record.platform).present?
     end
 
@@ -60,13 +60,17 @@ module BetterTogether
 
     private
 
+    def escalation_in_progress?
+      record.escalations.where.not(status: %w[resolved closed]).exists?
+    end
+
     def support_staff?(platform)
       platform.present? && permitted_to?('manage_platform_support', platform)
     end
 
     class Scope < PlatformRecordPolicy::Scope # rubocop:todo Style/Documentation
       def resolve
-        return scope.none unless user && current_platform
+        return scope.none unless agent && current_platform
 
         visible = own_requests
         visible = visible.or(addressed_here).or(sent_to_operator) if support_staff?
@@ -75,7 +79,7 @@ module BetterTogether
 
       # Requests whose internal notes and history this person may read.
       def handled
-        return scope.none unless user && current_platform && support_staff?
+        return scope.none unless agent && current_platform && support_staff?
 
         addressed_here
       end

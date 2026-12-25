@@ -23,3 +23,5 @@ The permission is `manage_platform_support`, granted to platform steward, platfo
 ## Upgrading
 
 Run the migrations, then the RBAC seed so existing platforms get the new permission.
+
+Deleting an operator platform is refused while hosted platforms still have requests addressed to it. Purging a person removes their own requests; their work on other requests stays, without their name.

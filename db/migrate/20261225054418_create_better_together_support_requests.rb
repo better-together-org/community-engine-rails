@@ -9,7 +9,8 @@ class CreateBetterTogetherSupportRequests < ActiveRecord::Migration[7.2]
     add_index TABLE, %i[recipient_platform_id status] unless index_exists?(TABLE, %i[recipient_platform_id status])
     add_index TABLE, :guest_email unless index_exists?(TABLE, :guest_email)
     add_reference_once(:platform, :better_together_platforms, :cascade)
-    add_reference_once(:recipient_platform, :better_together_platforms, :cascade)
+    # No cascade: removing an operator must not silently delete what hosted platforms asked it.
+    add_reference_once(:recipient_platform, :better_together_platforms, nil)
     add_reference_once(:requester, :better_together_people, :nullify)
     add_reference_once(:assignee, :better_together_people, :nullify)
     add_reference_once(:parent, TABLE, :nullify)

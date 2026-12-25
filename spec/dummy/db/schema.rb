@@ -3459,7 +3459,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_054421) do
   add_foreign_key "better_together_support_requests", "better_together_people", column: "assignee_id", on_delete: :nullify
   add_foreign_key "better_together_support_requests", "better_together_people", column: "requester_id", on_delete: :nullify
   add_foreign_key "better_together_support_requests", "better_together_platforms", column: "platform_id", on_delete: :cascade
-  add_foreign_key "better_together_support_requests", "better_together_platforms", column: "recipient_platform_id", on_delete: :cascade
+  add_foreign_key "better_together_support_requests", "better_together_platforms", column: "recipient_platform_id"
   add_foreign_key "better_together_support_requests", "better_together_support_requests", column: "parent_id", on_delete: :nullify
   add_foreign_key "better_together_trusted_domain_events", "better_together_people", column: "actor_id", on_delete: :nullify
   add_foreign_key "better_together_trusted_domain_events", "better_together_people", column: "subject_id", on_delete: :nullify

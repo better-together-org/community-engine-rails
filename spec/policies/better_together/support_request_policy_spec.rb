@@ -58,4 +58,26 @@ RSpec.describe BetterTogether::SupportRequestPolicy, :support_platforms do
   it 'never allows deletion' do
     on(tenant) { expect(described_class.new(tenant_staff, member_request).destroy?).to be(false) }
   end
+
+  describe 'escalation and accounts without a person' do
+    let(:request) { create(:better_together_support_request, platform: tenant, requester: member.person) }
+
+    it 'does not escalate a closed request or one already escalated' do
+      closed = create(:better_together_support_request, platform: tenant, requester: member.person, status: 'closed')
+      create(:better_together_support_request, platform: tenant, requester: tenant_staff.person, parent: request)
+
+      on(tenant) do
+        expect(described_class.new(tenant_staff, closed).escalate?).to be(false)
+        expect(described_class.new(tenant_staff, request).escalate?).to be(false)
+      end
+    end
+
+    it 'lists nothing for an account without a person' do
+      on(tenant) do
+        user = instance_double(BetterTogether::User, person: nil)
+
+        expect(described_class::Scope.new(user, BetterTogether::SupportRequest).resolve).to be_empty
+      end
+    end
+  end
 end

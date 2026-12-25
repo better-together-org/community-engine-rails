@@ -2,5 +2,5 @@ fr:
   activerecord:
     models:
       better_together/support_message:
-        one: Support message
-        other: Support messages
+        one: Message d’assistance
+        other: Messages d’assistance
