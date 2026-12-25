@@ -23,7 +23,7 @@
 
       <article class="card mb-4" itemscope itemtype="http://schema.org/BlogPosting">
         <div class="card-body">
-          <header class="mb-3 d-flex align-items-start justify-content-between">
+          <header class="mb-3 d-flex flex-wrap gap-2 align-items-start justify-content-between">
             <div>
               <h1 class="display-6 mb-1" itemprop="headline"><%= @post.title %></h1>
 
@@ -83,7 +83,7 @@
               </div>
             </div>
 
-            <div class="ms-2 d-flex align-items-start">
+            <div class="ms-2 d-flex flex-wrap gap-2 align-items-start">
               <% if current_person %>
                 <div class="post-follow mb-2">
                   <%= render 'better_together/follows/toggle', followable: @post, kind: :post %>
