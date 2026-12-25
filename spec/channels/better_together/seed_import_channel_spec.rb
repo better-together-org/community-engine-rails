@@ -20,13 +20,20 @@ RSpec.describe BetterTogether::SeedImportChannel do
     subscribe_as(create(:better_together_user, :confirmed))
 
     expect(subscription).to be_confirmed
-    expect(subscription).to have_stream_from(Turbo::StreamsChannel.verified_stream_name(signed))
+    expect(subscription).to have_stream_from("seed_import_live:#{Turbo::StreamsChannel.verified_stream_name(signed)}")
   end
 
   it 'rejects a signed-in person without access, even with a valid stream name' do
     subscribe_as(create(:better_together_user, :confirmed))
 
     expect(subscription).to be_rejected
+  end
+
+  it 'sends signals only to a stream the page never signs, so Turbo\'s own channel hears nothing' do
+    broadcast = described_class.broadcast_streamables(platform)
+
+    expect { Turbo::StreamsChannel.broadcast_refresh_to(*broadcast) }
+      .not_to have_broadcasted_to(Turbo::StreamsChannel.verified_stream_name(signed))
   end
 
   it 'rejects a tampered stream name' do

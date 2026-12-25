@@ -56,7 +56,7 @@ RSpec.describe BetterTogether::SeedImport do
 
   it 'tells open wizard pages to reload when its status changes, and carries no record data' do
     import
-    expect(Turbo::StreamsChannel).to receive(:broadcast_refresh_to).with(platform, :seed_import)
+    expect(Turbo::StreamsChannel).to receive(:broadcast_refresh_to).with('seed_import_live', platform, :seed_import)
 
     import.update!(status: 'previewing')
   end

@@ -106,7 +106,7 @@ module BetterTogether
     # Tells open wizard pages to reload. The signal carries no data: each page fetches its state with its own
     # authorization.
     def announce_status
-      Turbo::StreamsChannel.broadcast_refresh_to(platform, :seed_import)
+      Turbo::StreamsChannel.broadcast_refresh_to(*BetterTogether::SeedImportChannel.broadcast_streamables(platform))
     rescue StandardError => e
       Rails.logger.warn("SeedImport #{id}: status not sent: #{e.class}: #{e.message}")
     end

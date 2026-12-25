@@ -21,7 +21,7 @@
         <% progress = BetterTogether::Seeds::ImportProgress.read(import) if import.planting? %>
         <% turbo_refreshes_with method: :morph, scroll: :preserve %>
         <%= turbo_stream_from @platform, :seed_import, channel: BetterTogether::SeedImportChannel,
-                                                       id: 'seed-import-stream', data: { turbo_permanent: true } %>
+                                                       id: "seed-import-stream-#{@platform.id}", data: { turbo_permanent: true } %>
         <%# The count sits outside the live region, so only a change of phase is announced. %>
         <div id="seed-import-progress" class="alert alert-info" data-controller="better_together--auto-refresh"
              data-better_together--auto-refresh-state-value="<%= import.status %>">

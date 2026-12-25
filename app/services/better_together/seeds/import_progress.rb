@@ -18,6 +18,8 @@ module BetterTogether
 
       def self.clear(import)
         Rails.cache.delete(key(import))
+      rescue StandardError => e
+        Rails.logger.warn("SeedImport #{import.id}: progress not cleared: #{e.class}: #{e.message}")
       end
 
       def self.key(import)
@@ -35,9 +37,10 @@ module BetterTogether
         return if @sent_at && done < total && clock - @sent_at < INTERVAL
 
         started = clock
-        publish(done:, total:)
+        sent = publish(done:, total:)
         @sent_at = clock
-        @strikes += 1 if @sent_at - started > SLOW
+        # Only consecutive failures or slow sends count, each call once.
+        @strikes = sent && @sent_at - started <= SLOW ? 0 : @strikes + 1
       end
 
       private
@@ -49,12 +52,13 @@ module BetterTogether
       def publish(progress)
         Rails.cache.write(self.class.key(@import), progress, expires_in: 1.day)
         content = "#{progress[:done]} / #{progress[:total]}"
-        Turbo::StreamsChannel.broadcast_update_to(@import.platform, :seed_import,
+        Turbo::StreamsChannel.broadcast_update_to(*BetterTogether::SeedImportChannel.broadcast_streamables(@import.platform),
                                                   target: 'seed-import-progress-count', content:)
+        true
       rescue StandardError => e
         # Progress is a convenience: losing it must never fail the import, and a dead cable must not slow it.
-        @strikes += 1
         Rails.logger.warn("SeedImport #{@import.id}: progress not sent: #{e.class}: #{e.message}")
+        false
       end
     end
   end

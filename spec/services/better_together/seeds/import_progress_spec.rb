@@ -31,6 +31,15 @@ RSpec.describe BetterTogether::Seeds::ImportProgress do
     expect(Turbo::StreamsChannel).to have_received(:broadcast_update_to).exactly(3).times
   end
 
+  it 'counts only consecutive failures' do
+    calls = 0
+    allow(Turbo::StreamsChannel).to receive(:broadcast_update_to) { raise IOError if (calls += 1).odd? }
+
+    8.times { progress.call(9, 9) }
+
+    expect(calls).to eq(8)
+  end
+
   it 'never fails an import when the cable is down' do
     allow(Turbo::StreamsChannel).to receive(:broadcast_update_to).and_raise(IOError, 'redis down')
 
