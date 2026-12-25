@@ -768,6 +768,24 @@ classDiagram
       concerns: BetterTogetherId, PlatformScoped, Privacy, PrivacyCeilingValidatable +1
       weak refs: owner: seeds
     }
+    class BetterTogether__SupportEvent["SupportEvent"] {
+      <<Model>>
+      table: better_together_support_events
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__SupportMessage["SupportMessage"] {
+      <<Model>>
+      table: better_together_support_messages
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__SupportRequest["SupportRequest"] {
+      <<Model>>
+      table: better_together_support_requests
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
     class BetterTogether__TrustedDomainEvent["TrustedDomainEvent"] {
       <<Model>>
       table: better_together_trusted_domain_events
@@ -1049,6 +1067,17 @@ classDiagram
   BetterTogether__ShortLink --> BetterTogether__Person : creator
   BetterTogether__SocialMediaAccount --> BetterTogether__Platform : platform
   BetterTogether__SocialMediaAccount --> BetterTogether__ContactDetail : contact_detail
+  BetterTogether__SupportEvent --> BetterTogether__Platform : platform
+  BetterTogether__SupportEvent --> BetterTogether__SupportRequest : support_request
+  BetterTogether__SupportEvent --> BetterTogether__Person : actor
+  BetterTogether__SupportMessage --> BetterTogether__Platform : platform
+  BetterTogether__SupportMessage --> BetterTogether__SupportRequest : support_request
+  BetterTogether__SupportMessage --> BetterTogether__Person : author
+  BetterTogether__SupportRequest --> BetterTogether__Platform : platform
+  BetterTogether__SupportRequest --> BetterTogether__Platform : recipient_platform
+  BetterTogether__SupportRequest --> BetterTogether__Person : requester
+  BetterTogether__SupportRequest --> BetterTogether__Person : assignee
+  BetterTogether__SupportRequest --> BetterTogether__SupportRequest : parent
   BetterTogether__TrustedDomainEvent --> BetterTogether__Platform : platform
   BetterTogether__TrustedDomainEvent --> BetterTogether__PlatformTrustedDomain : platform_trusted_domain
   BetterTogether__TrustedDomainEvent --> BetterTogether__Person : actor

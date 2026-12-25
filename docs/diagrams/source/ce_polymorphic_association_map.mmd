@@ -313,6 +313,9 @@ flowchart TB
     BetterTogether__SeedProvenance_polymorphic_summary["SeedProvenance\nowner: seeds"]
     BetterTogether__ShortLink_polymorphic_summary["ShortLink\ntarget: linkable, owner: seeds, owner: string_translations"]
     BetterTogether__SocialMediaAccount_polymorphic_summary["SocialMediaAccount\nowner: seeds"]
+    BetterTogether__SupportEvent_polymorphic_summary["SupportEvent\nowner: seeds"]
+    BetterTogether__SupportMessage_polymorphic_summary["SupportMessage\nowner: seeds"]
+    BetterTogether__SupportRequest_polymorphic_summary["SupportRequest\nowner: seeds"]
     BetterTogether__TrustedDomainEvent_polymorphic_summary["TrustedDomainEvent\nowner: seeds"]
     BetterTogether__Weather__CurrentCondition_polymorphic_summary["Weather::CurrentCondition\nowner: seeds"]
     BetterTogether__Weather__Forecast_polymorphic_summary["Weather::Forecast\nowner: seeds"]
@@ -366,7 +369,10 @@ flowchart TB
     BetterTogether__Redirect_polymorphic_summary ~~~ BetterTogether__SeedProvenance_polymorphic_summary
     BetterTogether__SeedProvenance_polymorphic_summary ~~~ BetterTogether__ShortLink_polymorphic_summary
     BetterTogether__ShortLink_polymorphic_summary ~~~ BetterTogether__SocialMediaAccount_polymorphic_summary
-    BetterTogether__SocialMediaAccount_polymorphic_summary ~~~ BetterTogether__TrustedDomainEvent_polymorphic_summary
+    BetterTogether__SocialMediaAccount_polymorphic_summary ~~~ BetterTogether__SupportEvent_polymorphic_summary
+    BetterTogether__SupportEvent_polymorphic_summary ~~~ BetterTogether__SupportMessage_polymorphic_summary
+    BetterTogether__SupportMessage_polymorphic_summary ~~~ BetterTogether__SupportRequest_polymorphic_summary
+    BetterTogether__SupportRequest_polymorphic_summary ~~~ BetterTogether__TrustedDomainEvent_polymorphic_summary
     BetterTogether__TrustedDomainEvent_polymorphic_summary ~~~ BetterTogether__Weather__CurrentCondition_polymorphic_summary
     BetterTogether__Weather__CurrentCondition_polymorphic_summary ~~~ BetterTogether__Weather__Forecast_polymorphic_summary
     BetterTogether__Weather__Forecast_polymorphic_summary ~~~ BetterTogether__Weather__Location_polymorphic_summary

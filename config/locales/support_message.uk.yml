@@ -1,0 +1,8 @@
+uk:
+  activerecord:
+    models:
+      better_together/support_message:
+        one: Повідомлення підтримки
+        few: Повідомлення підтримки
+        many: Повідомлень підтримки
+        other: Повідомлення підтримки

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_054421) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2743,6 +2743,61 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
     t.index ["service_type"], name: "index_better_together_storage_configurations_on_service_type"
   end
 
+  create_table "better_together_support_events", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "support_request_id", null: false
+    t.uuid "actor_id"
+    t.string "action", null: false
+    t.index ["actor_id"], name: "index_better_together_support_events_on_actor_id"
+    t.index ["platform_id"], name: "index_better_together_support_events_on_platform_id"
+    t.index ["support_request_id"], name: "index_better_together_support_events_on_support_request_id"
+  end
+
+  create_table "better_together_support_messages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "support_request_id", null: false
+    t.uuid "author_id"
+    t.text "body", null: false
+    t.string "kind", null: false
+    t.string "source", null: false
+    t.index ["author_id"], name: "index_better_together_support_messages_on_author_id"
+    t.index ["platform_id"], name: "index_better_together_support_messages_on_platform_id"
+    t.index ["support_request_id"], name: "index_better_together_support_messages_on_support_request_id"
+  end
+
+  create_table "better_together_support_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "recipient_platform_id", null: false
+    t.uuid "requester_id"
+    t.uuid "assignee_id"
+    t.uuid "parent_id"
+    t.text "guest_name"
+    t.string "guest_email"
+    t.string "category", null: false
+    t.text "subject", null: false
+    t.string "status", null: false
+    t.string "source", null: false
+    t.datetime "confirmed_at"
+    t.datetime "resolved_at"
+    t.datetime "closed_at"
+    t.index ["assignee_id"], name: "index_better_together_support_requests_on_assignee_id"
+    t.index ["guest_email"], name: "index_better_together_support_requests_on_guest_email"
+    t.index ["parent_id"], name: "index_better_together_support_requests_on_parent_id"
+    t.index ["platform_id"], name: "index_better_together_support_requests_on_platform_id"
+    t.index ["recipient_platform_id", "status"], name: "idx_on_recipient_platform_id_status_a8affa1173"
+    t.index ["recipient_platform_id"], name: "idx_on_recipient_platform_id_4f1e430e53"
+    t.index ["requester_id"], name: "index_better_together_support_requests_on_requester_id"
+  end
+
   create_table "better_together_trusted_domain_events", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -3395,6 +3450,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_170000) do
   add_foreign_key "better_together_social_media_accounts", "better_together_contact_details", column: "contact_detail_id"
   add_foreign_key "better_together_social_media_accounts", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_storage_configurations", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_support_events", "better_together_people", column: "actor_id", on_delete: :nullify
+  add_foreign_key "better_together_support_events", "better_together_platforms", column: "platform_id", on_delete: :cascade
+  add_foreign_key "better_together_support_events", "better_together_support_requests", column: "support_request_id", on_delete: :cascade
+  add_foreign_key "better_together_support_messages", "better_together_people", column: "author_id", on_delete: :nullify
+  add_foreign_key "better_together_support_messages", "better_together_platforms", column: "platform_id", on_delete: :cascade
+  add_foreign_key "better_together_support_messages", "better_together_support_requests", column: "support_request_id", on_delete: :cascade
+  add_foreign_key "better_together_support_requests", "better_together_people", column: "assignee_id", on_delete: :nullify
+  add_foreign_key "better_together_support_requests", "better_together_people", column: "requester_id", on_delete: :nullify
+  add_foreign_key "better_together_support_requests", "better_together_platforms", column: "platform_id", on_delete: :cascade
+  add_foreign_key "better_together_support_requests", "better_together_platforms", column: "recipient_platform_id"
+  add_foreign_key "better_together_support_requests", "better_together_support_requests", column: "parent_id", on_delete: :nullify
   add_foreign_key "better_together_trusted_domain_events", "better_together_people", column: "actor_id", on_delete: :nullify
   add_foreign_key "better_together_trusted_domain_events", "better_together_people", column: "subject_id", on_delete: :nullify
   add_foreign_key "better_together_trusted_domain_events", "better_together_platform_trusted_domains", column: "platform_trusted_domain_id", on_delete: :nullify

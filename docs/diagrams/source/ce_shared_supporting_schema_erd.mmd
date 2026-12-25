@@ -107,6 +107,17 @@ erDiagram
   EXT_PERSON o|--o{ SHORT_LINKS : "creator / creator_id"
   EXT_PLATFORM o|--o{ SOCIAL_MEDIA_ACCOUNTS : "platform / platform_id"
   CONTACT_DETAILS ||--o{ SOCIAL_MEDIA_ACCOUNTS : "contact_detail / contact_detail_id"
+  EXT_PLATFORM o|--o{ SUPPORT_EVENTS : "platform / platform_id"
+  SUPPORT_REQUESTS ||--o{ SUPPORT_EVENTS : "support_request / support_request_id"
+  EXT_PERSON o|--o{ SUPPORT_EVENTS : "actor / actor_id"
+  EXT_PLATFORM o|--o{ SUPPORT_MESSAGES : "platform / platform_id"
+  SUPPORT_REQUESTS ||--o{ SUPPORT_MESSAGES : "support_request / support_request_id"
+  EXT_PERSON o|--o{ SUPPORT_MESSAGES : "author / author_id"
+  EXT_PLATFORM o|--o{ SUPPORT_REQUESTS : "platform / platform_id"
+  EXT_PLATFORM ||--o{ SUPPORT_REQUESTS : "recipient_platform / recipient_platform_id"
+  EXT_PERSON o|--o{ SUPPORT_REQUESTS : "requester / requester_id"
+  EXT_PERSON o|--o{ SUPPORT_REQUESTS : "assignee / assignee_id"
+  SUPPORT_REQUESTS o|--o{ SUPPORT_REQUESTS : "parent / parent_id"
   EXT_PLATFORM ||--o{ TRUSTED_DOMAIN_EVENTS : "platform / platform_id"
   PLATFORM_TRUSTED_DOMAINS o|--o{ TRUSTED_DOMAIN_EVENTS : "platform_trusted_domain / platform_trusted_domain_id"
   EXT_PERSON o|--o{ TRUSTED_DOMAIN_EVENTS : "actor / actor_id"
@@ -601,6 +612,35 @@ erDiagram
     platform_name string
     privacy string
     url string
+  }
+
+  SUPPORT_EVENTS {
+    actor_id uuid
+    platform_id uuid
+    support_request_id uuid
+    action string
+  }
+
+  SUPPORT_MESSAGES {
+    author_id uuid
+    platform_id uuid
+    support_request_id uuid
+    kind string
+    source string
+    body text
+  }
+
+  SUPPORT_REQUESTS {
+    assignee_id uuid
+    parent_id uuid
+    platform_id uuid
+    recipient_platform_id uuid
+    requester_id uuid
+    category string
+    guest_email string
+    source string
+    status string
+    guest_name text
   }
 
   TRUSTED_DOMAIN_EVENTS {

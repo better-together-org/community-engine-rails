@@ -1,0 +1,6 @@
+es:
+  activerecord:
+    models:
+      better_together/support_message:
+        one: Mensaje de soporte
+        other: Mensajes de soporte

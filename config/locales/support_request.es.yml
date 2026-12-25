@@ -1,0 +1,6 @@
+es:
+  activerecord:
+    models:
+      better_together/support_request:
+        one: Solicitud de ayuda
+        other: Solicitudes de ayuda
