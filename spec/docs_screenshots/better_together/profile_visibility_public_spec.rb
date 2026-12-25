@@ -59,10 +59,10 @@ RSpec.describe 'Documentation screenshots for public profiles', # rubocop:disabl
 
     it "captures the platform ceiling warning, #{variant}" do # rubocop:disable RSpec/NoExpectationExample
       host_platform.update!(privacy: 'private')
-      callout = { id: 'ceiling', selector: '#profile-visibility-settings [data-privacy-ceiling]',
+      callout = { id: 'ceiling', selector: '#profile-visibility-ceiling',
                   title: 'Platform limit', bullets: ['Says when the platform would hide a public profile.'] }
       capture('public_ceiling', annotated, callout) do
-        open_privacy_tab('#profile-visibility-settings [data-privacy-ceiling]')
+        open_privacy_tab('#profile-visibility-ceiling')
       end
     end
 

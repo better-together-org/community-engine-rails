@@ -45,9 +45,11 @@
           <% end %>
         </fieldset>
 
-        <% if choices.include?('public') %>
-          <%# The personal community does not cap its person, so only the platform is asked. %>
-          <%= privacy_ceiling_notice(person, community: nil) %>
+        <% if choices.include?('public') && BetterTogether::ProfileVisibility.capped?('public') %>
+          <div class="alert alert-warning small py-2" role="note" id="profile-visibility-ceiling">
+            <i class="fa-solid fa-triangle-exclamation me-1" aria-hidden="true"></i>
+            <%= t('ceiling_note', scope:) %>
+          </div>
         <% end %>
 
         <div class="table-responsive" role="region" tabindex="0" aria-labelledby="profile-visibility-preview-caption">

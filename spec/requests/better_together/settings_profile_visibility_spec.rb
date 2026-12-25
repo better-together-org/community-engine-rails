@@ -107,8 +107,7 @@ RSpec.describe 'Profile visibility settings', :no_auth do
 
       get better_together.settings_path(locale:)
 
-      notice = Nokogiri::HTML(response.body).at_css('#profile-visibility-settings [data-privacy-ceiling]')
-      expect(notice['data-privacy-ceiling-source']).to eq('platform')
+      expect(Nokogiri::HTML(response.body).at_css('#profile-visibility-ceiling')).to be_present
     end
 
     it 'does not warn on a public platform although the personal community is private (AC-V13)' do
@@ -116,7 +115,7 @@ RSpec.describe 'Profile visibility settings', :no_auth do
 
       get better_together.settings_path(locale:)
 
-      expect(Nokogiri::HTML(response.body).at_css('#profile-visibility-settings [data-privacy-ceiling]')).to be_nil
+      expect(Nokogiri::HTML(response.body).at_css('#profile-visibility-ceiling')).to be_nil
     end
 
     it 'says invited people can see a public profile on a private platform (AC-V2, AC-V13)' do

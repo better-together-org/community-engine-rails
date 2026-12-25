@@ -276,11 +276,13 @@ module BetterTogether
 
     # Only for viewers who get the calendar tab: loading it can create the person's calendar.
     def load_calendar_collections
-      return unless calendar_section_visible?
-
-      @person.preload_calendar_associations!
-      @all_calendar_events = @person.all_calendar_events
+      @all_calendar_events = calendar_section_visible? ? person_calendar_events : []
       categorize_person_events(@all_calendar_events)
+    end
+
+    def person_calendar_events
+      @person.preload_calendar_associations!
+      @person.all_calendar_events
     end
 
     def calendar_section_visible?

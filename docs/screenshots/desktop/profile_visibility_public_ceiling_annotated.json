@@ -10,7 +10,7 @@
   "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_public_spec.rb",
   "callouts": [
     {
-      "selector": "#profile-visibility-settings [data-privacy-ceiling]",
+      "selector": "#profile-visibility-ceiling",
       "title": "Platform limit",
       "bullets": [
         "Says when the platform would hide a public profile."

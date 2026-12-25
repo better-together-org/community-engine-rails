@@ -5060,6 +5060,10 @@ fr:
             et les activités affichées sur votre profil au public que vous choisissez.
             Vous pouvez revenir à un profil privé à tout moment. Les copies que d’autres
             ont déjà enregistrées ou partagées ne peuvent pas être rappelées.
+        ceiling_note: 'Cette plateforme n’est pas publique : si vous choisissez Public,
+          seuls les membres connectés et les personnes invitées pourront ouvrir votre
+          profil pour le moment. Si la plateforme devient publique, tout le monde
+          pourra l’ouvrir.'
         change_link: Modifier la visibilité du profil
         contact_note: Les coordonnées que vous avez marquées comme publiques sont
           montrées au même public que votre profil.

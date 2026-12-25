@@ -4926,6 +4926,9 @@ en:
             the activity listed on your profile to the audience you choose. You can
             return to private at any time. Copies others have already saved or shared
             cannot be recalled.
+        ceiling_note: This platform is not public, so choosing Public opens your profile
+          only to signed-in members and invited people for now. If the platform becomes
+          public, anyone will be able to open it.
         change_link: Change profile visibility
         contact_note: Contact details you have marked public are shown to the same
           audience as your profile.
