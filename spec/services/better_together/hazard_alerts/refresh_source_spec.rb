@@ -1,0 +1,92 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe BetterTogether::HazardAlerts::RefreshSource do
+  let(:source) { create(:hazard_alerts_source) }
+
+  def refresh(now: Time.current) = described_class.call(source.reload, now:)
+
+  def events
+    seen = []
+    subscriber = ActiveSupport::Notifications.subscribe(/hazard_alerts\.better_together\z/) do |event|
+      seen << event.name.split('.').first
+    end
+    yield
+    seen
+  ensure
+    ActiveSupport::Notifications.unsubscribe(subscriber)
+  end
+
+  it 'stores new alerts with their polygon and records the success' do
+    provider_returns(alert_data('a', geometry: square(-57.9, 48.9), area_codes: ['z1']))
+
+    expect(events { refresh }).to eq(['issued'])
+    alert = source.alerts.sole
+    expect(alert).to have_attributes(external_key: 'a', area_codes: ['z1'], ended_at: nil)
+    expect(alert.reload.area).to be_present
+    expect(source.reload).to be_fresh
+  end
+
+  it 'updates a changed alert and stays quiet about an unchanged one' do
+    provider_returns(alert_data('a', level_key: 'low'))
+    refresh
+
+    expect(events { refresh }).to be_empty
+    provider_returns(alert_data('a', level_key: 'high'))
+    expect(events { refresh }).to eq(['updated'])
+    expect(source.alerts.sole.level_key).to eq('high')
+  end
+
+  it 'closes alerts reported ended or no longer listed' do
+    provider_returns(alert_data('a'), alert_data('b'))
+    refresh
+    provider_returns(alert_data('a', active: false))
+
+    expect(events { refresh }).to contain_exactly('ended', 'ended')
+    expect(source.alerts.open).to be_empty
+  end
+
+  it 'opens a new row when an ended alert is issued again' do
+    provider_returns(alert_data('a'))
+    refresh
+    provider_returns
+    refresh
+    provider_returns(alert_data('a'))
+    refresh
+
+    expect(source.alerts.count).to eq(2)
+    expect(source.alerts.open.count).to eq(1)
+  end
+
+  context 'when the service cannot be trusted' do
+    before do
+      provider_returns(alert_data('a'))
+      refresh(now: 1.hour.ago)
+    end
+
+    it 'keeps every alert after an incomplete response' do
+      provider_returns(complete: false)
+      refresh
+
+      expect(source.alerts.open.count).to eq(1)
+      expect(source.reload).to have_attributes(last_error: 'the response was incomplete')
+      expect(source).not_to be_fresh
+    end
+
+    it 'keeps every alert when the provider raises' do
+      FakeHazardAlertProvider.error = BetterTogether::HazardAlerts::Providers::Base::Error.new('HTTP 503')
+      refresh
+
+      expect(source.alerts.open.count).to eq(1)
+      expect(source.reload.last_error).to include('HTTP 503')
+    end
+  end
+
+  it 'tells the provider what its coverage needs' do
+    create(:hazard_alerts_coverage, source:, area_codes: ['z1'])
+    refresh
+
+    expect(FakeHazardAlertProvider.last_scope.area_codes).to eq(['z1'])
+  end
+end

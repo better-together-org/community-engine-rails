@@ -75,6 +75,11 @@ module BetterTogether # rubocop:disable Metrics/ModuleLength
   # Default on; operators turn it off with BETTER_TOGETHER_WEATHER_ENABLED=false.
   mattr_accessor :weather_enabled
   self.weather_enabled = !%w[false 0 off no].include?(ENV.fetch('BETTER_TOGETHER_WEATHER_ENABLED', 'true').to_s.downcase)
+
+  # Official hazard alerts. Hosts may turn them off; when on, nothing runs until a source is loaded.
+  mattr_accessor :hazard_alerts_enabled
+  self.hazard_alerts_enabled =
+    !%w[false 0 off no].include?(ENV.fetch('BETTER_TOGETHER_HAZARD_ALERTS_ENABLED', 'true').to_s.downcase)
   # :gem (engine migrations run in place) or :install (copied into db/migrate); recorded by the installer
   mattr_accessor :host_migrations_mode
   self.host_migrations_mode = :gem

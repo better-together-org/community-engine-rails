@@ -79,6 +79,15 @@ states:
   someone_elses:
     label: Someone else's
     description: The record belongs to another person.
+  active:
+    label: Active
+    description: A hazard alert its source currently reports.
+  ended:
+    label: Ended
+    description: A hazard alert its source no longer reports.
+  configured:
+    label: Configured
+    description: Host configuration loaded by an operator, for example an alert source.
   new:
     label: New record
     description: Used for create actions, where no persisted record exists yet.

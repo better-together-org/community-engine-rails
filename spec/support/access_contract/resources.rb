@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe]
+       JoatuRequestProbe, PlatformProbe, HazardAlertProbe, HazardAlertSourceProbe, HazardAlertCoverageProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -391,6 +391,71 @@ module AccessContractProbe
         @details = @owners.transform_values { |user| user.person.contact_detail }
         unclaimed = make_privacy(create(:better_together_person), 'public')
         @details['unclaimed'] = unclaimed.contact_detail.reload
+      end
+    end
+
+    # Feed-owned public warnings: an active one and an ended one.
+    class HazardAlertProbe < Base
+      KEY = 'hazard_alert'
+      POLICY = 'BetterTogether::HazardAlerts::AlertPolicy'
+      MODEL = 'BetterTogether::HazardAlerts::Alert'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        return model_class.new if target == :new
+
+        @alerts.fetch(state)
+      end
+
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      private
+
+      def build_fixtures
+        source = create(:hazard_alerts_source)
+        @alerts = { 'active' => create(:hazard_alerts_alert, source:),
+                    'ended' => create(:hazard_alerts_alert, source:, ended_at: Time.current) }
+      end
+    end
+
+    # Host configuration: a source, managed by host stewards.
+    class HazardAlertSourceProbe < Base
+      KEY = 'hazard_alert_source'
+      POLICY = 'BetterTogether::HazardAlerts::SourcePolicy'
+      MODEL = 'BetterTogether::HazardAlerts::Source'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, _state)
+        return model_class.new if target == :new
+
+        @record
+      end
+
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      private
+
+      def build_fixtures
+        @record = create(:hazard_alerts_source)
+      end
+    end
+
+    # Host configuration: which settlements a source covers.
+    class HazardAlertCoverageProbe < HazardAlertSourceProbe
+      KEY = 'hazard_alert_coverage'
+      POLICY = 'BetterTogether::HazardAlerts::CoveragePolicy'
+      MODEL = 'BetterTogether::HazardAlerts::Coverage'
+
+      private
+
+      def build_fixtures
+        @record = create(:hazard_alerts_coverage)
       end
     end
   end

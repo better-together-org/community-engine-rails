@@ -1,0 +1,50 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  module HazardAlerts
+    # A configured alert feed. provider_key selects the adapter from HazardAlerts::Registry;
+    # config carries that adapter's settings.
+    class Source < ApplicationRecord
+      ERROR_LIMIT = 2000
+
+      has_many :alerts, class_name: 'BetterTogether::HazardAlerts::Alert',
+                        dependent: :destroy, inverse_of: :source
+      has_many :coverages, class_name: 'BetterTogether::HazardAlerts::Coverage',
+                           dependent: :destroy, inverse_of: :source
+
+      validates :identifier, presence: true, uniqueness: true, length: { maximum: 100 }
+      validates :provider_key, presence: true
+      validate :provider_key_registered
+
+      scope :enabled, -> { where(enabled: true) }
+
+      def self.extra_permitted_attributes
+        super + %i[identifier provider_key enabled]
+      end
+
+      def provider
+        Registry.build(provider_key, config)
+      end
+
+      def fresh?(now: Time.current)
+        last_success_at.present? && last_success_at > now - STALE_AFTER
+      end
+
+      def record_success!(now: Time.current)
+        update!(last_success_at: now, last_error: nil, last_error_at: nil)
+      end
+
+      def record_error!(message, now: Time.current)
+        update!(last_error: message.to_s.truncate(ERROR_LIMIT), last_error_at: now)
+      end
+
+      private
+
+      def provider_key_registered
+        return if provider_key.blank? || Registry.registered?(provider_key)
+
+        errors.add(:provider_key, :inclusion)
+      end
+    end
+  end
+end

@@ -73,6 +73,8 @@ module BetterTogether
       snippets_enabled Boolean, default: true
       # Host-wide settlement weather switch, read on the host platform only (see Weather.feature_enabled?).
       weather_enabled Boolean, default: true
+      # Host-wide hazard alerts switch, read on the host platform only (see HazardAlerts.feature_enabled?).
+      hazard_alerts_enabled Boolean, default: true
     end
 
     # Alias the database url column to host_url for clarity
