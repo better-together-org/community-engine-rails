@@ -1,0 +1,16 @@
+---
+title: Domains and sign-in tab
+journey_step: As a platform manager, I decide whether other apps may sign people in
+  here.
+audience:
+- platform_manager
+- platform_steward
+- developer
+callouts:
+- :id: switch
+  :title: Sign-in for other apps
+  :description: Off by default. Shows the address apps use as their provider.
+accessibility_notes: Controls are labelled and described; the table scrolls in a focusable
+  region.
+slug: oidc_provider_switch
+device: mobile

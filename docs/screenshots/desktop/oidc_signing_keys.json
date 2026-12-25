@@ -1,0 +1,83 @@
+{
+  "name": "oidc_signing_keys",
+  "device": "desktop",
+  "url": "/en/host/platforms/test-host-community/signing_keys",
+  "title": "Signing keys | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_signing_keys",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_identity_provider_spec.rb",
+  "callouts": [
+    {
+      "selector": "#rotate-oidc-signing-key-btn",
+      "title": "Rotate key",
+      "bullets": [
+        "Creates a new signing key; tokens signed with the old one keep working."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 216.0,
+        "width": 111.484375,
+        "height": 38.0,
+        "right": 183.484375,
+        "bottom": 254.0,
+        "center_x": 127.7421875,
+        "center_y": 235.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 216.0,
+        "width": 111.484375,
+        "height": 38.0,
+        "right": 183.484375,
+        "bottom": 254.0,
+        "center_x": 127.7421875,
+        "center_y": 235.0
+      },
+      "placement": {
+        "side": "right",
+        "x": 203.48,
+        "y": 156.0,
+        "width": 380,
+        "height": 158,
+        "score": 1256.515625
+      }
+    },
+    {
+      "selector": "#oidc-signing-keys-table",
+      "title": "Keys and status",
+      "bullets": [
+        "Public key ids only. Private keys are never shown."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 270.0,
+        "width": 1296.0,
+        "height": 123.0,
+        "right": 1368.0,
+        "bottom": 393.0,
+        "center_x": 720.0,
+        "center_y": 331.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 270.0,
+        "width": 1296.0,
+        "height": 123.0,
+        "right": 1368.0,
+        "bottom": 393.0,
+        "center_x": 720.0,
+        "center_y": 331.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 413.0,
+        "width": 380,
+        "height": 132,
+        "score": 1064.0
+      }
+    }
+  ]
+}
