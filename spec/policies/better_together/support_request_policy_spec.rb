@@ -109,4 +109,14 @@ RSpec.describe BetterTogether::SupportRequestPolicy, :support_platforms do
       expect(described_class.new(nil, guest.call('open')).create?).to be(false)
     end
   end
+
+  it 'refuses a request for another platform, or under nobody’s name from an account' do
+    on(tenant) do
+      elsewhere = BetterTogether::SupportRequest.new(platform: host, requester: member.person)
+      nameless = BetterTogether::SupportRequest.new(platform: tenant, guest_email: 'g@example.test')
+
+      expect(described_class.new(member, elsewhere).create?).to be(false)
+      expect(described_class.new(member, nameless).create?).to be(false)
+    end
+  end
 end

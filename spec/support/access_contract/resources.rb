@@ -635,20 +635,11 @@ module AccessContractProbe
     class SupportBase < Base
       def owner_for(_state) = @owner
 
-      def record_for(target, state)
-        return new_support_record(world) if target == :new
-
+      def record_for(_target, state)
         @records.fetch(state)
       end
 
       private
-
-      # A guest may only create an unconfirmed request, so the probe asks for that one.
-      def new_support_record(world)
-        record = self.class::MODEL.constantize.new(platform: world.host, recipient_platform: world.host)
-        record.status = 'unconfirmed' if record.is_a?(BetterTogether::SupportRequest)
-        record
-      end
 
       def build_fixtures
         @owner = world.new_user
@@ -669,6 +660,15 @@ module AccessContractProbe
         'reply' => %i[reply? subject], 'reopen' => %i[reopen? subject], 'update' => %i[update? subject],
         'escalate' => %i[escalate? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
       }.freeze
+
+      # A new request is the actor's own, unconfirmed: the one shape everyone may create.
+      def policy_result(actor, spec, state)
+        return super unless spec.last == :new
+
+        record = BetterTogether::SupportRequest.new(platform: world.host, requester: actor&.person,
+                                                    status: 'unconfirmed')
+        policy_class.new(actor, record).public_send(spec.first) ? 'allow' : 'deny'
+      end
 
       private
 

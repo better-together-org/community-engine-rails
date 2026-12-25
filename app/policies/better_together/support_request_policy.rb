@@ -67,8 +67,12 @@ module BetterTogether
     private
 
     def plain_new_request?
-      [nil, agent&.id].include?(record.requester_id) && record.assignee_id.nil? && record.parent_id.nil? &&
-        starting_status?
+      own_new_request? && record.assignee_id.nil? && record.parent_id.nil? && starting_status?
+    end
+
+    # Filed on the platform being served, in the asker's own name (nobody's, for a guest).
+    def own_new_request?
+      record.platform_id == current_platform&.id && record.requester_id == agent&.id
     end
 
     # Without an account the request waits for email confirmation before staff see it.
