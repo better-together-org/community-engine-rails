@@ -167,6 +167,14 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
       expect(listed?(viewer, person)).to be(false)
     end
 
+    it 'bars someone removed from the platform whose community membership is still current' do
+      join_platform('active')
+      join_community('active')
+      host.person_platform_memberships.where(member: viewer.person).find_each { |m| m.update!(status: 'ended') }
+
+      expect(described_class.new(viewer, person).show?).to be(false)
+    end
+
     it 'keeps a member whose community role has expired on an open platform' do
       join_platform('active')
       join_community('active')

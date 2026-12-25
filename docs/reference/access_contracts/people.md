@@ -83,7 +83,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | 2 | `block` | Has the person blocked the actor (or the actor the person)? | deny |  |
 | 3 | `privacy_gate` | Is the profile effectively public? | allow |  |
 | 4 | `unclaimed_editor` | Is the person unclaimed (no confirmed linked user) and the actor a platform manager or steward, or a community organizer holding manage_unclaimed_profiles? | allow |  |
-| 5 | `platform_member` | Is the profile community-level (or public on a non-public platform) and is the actor an active member of this platform? A join request awaiting approval does not count. | allow |  |
+| 5 | `platform_member` | Is the profile community-level (or public on a non-public platform) and is the actor a member of this platform (PlatformMembers) who also shares it with them as a member or a community co-member? Suspended, removed, unconfirmed and waiting people count on neither side. | allow |  |
 | 6 | `conversation_identity` | Does the actor share a conversation with the person? (name and picture only, never the page or a listing) | allow |  |
 | 7 | `directory_permission` | Does a custom role grant read_person or list_person? | allow |  |
 | 8 | `member_status` | Is the actor a platform manager operating the member's status (not the profile)? | allow |  |

@@ -1,7 +1,7 @@
 {
   "name": "profile_visibility_community_member_annotated",
   "device": "mobile",
-  "url": "/en/p/person-a297f3280c109fa84c34",
+  "url": "/en/p/person-2bcf94056346992cd85e",
   "title": "Neighbourly Member | People | Test Host Community",
   "locale": "en",
   "role": "user",
@@ -10,7 +10,7 @@
   "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_community_spec.rb",
   "callouts": [
     {
-      "selector": "h1",
+      "selector": "#profile-name",
       "title": "Community profile",
       "bullets": [
         "What a platform member sees when they share no community with the person."

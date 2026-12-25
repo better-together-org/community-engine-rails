@@ -20,19 +20,26 @@ module BetterTogether
       relation.where.not(id: barred.select(:id))
     end
 
-    # Not members whatever else they hold: suspended from the platform or its community, not yet
-    # confirmed (sign-up creates the community row first), or waiting for a join request.
+    # Not members whatever else they hold: suspended or removed from the platform, suspended from its
+    # community, not yet confirmed (sign-up creates the community row first), or waiting to join.
     def barred
       suspended_platform = all_platform_memberships.where(status: 'suspended', role_id: baseline_role_ids)
       unconfirmed = all_platform_memberships.where(status: 'pending', role_id: baseline_role_ids)
 
-      person_ids(suspended_platform).or(person_ids(unconfirmed)).or(suspended_from_community).or(awaiting_approval)
+      person_ids(suspended_platform).or(person_ids(unconfirmed)).or(removed_from_platform)
+                                    .or(suspended_from_community).or(awaiting_approval)
     end
 
     private
 
     def person_ids(memberships)
       BetterTogether::Person.where(id: memberships.select(:member_id))
+    end
+
+    # The baseline row has ended or run out, and no other current platform role replaces it.
+    def removed_from_platform
+      person_ids(all_platform_memberships.history.where(role_id: baseline_role_ids))
+        .where.not(id: all_platform_memberships.current.select(:member_id))
     end
 
     def primary_community_memberships
