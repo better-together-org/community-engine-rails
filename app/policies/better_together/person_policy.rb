@@ -165,8 +165,14 @@ module BetterTogether
     end
 
     def conversation_partner?
-      agent.present? && record_on_current_platform? &&
-        self.class::Scope.new(user, BetterTogether::Person).conversation_partner_ids.include?(record.id)
+      return false unless agent && record.id != agent.id && record_on_current_platform?
+
+      agent.block_related_person_ids.exclude?(record.id) && shares_conversation?
+    end
+
+    def shares_conversation?
+      own = BetterTogether::ConversationParticipant.where(person_id: agent.id).select(:conversation_id)
+      BetterTogether::ConversationParticipant.where(conversation_id: own, person_id: record.id).exists?
     end
 
     def visible_in_scope?

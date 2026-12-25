@@ -199,7 +199,7 @@ module BetterTogether
       head :forbidden
     end
 
-    # True when the policy has nothing to say. Policies may answer per attachment.
+    # Asks the policy, per attachment if it can; allows only when it defines no check at all.
     def download_allowed?(policy, attachment_name)
       return policy.download_attachment?(attachment_name) if policy.class.method_defined?(:download_attachment?)
 

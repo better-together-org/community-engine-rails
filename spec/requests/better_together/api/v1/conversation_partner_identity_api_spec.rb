@@ -51,4 +51,18 @@ RSpec.describe 'API identity of a private conversation partner', :no_auth do
 
     expect(attributes.keys).to contain_exactly('name', 'profile_image_url')
   end
+
+  it 'cannot be probed with filters or sorting on hidden fields' do
+    url = "/api/v1/conversations/#{conversation.id}/participants"
+
+    ['filter[privacy]=private', "filter[identifier]=#{partner.identifier}"].each do |filter|
+      get "#{url}?#{filter}", headers: headers
+      expect(JSON.parse(response.body).fetch('data', [])).to be_empty
+    end
+
+    %w[privacy identifier slug].each do |field|
+      get "#{url}?sort=#{field}", headers: headers
+      expect(response).to have_http_status(:bad_request)
+    end
+  end
 end
