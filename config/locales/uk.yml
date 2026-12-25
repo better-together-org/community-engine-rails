@@ -299,6 +299,7 @@ uk:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Переклади багатого тексту
+        seo_title: Заголовок для пошуку та браузера
         show_title: Показати Заголовок
         slug: Слаг
         slugs: Слаги
@@ -4917,6 +4918,9 @@ uk:
         description_html: Опис у форматі з багатим текстом (підтримує форматування;
           має бути заповнена щонайменше одна локаль)
         name: Введіть ім'я (потрібно заповнити принаймні одну локаль)
+        seo_title: Необов’язково. Відображається у вкладці браузера, результатах пошуку
+          та попередньому перегляді посилань замість назви сторінки. Після нього додається
+          назва платформи.
         slug: URL‑friendly identifier (unique across locales)
       unpublished: Неопублікований
     short_links:

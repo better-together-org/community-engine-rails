@@ -82,6 +82,9 @@ module BetterTogether
     translates :title, type: :string
     alias name title
 
+    # Optional fuller title for the browser tab, search results and link previews.
+    translates :seo_title, type: :string
+
     translates :content, backend: :action_text
 
     slugged :title, min_length: 1, slug_uniqueness: false
@@ -92,6 +95,7 @@ module BetterTogether
 
     # Validations
     validates :title, presence: true
+    validates :seo_title, length: { maximum: 255 }
     validates :layout, inclusion: { in: PAGE_LAYOUTS }, allow_blank: true
     validates :platform_id, presence: true
     validates :source_id, uniqueness: { scope: :platform_id }, allow_blank: true

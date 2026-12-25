@@ -299,6 +299,7 @@ en:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Rich text translations
+        seo_title: Search and browser title
         show_title: Show Title
         slug: Slug
         slugs: Slugs
@@ -4844,6 +4845,8 @@ en:
         description_html: Rich-text description (supports formatting; at least one
           locale must be filled)
         name: Enter a name (at least one locale must be filled)
+        seo_title: Optional. Shown in the browser tab, search results and link previews
+          instead of the page title. The platform name is added after it.
         slug: URL‑friendly identifier (unique across locales)
       unpublished: Unpublished
     short_links:
