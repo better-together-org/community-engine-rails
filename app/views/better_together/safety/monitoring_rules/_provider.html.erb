@@ -1,0 +1,21 @@
+<% providers = BetterTogether::ContentMonitoring.providers.select(&:self_hosted?) %>
+<% if providers.any? %>
+  <div class="card shadow-sm border-0 mb-4" id="monitoring-provider">
+    <div class="card-body">
+      <h2 class="h5 mb-1"><%= t('better_together.monitoring_rules.provider.title') %></h2>
+      <p class="small text-body-secondary"><%= t('better_together.monitoring_rules.provider.hint') %></p>
+      <%= form_with url: safety_monitoring_provider_path(locale: I18n.locale), method: :patch,
+                    class: 'd-flex flex-wrap gap-2 align-items-end', id: 'monitoring-provider-form' do %>
+        <div>
+          <label class="form-label" for="monitoring-provider-select"><%= t('better_together.monitoring_rules.provider.label') %></label>
+          <%= select_tag :provider,
+                         options_for_select([[t('better_together.monitoring_rules.provider.none'), '']] +
+                                              providers.map { |provider| [provider.label, provider.name] },
+                                            (::Current.platform || ::Current.host_platform)&.content_monitoring_provider.to_s),
+                         id: 'monitoring-provider-select', class: 'form-select' %>
+        </div>
+        <%= submit_tag t('better_together.monitoring_rules.provider.save'), class: 'btn btn-primary', id: 'save-monitoring-provider' %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

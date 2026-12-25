@@ -1,0 +1,49 @@
+{
+  "name": "monitoring_provider",
+  "device": "desktop",
+  "url": "/en/host/safety/monitoring_rules",
+  "title": "Monitoring rules | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_provider",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb",
+  "callouts": [
+    {
+      "selector": "#monitoring-provider",
+      "title": "Stronger scanning, on your terms",
+      "bullets": [
+        "Only services the server operator defined",
+        "No names or account details are sent"
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 246.0,
+        "width": 1296.0,
+        "height": 167.0,
+        "right": 1368.0,
+        "bottom": 413.0,
+        "center_x": 720.0,
+        "center_y": 329.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 246.0,
+        "width": 1296.0,
+        "height": 167.0,
+        "right": 1368.0,
+        "bottom": 413.0,
+        "center_x": 720.0,
+        "center_y": 329.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 433.0,
+        "width": 380,
+        "height": 216,
+        "score": 1044.0
+      }
+    }
+  ]
+}

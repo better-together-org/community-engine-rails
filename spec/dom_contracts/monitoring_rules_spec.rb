@@ -24,6 +24,20 @@ RSpec.describe 'Monitoring rules DOM contract', :skip_host_setup, type: :request
     expect(page_html.at_css('#monitoring-rules-link')).to be_present
   end
 
+  it 'exposes the provider choice when the operator defined a self-hosted one', :aggregate_failures do
+    BetterTogether::ContentMonitoring.register_provider(
+      BetterTogether::ContentMonitoring::WebhookProvider.new(name: 'stub', endpoint: 'https://scanner.example.test',
+                                                             secret: 's' * 32, hosting: :self_hosted)
+    )
+
+    get better_together.safety_monitoring_rules_path(locale:)
+
+    expect(page_html.at_css('#monitoring-provider-form #monitoring-provider-select')).to be_present
+    expect(page_html.at_css('#save-monitoring-provider')).to be_present
+  ensure
+    BetterTogether.clear_adapters!(:content_monitoring)
+  end
+
   it 'exposes the flagged text card, the reveal page and the held notice', :aggregate_failures do
     rule.update!(severity: 'high')
     held = create(:better_together_post, :published, platform:, creator: user.person, title: rule.value)

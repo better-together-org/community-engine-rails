@@ -54,6 +54,19 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
                          bullets: ['Matched exactly, inside the platform', 'A match opens a safety case'])
   end
 
+  it 'captures the provider choice' do
+    BetterTogether::ContentMonitoring.register_provider(
+      BetterTogether::ContentMonitoring::WebhookProvider.new(name: 'local-scanner', label: 'Scanner on our server',
+                                                             endpoint: 'https://scanner.example.test',
+                                                             secret: 's' * 32, hosting: :self_hosted)
+    )
+    expect_both_captures('monitoring_provider', better_together.safety_monitoring_rules_path(locale: I18n.default_locale),
+                         selector: '#monitoring-provider', title: 'Stronger scanning, on your terms',
+                         bullets: ['Only services the server operator defined', 'No names or account details are sent'])
+  ensure
+    BetterTogether.clear_adapters!(:content_monitoring)
+  end
+
   it 'captures an automated case' do
     comment = create(:comment, platform:, content: 'cheap pills')
     safety_case = BetterTogether::Report.source_monitoring.where(reportable: comment).sole.safety_case

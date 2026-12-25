@@ -3139,10 +3139,10 @@ fr:
       edit_named: Modifier la règle pour %{value}
       edit_title: Modifier la règle de surveillance
       explanation: Mots, expressions et domaines de liens que la plateforme surveille
-        dans ce qu’écrivent ses membres. Une correspondance ouvre un dossier de sécurité.
-        Rien n’est envoyé hors de la plateforme. Sans règle active, rien n’est vérifié.
-        Une correspondance grave retient aussi la publication, la réponse ou le message
-        jusqu’à décision.
+        dans ce qu’écrivent ses membres. Une correspondance ouvre un dossier de sécurité,
+        et une correspondance grave retient aussi la publication, la réponse ou le
+        message jusqu’à décision. Ces règles sont vérifiées dans la plateforme. Sans
+        règle active ni service d’analyse, rien n’est vérifié.
       held: Retenu pour examen. Vous seul pouvez le voir jusqu’à la décision d’une
         personne responsable.
       held_notice:
@@ -3159,9 +3159,19 @@ fr:
         many_links: beaucoup de liens
         phrase: l’expression « %{value} »
         posting_rate: un rythme de publication très élevé
+        provider: signalé par le service d’analyse
         repetition: du texte répété
         term: le mot « %{value} »
       none: Il n’y a encore aucune règle, donc rien n’est vérifié.
+      provider:
+        hint: Un service d’analyse hébergé sur vos propres serveurs peut aussi vérifier
+          le texte. Il reçoit les mots et une référence aléatoire, sans nom ni information
+          de compte.
+        label: Service d’analyse
+        none: Aucun
+        save: Enregistrer le service d’analyse
+        saved: Service d’analyse enregistré.
+        title: Analyse complémentaire
       review:
         back: Retour au dossier
         dismiss: Écarter le signalement

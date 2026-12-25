@@ -27,6 +27,8 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
   # public/robots.txt for this dynamic route to take effect.
   get '/robots.txt', to: 'robots_txt#show', as: :robots_txt, defaults: { format: 'text' }
   post '/inbound-email/relay', to: 'inbound_emails#create', as: :inbound_email_relay
+  post '/content-monitoring/callbacks/:provider', to: 'content_monitoring_callbacks#create',
+                                                  as: :content_monitoring_callback
   get '/bot-defense/challenges/:form_id',
       to: 'bot_defense/challenges#show',
       as: :bot_defense_challenge,
@@ -592,6 +594,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                 end
               end
               resources :monitoring_rules, only: %i[index create edit update destroy]
+              resource :monitoring_provider, only: :update
             end
 
             # Platform list

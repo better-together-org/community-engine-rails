@@ -3081,9 +3081,9 @@ en:
       edit_named: Edit the rule for %{value}
       edit_title: Edit monitoring rule
       explanation: Words, phrases and link domains your platform watches for in what
-        members write. A match opens a safety case. Nothing is sent outside this platform.
-        With no active rule, nothing is checked. A severe match also holds a post,
-        reply or message until a reviewer decides.
+        members write. A match opens a safety case, and a severe one also holds a
+        post, reply or message until a reviewer decides. These rules are checked inside
+        the platform. With no active rule and no scanning service, nothing is checked.
       held: Held for review. Only you can see this until a reviewer decides.
       held_notice:
         body: A reviewer will look at it. Until then only you can see it.
@@ -3098,9 +3098,18 @@ en:
         many_links: many links
         phrase: the phrase “%{value}”
         posting_rate: a very high posting rate
+        provider: flagged by the scanning service
         repetition: repeated text
         term: the word “%{value}”
       none: There are no rules yet, so nothing is checked.
+      provider:
+        hint: A scanning service run on your own servers can check text as well. It
+          receives the words and a random reference, with no names or account details.
+        label: Scanning service
+        none: None
+        save: Save scanning service
+        saved: Scanning service saved.
+        title: Additional scanning
       review:
         back: Back to the case
         dismiss: Dismiss the flag

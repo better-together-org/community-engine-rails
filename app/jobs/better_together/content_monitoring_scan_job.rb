@@ -1,0 +1,40 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  # Sends one scan to its provider. The payload is the words and an opaque reference, nothing about
+  # who wrote them. A provider that stays unreachable leaves the scan marked unscanned; nothing is held for that.
+  class ContentMonitoringScanJob < ApplicationJob
+    queue_as :webhooks
+
+    retry_on BetterTogether::ContentMonitoring::ProviderError, wait: :polynomially_longer, attempts: 5 do |job, error|
+      BetterTogether::MonitoringScan.status_pending.where(id: job.arguments.first).find_each(&:status_unscanned!)
+      Rails.logger.warn("Content monitoring scan #{job.arguments.first} left unscanned: #{error.message}")
+    end
+
+    def perform(scan_id)
+      scan = BetterTogether::MonitoringScan.find_by(id: scan_id)
+      return unless scan&.awaiting_verdict?
+
+      Current.platform = scan.platform
+      provider = BetterTogether::ContentMonitoring::Dispatch.provider_for(scan.platform)
+      text = current_text(scan)
+      # The platform may have chosen otherwise, or the words changed, since this was queued.
+      return unless text && provider&.name == scan.provider
+
+      submit(scan, provider, text)
+    end
+
+    private
+
+    def current_text(scan)
+      text = scan.scannable&.monitored_text
+      text if text && Digest::SHA256.hexdigest(text) == scan.digest
+    end
+
+    def submit(scan, provider, text)
+      scan.status_pending!
+      verdict = provider.call('reference' => scan.id, 'text' => text)
+      BetterTogether::ContentMonitoring::Verdict.apply(scan, verdict) if verdict
+    end
+  end
+end

@@ -2,6 +2,9 @@
 # See communities.yml for how rows are matched.
 # An automated report has no reporter: only safety reviewers see it (spec/policies/better_together/report_policy_monitoring_spec.rb).
 # Checking runs inside the application; nothing is sent anywhere.
+# Provider choice: whoever may add a rule (MonitoringRulePolicy#create?). Providers, endpoints and whether each is
+# self-hosted are the server operator's, in code. The callback is open to the network and accepts only a fresh
+# signature from the named provider (spec/requests/better_together/content_monitoring_callbacks_spec.rb).
 # Held content: only its writer reads a held record, whatever roles the viewer has. Safety reviewers read the
 # flagged text alone through the case (each read noted on it), then release or uphold (CasePolicy#show? and
 # #update?). Proven in spec/policies/better_together/held_content_policy_spec.rb.
@@ -16,6 +19,7 @@ controllers:
   - better_together/safety/monitoring_rules
   - better_together/api/v1/monitoring_rules
   - better_together/safety/flagged_contents
+  - better_together/safety/monitoring_providers
 
 decisions: {}
 

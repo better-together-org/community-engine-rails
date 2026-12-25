@@ -4,25 +4,44 @@ module BetterTogether
   module ContentMonitoring
     # Checks one saved record and opens, or adds to, the single automated safety case about it.
     class Check
+      include Holding
       include Reason
 
       RATE_WINDOW = 10.minutes
       RATE_LIMIT = 15
 
-      def initialize(record)
+      def initialize(record, platform: nil)
         @record = record
+        @platform = platform
       end
 
       def call
-        return if rules.empty?
+        return if rules.empty? && !Dispatch.provider_for(platform)
 
-        matches = Matcher.new(record.monitored_text, rules, signals: spam_signals?).matches + rate_matches
-        flag(matches) if matches.any?
+        text = record.monitored_text
+        Dispatch.queue(record, platform:, text:)
+        check_locally(text) unless rules.empty?
+      end
+
+      # A provider's verdict joins the record's one case. The record's own matches are left as they were.
+      def flag_from_provider(category, severity)
+        matches = [Matcher::Match.new('provider', nil, category, severity)]
+        report = automated_report
+        if report.new_record?
+          open_case(report, matches, matches.first, nil)
+        else
+          update_case(report, matches, matches.first, report.monitoring_digest)
+        end
       end
 
       private
 
       attr_reader :record
+
+      def check_locally(text)
+        matches = Matcher.new(text, rules, signals: spam_signals?).matches + rate_matches
+        flag(matches) if matches.any?
+      end
 
       def platform
         @platform ||= record.try(:platform) || Current.platform
@@ -55,7 +74,7 @@ module BetterTogether
 
       # The same matches are flagged once, so editing around them does not reopen a case.
       def flag(matches)
-        report = BetterTogether::Report.source_monitoring.find_or_initialize_by(reportable: record)
+        report = automated_report
         digest = digest_of(matches)
         return if report.monitoring_digest == digest
 
@@ -64,13 +83,17 @@ module BetterTogether
         report
       end
 
+      def automated_report
+        BetterTogether::Report.source_monitoring.find_or_initialize_by(reportable: record)
+      end
+
       def digest_of(matches)
         Digest::SHA256.hexdigest(matches.map { |match| "#{match.label}:#{match.value}" }.uniq.sort.join("\n"))
       end
 
       def open_case(report, matches, worst, digest)
         report.assign_attributes(details(matches, worst, digest))
-        report.held_at = hold_time(report)
+        report.held_at = hold_time(worst)
         report.save!
         announce_hold(report) if report.held_at
       end
@@ -92,8 +115,11 @@ module BetterTogether
       # A hold stays until a reviewer releases it, whatever the text now says.
       def update_report(report, matches, worst, digest)
         held_before = report.held_at
+        was_high = report.harm_level == 'high'
         report.assign_attributes(details(matches, worst, digest))
-        report.held_at = held_before || hold_time(report)
+        # One source finding less does not make another's finding go away.
+        report.harm_level = 'high' if was_high
+        report.held_at = held_before || hold_time(worst)
         report.save!
         announce_hold(report) if report.held_at && !held_before
       end
@@ -102,31 +128,6 @@ module BetterTogether
         safety_case.assign_attributes(category: report.category, harm_level: report.harm_level)
         safety_case.lane = safety_case.default_lane
         safety_case.save!
-      end
-
-      # Only a severe match holds, and only what a member posted; a release is a reviewer's to make.
-      def hold_time(report)
-        Time.current if report.harm_level == 'high' && record.is_a?(BetterTogether::Holdable)
-      end
-
-      def announce_hold(report)
-        column = BetterTogether::Holdable.writer_column(record.class)
-        writer = column && BetterTogether::Person.find_by(id: record[column])
-        return unless writer
-
-        after_save_is_committed { BetterTogether::ContentHeldNotifier.with(record: report).deliver_later(writer) }
-      end
-
-      # The check runs inside the member's save; a delivery job must not run before its rows exist.
-      def after_save_is_committed(&)
-        ActiveRecord.after_all_transactions_commit(&)
-      end
-
-      # No words from the record are copied here: reviewers read them from the record itself.
-      def details(matches, worst, digest)
-        { platform:, category: worst.category, harm_level: worst.severity == 'high' ? 'high' : 'low',
-          requested_outcome: 'content_review', consent_to_contact: false, reason: reason(matches),
-          monitoring_digest: digest }
       end
 
       def reopen(safety_case)

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T21:10:51Z",
+  "generated_at": "2026-12-24T23:02:10Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8343,6 +8343,12 @@
         },
         {
           "from": "BetterTogether::PersonMessagingGrant",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::MonitoringScan",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -32144,6 +32150,92 @@
           ]
         },
         {
+          "name": "BetterTogether::MonitoringScan",
+          "label": "MonitoringScan",
+          "source_path": "app/models/better_together/monitoring_scan.rb",
+          "table_name": "better_together_monitoring_scans",
+          "columns": [
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "scannable_id",
+              "uuid FK"
+            ],
+            [
+              "category",
+              "string"
+            ],
+            [
+              "digest",
+              "string"
+            ],
+            [
+              "provider",
+              "string"
+            ],
+            [
+              "scannable_type",
+              "string"
+            ],
+            [
+              "severity",
+              "string"
+            ],
+            [
+              "status",
+              "string"
+            ],
+            [
+              "completed_at",
+              "datetime"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: provider, digest, status"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "belongs_to",
+              "name": "scannable",
+              "foreign_key": "scannable_id",
+              "note": "Polymorphic target set at runtime; foreign-key integrity is not enforced by the database."
+            },
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::NewMessageNotifier",
           "label": "NewMessageNotifier",
           "source_path": "app/notifiers/better_together/new_message_notifier.rb",
@@ -37686,6 +37778,21 @@
           ]
         },
         {
+          "name": "BetterTogether::Safety::MonitoringProvidersController",
+          "label": "Safety::MonitoringProvidersController",
+          "source_path": "app/controllers/better_together/safety/monitoring_providers_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::Safety::MonitoringRulesController",
           "label": "Safety::MonitoringRulesController",
           "source_path": "app/controllers/better_together/safety/monitoring_rules_controller.rb",
@@ -38041,6 +38148,7 @@
             "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "MonitoringScan",
             "MonitoringRule",
             "MessageRequest",
             "InboundEmailReplyToken",
@@ -38093,6 +38201,7 @@
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
             "Safety::MonitoringRulesController",
+            "Safety::MonitoringProvidersController",
             "Safety::FlaggedContentsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
@@ -38343,6 +38452,7 @@
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
             "Safety::MonitoringRulesController",
+            "Safety::MonitoringProvidersController",
             "Safety::FlaggedContentsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
@@ -38425,6 +38535,7 @@
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
             "Safety::MonitoringRulesController",
+            "Safety::MonitoringProvidersController",
             "Safety::FlaggedContentsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
@@ -38507,6 +38618,7 @@
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
             "Safety::MonitoringRulesController",
+            "Safety::MonitoringProvidersController",
             "Safety::FlaggedContentsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
@@ -38612,6 +38724,7 @@
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
             "Safety::MonitoringRulesController",
+            "Safety::MonitoringProvidersController",
             "Safety::FlaggedContentsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
@@ -38891,6 +39004,7 @@
             "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "MonitoringScan",
             "MonitoringRule",
             "MessageRequest",
             "InboundEmailReplyToken",
@@ -39110,6 +39224,7 @@
             "PostReadState",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "MonitoringScan",
             "MonitoringRule",
             "MessageRequest",
             "InboundEmailReplyToken",
@@ -39132,6 +39247,7 @@
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
             "Safety::MonitoringRulesController",
+            "Safety::MonitoringProvidersController",
             "Safety::FlaggedContentsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
@@ -39673,6 +39789,12 @@
         },
         {
           "from": "BetterTogether::MonitoringRule",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::MonitoringScan",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

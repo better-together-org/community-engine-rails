@@ -65,6 +65,7 @@ erDiagram
   EXT_PERSON ||--o{ MESSAGE_REQUESTS : "recipient / recipient_id"
   EXT_PLATFORM ||--o{ MESSAGE_REQUESTS : "platform / platform_id"
   EXT_PLATFORM o|--o{ MONITORING_RULES : "platform / platform_id"
+  EXT_PLATFORM o|--o{ MONITORING_SCANS : "platform / platform_id"
   EXT_PLATFORM o|--o{ PERSON_MESSAGING_GRANTS : "platform / platform_id"
   EXT_PERSON ||--o{ PERSON_MESSAGING_GRANTS : "grantor / grantor_id"
   EXT_PERSON ||--o{ PERSON_MESSAGING_GRANTS : "grantee / grantee_id"
@@ -407,6 +408,18 @@ erDiagram
     severity string
     value string
     active boolean
+  }
+
+  MONITORING_SCANS {
+    platform_id uuid
+    scannable_id uuid
+    category string
+    digest string
+    provider string
+    scannable_type string
+    severity string
+    status string
+    completed_at datetime
   }
 
   PERSON_MESSAGING_GRANTS {

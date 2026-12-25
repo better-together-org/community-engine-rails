@@ -1,10 +1,19 @@
 # frozen_string_literal: true
 
 module BetterTogether
-  # Checks member-written text against the platform's watch list and a few spam signals. Nothing leaves the
-  # application. A platform with no active rule is not checked at all.
+  # Checks member-written text against the platform's watch list and a few spam signals, inside the
+  # application. A reviewer may also choose a self-hosted scanning provider. With neither, nothing is checked.
   module ContentMonitoring
     SKIP = :better_together_content_monitoring_skip
+
+    # For the server operator: see WebhookProvider.
+    def self.register_provider(provider)
+      BetterTogether.register_adapter(:content_monitoring, provider.name, provider)
+    end
+
+    def self.providers
+      BetterTogether.adapters_for(:content_monitoring).map { |entry| entry[:adapter] }
+    end
 
     # For writes that are not someone saying something now, such as planting a seed packet.
     def self.skip
