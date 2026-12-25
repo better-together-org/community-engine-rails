@@ -1,0 +1,8 @@
+<div id="header-banner" class="bts-header-banner text-center position-relative">
+  <%= link_to base_path_with_locale, id: 'header-banner-home', class: 'd-inline-block' do %>
+    <%= image_tag storage_proxy_url_for(host_platform.header_banner), alt: host_community.name, class: 'img-fluid rounded', loading: 'eager' %>
+  <% end %>
+  <div id="header-banner-social" class="bts-header-banner-social d-none d-md-flex justify-content-center">
+    <%= render_host_community_social_media_accounts %>
+  </div>
+</div>

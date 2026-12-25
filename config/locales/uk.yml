@@ -658,6 +658,7 @@ uk:
       better_together/content/alert_block: Сповіщення
       better_together/content/block: Блок
       better_together/content/call_to_action_block: Заклик до дії
+      better_together/content/card_block: Картка
       better_together/content/checklist_block: Контрольний список
       better_together/content/communities_block: Спільноти
       better_together/content/css: Користувацький CSS
@@ -1273,6 +1274,9 @@ uk:
             tab_label_hint: Сусідні блоки з назвою вкладки показуються як вкладки.
               Залиште порожнім для звичайного блока.
             tab_label_summary: Показати як вкладку сторінки
+          card_block:
+            link_label_help: Залиште порожнім, щоб використати заголовок як текст
+              посилання.
           image:
             library:
               empty: У вашій бібліотеці ще немає доступних перевірених завантажень
@@ -1286,6 +1290,12 @@ uk:
               view_uploads: Переглянути завантаження та статуси перевірки
             link_url_help: 'Куди веде зображення після натискання: вебадреса (https://...)
               або сторінка цього сайту (/uk/pro-nas).'
+            placement: Розташування зображення
+            placement_help: 'Поруч із текстом: на широких екранах текст обтікає зображення.'
+            placements:
+              end: Поруч із текстом, у кінці
+              full: На всю ширину, над текстом
+              start: Поруч із текстом, на початку
         file_download_block:
           description_help: Короткий опис (необов'язково)
           empty: Цей файл недоступний.
@@ -1880,6 +1890,7 @@ uk:
         status_confirmed: Підтверджено
         status_draft: Чернетка
         status_label: Статус
+        status_not_held: Не відбулася
       location: Місце
       login_required: Будь ласка, увійдіть для управління RSVP.
       main_page_link: Читати головну сторінку
@@ -2019,6 +2030,7 @@ uk:
         cancelled: Скасовано
         confirmed: Підтверджено
         draft: Чернетка
+        not_held: Не відбулася
       tabs:
         details: Деталі
         hosts: Господарі
@@ -4155,6 +4167,11 @@ uk:
           section_nav_bg: Тло меню розділу
           section_nav_border: Межа меню розділу
           section_nav_text: Текст меню розділу
+        content_width_label: Ширина вмісту
+        content_width_options:
+          narrow: Вузька
+          standard: Стандартна
+          wide: Широка
         contrast_aaa: Відповідає AAA
         contrast_fail: Нижче AA, важко читати
         contrast_hint: Співвідношення оновлюються під час введення. Звичайний текст
@@ -4190,6 +4207,10 @@ uk:
           tahoma: Tahoma
         header_banner_hint: Широке зображення для заголовка. Доступне темі як --bts-header-banner.
         header_banner_label: Банер заголовка
+        header_layout_label: Макет верхнього колонтитула
+        header_layout_options:
+          banner: Банер по центру з соцмережами
+          standard: Стандартний
         heading_size_label: Розмір заголовків
         heading_size_options:
           compact: Компактний
