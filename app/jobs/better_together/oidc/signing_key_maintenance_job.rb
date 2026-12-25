@@ -7,10 +7,21 @@ module BetterTogether
       queue_as :maintenance
 
       def perform
-        OidcSigningKey.active.where(activated_at: ..OidcSigningKey::ROTATE_AFTER.ago).includes(:platform).find_each do |key|
+        each_safely(OidcSigningKey.due_for_rotation.includes(:platform)) do |key|
           OidcSigningKey.rotate!(key.platform) if key.platform.identity_provider_available?
         end
-        OidcSigningKey.retire_superseded!
+        each_safely(OidcSigningKey.due_for_retirement, &:retire!)
+      end
+
+      private
+
+      # One platform's failing key must not stop the others from being rotated or erased.
+      def each_safely(keys)
+        keys.find_each do |key|
+          yield key
+        rescue StandardError => e
+          Rails.error.report(e, handled: true, context: { oidc_signing_key_id: key.id, platform_id: key.platform_id })
+        end
       end
     end
   end

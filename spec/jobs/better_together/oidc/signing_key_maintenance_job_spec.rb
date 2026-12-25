@@ -18,6 +18,15 @@ RSpec.describe BetterTogether::Oidc::SigningKeyMaintenanceJob do
     expect(BetterTogether::OidcSigningKey.current_for!(platform)).not_to eq(aged)
   end
 
+  it "carries on past one platform's failing key" do
+    create(:better_together_oidc_signing_key, platform:, activated_at: 91.days.ago)
+    stale = create(:better_together_oidc_signing_key, :retiring, platform:, superseded_at: 8.days.ago)
+    allow(BetterTogether::OidcSigningKey).to receive(:rotate!).and_raise('boom')
+
+    expect { described_class.perform_now }.not_to raise_error
+    expect(stale.reload).to be_retired
+  end
+
   it 'leaves a young key alone' do
     key = create(:better_together_oidc_signing_key, platform:)
 

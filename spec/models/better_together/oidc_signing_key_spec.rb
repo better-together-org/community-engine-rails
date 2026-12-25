@@ -51,12 +51,22 @@ RSpec.describe BetterTogether::OidcSigningKey do
     end
   end
 
-  describe '.retire_superseded!' do
+  describe '.rotate! on a platform whose stored settings lack a key' do
+    it 'still rotates' do
+      described_class.current_for!(platform)
+      platform.update_columns(settings: platform.settings.except('allow_user_themes'))
+      loaded = BetterTogether::Platform.find(platform.id)
+
+      expect { described_class.rotate!(loaded) }.to change(described_class, :count).by(1)
+    end
+  end
+
+  describe 'retirement' do
     it 'erases the private key of a key superseded long enough ago' do
       old = create(:better_together_oidc_signing_key, :retiring, platform:, superseded_at: 8.days.ago)
       recent = create(:better_together_oidc_signing_key, :retiring, platform:)
 
-      described_class.retire_superseded!
+      described_class.due_for_retirement.find_each(&:retire!)
 
       expect(old.reload).to have_attributes(status: 'retired', private_key: nil)
       expect(recent.reload).to be_retiring

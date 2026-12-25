@@ -34,14 +34,19 @@ module BetterTogether
       # Supersedes the active key and returns its replacement.
       def rotate!(platform)
         transaction do
-          platform.lock!
+          # Lock the row without reloading: a loaded platform is often dirty from settings defaults.
+          BetterTogether::Platform.where(id: platform.id).lock.pick(:id)
           active.where(platform:).find_each { |key| key.update!(status: 'retiring', superseded_at: Time.current) }
           create!(platform:)
         end
       end
 
-      def retire_superseded!
-        retiring.where(superseded_at: ..RETIRE_AFTER.ago).find_each(&:retire!)
+      def due_for_rotation
+        active.where(activated_at: ..ROTATE_AFTER.ago)
+      end
+
+      def due_for_retirement
+        retiring.where(superseded_at: ..RETIRE_AFTER.ago)
       end
     end
 
