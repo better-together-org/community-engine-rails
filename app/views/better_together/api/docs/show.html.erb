@@ -31,7 +31,8 @@
         <%= t('better_together.api.docs.load_error') %>
         <a href="<%= @definitions[@selected].first %>"><%= t('better_together.api.docs.open_document') %></a>
       </p>
-      <div id="swagger-ui" data-document-url="<%= @definitions[@selected].first %>"></div>
+      <div id="swagger-ui" data-document-url="<%= @definitions[@selected].first %>"
+           data-servers-label="<%= t('better_together.api.docs.servers_label') %>"></div>
     </main>
     <script src="<%= "#{request.path.chomp('/')}/assets/swagger-ui-bundle.js" %>"></script>
     <script src="<%= "#{request.path.chomp('/')}/assets/docs.js" %>"></script>

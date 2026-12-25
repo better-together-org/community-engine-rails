@@ -926,6 +926,7 @@ en:
         no_script: This page needs JavaScript. The API document is also available
           as YAML.
         open_document: Open the document
+        servers_label: Servers
         skip_to_content: Skip to content
         title: API reference
     application:

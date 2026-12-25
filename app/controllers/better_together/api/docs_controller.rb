@@ -23,7 +23,7 @@ module BetterTogether
 
       def show
         @definitions = definitions
-        choice = params[:definition].to_i
+        choice = params[:definition].to_s.to_i
         @selected = choice.between?(0, @definitions.size - 1) ? choice : 0
       end
 
@@ -51,7 +51,8 @@ module BetterTogether
       end
 
       def server_url
-        "/#{BetterTogether.route_scope_path.to_s.delete_prefix('/')}"
+        # script_name is the prefix the host app mounts the engine under.
+        [request.script_name.chomp('/'), BetterTogether.route_scope_path.to_s.delete_prefix('/')].join('/').chomp('/').presence || '/'
       end
 
       def use_requested_locale(&)

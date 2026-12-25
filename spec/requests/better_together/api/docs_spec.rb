@@ -79,6 +79,26 @@ RSpec.describe 'API documentation page', :no_auth do
     end
   end
 
+  describe 'addresses a host app can produce' do
+    it 'does not offer a suffixed page whose assets would not resolve' do
+      get '/api/docs.html'
+
+      expect(response).not_to have_http_status(:ok)
+    end
+
+    it 'includes the mount prefix in the server address' do
+      get document_path, env: { 'SCRIPT_NAME' => '/community' }
+
+      expect(YAML.safe_load(response.body)['servers']).to eq([{ 'url' => '/community' }])
+    end
+
+    it 'ignores a malformed definition choice' do
+      get docs_path, params: { definition: ['1'] }
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe 'host application definitions' do
     before do
       allow(BetterTogether).to receive(:swagger_additional_endpoints)
