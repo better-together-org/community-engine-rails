@@ -1,0 +1,33 @@
+# Custom people endpoints.
+/api/v1/people/me:
+  get:
+    tags:
+    - People
+    summary: Get your own person profile
+    operationId: me_people
+    security:
+    - bearer_auth: []
+    - oauth2: []
+    responses:
+      '200':
+        description: Your profile
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required:
+              - data
+              additionalProperties: false
+              properties:
+                data:
+                  $ref: '#/components/schemas/PersonResource'
+                included:
+                  type: array
+                links:
+                  type: object
+                meta:
+                  type: object
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      default:
+        $ref: '#/components/responses/Error'

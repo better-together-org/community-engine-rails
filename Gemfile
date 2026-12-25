@@ -105,6 +105,9 @@ group :development do
   gem 'web-console', '>= 3.3.0'
 end
 
+# Validates API responses against the generated OpenAPI document (see docs/developers/api_contract.md).
+gem 'openapi_first', '~> 4.6', group: :test
+
 group :test do
   # axe-core for accessibility testing
   gem 'axe-core-capybara'

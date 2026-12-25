@@ -1,0 +1,11 @@
+# Routes deliberately left out of the API document, each with a reason.
+---
+operations:
+  get /api/auth/confirmation/new: Browser form route with no machine use; a pruning candidate
+  get /api/auth/password/edit: Browser form route with no machine use; a pruning candidate
+  get /api/auth/password/new: Browser form route with no machine use; a pruning candidate
+  get /api/auth/sign-in: Browser form route with no machine use; a pruning candidate
+  get /api/auth/sign-up/cancel: Browser form route with no machine use; a pruning candidate
+  get /api/auth/sign-up/edit: Browser form route with no machine use; a pruning candidate
+  get /api/auth/sign-up/sign_up: Browser form route with no machine use; a pruning candidate
+  get /api/oauth/authorize/native: Browser form route with no machine use; a pruning candidate

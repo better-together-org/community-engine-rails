@@ -1,0 +1,85 @@
+# Document information and shared parts of the API contract.
+openapi: 3.1.0
+info:
+  title: Community Engine API
+  version: v1
+  description: 'Better Together Community Engine REST API.
+
+
+    Most endpoints need authentication: a JWT from the sign-in operation, or an OAuth2 access token,
+
+    sent as `Authorization: Bearer <token>`. Resource endpoints use JSON:API (`application/vnd.api+json`).
+
+    What a caller may see or change depends on their permissions on this platform.
+
+    '
+servers:
+- url: /
+components:
+  securitySchemes:
+    bearer_auth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT from the sign-in operation
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /api/oauth/token
+          scopes: {}
+        authorizationCode:
+          authorizationUrl: /api/oauth/authorize
+          tokenUrl: /api/oauth/token
+          scopes: {}
+  schemas:
+    Error:
+      type: object
+      properties:
+        errors:
+          type: array
+        error:
+          type: string
+    Relationship:
+      type: object
+      properties:
+        links:
+          type: object
+        data: {}
+  responses:
+    Unauthorized:
+      description: Not signed in, or the token is invalid
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Not found, or not visible to you
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Invalid:
+      description: The request was not valid
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Error:
+      description: Any other error
+      content:
+        application/vnd.api+json:
+          schema:
+            $ref: '#/components/schemas/Error'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

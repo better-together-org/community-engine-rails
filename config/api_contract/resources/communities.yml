@@ -1,0 +1,24 @@
+# Hand-written parts of the communities resource; the rest is read from its JSON:API resource class.
+tag: Communities
+write_only:
+- logo_data
+- logo_filename
+- cover_image_data
+- cover_image_filename
+- profile_image_data
+- profile_image_filename
+- address_data
+- contact_data
+types:
+  profile_image_url: string
+  cover_image_url: string
+  logo_url: string
+  settlement_identifier: string
+  logo_data: string
+  logo_filename: string
+  cover_image_data: string
+  cover_image_filename: string
+  profile_image_data: string
+  profile_image_filename: string
+  address_data: object
+  contact_data: object

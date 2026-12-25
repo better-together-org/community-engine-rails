@@ -1,0 +1,47 @@
+# API contract
+
+`swagger/v1/swagger.yaml` is the public description of the API, served at `/api/docs`. It is generated, and CI fails
+when it falls behind the code.
+
+## Where each part comes from
+
+| Part of the document | Source |
+|---|---|
+| Paths and methods | the engine's route table |
+| Attributes, filters, relationships, writable fields | JSON:API resource classes |
+| Field types | model columns; other fields are declared in the resource's YAML file |
+| Required OAuth scopes | `require_oauth_scopes` in the controller |
+| Tags, summaries, public actions | `config/api_contract/resources/<name>.yml` |
+| Endpoints that are not JSON:API resources | `config/api_contract/paths/*.yml` |
+| Routes left out on purpose, with a reason | `config/api_contract/excluded.yml` |
+| Operations not yet documented | `config/api_contract/gaps.yml` |
+
+![Contract sources](../diagrams/exports/png/api_contract_sources.png)
+
+## Changing the API
+
+1. Change the route, resource or controller.
+2. From `spec/dummy`, run `RAILS_ENV=test bin/rails better_together:api:docs`.
+3. Add or update a request spec for each operation. Every response a request spec receives is checked against the
+   document, and an undeclared field or status fails the example.
+4. Run `bundle exec prspec spec/api_contract`.
+
+![Contract checks](../diagrams/exports/png/api_contract_checks.png)
+
+To document an endpoint listed in `gaps.yml`, add its resource or path file, delete the line from `gaps.yml`,
+regenerate and add the request spec.
+
+## What CI checks
+
+| Check | Fails when | Where |
+|---|---|---|
+| Freshness | the committed file differs from a regenerated one | `spec/api_contract` |
+| Completeness | a route is neither documented, a known gap nor excluded | `spec/api_contract` |
+| Truth | a response does not match the document | every request spec |
+| Exercise | no spec received a response from a documented operation | `bin/ci-api-contract-exercised` |
+| Gaps | an entry was added to `gaps.yml` | `bin/ci-api-contract-guard` |
+| Compatibility | an operation or field was removed, or a field became required | `bin/ci-api-contract-guard` |
+
+An intended breaking change needs this line in the pull request body:
+
+    breaking API change: <what breaks and what callers should do>

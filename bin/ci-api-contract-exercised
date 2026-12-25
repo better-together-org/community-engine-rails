@@ -1,0 +1,31 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Fails when a documented API operation had no response checked against the document by any spec.
+# Usage: bin/ci-api-contract-exercised DIR   (the merged tmp/api_contract directories of all shards)
+
+require 'yaml'
+
+dir = ARGV.fetch(0, 'tmp/api_contract')
+document = YAML.safe_load_file(File.expand_path('../swagger/v1/swagger.yaml', __dir__), aliases: true)
+seen = Dir[File.join(dir, 'exercised-*.txt')].flat_map { |file| File.readlines(file, chomp: true) }.uniq
+
+# Literal paths claim their requests before templated ones, so /people/me does not count for /people/{id}.
+paths = document.fetch('paths').sort_by { |path, _| path.count('{') }
+exercised = seen.filter_map do |line|
+  verb, requested = line.split(' ', 2)
+  path, = paths.find do |template, item|
+    item.key?(verb) && requested.match?(/\A#{Regexp.escape(template).gsub(/\\\{\w+\\\}/, '[^/]+')}\z/)
+  end
+  "#{verb} #{path}" if path
+end
+
+documented = paths.flat_map { |path, item| (item.keys & %w[get post put patch delete]).map { |verb| "#{verb} #{path}" } }
+missing = (documented - exercised).sort
+
+if missing.empty?
+  puts "api contract: all #{documented.size} documented operations were checked."
+else
+  warn "api contract: no request spec checked these documented operations:\n#{missing.map { |key| "  - #{key}" }.join("\n")}"
+  exit 1
+end
