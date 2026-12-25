@@ -12,6 +12,8 @@ const FONTS = {
 }
 const RADII = { none: "0", small: "0.25rem", medium: "0.5rem", large: "1rem" }
 // Only mode settings, not theme content: Apply, Clear and the "custom" status leave these alone.
+// Layout choices are not part of a colour preset, so applying one leaves them alone.
+const LAYOUT_KEYS = ["heading_size", "email_link_icon", "content_width", "header_layout"]
 const MODE_KEYS = ["dark_mode", "default_mode"]
 // Pairs checked in the contrast list: foreground, background, minimum ratio.
 const PAIRS = [["primary_text", "primary", 4.5], ["navbar_link", "navbar_bg", 4.5], ["footer_link", "footer_bg", 4.5],
@@ -232,7 +234,7 @@ export default class extends Controller {
     const { id, name, tokens } = this.previewing
     this.inputTargets.forEach((input) => {
       const key = input.dataset.key
-      if (MODE_KEYS.includes(key)) return
+      if (MODE_KEYS.includes(key) || (LAYOUT_KEYS.includes(key) && !tokens[key])) return
       if (key === "dark_source") input.value = tokens.dark_source || "derive"
       else input.value = key === "preset" ? id : (tokens[key] || "")
     })

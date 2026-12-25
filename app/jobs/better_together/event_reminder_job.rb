@@ -76,14 +76,7 @@ module BetterTogether
     end
 
     def expected_reminder_time(event, reminder_type)
-      case reminder_type
-      when '24_hours'
-        event.local_starts_at - 24.hours
-      when '1_hour'
-        event.local_starts_at - 1.hour
-      when 'start_time'
-        event.local_starts_at
-      end
+      event.reminder_time(reminder_type)
     end
 
     def reminder_already_sent?(event, attendee, reminder_type)
