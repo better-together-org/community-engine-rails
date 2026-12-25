@@ -2,3 +2,6 @@
 tag: Short links
 types:
   url: string
+read_only:
+- url
+- click_count

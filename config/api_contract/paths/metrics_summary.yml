@@ -21,6 +21,7 @@
       schema:
         type: string
         format: date
+      description: Counts views before the start of this day.
     responses:
       '200':
         description: Success
@@ -55,13 +56,32 @@
                           properties:
                             logged_in: *id001
                             anonymous: *id001
+                          required:
+                          - logged_in
+                          - anonymous
                         top_pages: *id002
                         period_start: &id003
                           type:
                           - string
                           - 'null'
                         period_end: *id003
+                      required:
+                      - total_page_views
+                      - unique_pages
+                      - views_by_locale
+                      - views_by_logged_in_state
+                      - top_pages
+                      - period_start
+                      - period_end
+                  required:
+                  - type
+                  - id
+                  - attributes
+              required:
+              - data
       '401':
         $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
       '404':
         $ref: '#/components/responses/NotFound'

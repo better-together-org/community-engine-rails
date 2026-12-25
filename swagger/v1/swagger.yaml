@@ -4377,9 +4377,7 @@ components:
         robot_type:
           type: string
         settings:
-          type:
-          - object
-          - 'null'
+          type: object
         system_prompt:
           type:
           - string
@@ -4425,9 +4423,7 @@ components:
                 robot_type:
                   type: string
                 settings:
-                  type:
-                  - object
-                  - 'null'
+                  type: object
                 system_prompt:
                   type:
                   - string
@@ -4491,9 +4487,7 @@ components:
                 robot_type:
                   type: string
                 settings:
-                  type:
-                  - object
-                  - 'null'
+                  type: object
                 system_prompt:
                   type:
                   - string
@@ -4644,8 +4638,6 @@ components:
               type: object
               additionalProperties: false
               properties:
-                click_count:
-                  type: integer
                 code:
                   type: string
                 expires_at:
@@ -4658,10 +4650,6 @@ components:
                 target_url:
                   type: string
                 title:
-                  type:
-                  - string
-                  - 'null'
-                url:
                   type:
                   - string
                   - 'null'
@@ -4709,8 +4697,6 @@ components:
               type: object
               additionalProperties: false
               properties:
-                click_count:
-                  type: integer
                 code:
                   type: string
                 expires_at:
@@ -4723,10 +4709,6 @@ components:
                 target_url:
                   type: string
                 title:
-                  type:
-                  - string
-                  - 'null'
-                url:
                   type:
                   - string
                   - 'null'
@@ -7509,6 +7491,7 @@ paths:
         schema:
           type: string
           format: date
+        description: Counts views before the start of this day.
       responses:
         '200':
           description: Success
@@ -7546,6 +7529,9 @@ paths:
                                 type: integer
                               anonymous:
                                 type: integer
+                            required:
+                            - logged_in
+                            - anonymous
                           top_pages:
                             type: object
                             additionalProperties:
@@ -7558,8 +7544,24 @@ paths:
                             type:
                             - string
                             - 'null'
+                        required:
+                        - total_page_views
+                        - unique_pages
+                        - views_by_locale
+                        - views_by_logged_in_state
+                        - top_pages
+                        - period_start
+                        - period_end
+                    required:
+                    - type
+                    - id
+                    - attributes
+                required:
+                - data
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
   "/api/v1/notifications":
