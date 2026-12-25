@@ -4927,6 +4927,8 @@ en:
             return to private at any time. Copies others have already saved or shared
             cannot be recalled.
         change_link: Change profile visibility
+        contact_note: Contact details you have marked public are shown to the same
+          audience as your profile.
         current: 'Current setting: %{level}.'
         current_badge: Current
         errors:

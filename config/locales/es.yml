@@ -5020,6 +5020,8 @@ es:
             en cualquier momento. Las copias que otras personas ya hayan guardado
             o compartido no se pueden recuperar.
         change_link: Cambiar la visibilidad del perfil
+        contact_note: Los datos de contacto que hayas marcado como públicos se muestran
+          a la misma audiencia que tu perfil.
         current: 'Configuración actual: %{level}.'
         current_badge: Actual
         errors:

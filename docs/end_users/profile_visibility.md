@@ -9,6 +9,8 @@ Go to **Settings → Privacy**. Your profile form also shows the current setting
 | Private | Only you can open your profile. People you message see your name and picture. |
 | Community | Signed-in members of this platform can open your profile and find you. |
 
+Contact details you have marked public (phone, address and so on) are shown to the same audience as your profile. Check them before you open it.
+
 Your name already appears to other members on things you post, whichever you choose.
 
 ## Opening your profile

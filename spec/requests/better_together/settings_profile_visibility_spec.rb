@@ -75,6 +75,12 @@ RSpec.describe 'Profile visibility settings', :no_auth do
       expect(response).to redirect_to(better_together.settings_path(locale:, anchor: 'privacy'))
     end
 
+    it 'says that public contact details follow the profile (AC-V2)' do
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('profile-visibility-contact-note')
+    end
+
     it 'ignores any attempt to name another person (AC-V7)' do
       other = create(:better_together_user, :confirmed).person
       other.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations

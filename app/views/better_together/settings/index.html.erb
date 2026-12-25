@@ -1,7 +1,7 @@
 <!-- filepath: /home/rob/projects/better-together/community-engine-rails/app/views/better_together/settings/index.html.erb -->
 <% content_for :page_title, t('.title') %>
 <% visibility_panel = BetterTogether::ProfileVisibility.panel_for(@person) %>
-<% privacy_active = @profile_visibility_error.present? %>
+<% privacy_active = visibility_panel.present? && @profile_visibility_error.present? %>
 
 <div class="container-fluid mt-4" data-controller="better_together--tabs better_together--integration-notifications">
   <div class="row">
@@ -27,7 +27,7 @@
           <i class="fa-solid fa-user me-2" aria-hidden="true"></i>
           <%= t('.tabs.personal') %>
         </button> -->
-        <button class="nav-link text-start<%= ' active' unless privacy_active %>" id="account-tab" data-bs-toggle="pill" data-bs-target="#account" type="button" role="tab" aria-controls="account" aria-selected="false" data-better_together--tabs-target="tab">
+        <button class="nav-link text-start<%= ' active' unless privacy_active %>" id="account-tab" data-bs-toggle="pill" data-bs-target="#account" type="button" role="tab" aria-controls="account" aria-selected="<%= !privacy_active %>" data-better_together--tabs-target="tab">
           <i class="fa-solid fa-key me-2" aria-hidden="true"></i>
           <%= t('.tabs.account') %>
         </button>

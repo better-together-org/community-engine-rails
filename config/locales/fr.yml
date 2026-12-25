@@ -5061,6 +5061,8 @@ fr:
             Vous pouvez revenir à un profil privé à tout moment. Les copies que d’autres
             ont déjà enregistrées ou partagées ne peuvent pas être rappelées.
         change_link: Modifier la visibilité du profil
+        contact_note: Les coordonnées que vous avez marquées comme publiques sont
+          montrées au même public que votre profil.
         current: 'Réglage actuel : %{level}.'
         current_badge: Actuel
         errors:

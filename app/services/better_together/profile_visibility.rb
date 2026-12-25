@@ -22,6 +22,9 @@ module BetterTogether
       BetterTogether::PublicVisibilityGate.as_system do
         I18n.with_locale(:en) { BetterTogether::AgreementBuilder.build_profile_publishing_agreement }
       end
+    rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
+      # Another request built it first; anything else is a real error.
+      BetterTogether::Agreement.find_by(identifier: AGREEMENT_IDENTIFIER) || raise
     end
 
     # What the settings screen offers: the choices, only the way back to private, or nothing.
