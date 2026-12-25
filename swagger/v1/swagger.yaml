@@ -106,13 +106,6 @@ components:
                   type:
                   - string
                   - 'null'
-                cover_image_url:
-                  type:
-                  - string
-                  - 'null'
-                created_at:
-                  type: string
-                  format: date-time
                 description:
                   type:
                   - string
@@ -124,10 +117,6 @@ components:
                   - string
                   - 'null'
                 logo_filename:
-                  type:
-                  - string
-                  - 'null'
-                logo_url:
                   type:
                   - string
                   - 'null'
@@ -145,17 +134,10 @@ components:
                   type:
                   - string
                   - 'null'
-                profile_image_url:
-                  type:
-                  - string
-                  - 'null'
                 settlement_identifier:
                   type:
                   - string
                   - 'null'
-                updated_at:
-                  type: string
-                  format: date-time
             relationships:
               type: object
           required:
@@ -217,13 +199,6 @@ components:
                   type:
                   - string
                   - 'null'
-                cover_image_url:
-                  type:
-                  - string
-                  - 'null'
-                created_at:
-                  type: string
-                  format: date-time
                 description:
                   type:
                   - string
@@ -235,10 +210,6 @@ components:
                   - string
                   - 'null'
                 logo_filename:
-                  type:
-                  - string
-                  - 'null'
-                logo_url:
                   type:
                   - string
                   - 'null'
@@ -256,17 +227,10 @@ components:
                   type:
                   - string
                   - 'null'
-                profile_image_url:
-                  type:
-                  - string
-                  - 'null'
                 settlement_identifier:
                   type:
                   - string
                   - 'null'
-                updated_at:
-                  type: string
-                  format: date-time
             relationships:
               type: object
             id:
@@ -278,11 +242,16 @@ components:
       - data
     Error:
       type: object
+      additionalProperties: false
       properties:
-        errors:
-          type: array
+        errors: {}
         error:
           type: string
+      anyOf:
+      - required:
+        - errors
+      - required:
+        - error
     PersonAttributes:
       type: object
       additionalProperties: false
@@ -366,13 +335,6 @@ components:
               type: object
               additionalProperties: false
               properties:
-                cover_image_url:
-                  type:
-                  - string
-                  - 'null'
-                created_at:
-                  type: string
-                  format: date-time
                 email:
                   type:
                   - string
@@ -397,10 +359,6 @@ components:
                   - 'null'
                 privacy:
                   type: string
-                profile_image_url:
-                  type:
-                  - string
-                  - 'null'
                 receive_messages_from_members:
                   type:
                   - boolean
@@ -413,9 +371,6 @@ components:
                   type:
                   - string
                   - 'null'
-                updated_at:
-                  type: string
-                  format: date-time
             relationships:
               type: object
           required:
@@ -461,13 +416,6 @@ components:
               type: object
               additionalProperties: false
               properties:
-                cover_image_url:
-                  type:
-                  - string
-                  - 'null'
-                created_at:
-                  type: string
-                  format: date-time
                 email:
                   type:
                   - string
@@ -492,10 +440,6 @@ components:
                   - 'null'
                 privacy:
                   type: string
-                profile_image_url:
-                  type:
-                  - string
-                  - 'null'
                 receive_messages_from_members:
                   type:
                   - boolean
@@ -508,9 +452,6 @@ components:
                   type:
                   - string
                   - 'null'
-                updated_at:
-                  type: string
-                  format: date-time
             relationships:
               type: object
             id:
@@ -601,9 +542,6 @@ components:
               type: object
               additionalProperties: false
               properties:
-                created_at:
-                  type: string
-                  format: date-time
                 description:
                   type:
                   - string
@@ -612,9 +550,6 @@ components:
                   type:
                   - string
                   - 'null'
-                updated_at:
-                  type: string
-                  format: date-time
             relationships:
               type: object
             id:
@@ -652,8 +587,17 @@ components:
         application/json:
           schema:
             "$ref": "#/components/schemas/Error"
-    Error:
-      description: Any other error
+    BadRequest:
+      description: The request could not be processed
+      content:
+        application/vnd.api+json:
+          schema:
+            "$ref": "#/components/schemas/Error"
+        application/json:
+          schema:
+            "$ref": "#/components/schemas/Error"
+    Forbidden:
+      description: The credential does not allow this
       content:
         application/vnd.api+json:
           schema:
@@ -961,10 +905,12 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
-        default:
-          "$ref": "#/components/responses/Error"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
     post:
       tags:
       - Communities
@@ -989,7 +935,9 @@ paths:
                 additionalProperties: false
                 properties:
                   data:
-                    "$ref": "#/components/schemas/CommunityResource"
+                    anyOf:
+                    - "$ref": "#/components/schemas/CommunityResource"
+                    - type: 'null'
                   included:
                     type: array
                   links:
@@ -998,14 +946,16 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
-        default:
-          "$ref": "#/components/responses/Error"
   "/api/v1/communities/{id}":
     delete:
       tags:
@@ -1024,12 +974,14 @@ paths:
       responses:
         '204':
           description: Deleted
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
-        default:
-          "$ref": "#/components/responses/Error"
     get:
       tags:
       - Communities
@@ -1068,12 +1020,14 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
-        default:
-          "$ref": "#/components/responses/Error"
     patch:
       tags:
       - Communities
@@ -1113,14 +1067,16 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
-        default:
-          "$ref": "#/components/responses/Error"
   "/api/v1/people":
     get:
       tags:
@@ -1185,10 +1141,12 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
-        default:
-          "$ref": "#/components/responses/Error"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
     post:
       tags:
       - People
@@ -1213,7 +1171,9 @@ paths:
                 additionalProperties: false
                 properties:
                   data:
-                    "$ref": "#/components/schemas/PersonResource"
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
                   included:
                     type: array
                   links:
@@ -1222,14 +1182,16 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
-        default:
-          "$ref": "#/components/responses/Error"
   "/api/v1/people/me":
     get:
       tags:
@@ -1260,32 +1222,7 @@ paths:
                     type: object
         '401':
           "$ref": "#/components/responses/Unauthorized"
-        default:
-          "$ref": "#/components/responses/Error"
   "/api/v1/people/{id}":
-    delete:
-      tags:
-      - People
-      summary: Delete people
-      operationId: destroy_people
-      security:
-      - bearer_auth: []
-      - oauth2: []
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '204':
-          description: Deleted
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '404':
-          "$ref": "#/components/responses/NotFound"
-        default:
-          "$ref": "#/components/responses/Error"
     get:
       tags:
       - People
@@ -1324,12 +1261,14 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
-        default:
-          "$ref": "#/components/responses/Error"
     patch:
       tags:
       - People
@@ -1369,14 +1308,16 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
-        default:
-          "$ref": "#/components/responses/Error"
   "/api/v1/roles":
     get:
       tags:
@@ -1441,10 +1382,12 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
-        default:
-          "$ref": "#/components/responses/Error"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
   "/api/v1/roles/{id}":
     get:
       tags:
@@ -1484,9 +1427,11 @@ paths:
                     type: object
                 required:
                 - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
-        default:
-          "$ref": "#/components/responses/Error"
