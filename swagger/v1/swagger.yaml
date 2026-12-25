@@ -29,6 +29,10 @@ components:
           authorizationUrl: "/api/oauth/authorize"
           tokenUrl: "/api/oauth/token"
           scopes: {}
+    inbound_email_password:
+      type: http
+      scheme: basic
+      description: User actionmailbox with the ingress password
   schemas:
     AuthorshipAttributes:
       type: object
@@ -5005,7 +5009,7 @@ paths:
       summary: Resend confirmation email
       tags:
       - Authentication
-      description: Resend email confirmation instructions. Returns success even for non-existent emails to prevent email enumeration.
+      description: Resend email confirmation instructions. Returns success even for non-existent emails to prevent email enumeration. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '200':
           description: confirmation email sent (or email not found)
@@ -5051,7 +5055,7 @@ paths:
       summary: Request password reset email
       tags:
       - Authentication
-      description: Send password reset instructions to the user email. Returns success even for non-existent emails to prevent email enumeration.
+      description: Send password reset instructions to the user email. Returns success even for non-existent emails to prevent email enumeration. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '200':
           description: password reset email sent (or email not found)
@@ -5077,7 +5081,7 @@ paths:
       summary: Reset password with token
       tags:
       - Authentication
-      description: Reset password using the token received via email
+      description: Reset password using the token received via email Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '204':
           description: password reset successfully
@@ -5160,7 +5164,7 @@ paths:
       summary: Register a new user account
       tags:
       - Authentication
-      description: Create a new user account with email, password, and person details. Sends a confirmation email.
+      description: Create a new user account with email, password, and person details. Sends a confirmation email. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '201':
           description: user registered successfully
@@ -5220,6 +5224,379 @@ paths:
               - code_of_conduct_agreement
         required: true
       security: []
+  "/api/oauth/introspect":
+    post:
+      tags:
+      - OAuth
+      summary: Check whether a token is active
+      operationId: introspect_oauth_token
+      security: []
+      description: Authenticate with the client credentials.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                token:
+                  type: string
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+              required:
+              - token
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - active
+                properties:
+                  active:
+                    type: boolean
+                  scope:
+                    type: string
+                  client_id:
+                    type: string
+                  token_type:
+                    type: string
+                  exp:
+                    type: integer
+                  iat:
+                    type: integer
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+        '401':
+          description: Invalid client
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+  "/api/oauth/revoke":
+    post:
+      tags:
+      - OAuth
+      summary: Revoke a token
+      operationId: revoke_oauth_token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                token:
+                  type: string
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+              required:
+              - token
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Not allowed to revoke this token
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+  "/api/oauth/token":
+    post:
+      tags:
+      - OAuth
+      summary: Get an access token
+      operationId: create_oauth_token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                grant_type:
+                  type: string
+                  enum:
+                  - client_credentials
+                  - authorization_code
+                  - refresh_token
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+                scope:
+                  type: string
+                code:
+                  type: string
+                redirect_uri:
+                  type: string
+                refresh_token:
+                  type: string
+                code_verifier:
+                  type: string
+                  description: Required when the authorization request sent a code_challenge; public clients must use PKCE.
+              required:
+              - grant_type
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                  expires_in:
+                    type: integer
+                  scope:
+                    type: string
+                  created_at:
+                    type: integer
+                  refresh_token:
+                    type: string
+                required:
+                - access_token
+                - token_type
+                - expires_in
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+        '401':
+          description: Invalid client
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+  "/api/oauth/token/info":
+    get:
+      tags:
+      - OAuth
+      summary: Describe the current access token
+      operationId: show_oauth_token_info
+      security:
+      - oauth2: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  resource_owner_id:
+                    type:
+                    - string
+                    - 'null'
+                  scope:
+                    type: array
+                    items:
+                      type: string
+                  expires_in:
+                    type: integer
+                  application:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      uid:
+                        type:
+                        - string
+                        - 'null'
+                    required:
+                    - uid
+                  created_at:
+                    type: integer
+                required:
+                - scope
+                - expires_in
+        '401':
+          description: Invalid token
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+  "/api/oauth_applications":
+    get:
+      tags:
+      - OAuth applications
+      summary: List your applications
+      operationId: index_oauth_applications
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  applications:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        uid:
+                          type: string
+                        redirect_uri:
+                          type:
+                          - string
+                          - 'null'
+                        scopes:
+                          type: string
+                        confidential:
+                          type: boolean
+                        created_at:
+                          type: string
+                      required:
+                      - id
+                      - name
+                      - uid
+                      - redirect_uri
+                      - scopes
+                      - confidential
+                      - created_at
+                required:
+                - applications
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+  "/api/oauth_applications/{id}":
+    get:
+      tags:
+      - OAuth applications
+      summary: Get one of your applications
+      operationId: show_oauth_application
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  application:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      uid:
+                        type: string
+                      redirect_uri:
+                        type:
+                        - string
+                        - 'null'
+                      scopes:
+                        type: string
+                      confidential:
+                        type: boolean
+                      created_at:
+                        type: string
+                    required:
+                    - id
+                    - name
+                    - uid
+                    - redirect_uri
+                    - scopes
+                    - confidential
+                    - created_at
+                required:
+                - application
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/authorships":
     get:
       tags:
@@ -9447,3 +9824,457 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/inbound-email/relay":
+    post:
+      tags:
+      - Inbound email
+      summary: Deliver one email message
+      operationId: create_inbound_email
+      security:
+      - inbound_email_password: []
+      requestBody:
+        required: true
+        content:
+          message/rfc822:
+            schema:
+              type: string
+      responses:
+        '204':
+          description: Accepted
+        '401':
+          description: Wrong or missing password
+        '415':
+          description: Not a message/rfc822 body
+  "/{locale}/federation/content_feed":
+    get:
+      tags:
+      - Federation
+      summary: Read content shared with a connected platform
+      operationId: show_federation_content_feed
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      description: Send a federation access token as the bearer token.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  seeds:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type:
+                    - string
+                    - 'null'
+                required:
+                - seeds
+                - next_cursor
+        '401':
+          description: No valid federation token
+        '403':
+          description: The connection does not allow this
+  "/{locale}/federation/linked_seeds":
+    get:
+      tags:
+      - Federation
+      summary: Read a linked person's shared records
+      operationId: index_federation_linked_seeds
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: recipient_identifier
+        in: query
+        required: true
+        schema:
+          type: string
+      description: Send a federation access token with linked_content.read.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  seeds:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type:
+                    - string
+                    - 'null'
+                required:
+                - seeds
+                - next_cursor
+        '401':
+          description: No valid federation token
+        '403':
+          description: The connection does not allow this
+  "/{locale}/federation/oauth/token":
+    post:
+      tags:
+      - Federation
+      summary: Get a federation access token
+      operationId: create_federation_token
+      security: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: true
+        schema:
+          const: application/json
+      description: Uses the client credentials of a platform connection.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                grant_type:
+                  const: client_credentials
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+                scope:
+                  type: string
+              required:
+              - grant_type
+              - client_id
+              - client_secret
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    const: Bearer
+                  expires_in:
+                    type: integer
+                  scope:
+                    type: string
+                required:
+                - access_token
+                - token_type
+                - expires_in
+                - scope
+        '400':
+          description: Unsupported grant or scope
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+        '401':
+          description: Invalid client
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                required:
+                - error
+  "/{locale}/metrics/link_clicks":
+    post:
+      tags:
+      - Metrics
+      summary: Record a link click
+      operationId: create_link_click
+      security: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                url:
+                  type: string
+                page_url:
+                  type: string
+                locale:
+                  type: string
+                internal:
+                  type: boolean
+              required:
+              - url
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  success:
+                    type: boolean
+                required:
+                - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
+  "/{locale}/metrics/page_views":
+    post:
+      tags:
+      - Metrics
+      summary: Record a page view
+      operationId: create_page_view
+      security: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                viewable_type:
+                  type: string
+                viewable_id:
+                  type: string
+                locale:
+                  type: string
+              required:
+              - viewable_type
+              - viewable_id
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  success:
+                    type: boolean
+                required:
+                - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
+        '422':
+          description: Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                required:
+                - error
+  "/{locale}/metrics/search_queries":
+    post:
+      tags:
+      - Metrics
+      summary: Record a search
+      operationId: create_search_query
+      security: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                query:
+                  type: string
+                results_count:
+                  type: integer
+              required:
+              - query
+              - results_count
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  success:
+                    type: boolean
+                required:
+                - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
+        '422':
+          description: Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                required:
+                - error
+  "/{locale}/metrics/shares":
+    post:
+      tags:
+      - Metrics
+      summary: Record a share
+      operationId: create_share
+      security: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                platform:
+                  type: string
+                url:
+                  type: string
+                shareable_type:
+                  type: string
+                shareable_id:
+                  type: string
+              required:
+              - platform
+              - url
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  success:
+                    type: boolean
+                required:
+                - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
+        '422':
+          description: Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                required:
+                - error

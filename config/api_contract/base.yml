@@ -32,6 +32,10 @@ components:
           authorizationUrl: /api/oauth/authorize
           tokenUrl: /api/oauth/token
           scopes: {}
+    inbound_email_password:
+      type: http
+      scheme: basic
+      description: User actionmailbox with the ingress password
   schemas:
     Error:
       type: object

@@ -1,0 +1,22 @@
+# Mail relay used by the mail server.
+/inbound-email/relay:
+  post:
+    tags:
+    - Inbound email
+    summary: Deliver one email message
+    operationId: create_inbound_email
+    security:
+    - inbound_email_password: []
+    requestBody:
+      required: true
+      content:
+        message/rfc822:
+          schema:
+            type: string
+    responses:
+      '204':
+        description: Accepted
+      '401':
+        description: Wrong or missing password
+      '415':
+        description: Not a message/rfc822 body

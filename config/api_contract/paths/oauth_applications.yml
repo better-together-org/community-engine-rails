@@ -1,0 +1,88 @@
+# Your own OAuth client applications (hand-written controller). Signed-in people only.
+/api/oauth_applications:
+  get:
+    tags:
+    - OAuth applications
+    summary: List your applications
+    operationId: index_oauth_applications
+    security: &id002
+    - bearer_auth: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                applications:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: false
+                    properties: &id003
+                      id: &id001
+                        type: string
+                      name: *id001
+                      uid: *id001
+                      redirect_uri:
+                        type:
+                        - string
+                        - 'null'
+                      scopes: *id001
+                      confidential:
+                        type: boolean
+                      created_at:
+                        type: string
+                    required:
+                    - id
+                    - name
+                    - uid
+                    - redirect_uri
+                    - scopes
+                    - confidential
+                    - created_at
+              required:
+              - applications
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+/api/oauth_applications/{id}:
+  get:
+    tags:
+    - OAuth applications
+    summary: Get one of your applications
+    operationId: show_oauth_application
+    security: *id002
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: *id001
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                application:
+                  type: object
+                  additionalProperties: false
+                  properties: *id003
+                  required:
+                  - id
+                  - name
+                  - uid
+                  - redirect_uri
+                  - scopes
+                  - confidential
+                  - created_at
+              required:
+              - application
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '404':
+        $ref: '#/components/responses/NotFound'
