@@ -128,12 +128,19 @@ module BetterTogether
         ].freeze
 
         def fetchable_fields
+          return %i[id name profile_image_url] if identity_only?
           return super if private_fields_visible?
 
           super - PRIVATE_FIELDS
         end
 
         private
+
+        # A conversation partner whose profile the viewer may not open.
+        def identity_only?
+          context[:conversation_identity] &&
+            !::BetterTogether::PersonPolicy.new(context[:current_user], @model).show?
+        end
 
         def private_fields_visible?
           user = context[:current_user]

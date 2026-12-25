@@ -34,4 +34,21 @@ RSpec.describe 'API identity of a private conversation partner', :no_auth do
     get '/api/v1/people', headers: headers
     expect(JSON.parse(response.body)['data'].map { |item| item['id'] }).not_to include(partner.id)
   end
+
+  it 'returns the partner from the related-resource links' do
+    message = conversation.messages.first
+
+    get "/api/v1/conversations/#{conversation.id}/participants", headers: headers
+    expect(JSON.parse(response.body)['data'].map { |item| item['id'] }).to include(partner.id)
+
+    get "/api/v1/messages/#{message.id}/sender", headers: headers
+    expect(JSON.parse(response.body).dig('data', 'id')).to eq(partner.id)
+  end
+
+  it 'gives no more than the name and picture of a partner' do
+    get "/api/v1/conversations/#{conversation.id}?include=participants", headers: headers
+    attributes = included_people.find { |item| item['id'] == partner.id }.fetch('attributes')
+
+    expect(attributes.keys).to contain_exactly('name', 'profile_image_url')
+  end
 end

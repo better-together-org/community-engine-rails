@@ -31,6 +31,9 @@ RSpec.describe 'Profile visibility in conversations', :accessibility, :js, :no_a
   it 'keeps a private conversation partner reportable' do
     visit better_together.conversation_path(conversation, locale:)
     find('.conversation-details [data-bs-toggle="dropdown"]').click
+    expect(page).to be_axe_clean
+      .within('.conversation-details .dropdown-menu')
+      .according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
     click_link 'Report Quiet Partner'
 
     expect(page).to have_current_path(/reports/, wait: 15)
