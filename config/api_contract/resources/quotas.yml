@@ -1,0 +1,7 @@
+# Hand-written parts of the quotas resource; the rest is read from its JSON:API resource class.
+tag: Quotas
+types:
+  effective_limit:
+    type:
+    - integer
+    - 'null'

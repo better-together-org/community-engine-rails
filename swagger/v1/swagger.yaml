@@ -1603,6 +1603,508 @@ components:
           - id
       required:
       - data
+    GeographyContinentAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        identifier:
+          type: string
+        name:
+          type:
+          - string
+          - 'null'
+        slug:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    GeographyContinentCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_continents
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    GeographyContinentResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: geography_continents
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/GeographyContinentAttributes"
+      required:
+      - id
+      - type
+    GeographyContinentUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_continents
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    GeographyCountryAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        identifier:
+          type: string
+        iso_code:
+          type: string
+        name:
+          type:
+          - string
+          - 'null'
+        slug:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    GeographyCountryCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_countries
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                iso_code:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    GeographyCountryResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: geography_countries
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/GeographyCountryAttributes"
+      required:
+      - id
+      - type
+    GeographyCountryUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_countries
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                iso_code:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    GeographyRegionAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        identifier:
+          type: string
+        name:
+          type:
+          - string
+          - 'null'
+        slug:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    GeographyRegionCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_regions
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    GeographyRegionResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: geography_regions
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/GeographyRegionAttributes"
+      required:
+      - id
+      - type
+    GeographyRegionUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_regions
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    GeographySettlementAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        identifier:
+          type: string
+        name:
+          type:
+          - string
+          - 'null'
+        slug:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    GeographySettlementCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_settlements
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    GeographySettlementResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: geography_settlements
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/GeographySettlementAttributes"
+      required:
+      - id
+      - type
+    GeographySettlementUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_settlements
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    GeographyStateAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        identifier:
+          type: string
+        iso_code:
+          type: string
+        name:
+          type:
+          - string
+          - 'null'
+        slug:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    GeographyStateCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_states
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                iso_code:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    GeographyStateResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: geography_states
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/GeographyStateAttributes"
+      required:
+      - id
+      - type
+    GeographyStateUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: geography_states
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                identifier:
+                  type: string
+                iso_code:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     InvitationAttributes:
       type: object
       additionalProperties: false
@@ -3427,12 +3929,578 @@ components:
           - id
       required:
       - data
+    QuotaAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        effective_limit:
+          type:
+          - integer
+          - 'null'
+        enforcement_mode:
+          type: string
+        limit:
+          type: integer
+        owner_id:
+          type: string
+          format: uuid
+        owner_type:
+          type: string
+        period:
+          type: string
+        quota_type:
+          type: string
+        status:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+    QuotaBalanceAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        consumed:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        period_key:
+          type: string
+        recalculated_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        reserved:
+          type: integer
+        updated_at:
+          type: string
+          format: date-time
+    QuotaBalanceCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: quota_balances
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                consumed:
+                  type: integer
+                period_key:
+                  type: string
+                recalculated_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                reserved:
+                  type: integer
+            relationships:
+              type: object
+              properties:
+                quota:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    QuotaBalanceResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: quota_balances
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/QuotaBalanceAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            quota:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    QuotaBalanceUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: quota_balances
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                consumed:
+                  type: integer
+                period_key:
+                  type: string
+                recalculated_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                reserved:
+                  type: integer
+            relationships:
+              type: object
+              properties:
+                quota:
+                  "$ref": "#/components/schemas/Relationship"
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    QuotaCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: quotas
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                effective_limit:
+                  type:
+                  - integer
+                  - 'null'
+                enforcement_mode:
+                  type: string
+                limit:
+                  type: integer
+                owner_id:
+                  type: string
+                  format: uuid
+                owner_type:
+                  type: string
+                period:
+                  type: string
+                quota_type:
+                  type: string
+                status:
+                  type: string
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    QuotaResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: quotas
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/QuotaAttributes"
+      required:
+      - id
+      - type
+    QuotaUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: quotas
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                effective_limit:
+                  type:
+                  - integer
+                  - 'null'
+                enforcement_mode:
+                  type: string
+                limit:
+                  type: integer
+                owner_id:
+                  type: string
+                  format: uuid
+                owner_type:
+                  type: string
+                period:
+                  type: string
+                quota_type:
+                  type: string
+                status:
+                  type: string
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    QuotaUsageAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        actor_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        actor_type:
+          type:
+          - string
+          - 'null'
+        amount:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        event:
+          type: string
+        owner_id:
+          type: string
+          format: uuid
+        owner_type:
+          type: string
+        period_key:
+          type: string
+        quota_type:
+          type: string
+        subject_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        subject_type:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    QuotaUsageCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: quota_usages
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                actor_id:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
+                actor_type:
+                  type:
+                  - string
+                  - 'null'
+                amount:
+                  type: integer
+                event:
+                  type: string
+                owner_id:
+                  type: string
+                  format: uuid
+                owner_type:
+                  type: string
+                period_key:
+                  type: string
+                quota_type:
+                  type: string
+                subject_id:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
+                subject_type:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+              properties:
+                quota:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    QuotaUsageResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: quota_usages
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/QuotaUsageAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            quota:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    QuotaUsageUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: quota_usages
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                actor_id:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
+                actor_type:
+                  type:
+                  - string
+                  - 'null'
+                amount:
+                  type: integer
+                event:
+                  type: string
+                owner_id:
+                  type: string
+                  format: uuid
+                owner_type:
+                  type: string
+                period_key:
+                  type: string
+                quota_type:
+                  type: string
+                subject_id:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
+                subject_type:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+              properties:
+                quota:
+                  "$ref": "#/components/schemas/Relationship"
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     Relationship:
       type: object
       properties:
         links:
           type: object
         data: {}
+    RobotAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        default_embedding_model:
+          type:
+          - string
+          - 'null'
+        default_model:
+          type:
+          - string
+          - 'null'
+        identifier:
+          type: string
+        name:
+          type: string
+        platform_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        provider:
+          type: string
+        robot_type:
+          type: string
+        settings:
+          type: object
+        system_prompt:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    RobotCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: robots
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                active:
+                  type: boolean
+                default_embedding_model:
+                  type:
+                  - string
+                  - 'null'
+                default_model:
+                  type:
+                  - string
+                  - 'null'
+                identifier:
+                  type: string
+                name:
+                  type: string
+                platform_id:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
+                provider:
+                  type: string
+                robot_type:
+                  type: string
+                settings:
+                  type: object
+                system_prompt:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    RobotResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: robots
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/RobotAttributes"
+      required:
+      - id
+      - type
+    RobotUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: robots
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                active:
+                  type: boolean
+                default_embedding_model:
+                  type:
+                  - string
+                  - 'null'
+                default_model:
+                  type:
+                  - string
+                  - 'null'
+                identifier:
+                  type: string
+                name:
+                  type: string
+                platform_id:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
+                provider:
+                  type: string
+                robot_type:
+                  type: string
+                settings:
+                  type: object
+                system_prompt:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     RoleAttributes:
       type: object
       additionalProperties: false
@@ -3518,6 +4586,137 @@ components:
                   - 'null'
             relationships:
               type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    ShortLinkAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        click_count:
+          type: integer
+        code:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        status:
+          type: string
+        target_url:
+          type: string
+        title:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+        url:
+          type:
+          - string
+          - 'null'
+    ShortLinkCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: short_links
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                code:
+                  type: string
+                expires_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                status:
+                  type: string
+                target_url:
+                  type: string
+                title:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+              properties:
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    ShortLinkResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: short_links
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/ShortLinkAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    ShortLinkUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: short_links
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                code:
+                  type: string
+                expires_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                status:
+                  type: string
+                target_url:
+                  type: string
+                title:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+              properties:
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
             id:
               type: string
           required:
@@ -3623,6 +4822,125 @@ components:
                   - string
                   - 'null'
                 privacy:
+                  type: string
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    WebhookEndpointAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        description:
+          type:
+          - string
+          - 'null'
+        events:
+          type: array
+          items:
+            type: string
+        name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        url:
+          type: string
+    WebhookEndpointCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: webhook_endpoints
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                active:
+                  type: boolean
+                description:
+                  type:
+                  - string
+                  - 'null'
+                events:
+                  type: array
+                  items:
+                    type: string
+                name:
+                  type: string
+                url:
+                  type: string
+            relationships:
+              type: object
+              properties:
+                person:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    WebhookEndpointResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: webhook_endpoints
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/WebhookEndpointAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            person:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    WebhookEndpointUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: webhook_endpoints
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                active:
+                  type: boolean
+                description:
+                  type:
+                  - string
+                  - 'null'
+                events:
+                  type: array
+                  items:
+                    type: string
+                name:
+                  type: string
+                url:
                   type: string
             relationships:
               type: object
@@ -4646,6 +5964,551 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/geography_continents":
+    get:
+      tags:
+      - Geography
+      summary: List geography continents
+      operationId: index_geography_continents
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/GeographyContinentResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/geography_continents/{id}":
+    get:
+      tags:
+      - Geography
+      summary: Get geography continents
+      operationId: show_geography_continents
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/GeographyContinentResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/geography_countries":
+    get:
+      tags:
+      - Geography
+      summary: List geography countries
+      operationId: index_geography_countries
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[iso_code]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/GeographyCountryResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/geography_countries/{id}":
+    get:
+      tags:
+      - Geography
+      summary: Get geography countries
+      operationId: show_geography_countries
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/GeographyCountryResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/geography_regions":
+    get:
+      tags:
+      - Geography
+      summary: List geography regions
+      operationId: index_geography_regions
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/GeographyRegionResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/geography_regions/{id}":
+    get:
+      tags:
+      - Geography
+      summary: Get geography regions
+      operationId: show_geography_regions
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/GeographyRegionResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/geography_settlements":
+    get:
+      tags:
+      - Geography
+      summary: List geography settlements
+      operationId: index_geography_settlements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/GeographySettlementResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/geography_settlements/{id}":
+    get:
+      tags:
+      - Geography
+      summary: Get geography settlements
+      operationId: show_geography_settlements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/GeographySettlementResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/geography_states":
+    get:
+      tags:
+      - Geography
+      summary: List geography states
+      operationId: index_geography_states
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[iso_code]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/GeographyStateResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/geography_states/{id}":
+    get:
+      tags:
+      - Geography
+      summary: Get geography states
+      operationId: show_geography_states
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/GeographyStateResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/invitations":
     get:
       tags:
@@ -5606,6 +7469,101 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/metrics/summary":
+    get:
+      tags:
+      - Metrics
+      summary: Page view totals for this platform
+      operationId: show_metrics_summary
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: from_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: to_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+        description: Counts views before the start of this day.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        const: metrics_summary
+                      id:
+                        type: string
+                      attributes:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          total_page_views:
+                            type: integer
+                          unique_pages:
+                            type: integer
+                          views_by_locale:
+                            type: object
+                            additionalProperties:
+                              type: integer
+                          views_by_logged_in_state:
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              logged_in:
+                                type: integer
+                              anonymous:
+                                type: integer
+                            required:
+                            - logged_in
+                            - anonymous
+                          top_pages:
+                            type: object
+                            additionalProperties:
+                              type: integer
+                          period_start:
+                            type:
+                            - string
+                            - 'null'
+                          period_end:
+                            type:
+                            - string
+                            - 'null'
+                        required:
+                        - total_page_views
+                        - unique_pages
+                        - views_by_locale
+                        - views_by_logged_in_state
+                        - top_pages
+                        - period_start
+                        - period_end
+                    required:
+                    - type
+                    - id
+                    - attributes
+                required:
+                - data
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/notifications":
     get:
       tags:
@@ -6549,6 +8507,484 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/quota_balances":
+    get:
+      tags:
+      - Quotas
+      summary: List quota balances
+      operationId: index_quota_balances
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[period_key]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/QuotaBalanceResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/quota_balances/{id}":
+    get:
+      tags:
+      - Quotas
+      summary: Get quota balances
+      operationId: show_quota_balances
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/QuotaBalanceResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/quota_usages":
+    get:
+      tags:
+      - Quotas
+      summary: List quota usages
+      operationId: index_quota_usages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[event]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[owner_type]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[period_key]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[quota_type]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/QuotaUsageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/quota_usages/{id}":
+    get:
+      tags:
+      - Quotas
+      summary: Get quota usages
+      operationId: show_quota_usages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/QuotaUsageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/quotas":
+    get:
+      tags:
+      - Quotas
+      summary: List quotas
+      operationId: index_quotas
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[owner_type]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[quota_type]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/QuotaResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/quotas/{id}":
+    get:
+      tags:
+      - Quotas
+      summary: Get quotas
+      operationId: show_quotas
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/QuotaResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/robots":
+    get:
+      tags:
+      - Robots
+      summary: List robots
+      operationId: index_robots
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[active]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[identifier]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[platform_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/RobotResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/robots/{id}":
+    get:
+      tags:
+      - Robots
+      summary: Get robots
+      operationId: show_robots
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/RobotResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/roles":
     get:
       tags:
@@ -6666,6 +9102,123 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/short_links":
+    get:
+      tags:
+      - Short links
+      summary: List short links
+      operationId: index_short_links
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[creator_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[status]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/ShortLinkResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/short_links/{id}":
+    get:
+      tags:
+      - Short links
+      summary: Get short links
+      operationId: show_short_links
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/ShortLinkResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/uploads":
     get:
       tags:
@@ -6762,6 +9315,122 @@ paths:
                 properties:
                   data:
                     "$ref": "#/components/schemas/UploadResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/webhook_endpoints":
+    get:
+      tags:
+      - Webhooks
+      summary: List webhook endpoints
+      operationId: index_webhook_endpoints
+      security:
+      - bearer_auth: []
+      - oauth2:
+        - admin
+        - read
+      parameters:
+      - name: filter[active]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/WebhookEndpointResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/webhook_endpoints/{id}":
+    get:
+      tags:
+      - Webhooks
+      summary: Get webhook endpoints
+      operationId: show_webhook_endpoints
+      security:
+      - bearer_auth: []
+      - oauth2:
+        - admin
+        - read
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/WebhookEndpointResource"
                   included:
                     type: array
                   links:

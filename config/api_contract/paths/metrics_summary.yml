@@ -1,0 +1,87 @@
+# Hand-written controller, not a JSON:API resource.
+/api/v1/metrics/summary:
+  get:
+    tags:
+    - Metrics
+    summary: Page view totals for this platform
+    operationId: show_metrics_summary
+    security:
+    - bearer_auth: []
+    - oauth2: []
+    parameters:
+    - name: from_date
+      in: query
+      required: false
+      schema:
+        type: string
+        format: date
+    - name: to_date
+      in: query
+      required: false
+      schema:
+        type: string
+        format: date
+      description: Counts views before the start of this day.
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                data:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    type:
+                      const: metrics_summary
+                    id:
+                      type: string
+                    attributes:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        total_page_views: &id001
+                          type: integer
+                        unique_pages: *id001
+                        views_by_locale: &id002
+                          type: object
+                          additionalProperties:
+                            type: integer
+                        views_by_logged_in_state:
+                          type: object
+                          additionalProperties: false
+                          properties:
+                            logged_in: *id001
+                            anonymous: *id001
+                          required:
+                          - logged_in
+                          - anonymous
+                        top_pages: *id002
+                        period_start: &id003
+                          type:
+                          - string
+                          - 'null'
+                        period_end: *id003
+                      required:
+                      - total_page_views
+                      - unique_pages
+                      - views_by_locale
+                      - views_by_logged_in_state
+                      - top_pages
+                      - period_start
+                      - period_end
+                  required:
+                  - type
+                  - id
+                  - attributes
+              required:
+              - data
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
