@@ -46,5 +46,7 @@ RSpec.describe 'Billing hub DOM contract', type: :request do # rubocop:disable R
     get "/#{locale}/billing"
 
     expect_ids('billing-hub-portal', 'billing-hub-portal-hint', 'billing-hub-portal-button', 'billing-hub-portal-form')
+    # The answer is a redirect to the provider's own site, which a Turbo form submission cannot follow.
+    expect(Nokogiri::HTML(response.body).at_css('#billing-hub-portal-form')['data-turbo']).to eq('false')
   end
 end
