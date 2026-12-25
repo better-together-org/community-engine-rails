@@ -1,0 +1,21 @@
+  <div class="mb-4">
+    <h3 class="h5"><%= BetterTogether::Post.model_name.human.pluralize %></h3>
+    <% if @contributed_posts.total_pages > 1 %>
+      <nav class="d-flex justify-content-center">
+        <%= paginate @contributed_posts, param_name: :contributed_posts_page %>
+      </nav>
+    <% end %>
+    <p class="text-muted small mb-3">
+      <%= t('better_together.people.show.memberships.showing_count', shown: @contributed_posts.size, total: @contributed_posts.total_count) %>
+    </p>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
+      <%= render partial: 'better_together/posts/post',
+                 collection: @contributed_posts,
+                 as: :post %>
+    </div>
+    <% if @contributed_posts.total_pages > 1 %>
+      <nav class="d-flex justify-content-center">
+        <%= paginate @contributed_posts, param_name: :contributed_posts_page %>
+      </nav>
+    <% end %>
+  </div>
