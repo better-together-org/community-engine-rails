@@ -5094,14 +5094,17 @@ fr:
             community: Page de profil, nom et photo
             label: Personnes à qui vous écrivez
             private: Votre nom et votre photo
+            public: Page de profil, nom et photo
           members:
             community: Page de profil, entrée dans l’annuaire, nom et photo
             label: Membres connectés
             private: Aucune page de profil ni entrée dans l’annuaire
+            public: Page de profil, entrée dans l’annuaire, nom et photo
           signed_out:
             community: Aucune page de profil
             label: Visiteurs non connectés
             private: Aucune page de profil
+            public: Page de profil, nom et photo
         save: Enregistrer la visibilité
         saved:
           community: Les membres de cette plateforme peuvent maintenant ouvrir votre

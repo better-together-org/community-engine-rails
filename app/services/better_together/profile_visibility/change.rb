@@ -5,9 +5,6 @@ module BetterTogether
     # A person changing their own profile visibility. Staff lower visibility through the ordinary
     # update path; Person itself refuses anyone else opening a claimed profile.
     class Change
-      # Levels a member may choose. `public` arrives with its own gate.
-      CHOICES = %w[private community].freeze
-
       Result = Struct.new(:error) do
         def success?
           error.nil?
@@ -43,7 +40,7 @@ module BetterTogether
 
       def refusal_reason
         return :not_allowed unless actor.present? && actor == person
-        return :unknown_level unless CHOICES.include?(privacy)
+        return :unknown_level unless ProfileVisibility.choices_for(person).include?(privacy)
 
         opening_refusal if opening?
       end

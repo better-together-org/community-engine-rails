@@ -1,0 +1,9 @@
+flowchart TD
+  V[Someone opens a public profile] --> B{Block between them?}
+  B -->|yes| NO[Not shown]
+  B -->|no| P{Is the platform public?}
+  P -->|yes| ALL[Anyone sees it, signed in or not]
+  P -->|no| M{Signed-in member of this platform?}
+  M -->|yes| SEE[Shown, as a community profile]
+  M -->|no| NO
+  C[Personal community] -.->|stays private, so it is not listed| ALL

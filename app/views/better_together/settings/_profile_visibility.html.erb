@@ -1,7 +1,7 @@
 <% scope = 'better_together.settings.profile_visibility' %>
 <% current = person.privacy %>
 <% selected = @profile_visibility_choice.presence || current %>
-<% choices = BetterTogether::ProfileVisibility::Change::CHOICES %>
+<% choices = BetterTogether::ProfileVisibility.choices_for(person) %>
 <% ask_agreement = BetterTogether::ProfileVisibility.opening?(current, choices.last) && !BetterTogether::ProfileVisibility.agreement_accepted?(person) %>
 <div class="card border-0 shadow-sm" id="profile-visibility-settings">
   <div class="card-body">
@@ -30,7 +30,7 @@
                    method: :patch, id: 'profile-visibility-form', data: { turbo: false } do %>
         <fieldset class="mb-3">
           <legend class="h6"><%= t('legend', scope:) %></legend>
-          <% BetterTogether::ProfileVisibility::Change::CHOICES.each do |level| %>
+          <% choices.each do |level| %>
             <div class="form-check mb-2">
               <%= radio_button_tag :privacy, level, level == selected, class: 'form-check-input',
                                    id: "profile-visibility-choice-#{level}", required: true,
@@ -45,13 +45,18 @@
           <% end %>
         </fieldset>
 
+        <% if choices.include?('public') %>
+          <%# The personal community does not cap its person, so only the platform is asked. %>
+          <%= privacy_ceiling_notice(person, community: nil) %>
+        <% end %>
+
         <div class="table-responsive" role="region" tabindex="0" aria-labelledby="profile-visibility-preview-caption">
           <table class="table table-sm table-bordered align-top" id="profile-visibility-preview">
             <caption class="caption-top" id="profile-visibility-preview-caption"><%= t('preview.caption', scope:) %></caption>
             <thead>
               <tr>
                 <th scope="col"><%= t('preview.audience', scope:) %></th>
-                <% BetterTogether::ProfileVisibility::Change::CHOICES.each do |level| %>
+                <% choices.each do |level| %>
                   <th scope="col"><%= t("levels.#{level}.name", scope:) %></th>
                 <% end %>
               </tr>
@@ -60,7 +65,7 @@
               <% %w[signed_out members conversations].each do |audience| %>
                 <tr>
                   <th scope="row"><%= t("preview.#{audience}.label", scope:) %></th>
-                  <% BetterTogether::ProfileVisibility::Change::CHOICES.each do |level| %>
+                  <% choices.each do |level| %>
                     <td><%= t("preview.#{audience}.#{level}", scope:) %></td>
                   <% end %>
                 </tr>

@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_public_ceiling_annotated",
+  "device": "desktop",
+  "url": "/en/settings",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_public_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-visibility-settings [data-privacy-ceiling]",
+      "title": "Platform limit",
+      "bullets": [
+        "Says when the platform would hide a public profile."
+      ],
+      "target": {
+        "x": 388.0,
+        "y": 532.578125,
+        "width": 1024.0,
+        "height": 60.0,
+        "right": 1412.0,
+        "bottom": 592.578125,
+        "center_x": 900.0,
+        "center_y": 562.578125
+      },
+      "avoid": {
+        "x": 388.0,
+        "y": 532.578125,
+        "width": 1024.0,
+        "height": 60.0,
+        "right": 1412.0,
+        "bottom": 592.578125,
+        "center_x": 900.0,
+        "center_y": 562.578125
+      },
+      "placement": {
+        "side": "below",
+        "x": 710.0,
+        "y": 612.58,
+        "width": 380,
+        "height": 132,
+        "score": 864.421875
+      }
+    }
+  ]
+}

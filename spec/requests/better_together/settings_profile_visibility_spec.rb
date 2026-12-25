@@ -91,6 +91,41 @@ RSpec.describe 'Profile visibility settings', :no_auth do
     end
   end
 
+  context 'with public profiles on' do
+    before do
+      platform.update!(feature_gate_rollouts: { 'profile_visibility' => 'stable', 'public_profiles' => 'stable' })
+    end
+
+    it 'offers public (AC-V13)' do
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('profile-visibility-choice-public')
+    end
+
+    it 'warns when a private platform would hide a public profile (AC-V13)' do
+      platform.update!(privacy: 'private')
+
+      get better_together.settings_path(locale:)
+
+      notice = Nokogiri::HTML(response.body).at_css('#profile-visibility-settings [data-privacy-ceiling]')
+      expect(notice['data-privacy-ceiling-source']).to eq('platform')
+    end
+
+    it 'does not warn on a public platform although the personal community is private (AC-V13)' do
+      platform.update!(privacy: 'public')
+
+      get better_together.settings_path(locale:)
+
+      expect(Nokogiri::HTML(response.body).at_css('#profile-visibility-settings [data-privacy-ceiling]')).to be_nil
+    end
+
+    it 'saves public and leaves the personal community unlisted (AC-V13)' do
+      patch path, params: { privacy: 'public', accept_agreement: '1' }
+
+      expect([person.reload.privacy, person.community.reload.privacy]).to eq(%w[public private])
+    end
+  end
+
   context 'with the gate off (AC-V8)' do
     before { rollout(nil) }
 

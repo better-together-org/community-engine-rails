@@ -4960,14 +4960,17 @@ en:
             community: Profile page, name and picture
             label: People you message
             private: Your name and picture
+            public: Profile page, name and picture
           members:
             community: Profile page, directory entry, name and picture
             label: Signed-in members
             private: No profile page or directory entry
+            public: Profile page, directory entry, name and picture
           signed_out:
             community: No profile page
             label: Signed-out visitors
             private: No profile page
+            public: Profile page, name and picture
         save: Save visibility
         saved:
           community: Members of this platform can now open your profile.

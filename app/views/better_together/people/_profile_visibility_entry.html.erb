@@ -4,7 +4,7 @@
   <section class="border rounded p-3 mb-3" id="profile-form-visibility" aria-labelledby="profile-form-visibility-title">
     <h2 class="h6" id="profile-form-visibility-title"><%= t('title', scope:) %></h2>
     <ul class="list-unstyled mb-2">
-      <% levels = panel == :choose ? BetterTogether::ProfileVisibility::Change::CHOICES : ['private'] %>
+      <% levels = panel == :choose ? BetterTogether::ProfileVisibility.choices_for(person) : ['private'] %>
       <% (levels | [person.privacy]).each do |level| %>
         <li>
           <strong><%= t("levels.#{level}.name", scope:) %></strong>

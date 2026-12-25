@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_public_visitor_annotated",
+  "device": "mobile",
+  "url": "/en/p/public-member",
+  "title": "Test User | People | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_public_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-name",
+      "title": "Public profile",
+      "bullets": [
+        "What anyone on the web sees once a member chooses Public."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 316.0,
+        "width": 444.0,
+        "height": 35.390625,
+        "right": 456.0,
+        "bottom": 351.390625,
+        "center_x": 234.0,
+        "center_y": 333.6953125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 316.0,
+        "width": 444.0,
+        "height": 35.390625,
+        "right": 456.0,
+        "bottom": 351.390625,
+        "center_x": 234.0,
+        "center_y": 333.6953125
+      },
+      "placement": {
+        "side": "below",
+        "x": 99.0,
+        "y": 371.39,
+        "width": 270.0,
+        "height": 184,
+        "score": 905.609375
+      }
+    }
+  ]
+}

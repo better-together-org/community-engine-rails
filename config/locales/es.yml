@@ -5054,14 +5054,17 @@ es:
             community: Página de perfil, nombre y foto
             label: Personas a las que escribes
             private: Tu nombre y tu foto
+            public: Página de perfil, nombre y foto
           members:
             community: Página de perfil, entrada en el directorio, nombre y foto
             label: Miembros con sesión iniciada
             private: Sin página de perfil ni entrada en el directorio
+            public: Página de perfil, entrada en el directorio, nombre y foto
           signed_out:
             community: Sin página de perfil
             label: Visitantes sin sesión
             private: Sin página de perfil
+            public: Página de perfil, nombre y foto
         save: Guardar visibilidad
         saved:
           community: Los miembros de esta plataforma ya pueden abrir tu perfil.
