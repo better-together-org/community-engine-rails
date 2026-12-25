@@ -35,6 +35,15 @@ Required when the change touches a policy, scope, role or permission seed, contr
 - Cells changed / decisions added or closed:
 - Surfaces not covered by the probe (views, jobs, serializers, MCP):
 
+## API contract
+
+Required when the change adds, removes or changes a route under `/api`, a JSON:API resource, an API controller or an authentication rule. Otherwise delete this section. See `docs/developers/api_contract.md`.
+
+- [ ] `swagger/v1/swagger.yaml` regenerated (`rake better_together:api:docs`), not hand-edited.
+- [ ] New operations documented and exercised by a request spec; nothing added to `gaps.yml`.
+- Endpoints added, changed or removed:
+- For a breaking change, a line `breaking API change: <what breaks and what callers should do>`:
+
 ## Screenshots / Diagrams
 
 Link the canonical evidence for this PR:

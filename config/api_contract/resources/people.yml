@@ -1,0 +1,25 @@
+# Hand-written parts of the people resource; the rest is read from its JSON:API resource class.
+tag: People
+restricted:
+  email: Only returned to the person and to those allowed to update them
+  locale: Only returned to the person and to those allowed to update them
+  time_zone: Only returned to the person and to those allowed to update them
+  receive_messages_from_members: Only returned to the person and to those allowed to update them
+  federate_content: Only returned to the person and to those allowed to update them
+  notify_by_email: Only returned to the person and to those allowed to update them
+  show_conversation_details: Only returned to the person and to those allowed to update them
+types:
+  handle: string
+  email: string
+  locale: string
+  time_zone: string
+  receive_messages_from_members: boolean
+  federate_content: boolean
+  notify_by_email: boolean
+  show_conversation_details: boolean
+  profile_image_url: string
+  cover_image_url: string
+read_only:
+- profile_image_url
+- cover_image_url
+- handle

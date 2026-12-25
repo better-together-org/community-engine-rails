@@ -18,3 +18,8 @@ body.api-docs { margin: 0; background: #fff; color: #212529; font-family: system
 .swagger-ui .btn.authorize { border-color: #0f6b47; color: #0f6b47; }
 .swagger-ui .btn.authorize svg { fill: #0f6b47; }
 .swagger-ui .btn.execute { background: #0b5ed7; border-color: #0b5ed7; }
+
+/* The schema list's "Expand all" control is light grey on grey by default. */
+.swagger-ui .json-schema-2020-12-expand-deep-button {
+  color: #4a4a4a;
+}

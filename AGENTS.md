@@ -177,6 +177,12 @@ element lacks one, add it to the view first.
 - The privacy rule governs every cell: operate, safety review and disclose are separate; no standing role reads private content or personal data; break-glass is a separate audited grant.
 - Fill the `Access contract` section of the PR template, or write `access contract: unchanged because <reason>`. See `skills/ce-access-contract` in management-tool for the full workflow.
 
+## API Contract Updates Are Required (CRITICAL)
+
+- `swagger/v1/swagger.yaml` is generated from the routes, the JSON:API resources and `config/api_contract/`. Never hand-edit it.
+- A change to an API route, resource, controller or authentication rule regenerates it in the same PR (`rake better_together:api:docs`, from `spec/dummy` with `RAILS_ENV=test`) and adds or updates a request spec for each operation changed.
+- `spec/api_contract` and `bin/ci-api-contract-guard` enforce this. `config/api_contract/gaps.yml` may only shrink. See [`docs/developers/api_contract.md`](docs/developers/api_contract.md).
+
 ## Screenshots And Diagrams Are Required (CRITICAL)
 
 - **Every new or modified view** (ERB/HAML, partial, CSS, or JS that changes rendering) ships screenshots in the same PR: a `spec/docs_screenshots/better_together/<feature>_spec.rb` capturing desktop and mobile, annotated and plain, plus stable DOM ids and a `spec/dom_contracts` spec. Capture with `bin/dc-run bash -c 'RUN_DOCS_SCREENSHOTS=1 bundle exec prspec <spec>'`.

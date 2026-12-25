@@ -11,7 +11,7 @@ This assessment records the current-state tooling used for browser accessibility
 | Accessibility feature-spec pattern | `spec/features/better_together/timezone_selector_accessibility_spec.rb` | Adopt as-is |
 | Screenshot-engine branch concepts | `enhancement/screenshot-engine` | Adopt with cleanup |
 | Diagram tooling validation | `docs/scripts/validate_documentation_tooling.sh` | Adopt with cleanup |
-| Swagger generation | `bin/swagger_generate`, `lib/tasks/swagger.rake` | Adopt as-is |
+| API document generation | `rake better_together:api:docs` (see `docs/developers/api_contract.md`) | Adopt as-is |
 
 ### Notes
 
