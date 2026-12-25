@@ -87,4 +87,18 @@ RSpec.describe BetterTogether::UploadPolicy do
       expect(described_class::Scope.new(nil, BetterTogether::Upload).resolve).to be_empty
     end
   end
+
+  describe 'SelectableScope' do
+    it 'offers a person without platform management only their own files' do
+      theirs = create(:better_together_upload, creator: other_user.person, privacy: 'private')
+      own = upload
+      public_orphan = create(:better_together_upload, creator: nil, privacy: 'private')
+      BetterTogether::Upload.where(id: public_orphan.id).update_all(privacy: 'public')
+
+      resolved = described_class::SelectableScope.new(creator_user, BetterTogether::Upload).resolve
+
+      expect(resolved).to include(own)
+      expect(resolved).not_to include(theirs, public_orphan)
+    end
+  end
 end

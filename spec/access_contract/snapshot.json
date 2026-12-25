@@ -3220,6 +3220,62 @@
           "unowned": "deny"
         }
       },
+      "selectable": {
+        "anonymous": {
+          "community": "deny",
+          "private": "deny",
+          "public": "deny",
+          "unowned": "deny"
+        },
+        "blocked_user": {
+          "community": "deny",
+          "private": "deny",
+          "public": "deny",
+          "unowned": "deny"
+        },
+        "community_contributor": {
+          "community": "deny",
+          "private": "deny",
+          "public": "deny",
+          "unowned": "deny"
+        },
+        "community_member": {
+          "community": "deny",
+          "private": "deny",
+          "public": "deny",
+          "unowned": "deny"
+        },
+        "community_organizer": {
+          "community": "deny",
+          "private": "deny",
+          "public": "deny",
+          "unowned": "deny"
+        },
+        "platform_manager": {
+          "community": "deny",
+          "private": "deny",
+          "public": "allow",
+          "unowned": "deny"
+        },
+        "platform_steward": {
+          "community": "deny",
+          "private": "deny",
+          "public": "allow",
+          "unowned": "deny"
+        },
+        "record_owner": {
+          "community": "allow",
+          "private": "allow",
+          "public": "allow",
+          "unowned": "na"
+        },
+        "signed_in_non_member": {
+          "community": "deny",
+          "private": "deny",
+          "public": "deny",
+          "unowned": "deny"
+        }
+      },
       "show": {
         "anonymous": {
           "community": "deny",
