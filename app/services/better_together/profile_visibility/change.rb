@@ -30,7 +30,7 @@ module BetterTogether
         refusal = refusal_reason
         return Result.new(refusal) if refusal
 
-        previous = person.privacy
+        previous = person.privacy_in_database
         return Result.new(:invalid) unless save
 
         record_change(previous)
@@ -56,7 +56,7 @@ module BetterTogether
       end
 
       def opening?
-        ProfileVisibility.opening?(person.privacy, privacy)
+        ProfileVisibility.opening?(person.privacy_in_database, privacy)
       end
 
       def consent_missing?
@@ -66,10 +66,15 @@ module BetterTogether
       # The acceptance and the change stand or fall together.
       def save
         person.transaction(requires_new: true) do
-          record_acceptance if accept_agreement && opening?
+          record_acceptance if record_acceptance?
 
           ::Current.set(agent: actor) { person.update(privacy:) } || raise(ActiveRecord::Rollback)
         end || false
+      end
+
+      # An acceptance already on record keeps its date: it is the evidence for the earlier opening.
+      def record_acceptance?
+        accept_agreement && opening? && !ProfileVisibility.agreement_accepted?(person)
       end
 
       def record_acceptance

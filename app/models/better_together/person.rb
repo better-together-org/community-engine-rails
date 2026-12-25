@@ -453,7 +453,8 @@ module BetterTogether
     def lower_personal_community_privacy
       return unless community && BetterTogether::ProfileVisibility.opening?(privacy, community.privacy)
 
-      BetterTogether::PublicVisibilityGate.as_system { community.update!(privacy:) }
+      # Written directly: an invalid older community must not stop its person going private.
+      community.update_columns(privacy:, updated_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
     end
 
     def after_record_created

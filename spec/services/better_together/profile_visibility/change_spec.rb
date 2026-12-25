@@ -37,6 +37,23 @@ RSpec.describe BetterTogether::ProfileVisibility::Change do
     expect([change('private').success?, person.reload.privacy]).to eq([true, 'private'])
   end
 
+  it 'keeps the first acceptance date when the profile is opened again' do
+    change('community', accept_agreement: true)
+    first = BetterTogether::ProfileVisibility.agreement.latest_acceptance_for(person).accepted_at
+    change('private')
+
+    travel_to(1.day.from_now) { change('community', accept_agreement: true) }
+
+    expect(BetterTogether::ProfileVisibility.agreement.latest_acceptance_for(person).accepted_at).to eq(first)
+  end
+
+  it 'still goes private when the personal community no longer passes validation' do
+    change('community', accept_agreement: true)
+    person.community.update_columns(privacy: 'community', identifier: '') # rubocop:disable Rails/SkipsModelValidations
+
+    expect([change('private').success?, person.community.reload.privacy]).to eq([true, 'private'])
+  end
+
   it 'lowers the personal community with the profile' do
     person.community.update_columns(privacy: 'community') # rubocop:disable Rails/SkipsModelValidations
     person.update_columns(privacy: 'community') # rubocop:disable Rails/SkipsModelValidations
