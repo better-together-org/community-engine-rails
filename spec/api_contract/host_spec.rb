@@ -51,6 +51,16 @@ RSpec.describe 'API contract in a host application' do # rubocop:disable RSpec/D
     expect(config.resources['posts']).to include('tag' => be_present, 'types' => include('meeting_date' => 'string'))
   end
 
+  it 'HOST-1 adds to engine lists and accepts an empty exclusion file', :aggregate_failures do
+    engine = BetterTogether::ApiContract::Config.new([BetterTogether::ApiContract.root.join('config/api_contract')])
+    write('resources/posts.yml', 'write_only' => ['host_secret'])
+    write('excluded.yml', 'operations' => nil)
+
+    expect(config.resources.dig('posts', 'write_only'))
+      .to match_array(Array(engine.resources.dig('posts', 'write_only')) | ['host_secret'])
+    expect(config.excluded).to eq(engine.excluded)
+  end
+
   it 'HOST-1 writes the document in the host and serves it', :aggregate_failures do
     describe_meeting_notes
     BetterTogether::ApiContract::Document.new(config, inventory).write

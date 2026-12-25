@@ -15,13 +15,13 @@ module BetterTogether
       end
 
       def base
-        load_all('base.yml').reduce({}) { |all, data| all.deep_merge(data) }
+        load_all('base.yml').reduce({}) { |all, data| combine(all, data) }
       end
 
       def resources
         @resources ||= yaml_files('resources').each_with_object({}) do |file, all|
           name = file.basename('.yml').to_s
-          all[name] = all.fetch(name, {}).deep_merge(read(file))
+          all[name] = combine(all.fetch(name, {}), read(file))
         end
       end
 
@@ -36,10 +36,15 @@ module BetterTogether
       end
 
       def excluded
-        load_all('excluded.yml').reduce({}) { |all, data| all.merge(data.fetch('operations', {})) }
+        load_all('excluded.yml').reduce({}) { |all, data| all.merge(data['operations'] || {}) }
       end
 
       private
+
+      # A host adds to the engine's lists (write_only, public and so on) rather than replacing them.
+      def combine(ours, theirs)
+        ours.deep_merge(theirs) { |_, a, b| a.is_a?(Array) && b.is_a?(Array) ? a | b : b }
+      end
 
       def yaml_files(name)
         @dirs.flat_map { |dir| Dir[dir.join(name, '*.yml')].map { |file| Pathname(file) } }

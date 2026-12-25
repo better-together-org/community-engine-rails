@@ -4,7 +4,7 @@
 # Fails when a documented API operation had no response checked against the document by any spec.
 # Usage: bin/ci-api-contract-exercised DIR [DOCUMENT]
 #   DIR       the merged tmp/api_contract directories of all shards
-#   DOCUMENT  a host application's own swagger/v1/swagger.yaml
+#   DOCUMENT  a host application's own swagger/v1/swagger.yaml; the engine's operations in it are left to the gem's CI
 
 require 'yaml'
 
@@ -24,6 +24,10 @@ exercised = seen.filter_map do |line|
 end
 
 documented = paths.flat_map { |path, item| (item.keys & %w[get post put patch delete]).map { |verb| "#{verb} #{path}" } }
+if ARGV[1]
+  engine = YAML.safe_load_file(File.expand_path('../swagger/v1/swagger.yaml', __dir__), aliases: true)
+  documented -= engine.fetch('paths').flat_map { |path, item| item.keys.map { |verb| "#{verb} #{path}" } }
+end
 missing = (documented - exercised).sort
 
 if missing.empty?

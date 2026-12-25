@@ -141,7 +141,7 @@ RSpec.describe 'API documentation page', :no_auth do
 
     after { FileUtils.rm_rf(host) }
 
-    it "HOST-1 serves the host's own document" do
+    it "HOST-1 serves the host's own document", :skip_api_contract do
       host.join('config/api_contract').mkpath
       host.join('swagger/v1').mkpath
       host.join('swagger/v1/swagger.yaml').write({ 'openapi' => '3.1.0', 'info' => { 'title' => 'Host API' } }.to_yaml)
