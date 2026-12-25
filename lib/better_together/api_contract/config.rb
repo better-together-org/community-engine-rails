@@ -8,17 +8,21 @@ module BetterTogether
     #   paths/*.yml    literal operations for endpoints that are not JSON:API resources
     #   gaps.yml       operations not yet documented (may only shrink)
     #   excluded.yml   routes that are deliberately not documented, each with a reason
+    # A host application's files of the same names are added to the engine's.
     class Config
-      def initialize(dir = ApiContract.root.join(CONFIG_DIR))
-        @dir = Pathname(dir)
+      def initialize(dirs = [ApiContract.root, ApiContract.host_root].compact.map { |root| root.join(CONFIG_DIR) })
+        @dirs = Array(dirs).map { |dir| Pathname(dir) }
       end
 
       def base
-        load_file('base.yml')
+        load_all('base.yml').reduce({}) { |all, data| all.deep_merge(data) }
       end
 
       def resources
-        @resources ||= yaml_files('resources').to_h { |file| [file.basename('.yml').to_s, read(file)] }
+        @resources ||= yaml_files('resources').each_with_object({}) do |file, all|
+          name = file.basename('.yml').to_s
+          all[name] = all.fetch(name, {}).deep_merge(read(file))
+        end
       end
 
       def paths
@@ -28,22 +32,21 @@ module BetterTogether
       end
 
       def gaps
-        Array(load_file('gaps.yml')['operations'])
+        load_all('gaps.yml').flat_map { |data| Array(data['operations']) }
       end
 
       def excluded
-        load_file('excluded.yml').fetch('operations', {})
+        load_all('excluded.yml').reduce({}) { |all, data| all.merge(data.fetch('operations', {})) }
       end
 
       private
 
       def yaml_files(name)
-        Dir[@dir.join(name, '*.yml')].map { |file| Pathname(file) }
+        @dirs.flat_map { |dir| Dir[dir.join(name, '*.yml')].map { |file| Pathname(file) } }
       end
 
-      def load_file(name)
-        file = @dir.join(name)
-        file.exist? ? read(file) : {}
+      def load_all(name)
+        @dirs.map { |dir| dir.join(name) }.select(&:exist?).map { |file| read(file) }
       end
 
       def read(file)

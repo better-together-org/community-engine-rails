@@ -88,8 +88,8 @@ RSpec.describe 'API contract conformance', :skip_host_setup, type: :request do
     get "/api/v1/roles/#{role.id}", headers: headers
     stubbed = ActionDispatch::TestResponse.new(500, { 'content-type' => 'application/json' }, ['{"error":"boom"}'])
 
-    expect { ApiContractConformance.check!(:get, "/api/v1/roles/#{role.id}", request, stubbed) }
-      .to raise_error(ApiContractConformance::Mismatch)
+    expect { BetterTogether::ApiContract::Conformance.check!(:get, "/api/v1/roles/#{role.id}", request, stubbed) }
+      .to raise_error(BetterTogether::ApiContract::Conformance::Mismatch)
   end
 
   it 'KEEP-3 fails a response that carries an undeclared field' do
@@ -97,6 +97,6 @@ RSpec.describe 'API contract conformance', :skip_host_setup, type: :request do
     stubbed = ActionDispatch::TestResponse.new(200, { 'content-type' => 'application/vnd.api+json' }, [body])
     get "/api/v1/roles/#{role.id}", headers: headers
 
-    expect { ApiContractConformance.check!(:get, "/api/v1/roles/#{role.id}", request, stubbed) }.to raise_error(ApiContractConformance::Mismatch)
+    expect { BetterTogether::ApiContract::Conformance.check!(:get, "/api/v1/roles/#{role.id}", request, stubbed) }.to raise_error(BetterTogether::ApiContract::Conformance::Mismatch)
   end
 end

@@ -14,6 +14,16 @@ module BetterTogether
       API_PATH = %r{\A/(api|inbound-email)/|/federation/|\A/(:locale/)?metrics/}
       NOT_API = %r{\A/api/docs(/|\z)|/host/}
 
+      def self.default_route_sets
+        sets = [BetterTogether::Engine.routes]
+        sets << Rails.application.routes if ApiContract.host_root
+        sets
+      end
+
+      def initialize(route_sets = self.class.default_route_sets)
+        @route_sets = route_sets
+      end
+
       def operations
         @operations ||= routes.filter_map { |route| operation(route) }
                               .uniq(&:key)
@@ -24,7 +34,7 @@ module BetterTogether
       private
 
       def routes
-        BetterTogether::Engine.routes.routes
+        @routes ||= @route_sets.flat_map { |set| set.routes.to_a }
       end
 
       def operation(route)

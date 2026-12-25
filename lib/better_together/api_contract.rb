@@ -18,6 +18,21 @@ module BetterTogether
       BetterTogether::Engine.root
     end
 
+    # The host application, when it keeps additions of its own in config/api_contract.
+    def self.host_root
+      app = Rails.root if defined?(Rails.root) && Rails.root
+      app if app && app != root && app.join(CONFIG_DIR).directory?
+    end
+
+    # Where the generated document lives: a host with additions writes a full document of its own.
+    def self.output_root
+      host_root || root
+    end
+
+    def self.document_path
+      output_root.join(DOCUMENT_PATH)
+    end
+
     # "get /api/v1/roles/{id}"
     def self.key(verb, path)
       "#{verb.to_s.downcase} #{path}"

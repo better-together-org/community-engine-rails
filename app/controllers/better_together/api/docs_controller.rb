@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'better_together/api_contract'
+
 module BetterTogether
   module Api
     # Public API reference: the page, the OpenAPI document and the Swagger UI assets. It needs no sign-in, platform
@@ -35,9 +37,9 @@ module BetterTogether
         @tools = McpToolCatalog.new.tools
       end
 
-      # The committed document with the server set to the platform that is serving it.
+      # The committed document (the host's own, when it has additions) with the server set to the platform that is serving it.
       def openapi
-        document = YAML.safe_load_file(BetterTogether::Engine.root.join('swagger/v1/swagger.yaml'))
+        document = YAML.safe_load_file(document_path)
         document['servers'] = [{ 'url' => server_url }]
         render plain: document.to_yaml, content_type: 'application/yaml'
       end
@@ -52,6 +54,11 @@ module BetterTogether
       end
 
       private
+
+      def document_path
+        own = BetterTogether::ApiContract.document_path
+        own.file? ? own : BetterTogether::ApiContract.root.join(BetterTogether::ApiContract::DOCUMENT_PATH)
+      end
 
       def definitions
         own = ["#{request.path.chomp('/')}/v1/swagger.yaml", t('better_together.api.docs.default_definition')]

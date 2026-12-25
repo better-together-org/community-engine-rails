@@ -2,12 +2,15 @@
 # frozen_string_literal: true
 
 # Fails when a documented API operation had no response checked against the document by any spec.
-# Usage: bin/ci-api-contract-exercised DIR   (the merged tmp/api_contract directories of all shards)
+# Usage: bin/ci-api-contract-exercised DIR [DOCUMENT]
+#   DIR       the merged tmp/api_contract directories of all shards
+#   DOCUMENT  a host application's own swagger/v1/swagger.yaml
 
 require 'yaml'
 
 dir = ARGV.fetch(0, 'tmp/api_contract')
-document = YAML.safe_load_file(File.expand_path('../swagger/v1/swagger.yaml', __dir__), aliases: true)
+path_to_document = ARGV.fetch(1) { File.expand_path('../swagger/v1/swagger.yaml', __dir__) }
+document = YAML.safe_load_file(path_to_document, aliases: true)
 seen = Dir[File.join(dir, 'exercised-*.txt')].flat_map { |file| File.readlines(file, chomp: true) }.uniq
 
 # Literal paths claim their requests before templated ones, so /people/me does not count for /people/{id}.
