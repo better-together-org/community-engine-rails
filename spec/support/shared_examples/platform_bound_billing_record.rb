@@ -48,9 +48,10 @@ RSpec.shared_examples 'a platform-bound billing record' do
     record = build_record(platform: platform_a)
     record.save!
 
-    record.platform = platform_b
-
-    expect { record.save! }.to(raise_error do |error|
+    expect do
+      record.platform = platform_b
+      record.save!
+    end.to(raise_error do |error|
       expect(error).to be_a(ActiveRecord::RecordInvalid).or be_a(ActiveRecord::ReadonlyAttributeError)
     end)
     expect(record.reload.platform).to eq(platform_a)

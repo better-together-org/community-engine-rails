@@ -29,6 +29,9 @@ module Dummy # :nodoc:
     # Use the latest cache format and remove deprecated Active Storage setting
     config.active_support.cache_format_version = 7.1
 
+    # Hosts on current Rails defaults raise when a saved record assigns a readonly attribute; the dummy must too.
+    config.active_record.raise_on_assign_to_attr_readonly = true
+
     config.generators do |g|
       g.orm :active_record, primary_key_type: :uuid
       g.fixture_replacement :factory_bot, dir: 'spec/factories'
