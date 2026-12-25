@@ -1,0 +1,25 @@
+# Hand-written parts of the events resource; the rest is read from its JSON:API resource class.
+tag: Events
+write_only:
+- cover_image_data
+- cover_image_filename
+- attachment_block_ids
+- session_of
+- address_data
+types:
+  hosts: {}
+  series: {}
+  session_of: {}
+  address_data: object
+  attachment_block_ids:
+    type: array
+    items:
+      type: string
+  cover_image_data: string
+  cover_image_filename: string
+  cover_image_url: string
+  series_identifier: string
+  settlement_identifier: string
+  local_starts_at: string
+  local_ends_at: string
+  timezone_display: string

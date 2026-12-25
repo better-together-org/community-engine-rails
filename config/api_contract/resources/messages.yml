@@ -1,0 +1,5 @@
+# Hand-written parts of the messages resource; the rest is read from its JSON:API resource class.
+tag: Conversations
+types:
+  content: string
+  content_plain_text: string

@@ -1229,6 +1229,95 @@ components:
           - id
       required:
       - data
+    ConversationAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        title:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+    ConversationCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: conversations
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                title:
+                  type: string
+            relationships:
+              type: object
+              properties:
+                messages:
+                  "$ref": "#/components/schemas/Relationship"
+                participants:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    ConversationResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: conversations
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/ConversationAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+            messages:
+              "$ref": "#/components/schemas/Relationship"
+            participants:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    ConversationUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: conversations
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                title:
+                  type: string
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     Error:
       type: object
       additionalProperties: false
@@ -1241,6 +1330,270 @@ components:
         - errors
       - required:
         - error
+    EventAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        cover_image_url:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+        description:
+          type:
+          - string
+          - 'null'
+        duration_minutes:
+          type:
+          - integer
+          - 'null'
+        ends_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        hosts: {}
+        identifier:
+          type: string
+        local_ends_at:
+          type:
+          - string
+          - 'null'
+        local_starts_at:
+          type:
+          - string
+          - 'null'
+        name:
+          type:
+          - string
+          - 'null'
+        privacy:
+          type: string
+        registration_url:
+          type:
+          - string
+          - 'null'
+        series: {}
+        series_identifier:
+          type:
+          - string
+          - 'null'
+        settlement_identifier:
+          type:
+          - string
+          - 'null'
+        slug:
+          type:
+          - string
+          - 'null'
+        starts_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        status:
+          type: string
+        timezone:
+          type: string
+        timezone_display:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    EventCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: events
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                address_data:
+                  type:
+                  - object
+                  - 'null'
+                attachment_block_ids:
+                  type: array
+                  items:
+                    type: string
+                cover_image_data:
+                  type:
+                  - string
+                  - 'null'
+                cover_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                description:
+                  type:
+                  - string
+                  - 'null'
+                duration_minutes:
+                  type:
+                  - integer
+                  - 'null'
+                ends_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                hosts: {}
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
+                registration_url:
+                  type:
+                  - string
+                  - 'null'
+                series: {}
+                session_of: {}
+                settlement_identifier:
+                  type:
+                  - string
+                  - 'null'
+                starts_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                status:
+                  type: string
+                timezone:
+                  type: string
+            relationships:
+              type: object
+              properties:
+                attendees:
+                  "$ref": "#/components/schemas/Relationship"
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    EventResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: events
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/EventAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            attendees:
+              "$ref": "#/components/schemas/Relationship"
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    EventUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: events
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                address_data:
+                  type:
+                  - object
+                  - 'null'
+                attachment_block_ids:
+                  type: array
+                  items:
+                    type: string
+                cover_image_data:
+                  type:
+                  - string
+                  - 'null'
+                cover_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                description:
+                  type:
+                  - string
+                  - 'null'
+                duration_minutes:
+                  type:
+                  - integer
+                  - 'null'
+                ends_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                hosts: {}
+                identifier:
+                  type: string
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
+                registration_url:
+                  type:
+                  - string
+                  - 'null'
+                series: {}
+                session_of: {}
+                settlement_identifier:
+                  type:
+                  - string
+                  - 'null'
+                starts_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                status:
+                  type: string
+                timezone:
+                  type: string
+            relationships:
+              type: object
+              properties:
+                attendees:
+                  "$ref": "#/components/schemas/Relationship"
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     InvitationAttributes:
       type: object
       additionalProperties: false
@@ -1351,6 +1704,359 @@ components:
               additionalProperties: false
               properties:
                 status:
+                  type: string
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    JoatuAgreementAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        agreement_family:
+          type:
+          - string
+          - 'null'
+        agreement_type:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+        decision_made_at:
+          type:
+          - string
+          - 'null'
+        participant_ids:
+          type: array
+          items:
+            type: string
+        privacy:
+          type: string
+        slug:
+          type:
+          - string
+          - 'null'
+        status:
+          type: string
+        terms:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+        value:
+          type:
+          - string
+          - 'null'
+    JoatuAgreementCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: joatu_agreements
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                privacy:
+                  type: string
+                terms:
+                  type:
+                  - string
+                  - 'null'
+                value:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+              properties:
+                offer:
+                  "$ref": "#/components/schemas/Relationship"
+                request:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    JoatuAgreementResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: joatu_agreements
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/JoatuAgreementAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            offer:
+              "$ref": "#/components/schemas/Relationship"
+            request:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    JoatuAgreementUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: joatu_agreements
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                privacy:
+                  type: string
+                terms:
+                  type:
+                  - string
+                  - 'null'
+                value:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    JoatuOfferAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        name:
+          type:
+          - string
+          - 'null'
+        privacy:
+          type: string
+        slug:
+          type:
+          - string
+          - 'null'
+        status:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        urgency:
+          type: string
+    JoatuOfferCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: joatu_offers
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
+                status:
+                  type: string
+                urgency:
+                  type: string
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    JoatuOfferResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: joatu_offers
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/JoatuOfferAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            agreements:
+              "$ref": "#/components/schemas/Relationship"
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    JoatuOfferUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: joatu_offers
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
+                status:
+                  type: string
+                urgency:
+                  type: string
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    JoatuRequestAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        name:
+          type:
+          - string
+          - 'null'
+        privacy:
+          type: string
+        slug:
+          type:
+          - string
+          - 'null'
+        status:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        urgency:
+          type: string
+    JoatuRequestCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: joatu_requests
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
+                status:
+                  type: string
+                urgency:
+                  type: string
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    JoatuRequestResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: joatu_requests
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/JoatuRequestAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            agreements:
+              "$ref": "#/components/schemas/Relationship"
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    JoatuRequestUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: joatu_requests
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
+                status:
+                  type: string
+                urgency:
                   type: string
             relationships:
               type: object
@@ -1510,6 +2216,178 @@ components:
                   - 'null'
                 status:
                   type: string
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    MessageAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        content_plain_text:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    MessageCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: messages
+            attributes:
+              type: object
+              additionalProperties: false
+              properties: {}
+            relationships:
+              type: object
+              properties:
+                conversation:
+                  "$ref": "#/components/schemas/Relationship"
+                sender:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    MessageResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: messages
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/MessageAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            conversation:
+              "$ref": "#/components/schemas/Relationship"
+            sender:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    MessageUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: messages
+            attributes:
+              type: object
+              additionalProperties: false
+              properties: {}
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    NotificationAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        is_read:
+          type:
+          - boolean
+          - 'null'
+        notification_type:
+          type:
+          - string
+          - 'null'
+        params: {}
+        read_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    NotificationCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: notifications
+            attributes:
+              type: object
+              additionalProperties: false
+              properties: {}
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    NotificationResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: notifications
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/NotificationAttributes"
+      required:
+      - id
+      - type
+    NotificationUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: notifications
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                read_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
             relationships:
               type: object
             id:
@@ -3528,6 +4406,240 @@ paths:
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
+  "/api/v1/conversations":
+    get:
+      tags:
+      - Conversations
+      summary: List conversations
+      operationId: index_conversations
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/ConversationResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/conversations/{id}":
+    get:
+      tags:
+      - Conversations
+      summary: Get conversations
+      operationId: show_conversations
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/ConversationResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/events":
+    get:
+      tags:
+      - Events
+      summary: List events
+      operationId: index_events
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[creator_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[scope]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[timezone]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/EventResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/events/{id}":
+    get:
+      tags:
+      - Events
+      summary: Get events
+      operationId: show_events
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/EventResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/invitations":
     get:
       tags:
@@ -3629,6 +4741,367 @@ paths:
                 properties:
                   data:
                     "$ref": "#/components/schemas/InvitationResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/joatu_agreements":
+    get:
+      tags:
+      - Exchange
+      summary: List joatu agreements
+      operationId: index_joatu_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[status]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/JoatuAgreementResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/joatu_agreements/{id}":
+    get:
+      tags:
+      - Exchange
+      summary: Get joatu agreements
+      operationId: show_joatu_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/JoatuAgreementResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/joatu_offers":
+    get:
+      tags:
+      - Exchange
+      summary: List joatu offers
+      operationId: index_joatu_offers
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[status]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[urgency]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/JoatuOfferResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/joatu_offers/{id}":
+    get:
+      tags:
+      - Exchange
+      summary: Get joatu offers
+      operationId: show_joatu_offers
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/JoatuOfferResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/joatu_requests":
+    get:
+      tags:
+      - Exchange
+      summary: List joatu requests
+      operationId: index_joatu_requests
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[status]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[urgency]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/JoatuRequestResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/joatu_requests/{id}":
+    get:
+      tags:
+      - Exchange
+      summary: Get joatu requests
+      operationId: show_joatu_requests
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/JoatuRequestResource"
                   included:
                     type: array
                   links:
@@ -4004,6 +5477,225 @@ paths:
                 properties:
                   data:
                     "$ref": "#/components/schemas/MembershipRequestResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/messages":
+    get:
+      tags:
+      - Conversations
+      summary: List messages
+      operationId: index_messages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/MessageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/messages/{id}":
+    get:
+      tags:
+      - Conversations
+      summary: Get messages
+      operationId: show_messages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/MessageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/notifications":
+    get:
+      tags:
+      - Notifications
+      summary: List notifications
+      operationId: index_notifications
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[read]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/NotificationResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/notifications/{id}":
+    get:
+      tags:
+      - Notifications
+      summary: Get notifications
+      operationId: show_notifications
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/NotificationResource"
                   included:
                     type: array
                   links:
