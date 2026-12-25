@@ -559,7 +559,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | `record_owner` | conditional [^1] <sub>self_service</sub> | n/a |
 | `blocked_user` | n/a | n/a |
 
-[^1]: The community allows direct join or membership requests. Probe fixture: deny.
+[^1]: The community allows direct join or membership requests, and the person takes the default member role at the self-service status while not suspended there. Probe fixture: deny.
 
 <details><summary>Reasons</summary>
 
