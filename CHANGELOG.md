@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### API documentation
+
+- The API reference is generated from the code and served by the engine at `/api/docs`.
+- **Upgrade note:** CE no longer depends on `rswag`. A host app that mounts Rswag engines, keeps rswag initializers or
+  requires `swagger_helper` must list `rswag` in its own Gemfile or remove those references.
+
 ### Added
 - Regions and settlements can record the name and boundary they had over a date range (`Geography::PlaceVersion`, `place.version_on(date)`, `place.current_version`). A host with its own version table renames it before this migration runs and keeps its rows.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.

@@ -29,12 +29,13 @@ module BetterTogether
       end
 
       def stale?
-        file = ApiContract.root.join(DOCUMENT_PATH)
+        file = ApiContract.document_path
         !file.exist? || file.read != to_yaml
       end
 
       def write
-        File.write(ApiContract.root.join(DOCUMENT_PATH), to_yaml)
+        ApiContract.document_path.dirname.mkpath
+        File.write(ApiContract.document_path, to_yaml)
       end
 
       private

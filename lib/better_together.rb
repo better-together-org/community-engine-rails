@@ -37,7 +37,7 @@ module BetterTogether # rubocop:disable Metrics/ModuleLength
   # engine routes. Same usage pattern as api_v1_routes_extension above.
   mattr_accessor :federation_routes_extension
 
-  # Additional OpenAPI/Swagger endpoints to register in the rswag UI.
+  # Additional OpenAPI/Swagger endpoints to register on the API docs page.
   # Usage: BetterTogether.swagger_additional_endpoints << ['/my-app/api/docs/v1/swagger.yaml', 'My App API V1']
   mattr_accessor :swagger_additional_endpoints
 

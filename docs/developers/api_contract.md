@@ -27,6 +27,20 @@ tag (`public`, `authenticated` or `admin`), and every argument a description; `m
 The page is public: it names admin and sign-in tools too, so a host app must not put anything private in a tool's name
 or descriptions. Calling a tool still follows its tier and policies. With `MCP_ENABLED` off the page returns 404.
 
+## Host applications
+
+A host app documents its own additions by keeping `config/api_contract/` (same file names as the engine's):
+
+- `paths/*.yml` for its own endpoints, including its own JSON:API controllers;
+- `resources/<name>.yml` to declare types for attributes it adds to an engine resource;
+- `gaps.yml` and `excluded.yml` for its own routes.
+
+With that directory present, `rails better_together:api:{docs,check,verify}` (run from the host root) cover the engine
+and host routes together and write the host's `swagger/v1/swagger.yaml`, which `/api/docs` then serves. To check real
+responses, add `openapi_first` to the test group, `require 'better_together/api_contract/conformance'`, include
+`BetterTogether::ApiContract::Conformance` in request specs, and run `bin/ci-api-contract-exercised tmp/api_contract
+swagger/v1/swagger.yaml` from the gem.
+
 ## Changing the API
 
 1. Change the route, resource or controller.

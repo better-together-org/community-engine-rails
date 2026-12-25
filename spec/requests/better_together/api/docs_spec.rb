@@ -135,4 +135,21 @@ RSpec.describe 'API documentation page', :no_auth do
       expect(controller).to be_a(BetterTogether::Api::DocsController)
     end
   end
+
+  context 'with additions in the host application' do
+    let(:host) { Pathname(Dir.mktmpdir('api-host', Rails.root.join('tmp').to_s)) }
+
+    after { FileUtils.rm_rf(host) }
+
+    it "HOST-1 serves the host's own document", :skip_api_contract do
+      host.join('config/api_contract').mkpath
+      host.join('swagger/v1').mkpath
+      host.join('swagger/v1/swagger.yaml').write({ 'openapi' => '3.1.0', 'info' => { 'title' => 'Host API' } }.to_yaml)
+      allow(BetterTogether::ApiContract).to receive(:host_root).and_return(host)
+
+      get '/api/docs/v1/swagger.yaml', headers: { 'Accept' => 'application/yaml' }
+
+      expect(YAML.safe_load(response.body).dig('info', 'title')).to eq('Host API')
+    end
+  end
 end
