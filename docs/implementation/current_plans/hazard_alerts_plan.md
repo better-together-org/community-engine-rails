@@ -29,6 +29,8 @@ provider adapter  ->  normalized alert  ->  core (store, match, expire, show, ma
 
 **Matching a place:** configured area codes if the coverage has them; otherwise the settlement point inside the alert polygon (PostGIS, already enabled in CE).
 
+**Notifications later:** when subscriptions are built, they subscribe to the alert events and reuse the platform's notice notifier and notification preferences, adding a kind with its own toggle. No second mechanism.
+
 ## Data
 - `HazardAlerts::Source`: provider key, config, enabled, last successful fetch, last error.
 - `HazardAlerts::Alert`: the normalized fields, area geometry, ended and last-seen times; one active row per source and `external_key`.
