@@ -30,6 +30,981 @@ components:
           tokenUrl: "/api/oauth/token"
           scopes: {}
   schemas:
+    AuthorshipAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        author_id:
+          type: string
+          format: uuid
+        author_type:
+          type: string
+        authorable_id:
+          type: string
+          format: uuid
+        authorable_type:
+          type: string
+        contribution_type:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        position:
+          type: integer
+        role:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+    AuthorshipCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: authorships
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                author_id:
+                  type: string
+                  format: uuid
+                author_type:
+                  type: string
+                authorable_id:
+                  type: string
+                  format: uuid
+                authorable_type:
+                  type: string
+                contribution_type:
+                  type: string
+                position:
+                  type: integer
+                role:
+                  type: string
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    AuthorshipResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: authorships
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/AuthorshipAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    AuthorshipUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: authorships
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                author_id:
+                  type: string
+                  format: uuid
+                author_type:
+                  type: string
+                authorable_id:
+                  type: string
+                  format: uuid
+                authorable_type:
+                  type: string
+                contribution_type:
+                  type: string
+                position:
+                  type: integer
+                role:
+                  type: string
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    BlockAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        accordion_items_json: {}
+        alert_level: {}
+        alt_text_en:
+          type:
+          - string
+          - 'null'
+        alt_text_es:
+          type:
+          - string
+          - 'null'
+        alt_text_fr:
+          type:
+          - string
+          - 'null'
+        alt_text_uk:
+          type:
+          - string
+          - 'null'
+        aspect_ratio: {}
+        attribution_en:
+          type:
+          - string
+          - 'null'
+        attribution_es:
+          type:
+          - string
+          - 'null'
+        attribution_fr:
+          type:
+          - string
+          - 'null'
+        attribution_name: {}
+        attribution_organization: {}
+        attribution_title: {}
+        attribution_uk:
+          type:
+          - string
+          - 'null'
+        attribution_url_en:
+          type:
+          - string
+          - 'null'
+        attribution_url_es:
+          type:
+          - string
+          - 'null'
+        attribution_url_fr:
+          type:
+          - string
+          - 'null'
+        attribution_url_uk:
+          type:
+          - string
+          - 'null'
+        auto_height: {}
+        auto_sync_from_file: {}
+        block_name:
+          type:
+          - string
+          - 'null'
+        block_type:
+          type:
+          - string
+          - 'null'
+        body_text: {}
+        caption: {}
+        caption_en:
+          type:
+          - string
+          - 'null'
+        caption_es:
+          type:
+          - string
+          - 'null'
+        caption_fr:
+          type:
+          - string
+          - 'null'
+        caption_uk:
+          type:
+          - string
+          - 'null'
+        checklist_id: {}
+        columns: {}
+        community_scope_id: {}
+        content_en:
+          type:
+          - string
+          - 'null'
+        content_es:
+          type:
+          - string
+          - 'null'
+        content_fr:
+          type:
+          - string
+          - 'null'
+        content_uk:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+        cta_text_en:
+          type:
+          - string
+          - 'null'
+        cta_text_es:
+          type:
+          - string
+          - 'null'
+        cta_text_fr:
+          type:
+          - string
+          - 'null'
+        cta_text_uk:
+          type:
+          - string
+          - 'null'
+        cta_url: {}
+        description_en:
+          type:
+          - string
+          - 'null'
+        description_es:
+          type:
+          - string
+          - 'null'
+        description_fr:
+          type:
+          - string
+          - 'null'
+        description_uk:
+          type:
+          - string
+          - 'null'
+        diagram_source: {}
+        diagram_source_en:
+          type:
+          - string
+          - 'null'
+        diagram_source_es:
+          type:
+          - string
+          - 'null'
+        diagram_source_fr:
+          type:
+          - string
+          - 'null'
+        diagram_source_uk:
+          type:
+          - string
+          - 'null'
+        dismissible: {}
+        display_style: {}
+        event_scope: {}
+        heading: {}
+        heading_en:
+          type:
+          - string
+          - 'null'
+        heading_es:
+          type:
+          - string
+          - 'null'
+        heading_fr:
+          type:
+          - string
+          - 'null'
+        heading_uk:
+          type:
+          - string
+          - 'null'
+        html_content: {}
+        identifier:
+          type:
+          - string
+          - 'null'
+        image_ids: {}
+        item_limit: {}
+        label_en:
+          type:
+          - string
+          - 'null'
+        label_es:
+          type:
+          - string
+          - 'null'
+        label_fr:
+          type:
+          - string
+          - 'null'
+        label_uk:
+          type:
+          - string
+          - 'null'
+        layout: {}
+        lightbox: {}
+        link_url_en:
+          type:
+          - string
+          - 'null'
+        link_url_es:
+          type:
+          - string
+          - 'null'
+        link_url_fr:
+          type:
+          - string
+          - 'null'
+        link_url_uk:
+          type:
+          - string
+          - 'null'
+        markdown_file_path: {}
+        markdown_source_en:
+          type:
+          - string
+          - 'null'
+        markdown_source_es:
+          type:
+          - string
+          - 'null'
+        markdown_source_fr:
+          type:
+          - string
+          - 'null'
+        markdown_source_uk:
+          type:
+          - string
+          - 'null'
+        navigation_area_id: {}
+        open_first: {}
+        open_inline: {}
+        posts_scope: {}
+        primary_button_label: {}
+        primary_button_url: {}
+        privacy:
+          type: string
+        protected:
+          type: boolean
+        quote_text: {}
+        resource_ids: {}
+        secondary_button_label: {}
+        secondary_button_url: {}
+        show_view_more_link: {}
+        stats_json: {}
+        subheading: {}
+        template_path: {}
+        theme: {}
+        updated_at:
+          type: string
+          format: date-time
+        upload_id: {}
+        video_url: {}
+        view_more_url: {}
+        visible:
+          type: boolean
+    BlockCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: blocks
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                accordion_items_json: {}
+                alert_level: {}
+                alt_text_en:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_es:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_uk:
+                  type:
+                  - string
+                  - 'null'
+                aspect_ratio: {}
+                attribution_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_fr:
+                  type:
+                  - string
+                  - 'null'
+                attribution_name: {}
+                attribution_organization: {}
+                attribution_title: {}
+                attribution_uk:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_uk:
+                  type:
+                  - string
+                  - 'null'
+                auto_height: {}
+                auto_sync_from_file: {}
+                background_image_data:
+                  type:
+                  - string
+                  - 'null'
+                background_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                block_type:
+                  type:
+                  - string
+                  - 'null'
+                body_text: {}
+                caption: {}
+                caption_en:
+                  type:
+                  - string
+                  - 'null'
+                caption_es:
+                  type:
+                  - string
+                  - 'null'
+                caption_fr:
+                  type:
+                  - string
+                  - 'null'
+                caption_uk:
+                  type:
+                  - string
+                  - 'null'
+                checklist_id: {}
+                columns: {}
+                community_scope_id: {}
+                content_en:
+                  type:
+                  - string
+                  - 'null'
+                content_es:
+                  type:
+                  - string
+                  - 'null'
+                content_fr:
+                  type:
+                  - string
+                  - 'null'
+                content_uk:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_en:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_es:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_uk:
+                  type:
+                  - string
+                  - 'null'
+                cta_url: {}
+                description_en:
+                  type:
+                  - string
+                  - 'null'
+                description_es:
+                  type:
+                  - string
+                  - 'null'
+                description_fr:
+                  type:
+                  - string
+                  - 'null'
+                description_uk:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source: {}
+                diagram_source_en:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_es:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_uk:
+                  type:
+                  - string
+                  - 'null'
+                dismissible: {}
+                display_style: {}
+                event_scope: {}
+                heading: {}
+                heading_en:
+                  type:
+                  - string
+                  - 'null'
+                heading_es:
+                  type:
+                  - string
+                  - 'null'
+                heading_fr:
+                  type:
+                  - string
+                  - 'null'
+                heading_uk:
+                  type:
+                  - string
+                  - 'null'
+                html_content: {}
+                identifier:
+                  type:
+                  - string
+                  - 'null'
+                image_ids: {}
+                item_limit: {}
+                label_en:
+                  type:
+                  - string
+                  - 'null'
+                label_es:
+                  type:
+                  - string
+                  - 'null'
+                label_fr:
+                  type:
+                  - string
+                  - 'null'
+                label_uk:
+                  type:
+                  - string
+                  - 'null'
+                layout: {}
+                lightbox: {}
+                link_url_en:
+                  type:
+                  - string
+                  - 'null'
+                link_url_es:
+                  type:
+                  - string
+                  - 'null'
+                link_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                link_url_uk:
+                  type:
+                  - string
+                  - 'null'
+                markdown_file_path: {}
+                markdown_source_en:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_es:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_uk:
+                  type:
+                  - string
+                  - 'null'
+                media_data:
+                  type:
+                  - string
+                  - 'null'
+                media_filename:
+                  type:
+                  - string
+                  - 'null'
+                navigation_area_id: {}
+                open_first: {}
+                open_inline: {}
+                posts_scope: {}
+                primary_button_label: {}
+                primary_button_url: {}
+                privacy:
+                  type: string
+                quote_text: {}
+                resource_ids: {}
+                secondary_button_label: {}
+                secondary_button_url: {}
+                show_view_more_link: {}
+                stats_json: {}
+                subheading: {}
+                template_path: {}
+                theme: {}
+                upload_id: {}
+                video_url: {}
+                view_more_url: {}
+                visible:
+                  type: boolean
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    BlockResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: blocks
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/BlockAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+            page_blocks:
+              "$ref": "#/components/schemas/Relationship"
+            pages:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    BlockUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: blocks
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                accordion_items_json: {}
+                alert_level: {}
+                alt_text_en:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_es:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_uk:
+                  type:
+                  - string
+                  - 'null'
+                aspect_ratio: {}
+                attribution_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_fr:
+                  type:
+                  - string
+                  - 'null'
+                attribution_name: {}
+                attribution_organization: {}
+                attribution_title: {}
+                attribution_uk:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_uk:
+                  type:
+                  - string
+                  - 'null'
+                auto_height: {}
+                auto_sync_from_file: {}
+                background_image_data:
+                  type:
+                  - string
+                  - 'null'
+                background_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                body_text: {}
+                caption: {}
+                caption_en:
+                  type:
+                  - string
+                  - 'null'
+                caption_es:
+                  type:
+                  - string
+                  - 'null'
+                caption_fr:
+                  type:
+                  - string
+                  - 'null'
+                caption_uk:
+                  type:
+                  - string
+                  - 'null'
+                checklist_id: {}
+                columns: {}
+                community_scope_id: {}
+                content_en:
+                  type:
+                  - string
+                  - 'null'
+                content_es:
+                  type:
+                  - string
+                  - 'null'
+                content_fr:
+                  type:
+                  - string
+                  - 'null'
+                content_uk:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_en:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_es:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_uk:
+                  type:
+                  - string
+                  - 'null'
+                cta_url: {}
+                description_en:
+                  type:
+                  - string
+                  - 'null'
+                description_es:
+                  type:
+                  - string
+                  - 'null'
+                description_fr:
+                  type:
+                  - string
+                  - 'null'
+                description_uk:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source: {}
+                diagram_source_en:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_es:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_uk:
+                  type:
+                  - string
+                  - 'null'
+                dismissible: {}
+                display_style: {}
+                event_scope: {}
+                heading: {}
+                heading_en:
+                  type:
+                  - string
+                  - 'null'
+                heading_es:
+                  type:
+                  - string
+                  - 'null'
+                heading_fr:
+                  type:
+                  - string
+                  - 'null'
+                heading_uk:
+                  type:
+                  - string
+                  - 'null'
+                html_content: {}
+                identifier:
+                  type:
+                  - string
+                  - 'null'
+                image_ids: {}
+                item_limit: {}
+                label_en:
+                  type:
+                  - string
+                  - 'null'
+                label_es:
+                  type:
+                  - string
+                  - 'null'
+                label_fr:
+                  type:
+                  - string
+                  - 'null'
+                label_uk:
+                  type:
+                  - string
+                  - 'null'
+                layout: {}
+                lightbox: {}
+                link_url_en:
+                  type:
+                  - string
+                  - 'null'
+                link_url_es:
+                  type:
+                  - string
+                  - 'null'
+                link_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                link_url_uk:
+                  type:
+                  - string
+                  - 'null'
+                markdown_file_path: {}
+                markdown_source_en:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_es:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_uk:
+                  type:
+                  - string
+                  - 'null'
+                media_data:
+                  type:
+                  - string
+                  - 'null'
+                media_filename:
+                  type:
+                  - string
+                  - 'null'
+                navigation_area_id: {}
+                open_first: {}
+                open_inline: {}
+                posts_scope: {}
+                primary_button_label: {}
+                primary_button_url: {}
+                privacy:
+                  type: string
+                quote_text: {}
+                resource_ids: {}
+                secondary_button_label: {}
+                secondary_button_url: {}
+                show_view_more_link: {}
+                stats_json: {}
+                subheading: {}
+                template_path: {}
+                theme: {}
+                upload_id: {}
+                video_url: {}
+                view_more_url: {}
+                visible:
+                  type: boolean
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     CommunityAttributes:
       type: object
       additionalProperties: false
@@ -544,6 +1519,456 @@ components:
           - id
       required:
       - data
+    PageAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        author_ids:
+          type: array
+          items:
+            type: string
+        category_identifiers:
+          type: array
+          items:
+            type: string
+        content_excerpt:
+          type:
+          - string
+          - 'null'
+        contributions_attributes:
+          type: array
+          items:
+            type: object
+        created_at:
+          type: string
+          format: date-time
+        editor_ids:
+          type: array
+          items:
+            type: string
+        feature_image_url:
+          type:
+          - string
+          - 'null'
+        idea_source_ids:
+          type: array
+          items:
+            type: string
+        layout:
+          type:
+          - string
+          - 'null'
+        moderator_ids:
+          type: array
+          items:
+            type: string
+        privacy:
+          type: string
+        published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        reviewer_ids:
+          type: array
+          items:
+            type: string
+        robot_author_ids:
+          type: array
+          items:
+            type: string
+        robot_editor_ids:
+          type: array
+          items:
+            type: string
+        robot_idea_source_ids:
+          type: array
+          items:
+            type: string
+        robot_moderator_ids:
+          type: array
+          items:
+            type: string
+        robot_reviewer_ids:
+          type: array
+          items:
+            type: string
+        robot_translator_ids:
+          type: array
+          items:
+            type: string
+        show_title:
+          type:
+          - boolean
+          - 'null'
+        slug:
+          type:
+          - string
+          - 'null'
+        title:
+          type:
+          - string
+          - 'null'
+        translator_ids:
+          type: array
+          items:
+            type: string
+        updated_at:
+          type: string
+          format: date-time
+    PageBlockAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+          format: date-time
+        position:
+          type: integer
+        updated_at:
+          type: string
+          format: date-time
+    PageBlockCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: page_blocks
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                position:
+                  type: integer
+            relationships:
+              type: object
+              properties:
+                block:
+                  "$ref": "#/components/schemas/Relationship"
+                page:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    PageBlockResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: page_blocks
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/PageBlockAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            block:
+              "$ref": "#/components/schemas/Relationship"
+            page:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    PageBlockUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: page_blocks
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                position:
+                  type: integer
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    PageCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: pages
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                author_ids:
+                  type: array
+                  items:
+                    type: string
+                category_identifiers:
+                  type: array
+                  items:
+                    type: string
+                contributions_attributes:
+                  type: array
+                  items:
+                    type: object
+                editor_ids:
+                  type: array
+                  items:
+                    type: string
+                feature_image_data:
+                  type:
+                  - string
+                  - 'null'
+                feature_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                idea_source_ids:
+                  type: array
+                  items:
+                    type: string
+                layout:
+                  type:
+                  - string
+                  - 'null'
+                moderator_ids:
+                  type: array
+                  items:
+                    type: string
+                privacy:
+                  type: string
+                published_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                reviewer_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_author_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_editor_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_idea_source_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_moderator_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_reviewer_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_translator_ids:
+                  type: array
+                  items:
+                    type: string
+                show_title:
+                  type:
+                  - boolean
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+                title:
+                  type:
+                  - string
+                  - 'null'
+                translator_ids:
+                  type: array
+                  items:
+                    type: string
+            relationships:
+              type: object
+              properties:
+                community:
+                  "$ref": "#/components/schemas/Relationship"
+                contributions:
+                  "$ref": "#/components/schemas/Relationship"
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+                sidebar_nav:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    PageResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: pages
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/PageAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            blocks:
+              "$ref": "#/components/schemas/Relationship"
+            community:
+              "$ref": "#/components/schemas/Relationship"
+            contributions:
+              "$ref": "#/components/schemas/Relationship"
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+            page_blocks:
+              "$ref": "#/components/schemas/Relationship"
+            sidebar_nav:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    PageUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: pages
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                author_ids:
+                  type: array
+                  items:
+                    type: string
+                category_identifiers:
+                  type: array
+                  items:
+                    type: string
+                contributions_attributes:
+                  type: array
+                  items:
+                    type: object
+                editor_ids:
+                  type: array
+                  items:
+                    type: string
+                feature_image_data:
+                  type:
+                  - string
+                  - 'null'
+                feature_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                idea_source_ids:
+                  type: array
+                  items:
+                    type: string
+                layout:
+                  type:
+                  - string
+                  - 'null'
+                moderator_ids:
+                  type: array
+                  items:
+                    type: string
+                privacy:
+                  type: string
+                published_at:
+                  type:
+                  - string
+                  - 'null'
+                  format: date-time
+                reviewer_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_author_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_editor_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_idea_source_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_moderator_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_reviewer_ids:
+                  type: array
+                  items:
+                    type: string
+                robot_translator_ids:
+                  type: array
+                  items:
+                    type: string
+                show_title:
+                  type:
+                  - boolean
+                  - 'null'
+                slug:
+                  type:
+                  - string
+                  - 'null'
+                title:
+                  type:
+                  - string
+                  - 'null'
+                translator_ids:
+                  type: array
+                  items:
+                    type: string
+            relationships:
+              type: object
+              properties:
+                community:
+                  "$ref": "#/components/schemas/Relationship"
+                contributions:
+                  "$ref": "#/components/schemas/Relationship"
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+                sidebar_nav:
+                  "$ref": "#/components/schemas/Relationship"
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     PersonAttributes:
       type: object
       additionalProperties: false
@@ -949,6 +2374,175 @@ components:
           - id
       required:
       - data
+    PostAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        category_identifiers:
+          type: array
+          items:
+            type: string
+        content:
+          type:
+          - string
+          - 'null'
+        cover_image_url:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+        identifier:
+          type: string
+        privacy:
+          type: string
+        published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        slug:
+          type:
+          - string
+          - 'null'
+        title:
+          type:
+          - string
+          - 'null'
+        updated_at:
+          type: string
+          format: date-time
+    PostCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: posts
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                attachment_block_ids:
+                  type: array
+                  items:
+                    type: string
+                category_identifiers:
+                  type: array
+                  items:
+                    type: string
+                content:
+                  type:
+                  - string
+                  - 'null'
+                cover_image_data:
+                  type:
+                  - string
+                  - 'null'
+                cover_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                identifier:
+                  type: string
+                privacy:
+                  type: string
+                title:
+                  type:
+                  - string
+                  - 'null'
+                video_block_id:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+              properties:
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+          required:
+          - type
+      required:
+      - data
+    PostResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: posts
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/PostAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    PostUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: posts
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                attachment_block_ids:
+                  type: array
+                  items:
+                    type: string
+                category_identifiers:
+                  type: array
+                  items:
+                    type: string
+                content:
+                  type:
+                  - string
+                  - 'null'
+                cover_image_data:
+                  type:
+                  - string
+                  - 'null'
+                cover_image_filename:
+                  type:
+                  - string
+                  - 'null'
+                identifier:
+                  type: string
+                privacy:
+                  type: string
+                title:
+                  type:
+                  - string
+                  - 'null'
+            relationships:
+              type: object
+              properties:
+                creator:
+                  "$ref": "#/components/schemas/Relationship"
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
     Relationship:
       type: object
       properties:
@@ -1038,6 +2632,114 @@ components:
                   type:
                   - string
                   - 'null'
+            relationships:
+              type: object
+            id:
+              type: string
+          required:
+          - type
+          - id
+      required:
+      - data
+    UploadAttributes:
+      type: object
+      additionalProperties: false
+      properties:
+        byte_size:
+          type:
+          - integer
+          - 'null'
+        content_type:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+        file_url:
+          type:
+          - string
+          - 'null'
+        filename:
+          type:
+          - string
+          - 'null'
+        name:
+          type:
+          - string
+          - 'null'
+        privacy:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+    UploadCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: uploads
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
+            relationships:
+              type: object
+          required:
+          - type
+      required:
+      - data
+    UploadResource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        type:
+          const: uploads
+        links:
+          type: object
+        attributes:
+          "$ref": "#/components/schemas/UploadAttributes"
+        relationships:
+          type: object
+          additionalProperties: false
+          properties:
+            creator:
+              "$ref": "#/components/schemas/Relationship"
+      required:
+      - id
+      - type
+    UploadUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              const: uploads
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type:
+                  - string
+                  - 'null'
+                privacy:
+                  type: string
             relationships:
               type: object
             id:
@@ -1316,6 +3018,265 @@ paths:
               - code_of_conduct_agreement
         required: true
       security: []
+  "/api/v1/authorships":
+    get:
+      tags:
+      - Authorships
+      summary: List authorships
+      operationId: index_authorships
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[author_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[author_type]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[authorable_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[authorable_type]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[role]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/AuthorshipResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/authorships/{id}":
+    get:
+      tags:
+      - Authorships
+      summary: Get authorships
+      operationId: show_authorships
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/AuthorshipResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/blocks":
+    get:
+      tags:
+      - Content blocks
+      summary: List blocks
+      operationId: index_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[block_type]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[identifier]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[page_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/BlockResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/blocks/{id}":
+    get:
+      tags:
+      - Content blocks
+      summary: Get blocks
+      operationId: show_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/BlockResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/communities":
     get:
       tags:
@@ -2059,6 +4020,240 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/page_blocks":
+    get:
+      tags:
+      - Content blocks
+      summary: List page blocks
+      operationId: index_page_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[page_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PageBlockResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/page_blocks/{id}":
+    get:
+      tags:
+      - Content blocks
+      summary: Get page blocks
+      operationId: show_page_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/PageBlockResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/pages":
+    get:
+      tags:
+      - Pages
+      summary: List pages
+      operationId: index_pages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[layout]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[slug]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/pages/{id}":
+    get:
+      tags:
+      - Pages
+      summary: Get pages
+      operationId: show_pages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/PageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/people":
     get:
       tags:
@@ -2539,6 +4734,123 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/posts":
+    get:
+      tags:
+      - Posts
+      summary: List posts
+      operationId: index_posts
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[creator_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PostResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/posts/{id}":
+    get:
+      tags:
+      - Posts
+      summary: Get posts
+      operationId: show_posts
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/PostResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
   "/api/v1/roles":
     get:
       tags:
@@ -2640,6 +4952,118 @@ paths:
                 properties:
                   data:
                     "$ref": "#/components/schemas/RoleResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+  "/api/v1/uploads":
+    get:
+      tags:
+      - Uploads
+      summary: List uploads
+      operationId: index_uploads
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: filter[privacy]
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/UploadResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+  "/api/v1/uploads/{id}":
+    get:
+      tags:
+      - Uploads
+      summary: Get uploads
+      operationId: show_uploads
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/UploadResource"
                   included:
                     type: array
                   links:
