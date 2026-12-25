@@ -98,7 +98,17 @@ module BetterTogether
     end
 
     def quota_grant_params
-      params.require(:quota_grant).permit(:owner_type, :owner_id, :quota_type, :limit, :expires_at, :reason)
+      permitted = params.require(:quota_grant).permit(:owner_type, :owner_id, :person_id, :community_id, :quota_type,
+                                                      :limit, :expires_at, :reason)
+      with_chosen_owner(permitted)
+    end
+
+    # The new form has a picker for each owner type; the one matching the owner type names the owner.
+    def with_chosen_owner(permitted)
+      pickers = permitted.extract!(:person_id, :community_id)
+      chosen = pickers["#{permitted[:owner_type].to_s.demodulize.downcase}_id"]
+      permitted[:owner_id] = chosen if chosen.present?
+      permitted
     end
 
     def quota_grant_update_params
