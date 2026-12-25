@@ -158,67 +158,178 @@ components:
       properties:
         accordion_items_json: {}
         alert_level: {}
-        alt_text_en: {}
-        alt_text_es: {}
-        alt_text_fr: {}
-        alt_text_uk: {}
+        alt_text_en:
+          type:
+          - string
+          - 'null'
+        alt_text_es:
+          type:
+          - string
+          - 'null'
+        alt_text_fr:
+          type:
+          - string
+          - 'null'
+        alt_text_uk:
+          type:
+          - string
+          - 'null'
         aspect_ratio: {}
-        attribution_en: {}
-        attribution_es: {}
-        attribution_fr: {}
+        attribution_en:
+          type:
+          - string
+          - 'null'
+        attribution_es:
+          type:
+          - string
+          - 'null'
+        attribution_fr:
+          type:
+          - string
+          - 'null'
         attribution_name: {}
         attribution_organization: {}
         attribution_title: {}
-        attribution_uk: {}
-        attribution_url_en: {}
-        attribution_url_es: {}
-        attribution_url_fr: {}
-        attribution_url_uk: {}
+        attribution_uk:
+          type:
+          - string
+          - 'null'
+        attribution_url_en:
+          type:
+          - string
+          - 'null'
+        attribution_url_es:
+          type:
+          - string
+          - 'null'
+        attribution_url_fr:
+          type:
+          - string
+          - 'null'
+        attribution_url_uk:
+          type:
+          - string
+          - 'null'
         auto_height: {}
         auto_sync_from_file: {}
-        block_name: {}
+        block_name:
+          type:
+          - string
+          - 'null'
         block_type:
           type:
           - string
           - 'null'
         body_text: {}
         caption: {}
-        caption_en: {}
-        caption_es: {}
-        caption_fr: {}
-        caption_uk: {}
+        caption_en:
+          type:
+          - string
+          - 'null'
+        caption_es:
+          type:
+          - string
+          - 'null'
+        caption_fr:
+          type:
+          - string
+          - 'null'
+        caption_uk:
+          type:
+          - string
+          - 'null'
         checklist_id: {}
         columns: {}
         community_scope_id: {}
-        content_en: {}
-        content_es: {}
-        content_fr: {}
-        content_uk: {}
+        content_en:
+          type:
+          - string
+          - 'null'
+        content_es:
+          type:
+          - string
+          - 'null'
+        content_fr:
+          type:
+          - string
+          - 'null'
+        content_uk:
+          type:
+          - string
+          - 'null'
         created_at:
           type: string
           format: date-time
-        cta_text_en: {}
-        cta_text_es: {}
-        cta_text_fr: {}
-        cta_text_uk: {}
+        cta_text_en:
+          type:
+          - string
+          - 'null'
+        cta_text_es:
+          type:
+          - string
+          - 'null'
+        cta_text_fr:
+          type:
+          - string
+          - 'null'
+        cta_text_uk:
+          type:
+          - string
+          - 'null'
         cta_url: {}
-        description_en: {}
-        description_es: {}
-        description_fr: {}
-        description_uk: {}
+        description_en:
+          type:
+          - string
+          - 'null'
+        description_es:
+          type:
+          - string
+          - 'null'
+        description_fr:
+          type:
+          - string
+          - 'null'
+        description_uk:
+          type:
+          - string
+          - 'null'
         diagram_source: {}
-        diagram_source_en: {}
-        diagram_source_es: {}
-        diagram_source_fr: {}
-        diagram_source_uk: {}
+        diagram_source_en:
+          type:
+          - string
+          - 'null'
+        diagram_source_es:
+          type:
+          - string
+          - 'null'
+        diagram_source_fr:
+          type:
+          - string
+          - 'null'
+        diagram_source_uk:
+          type:
+          - string
+          - 'null'
         dismissible: {}
         display_style: {}
         event_scope: {}
         heading: {}
-        heading_en: {}
-        heading_es: {}
-        heading_fr: {}
-        heading_uk: {}
+        heading_en:
+          type:
+          - string
+          - 'null'
+        heading_es:
+          type:
+          - string
+          - 'null'
+        heading_fr:
+          type:
+          - string
+          - 'null'
+        heading_uk:
+          type:
+          - string
+          - 'null'
         html_content: {}
         identifier:
           type:
@@ -226,21 +337,57 @@ components:
           - 'null'
         image_ids: {}
         item_limit: {}
-        label_en: {}
-        label_es: {}
-        label_fr: {}
-        label_uk: {}
+        label_en:
+          type:
+          - string
+          - 'null'
+        label_es:
+          type:
+          - string
+          - 'null'
+        label_fr:
+          type:
+          - string
+          - 'null'
+        label_uk:
+          type:
+          - string
+          - 'null'
         layout: {}
         lightbox: {}
-        link_url_en: {}
-        link_url_es: {}
-        link_url_fr: {}
-        link_url_uk: {}
+        link_url_en:
+          type:
+          - string
+          - 'null'
+        link_url_es:
+          type:
+          - string
+          - 'null'
+        link_url_fr:
+          type:
+          - string
+          - 'null'
+        link_url_uk:
+          type:
+          - string
+          - 'null'
         markdown_file_path: {}
-        markdown_source_en: {}
-        markdown_source_es: {}
-        markdown_source_fr: {}
-        markdown_source_uk: {}
+        markdown_source_en:
+          type:
+          - string
+          - 'null'
+        markdown_source_es:
+          type:
+          - string
+          - 'null'
+        markdown_source_fr:
+          type:
+          - string
+          - 'null'
+        markdown_source_uk:
+          type:
+          - string
+          - 'null'
         navigation_area_id: {}
         open_first: {}
         open_inline: {}
@@ -284,65 +431,179 @@ components:
               properties:
                 accordion_items_json: {}
                 alert_level: {}
-                alt_text_en: {}
-                alt_text_es: {}
-                alt_text_fr: {}
-                alt_text_uk: {}
+                alt_text_en:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_es:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_uk:
+                  type:
+                  - string
+                  - 'null'
                 aspect_ratio: {}
-                attribution_en: {}
-                attribution_es: {}
-                attribution_fr: {}
+                attribution_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_fr:
+                  type:
+                  - string
+                  - 'null'
                 attribution_name: {}
                 attribution_organization: {}
                 attribution_title: {}
-                attribution_uk: {}
-                attribution_url_en: {}
-                attribution_url_es: {}
-                attribution_url_fr: {}
-                attribution_url_uk: {}
+                attribution_uk:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_uk:
+                  type:
+                  - string
+                  - 'null'
                 auto_height: {}
                 auto_sync_from_file: {}
-                background_image_data: {}
-                background_image_filename: {}
+                background_image_data:
+                  type:
+                  - string
+                  - 'null'
+                background_image_filename:
+                  type:
+                  - string
+                  - 'null'
                 block_type:
                   type:
                   - string
                   - 'null'
                 body_text: {}
                 caption: {}
-                caption_en: {}
-                caption_es: {}
-                caption_fr: {}
-                caption_uk: {}
+                caption_en:
+                  type:
+                  - string
+                  - 'null'
+                caption_es:
+                  type:
+                  - string
+                  - 'null'
+                caption_fr:
+                  type:
+                  - string
+                  - 'null'
+                caption_uk:
+                  type:
+                  - string
+                  - 'null'
                 checklist_id: {}
                 columns: {}
                 community_scope_id: {}
-                content_en: {}
-                content_es: {}
-                content_fr: {}
-                content_uk: {}
-                cta_text_en: {}
-                cta_text_es: {}
-                cta_text_fr: {}
-                cta_text_uk: {}
+                content_en:
+                  type:
+                  - string
+                  - 'null'
+                content_es:
+                  type:
+                  - string
+                  - 'null'
+                content_fr:
+                  type:
+                  - string
+                  - 'null'
+                content_uk:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_en:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_es:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_uk:
+                  type:
+                  - string
+                  - 'null'
                 cta_url: {}
-                description_en: {}
-                description_es: {}
-                description_fr: {}
-                description_uk: {}
+                description_en:
+                  type:
+                  - string
+                  - 'null'
+                description_es:
+                  type:
+                  - string
+                  - 'null'
+                description_fr:
+                  type:
+                  - string
+                  - 'null'
+                description_uk:
+                  type:
+                  - string
+                  - 'null'
                 diagram_source: {}
-                diagram_source_en: {}
-                diagram_source_es: {}
-                diagram_source_fr: {}
-                diagram_source_uk: {}
+                diagram_source_en:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_es:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_uk:
+                  type:
+                  - string
+                  - 'null'
                 dismissible: {}
                 display_style: {}
                 event_scope: {}
                 heading: {}
-                heading_en: {}
-                heading_es: {}
-                heading_fr: {}
-                heading_uk: {}
+                heading_en:
+                  type:
+                  - string
+                  - 'null'
+                heading_es:
+                  type:
+                  - string
+                  - 'null'
+                heading_fr:
+                  type:
+                  - string
+                  - 'null'
+                heading_uk:
+                  type:
+                  - string
+                  - 'null'
                 html_content: {}
                 identifier:
                   type:
@@ -350,23 +611,65 @@ components:
                   - 'null'
                 image_ids: {}
                 item_limit: {}
-                label_en: {}
-                label_es: {}
-                label_fr: {}
-                label_uk: {}
+                label_en:
+                  type:
+                  - string
+                  - 'null'
+                label_es:
+                  type:
+                  - string
+                  - 'null'
+                label_fr:
+                  type:
+                  - string
+                  - 'null'
+                label_uk:
+                  type:
+                  - string
+                  - 'null'
                 layout: {}
                 lightbox: {}
-                link_url_en: {}
-                link_url_es: {}
-                link_url_fr: {}
-                link_url_uk: {}
+                link_url_en:
+                  type:
+                  - string
+                  - 'null'
+                link_url_es:
+                  type:
+                  - string
+                  - 'null'
+                link_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                link_url_uk:
+                  type:
+                  - string
+                  - 'null'
                 markdown_file_path: {}
-                markdown_source_en: {}
-                markdown_source_es: {}
-                markdown_source_fr: {}
-                markdown_source_uk: {}
-                media_data: {}
-                media_filename: {}
+                markdown_source_en:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_es:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_uk:
+                  type:
+                  - string
+                  - 'null'
+                media_data:
+                  type:
+                  - string
+                  - 'null'
+                media_filename:
+                  type:
+                  - string
+                  - 'null'
                 navigation_area_id: {}
                 open_first: {}
                 open_inline: {}
@@ -436,61 +739,175 @@ components:
               properties:
                 accordion_items_json: {}
                 alert_level: {}
-                alt_text_en: {}
-                alt_text_es: {}
-                alt_text_fr: {}
-                alt_text_uk: {}
+                alt_text_en:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_es:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                alt_text_uk:
+                  type:
+                  - string
+                  - 'null'
                 aspect_ratio: {}
-                attribution_en: {}
-                attribution_es: {}
-                attribution_fr: {}
+                attribution_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_fr:
+                  type:
+                  - string
+                  - 'null'
                 attribution_name: {}
                 attribution_organization: {}
                 attribution_title: {}
-                attribution_uk: {}
-                attribution_url_en: {}
-                attribution_url_es: {}
-                attribution_url_fr: {}
-                attribution_url_uk: {}
+                attribution_uk:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_en:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_es:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                attribution_url_uk:
+                  type:
+                  - string
+                  - 'null'
                 auto_height: {}
                 auto_sync_from_file: {}
-                background_image_data: {}
-                background_image_filename: {}
+                background_image_data:
+                  type:
+                  - string
+                  - 'null'
+                background_image_filename:
+                  type:
+                  - string
+                  - 'null'
                 body_text: {}
                 caption: {}
-                caption_en: {}
-                caption_es: {}
-                caption_fr: {}
-                caption_uk: {}
+                caption_en:
+                  type:
+                  - string
+                  - 'null'
+                caption_es:
+                  type:
+                  - string
+                  - 'null'
+                caption_fr:
+                  type:
+                  - string
+                  - 'null'
+                caption_uk:
+                  type:
+                  - string
+                  - 'null'
                 checklist_id: {}
                 columns: {}
                 community_scope_id: {}
-                content_en: {}
-                content_es: {}
-                content_fr: {}
-                content_uk: {}
-                cta_text_en: {}
-                cta_text_es: {}
-                cta_text_fr: {}
-                cta_text_uk: {}
+                content_en:
+                  type:
+                  - string
+                  - 'null'
+                content_es:
+                  type:
+                  - string
+                  - 'null'
+                content_fr:
+                  type:
+                  - string
+                  - 'null'
+                content_uk:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_en:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_es:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_fr:
+                  type:
+                  - string
+                  - 'null'
+                cta_text_uk:
+                  type:
+                  - string
+                  - 'null'
                 cta_url: {}
-                description_en: {}
-                description_es: {}
-                description_fr: {}
-                description_uk: {}
+                description_en:
+                  type:
+                  - string
+                  - 'null'
+                description_es:
+                  type:
+                  - string
+                  - 'null'
+                description_fr:
+                  type:
+                  - string
+                  - 'null'
+                description_uk:
+                  type:
+                  - string
+                  - 'null'
                 diagram_source: {}
-                diagram_source_en: {}
-                diagram_source_es: {}
-                diagram_source_fr: {}
-                diagram_source_uk: {}
+                diagram_source_en:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_es:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                diagram_source_uk:
+                  type:
+                  - string
+                  - 'null'
                 dismissible: {}
                 display_style: {}
                 event_scope: {}
                 heading: {}
-                heading_en: {}
-                heading_es: {}
-                heading_fr: {}
-                heading_uk: {}
+                heading_en:
+                  type:
+                  - string
+                  - 'null'
+                heading_es:
+                  type:
+                  - string
+                  - 'null'
+                heading_fr:
+                  type:
+                  - string
+                  - 'null'
+                heading_uk:
+                  type:
+                  - string
+                  - 'null'
                 html_content: {}
                 identifier:
                   type:
@@ -498,23 +915,65 @@ components:
                   - 'null'
                 image_ids: {}
                 item_limit: {}
-                label_en: {}
-                label_es: {}
-                label_fr: {}
-                label_uk: {}
+                label_en:
+                  type:
+                  - string
+                  - 'null'
+                label_es:
+                  type:
+                  - string
+                  - 'null'
+                label_fr:
+                  type:
+                  - string
+                  - 'null'
+                label_uk:
+                  type:
+                  - string
+                  - 'null'
                 layout: {}
                 lightbox: {}
-                link_url_en: {}
-                link_url_es: {}
-                link_url_fr: {}
-                link_url_uk: {}
+                link_url_en:
+                  type:
+                  - string
+                  - 'null'
+                link_url_es:
+                  type:
+                  - string
+                  - 'null'
+                link_url_fr:
+                  type:
+                  - string
+                  - 'null'
+                link_url_uk:
+                  type:
+                  - string
+                  - 'null'
                 markdown_file_path: {}
-                markdown_source_en: {}
-                markdown_source_es: {}
-                markdown_source_fr: {}
-                markdown_source_uk: {}
-                media_data: {}
-                media_filename: {}
+                markdown_source_en:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_es:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_fr:
+                  type:
+                  - string
+                  - 'null'
+                markdown_source_uk:
+                  type:
+                  - string
+                  - 'null'
+                media_data:
+                  type:
+                  - string
+                  - 'null'
+                media_filename:
+                  type:
+                  - string
+                  - 'null'
                 navigation_area_id: {}
                 open_first: {}
                 open_inline: {}

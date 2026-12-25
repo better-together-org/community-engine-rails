@@ -6,7 +6,7 @@ write_only:
 - background_image_data
 - background_image_filename
 types:
-  block_name: {}
+  block_name: string
   block_type:
     type:
     - string
@@ -54,55 +54,55 @@ types:
   auto_sync_from_file: {}
   html_content: {}
   cta_url: {}
-  markdown_source_en: {}
-  heading_en: {}
-  cta_text_en: {}
-  content_en: {}
-  attribution_en: {}
-  attribution_url_en: {}
-  link_url_en: {}
-  alt_text_en: {}
-  caption_en: {}
-  diagram_source_en: {}
-  label_en: {}
-  description_en: {}
-  markdown_source_fr: {}
-  heading_fr: {}
-  cta_text_fr: {}
-  content_fr: {}
-  attribution_fr: {}
-  attribution_url_fr: {}
-  link_url_fr: {}
-  alt_text_fr: {}
-  caption_fr: {}
-  diagram_source_fr: {}
-  label_fr: {}
-  description_fr: {}
-  markdown_source_es: {}
-  heading_es: {}
-  cta_text_es: {}
-  content_es: {}
-  attribution_es: {}
-  attribution_url_es: {}
-  link_url_es: {}
-  alt_text_es: {}
-  caption_es: {}
-  diagram_source_es: {}
-  label_es: {}
-  description_es: {}
-  markdown_source_uk: {}
-  heading_uk: {}
-  cta_text_uk: {}
-  content_uk: {}
-  attribution_uk: {}
-  attribution_url_uk: {}
-  link_url_uk: {}
-  alt_text_uk: {}
-  caption_uk: {}
-  diagram_source_uk: {}
-  label_uk: {}
-  description_uk: {}
-  media_data: {}
-  media_filename: {}
-  background_image_data: {}
-  background_image_filename: {}
+  markdown_source_en: string
+  heading_en: string
+  cta_text_en: string
+  content_en: string
+  attribution_en: string
+  attribution_url_en: string
+  link_url_en: string
+  alt_text_en: string
+  caption_en: string
+  diagram_source_en: string
+  label_en: string
+  description_en: string
+  markdown_source_fr: string
+  heading_fr: string
+  cta_text_fr: string
+  content_fr: string
+  attribution_fr: string
+  attribution_url_fr: string
+  link_url_fr: string
+  alt_text_fr: string
+  caption_fr: string
+  diagram_source_fr: string
+  label_fr: string
+  description_fr: string
+  markdown_source_es: string
+  heading_es: string
+  cta_text_es: string
+  content_es: string
+  attribution_es: string
+  attribution_url_es: string
+  link_url_es: string
+  alt_text_es: string
+  caption_es: string
+  diagram_source_es: string
+  label_es: string
+  description_es: string
+  markdown_source_uk: string
+  heading_uk: string
+  cta_text_uk: string
+  content_uk: string
+  attribution_uk: string
+  attribution_url_uk: string
+  link_url_uk: string
+  alt_text_uk: string
+  caption_uk: string
+  diagram_source_uk: string
+  label_uk: string
+  description_uk: string
+  media_data: string
+  media_filename: string
+  background_image_data: string
+  background_image_filename: string
