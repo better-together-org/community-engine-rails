@@ -7,8 +7,17 @@ module BetterTogether
     class ImportProgress
       INTERVAL = 1.0
 
+      SLOW = 0.5
+      FAILURE_LIMIT = 3
+
+      # Needs a cache shared by web and worker processes for a reload to show the count; without one the count
+      # returns with the next signal.
       def self.read(import)
         Rails.cache.read(key(import))
+      end
+
+      def self.clear(import)
+        Rails.cache.delete(key(import))
       end
 
       def self.key(import)
@@ -18,17 +27,24 @@ module BetterTogether
       def initialize(import)
         @import = import
         @sent_at = nil
+        @strikes = 0
       end
 
       def call(done, total)
-        now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-        return if @sent_at && done < total && now - @sent_at < INTERVAL
+        return if @strikes >= FAILURE_LIMIT
+        return if @sent_at && done < total && clock - @sent_at < INTERVAL
 
-        @sent_at = now
+        started = clock
         publish(done:, total:)
+        @sent_at = clock
+        @strikes += 1 if @sent_at - started > SLOW
       end
 
       private
+
+      def clock
+        Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      end
 
       def publish(progress)
         Rails.cache.write(self.class.key(@import), progress, expires_in: 1.day)
@@ -36,7 +52,8 @@ module BetterTogether
         Turbo::StreamsChannel.broadcast_update_to(@import.platform, :seed_import,
                                                   target: 'seed-import-progress-count', content:)
       rescue StandardError => e
-        # Progress is a convenience: losing it must never fail the import.
+        # Progress is a convenience: losing it must never fail the import, and a dead cable must not slow it.
+        @strikes += 1
         Rails.logger.warn("SeedImport #{@import.id}: progress not sent: #{e.class}: #{e.message}")
       end
     end

@@ -14,6 +14,23 @@ RSpec.describe BetterTogether::Seeds::ImportProgress do
     expect(Turbo::StreamsChannel).to have_received(:broadcast_update_to).twice
   end
 
+  it 'keeps the last count for a reload, until a new run clears it', :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    progress.call(3, 7)
+    expect(described_class.read(import)).to eq(done: 3, total: 7)
+
+    described_class.clear(import)
+    expect(described_class.read(import)).to be_nil
+  end
+
+  it 'stops sending after repeated failures, so a dead cable cannot slow the import' do
+    allow(Turbo::StreamsChannel).to receive(:broadcast_update_to).and_raise(IOError, 'redis down')
+
+    6.times { progress.call(7, 7) }
+
+    expect(Turbo::StreamsChannel).to have_received(:broadcast_update_to).exactly(3).times
+  end
+
   it 'never fails an import when the cable is down' do
     allow(Turbo::StreamsChannel).to receive(:broadcast_update_to).and_raise(IOError, 'redis down')
 

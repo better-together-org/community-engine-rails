@@ -31,7 +31,12 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
     attach_file 'seed_import_packet', archive
     find('#new-platform-setup-seed-import-submit-btn').click
     expect(page).to have_css('#seed-import-progress', wait: 10)
+    wait_for_subscription
     BetterTogether::SeedImport.current_for(draft)
+  end
+
+  def wait_for_subscription
+    expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all, wait: 10)
   end
 
   it 'IMP-2 checks in the background, previews, and imports after confirmation', :aggregate_failures do
@@ -43,6 +48,7 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
 
     find('#new-platform-setup-seed-import-confirm-btn').click
     expect(page).to have_css('#seed-import-progress', wait: 10)
+    wait_for_subscription
     BetterTogether::Seeds::PlantJob.perform_now(import.id)
 
     expect(page).to have_css('#seed-import-result.alert-success', wait: 10)
@@ -55,6 +61,7 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
     planting = I18n.t('better_together.wizard_step_definitions.new_platform_setup.seed_import.status.planting')
     expect(page).to have_css('#seed-import-progress', text: planting, wait: 10)
 
+    wait_for_subscription
     BetterTogether::Seeds::ImportProgress.new(import).call(3, 7)
     expect(page).to have_css('#seed-import-progress-count', text: '3 / 7', wait: 10)
 
@@ -63,6 +70,22 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
       expect(page).to have_css('#seed-import-progress', wait: 10)
     end
     expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+  end
+
+  it 'IMP-3 reloads itself when a signal was missed, and only then', :aggregate_failures do
+    import = upload_packet
+    page.execute_script("document.querySelector('turbo-cable-stream-source').remove()")
+    page.execute_script("document.getElementById('seed-import-progress')" \
+                        ".setAttribute('data-better_together--auto-refresh-interval-value', '500')")
+    page.execute_script("const el = document.getElementById('seed-import-progress'); el.replaceWith(el.cloneNode(true))")
+    page.execute_script('window.btMarker = true')
+    sleep 1.5
+    expect(page.evaluate_script('window.btMarker')).to be(true)
+    expect(page).to have_css('#seed-import-progress')
+
+    import.update_columns(status: 'previewed', report: { 'errors' => [] })
+
+    expect(page).to have_css('#seed-import-plan', wait: 10)
   end
 
   it 'IMP-4 states why a check failed and lets the operator retry', :aggregate_failures do
