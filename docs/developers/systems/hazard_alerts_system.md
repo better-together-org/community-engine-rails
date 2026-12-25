@@ -42,7 +42,7 @@ APPLY=1 bin/rails better_together:hazard_alerts:load   # write; FILE=path for an
 ## Writing a provider
 
 Subclass `HazardAlerts::Providers::Base`, implement `fetch(scope)` and `level_scheme`, register it with
-`HazardAlerts::Registry.register('my_service', 'MyApp::MyServiceAlerts')`, and pass the
+`HazardAlerts::Registry.register('my_service', 'MyApp::MyServiceAlerts')` inside `config.to_prepare`, and pass the
 `'a hazard alert provider'` shared examples (`spec/support/hazard_alerts/provider_contract.rb`).
 
 - `external_key` is the alert's identity across fetches; the provider decides what it is.

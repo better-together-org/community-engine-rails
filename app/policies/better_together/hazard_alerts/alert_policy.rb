@@ -10,7 +10,7 @@ module BetterTogether
       end
 
       def show?
-        record.ended_at.nil?
+        record.current?
       end
 
       def create?

@@ -83,6 +83,53 @@ RSpec.describe BetterTogether::HazardAlerts::RefreshSource do
     end
   end
 
+  it 'stores the good alerts and closes nothing when one cannot be stored' do
+    provider_returns(alert_data('a'))
+    refresh(now: 1.hour.ago)
+    provider_returns(alert_data(''), alert_data('b'))
+
+    refresh
+
+    expect(source.alerts.open.pluck(:external_key)).to contain_exactly('a', 'b')
+    expect(source.reload.last_error).to include('could not be stored')
+    expect(source).not_to be_fresh
+  end
+
+  it 'keeps a warning whose polygon cannot be read, without an area' do
+    provider_returns(alert_data('a', geometry: { 'type' => 'Polygon', 'coordinates' => 'junk' }))
+
+    refresh
+
+    expect(source.alerts.sole).to have_attributes(area: nil, area_checksum: nil)
+    expect(source.reload).to be_fresh
+  end
+
+  it 'stores no area for a shape that is not a polygon' do
+    provider_returns(alert_data('a', geometry: { 'type' => 'LineString', 'coordinates' => [[0, 0], [1, 1]] }))
+
+    refresh
+
+    expect(source.alerts.sole.area).to be_nil
+  end
+
+  it 'ignores a slow refresh that finishes after a newer one' do
+    provider_returns(alert_data('a'))
+    refresh
+    provider_returns
+
+    refresh(now: 5.minutes.ago)
+
+    expect(source.alerts.open.count).to eq(1)
+  end
+
+  it 'still records the failure when the provider is no longer installed' do
+    source.update_columns(provider_key: 'gone')
+
+    refresh
+
+    expect(source.reload.last_error).to include('gone')
+  end
+
   it 'tells the provider what its coverage needs' do
     create(:hazard_alerts_coverage, source:, area_codes: ['z1'])
     refresh

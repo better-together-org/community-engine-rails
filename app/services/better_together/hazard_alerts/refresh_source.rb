@@ -7,8 +7,6 @@ module BetterTogether
     # removed because we could not reach the service.
     class RefreshSource
       EVENT_SUFFIX = 'hazard_alerts.better_together'
-      COPIED = %i[category event_code severity urgency certainty level_key default_language official_url
-                  issued_at effective_at ends_at expires_at].freeze
 
       def self.call(source, now: Time.current)
         new(source, now:).call
@@ -24,9 +22,11 @@ module BetterTogether
         result = fetch
         return unless result
 
-        store(result.alerts)
+        stored = store(result.alerts)
         publish
-        true
+        stored
+      rescue StandardError => e
+        fail_with("#{e.class}: #{e.message}")
       end
 
       private
@@ -54,49 +54,30 @@ module BetterTogether
 
       def store(alerts)
         @source.with_lock do
-          open_rows = @source.alerts.open.index_by(&:external_key)
-          alerts.index_by(&:external_key).each do |key, data|
-            data.active ? upsert(open_rows.delete(key), data) : nil
-          end
-          # What is left was reported ended or is no longer listed.
-          open_rows.each_value { |row| close(row) }
-          @source.record_success!(now: @now)
+          # A refresh that started later has already stored newer data than ours.
+          next if @source.last_success_at && @source.last_success_at > @now
+
+          apply(alerts)
         end
       end
 
-      def upsert(row, data)
-        row ||= @source.alerts.new(external_key: data.external_key)
-        assign(row, data)
-        checksum = data.geometry && Digest::SHA256.hexdigest(data.geometry.to_json)
-        event = event_for(row, checksum)
-        save(row, data.geometry, checksum)
-        @events << [event, row] if event
+      # One unusable alert must not hold back the rest. When any fails, nothing is closed for
+      # being unlisted and the refresh counts as failed.
+      def apply(alerts)
+        open_rows = @source.alerts.open.index_by(&:external_key)
+        writer = AlertWriter.new(@source, now: @now, events: @events)
+        failures = alerts.index_by(&:external_key).filter_map { |key, data| writer.call(open_rows.delete(key), data) }
+        return finish(open_rows.values) if failures.empty?
+
+        fail_with("#{failures.size} alert(s) could not be stored: #{failures.first}")
       end
 
-      # The polygon is written only when it is new or different.
-      def save(row, geometry, checksum)
-        area_changed = row.new_record? || row.area_checksum != checksum
-        row.area_checksum = checksum
-        row.save!
-        row.write_area!(geometry) if area_changed
-      end
-
-      def assign(row, data)
-        row.assign_attributes(COPIED.index_with { |name| data.public_send(name) })
-        row.texts = data.texts.deep_stringify_keys
-        row.area_codes = data.area_codes.map(&:to_s)
-        row.last_seen_at = @now
-      end
-
-      def event_for(row, checksum)
-        return 'issued' if row.new_record?
-
-        'updated' if row.changed.excluding('last_seen_at').any? || row.area_checksum != checksum
-      end
-
-      def close(row)
-        row.update!(ended_at: @now)
-        @events << ['ended', row]
+      # What is left was reported ended or is no longer listed.
+      def finish(unlisted)
+        writer = AlertWriter.new(@source, now: @now, events: @events)
+        unlisted.each { |row| writer.close(row) }
+        @source.record_success!(now: @now)
+        :stored
       end
 
       # After the transaction, so a subscriber never sees a change that was rolled back.

@@ -7,14 +7,16 @@ module BetterTogether
     class Source < ApplicationRecord
       ERROR_LIMIT = 2000
 
+      # Not validated with the source, so one unusable alert cannot stop its failure being recorded.
       has_many :alerts, class_name: 'BetterTogether::HazardAlerts::Alert',
-                        dependent: :destroy, inverse_of: :source
+                        dependent: :destroy, inverse_of: :source, validate: false
       has_many :coverages, class_name: 'BetterTogether::HazardAlerts::Coverage',
                            dependent: :destroy, inverse_of: :source
 
       validates :identifier, presence: true, uniqueness: true, length: { maximum: 100 }
       validates :provider_key, presence: true
-      validate :provider_key_registered
+      # Only on change, so a source whose provider was removed can still record errors and be switched off.
+      validate :provider_key_registered, if: :will_save_change_to_provider_key?
 
       scope :enabled, -> { where(enabled: true) }
 

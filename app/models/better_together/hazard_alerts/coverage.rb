@@ -23,20 +23,36 @@ module BetterTogether
         area_codes.any? || point.present?
       end
 
+      # An alert that carries no codes is matched by its polygon even when the coverage uses codes.
       def current_alerts(now: Time.current)
         alerts = source.alerts.current(now)
-        return alerts.where(predicate('jsonb_exists_any(area_codes, ARRAY[?]::text[])', area_codes)) if area_codes.any?
+        return by_point(alerts) if area_codes.empty?
+
+        by_code = alerts.where(predicate('jsonb_exists_any(area_codes, ARRAY[?]::text[])', area_codes))
+        by_code.or(by_point(uncoded(alerts)))
+      end
+
+      # Current alerts that nothing here can place, so their absence from the page proves nothing.
+      def blind_spot?(now: Time.current)
+        alerts = source.alerts.current(now)
+        return alerts.where(area: nil).exists? if area_codes.empty?
+
+        unplaced = uncoded(alerts)
+        point ? unplaced.where(area: nil).exists? : unplaced.exists?
+      end
+
+      private
+
+      # where(area_codes: []) would compile to "match nothing".
+      def uncoded(alerts)
+        alerts.where(predicate("area_codes = '[]'::jsonb"))
+      end
+
+      def by_point(alerts)
         return alerts.none unless point
 
         alerts.where(predicate('ST_Intersects(area, ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography)', point.x, point.y))
       end
-
-      # Alerts with no polygon cannot be matched by point.
-      def blind_spot?(now: Time.current)
-        area_codes.empty? && source.alerts.current(now).where(area: nil).exists?
-      end
-
-      private
 
       # Arel has no node for these PostgreSQL predicates; every value is bound.
       def predicate(fragment, *values)

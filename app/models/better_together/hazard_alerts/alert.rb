@@ -21,8 +21,11 @@ module BetterTogether
 
       delegate :provider, to: :source
 
+      # A source whose provider is no longer installed still shows its stored warnings.
       def level
         provider.level_scheme.fetch(level_key)
+      rescue Registry::UnknownProvider
+        LevelScheme::UNKNOWN
       end
 
       # The text in the reader's language when the source publishes it, else in its own.
@@ -31,7 +34,7 @@ module BetterTogether
       end
 
       def text_language(locale = I18n.locale)
-        texts.key?(locale.to_s) ? locale.to_s : (default_language.presence || texts.keys.first)
+        [locale.to_s, default_language].find { |language| texts.key?(language) } || texts.keys.first
       end
 
       # Replaces the stored polygon from a GeoJSON hash; nil clears it.
@@ -40,6 +43,12 @@ module BetterTogether
         return row.update_all(area: nil) if geojson.blank?
 
         row.update_all(["area = #{AREA_SQL}", geojson.to_json])
+        # A shape with no polygon in it is no area at all.
+        row.where(Arel.sql('ST_IsEmpty(area::geometry)')).update_all(area: nil)
+      end
+
+      def current?(now = Time.current)
+        ended_at.nil? && (expires_at.nil? || expires_at > now)
       end
     end
   end

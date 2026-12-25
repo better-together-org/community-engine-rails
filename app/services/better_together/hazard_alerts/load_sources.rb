@@ -14,7 +14,7 @@ module BetterTogether
 
       def call
         @result = Result.new([], [], [], [])
-        @config.each { |identifier, attributes| load_source(identifier, attributes) }
+        (@config || {}).each { |identifier, attributes| load_source(identifier, attributes) }
         @result
       end
 
@@ -23,7 +23,7 @@ module BetterTogether
       def load_source(identifier, attributes)
         source = Source.find_by(identifier:) || build_source(identifier, attributes)
         source.save! if @apply && source.new_record?
-        attributes.fetch('coverages', {}).each do |settlement_identifier, coverage|
+        (attributes['coverages'] || {}).each do |settlement_identifier, coverage|
           load_coverage(source, settlement_identifier, Array(coverage.to_h['area_codes']).map(&:to_s))
         end
       end

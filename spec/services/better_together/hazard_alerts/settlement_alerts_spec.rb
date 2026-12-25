@@ -73,6 +73,39 @@ RSpec.describe BetterTogether::HazardAlerts::SettlementAlerts do
     end
   end
 
+  context 'with area codes and an alert that has none' do
+    before { create(:hazard_alerts_coverage, source:, settlement:, area_codes: ['z1']) }
+
+    it 'matches it by polygon' do
+      place(48.95, -57.95)
+      uncoded = alert
+      uncoded.write_area!(square(-57.95, 48.95))
+
+      expect(view.alerts).to eq([uncoded])
+    end
+
+    it 'does not say clear when it cannot be placed' do
+      alert
+
+      expect(view.status).to eq(:out_of_date)
+    end
+  end
+
+  it 'shows stored alerts whose provider was removed' do
+    create(:hazard_alerts_coverage, source:, settlement:, area_codes: ['z1'])
+    stored = alert(area_codes: ['z1'])
+    source.update_columns(provider_key: 'gone')
+
+    expect(view.alerts).to eq([stored])
+    expect(stored.level).to be_unknown
+  end
+
+  it 'lets a covered settlement be deleted' do
+    create(:hazard_alerts_coverage, source:, settlement:)
+
+    expect { settlement.destroy! }.to change(BetterTogether::HazardAlerts::Coverage, :count).by(-1)
+  end
+
   it 'shows nothing when alerts or the source are switched off' do
     create(:hazard_alerts_coverage, source:, settlement:, area_codes: ['z1'])
     source.update!(enabled: false)
