@@ -94,6 +94,20 @@
     </div>
   </div>
 
+  <div class="row" id="platform-theme-choices">
+    <% cfg::CHOICES.each do |key, values| %>
+      <div class="col-sm-6 mb-3">
+        <%= label_tag "platform_theme_#{key}", t("#{scope}.#{key}_label"), class: 'form-label' %>
+        <%= select_tag "platform[theme][#{key}]",
+                       options_for_select([[t("#{scope}.default_option"), '']] +
+                                          values.map { |value| [t("#{scope}.#{key}_options.#{value}"), value] }, config[key]),
+                       id: "platform_theme_#{key}", class: 'form-select',
+                       'data-better_together--platform-theme-target' => 'input',
+                       data: { key: key, action: 'change->better_together--platform-theme#edited' } %>
+      </div>
+    <% end %>
+  </div>
+
   <section id="platform-theme-modes" class="mb-4" aria-labelledby="platform-theme-modes-heading">
     <h3 id="platform-theme-modes-heading" class="h6"><%= t("#{scope}.modes_title") %></h3>
     <p class="form-text text-muted"><%= t("#{scope}.modes_hint") %></p>

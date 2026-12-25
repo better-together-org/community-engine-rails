@@ -50,7 +50,8 @@
           [t('.status_all'), ''],
           [t('.status_draft'), 'draft'],
           [t('.status_confirmed'), 'confirmed'],
-          [t('.status_cancelled'), 'cancelled']
+          [t('.status_cancelled'), 'cancelled'],
+          [t('.status_not_held'), 'not_held']
         ], params[:status].presence || ''), { include_blank: false }, class: 'form-select', id: 'events-status' %>
       </div>
 

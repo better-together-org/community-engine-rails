@@ -1,0 +1,4 @@
+// Space between the breadcrumb trail and the page, so no layout needs its own rule.
+.bt-breadcrumbs {
+  margin-bottom: var(--bts-breadcrumbs-gap, 1.5rem);
+}

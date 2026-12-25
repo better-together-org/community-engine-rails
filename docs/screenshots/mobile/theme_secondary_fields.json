@@ -1,0 +1,48 @@
+{
+  "name": "theme_secondary_fields",
+  "device": "mobile",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_share_buttons",
+  "flow": "theme_secondary_fields",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_share_buttons_spec.rb",
+  "callouts": [
+    {
+      "selector": "#platform_theme_secondary",
+      "title": "Secondary colours",
+      "bullets": [
+        "Optional colour and text colour, with a contrast check."
+      ],
+      "target": {
+        "x": 49.0,
+        "y": 609.578125,
+        "width": 424.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 647.578125,
+        "center_x": 261.0,
+        "center_y": 628.578125
+      },
+      "avoid": {
+        "x": 49.0,
+        "y": 609.578125,
+        "width": 424.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 647.578125,
+        "center_x": 261.0,
+        "center_y": 628.578125
+      },
+      "placement": {
+        "side": "above",
+        "x": 126.0,
+        "y": 405.58,
+        "width": 270.0,
+        "height": 184,
+        "score": 609.578125
+      }
+    }
+  ]
+}

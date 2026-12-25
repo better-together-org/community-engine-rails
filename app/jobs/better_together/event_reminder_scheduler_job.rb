@@ -45,24 +45,10 @@ module BetterTogether
     end
 
     def schedule_reminders(event)
-      schedule_future_reminder?(event, '24_hours', event.local_starts_at - 24.hours) if should_schedule_24_hour_reminder?(event)
-      schedule_future_reminder?(event, '1_hour', event.local_starts_at - 1.hour) if should_schedule_1_hour_reminder?(event)
-      schedule_future_reminder?(event, 'start_time', event.local_starts_at) if should_schedule_start_time_reminder?(event)
-    end
-
-    def should_schedule_24_hour_reminder?(event)
-      # Use event's local time for accurate reminder scheduling
-      event.local_starts_at > 24.hours.from_now
-    end
-
-    def should_schedule_1_hour_reminder?(event)
-      # Use event's local time for accurate reminder scheduling
-      event.local_starts_at > 1.hour.from_now
-    end
-
-    def should_schedule_start_time_reminder?(event)
-      # Use event's local time for accurate reminder scheduling
-      event.local_starts_at > Time.current
+      %w[24_hours 1_hour start_time].each do |type|
+        time = event.reminder_time(type)
+        schedule_future_reminder?(event, type, time) if time
+      end
     end
 
     def log_completion(event)

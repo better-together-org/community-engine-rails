@@ -1,7 +1,7 @@
 {
   "name": "events_form_status",
   "device": "desktop",
-  "url": "/en/events/30afedcb-455f-44a7-8e08-553f9a83bf8d/edit",
+  "url": "/en/events/be056e44-b1f2-43c8-b547-fbd27cbf0055/edit",
   "title": "Edit Draft Winter Market Planning | Events | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -14,36 +14,36 @@
       "title": "Event status",
       "bullets": [
         "New events start as Draft — visible only to the creator, co-hosts, and platform managers.",
-        "Selecting Confirmed publishes the event to the events list; Cancelled marks it as called off.",
+        "Selecting Confirmed publishes the event to the events list; Cancelled or Not held marks it as not taking place.",
         "SlimSelect-enhanced, same pattern as the categories field."
       ],
       "target": {
-        "x": 382.5,
-        "y": 719.0,
-        "width": 495.0,
-        "height": 159.0,
-        "right": 877.5,
-        "bottom": 878.0,
-        "center_x": 630.0,
-        "center_y": 798.5
+        "x": 820.0,
+        "y": 937.0,
+        "width": 322.5,
+        "height": 183.0,
+        "right": 1142.5,
+        "bottom": 1120.0,
+        "center_x": 981.25,
+        "center_y": 1028.5
       },
       "avoid": {
-        "x": 382.5,
-        "y": 719.0,
-        "width": 495.0,
-        "height": 159.0,
-        "right": 877.5,
-        "bottom": 878.0,
-        "center_x": 630.0,
-        "center_y": 798.5
+        "x": 820.0,
+        "y": 937.0,
+        "width": 322.5,
+        "height": 183.0,
+        "right": 1142.5,
+        "bottom": 1120.0,
+        "center_x": 981.25,
+        "center_y": 1028.5
       },
       "placement": {
         "side": "above",
-        "x": 440.0,
-        "y": 333.0,
+        "x": 791.25,
+        "y": 525.0,
         "width": 380,
-        "height": 366,
-        "score": 719.0
+        "height": 392,
+        "score": 937.0
       }
     }
   ]
