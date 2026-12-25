@@ -9,3 +9,6 @@ operations:
   get /api/auth/sign-up/edit: Browser form route with no machine use; a pruning candidate
   get /api/auth/sign-up/sign_up: Browser form route with no machine use; a pruning candidate
   get /api/oauth/authorize/native: Browser form route with no machine use; a pruning candidate
+  get /api/oauth/authorize: Browser consent flow; its address is in the oauth2 security scheme
+  post /api/oauth/authorize: Browser consent flow; its address is in the oauth2 security scheme
+  delete /api/oauth/authorize: Browser consent flow; its address is in the oauth2 security scheme

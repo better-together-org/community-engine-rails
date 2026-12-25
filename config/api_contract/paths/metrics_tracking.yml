@@ -1,0 +1,140 @@
+# Page tracking calls made by the browser.
+/{locale}/metrics/link_clicks:
+  post:
+    tags:
+    - Metrics
+    summary: Record a link click
+    operationId: create_link_click
+    security: []
+    parameters:
+    - &id002
+      name: locale
+      in: path
+      required: true
+      schema: &id001
+        type: string
+    - &id003
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema: *id001
+    description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              url: *id001
+              page_url: *id001
+            required:
+            - url
+    responses:
+      '200': &id004
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                success:
+                  type: boolean
+              required:
+              - success
+/{locale}/metrics/page_views:
+  post:
+    tags:
+    - Metrics
+    summary: Record a page view
+    operationId: create_page_view
+    security: []
+    parameters:
+    - *id002
+    - *id003
+    description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              viewable_type: *id001
+              viewable_id: *id001
+            required:
+            - viewable_type
+            - viewable_id
+    responses:
+      '200': *id004
+      '422': &id005
+        description: Invalid parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                error: *id001
+              required:
+              - error
+/{locale}/metrics/search_queries:
+  post:
+    tags:
+    - Metrics
+    summary: Record a search
+    operationId: create_search_query
+    security: []
+    parameters:
+    - *id002
+    - *id003
+    description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              query: *id001
+              results_count:
+                type: integer
+            required:
+            - query
+            - results_count
+    responses:
+      '200': *id004
+      '422': *id005
+/{locale}/metrics/shares:
+  post:
+    tags:
+    - Metrics
+    summary: Record a share
+    operationId: create_share
+    security: []
+    parameters:
+    - *id002
+    - *id003
+    description: Sent by the platform's own pages. It needs their CSRF token, so it is not for other clients.
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              platform: *id001
+              url: *id001
+              shareable_type: *id001
+              shareable_id: *id001
+            required:
+            - platform
+            - url
+    responses:
+      '200': *id004
+      '422': *id005

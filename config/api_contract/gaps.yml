@@ -20,8 +20,6 @@ operations:
 # Answers 500 when the person record refuses deletion (jsonapi-resources cannot report it). Pruning candidate.
 - delete /api/v1/people/{id}
 - delete /api/auth/sign-up
-- delete /api/oauth/authorize
-- delete /api/oauth_applications/{id}
 - delete /api/v1/authorships/{authorship_id}/relationships/creator
 - delete /api/v1/authorships/{id}
 - delete /api/v1/blocks/{block_id}/relationships/creator
@@ -83,10 +81,6 @@ operations:
 - delete /api/v1/uploads/{upload_id}/relationships/creator
 - delete /api/v1/webhook_endpoints/{id}
 - delete /api/v1/webhook_endpoints/{webhook_endpoint_id}/relationships/person
-- get /api/oauth/authorize
-- get /api/oauth/token/info
-- get /api/oauth_applications
-- get /api/oauth_applications/{id}
 - get /api/v1/authorships/{authorship_id}/creator
 - get /api/v1/authorships/{authorship_id}/relationships/creator
 - get /api/v1/blocks/{block_id}/creator
@@ -189,10 +183,7 @@ operations:
 - get /api/v1/uploads/{upload_id}/relationships/creator
 - get /api/v1/webhook_endpoints/{webhook_endpoint_id}/person
 - get /api/v1/webhook_endpoints/{webhook_endpoint_id}/relationships/person
-- get /{locale}/federation/content_feed
-- get /{locale}/federation/linked_seeds
 - patch /api/auth/sign-up
-- patch /api/oauth_applications/{id}
 - patch /api/v1/authorships/{id}
 - patch /api/v1/blocks/{id}
 - patch /api/v1/conversations/{id}
@@ -210,11 +201,6 @@ operations:
 - patch /api/v1/short_links/{id}
 - patch /api/v1/uploads/{id}
 - patch /api/v1/webhook_endpoints/{id}
-- post /api/oauth/authorize
-- post /api/oauth/introspect
-- post /api/oauth/revoke
-- post /api/oauth/token
-- post /api/oauth_applications
 - post /api/v1/authorships
 - post /api/v1/blocks
 - post /api/v1/blocks/{block_id}/relationships/page_blocks
@@ -255,12 +241,6 @@ operations:
 - post /api/v1/webhook_endpoints
 - post /api/v1/webhook_endpoints/{id}/test
 - post /api/v1/webhooks/receive
-- post /inbound-email/relay
-- post /{locale}/federation/oauth/token
-- post /{locale}/metrics/link_clicks
-- post /{locale}/metrics/page_views
-- post /{locale}/metrics/search_queries
-- post /{locale}/metrics/shares
 - patch /api/v1/authorships/{authorship_id}/relationships/creator
 - patch /api/v1/blocks/{block_id}/relationships/creator
 - patch /api/v1/blocks/{block_id}/relationships/page_blocks

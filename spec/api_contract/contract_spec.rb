@@ -26,7 +26,7 @@ RSpec.describe 'API contract' do # rubocop:disable RSpec/DescribeClass
   end
 
   it 'DOC-4 describes both ways to authenticate and requires one unless an operation is public' do
-    expect(document.to_h.dig('components', 'securitySchemes').keys).to contain_exactly('bearer_auth', 'oauth2')
+    expect(document.to_h.dig('components', 'securitySchemes').keys).to contain_exactly('bearer_auth', 'oauth2', 'inbound_email_password')
     expect(document.to_h.dig('paths', '/api/v1/roles', 'get', 'security').flat_map(&:keys))
       .to contain_exactly('bearer_auth', 'oauth2')
     expect(document.to_h.dig('paths', '/api/auth/sign-in', 'post', 'security')).to eq([])

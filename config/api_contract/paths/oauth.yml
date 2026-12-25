@@ -1,0 +1,189 @@
+# OAuth 2 endpoints provided by Doorkeeper.
+/api/oauth/token:
+  post:
+    tags:
+    - OAuth
+    summary: Get an access token
+    operationId: create_oauth_token
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              grant_type:
+                type: string
+                enum:
+                - client_credentials
+                - authorization_code
+                - refresh_token
+              client_id: &id001
+                type: string
+              client_secret: *id001
+              scope: *id001
+              code: *id001
+              redirect_uri: *id001
+              refresh_token: *id001
+            required:
+            - grant_type
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                access_token: *id001
+                token_type: *id001
+                expires_in: &id002
+                  type: integer
+                scope: *id001
+                created_at: *id002
+                refresh_token: *id001
+              required:
+              - access_token
+              - token_type
+              - expires_in
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema: &id003
+              type: object
+              additionalProperties: false
+              properties:
+                error: *id001
+                error_description: *id001
+              required:
+              - error
+      '401':
+        description: Invalid client
+        content:
+          application/json:
+            schema: *id003
+/api/oauth/introspect:
+  post:
+    tags:
+    - OAuth
+    summary: Check whether a token is active
+    operationId: introspect_oauth_token
+    security: []
+    description: Authenticate with the client credentials.
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              token: *id001
+              client_id: *id001
+              client_secret: *id001
+            required:
+            - token
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - active
+              properties:
+                active:
+                  type: boolean
+                scope: *id001
+                client_id: *id001
+                token_type: *id001
+                exp: *id002
+                iat: *id002
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema: *id003
+      '401':
+        description: Invalid client
+        content:
+          application/json:
+            schema: *id003
+/api/oauth/revoke:
+  post:
+    tags:
+    - OAuth
+    summary: Revoke a token
+    operationId: revoke_oauth_token
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              token: *id001
+              client_id: *id001
+              client_secret: *id001
+            required:
+            - token
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+      '403':
+        description: Not allowed to revoke this token
+        content:
+          application/json:
+            schema: *id003
+/api/oauth/token/info:
+  get:
+    tags:
+    - OAuth
+    summary: Describe the current access token
+    operationId: show_oauth_token_info
+    security:
+    - oauth2: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                resource_owner_id: &id004
+                  type:
+                  - string
+                  - 'null'
+                scope:
+                  type: array
+                  items: *id001
+                expires_in: *id002
+                application:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    uid: *id004
+                  required:
+                  - uid
+                created_at: *id002
+              required:
+              - scope
+              - expires_in
+      '401':
+        description: Invalid token
+        content:
+          application/json:
+            schema: *id003
