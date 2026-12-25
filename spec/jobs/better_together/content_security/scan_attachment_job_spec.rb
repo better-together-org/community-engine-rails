@@ -69,6 +69,20 @@ RSpec.describe BetterTogether::ContentSecurity::ScanAttachmentJob do
     expect(item.reload).to be_lifecycle_state_pending_scan
   end
 
+  it 'records a file that is still missing on the last attempt' do
+    item = upload.content_security_item
+    result = BetterTogether::ContentSecurity::Scanner::Result.new(
+      status: :error, verdict: 'review_required', scanner_name: 'clamav',
+      error_class: 'ActiveStorage::FileNotFoundError', error_summary: 'ActiveStorage::FileNotFoundError'
+    )
+    allow(BetterTogether::ContentSecurity::Scanner).to receive(:scan_blob).and_return(result)
+    job = described_class.new(item.id)
+    job.executions = described_class::MISSING_FILE_ATTEMPTS - 1
+
+    expect { job.perform_now }.to change { item.scan_events.count }.by(1)
+    expect(item.reload.last_error_class).to eq('ActiveStorage::FileNotFoundError')
+  end
+
   it 'quarantines infected uploads and opens a safety case' do
     item = upload.content_security_item
     result = BetterTogether::ContentSecurity::Scanner::Result.new(
