@@ -56,6 +56,7 @@ erDiagram
   EXT_PERSON ||--o{ MESSAGE_REQUESTS : "sender / sender_id"
   EXT_PERSON ||--o{ MESSAGE_REQUESTS : "recipient / recipient_id"
   EXT_PLATFORM ||--o{ MESSAGE_REQUESTS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ OIDC_SIGNING_KEYS : "platform / platform_id"
   EXT_PLATFORM o|--o{ PERSON_MESSAGING_GRANTS : "platform / platform_id"
   EXT_PERSON ||--o{ PERSON_MESSAGING_GRANTS : "grantor / grantor_id"
   EXT_PERSON ||--o{ PERSON_MESSAGING_GRANTS : "grantee / grantee_id"
@@ -363,6 +364,17 @@ erDiagram
     status string
     note text
     responded_at datetime
+  }
+
+  OIDC_SIGNING_KEYS {
+    platform_id uuid
+    algorithm string
+    kid string
+    status string
+    private_key text
+    activated_at datetime
+    superseded_at datetime
+    public_key jsonb
   }
 
   PERSON_MESSAGING_GRANTS {

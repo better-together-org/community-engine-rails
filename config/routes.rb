@@ -26,6 +26,11 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
   # Per-platform robots.txt (no locale). Host apps must remove their static
   # public/robots.txt for this dynamic route to take effect.
   get '/robots.txt', to: 'robots_txt#show', as: :robots_txt, defaults: { format: 'text' }
+
+  # OpenID Connect discovery, at the issuer root (404 unless the platform is a provider)
+  get '/.well-known/openid-configuration', to: 'oidc/discovery#configuration', as: :oidc_configuration,
+                                           format: false
+  get '/.well-known/jwks.json', to: 'oidc/discovery#jwks', as: :oidc_jwks, format: false
   post '/inbound-email/relay', to: 'inbound_emails#create', as: :inbound_email_relay
   get '/bot-defense/challenges/:form_id',
       to: 'bot_defense/challenges#show',
@@ -563,7 +568,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
             end
 
             # Platform list
-            resources :platforms, only: %i[index show create edit update] do
+            resources :platforms, only: %i[index show create edit update] do # rubocop:todo Metrics/BlockLength
               member do
                 get :available_people
               end
@@ -588,6 +593,9 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                 end
               end
               resources :platform_identity_providers, except: %i[show], path: 'identity_providers'
+              resources :oidc_signing_keys, only: %i[index], path: 'signing_keys' do
+                post :rotate, on: :collection
+              end
               resources :platform_trusted_domains, except: %i[show], path: 'trusted_domains'
             end
 

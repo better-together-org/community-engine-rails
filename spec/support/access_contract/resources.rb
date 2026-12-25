@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe]
+       JoatuRequestProbe, PlatformProbe, SigningKeyProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -353,6 +353,29 @@ module AccessContractProbe
           join_tenant_members(platform)
           [privacy, make_privacy(platform, privacy)]
         end
+      end
+    end
+
+    # A signing key of the host platform and one of a hosted tenant.
+    class SigningKeyProbe < Base
+      KEY = 'oidc_signing_key'
+      POLICY = 'BetterTogether::OidcSigningKeyPolicy'
+      MODEL = 'BetterTogether::OidcSigningKey'
+      ACTIONS = { 'index' => %i[index? subject], 'rotate' => %i[rotate? subject] }.freeze
+
+      def record_for(_target, state) = @keys.fetch(state)
+
+      def owner_for(_state) = world.new_user
+
+      # Keys have no owner and no block relation, so those personas never occur.
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      private
+
+      def build_fixtures
+        tenant = create(:better_together_platform, type: 'BetterTogether::HostedPlatform')
+        @keys = { 'host_platform' => world.host, 'other_platform' => tenant }
+                .transform_values { |platform| BetterTogether::OidcSigningKey.new(platform:) }
       end
     end
 

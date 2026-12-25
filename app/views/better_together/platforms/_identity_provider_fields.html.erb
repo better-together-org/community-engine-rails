@@ -1,0 +1,26 @@
+<%# Switch that lets this platform sign people in to other apps, and the way to its signing keys. %>
+<% field_id = "#{dom_id(platform)}_identity_provider_enabled" %>
+<fieldset id="<%= dom_id(platform, :identity_provider) %>" class="mb-3">
+  <legend class="form-label mb-2"><%= t('better_together.platforms.form.identity_provider_heading') %></legend>
+  <% configured = platform.identity_provider_encryption_configured? %>
+  <div class="form-check">
+    <%= form.check_box :identity_provider_enabled,
+                       { class: 'form-check-input', id: field_id, checked: platform.identity_provider_enabled?,
+                         disabled: !configured && !platform.identity_provider_enabled?,
+                         aria: { describedby: "#{field_id}_help" } } %>
+    <%= form.label :identity_provider_enabled, t('better_together.platforms.form.identity_provider_enabled'),
+                   class: 'form-check-label', for: field_id %>
+    <div id="<%= field_id %>_help" class="form-text text-muted">
+      <%= t('better_together.platforms.form.identity_provider_hint', issuer: platform.oidc_issuer) %>
+    </div>
+  </div>
+  <% unless configured %>
+    <div class="platform-identity-provider-warning alert alert-warning small mt-2">
+      <%= t('better_together.platforms.form.identity_provider_needs_encryption') %>
+    </div>
+  <% end %>
+  <% if policy(platform.oidc_signing_keys.build).index? %>
+    <%= link_to t('better_together.platforms.form.identity_provider_keys'), platform_oidc_signing_keys_path(platform),
+                id: "#{dom_id(platform)}_signing_keys_link" %>
+  <% end %>
+</fieldset>

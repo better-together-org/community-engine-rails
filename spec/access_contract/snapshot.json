@@ -1719,6 +1719,84 @@
         }
       }
     },
+    "oidc_signing_key": {
+      "index": {
+        "anonymous": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "blocked_user": {
+          "host_platform": "na",
+          "other_platform": "na"
+        },
+        "community_contributor": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "community_member": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "community_organizer": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "platform_manager": {
+          "host_platform": "allow",
+          "other_platform": "deny"
+        },
+        "platform_steward": {
+          "host_platform": "allow",
+          "other_platform": "deny"
+        },
+        "record_owner": {
+          "host_platform": "na",
+          "other_platform": "na"
+        },
+        "signed_in_non_member": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        }
+      },
+      "rotate": {
+        "anonymous": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "blocked_user": {
+          "host_platform": "na",
+          "other_platform": "na"
+        },
+        "community_contributor": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "community_member": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "community_organizer": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        },
+        "platform_manager": {
+          "host_platform": "allow",
+          "other_platform": "deny"
+        },
+        "platform_steward": {
+          "host_platform": "allow",
+          "other_platform": "deny"
+        },
+        "record_owner": {
+          "host_platform": "na",
+          "other_platform": "na"
+        },
+        "signed_in_non_member": {
+          "host_platform": "deny",
+          "other_platform": "deny"
+        }
+      }
+    },
     "person": {
       "create": {
         "anonymous": {

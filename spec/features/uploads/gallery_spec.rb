@@ -53,6 +53,12 @@ RSpec.describe 'uploads gallery', :js do # rubocop:disable Metrics/BlockLength
     )
   end
 
+  # Content blocks are never cleaned between browser examples (ESSENTIAL_TABLES), so public images
+  # left by earlier specs would otherwise show up in the image library.
+  def hide_leftover_library_images
+    BetterTogether::Content::Image.where(privacy: 'public').find_each { |image| image.update_column(:privacy, 'private') } # rubocop:disable Rails/SkipsModelValidations
+  end
+
   scenario 'searches, sorts, and copies upload urls' do
     create_upload('Alpha', creator:, created_at: 2.days.ago)
     create_upload('Beta', creator:, created_at: 1.day.ago)
@@ -141,6 +147,7 @@ RSpec.describe 'uploads gallery', :js do # rubocop:disable Metrics/BlockLength
   end
 
   scenario 'shows an explanatory empty state when the current person has no reviewed images' do
+    hide_leftover_library_images
     other_person = create(:better_together_person)
 
     other_upload = create_image_upload('Someone Else Image', creator: other_person)
@@ -159,6 +166,7 @@ RSpec.describe 'uploads gallery', :js do # rubocop:disable Metrics/BlockLength
   end
 
   scenario 'shows only the current person reviewed image uploads in the library' do
+    hide_leftover_library_images
     own_upload = create_image_upload('Visible Image', creator:)
     release_upload!(own_upload)
 

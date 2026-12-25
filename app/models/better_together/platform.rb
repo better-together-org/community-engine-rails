@@ -13,6 +13,7 @@ module BetterTogether
     include PlatformContentSlots
     include PlatformMembershipDisplay
     include PlatformWeatherSetting
+    include PlatformIdentityProvision
     include Creatable
     include Identifier
     include Joinable
@@ -59,6 +60,7 @@ module BetterTogether
       # requests+ is additionally gated by allow_membership_requests via
       # Community#membership_requests_enabled?.
       allow_inbound_mail Boolean, default: true
+      identity_provider_enabled Boolean, default: false
       # Whether signed-in people may pick their own theme (the colour mode choice is always theirs).
       allow_user_themes Boolean, default: true
       contributors_display_visibility String, default: 'on'
@@ -118,7 +120,7 @@ module BetterTogether
         :csp_script_src_text, :csp_connect_src_text,
         :logo, :remove_logo, :header_banner, :remove_header_banner, :favicon, :remove_favicon, :dark_logo, :remove_dark_logo,
         { theme: BetterTogether::PlatformThemeConfig::KEYS,
-          settings: %i[requires_invitation allow_membership_requests allow_user_themes
+          settings: %i[requires_invitation allow_membership_requests allow_user_themes identity_provider_enabled
                        software_variant network_visibility connection_bootstrap_state
                        federation_protocol oauth_issuer_url search_query_analytics_enabled
                        search_query_analytics_mode contributors_display_visibility
