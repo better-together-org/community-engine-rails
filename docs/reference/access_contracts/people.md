@@ -83,7 +83,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | 2 | `block` | Has the person blocked the actor (or the actor the person)? | deny |  |
 | 3 | `privacy_gate` | Is the profile effectively public? | allow |  |
 | 4 | `unclaimed_editor` | Is the person unclaimed (no confirmed linked user) and the actor a platform manager or steward, or a community organizer holding manage_unclaimed_profiles? | allow |  |
-| 5 | `shared_community` | Is the profile community-level and does the actor share an active community with the person? | allow |  |
+| 5 | `platform_member` | Is the profile community-level (or public on a non-public platform) and is the actor an active member of this platform? | allow |  |
 | 6 | `conversation_identity` | Does the actor share a conversation with the person? (name and picture only, never the page or a listing) | allow |  |
 | 7 | `directory_permission` | Does a custom role grant read_person or list_person? | allow |  |
 | 8 | `member_status` | Is the actor a platform manager operating the member's status (not the profile)? | allow |  |
@@ -118,25 +118,28 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | Persona | public | community | private | unclaimed |
 | --- | --- | --- | --- | --- |
 | `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
 | `safety_reviewer` (pending) | pending | pending | pending | pending |
 | `remote_operator` (pending) | pending | pending | pending | pending |
 | `support_grantee` (pending) | pending | pending | pending | pending |
 | `record_owner` | allow <sub>self</sub> | allow <sub>self</sub> | allow <sub>self</sub> | n/a |
 | `blocked_user` | deny <sub>block</sub> | deny <sub>block</sub> | deny <sub>block</sub> | allow <sub>privacy_gate</sub> |
 
+[^1]: PD-6, known deviation: Platform managers and stewards see community profiles as platform members.
+
 <details><summary>Reasons</summary>
 
+- allow via `platform_member`: Community-level profiles are visible to every active member of the platform. (community_contributor, community_member, community_organizer, signed_in_non_member)
 - allow via `privacy_gate`: Public profiles are readable by anyone. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - allow via `self`: People always read their own profile. (record_owner)
-- allow via `shared_community`: Community-level profiles are visible to people who share a community. (community_contributor, community_member, community_organizer)
 - deny via `block`: A block hides the blocker's profile from the blocked person. (blocked_user)
-- deny via `default_deny`: Private profiles and profiles outside one's communities are not readable; standing roles do not read them. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `default_deny`: Private profiles are not readable, and community profiles only by platform members; standing roles do not read private ones. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `default_deny`: Standing roles see community profiles only as platform members. (platform_manager, platform_steward)
 
 </details>
 
@@ -145,25 +148,28 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | Persona | public | community | private | unclaimed |
 | --- | --- | --- | --- | --- |
 | `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
 | `safety_reviewer` (pending) | pending | pending | pending | pending |
 | `remote_operator` (pending) | pending | pending | pending | pending |
 | `support_grantee` (pending) | pending | pending | pending | pending |
 | `record_owner` | allow <sub>self</sub> | allow <sub>self</sub> | allow <sub>self</sub> | n/a |
 | `blocked_user` | deny <sub>block</sub> | deny <sub>block</sub> | deny <sub>block</sub> | allow <sub>privacy_gate</sub> |
 
+[^1]: PD-6, known deviation: Platform managers and stewards see community profiles as platform members.
+
 <details><summary>Reasons</summary>
 
+- allow via `platform_member`: Identity follows show. Community-level profiles are visible to every active member of the platform. (community_contributor, community_member, community_organizer, signed_in_non_member)
 - allow via `privacy_gate`: Identity follows show. Public profiles are readable by anyone. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - allow via `self`: Identity follows show. People always read their own profile. (record_owner)
-- allow via `shared_community`: Identity follows show. Community-level profiles are visible to people who share a community. (community_contributor, community_member, community_organizer)
 - deny via `block`: Identity follows show. A block hides the blocker's profile from the blocked person. (blocked_user)
-- deny via `default_deny`: Identity follows show. Private profiles and profiles outside one's communities are not readable; standing roles do not read them. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `default_deny`: Identity follows show. (platform_manager, platform_steward)
+- deny via `default_deny`: Identity follows show. Private profiles are not readable, and community profiles only by platform members; standing roles do not read private ones. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 
 </details>
 
@@ -172,23 +178,25 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | Persona | public | community | private | unclaimed |
 | --- | --- | --- | --- | --- |
 | `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
 | `safety_reviewer` (pending) | pending | pending | pending | pending |
 | `remote_operator` (pending) | pending | pending | pending | pending |
 | `support_grantee` (pending) | pending | pending | pending | pending |
 | `record_owner` | allow <sub>self</sub> | allow <sub>self</sub> | allow <sub>self</sub> | n/a |
 | `blocked_user` | deny <sub>block</sub> | deny <sub>block</sub> | deny <sub>block</sub> | allow <sub>privacy_gate</sub> |
 
+[^1]: PD-6, known deviation: Platform managers and stewards see community profiles as platform members.
+
 <details><summary>Reasons</summary>
 
+- allow via `platform_member`: Download follows show. (community_contributor, community_member, community_organizer, signed_in_non_member)
 - allow via `privacy_gate`: Download follows show. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - allow via `self`: Download follows show. (record_owner)
-- allow via `shared_community`: Download follows show. (community_contributor, community_member, community_organizer)
 - deny via `block`: Download follows show. (blocked_user)
 - deny via `default_deny`: Download follows show. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 
@@ -320,25 +328,28 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | Persona | public | community | private | unclaimed |
 | --- | --- | --- | --- | --- |
 | `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
-| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>platform_member</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny (app: allow) [^1] | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
 | `safety_reviewer` (pending) | pending | pending | pending | pending |
 | `remote_operator` (pending) | pending | pending | pending | pending |
 | `support_grantee` (pending) | pending | pending | pending | pending |
 | `record_owner` | allow <sub>self</sub> | allow <sub>self</sub> | allow <sub>self</sub> | n/a |
 | `blocked_user` | deny <sub>block</sub> | deny <sub>block</sub> | deny <sub>block</sub> | allow <sub>privacy_gate</sub> |
 
+[^1]: PD-6, known deviation: Platform managers and stewards see community profiles as platform members.
+
 <details><summary>Reasons</summary>
 
+- allow via `platform_member`: Community-level profiles are listed for every active member of the platform. (community_contributor, community_member, community_organizer, signed_in_non_member)
 - allow via `privacy_gate`: Public profiles are listed for everyone. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - allow via `self`: People list themselves. (record_owner)
-- allow via `shared_community`: Shared-community people are listed. (community_contributor, community_member, community_organizer)
 - deny via `block`: Blocks remove the blocker from the blocked person's results. (blocked_user)
 - deny via `default_deny`: Other profiles are not listed; standing roles do not list private people. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- deny via `default_deny`: Standing roles list community profiles only as platform members. (platform_manager, platform_steward)
 
 </details>
 

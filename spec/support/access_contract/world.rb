@@ -35,6 +35,13 @@ module AccessContractProbe
       BetterTogether::PersonCommunityMembership.create!(joinable: community, member: person, role:, status:)
     end
 
+    # Every real account holds the baseline platform membership; the signed-in personas get it where it matters.
+    def join_platform_personas
+      ['signed_in_non_member', 'blocked_user', *COMMUNITY_ROLES.keys].each do |persona|
+        BetterTogether::BaselinePlatformMembership.call(person: users.fetch(persona).person, platform: host)
+      end
+    end
+
     def join_personas(community)
       COMMUNITY_ROLES.each { |persona, role| join(community, users.fetch(persona).person, role) }
     end

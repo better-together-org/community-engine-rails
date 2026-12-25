@@ -1,0 +1,11 @@
+{
+  "name": "profile_visibility_community_member_plain",
+  "device": "desktop",
+  "url": "/en/p/person-2adf0c1b12667f21c70f",
+  "title": "Neighbourly Member | People | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_community_spec.rb"
+}

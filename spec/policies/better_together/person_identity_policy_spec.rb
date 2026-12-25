@@ -10,6 +10,16 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
 
   before { configure_host_platform }
 
+  def listed?(user, person)
+    described_class::Scope.new(user, BetterTogether::Person).resolve.include?(person)
+  end
+
+  def join_platform(status)
+    host = BetterTogether::Platform.find_by(host: true)
+    BetterTogether::BaselinePlatformMembership.call(person: viewer.person, platform: host)
+    host.person_platform_memberships.where(member: viewer.person).find_each { |m| m.update!(status:) }
+  end
+
   def converse(*people)
     create(:better_together_conversation, creator: people.first, participants: people)
   end
@@ -55,6 +65,23 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
       anonymous = described_class::Scope.new(nil, BetterTogether::Person).resolve
 
       expect([anonymous.include?(person), resolved.include?(person)]).to eq([false, false])
+    end
+  end
+
+  describe 'community profiles belong to platform members (AC-V9)' do
+    let!(:person) { create(:better_together_person, privacy: 'community') }
+
+    it 'opens and lists them for an active member who shares no community' do
+      join_platform('active')
+
+      expect([described_class.new(viewer, person).show?, listed?(viewer, person)]).to eq([true, true])
+    end
+
+    it 'treats a pending account and a signed-out visitor the same' do
+      join_platform('pending')
+
+      expect([described_class.new(viewer, person).show?, listed?(viewer, person), listed?(nil, person)])
+        .to eq([false, false, false])
     end
   end
 end

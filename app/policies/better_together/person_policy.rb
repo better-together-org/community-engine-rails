@@ -80,7 +80,7 @@ module BetterTogether
         # Authenticated users can see:
         # 1. Their own profile
         # 2. Public profiles, within the platform ceiling
-        # 3. People in their shared communities (if those people have privacy_community or higher)
+        # 3. Community-level people, when the viewer is an active member of this platform
         # Sharing a conversation grants identity only (see #show_identity?), never a listing.
 
         people_table = scope.arel_table
@@ -91,12 +91,8 @@ module BetterTogether
         # Add own profile
         query = query.or(people_table[:id].eq(agent.id))
 
-        # Add people in shared communities with community+ privacy
-        if shared_community_member_ids.any?
-          community_privacy_query = people_table[:privacy].in(%w[community public])
-                                                          .and(people_table[:id].in(shared_community_member_ids))
-          query = query.or(community_privacy_query)
-        end
+        # "Community" means any active member of this platform; a pending account counts as signed out.
+        query = query.or(people_table[:privacy].in(%w[community public])) if platform_member?
 
         excluded_ids = blocked_person_ids
         query = query.and(people_table[:id].not_in(excluded_ids)) if excluded_ids.any?
@@ -127,25 +123,8 @@ module BetterTogether
         blocked_ids + blocker_ids
       end
 
-      def shared_community_member_ids # rubocop:todo Metrics/MethodLength
-        return @shared_community_member_ids if defined?(@shared_community_member_ids)
-
-        @shared_community_member_ids = if agent.present?
-                                         # Get people who are members of communities that the current person is also a member of # rubocop:disable Layout/LineLength
-                                         agent_community_ids = agent.person_community_memberships.active.pluck(:joinable_id)
-                                         if agent_community_ids.any?
-                                           BetterTogether::PersonCommunityMembership
-                                             .active
-                                             .where(joinable_id: agent_community_ids)
-                                             .where.not(member_id: agent.id)
-                                             .pluck(:member_id)
-                                             .uniq
-                                         else
-                                           []
-                                         end
-                                       else
-                                         []
-                                       end
+      def platform_member?
+        current_platform.person_platform_memberships.active.exists?(member_id: agent.id)
       end
     end
 
