@@ -23,7 +23,7 @@ module BetterTogether
         File.open(uploaded.tempfile.path, 'rb') { |io| service(import).upload(import.storage_key, io) }
         import
       rescue StandardError
-        import&.destroy
+        import&.delete # the upload failed, so there is no archive to remove
         raise
       end
 

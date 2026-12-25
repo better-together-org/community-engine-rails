@@ -44,6 +44,16 @@ RSpec.describe BetterTogether::SeedImport do
     expect { import.fail!('late error') }.not_to(change { import.reload.status })
   end
 
+  it 'removes its archive when destroyed, and stays if the archive cannot be removed', :aggregate_failures do
+    allow(BetterTogether::Seeds::PacketStore).to receive(:delete).and_raise(IOError, 'storage down')
+    expect { import.destroy }.to raise_error(IOError)
+    expect(described_class.exists?(import.id)).to be(true)
+
+    allow(BetterTogether::Seeds::PacketStore).to receive(:delete)
+    import.destroy
+    expect(BetterTogether::Seeds::PacketStore).to have_received(:delete).with(import).twice
+  end
+
   it 'is ready to plant only when previewed without errors', :aggregate_failures do
     import.update!(status: 'previewed', report: { errors: [] })
     expect(import).to be_ready_to_plant

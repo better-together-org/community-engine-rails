@@ -19,6 +19,9 @@ module BetterTogether
 
     scope :latest_first, -> { order(created_at: :desc) }
 
+    # The archive can hold personal data, so it never outlives its row; a failed delete stops the destroy.
+    before_destroy { BetterTogether::Seeds::PacketStore.delete(self) if storage_key.present? }
+
     def self.current_for(platform)
       for_platform(platform).where.not(status: 'cancelled').latest_first.first
     end
