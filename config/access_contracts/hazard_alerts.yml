@@ -132,8 +132,7 @@ resources:
       update:
         rows:
           - {personas: [record_owner, blocked_user], outcome: na}
-          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards switch feeds on and off."}
-          - {outcome: deny, rule: default_deny, reason: "Only host stewards change feed configuration."}
+          - {outcome: deny, rule: default_deny, reason: "Coverage changes only through the operator's loader, not through the app."}
       destroy:
         rows:
           - {personas: [record_owner, blocked_user], outcome: na}

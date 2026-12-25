@@ -100,8 +100,30 @@ RSpec.describe BetterTogether::HazardAlerts::RefreshSource do
 
     refresh
 
-    expect(source.alerts.sole).to have_attributes(area: nil, area_checksum: nil)
+    expect(source.alerts.sole.area).to be_nil
     expect(source.reload).to be_fresh
+    expect(events { refresh }).to be_empty
+  end
+
+  it 'accepts a numeric identity across refreshes' do
+    provider_returns(alert_data(123))
+    refresh
+    refresh
+
+    expect(source.alerts.sole.external_key).to eq('123')
+    expect(source.reload).to be_fresh
+  end
+
+  it 'still stores and announces when a subscriber fails' do
+    failing = ActiveSupport::Notifications.subscribe('issued.hazard_alerts.better_together') { raise 'boom' }
+    provider_returns(alert_data('a'), alert_data('b'))
+
+    refresh
+
+    expect(source.alerts.count).to eq(2)
+    expect(source.reload).to have_attributes(last_error: nil)
+  ensure
+    ActiveSupport::Notifications.unsubscribe(failing)
   end
 
   it 'stores no area for a shape that is not a polygon' do

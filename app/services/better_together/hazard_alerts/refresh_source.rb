@@ -82,9 +82,14 @@ module BetterTogether
 
       # After the transaction, so a subscriber never sees a change that was rolled back.
       def publish
-        @events.each do |name, row|
-          ActiveSupport::Notifications.instrument("#{name}.#{EVENT_SUFFIX}", alert_id: row.id, source_id: @source.id)
-        end
+        @events.each { |name, row| announce(name, row) }
+      end
+
+      # A failing subscriber must not lose the other events or mark stored data as failed.
+      def announce(name, row)
+        ActiveSupport::Notifications.instrument("#{name}.#{EVENT_SUFFIX}", alert_id: row.id, source_id: @source.id)
+      rescue StandardError => e
+        Rails.logger.error("[HazardAlerts] subscriber failed #{name} alert=#{row.id} #{e.class}: #{e.message}")
       end
     end
   end

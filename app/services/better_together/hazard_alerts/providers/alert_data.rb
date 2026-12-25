@@ -13,6 +13,7 @@ module BetterTogether
                        urgency: 'Unknown', certainty: 'Unknown', level_key: nil, default_language: 'en',
                        area_codes: [], geometry: nil, official_url: nil, issued_at: nil, effective_at: nil,
                        ends_at: nil, expires_at: nil)
+          external_key = external_key.to_s
           super
         end
       end

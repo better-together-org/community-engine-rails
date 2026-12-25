@@ -10,7 +10,7 @@ module BetterTogether
       end
 
       def show?
-        record.current?
+        record.current? && record.source.enabled? && HazardAlerts.feature_enabled?
       end
 
       def create?
@@ -28,7 +28,9 @@ module BetterTogether
       # The rows of alerts this person may list.
       class Scope < BetterTogether::ApplicationPolicy::Scope
         def resolve
-          scope.current
+          return scope.none unless HazardAlerts.feature_enabled?
+
+          scope.current.where(source_id: Source.enabled.select(:id))
         end
       end
     end

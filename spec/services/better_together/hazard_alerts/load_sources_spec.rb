@@ -14,7 +14,7 @@ RSpec.describe BetterTogether::HazardAlerts::LoadSources do
   it 'only reports on a dry run' do
     result = load(apply: false)
 
-    expect(result.created).to eq(["feed:#{settlement.identifier}"])
+    expect(result.created).to eq(['feed', "feed:#{settlement.identifier}"])
     expect(result.missing_settlements).to eq(['nowhere'])
     expect(BetterTogether::HazardAlerts::Source.count).to eq(0)
   end

@@ -1504,10 +1504,10 @@
           "configured": "deny"
         },
         "platform_manager": {
-          "configured": "allow"
+          "configured": "deny"
         },
         "platform_steward": {
-          "configured": "allow"
+          "configured": "deny"
         },
         "record_owner": {
           "configured": "na"

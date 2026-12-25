@@ -442,8 +442,8 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | `community_member` | deny <sub>default_deny</sub> |
 | `community_contributor` | deny <sub>default_deny</sub> |
 | `community_organizer` | deny <sub>default_deny</sub> |
-| `platform_manager` | allow <sub>host_operate</sub> |
-| `platform_steward` | allow <sub>host_operate</sub> |
+| `platform_manager` | deny <sub>default_deny</sub> |
+| `platform_steward` | deny <sub>default_deny</sub> |
 | `safety_reviewer` (pending) | pending |
 | `remote_operator` (pending) | pending |
 | `support_grantee` (pending) | pending |
@@ -452,8 +452,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 <details><summary>Reasons</summary>
 
-- allow via `host_operate`: Host stewards switch feeds on and off. (platform_manager, platform_steward)
-- deny via `default_deny`: Only host stewards change feed configuration. (anonymous, community_contributor, community_member, community_organizer, signed_in_non_member)
+- deny via `default_deny`: Coverage changes only through the operator's loader, not through the app. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 
 </details>
 

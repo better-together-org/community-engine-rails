@@ -12,7 +12,11 @@ module BetterTogether
       end
 
       def call
-        stale = Alert.where(ended_at: ...@cutoff).or(Alert.where(expires_at: ...@cutoff))
+        # An expired alert the feed still lists is kept, or it would be issued again.
+        expired = Alert.where(expires_at: ...@cutoff)
+        stale = Alert.where(ended_at: ...@cutoff)
+                     .or(expired.where(last_seen_at: nil))
+                     .or(expired.where(last_seen_at: ...@cutoff))
         eligible = stale.count
         { dry_run: @dry_run, eligible_count: eligible, deleted_count: @dry_run ? 0 : stale.delete_all }
       end

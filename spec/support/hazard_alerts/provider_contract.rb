@@ -12,7 +12,8 @@ RSpec.shared_examples 'a hazard alert provider' do
   it 'gives every alert a unique identity and a title in its own language' do
     keys = result.alerts.map(&:external_key)
 
-    expect(keys).to all(be_present).and eq(keys.uniq)
+    expect(keys).to all(be_a(String).and(be_present))
+    expect(keys).to eq(keys.uniq)
     expect(result.alerts.map { |alert| alert.texts.dig(alert.default_language, 'title') }).to all(be_present)
   end
 

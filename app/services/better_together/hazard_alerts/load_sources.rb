@@ -21,11 +21,15 @@ module BetterTogether
       private
 
       def load_source(identifier, attributes)
-        source = Source.find_by(identifier:) || build_source(identifier, attributes)
-        source.save! if @apply && source.new_record?
+        source = Source.find_by(identifier:) || add_source(identifier, attributes)
         (attributes['coverages'] || {}).each do |settlement_identifier, coverage|
           load_coverage(source, settlement_identifier, Array(coverage.to_h['area_codes']).map(&:to_s))
         end
+      end
+
+      def add_source(identifier, attributes)
+        @result.created << identifier
+        build_source(identifier, attributes).tap { |source| source.save! if @apply }
       end
 
       # Validated here so a dry run also reports an unknown provider.

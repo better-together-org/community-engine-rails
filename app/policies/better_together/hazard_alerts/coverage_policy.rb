@@ -8,6 +8,11 @@ module BetterTogether
         false
       end
 
+      # A coverage has no switch; it changes only through the loader.
+      def update?
+        false
+      end
+
       def destroy?
         false
       end

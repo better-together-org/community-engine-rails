@@ -56,20 +56,19 @@ module BetterTogether
         'updated' if row.changed.excluding('last_seen_at').any? || row.area_checksum != checksum
       end
 
-      # The polygon is written only when it is new or different.
+      # The polygon is written when it is new or different, or an earlier write left none.
       def save(row, geometry, checksum)
-        area_changed = row.new_record? || row.area_checksum != checksum
+        area_changed = row.new_record? || row.area_checksum != checksum || (geometry && row.area.nil?)
         row.area_checksum = checksum
         row.save!
         write_area(row, geometry) if area_changed
       end
 
-      # An unreadable polygon leaves the warning stored without an area, to be tried again next time.
+      # An unreadable polygon leaves the warning stored without an area; save tries it again.
       def write_area(row, geometry)
         Alert.transaction(requires_new: true) { row.write_area!(geometry) }
       rescue ActiveRecord::StatementInvalid => e
         Rails.logger.warn("[HazardAlerts] unusable polygon source=#{@source.identifier} #{row.external_key}: #{e.message}")
-        row.update!(area_checksum: nil)
         Alert.where(id: row.id).update_all(area: nil)
       end
     end
