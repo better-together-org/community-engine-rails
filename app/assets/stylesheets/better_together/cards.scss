@@ -107,6 +107,25 @@ img.cover-image.card-img-portrait {
   object-fit: contain;
 }
 
+// An issue's own page: the cover at reading size, with its facts and file buttons beside it.
+img.cover-image.publication-issue-cover {
+  width: 18rem;
+  max-width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.publication-issue-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+
+  dd {
+    margin-bottom: 0;
+  }
+}
+
 // Page pictures beside an issue's contributors.
 .publication-page-thumb-column {
   width: 6rem;

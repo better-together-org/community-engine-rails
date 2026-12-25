@@ -1,19 +1,13 @@
 <%# locals: (publication: nil, volume: nil, current:) %>
 <nav aria-label="<%= t('better_together.publications.breadcrumb') %>">
   <ol class="breadcrumb">
-    <% if publication || volume %>
-      <li class="breadcrumb-item">
-        <%= link_to t('better_together.publications.title'), better_together.publications_path(locale: I18n.locale) %>
-      </li>
+    <li class="breadcrumb-item"><%= link_to t('breadcrumbs.home'), base_path_with_locale %></li>
+    <% if publication %>
+      <li class="breadcrumb-item"><%= link_to publication.title, publication_page_path(publication) %></li>
     <% end %>
-    <% if publication && volume %>
-      <li class="breadcrumb-item"><%= link_to publication.title, publication_page_path(publication) %></li>
-      <li class="breadcrumb-item"><%= link_to volume_label(volume), volume_page_path(volume) %></li>
-    <% elsif publication %>
-      <li class="breadcrumb-item"><%= link_to publication.title, publication_page_path(publication) %></li>
-    <% elsif volume.nil? %>
+    <% if volume %>
       <li class="breadcrumb-item">
-        <%= link_to t('better_together.publications.title'), better_together.publications_path(locale: I18n.locale) %>
+        <%= link_to t('better_together.publications.volume_number', number: volume.number), volume_page_path(volume) %>
       </li>
     <% end %>
     <li class="breadcrumb-item active" aria-current="page"><%= current %></li>

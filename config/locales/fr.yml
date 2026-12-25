@@ -4375,6 +4375,13 @@ fr:
       download_pdf: Télécharger le PDF (%{size})
       draft: Brouillon
       edited_by: 'Édition : %{names}'
+      facts:
+        editor:
+          one: Rédacteur en chef
+          other: Rédacteurs en chef
+        length: Longueur
+        pdf: PDF
+        published: Publié
       file: Lire ce numéro
       form:
         add_article: Ajouter un article

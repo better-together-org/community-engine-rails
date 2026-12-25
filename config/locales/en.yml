@@ -4265,6 +4265,13 @@ en:
       download_pdf: Download PDF (%{size})
       draft: Draft
       edited_by: Edited by %{names}
+      facts:
+        editor:
+          one: Editor
+          other: Editors
+        length: Length
+        pdf: PDF
+        published: Published
       file: Read this issue
       form:
         add_article: Add article
