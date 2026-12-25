@@ -12,7 +12,7 @@
 
     <p id="profile-visibility-current" data-visibility="<%= current %>">
       <strong><%= t('current', scope:, level: t("levels.#{current}.name", scope:)) %></strong>
-      <%= t("levels.#{current}.description", scope:) %>
+      <%= t("levels.#{BetterTogether::ProfileVisibility.wording_for(current)}.description", scope:) %>
     </p>
     <p class="text-muted"><%= t('names_note', scope:) %></p>
     <% unless choices.include?(current) %>
@@ -39,7 +39,7 @@
                 <%= t("levels.#{level}.name", scope:) %>
               </label>
               <div class="form-text" id="profile-visibility-help-<%= level %>">
-                <%= t("levels.#{level}.description", scope:) %>
+                <%= t("levels.#{BetterTogether::ProfileVisibility.wording_for(level)}.description", scope:) %>
               </div>
             </div>
           <% end %>
@@ -66,7 +66,7 @@
                 <tr>
                   <th scope="row"><%= t("preview.#{audience}.label", scope:) %></th>
                   <% choices.each do |level| %>
-                    <td><%= t("preview.#{audience}.#{level}", scope:) %></td>
+                    <td><%= t("preview.#{audience}.#{audience == 'signed_out' ? BetterTogether::ProfileVisibility.wording_for(level) : level}", scope:) %></td>
                   <% end %>
                 </tr>
               <% end %>

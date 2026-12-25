@@ -66,6 +66,16 @@ RSpec.describe 'Documentation screenshots for public profiles', # rubocop:disabl
       end
     end
 
+    it "captures the profile form with public offered, #{variant}" do # rubocop:disable RSpec/NoExpectationExample
+      callout = { id: 'entry', selector: '#profile-form-visibility', title: 'Current visibility',
+                  bullets: ['The profile form lists Public too when the platform offers it.'] }
+      capture('public_profile_form', annotated, callout) do
+        capybara_sign_in_user('public-member@example.test', 'SecureTest123!@#')
+        visit better_together.edit_person_path(member.person, locale:)
+        expect(page).to have_css('#profile-form-visibility', wait: 15)
+      end
+    end
+
     it "captures a public profile as a signed-out visitor, #{variant}" do
       member.person.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
       callout = { id: 'name', selector: '#profile-name', title: 'Public profile',

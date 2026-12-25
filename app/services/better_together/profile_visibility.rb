@@ -35,6 +35,16 @@ module BetterTogether
       LEVELS - ['public']
     end
 
+    # A private platform keeps a public profile to members and to people it has invited.
+    def self.capped?(level)
+      level.to_s == 'public' && ::Current.platform.present? && !::Current.platform.privacy_public?
+    end
+
+    # Translation key for what a level means on this platform.
+    def self.wording_for(level)
+      capped?(level) ? "#{level}_capped" : level.to_s
+    end
+
     # What the settings screen offers: the choices, only the way back to private, or nothing.
     def self.panel_for(person)
       return :choose if BetterTogether::FeatureGate.enabled?(FEATURE_KEY, actor: person)

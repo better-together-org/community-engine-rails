@@ -5083,6 +5083,11 @@ fr:
           public:
             description: Toute personne sur le web peut ouvrir votre profil.
             name: Public
+          public_capped:
+            description: 'Cette plateforme n’est pas publique : seuls les membres
+              connectés et les personnes qui y sont invitées peuvent ouvrir votre
+              profil.'
+            name: Public
         make_private: Rendre mon profil privé
         names_note: Votre nom apparaît déjà aux autres membres sur ce que vous publiez.
         not_offered: Votre profil est actuellement %{level}, un réglage qui n’est
@@ -5105,12 +5110,15 @@ fr:
             label: Visiteurs non connectés
             private: Aucune page de profil
             public: Page de profil, nom et photo
+            public_capped: Uniquement les personnes invitées sur cette plateforme
         save: Enregistrer la visibilité
         saved:
           community: Les membres de cette plateforme peuvent maintenant ouvrir votre
             profil.
           private: Votre profil est maintenant privé.
           public: Votre profil est maintenant public.
+          public_capped: Votre profil est maintenant public pour les membres et les
+            personnes invitées.
         title: Visibilité du profil
       usage:
         none: Vous n'avez pas encore d'utilisation enregistrée.

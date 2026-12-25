@@ -5,5 +5,7 @@ flowchart TD
   P -->|yes| ALL[Anyone sees it, signed in or not]
   P -->|no| M{Signed-in member of this platform?}
   M -->|yes| SEE[Shown, as a community profile]
-  M -->|no| NO
+  M -->|no| G{Holding a platform invitation?}
+  G -->|yes| ALL
+  G -->|no| NO
   C[Personal community] -.->|stays private, so it is not listed| ALL

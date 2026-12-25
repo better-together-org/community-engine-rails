@@ -119,6 +119,24 @@ RSpec.describe 'Profile visibility settings', :no_auth do
       expect(Nokogiri::HTML(response.body).at_css('#profile-visibility-settings [data-privacy-ceiling]')).to be_nil
     end
 
+    it 'says invited people can see a public profile on a private platform (AC-V2, AC-V13)' do
+      platform.update!(privacy: 'private')
+
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('people invited to it', 'Only people holding an invitation')
+      expect(response.body).not_to include('Anyone on the web can open your profile.')
+    end
+
+    it 'does not create a calendar when a signed-out visitor opens a public profile' do
+      platform.update!(privacy: 'public')
+      person.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
+      logout
+
+      expect { get better_together.person_path(person, locale:) }.not_to change(BetterTogether::Calendar, :count)
+      expect(response).to have_http_status(:ok)
+    end
+
     it 'saves public and leaves the personal community unlisted (AC-V13)' do
       patch path, params: { privacy: 'public', accept_agreement: '1' }
 

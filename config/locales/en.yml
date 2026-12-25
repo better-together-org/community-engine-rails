@@ -4949,6 +4949,10 @@ en:
           public:
             description: Anyone on the web can open your profile.
             name: Public
+          public_capped:
+            description: This platform is not public, so only signed-in members and
+              people invited to it can open your profile.
+            name: Public
         make_private: Make my profile private
         names_note: Your name already appears to other members on things you post.
         not_offered: Your profile is currently %{level}, which is not offered here.
@@ -4971,11 +4975,13 @@ en:
             label: Signed-out visitors
             private: No profile page
             public: Profile page, name and picture
+            public_capped: Only people holding an invitation to this platform
         save: Save visibility
         saved:
           community: Members of this platform can now open your profile.
           private: Your profile is now private.
           public: Your profile is now public.
+          public_capped: Your profile is now public to members and invited people.
         title: Profile visibility
       usage:
         none: You have no recorded usage yet.

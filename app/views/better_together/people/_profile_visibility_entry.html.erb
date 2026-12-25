@@ -9,7 +9,7 @@
         <li>
           <strong><%= t("levels.#{level}.name", scope:) %></strong>
           <% if level == person.privacy %><span class="badge text-bg-primary profile-visibility-status-badge"><%= t('current_badge', scope:) %></span><% end %>
-          <span class="d-block form-text"><%= t("levels.#{level}.description", scope:) %></span>
+          <span class="d-block form-text"><%= t("levels.#{BetterTogether::ProfileVisibility.wording_for(level)}.description", scope:) %></span>
         </li>
       <% end %>
     </ul>
