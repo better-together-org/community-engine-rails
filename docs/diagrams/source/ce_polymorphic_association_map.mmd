@@ -132,6 +132,9 @@ flowchart TB
     BetterTogether__Geography__SettlementStatus_polymorphic_summary["Geography::SettlementStatus\nowner: seeds"]
     BetterTogether__Geography__Space_polymorphic_summary["Geography::Space\nowner: seeds, owner: slugs, owner: string_translations"]
     BetterTogether__Geography__State_polymorphic_summary["Geography::State\nowner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations, owner: rich_text_description +5"]
+    BetterTogether__HazardAlerts__Alert_polymorphic_summary["HazardAlerts::Alert\nowner: seeds"]
+    BetterTogether__HazardAlerts__Coverage_polymorphic_summary["HazardAlerts::Coverage\nowner: seeds"]
+    BetterTogether__HazardAlerts__Source_polymorphic_summary["HazardAlerts::Source\nowner: seeds"]
     BetterTogether__Place_polymorphic_summary["Place\nowner: seeds, owner: slugs, owner: string_translations"]
     geography_and_places_polymorphic_anchor ~~~ BetterTogether__Address_polymorphic_summary
     BetterTogether__Address_polymorphic_summary ~~~ BetterTogether__Geography__Continent_polymorphic_summary
@@ -148,7 +151,10 @@ flowchart TB
     BetterTogether__Geography__SettlementIdentifier_polymorphic_summary ~~~ BetterTogether__Geography__SettlementStatus_polymorphic_summary
     BetterTogether__Geography__SettlementStatus_polymorphic_summary ~~~ BetterTogether__Geography__Space_polymorphic_summary
     BetterTogether__Geography__Space_polymorphic_summary ~~~ BetterTogether__Geography__State_polymorphic_summary
-    BetterTogether__Geography__State_polymorphic_summary ~~~ BetterTogether__Place_polymorphic_summary
+    BetterTogether__Geography__State_polymorphic_summary ~~~ BetterTogether__HazardAlerts__Alert_polymorphic_summary
+    BetterTogether__HazardAlerts__Alert_polymorphic_summary ~~~ BetterTogether__HazardAlerts__Coverage_polymorphic_summary
+    BetterTogether__HazardAlerts__Coverage_polymorphic_summary ~~~ BetterTogether__HazardAlerts__Source_polymorphic_summary
+    BetterTogether__HazardAlerts__Source_polymorphic_summary ~~~ BetterTogether__Place_polymorphic_summary
   end
 
   subgraph events_calendar["Events, calendars, attendance, and invitations"]

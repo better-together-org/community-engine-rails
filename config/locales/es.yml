@@ -2231,6 +2231,9 @@ es:
         images: Imágenes
     governance:
       robot_author: Autor robótico
+    hazard_alerts:
+      levels:
+        unknown: Alerta
     host_nav:
       label: Navegación del anfitrión
       toggle: Navegación del anfitrión

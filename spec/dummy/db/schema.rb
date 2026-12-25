@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1015,6 +1015,62 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.index ["privacy"], name: "by_better_together_geography_states_privacy"
   end
 
+  create_table "better_together_hazard_alerts_alerts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "source_id"
+    t.string "external_key", null: false
+    t.string "category"
+    t.string "event_code"
+    t.string "severity"
+    t.string "urgency"
+    t.string "certainty"
+    t.string "level_key"
+    t.string "default_language"
+    t.string "official_url"
+    t.string "area_checksum"
+    t.jsonb "texts", default: {}, null: false
+    t.jsonb "area_codes", default: [], null: false
+    t.geography "area", limit: {srid: 4326, type: "multi_polygon", geographic: true}
+    t.datetime "issued_at"
+    t.datetime "effective_at"
+    t.datetime "ends_at"
+    t.datetime "expires_at"
+    t.datetime "ended_at"
+    t.datetime "last_seen_at"
+    t.index ["area"], name: "bt_hazard_alert_by_area", using: :gist
+    t.index ["ended_at"], name: "bt_hazard_alert_by_ended_at"
+    t.index ["source_id", "external_key"], name: "bt_hazard_alert_one_active", unique: true, where: "(ended_at IS NULL)"
+    t.index ["source_id"], name: "bt_hazard_alert_by_source"
+  end
+
+  create_table "better_together_hazard_alerts_coverages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "source_id"
+    t.uuid "settlement_id"
+    t.jsonb "area_codes", default: [], null: false
+    t.index ["settlement_id"], name: "bt_hazard_coverage_by_settlement"
+    t.index ["source_id", "settlement_id"], name: "bt_hazard_coverage_unique", unique: true
+    t.index ["source_id"], name: "bt_hazard_coverage_by_source"
+  end
+
+  create_table "better_together_hazard_alerts_sources", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "identifier", limit: 100, null: false
+    t.string "provider_key", null: false
+    t.jsonb "config", default: {}, null: false
+    t.boolean "enabled", default: true, null: false
+    t.datetime "last_success_at"
+    t.datetime "last_error_at"
+    t.text "last_error"
+    t.index ["identifier"], name: "index_better_together_hazard_alerts_sources_on_identifier", unique: true
+  end
+
   create_table "better_together_identifications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -1745,7 +1801,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.string "ended_reason"
     t.string "source", default: "direct", null: false
     t.index ["ends_at"], name: "index_better_together_person_community_memberships_on_ends_at"
-    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_community_membership_member_role_start", unique: true, nulls_not_distinct: true, where: "((status)::text <> 'ended'::text)"
+    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_community_membership_member_role_start", unique: true, where: "((status)::text <> 'ended'::text)", nulls_not_distinct: true
     t.index ["joinable_id"], name: "person_community_membership_by_joinable"
     t.index ["member_id"], name: "person_community_membership_by_member"
     t.index ["platform_id"], name: "idx_on_platform_id_5fd57e5d06"
@@ -1884,7 +1940,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.string "ended_reason"
     t.string "source", default: "direct", null: false
     t.index ["ends_at"], name: "index_better_together_person_platform_memberships_on_ends_at"
-    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_platform_membership_member_role_start", unique: true, nulls_not_distinct: true, where: "((status)::text <> 'ended'::text)"
+    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_platform_membership_member_role_start", unique: true, where: "((status)::text <> 'ended'::text)", nulls_not_distinct: true
     t.index ["joinable_id"], name: "person_platform_membership_by_joinable"
     t.index ["member_id"], name: "person_platform_membership_by_member"
     t.index ["role_id"], name: "person_platform_membership_by_role"
@@ -3117,6 +3173,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_geography_spaces", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_geography_states", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_geography_states", "better_together_geography_countries", column: "country_id"
+  add_foreign_key "better_together_hazard_alerts_alerts", "better_together_hazard_alerts_sources", column: "source_id"
+  add_foreign_key "better_together_hazard_alerts_coverages", "better_together_geography_settlements", column: "settlement_id"
+  add_foreign_key "better_together_hazard_alerts_coverages", "better_together_hazard_alerts_sources", column: "source_id"
   add_foreign_key "better_together_identifications", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_inbound_email_messages", "action_mailbox_inbound_emails", column: "inbound_email_id", on_delete: :nullify
   add_foreign_key "better_together_inbound_email_messages", "better_together_platforms", column: "platform_id"

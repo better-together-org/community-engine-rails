@@ -1,0 +1,144 @@
+# Access contract: hazard alerts subsystem (official warnings, their sources and coverage).
+# Rows are matched top to bottom; the first row covering a persona and state wins.
+# Alerts are copies of a public government feed: no person writes, edits or deletes one.
+subsystem: hazard_alerts
+title: Hazard alerts
+summary: Official hazard warnings shown for settlements, and the host configuration that brings them in.
+
+policy_pattern: ^hazard_alerts
+deferred_policies:
+  hazard_alerts: "Headless steward gate for the management page; the same rule as the source policy, covered by its policy spec."
+
+controllers: []
+controller_allowlist: {}
+
+decisions: {}
+
+opt_in_permissions: {}
+
+resources:
+  hazard_alert:
+    model: BetterTogether::HazardAlerts::Alert
+    policy: BetterTogether::HazardAlerts::AlertPolicy
+    classification: public
+    title: Hazard alert
+    states: [active, ended]
+    permissions: []
+    controllers: []
+    rules:
+      - {id: public_warning, question: "Is this a current official warning?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: allow, rule: public_warning, reason: "Official warnings are public safety information."}
+      show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [active], outcome: allow, rule: public_warning, reason: "Anyone may read a current warning."}
+          - {outcome: deny, rule: default_deny, reason: "An ended warning is no longer shown."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Only the feed creates alerts."}
+      update:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Only the feed changes alerts."}
+      destroy:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Only retention deletes alerts."}
+      scope:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [active], outcome: allow, rule: public_warning, reason: "Current warnings are listed to everyone."}
+          - {outcome: deny, rule: default_deny, reason: "Ended warnings are not listed."}
+
+  hazard_alert_source:
+    model: BetterTogether::HazardAlerts::Source
+    policy: BetterTogether::HazardAlerts::SourcePolicy
+    classification: system
+    title: Alert source
+    states: [configured]
+    permissions: [manage_platform_settings]
+    controllers: []
+    rules:
+      - {id: host_operate, question: "Does the actor hold manage_platform_settings on the host platform?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards run the platform's feeds."}
+          - {outcome: deny, rule: default_deny, reason: "Feed configuration is not public."}
+      show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards see feed health."}
+          - {outcome: deny, rule: default_deny, reason: "Feed configuration is not public."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Loaded from the host's file by an operator, not through the app."}
+      update:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards switch feeds on and off."}
+          - {outcome: deny, rule: default_deny, reason: "Only host stewards change feed configuration."}
+      destroy:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Feeds are switched off, not deleted."}
+      scope:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards list the feeds."}
+          - {outcome: deny, rule: default_deny, reason: "Feed configuration is not listed."}
+
+  hazard_alert_coverage:
+    model: BetterTogether::HazardAlerts::Coverage
+    policy: BetterTogether::HazardAlerts::CoveragePolicy
+    classification: system
+    title: Alert coverage
+    states: [configured]
+    permissions: [manage_platform_settings]
+    controllers: []
+    rules:
+      - {id: host_operate, question: "Does the actor hold manage_platform_settings on the host platform?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards run the platform's feeds."}
+          - {outcome: deny, rule: default_deny, reason: "Feed configuration is not public."}
+      show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards see feed health."}
+          - {outcome: deny, rule: default_deny, reason: "Feed configuration is not public."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Loaded from the host's file by an operator, not through the app."}
+      update:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Coverage changes only through the operator's loader, not through the app."}
+      destroy:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Feeds are switched off, not deleted."}
+      scope:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: host_operate, reason: "Host stewards list the feeds."}
+          - {outcome: deny, rule: default_deny, reason: "Feed configuration is not listed."}

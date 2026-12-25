@@ -26,6 +26,9 @@ erDiagram
   EXT_PERSON o|--o{ SPACES : "creator / creator_id"
   EXT_COMMUNITY ||--o{ STATES : "community / community_id"
   COUNTRIES ||--o{ STATES : "country / country_id"
+  HAZARD_ALERTS_SOURCES ||--o{ HAZARD_ALERTS_ALERTS : "source / source_id"
+  HAZARD_ALERTS_SOURCES ||--o{ HAZARD_ALERTS_COVERAGES : "source / source_id"
+  SETTLEMENTS ||--o{ HAZARD_ALERTS_COVERAGES : "settlement / settlement_id"
   EXT_PLATFORM o|--o{ PLACES : "platform / platform_id"
   EXT_PERSON o|--o{ PLACES : "creator / creator_id"
   EXT_COMMUNITY o|--o{ PLACES : "community / community_id"
@@ -169,6 +172,35 @@ erDiagram
     iso_code string
     privacy string
     protected boolean
+  }
+
+  HAZARD_ALERTS_ALERTS {
+    source_id uuid
+    area_checksum string
+    category string
+    certainty string
+    default_language string
+    event_code string
+    external_key string
+    level_key string
+    official_url string
+    severity string
+  }
+
+  HAZARD_ALERTS_COVERAGES {
+    settlement_id uuid
+    source_id uuid
+    area_codes jsonb
+  }
+
+  HAZARD_ALERTS_SOURCES {
+    identifier string
+    provider_key string
+    last_error text
+    enabled boolean
+    last_error_at datetime
+    last_success_at datetime
+    config jsonb
   }
 
   PLACES {

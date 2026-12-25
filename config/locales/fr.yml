@@ -2247,6 +2247,9 @@ fr:
         images: Images
     governance:
       robot_author: Auteur robot
+    hazard_alerts:
+      levels:
+        unknown: Alerte
     host_nav:
       label: Navigation de l’hôte
       toggle: Navigation de l’hôte
