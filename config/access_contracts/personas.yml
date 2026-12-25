@@ -79,6 +79,12 @@ states:
   someone_elses:
     label: Someone else's
     description: The record belongs to another person.
+  host_platform:
+    label: Host platform
+    description: The record belongs to the host platform, where the probe's standing roles hold their grants.
+  other_platform:
+    label: Another platform
+    description: The record belongs to a hosted tenant platform on which the actor holds no grant.
   new:
     label: New record
     description: Used for create actions, where no persisted record exists yet.

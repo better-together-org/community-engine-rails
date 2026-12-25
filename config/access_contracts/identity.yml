@@ -1,0 +1,46 @@
+# Access contract: identity subsystem (the platform as an OpenID Connect provider).
+# Rows are matched top to bottom; the first row covering a persona and state wins.
+# The probe's standing roles hold their grants on the HOST platform, so the "other_platform" state shows that a host
+# grant does not reach another platform's signing keys.
+# The discovery and key-set endpoints are public by design and hold public keys only; they answer 404 unless the
+# platform serving the request has turned the provider on.
+subsystem: identity
+title: Identity provider
+summary: Who may see the status of a platform's sign-in signing keys and rotate them. Private keys are never readable.
+
+policy_pattern: ^oidc_signing_key$
+deferred_policies: {}
+
+controllers:
+  - better_together/oidc_signing_keys
+controller_allowlist: {}
+
+decisions: {}
+
+opt_in_permissions: {}
+
+resources:
+  oidc_signing_key:
+    model: BetterTogether::OidcSigningKey
+    policy: BetterTogether::OidcSigningKeyPolicy
+    classification: system
+    title: Signing key
+    states: [host_platform, other_platform]
+    permissions: [manage_platform_settings, manage_platform]
+    controllers: [better_together/oidc_signing_keys]
+    rules:
+      - {id: own_platform, question: "Does the actor hold manage_platform or manage_platform_settings on the key's own platform?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [host_platform], personas: [platform_manager, platform_steward], outcome: allow, rule: own_platform,
+             reason: "A platform's own managers see which keys exist and their status."}
+          - {outcome: deny, rule: default_deny, reason: "Signing keys belong to one platform; only its managers see them."}
+      rotate:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [host_platform], personas: [platform_manager, platform_steward], outcome: allow, rule: own_platform,
+             reason: "A platform's own managers rotate its key."}
+          - {outcome: deny, rule: default_deny, reason: "Only the platform's managers rotate its key."}
