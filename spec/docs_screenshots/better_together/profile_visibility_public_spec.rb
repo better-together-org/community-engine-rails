@@ -25,7 +25,10 @@ RSpec.describe 'Documentation screenshots for public profiles', # rubocop:disabl
     Current.platform = host_platform
   end
 
-  after { Current.platform = nil }
+  after do
+    host_platform.reload.update!(privacy: 'public', feature_gate_rollouts: {})
+    Current.platform = nil
+  end
 
   def capture(name, annotated, callout, &)
     BetterTogether::CapybaraScreenshotEngine.capture(

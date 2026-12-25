@@ -48,6 +48,14 @@ RSpec.describe BetterTogether::PersonIdentity do
     expect(identity(context: :credit).name).to eq(identity.pseudonym)
   end
 
+  it 'lets a credit opt-out override the choice to be named, but not a public profile (AC-V16)' do
+    person.update_columns(identity_disclosure: 'named', anonymous_credits: true) # rubocop:disable Rails/SkipsModelValidations
+    expect(identity(context: :credit).name).to eq(identity.pseudonym)
+
+    person.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
+    expect(identity(context: :credit).name).to eq('Robin Example')
+  end
+
   it 'names a person who chose to be named (AC-V14)' do
     person.update_columns(identity_disclosure: 'named') # rubocop:disable Rails/SkipsModelValidations
 

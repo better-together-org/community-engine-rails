@@ -2,7 +2,7 @@
 # See communities.yml for how rows are matched.
 subsystem: people
 title: People
-summary: Person profiles, the blocks people place on each other, and the contact details attached to them.
+summary: Person profiles, the blocks people place on each other, and the contact details attached to them. Who is shown a name or a pseudonym is decided by PersonIdentity and covered by its own specs, not by these policy rows.
 
 policy_pattern: person|contact_detail|email_address|phone_number|address|social_media
 deferred_policies:

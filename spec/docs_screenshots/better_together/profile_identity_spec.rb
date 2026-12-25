@@ -37,7 +37,10 @@ RSpec.describe 'Documentation screenshots for profile identity', # rubocop:disab
     create(:comment, commentable: post_record, creator: member.person, content: 'Seedlings are ready this week.')
   end
 
-  after { Current.platform = nil }
+  after do
+    host_platform.reload.update!(privacy: 'public', feature_gate_rollouts: {})
+    Current.platform = nil
+  end
 
   def capture(name, annotated, callout, &)
     BetterTogether::CapybaraScreenshotEngine.capture(

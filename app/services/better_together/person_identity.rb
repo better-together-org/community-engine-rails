@@ -6,10 +6,20 @@ module BetterTogether
   class PersonIdentity
     # :content for anything posted or listed, :credit for authorship, :conversation for shared threads.
     CONTEXTS = %i[content credit conversation].freeze
+    CACHE_STAMP_KEY = 'better_together/person_identity/stamp'
 
     # Nothing is hidden until a platform starts offering public profiles.
-    def self.protection_on?
-      BetterTogether::FeatureGate.rollout_for(BetterTogether::ProfileVisibility::PUBLIC_FEATURE_KEY) != 'off'
+    def self.protection_on?(platform = ::Current.platform)
+      BetterTogether::FeatureGate.rollout_for(BetterTogether::ProfileVisibility::PUBLIC_FEATURE_KEY, platform:) != 'off'
+    end
+
+    # Changes whenever anyone's name or visibility does, so cached fragments never outlive a choice.
+    def self.cache_stamp
+      Rails.cache.fetch(CACHE_STAMP_KEY) { SecureRandom.hex(8) }
+    end
+
+    def self.expire_cache_stamp
+      Rails.cache.delete(CACHE_STAMP_KEY)
     end
 
     def initialize(person, viewer: nil, member: false, context: :content)
@@ -24,7 +34,7 @@ module BetterTogether
     def name_visible?
       return true unless protected?
 
-      own || member || context == :conversation || open_name? || credited?
+      own || member || context == :conversation || named_to_outsiders?
     end
 
     def photo_visible?
@@ -73,16 +83,19 @@ module BetterTogether
       @protected = self.class.protection_on? && !person.governed_elsewhere? && person.claimed?
     end
 
+    # A credit opt-out beats the choice to be named; a public profile is named whatever else.
+    def named_to_outsiders?
+      return person.privacy_public? if context == :credit && person.anonymous_credits?
+
+      open_name? || context == :credit
+    end
+
     def open_name?
       person.privacy_public? || person.identity_disclosure_named?
     end
 
-    def credited?
-      context == :credit && !person.anonymous_credits?
-    end
-
     def credit_photo?
-      context == :credit && credited? && person.identity_disclosure_named?
+      context == :credit && !person.anonymous_credits? && person.identity_disclosure_named?
     end
 
     def digest

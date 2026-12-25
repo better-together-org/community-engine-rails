@@ -17,6 +17,9 @@ RSpec.describe 'Choosing how your name appears', :accessibility, :js, :no_auth d
   let(:post_record) { create(:better_together_post, privacy: 'public', published_at: 1.day.ago, creator: author) }
   let(:wcag) { %i[wcag2a wcag2aa wcag21a wcag21aa] }
 
+  # Platforms outlive browser examples, so the gates and privacy set above must not carry over.
+  after { platform.reload.update!(privacy: 'public', feature_gate_rollouts: {}) }
+
   before do
     author.update!(name: 'Robin Example')
     author.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations

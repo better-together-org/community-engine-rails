@@ -14,6 +14,22 @@ module BetterTogether
       person_identity(actor, context:).name
     end
 
+    # Filter choices. Someone whose name is hidden is left out, and non-members are not given handles.
+    def author_filter_options(authors)
+      shown = authors.select { |author| person_identity(author, context: :credit).name_visible? }
+
+      shown.map { |author| [identity_member? ? author.select_option_title : author.name, author.id] }
+    end
+
+    # Live comments go to members on their own stream, rendered as members see them.
+    def comment_streamables(commentable)
+      BetterTogether::PersonIdentity.protection_on? && identity_member? ? [commentable, :members] : [commentable]
+    end
+
+    def assume_member_viewer
+      @identity_member = true
+    end
+
     # Which answer cached fragments hold. Anyone who sees themselves differently from others gets their own copy.
     def identity_audience
       return identity_viewer ? "outsider:#{identity_viewer.id}" : 'outsiders' unless identity_member?

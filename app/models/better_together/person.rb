@@ -238,6 +238,7 @@ module BetterTogether
 
     enum :identity_disclosure, { anonymous: 'anonymous', named: 'named' }, prefix: true, validate: true
     validate :naming_opened_by_owner, if: :opening_name?
+    after_commit :expire_identity_fragments, on: %i[update destroy]
     store_attributes :preferences do
       locale String, default: I18n.default_locale.to_s
       time_zone String, default: ENV.fetch('APP_TIME_ZONE', 'America/St_Johns')
@@ -417,6 +418,10 @@ module BetterTogether
     end
 
     # A remote or mirrored profile: its origin decides how it is shown.
+    def expire_identity_fragments
+      BetterTogether::PersonIdentity.expire_cache_stamp
+    end
+
     def governed_elsewhere?
       externally_governed_privacy?
     end

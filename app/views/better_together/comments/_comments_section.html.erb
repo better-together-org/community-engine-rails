@@ -5,7 +5,7 @@
       <%= t('better_together.comments.section_heading', default: 'Comments') %>
     </h4>
 
-    <%= turbo_stream_from commentable %>
+    <%= turbo_stream_from(*comment_streamables(commentable)) %>
 
     <div id="<%= commentable.comments_stream_target %>" data-controller="better_together--comments">
       <%= render partial: 'better_together/comments/comment',

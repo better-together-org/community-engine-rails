@@ -110,6 +110,29 @@ RSpec.describe 'How people are named to each audience', :no_auth do
     expect(view.identity_audience).to eq("outsider:#{outsider.id}")
   end
 
+  it 'leaves a hidden author out of the posts filter for visitors (AC-V16, AC-V17)' do
+    create(:better_together_post, privacy: 'public', published_at: 1.day.ago, author:)
+    author.update_columns(anonymous_credits: true) # rubocop:disable Rails/SkipsModelValidations
+
+    get better_together.posts_path(locale:)
+
+    expect(response).to have_http_status(:ok)
+    expect(Nokogiri::HTML(response.body).css('#posts-author-ids option').map(&:text).join).not_to include('Robin Example')
+  end
+
+  it 'broadcasts a live comment once for members and once for everyone else (AC-V17)' do
+    Current.platform = platform
+    sent = {}
+    allow(Turbo::StreamsChannel).to receive(:broadcast_append_to) do |*streamables, **options|
+      sent[streamables.include?(:members)] = options[:html]
+    end
+
+    create(:comment, commentable: post_record, creator: author, content: 'A live remark')
+
+    expect(sent[true]).to include('Robin Example')
+    expect(sent[false]).not_to include('Robin Example', author.id)
+  end
+
   it 'refuses identity changes while public profiles are off (AC-V8)' do
     user = create(:better_together_user, :confirmed, password: 'SecureTest123!@#')
     platform.update!(feature_gate_rollouts: {})
