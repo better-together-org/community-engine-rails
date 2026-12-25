@@ -12,7 +12,7 @@
           <% if actor.is_a?(BetterTogether::Robot) %>
             <%= render 'better_together/robots/mention', robot: actor %>
           <% else %>
-            <%= render 'better_together/people/mention', person: actor %>
+            <%= render 'better_together/people/mention', person: actor, identity_context: :credit %>
           <% end %>
         <% end %>
       </dd>

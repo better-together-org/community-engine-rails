@@ -119,6 +119,7 @@ This assessment is generated from the current live class set and the concern cap
 | `PrimaryFlag` | Primaryflag | `PlatformDomain` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Privacy` | Adds privacy enum helpers and shared visibility semantics. | `Person` | Shared helpers can over-broaden access when “community” or admin semantics drift. |
 | `PrivacyCeilingValidatable` | Privacyceilingvalidatable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `ProfileVisibilitySettings` | Profilevisibilitysettings | `SettingsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Protected` | Adds protected-record safeguards for records that should resist accidental mutation/deletion. | `ResourcePermission`, `Role` | Protected status can be mistaken for an authorization model when it is only a lifecycle safeguard. |
 | `PublicationIssueFile` | Publicationissuefile | `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PublicationIssuePageFiles` | Publicationissuepagefiles | `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |

@@ -1,15 +1,16 @@
 
 <%# locals: (host:, size: 32, show_name: true)%>
+<% host_name = identity_name(host) %>
 
-<span class="position-relative event-host d-inline-flex align-items-center gap-1 <%= dom_class(host, :host) %>" id="<%= dom_id(host, :host) %>" role="img" aria-label="<%= t('better_together.events.hosted_by') %>: <%= host.name %>">
-  <%= community_mark_tag(host, size: size, class: 'event-host-avatar', alt: host.name) %>
+<span class="position-relative event-host d-inline-flex align-items-center gap-1 <%= dom_class(host, :host) %>" id="<%= dom_id(host, :host) %>" role="img" aria-label="<%= t('better_together.events.hosted_by') %>: <%= host_name %>">
+  <%= community_mark_tag(host, size: size, class: 'event-host-avatar', alt: host_name) %>
   <% if show_name %>
-    <a class="text-decoration-none text-muted small stretched-link" href="<%= policy(host).show? ? polymorphic_path(host) : nil %>" title="<%= t('better_together.events.hosted_by') %>: <%= host.name %>">
-      <%= host.name %>
+    <a class="text-decoration-none text-muted small stretched-link" href="<%= policy(host).show? ? polymorphic_path(host) : nil %>" title="<%= t('better_together.events.hosted_by') %>: <%= host_name %>">
+      <%= host_name %>
     </a>
   <% else %>
     <a class="stretched-link visually-hidden" href="<%= policy(host).show? ? polymorphic_path(host) : nil %>">
-      <%= host.name %>
+      <%= host_name %>
     </a>
   <% end %>
 </span>

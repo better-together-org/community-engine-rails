@@ -235,6 +235,9 @@ module BetterTogether
            joinable_type: 'platform'
 
     slugged :identifier, use: %i[slugged mobility], dependent: :delete_all
+
+    enum :identity_disclosure, { anonymous: 'anonymous', named: 'named' }, prefix: true, validate: true
+    validate :naming_opened_by_owner, if: :opening_name?
     store_attributes :preferences do
       locale String, default: I18n.default_locale.to_s
       time_zone String, default: ENV.fetch('APP_TIME_ZONE', 'America/St_Johns')
@@ -413,6 +416,11 @@ module BetterTogether
       name
     end
 
+    # A remote or mirrored profile: its origin decides how it is shown.
+    def governed_elsewhere?
+      externally_governed_privacy?
+    end
+
     def primary_community_extra_attrs
       { protected: true }
     end
@@ -442,6 +450,17 @@ module BetterTogether
 
       errors.add(:privacy, :only_self) unless ::Current.agent == self
       errors.add(:privacy, :agreement_required) unless BetterTogether::ProfileVisibility.agreement_accepted?(self)
+    end
+
+    # Naming yourself to the public, or taking back a credit opt-out, is yours alone to do.
+    def naming_opened_by_owner
+      errors.add(:identity_disclosure, :only_self) unless ::Current.agent == self
+    end
+
+    def opening_name?
+      return false if new_record? || !claimed?
+
+      will_save_change_to_identity_disclosure?(to: 'named') || will_save_change_to_anonymous_credits?(to: false)
     end
 
     def opening_profile?

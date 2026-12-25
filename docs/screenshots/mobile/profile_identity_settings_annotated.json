@@ -1,0 +1,48 @@
+{
+  "name": "profile_identity_settings_annotated",
+  "device": "mobile",
+  "url": "/en/settings",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-identity-pseudonym",
+      "title": "Your pseudonym",
+      "bullets": [
+        "What people who are not signed in see until you choose to be named."
+      ],
+      "target": {
+        "x": 28.0,
+        "y": 616.03125,
+        "width": 429.0,
+        "height": 24.0,
+        "right": 457.0,
+        "bottom": 640.03125,
+        "center_x": 242.5,
+        "center_y": 628.03125
+      },
+      "avoid": {
+        "x": 28.0,
+        "y": 616.03125,
+        "width": 429.0,
+        "height": 24.0,
+        "right": 457.0,
+        "bottom": 640.03125,
+        "center_x": 242.5,
+        "center_y": 628.03125
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 660.03,
+        "width": 270.0,
+        "height": 184,
+        "score": 616.96875
+      }
+    }
+  ]
+}

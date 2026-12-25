@@ -3,6 +3,8 @@
 module BetterTogether
   # Helps with rendering images for various entities
   module ImageHelper # rubocop:todo Metrics/ModuleLength
+    include BetterTogether::PersonIdentityHelper
+
     include BetterTogether::MediaCacheContextHelper
 
     # rubocop:todo Metrics/PerceivedComplexity
@@ -125,11 +127,28 @@ module BetterTogether
         title: image_title
       }
 
+      identity = hidden_photo_identity(entity, options[:context])
+      return pseudonym_avatar_tag(identity, image_tag_attributes) if identity
+
       image_url = profile_image_url(entity, size: image_size, format: image_format)
       image_tag(image_url, **image_tag_attributes)
     rescue ActiveStorage::FileNotFoundError
       image_url = profile_image_url(entity, size: image_size, format: image_format)
       image_tag(image_url, **image_tag_attributes)
+    end
+
+    def hidden_photo_identity(entity, context)
+      return unless entity.is_a?(BetterTogether::Person)
+
+      identity = person_identity(entity, context: context || :content)
+      identity unless identity.photo_visible?
+    end
+
+    # A decorative mark stays decorative; otherwise it is labelled like the byline beside it.
+    def pseudonym_avatar_tag(identity, attributes)
+      label = attributes[:alt] == '' ? '' : identity.name
+
+      image_tag(identity.avatar_data_uri, **attributes, alt: label, title: identity.name)
     end
 
     def profile_image_url(entity, size: 300, format: 'jpg')

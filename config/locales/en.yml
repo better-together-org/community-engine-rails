@@ -602,6 +602,8 @@ en:
               inclusion: must be either authenticated or permission
         better_together/person:
           attributes:
+            identity_disclosure:
+              only_self: can only be chosen by the person it belongs to
             privacy:
               agreement_required: needs your agreement to the Profile Publishing Agreement
               only_self: can only be opened by the person it belongs to
@@ -3435,6 +3437,9 @@ en:
       errors:
         last_organizer: You are the only organizer of this community. Make someone
           else an organizer before you leave.
+    person_identity:
+      pseudonym: "%{word} %{code}"
+      words: Alder,Aspen,Birch,Brook,Cedar,Cliff,Cove,Dune,Fern,Fjord,Glade,Grove,Harbour,Heath,Juniper,Lake,Larch,Maple,Meadow,Moss,Reef,River,Spruce,Willow
     person_linked_seeds:
       index:
         description: Private content shared with you through federation access grants.
@@ -4918,6 +4923,36 @@ en:
           description: How much of your storage and other quota-governed limits you
             are currently using.
           title: Usage
+      profile_identity:
+        agreement_summary: Showing your name makes it readable by anyone on the web.
+          You can go back at any time. Copies others have already saved or shared
+          cannot be recalled.
+        choices:
+          anonymous:
+            description: Your name, handle and picture are not shown.
+            name: Show my pseudonym
+          named:
+            description: Your name appears on the things you post. Your profile stays
+              at the visibility you chose.
+            name: Show my name
+        credits:
+          help: Authorship and contributor credits normally name you. With this on,
+            people who are not signed in see your pseudonym there too.
+          label: Do not name me in credits
+        errors:
+          agreement_required: Accept the agreement to show your name.
+          invalid: Your name settings could not be saved.
+          unknown_choice: Choose how your name appears.
+        intro: Signed-in members of this platform see your name. People who are not
+          signed in see a pseudonym on the things you post, unless your profile is
+          public or you choose to be named.
+        legend: For people who are not signed in
+        pseudonym: 'Your pseudonym: %{name}'
+        public_note: Your profile is public, so your name is shown to everyone whatever
+          you choose here.
+        save: Save name settings
+        saved: Your name settings are saved.
+        title: How your name appears
       profile_visibility:
         agreement:
           accept: I accept the Profile Publishing Agreement

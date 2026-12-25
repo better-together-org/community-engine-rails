@@ -56,7 +56,8 @@ module BetterTogether
     # A credited name, linked only when the viewer may open the profile.
     def publication_actor_link(actor)
       path = mention_profile_path(actor) unless actor.is_a?(BetterTogether::Robot)
-      path ? link_to(actor.name, path) : actor.name
+      name = identity_name(actor, context: :credit)
+      path && name == actor.name ? link_to(name, path) : name
     end
 
     # One person's role, in the singular.

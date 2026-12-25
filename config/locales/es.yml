@@ -592,6 +592,8 @@ es:
               inclusion: debe ser autenticado o permiso
         better_together/person:
           attributes:
+            identity_disclosure:
+              only_self: solo puede elegirlo la persona a quien pertenece
             privacy:
               agreement_required: requiere que aceptes el Acuerdo de publicación de
                 perfil
@@ -3476,6 +3478,9 @@ es:
       errors:
         last_organizer: Eres la única persona organizadora de esta comunidad. Designa
           a otra persona como organizadora antes de salir.
+    person_identity:
+      pseudonym: "%{word} %{code}"
+      words: Aliso,Álamo,Abedul,Arroyo,Cedro,Acantilado,Cala,Duna,Helecho,Fiordo,Claro,Arboleda,Puerto,Brezal,Enebro,Lago,Alerce,Arce,Prado,Musgo,Arrecife,Río,Abeto,Sauce
     person_linked_seeds:
       index:
         description: Contenido privado compartido contigo a través de permisos de
@@ -5011,6 +5016,36 @@ es:
           description: Cuánto de su almacenamiento y otros límites de cuota está utilizando
             actualmente.
           title: Uso
+      profile_identity:
+        agreement_summary: Mostrar tu nombre permite que cualquiera en la web lo lea.
+          Puedes volver atrás cuando quieras. Las copias que otros ya guardaron o
+          compartieron no se pueden retirar.
+        choices:
+          anonymous:
+            description: No se muestran tu nombre, usuario ni foto.
+            name: Mostrar mi seudónimo
+          named:
+            description: Tu nombre aparece en lo que publicas. Tu perfil mantiene
+              la visibilidad que elegiste.
+            name: Mostrar mi nombre
+        credits:
+          help: Los créditos de autoría y colaboración normalmente te nombran. Con
+            esto activado, quienes no han iniciado sesión también ven allí tu seudónimo.
+          label: No nombrarme en los créditos
+        errors:
+          agreement_required: Acepta el acuerdo para mostrar tu nombre.
+          invalid: No se pudieron guardar los ajustes de tu nombre.
+          unknown_choice: Elige cómo aparece tu nombre.
+        intro: Los miembros de esta plataforma que han iniciado sesión ven tu nombre.
+          Quienes no han iniciado sesión ven un seudónimo en lo que publicas, salvo
+          que tu perfil sea público o elijas aparecer con tu nombre.
+        legend: Para quienes no han iniciado sesión
+        pseudonym: 'Tu seudónimo: %{name}'
+        public_note: Tu perfil es público, así que tu nombre se muestra a todos elijas
+          lo que elijas aquí.
+        save: Guardar ajustes del nombre
+        saved: Se guardaron los ajustes de tu nombre.
+        title: Cómo aparece tu nombre
       profile_visibility:
         agreement:
           accept: Acepto el Acuerdo de publicación de perfil

@@ -594,6 +594,8 @@ fr:
               inclusion: doit être authentifié ou permission
         better_together/person:
           attributes:
+            identity_disclosure:
+              only_self: ne peut être choisi que par la personne concernée
             privacy:
               agreement_required: nécessite votre acceptation de l'accord de publication
                 du profil
@@ -3499,6 +3501,9 @@ fr:
       errors:
         last_organizer: Vous êtes la seule personne organisatrice de cette communauté.
           Désignez une autre personne organisatrice avant de partir.
+    person_identity:
+      pseudonym: "%{word} %{code}"
+      words: Aulne,Tremble,Bouleau,Ruisseau,Cèdre,Falaise,Anse,Dune,Fougère,Fjord,Clairière,Bosquet,Havre,Lande,Genévrier,Lac,Mélèze,Érable,Pré,Mousse,Récif,Rivière,Épinette,Saule
     person_linked_seeds:
       index:
         description: Contenu privé partagé avec vous via des autorisations d'accès
@@ -5052,6 +5057,36 @@ fr:
           description: La quantité de votre stockage et des autres limites de quota
             que vous utilisez actuellement.
           title: Utilisation
+      profile_identity:
+        agreement_summary: Afficher votre nom le rend lisible par tout le monde sur
+          le web. Vous pouvez revenir en arrière à tout moment. Les copies déjà enregistrées
+          ou partagées ne peuvent pas être rappelées.
+        choices:
+          anonymous:
+            description: Votre nom, votre identifiant et votre photo ne sont pas affichés.
+            name: Afficher mon pseudonyme
+          named:
+            description: Votre nom apparaît sur ce que vous publiez. Votre profil
+              garde la visibilité choisie.
+            name: Afficher mon nom
+        credits:
+          help: Les crédits d’auteur et de contribution vous nomment normalement.
+            Avec cette option, les personnes non connectées y voient aussi votre pseudonyme.
+          label: Ne pas me nommer dans les crédits
+        errors:
+          agreement_required: Acceptez l’accord pour afficher votre nom.
+          invalid: Impossible d’enregistrer vos réglages de nom.
+          unknown_choice: Choisissez comment votre nom apparaît.
+        intro: Les membres connectés de cette plateforme voient votre nom. Les personnes
+          non connectées voient un pseudonyme sur ce que vous publiez, sauf si votre
+          profil est public ou si vous choisissez d’être nommé.
+        legend: Pour les personnes non connectées
+        pseudonym: 'Votre pseudonyme : %{name}'
+        public_note: 'Votre profil est public : votre nom est visible de tous, quel
+          que soit votre choix ici.'
+        save: Enregistrer les réglages du nom
+        saved: Vos réglages de nom sont enregistrés.
+        title: Comment votre nom apparaît
       profile_visibility:
         agreement:
           accept: J’accepte l’accord de publication du profil

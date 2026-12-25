@@ -1,0 +1,48 @@
+{
+  "name": "profile_identity_member_comment_annotated",
+  "device": "desktop",
+  "url": "/en/posts/sample-post-2",
+  "title": "Community garden update | Posts | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_spec.rb",
+  "callouts": [
+    {
+      "selector": ".comment .mention",
+      "title": "Members see names",
+      "bullets": [
+        "Signed-in members of the platform see who posted."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 1095.984375,
+        "width": 159.4375,
+        "height": 48.0,
+        "right": 223.9375,
+        "bottom": 1143.984375,
+        "center_x": 144.21875,
+        "center_y": 1119.984375
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 1095.984375,
+        "width": 159.4375,
+        "height": 48.0,
+        "right": 223.9375,
+        "bottom": 1143.984375,
+        "center_x": 144.21875,
+        "center_y": 1119.984375
+      },
+      "placement": {
+        "side": "right",
+        "x": 243.94,
+        "y": 1053.98,
+        "width": 380,
+        "height": 132,
+        "score": 1216.0625
+      }
+    }
+  ]
+}
