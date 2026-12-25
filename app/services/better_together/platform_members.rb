@@ -11,10 +11,10 @@ module BetterTogether
       person.present? && people.exists?(id: person.id)
     end
 
-    # A current membership in one of the platform's communities, an extra platform role, or, where
-    # joining needs no approval, the baseline platform membership every account holds.
+    # An extra platform role, or a current membership in one of the platform's communities or the
+    # baseline platform membership. Where joining needs approval, only the primary community admits.
     def people
-      relation = person_ids(community_memberships).or(person_ids(extra_role_memberships))
+      relation = person_ids(admitting_memberships).or(person_ids(extra_role_memberships))
       relation = relation.or(person_ids(baseline_memberships)) unless approval_gated?
 
       relation.where.not(id: barred.select(:id))
@@ -57,7 +57,12 @@ module BetterTogether
       return BetterTogether::Person.none unless approval_gated?
 
       person_ids(primary_community_memberships.where(status: 'pending'))
-        .where.not(id: community_memberships.select(:member_id))
+        .where.not(id: primary_community_memberships.current.select(:member_id))
+        .where.not(id: extra_role_memberships.select(:member_id))
+    end
+
+    def admitting_memberships
+      approval_gated? ? primary_community_memberships.current : community_memberships
     end
 
     def community_memberships

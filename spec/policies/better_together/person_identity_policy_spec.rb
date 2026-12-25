@@ -175,6 +175,28 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
       expect(described_class.new(viewer, person).show?).to be(false)
     end
 
+    it 'does not let a waiting applicant in through another community they joined' do
+      require_approval
+      join_platform('active')
+      join_community('pending')
+      create(:better_together_person_community_membership, member: viewer.person.reload, status: 'active',
+                                                           joinable: create(:better_together_community, platform: host))
+
+      expect(described_class.new(viewer, person).show?).to be(false)
+    end
+
+    it 'admits a waiting applicant who has been granted a platform role' do
+      require_approval
+      join_platform('active')
+      join_community('pending')
+      create(:better_together_person_platform_membership, member: viewer.person.reload, joinable: host, status: 'active')
+
+      create(:better_together_person_community_membership, member: person.reload, joinable: host.community,
+                                                           status: 'active')
+
+      expect(described_class.new(viewer, person).show?).to be(true)
+    end
+
     it 'keeps a member whose community role has expired on an open platform' do
       join_platform('active')
       join_community('active')
