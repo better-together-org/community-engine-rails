@@ -1362,6 +1362,14 @@ es:
           start_page: Abrir en la página (opcional)
         people_block:
           empty: No hay personas para mostrar.
+          people_filter:
+            all: Todas
+            contributors: Solo colaboradores
+            label: Personas a mostrar
+          people_order:
+            label: Orden
+            name: Por nombre
+            newest: Más recientes primero
         posts_block:
           empty: No hay publicaciones para mostrar.
         resource_block:
@@ -1495,6 +1503,7 @@ es:
         edit_conversation: Editar Conversación
         leave_conversation: Dejar la Conversación
         options_tooltip: Opciones de Conversación
+        report_participant: Denunciar a %{name}
       empty:
         no_messages: Aún no hay mensajes. ¿Por qué no iniciar la conversación?
       errors:
@@ -2196,6 +2205,8 @@ es:
           heading: Section feedback
           label: Section feedback
     geography:
+      boundary_credit:
+        openstreetmap: 'Límite: OpenStreetMap'
       locatable_location:
         errors:
           no_location_source: Debes especificar un nombre o una ubicación
@@ -2429,6 +2440,14 @@ es:
         matches_offer: 'Coincide con la oferta:'
         matches_request: 'Coincide con la solicitud:'
         none: No se encontraron coincidencias por ahora.
+        notification:
+          not_visible: Tienes una coincidencia, pero no puedes ver la otra publicación.
+          title: Nueva coincidencia
+          your_offer_html: Tu oferta %{offer} coincide con la solicitud %{request}.
+          your_request_html: Tu solicitud %{request} coincide con la oferta %{offer}.
+        privacy_hint: Una publicación privada también se empareja. Se te avisa de
+          las coincidencias con publicaciones que puedes abrir. No se avisa a quienes
+          no pueden abrir la tuya.
         title: Coincidencias potenciales
       nav:
         agreements: Acuerdos

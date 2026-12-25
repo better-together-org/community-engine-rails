@@ -302,6 +302,34 @@ export default class extends Controller {
 }
 ```
 
+## Settlement status and identifiers
+
+A settlement keeps one record across incorporation, amalgamation and renaming. Its standing over time is a set of
+`Geography::SettlementStatus` rows (`settlement.status_on(date)`, `settlement.current_status`), and its codes in
+outside datasets are `Geography::SettlementIdentifier` rows (`Settlement.with_identifier('wikidata', 'Q1')`), one per
+scheme. Neither has a controller or API yet; hosts load them from their own sources.
+
+The vocabularies are generic by default. A host adds its own in an initializer:
+
+```ruby
+BetterTogether.settlement_municipal_statuses += %w[local_service_district]
+BetterTogether.settlement_incorporated_statuses += %w[regional_government]
+BetterTogether.settlement_identifier_schemes += %w[statcan_csd]
+```
+
+A host that already has these two tables keeps them: the migration skips a table that exists.
+
+## Dated names and boundaries
+
+Regions and settlements share one history model, `Geography::PlaceVersion` (polymorphic `place`): the name, boundary,
+area, date range and source of each period. `place.version_on(date)` and `place.current_version` resolve it, and
+`version.assign_boundary_from_geojson!(geometry)` stores a repaired multi polygon. The place's `Space#boundary` is not
+updated from a version; a host that loads versions copies the one in force there if maps and placement should use it.
+There is no controller or API yet; hosts load versions from their own sources.
+
+A host that already keeps versions in its own table renames it to `better_together_geography_place_versions` (with
+`place_type` and `place_id`) in a migration that runs before the engine's, which then leaves it alone.
+
 ## Address geography links
 
 An address can be linked to the geography records it was entered against through three optional foreign keys on `better_together_addresses`: `country_id`, `state_id` and `settlement_id` (`on_delete: :nullify`). The string columns `country_name`, `state_province_name` and `city_name` stay as the free-text fallback for places that are not geography records yet.
@@ -599,7 +627,8 @@ FORCE=1 THRESHOLD=0.0001 IDENTIFIER=corner-brook bin/rails better_together:geogr
 1. The OpenStreetMap object already recorded in `space.metadata['boundary_source']` (`osm_type`, `osm_id`) is fetched
    by id (`/lookup`, `NominatimOsmLookup`), so a re-import returns the same feature.
 2. Otherwise a name search with the parents appended ("Corner Brook, Newfoundland and Labrador, Canada"), taking the
-   first result with polygon geometry and preferring an administrative boundary over other polygons.
+   first result with polygon geometry and preferring an administrative boundary over other polygons. A settlement's
+   polygon must also hold the settlement's own point (within 100 m).
 
 Polygons are simplified by Nominatim (`polygon_threshold`, degrees; default 0.0005, about 50 m; set
 `NOMINATIM_POLYGON_THRESHOLD` or `THRESHOLD`) so a stored boundary is a few KB. When Nominatim has only a point (or
@@ -608,6 +637,14 @@ nothing) for a record, `metadata['boundary_source']['status']` is set to `no_pol
 
 Boundaries are what `HierarchyResolutionJob` uses (`ST_Covers`) to place geocoded addresses and buildings at
 settlement, region, state and country level.
+
+A map that draws an imported boundary must credit it (OpenStreetMap data is licensed ODbL). `BoundaryCredit` builds
+that line from the recorded source, and returns nil when the source is unknown:
+
+```erb
+<%= render 'better_together/shared/map', map: map, boundary: geojson,
+           boundary_attribution: BetterTogether::Geography::BoundaryCredit.for_space(settlement.space)&.to_h %>
+```
 
 ### Debugging Tools
 

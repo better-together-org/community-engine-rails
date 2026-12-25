@@ -26,6 +26,9 @@ module BetterTogether
         ].freeze
         attributes(*WRITE_ONLY)
 
+        # The settlement the community is located at, read and write (Locatable::SettlementLocation)
+        attribute :settlement_identifier
+
         def fetchable_fields
           super - WRITE_ONLY
         end

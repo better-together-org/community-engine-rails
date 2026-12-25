@@ -108,6 +108,19 @@ RSpec.describe BetterTogether::Geography::BoundaryImportJob do
         expect(settlement.space.metadata['boundary_source']).to include('status' => 'no_polygon', 'reason' => 'no_polygon')
       end
 
+      it 'keeps the source of a boundary it already has when a forced refresh finds nothing', :aggregate_failures do
+        settlement.space.update!(boundary: square_boundary(center_lng: -57.9, center_lat: 48.9),
+                                 metadata: { 'boundary_source' => { 'osm_type' => 'relation', 'osm_id' => 7 } })
+        allow(Geocoder).to receive(:search).and_return([])
+        allow(BetterTogether::Geography::NominatimOsmLookup).to receive(:new)
+          .and_return(instance_double(BetterTogether::Geography::NominatimOsmLookup, search: []))
+
+        job.perform(settlement, force_refresh: true)
+
+        expect(settlement.space.reload.boundary).to be_present
+        expect(settlement.space.metadata['boundary_source']).to eq('osm_type' => 'relation', 'osm_id' => 7)
+      end
+
       it 'returns a falsy, non-false value distinguishing it from a real failure' do
         allow(Geocoder).to receive(:search).and_return([point_result])
 
