@@ -8,11 +8,13 @@ RSpec.describe 'Billing locked add-ons', :as_user, :js, type: :feature do # rubo
   include_context 'with billing switched on'
   include_context 'with billing extras'
 
+  let(:lunch) { create_extra(amount_cents: 700, name: 'Conference lunch', needs: :any_plan, listed: true) }
+
   before do
     skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
 
     Current.platform = host_platform
-    create_extra(amount_cents: 700, name: 'Conference lunch', needs: :any_plan)
+    lunch
   end
 
   after { Current.platform = nil }
@@ -37,6 +39,28 @@ RSpec.describe 'Billing locked add-ons', :as_user, :js, type: :feature do # rubo
       visit "/#{I18n.default_locale}/billing"
       expect(page).to have_css('#billing-hub-locked-add-ons')
       page.execute_script("document.querySelector('#billing-hub-locked-add-ons').scrollIntoView({block: 'center'})")
+    end
+  end
+
+  it 'captures the extra product page, which says what is needed in place of Buy' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'billing_catalog_product_locked',
+      device: :both,
+      metadata: { locale: I18n.default_locale, role: 'user', feature_set: 'billing_purchase_requirements',
+                  flow: 'billing_catalog_product_locked', source_spec: self.class.metadata[:file_path] },
+      callouts: [{ id: 'reason', selector: '.billing-locked-reason', title: 'What is needed first',
+                   bullets: ['Shown instead of Buy to someone who cannot buy the extra yet.'] }],
+      narrative: {
+        title: 'An extra that needs something first',
+        audience: %w[end_user],
+        journey_step: 'As a member without the plan, I see why I cannot buy the extra.',
+        callouts: [{ id: 'reason', title: 'Reason', description: 'Plain text where the Buy button would be.' }],
+        accessibility_notes: 'The reason is plain text in reading order after the price.'
+      }
+    ) do
+      capybara_login_as_user
+      visit "/#{I18n.default_locale}/billing/catalog/products/#{lunch.product_id}"
+      expect(page).to have_css('.billing-locked-reason')
     end
   end
 end

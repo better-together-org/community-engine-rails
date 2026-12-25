@@ -63,4 +63,18 @@ RSpec.describe 'Billing catalog DOM contract', type: :request do # rubocop:disab
     expect_ids(dom_id(sub_plan, :catalog_prices), dom_id(annual, :catalog_option), dom_id(annual, :catalog_option_price),
                dom_id(annual, :catalog_option_buy))
   end
+
+  describe 'an extra the signed-in person cannot buy yet' do
+    include_context 'with billing extras'
+
+    it 'exposes the reason in place of the buy button' do
+      price = create_extra(needs: :any_plan, listed: true)
+      sign_in create(:better_together_user, :confirmed)
+
+      get "/#{locale}/billing/catalog/products/#{price.product_id}"
+
+      expect_ids(dom_id(price.product, :locked_reason))
+      expect(response.body).not_to include(%(id="#{dom_id(price.product, :buy)}"))
+    end
+  end
 end

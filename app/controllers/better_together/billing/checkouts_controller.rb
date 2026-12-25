@@ -126,7 +126,7 @@ module BetterTogether
       # or one price of a product. Either way it is `@plan`, the main line of the order.
       def set_plan
         @plan = find_item
-        return render_not_found unless purchasable_by_buyer?
+        return refuse_purchase unless purchasable_by_buyer?
 
         @quantity = @plan.recurring? ? 1 : params[:quantity].to_i.clamp(1, MAX_QUANTITY)
         set_rollover
@@ -144,6 +144,14 @@ module BetterTogether
 
         # A plan is bought through the price it is sold at today.
         platform_plans.active.find(params[:plan_id]).current_price or raise ActiveRecord::RecordNotFound
+      end
+
+      # An extra that only needs something first says what, on the billing page; anything else is not found.
+      def refuse_purchase
+        reason = @plan.purchasable? && policy(@plan).try(:locked_reason)
+        return render_not_found unless reason
+
+        redirect_to billing_hub_path(locale: I18n.locale), alert: reason
       end
 
       # A price must be on sale; an extra (a top-up that needs a plan) is bought alone only by someone who holds what it needs.

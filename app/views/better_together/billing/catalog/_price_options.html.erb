@@ -11,9 +11,13 @@
             <% if price.label.present? %><span class="text-body-secondary"> · <%= price.label %></span><% end %>
             <%= render 'better_together/billing/catalog/term_note', price: %>
           </span>
-          <%= link_to new_billing_checkout_path(price_id: price.id, locale: I18n.locale), id: dom_id(price, :catalog_option_buy),
-                                                                                         class: 'btn btn-outline-primary btn-sm' do %>
-            <%= t("better_together.billing.catalog.#{price.free? ? 'get_free' : (price.recurring? ? 'subscribe' : 'buy')}") %><span class="visually-hidden"> <%= product.name %>, <%= render 'better_together/billing/catalog/price', plan: price %></span>
+          <% if current_user && (reason = policy(price).locked_reason) %>
+            <span id="<%= dom_id(price, :catalog_option_locked) %>" class="billing-locked-reason small text-body-secondary"><%= reason %></span>
+          <% else %>
+            <%= link_to new_billing_checkout_path(price_id: price.id, locale: I18n.locale), id: dom_id(price, :catalog_option_buy),
+                                                                                           class: 'btn btn-outline-primary btn-sm' do %>
+              <%= t("better_together.billing.catalog.#{price.free? ? 'get_free' : (price.recurring? ? 'subscribe' : 'buy')}") %><span class="visually-hidden"> <%= product.name %>, <%= render 'better_together/billing/catalog/price', plan: price %></span>
+            <% end %>
           <% end %>
         </li>
       <% end %>

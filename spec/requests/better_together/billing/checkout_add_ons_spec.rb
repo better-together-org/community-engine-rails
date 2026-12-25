@@ -100,7 +100,8 @@ RSpec.describe 'Checkout add-ons' do # rubocop:disable RSpec/DescribeClass
   it 'does not let an extra be bought on its own by someone who holds no plan' do
     get better_together.new_billing_checkout_path(locale:, price_id: add_on.id)
 
-    expect(response).to have_http_status(:not_found)
+    expect(response).to redirect_to(better_together.billing_hub_path(locale:))
+    expect(flash[:alert]).to start_with('Needs ')
   end
 
   it 'places one order with a line for the plan and one for the add-on' do
