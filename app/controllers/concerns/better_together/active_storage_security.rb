@@ -190,15 +190,22 @@ module BetterTogether
     # Runs the record's Pundit policy #download? check, or #show? when the policy defines no
     # download?, so a viewer who may not see a record cannot fetch its media. A record with no
     # policy at all is left to the controller that owns that resource type.
-    def enforce_download_policy!(record)
+    def enforce_download_policy!(record, attachment_name = @blob.try(:attachments)&.first&.name)
       policy = Pundit.policy(current_user, record)
-      action = %i[download? show?].find { |name| policy.respond_to?(name) }
-      return unless action
-      return if policy.public_send(action)
+      allowed = download_allowed?(policy, attachment_name)
+      return if allowed.nil? || allowed
 
       head :forbidden
     rescue Pundit::NotAuthorizedError
       head :forbidden
+    end
+
+    # nil when the policy has nothing to say. Policies may answer per attachment.
+    def download_allowed?(policy, attachment_name)
+      return policy.download_attachment?(attachment_name) if policy.class.method_defined?(:download_attachment?)
+
+      action = %i[download? show?].find { |name| policy.respond_to?(name) }
+      action && policy.public_send(action)
     end
   end
 end

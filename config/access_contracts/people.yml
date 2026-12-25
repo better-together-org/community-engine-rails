@@ -51,6 +51,7 @@ resources:
       - {id: privacy_gate, question: "Is the profile effectively public?", on_yes: allow}
       - {id: unclaimed_editor, question: "Is the person unclaimed (no confirmed linked user) and the actor a platform manager or steward, or a community organizer holding manage_unclaimed_profiles?", on_yes: allow}
       - {id: shared_community, question: "Is the profile community-level and does the actor share an active community with the person?", on_yes: allow}
+      - {id: conversation_identity, question: "Does the actor share a conversation with the person? (name and picture only, never the page or a listing)", on_yes: allow, unprobed: "Needs a conversation fixture; covered by spec/policies/better_together/person_identity_policy_spec.rb."}
       - {id: directory_permission, question: "Does a custom role grant read_person or list_person?", on_yes: allow, unprobed: "No persona holds a custom role; opt-in permission."}
       - {id: member_status, question: "Is the actor a platform manager operating the member's status (not the profile)?", on_yes: allow}
       - {id: default_deny, question: "Nothing above matched", on_yes: deny}
@@ -71,6 +72,16 @@ resources:
           - {states: [community], personas: [community_member, community_contributor, community_organizer], outcome: allow,
              rule: shared_community, reason: "Community-level profiles are visible to people who share a community."}
           - {outcome: deny, rule: default_deny, reason: "Private profiles and profiles outside one's communities are not readable; standing roles do not read them."}
+      show_identity:
+        states: [public, community, private, unclaimed]
+        rows:
+          - {personas: [record_owner], states: [unclaimed], outcome: na}
+          - {personas: [record_owner], outcome: allow, rule: self, reason: "Identity follows show. People always read their own profile."}
+          - {personas: [blocked_user], states: [public, community, private], outcome: deny, rule: block, reason: "Identity follows show. A block hides the blocker's profile from the blocked person."}
+          - {states: [public, unclaimed], outcome: allow, rule: privacy_gate, reason: "Identity follows show. Public profiles are readable by anyone."}
+          - {states: [community], personas: [community_member, community_contributor, community_organizer], outcome: allow,
+             rule: shared_community, reason: "Identity follows show. Community-level profiles are visible to people who share a community."}
+          - {outcome: deny, rule: default_deny, reason: "Identity follows show. Private profiles and profiles outside one's communities are not readable; standing roles do not read them."}
       download:
         states: [public, community, private, unclaimed]
         rows:

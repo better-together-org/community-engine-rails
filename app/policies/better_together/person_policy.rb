@@ -18,6 +18,16 @@ module BetterTogether
       show?
     end
 
+    # Name and picture only. Wider than show?: people in a shared conversation see who they are
+    # talking to without being able to open a profile they may not see.
+    def show_identity?
+      show? || conversation_partner?
+    end
+
+    def download_attachment?(name)
+      name.to_s == 'profile_image' ? show_identity? : download?
+    end
+
     def create?
       user.present? && permitted_to?('create_person', current_platform)
     end
@@ -64,19 +74,19 @@ module BetterTogether
         # Explicit directory access sees every person on the platform, except blocks in either direction.
         return base_scope.where.not(id: blocked_person_ids) if agent && permitted_to?('list_person')
 
-        # Unauthenticated users can only see public profiles
-        return base_scope.privacy_public unless agent
+        # Unauthenticated users see public profiles the platform ceiling has not closed
+        return base_scope.where(effective_public_query(scope.arel_table)) unless agent
 
         # Authenticated users can see:
         # 1. Their own profile
-        # 2. Public profiles
+        # 2. Public profiles, within the platform ceiling
         # 3. People in their shared communities (if those people have privacy_community or higher)
-        # 4. People they have direct interactions with (blocked, conversations, etc.)
+        # Sharing a conversation grants identity only (see #show_identity?), never a listing.
 
         people_table = scope.arel_table
 
         # Start with public profiles
-        query = people_table[:privacy].eq('public')
+        query = effective_public_query(people_table)
 
         # Add own profile
         query = query.or(people_table[:id].eq(agent.id))
@@ -88,13 +98,19 @@ module BetterTogether
           query = query.or(community_privacy_query)
         end
 
-        # Add people with direct interactions (blocked users, conversation participants, etc.)
-        query = query.or(people_table[:id].in(interaction_person_ids)) if interaction_person_ids.any?
-
         excluded_ids = blocked_person_ids
         query = query.and(people_table[:id].not_in(excluded_ids)) if excluded_ids.any?
 
         base_scope.where(query).distinct
+      end
+
+      # People sharing a conversation with the agent, minus blocks in either direction.
+      def conversation_partner_ids
+        return [] unless agent
+
+        own = BetterTogether::ConversationParticipant.where(person_id: agent.id).select(:conversation_id)
+        partners = BetterTogether::ConversationParticipant.where(conversation_id: own)
+        partners.where.not(person_id: agent.id).distinct.pluck(:person_id) - blocked_person_ids
       end
 
       private
@@ -126,32 +142,6 @@ module BetterTogether
                                          []
                                        end
       end
-
-      def interaction_person_ids # rubocop:todo Metrics/MethodLength
-        return @interaction_person_ids if defined?(@interaction_person_ids)
-
-        @interaction_person_ids = if agent.present?
-                                    ids = []
-
-                                    # People in conversations with the current user, excluding blocked people
-                                    if defined?(BetterTogether::Conversation) && defined?(BetterTogether::ConversationParticipant)
-                                      conversation_ids = BetterTogether::ConversationParticipant
-                                                         .where(person_id: agent.id)
-                                                         .pluck(:conversation_id)
-                                      if conversation_ids.any?
-                                        participant_ids = BetterTogether::ConversationParticipant
-                                                          .where(conversation_id: conversation_ids)
-                                                          .where.not(person_id: agent.id)
-                                                          .pluck(:person_id)
-                                        ids.concat(participant_ids)
-                                      end
-                                    end
-
-                                    ids.uniq
-                                  else
-                                    []
-                                  end
-      end
     end
 
     private
@@ -167,6 +157,11 @@ module BetterTogether
     def unclaimed_profile_manager?
       communities = [record.community, *record.member_communities].compact.uniq
       communities.any? { |community| permitted_to?('manage_unclaimed_profiles', community) }
+    end
+
+    def conversation_partner?
+      agent.present? && record_on_current_platform? &&
+        self.class::Scope.new(user, BetterTogether::Person).conversation_partner_ids.include?(record.id)
     end
 
     def visible_in_scope?

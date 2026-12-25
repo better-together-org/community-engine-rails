@@ -90,6 +90,15 @@ module BetterTogether
           attachment_url(:cover_image)
         end
 
+        # People cannot change their own visibility through the API.
+        def privacy=(value)
+          if value.to_s != @model.privacy.to_s && context[:current_user]&.person == @model
+            raise JSONAPI::Exceptions::ParameterNotAllowed, 'privacy'
+          end
+
+          @model.privacy = value
+        end
+
         # Creatable and updatable fields
         def self.creatable_fields(context)
           super - %i[slug handle] # These are derived/system-managed

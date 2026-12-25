@@ -151,8 +151,13 @@ module BetterTogether
       filter_by_search_term(blockable_people, search_term)
     end
 
+    # Conversation partners stay blockable even when their profile is not visible to you.
     def base_blockable_people_scope(current_person)
-      policy_scope(BetterTogether::Person)
+      partner_ids = BetterTogether::PersonPolicy::Scope.new(current_user, BetterTogether::Person).conversation_partner_ids
+
+      BetterTogether::Person
+        .with_translations
+        .where(id: policy_scope(BetterTogether::Person).ids + partner_ids)
         .where.not(id: current_person.id) # Can't block yourself
         .where.not(id: current_person.blocked_people.select(:id)) # Already blocked
     end
