@@ -63,16 +63,29 @@ module BetterTogether
     # A run of neighbouring blocks with a tab label becomes [:tabs, { label => blocks }] when it holds at least two
     # labels; every other block stays [:block, block]. Blocks sharing a label share its tab.
     def page_block_groups(blocks)
-      blocks.chunk_while { |a, b| tab_key(a).present? && tab_key(b).present? }.flat_map do |run|
-        tab_group(run)
-      end
+      blocks.chunk_while { |a, b| same_group?(a, b) }.flat_map { |run| tab_group(run) }
+    end
+
+    def same_group?(first, second)
+      keys = [tab_key(first), tab_key(second)]
+      keys.all?(&:present?) || (keys.none?(&:present?) && card?(first) && card?(second))
     end
 
     def tab_group(run)
       tabs = run.group_by { |block| tab_key(block) }
-      return run.map { |block| [:block, block] } unless tabs.keys.compact.size > 1
+      return card_groups(run) unless tabs.keys.compact.size > 1
 
       [[:tabs, tabs.to_h { |key, grouped| [tab_title(grouped, key), grouped] }]]
+    end
+
+    # Two or more neighbouring cards become [:cards, blocks], shown as a grid.
+    def card_groups(blocks)
+      blocks.chunk_while { |a, b| card?(a) && card?(b) }
+            .flat_map { |run| run.size > 1 ? [[:cards, run]] : run.map { |block| [:block, block] } }
+    end
+
+    def card?(block)
+      block.is_a?(BetterTogether::Content::CardBlock)
     end
 
     # Group on the default language's label, so a partly translated page keeps the same tabs in every language.

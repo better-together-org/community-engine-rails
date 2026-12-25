@@ -5,7 +5,7 @@ require 'storext'
 module BetterTogether
   module Content
     # Base class from which all other content blocks types inherit
-    class Block < PlatformRecord
+    class Block < PlatformRecord # rubocop:disable Metrics/ClassLength
       include ::BetterTogether::Content::BlockAttributes
       include ::BetterTogether::Reportable
 
@@ -36,8 +36,18 @@ module BetterTogether
       # Code to be run for each child class
       def self.inherited(subclass)
         super
+        inherit_translated_keys(subclass)
         # Your custom logic here, which will be available to all subclasses
         subclass.include ::BetterTogether::Content::BlockAttributes
+      end
+
+      # Mobility limits each translation association to the fields its own class declared, so a subclass that
+      # declares more would stop reading its parent's (tab_label, an image's alt text). Hand the parent's list down.
+      def self.inherit_translated_keys(subclass)
+        %w[string_translations text_translations].each do |association|
+          keys = instance_variable_get(:"@__#{association}_attributes")
+          subclass.instance_variable_set(:"@__#{association}_attributes", keys.dup) if keys
+        end
       end
 
       def self.block_name

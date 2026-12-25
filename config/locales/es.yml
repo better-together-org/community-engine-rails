@@ -669,6 +669,7 @@ es:
       better_together/content/alert_block: Alerta
       better_together/content/block: Bloquear
       better_together/content/call_to_action_block: Llamada a la acción
+      better_together/content/card_block: Tarjeta
       better_together/content/checklist_block: Lista de verificación
       better_together/content/communities_block: Comunidades
       better_together/content/css: CSS personalizado
@@ -1281,6 +1282,8 @@ es:
             tab_label_hint: Los bloques contiguos con un nombre de pestaña se muestran
               como pestañas. Déjelo vacío para un bloque normal.
             tab_label_summary: Mostrar como pestaña de la página
+          card_block:
+            link_label_help: Déjelo vacío para usar el encabezado como texto del enlace.
           image:
             library:
               empty: Aún no hay cargas de imagen revisadas disponibles en tu biblioteca.
@@ -1292,6 +1295,13 @@ es:
               view_uploads: Ver cargas y estados de revisión
             link_url_help: 'A dónde lleva la imagen al hacer clic: una dirección web
               (https://...) o una página de este sitio (/es/acerca).'
+            placement: Posición de la imagen
+            placement_help: Junto al texto permite que el texto rodee la imagen en
+              pantallas anchas.
+            placements:
+              end: Junto al texto, al final
+              full: Ancho completo, encima del texto
+              start: Junto al texto, al principio
         file_download_block:
           description_help: Descripción breve (opcional)
           empty: Este archivo no está disponible.
@@ -1883,6 +1893,7 @@ es:
         status_confirmed: Confirmado
         status_draft: Borrador
         status_label: Estado
+        status_not_held: No celebrado
       location: Ubicación
       login_required: Por favor, inicia sesión para gestionar las confirmaciones de
         asistencia.
@@ -2016,6 +2027,7 @@ es:
         cancelled: Cancelado
         confirmed: Confirmado
         draft: Borrador
+        not_held: No celebrado
       tabs:
         details: Detalles
         hosts: Anfitriones
@@ -4147,16 +4159,27 @@ es:
           band: Fondo de las franjas de sección
           body_text: Texto del cuerpo
           footer_bg: Fondo del pie de página
+          footer_border: Borde superior del pie
           footer_link: Enlaces del pie de página
+          heading: Color de los títulos
           link: Color de los enlaces
+          nav_active_bg: Fondo del elemento de menú actual
+          nav_active_text: Texto del elemento de menú actual
           navbar_bg: Fondo de la navegación
           navbar_link: Texto y enlaces de la navegación
           page_bg: Fondo de la página
           primary: Color principal
           primary_text: Texto de los botones principales
+          secondary: Color secundario
+          secondary_text: Texto sobre el color secundario
           section_nav_bg: Fondo del menú de sección
           section_nav_border: Borde del menú de sección
           section_nav_text: Texto del menú de sección
+        content_width_label: Ancho del contenido
+        content_width_options:
+          narrow: Estrecho
+          standard: Estándar
+          wide: Ancho
         contrast_aaa: Cumple AAA
         contrast_fail: Por debajo de AA, difícil de leer
         contrast_hint: Las proporciones se actualizan al escribir. El texto normal
@@ -4177,6 +4200,10 @@ es:
         dark_source_label: Colores oscuros
         default_mode_label: Predeterminado para visitantes nuevos
         default_option: Predeterminado
+        email_link_icon_label: Icono antes de los enlaces de correo
+        email_link_icon_options:
+          disabled: Oculto
+          enabled: Visible
         favicon_hint: Un PNG, SVG o ICO pequeño y cuadrado que se muestra en la pestaña
           del navegador.
         favicon_label: Favicon
@@ -4189,6 +4216,14 @@ es:
         header_banner_hint: Una imagen ancha para el encabezado. Disponible para el
           tema como --bts-header-banner.
         header_banner_label: Banner de encabezado
+        header_layout_label: Diseño del encabezado
+        header_layout_options:
+          banner: Banner centrado con enlaces sociales
+          standard: Estándar
+        heading_size_label: Tamaño de los títulos
+        heading_size_options:
+          compact: Compacto
+          large: Grande
         hint: Defina los colores principales, la fuente y el estilo de las esquinas.
           Deje un campo vacío para conservar el valor predeterminado. El CSS personalizado
           de abajo aún puede reemplazar estos ajustes.
