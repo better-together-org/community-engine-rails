@@ -1,0 +1,20 @@
+body.api-docs { margin: 0; background: #fff; color: #212529; font-family: system-ui, sans-serif; }
+.api-docs-skip-link { position: absolute; left: -999em; }
+.api-docs-skip-link:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; padding: .5rem; }
+.api-docs-header, .api-docs-message { max-width: 1460px; margin: 0 auto; padding: 1rem 20px 0; }
+.api-docs-header nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+.api-docs-header nav a[aria-current="page"] { font-weight: 700; }
+.api-docs a:focus-visible, .api-docs button:focus-visible { outline: 3px solid #0b5ed7; outline-offset: 2px; }
+
+/* Swagger UI's default palette fails WCAG AA contrast; these keep its colour coding at 4.5:1 or better. */
+.swagger-ui .opblock.opblock-get .opblock-summary-method { background: #0b5ed7; }
+.swagger-ui .opblock.opblock-post .opblock-summary-method { background: #0f6b47; }
+.swagger-ui .opblock.opblock-put .opblock-summary-method { background: #9a4d00; }
+.swagger-ui .opblock.opblock-patch .opblock-summary-method { background: #0f766e; }
+.swagger-ui .opblock.opblock-delete .opblock-summary-method { background: #b42318; }
+.swagger-ui .info .title small { background: #5c6370; }
+.swagger-ui .info .title small.version-stamp { background: #4d6b00; }
+.swagger-ui .info a, .swagger-ui .info .link { color: #0b5ed7; }
+.swagger-ui .btn.authorize { border-color: #0f6b47; color: #0f6b47; }
+.swagger-ui .btn.authorize svg { fill: #0f6b47; }
+.swagger-ui .btn.execute { background: #0b5ed7; border-color: #0b5ed7; }

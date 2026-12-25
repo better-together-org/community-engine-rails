@@ -1,0 +1,9 @@
+---
+title: Document unavailable
+audience:
+- developer
+journey_step: I am told what went wrong.
+callouts: []
+accessibility_notes: Every operation is a button reachable from the keyboard.
+slug: api_docs_load_error_plain
+device: desktop

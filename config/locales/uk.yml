@@ -896,6 +896,19 @@ uk:
         submit: Прийняти угоди і продовжити
         title: Переглянути необхідні угоди
         view_agreement: Переглянути угоду
+    api:
+      docs:
+        default_definition: Основний API
+        definitions_label: Описи API
+        heading: Довідник API
+        intro: Усі кінцеві точки цієї платформи. Увійдіть за допомогою операцій автентифікації,
+          а потім скористайтеся Authorize, щоб випробувати запити.
+        load_error: Не вдалося завантажити документ API.
+        no_script: Для цієї сторінки потрібен JavaScript. Документ API також доступний
+          у форматі YAML.
+        open_document: Відкрити документ
+        skip_to_content: Перейти до вмісту
+        title: Довідник API
     application:
       name: Better Together
     authorable_contributor_visibility:

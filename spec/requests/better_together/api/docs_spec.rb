@@ -1,0 +1,118 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# Public API reference page and the OpenAPI document it loads.
+# Criteria: docs/implementation/current_plans/api_contract_acceptance_criteria.md
+RSpec.describe 'API documentation page', :no_auth do
+  let(:docs_path) { '/api/docs' }
+  let(:document_path) { '/api/docs/v1/swagger.yaml' }
+
+  describe 'DOC-1 open without signing in' do
+    it 'serves the page to a visitor' do
+      get docs_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq('text/html')
+      expect(response.body).to include('id="swagger-ui"')
+    end
+
+    it 'serves the page when the host platform is private' do
+      BetterTogether::Platform.find_by(host: true).update!(privacy: 'private')
+
+      get docs_path
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'keeps the old index.html address working' do
+      get '/api/docs/index.html'
+
+      expect(response).to redirect_to('/api/docs')
+    end
+
+    it 'serves the vendored assets as scripts and styles', :aggregate_failures do
+      { 'swagger-ui-bundle.js' => 'text/javascript', 'swagger-ui.css' => 'text/css',
+        'docs.js' => 'text/javascript', 'docs.css' => 'text/css' }.each do |name, type|
+        get "/api/docs/assets/#{name}"
+
+        expect(response).to have_http_status(:ok), name
+        expect(response.media_type).to eq(type), name
+      end
+    end
+
+    it 'serves only the listed assets' do
+      get '/api/docs/assets/secrets.js'
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it 'translates the page' do
+      get docs_path, params: { locale: 'fr' }
+
+      expect(Nokogiri::HTML(response.body).at_css('h1').text).to eq(I18n.t('better_together.api.docs.heading', locale: :fr))
+      expect(response.body).to include('<html lang="fr"')
+    end
+
+    it 'ignores an unknown locale' do
+      get docs_path, params: { locale: 'zz' }
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
+  describe 'DOC-2 calls go to the platform serving the page' do
+    it 'names the serving platform as the server, never a development host' do
+      get document_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq('application/yaml')
+      expect(YAML.safe_load(response.body)['servers']).to eq([{ 'url' => '/' }])
+    end
+
+    it 'includes the route scope in the server address' do
+      allow(BetterTogether).to receive(:route_scope_path).and_return('bt')
+
+      get document_path
+
+      expect(YAML.safe_load(response.body)['servers']).to eq([{ 'url' => '/bt' }])
+    end
+  end
+
+  describe 'host application definitions' do
+    before do
+      allow(BetterTogether).to receive(:swagger_additional_endpoints)
+        .and_return([['/host-api.yaml', 'Host API']])
+    end
+
+    it 'offers each definition and loads the chosen one', :aggregate_failures do
+      get docs_path, params: { definition: '1' }
+
+      expect(response.body).to include('Host API')
+      expect(response.body).to include('data-document-url="/host-api.yaml"')
+    end
+
+    it 'falls back to the engine document for an unknown choice' do
+      get docs_path, params: { definition: '99' }
+
+      expect(response.body).to include("data-document-url=\"#{document_path}\"")
+    end
+  end
+
+  describe 'OPS-1 works under the normal security policy' do
+    it 'loads every script and style from the platform itself, with nothing inline', :aggregate_failures do
+      get docs_path
+      page = Nokogiri::HTML(response.body)
+
+      expect(page.css('script').map { |tag| tag['src'] }).to all(start_with('/api/docs/assets/'))
+      expect(page.css('link[rel="stylesheet"]').map { |tag| tag['href'] }).to all(start_with('/api/docs/assets/'))
+      expect(page.css('script').map(&:text).join.strip).to be_empty
+    end
+
+    it 'is served by the engine itself, not by a gem loaded after boot' do
+      get docs_path
+
+      expect(controller).to be_a(BetterTogether::Api::DocsController)
+    end
+  end
+end
