@@ -116,6 +116,8 @@ module BetterTogether
              class_name: 'BetterTogether::FeatureAccessGrant',
              dependent: :nullify,
              inverse_of: :granted_by_person
+    has_many :confirmed_seed_imports, foreign_key: :confirmer_id, class_name: 'BetterTogether::SeedImport',
+                                      inverse_of: :confirmer, dependent: :nullify
     has_many :person_linked_seeds, foreign_key: :recipient_person_id, dependent: :destroy,
                                    class_name: 'BetterTogether::PersonLinkedSeed', inverse_of: :recipient_person
     has_many :webhook_endpoints,
