@@ -13,7 +13,7 @@ module BetterTogether
       title_parts = []
       title_parts << title if title.present?
       # A page titled with the platform's own name (often the home page) says it once.
-      title_parts << host_platform.name if host_platform.present? && !turbo_native_app? && title_parts.first != host_platform.name
+      title_parts << host_platform.name if host_platform.present? && !turbo_native_app? && title_parts.first.to_s.squish != host_platform.name
       title_parts.compact.join(' | ')
     end
 
