@@ -1,0 +1,10 @@
+<%# locals: (cards:) %>
+<div id="card-grid-<%= cards.first.id %>" class="container page-card-grid">
+  <div class="row row-cols-1 row-cols-lg-2 g-3">
+    <% cards.each do |content_block| %>
+      <div class="col page-card-grid__cell">
+        <%= render 'better_together/pages/block', content_block: content_block %>
+      </div>
+    <% end %>
+  </div>
+</div>

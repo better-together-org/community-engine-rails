@@ -84,6 +84,17 @@ RSpec.describe 'Documentation screenshots for the banner header', # rubocop:disa
           'Two optional choices.') { open_settings }
   end
 
+  it 'puts the account controls on the menu row on wide screens' do
+    page.current_window.resize_to(1440, 900)
+    open_page
+
+    tops = page.evaluate_script(
+      "['#top-nav', '#header-nav'].map(function (s) { var r = document.querySelector(s).getBoundingClientRect(); " \
+      'return r.top + r.height / 2 })'
+    )
+    expect((tops.first - tops.last).abs).to be < 12
+  end
+
   it 'has no accessibility violations in the header' do
     open_page
 

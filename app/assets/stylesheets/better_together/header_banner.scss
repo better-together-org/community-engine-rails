@@ -35,3 +35,18 @@
 
 // The banner is the home link, so the text or logo brand would repeat it.
 .bts-banner-header .navbar-brand { display: none; }
+
+// Wide screens: search, language, mode and sign-in share the menu row. DOM order is unchanged,
+// so the small-screen toggler still sits before the menu it opens.
+@media (min-width: 992px) {
+  .bts-banner-header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+
+    > #header-banner { flex: 0 0 calc(100% + var(--bs-gutter-x, 1.5rem)); }
+    > #header-nav { flex: 1 1 50%; min-width: 0; order: 1; } // a zero basis would join the banner line
+    > #top-nav { flex: 0 0 auto; order: 2; padding-top: 0; }
+    > #navbarSearch { flex: 0 0 100%; order: 3; }
+  }
+}

@@ -62,7 +62,7 @@ module BetterTogether
     private
 
     def live_sessions
-      sessions.reject(&:status_cancelled?)
+      sessions.reject(&:off?)
     end
 
     def series_span

@@ -1,0 +1,20 @@
+<%# locals: (card_block:) -%>
+<%= render layout: 'better_together/content/blocks/block', locals: { block: card_block } do %>
+  <%= cache [card_block.cache_key_with_version, I18n.locale, media_url_cache_context] do %>
+    <%# The picture's text is optional: the heading names the card, so an empty alt marks it decorative. %>
+    <div class="card bt-card bt-card--<%= card_block.placement %> h-100">
+      <% if card_block.media.attached? %>
+        <%= image_tag storage_proxy_url_for(card_block.media), class: 'bt-card__picture', alt: card_block.alt_text.to_s %>
+      <% end %>
+      <div class="card-body bt-card__body">
+        <h2 class="h4 card-title bt-card__heading"><%= card_block.heading %></h2>
+        <% if card_block.body_text.present? %>
+          <div class="bt-card__text"><%= simple_format(card_block.body_text) %></div>
+        <% end %>
+        <% if card_block.link_url.present? %>
+          <%= link_to card_block.link_label.presence || card_block.heading, card_block.link_url, class: 'bt-card__link' %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% end %>
