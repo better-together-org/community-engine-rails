@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe]
+       JoatuRequestProbe, PlatformProbe, SeedImportProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -353,6 +353,47 @@ module AccessContractProbe
           join_tenant_members(platform)
           [privacy, make_privacy(platform, privacy)]
         end
+      end
+    end
+
+    # A hosted platform's seed import, while the platform is still being set up and once setup is finished.
+    class SeedImportProbe < Base
+      KEY = 'seed_import'
+      POLICY = 'BetterTogether::SeedImportPolicy'
+      MODEL = 'BetterTogether::SeedImport'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? new], 'update' => %i[update? subject],
+        'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::SeedImport.new(platform: @platforms.fetch('setting_up')) if target == :new
+
+        @imports.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        @platforms = %w[setting_up set_up].to_h { |state| [state, tenant(finished: state == 'set_up')] }
+        @imports = @platforms.transform_values { |platform| create(:better_together_seed_import, platform:) }
+      end
+
+      def tenant(finished:)
+        platform = create(:better_together_platform)
+        BetterTogether::NewPlatformSetupWizardBuilder.build(platform:, success_path: '/', success_message: 'Done.')
+        return platform unless finished
+
+        BetterTogether::Wizard.for_platform(platform)
+                              .find_by(identifier: BetterTogether::NewPlatformSetupWizardBuilder::IDENTIFIER)
+                              .update!(current_completions: 1, last_completed_at: Time.current)
+        platform
+      end
+
+      def applicable?(persona, state)
+        return false if %w[record_owner blocked_user].include?(persona)
+
+        state != 'new' || persona.present?
       end
     end
 

@@ -5562,6 +5562,7 @@ fr:
             continue: Continuer
             import: Importer ce paquet
             refresh: Actualiser
+            retry: Réessayer
             upload: Téléverser et prévisualiser
           counts: "%{created} créés, %{unchanged} déjà présents, %{skipped} laissés
             intacts car modifiés."
@@ -5589,8 +5590,11 @@ fr:
           status:
             completed: Importation terminée.
             failed: L’importation n’a pas abouti. Rien n’a été écrit.
+            planting: Importation en cours. Cela peut prendre quelques minutes.
+            previewing: Vérification du paquet en cours.
             queued: Importation en file d’attente.
-            running: Importation en cours. Cela peut prendre quelques minutes.
+            staged: En attente de la vérification du paquet.
+            stalled: L'importation ne répond plus.
         steward_account:
           buttons:
             submit: Créer le compte du responsable

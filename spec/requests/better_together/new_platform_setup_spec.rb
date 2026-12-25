@@ -369,7 +369,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
     let(:draft) { start_wizard }
     let(:platform_suffix) { SecureRandom.hex(6) }
     let(:work_dir) { Dir.mktmpdir('wizard-seed') }
-    let(:staged) { BetterTogether::Seeds::StagedImport.new(draft) }
+    let(:import) { BetterTogether::SeedImport.current_for(draft) }
     let(:archive) { File.join(work_dir, 'packet.tar.gz') }
 
     let(:steward_params) do
@@ -385,6 +385,14 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
                      .map { |f| [f, File.binread(File.join(packet_dir, f))] }
         tar_gz(archive, entries)
         Rack::Test::UploadedFile.new(archive, 'application/gzip')
+      end
+    end
+    let(:show_step) do
+      -> { get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:) }
+    end
+    let(:upload) do
+      lambda do |packet|
+        post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:), params: { packet: }
       end
     end
 
@@ -406,7 +414,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
     end
 
     after do
-      staged.discard!
+      BetterTogether::SeedImport.for_platform(draft).find_each(&:discard_archive!)
       FileUtils.remove_entry(work_dir)
     end
 
@@ -424,17 +432,19 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       expect(response).to redirect_to(
         better_together.new_platform_setup_step_review_and_launch_path(platform_id: draft.to_param, locale:)
       )
-      expect(staged).not_to be_staged
+      expect(import).to be_nil
     end
 
-    it 'stages an upload and shows a dry-run preview that writes nothing', :aggregate_failures do
-      expect do
-        post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
-             params: { packet: build_archive.call }
-      end.not_to change(BetterTogether::NavigationItem, :count)
+    it 'stores an upload and checks it in the background, writing nothing', :aggregate_failures do
+      expect { upload.call(build_archive.call) }.to have_enqueued_job(BetterTogether::Seeds::PreviewJob)
 
       expect(response).to redirect_to(better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:))
-      get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+      expect(import).to be_staged
+      show_step.call
+      expect(response.body).to include('seed-import-progress')
+
+      expect { BetterTogether::Seeds::PreviewJob.perform_now(import.id) }.not_to change(BetterTogether::NavigationItem, :count)
+      show_step.call
       expect(response.body).to include('seed-import-plan', 'new-platform-setup-seed-import-confirm-btn')
     end
 
@@ -446,32 +456,69 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('seed-import-error')
-      expect(staged).not_to be_staged
+      expect(import).to be_nil
     end
 
-    it 'rejects an archive with a traversal path and leaves nothing staged', :aggregate_failures do
+    it 'fails an archive with a traversal path and removes it', :aggregate_failures do
       tar_gz(archive, [['../evil.yml', 'x']])
+      upload.call(Rack::Test::UploadedFile.new(archive, 'application/gzip'))
 
-      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
-           params: { packet: Rack::Test::UploadedFile.new(archive, 'application/gzip') }
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
 
-      expect(response).to have_http_status(:unprocessable_content)
-      expect(staged).not_to be_staged
+      expect(import.reload).to be_failed
+      expect(import.failure_reason).to be_present
+      expect(import.storage_key).to be_nil
+      show_step.call
+      expect(response.body).to include('seed-import-failure-reason')
     end
 
     it 'queues the import on confirm and the job plants it into this platform only', :aggregate_failures do
-      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
-           params: { packet: build_archive.call }
+      upload.call(build_archive.call)
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
 
       expect do
         post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:)
-      end.to have_enqueued_job(BetterTogether::Seeds::PlantJob).with(draft.id, anything)
+      end.to have_enqueued_job(BetterTogether::Seeds::PlantJob).with(import.id)
 
-      BetterTogether::Seeds::PlantJob.perform_now(draft.id)
+      BetterTogether::Seeds::PlantJob.perform_now(import.id)
 
-      expect(BetterTogether::Seeds::PlantJob.state(draft.reload)).to include(status: 'completed')
+      expect(import.reload).to be_completed
+      expect(import.storage_key).to be_nil
+      expect(import.confirmer).to be_present
       expect(BetterTogether::NavigationItem.where(platform: draft, identifier: 'nav-home')).to exist
-      expect(staged).not_to be_staged
+    end
+
+    it 'resumes a planting that was cut short, and ignores a finished one', :aggregate_failures do
+      upload.call(build_archive.call)
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+      import.reload.update!(status: 'planting')
+
+      BetterTogether::Seeds::PlantJob.perform_now(import.id)
+      expect(import.reload).to be_completed
+
+      expect { BetterTogether::Seeds::PlantJob.perform_now(import.id) }.not_to(change { import.reload.updated_at })
+    end
+
+    it 'says why when the stored archive is gone, and never returns silently', :aggregate_failures do
+      upload.call(build_archive.call)
+      BetterTogether::Seeds::PacketStore.delete(import)
+
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+
+      expect(import.reload).to be_failed
+      expect(import.failure_reason).to be_present
+    end
+
+    it 'offers a retry for a stalled import and checks it again', :aggregate_failures do
+      upload.call(build_archive.call)
+      import.update_columns(status: 'planting', updated_at: 2.hours.ago)
+      show_step.call
+      expect(response.body).to include('new-platform-setup-seed-import-retry-btn')
+
+      expect do
+        post better_together.new_platform_setup_step_retry_seed_import_path(platform_id: draft.to_param, locale:)
+      end.to have_enqueued_job(BetterTogether::Seeds::PreviewJob).with(import.id)
+      expect(import.reload).to be_staged
     end
 
     it 'does not queue anything when nothing is staged' do
@@ -482,10 +529,9 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
 
     it 'does not offer to import a packet whose plan has errors', :aggregate_failures do
       orphan = { 'key' => 'orphan', 'refs' => { 'area' => { 'type' => 'navigation_area', 'key' => 'missing' } } }
-      bad = build_archive.call(records: { navigation_item: [orphan] })
-
-      post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:), params: { packet: bad }
-      get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+      upload.call(build_archive.call(records: { navigation_item: [orphan] }))
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+      show_step.call
 
       expect(response.body).not_to include('new-platform-setup-seed-import-confirm-btn')
       expect do

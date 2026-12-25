@@ -13,7 +13,7 @@ module BetterTogether
 
     skip_before_action :determine_wizard_outcome, only: %i[
       update_welcome create_platform_identity create_domain create_steward_account
-      create_invite_members create_seed_import confirm_seed_import launch_platform
+      create_invite_members create_seed_import confirm_seed_import retry_seed_import launch_platform
     ]
     before_action :authorize_target_platform
     before_action :ensure_wizard_incomplete
@@ -201,7 +201,7 @@ module BetterTogether
       render wizard_step_definition.template
     end
 
-    # Stages an uploaded packet and shows its dry-run plan; a blank upload or "skip_step" moves on.
+    # Stores an uploaded packet and checks it in the background; a blank upload or "skip_step" moves on.
     def create_seed_import
       @platform = target_platform
       return finish_seed_import_step if params[:skip_step].present? || params[:packet].blank?
@@ -209,15 +209,28 @@ module BetterTogether
       stage_seed_import
     end
 
-    # Runs the staged packet in the background. Only a plan with no errors can be confirmed.
+    # Plants the checked packet in the background. Only a preview with no errors can be confirmed.
     def confirm_seed_import
       @platform = target_platform
-      plan = ::BetterTogether::Seeds::StagedImport.new(@platform).plan
-      return redirect_to(seed_import_step_path) unless plan && plan[:errors].blank?
+      import = current_seed_import
+      return redirect_to(seed_import_step_path) unless import&.ready_to_plant?
 
-      mark_seed_import_queued
-      ::BetterTogether::Seeds::PlantJob.perform_later(@platform.id, helpers.current_person&.id)
+      authorize import, :update?
+      import.update!(status: 'queued', confirmer: helpers.current_person)
+      ::BetterTogether::Seeds::PlantJob.perform_later(import.id)
       redirect_to seed_import_step_path, notice: t('.flash.import_started')
+    end
+
+    # Checks a failed or stalled packet again; it is confirmed again before anything is written.
+    def retry_seed_import
+      @platform = target_platform
+      import = current_seed_import
+      return redirect_to(seed_import_step_path) unless import&.retryable?
+
+      authorize import, :update?
+      import.update!(status: 'staged', failure_reason: nil, report: {})
+      ::BetterTogether::Seeds::PreviewJob.perform_later(import.id)
+      redirect_to seed_import_step_path
     end
 
     # --- Step 7: review_and_launch (read-only recap + final confirmation) -
@@ -250,24 +263,36 @@ module BetterTogether
     end
 
     def stage_seed_import
-      staged = ::BetterTogether::Seeds::StagedImport.new(@platform)
-      staged.stage!(params[:packet])
-      staged.plan!
+      reason = ::BetterTogether::Seeds::PacketStore.rejection_for(params[:packet])
+      return reject_seed_import(reason) if reason
+
+      replace_seed_import
       redirect_to seed_import_step_path
-    rescue ::BetterTogether::Seeds::StagedImport::Rejected => e
-      @seed_import_error = e.message
+    end
+
+    # A running import is left alone; anything else is replaced by the new upload.
+    def replace_seed_import
+      previous = current_seed_import
+      return if previous&.busy? && !previous.stalled?
+
+      previous&.cancel!
+      import = ::BetterTogether::Seeds::PacketStore.store!(@platform, params[:packet])
+      ::BetterTogether::Seeds::PreviewJob.perform_later(import.id)
+    end
+
+    def reject_seed_import(reason)
+      @seed_import_error = reason
       load_seed_import_state
       render wizard_step_definition.template, status: :unprocessable_entity
     end
 
-    def mark_seed_import_queued
-      @platform.update_column(:settings, (@platform.settings || {}).merge('seed_import' => { 'status' => 'queued' })) # rubocop:disable Rails/SkipsModelValidations
+    def current_seed_import
+      ::BetterTogether::SeedImport.current_for(@platform)
     end
 
     def load_seed_import_state
       @platform = target_platform
-      @staged_plan = ::BetterTogether::Seeds::StagedImport.new(@platform).plan
-      @import_state = ::BetterTogether::Seeds::PlantJob.state(@platform)
+      @seed_import = current_seed_import
     end
 
     def finish_seed_import_step

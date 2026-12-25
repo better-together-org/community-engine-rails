@@ -15,49 +15,56 @@
         <div id="seed-import-error" class="alert alert-danger" role="alert"><%= @seed_import_error %></div>
       <% end %>
 
-      <% status = @import_state&.dig(:status) %>
-      <% if %w[queued running].include?(status) %>
+      <% import = @seed_import %>
+      <% report = import&.report_data || {} %>
+      <% if import&.busy? && !import.stalled? %>
         <div id="seed-import-progress" class="alert alert-info" role="status">
-          <%= t(".status.#{status}") %>
+          <%= t(".status.#{import.status}") %>
           <%= link_to t('.buttons.refresh'), new_platform_setup_step_seed_import_path(platform_id: @platform.to_param), id: 'seed-import-refresh-btn', class: 'alert-link ms-2' %>
         </div>
-      <% elsif status == 'completed' || status == 'failed' %>
-        <% report = @import_state[:report] || {} %>
-        <div id="seed-import-result" class="alert <%= status == 'completed' ? 'alert-success' : 'alert-danger' %>" role="status">
-          <p class="mb-1 fw-bold"><%= t(".status.#{status}") %></p>
-          <% if status == 'completed' %>
+      <% elsif import&.completed? || import&.failed? || import&.stalled? %>
+        <div id="seed-import-result" class="alert <%= import.completed? ? 'alert-success' : 'alert-danger' %>" role="status">
+          <p class="mb-1 fw-bold"><%= t(".status.#{import.stalled? ? 'stalled' : import.status}") %></p>
+          <% if import.completed? %>
             <p class="mb-0"><%= t('.counts', created: report[:created].to_i, unchanged: report[:unchanged].to_i, skipped: report[:skipped_edited].to_i) %></p>
+          <% end %>
+          <% if import.failure_reason.present? %>
+            <p id="seed-import-failure-reason" class="mb-0 small"><%= import.failure_reason %></p>
           <% end %>
           <% Array(report[:errors]).first(10).each do |error| %>
             <p class="mb-0 small"><%= [error[:record], error[:message]].compact.join(': ') %></p>
           <% end %>
         </div>
-      <% elsif @staged_plan %>
+        <% if import.retryable? %>
+          <%= button_to t('.buttons.retry'), new_platform_setup_step_retry_seed_import_path(platform_id: @platform.to_param),
+                        method: :post, id: 'new-platform-setup-seed-import-retry-btn', class: 'btn btn-primary mb-3' %>
+        <% end %>
+      <% elsif import&.previewed? %>
         <div id="seed-import-plan" class="card mb-3">
           <div class="card-body">
             <h2 class="h5"><%= t('.plan.heading') %></h2>
-            <p class="small text-muted mb-2"><%= t('.plan.packet', packet: @staged_plan[:packet], mode: @staged_plan[:mode]) %></p>
+            <p class="small text-muted mb-2"><%= t('.plan.packet', packet: report[:packet], mode: report[:mode]) %></p>
             <dl class="row mb-0">
               <% %i[created updated unchanged skipped_edited].each do |key| %>
                 <dt class="col-8"><%= t(".plan.#{key}") %></dt>
-                <dd id="seed-import-plan-<%= key.to_s.dasherize %>" class="col-4"><%= @staged_plan[key].to_i %></dd>
+                <dd id="seed-import-plan-<%= key.to_s.dasherize %>" class="col-4"><%= report[key].to_i %></dd>
               <% end %>
             </dl>
-            <% Array(@staged_plan[:errors]).first(10).each do |error| %>
+            <% Array(report[:errors]).first(10).each do |error| %>
               <p class="text-danger small mb-0"><%= [error[:record], error[:message]].compact.join(': ') %></p>
             <% end %>
-            <% Array(@staged_plan[:warnings]).first(5).each do |warning| %>
+            <% Array(report[:warnings]).first(5).each do |warning| %>
               <p class="text-warning small mb-0"><%= warning.is_a?(Hash) ? [warning[:record], warning[:message]].compact.join(': ') : warning %></p>
             <% end %>
           </div>
         </div>
-        <% if @staged_plan[:errors].blank? %>
+        <% if import.ready_to_plant? %>
           <%= button_to t('.buttons.import'), new_platform_setup_step_confirm_seed_import_path(platform_id: @platform.to_param),
                         method: :post, id: 'new-platform-setup-seed-import-confirm-btn', class: 'btn btn-primary mb-3' %>
         <% end %>
       <% end %>
 
-      <% unless %w[queued running completed].include?(status) %>
+      <% unless import&.completed? || (import&.busy? && !import.stalled?) %>
         <%= form_with url: new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
                       method: :post, multipart: true, id: 'seed-import-upload-form' do |f| %>
           <div class="mb-3">
@@ -74,7 +81,7 @@
 
       <%= button_to t('.buttons.continue'), new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
                     method: :post, params: { skip_step: '1' }, id: 'new-platform-setup-seed-import-skip-btn',
-                    class: 'btn btn-outline-secondary mt-3', disabled: %w[queued running].include?(status) %>
+                    class: 'btn btn-outline-secondary mt-3', disabled: import&.busy? && !import.stalled? %>
     </div>
   </div>
 </div>

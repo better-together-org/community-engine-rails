@@ -5407,6 +5407,7 @@ en:
             continue: Continue
             import: Import this packet
             refresh: Refresh
+            retry: Try again
             upload: Upload and preview
           counts: Created %{created}, already present %{unchanged}, left alone because
             edited %{skipped}.
@@ -5432,8 +5433,11 @@ en:
           status:
             completed: Import finished.
             failed: The import did not complete. Nothing was written.
+            planting: Importing. This can take a few minutes.
+            previewing: Checking the packet.
             queued: Import queued.
-            running: Importing. This can take a few minutes.
+            staged: Waiting to check the packet.
+            stalled: The import stopped responding.
         steward_account:
           buttons:
             submit: Create Steward Account

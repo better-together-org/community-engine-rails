@@ -61,3 +61,9 @@ Streams.
 
 This branch includes the wizard naming and publishing agreement fix (#2493); merge that first. Export work (I6) waits
 for the requester-scoped export in #2501, whose viewer check and requester-only download are kept.
+
+## Diagrams
+
+- Who does what: [`seed_import_wizard_process.mmd`](../../diagrams/source/seed_import_wizard_process.mmd)
+- Request and job flow: [`seed_import_job_flow.mmd`](../../diagrams/source/seed_import_job_flow.mmd)
+- Model: [`seed_import_model.mmd`](../../diagrams/source/seed_import_model.mmd)

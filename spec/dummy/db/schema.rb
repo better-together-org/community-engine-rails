@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_020426) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2538,6 +2538,23 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.index ["visibility"], name: "index_better_together_safety_notes_on_visibility"
   end
 
+  create_table "better_together_seed_imports", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "status", default: "staged", null: false
+    t.string "filename"
+    t.string "storage_key"
+    t.string "service_name"
+    t.bigint "byte_size"
+    t.jsonb "report", default: {}, null: false
+    t.text "failure_reason"
+    t.uuid "confirmer_id"
+    t.uuid "platform_id", null: false
+    t.index ["confirmer_id"], name: "index_better_together_seed_imports_on_confirmer_id"
+    t.index ["platform_id"], name: "index_better_together_seed_imports_on_platform_id"
+  end
+
   create_table "better_together_seed_plantings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.string "status", default: "pending", null: false
@@ -3305,6 +3322,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_safety_notes", "better_together_people", column: "author_id"
   add_foreign_key "better_together_safety_notes", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_safety_notes", "better_together_safety_cases", column: "safety_case_id"
+  add_foreign_key "better_together_seed_imports", "better_together_people", column: "confirmer_id"
+  add_foreign_key "better_together_seed_imports", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_seed_plantings", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_seed_provenances", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_seed_provenances", "better_together_seed_plantings", column: "seed_planting_id"
