@@ -10,7 +10,7 @@ module BetterTogether
       def self.given?(person_id, platform, provider_name)
         return false unless person_id && platform
 
-        acceptances(person_id, platform).accepted.where(named(provider_name)).exists?
+        acceptances(person_id, platform).accepted.where(named(provider_name)).any?(&:current_for_agreement?)
       end
 
       def self.named(provider_name)
@@ -22,8 +22,18 @@ module BetterTogether
       def self.give!(person, platform, provider_name)
         BetterTogether::AgreementAcceptanceRecorder.record!(
           agreement: agreement_for(platform), participant: person, acceptance_method: 'agreement_review',
-          context: { provider: provider_name }
+          context: { provider: provider_name, history: history_of(person, platform) }
         )
+      end
+
+      # The acceptance is one record, so what it said before is kept inside it.
+      def self.history_of(person, platform)
+        previous = acceptances(person.id, platform).first
+        return [] unless previous
+
+        earlier = Array(previous.audit_context['history'])
+        earlier + [{ 'provider' => previous.audit_context['provider'], 'accepted_at' => previous.accepted_at&.iso8601,
+                     'withdrawn_at' => previous.withdrawn_at&.iso8601 }]
       end
 
       def self.withdraw!(person, platform)
@@ -44,7 +54,7 @@ module BetterTogether
         BetterTogether::AgreementParticipant.where(agreement_id: agreements.select(:id), participant_id: person_id,
                                                    participant_type: 'BetterTogether::Person')
       end
-      private_class_method :acceptances
+      private_class_method :acceptances, :history_of
     end
   end
 end

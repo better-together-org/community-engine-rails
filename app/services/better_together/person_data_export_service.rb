@@ -166,6 +166,7 @@ module BetterTogether
         agreement_identifier: participant.agreement&.identifier,
         agreement_name: participant.agreement&.name,
         accepted_at: participant.accepted_at&.iso8601,
+        withdrawn_at: participant.withdrawn_at&.iso8601,
         created_at: participant.created_at&.iso8601,
         updated_at: participant.updated_at&.iso8601
       }

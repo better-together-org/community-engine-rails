@@ -8,14 +8,16 @@ module BetterTogether
       include Holding
       include Reason
 
-      def initialize(record, platform: nil, local_only: false)
+      # `existing` is a backfill: cases are opened, but nothing already on view is hidden.
+      def initialize(record, platform: nil, existing: false, skip_provider: false)
         @record = record
         @platform = platform
-        @local_only = local_only
+        @existing = existing
+        @skip_provider = skip_provider
       end
 
       def call
-        outside = !@local_only && Dispatch.provider_for(platform, record)
+        outside = Dispatch.provider_for(platform, record, scheduled: true) unless @skip_provider
         return if rules.empty? && !outside
 
         text = record.monitored_text

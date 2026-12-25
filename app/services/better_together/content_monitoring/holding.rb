@@ -8,7 +8,7 @@ module BetterTogether
 
       # Only a severe match holds, and only what a member posted; a release is a reviewer's to make.
       def hold_time(worst)
-        Time.current if worst.severity == 'high' && record.is_a?(BetterTogether::Holdable)
+        Time.current if !@existing && worst.severity == 'high' && record.is_a?(BetterTogether::Holdable)
       end
 
       def announce_hold(report)

@@ -26,15 +26,16 @@ module BetterTogether
     end
 
     # A failure here must never lose what the person wrote.
-    def self.check(record, local_only: false)
+    # Returns false when the check itself failed.
+    def self.check(record, **)
       return if ActiveSupport::IsolatedExecutionState[SKIP]
 
       # The savepoint is rolled back before the rescue, so a failed statement cannot abort the member's save.
-      record.class.transaction(requires_new: true) { Check.new(record, local_only:).call }
+      record.class.transaction(requires_new: true) { Check.new(record, **).call }
     rescue StandardError => e
       Rails.logger.error("[ContentMonitoring] #{record.class.name} #{record.id}: #{e.class}: #{e.message}")
       Rails.error.report(e, handled: true)
-      nil
+      false
     end
   end
 end

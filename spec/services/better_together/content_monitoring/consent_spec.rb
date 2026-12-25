@@ -12,6 +12,7 @@ RSpec.describe BetterTogether::ContentMonitoring::Consent do
 
   before do
     Current.platform = platform
+    Current.person = author
     choose_scanner(platform)
   end
 
@@ -67,7 +68,7 @@ RSpec.describe BetterTogether::ContentMonitoring::Consent do
     private_community = create(:better_together_community, platform:, privacy: 'private')
 
     expect { shared_post(privacy: 'private') }.not_to have_enqueued_job(job)
-    expect { shared_post(published_at: 1.day.from_now) }.not_to have_enqueued_job(job)
+    expect { shared_post(published_at: nil) }.not_to have_enqueued_job(job)
     expect { shared_post(community: private_community) }.not_to have_enqueued_job(job)
     expect { create(:better_together_message, sender: author) }.not_to have_enqueued_job(job)
   end
@@ -81,13 +82,60 @@ RSpec.describe BetterTogether::ContentMonitoring::Consent do
     expect { create(:comment, commentable: closed_post, creator: author) }.not_to have_enqueued_job(job)
   end
 
-  it 'backfills against the watch list only unless the operator asks for the service', :aggregate_failures do
+  it 'AC-S10 sends nothing someone else saved, co-wrote or that is held', :aggregate_failures do
     described_class.give!(author, platform, 'outside')
-    BetterTogether::ContentMonitoring.skip { shared_post(title: 'Old lottery news') } # rubocop:disable RSpec/SkipBlockInsideExample
-    create(:better_together_monitoring_rule, platform:, value: 'lottery')
+    create(:better_together_monitoring_rule, platform:, value: 'threat', severity: 'high')
+    post = shared_post
+    Current.person = create(:better_together_person)
+    expect { post.update!(title: 'Rewritten by another') }.not_to have_enqueued_job(job)
 
-    expect { BetterTogether::ContentMonitoring::Backfill.call(platform:) }.not_to have_enqueued_job(job)
+    Current.person = author
+    request = stub_request(:post, ContentMonitoringHelpers::SCANNER_ENDPOINT)
+    held = shared_post(title: 'a threat')
+    co_written = shared_post
+    co_written.authorships.create!(author: create(:better_together_person))
+    perform_enqueued_jobs(only: job)
+
+    expect(held).to be_held
+    expect(request.with(body: /a threat/)).not_to have_been_requested
+    expect { co_written.update!(title: 'Again') }.not_to have_enqueued_job(job)
+  end
+
+  it 'AC-S9 does not send an offer made in response to a request', :aggregate_failures do
+    described_class.give!(author, platform, 'outside')
+    wanted = create(:better_together_joatu_request, platform:)
+    offer = create(:better_together_joatu_offer, platform:, creator: author, privacy: 'community')
+    BetterTogether::Joatu::ResponseLink.create!(source: wanted, response: offer, creator: author)
+
+    expect(BetterTogether::ContentMonitoring::Shareable.shared?(offer.reload)).to be(false)
+  end
+
+  it 'sends a scheduled post when it is published', :aggregate_failures do
+    described_class.give!(author, platform, 'outside')
+    at = 1.day.from_now.change(usec: 0)
+
+    expect { shared_post(published_at: at) }.to have_enqueued_job(job).at(at)
+  end
+
+  it 'keeps what was withdrawn when consent is given again' do
+    described_class.give!(author, platform, 'outside')
+    described_class.withdraw!(author, platform)
+    again = described_class.give!(author, platform, 'outside')
+
+    expect(again.audit_context['history'].sole['withdrawn_at']).to be_present
+  end
+
+  it 'backfills against the watch list without hiding anything, and never to a third party', :aggregate_failures do
+    described_class.give!(author, platform, 'outside')
+    old = BetterTogether::ContentMonitoring.skip { shared_post(title: 'Old lottery news') } # rubocop:disable RSpec/SkipBlockInsideExample
+    create(:better_together_monitoring_rule, platform:, value: 'lottery', severity: 'high')
+    Current.person = nil
+
+    result = nil
+    expect { result = BetterTogether::ContentMonitoring::Backfill.call(platform:, provider: true) }
+      .not_to have_enqueued_job(job)
+    expect(result[:failed]).to eq(0)
     expect(BetterTogether::Report.source_monitoring.count).to eq(1)
-    expect { BetterTogether::ContentMonitoring::Backfill.call(platform:, provider: true) }.to have_enqueued_job(job)
+    expect(old.reload).not_to be_held
   end
 end
