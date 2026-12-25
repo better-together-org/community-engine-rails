@@ -723,6 +723,9 @@ en:
       better_together/new_message_notifier: New Message Notifier
       better_together/new_message_notifier/notification: New Message Notifier Notification
       better_together/oauth_application: OAuth Application
+      better_together/oidc_signing_key:
+        one: Signing key
+        other: Signing keys
       better_together/page: Page
       better_together/person: Person
       better_together/person_access_grant: Person Access Grant
@@ -3188,6 +3191,29 @@ en:
       trusted_no: 'No'
       trusted_yes: 'Yes'
       view: View Application
+    oidc_signing_keys:
+      index:
+        back_to_platform: Back to platform
+        header_activated: Activated
+        header_key: Key ID
+        header_status: Status
+        header_superseded: Replaced
+        none: No signing key yet. One is created the first time an app asks for it.
+        rotate_btn: Rotate key
+        rotate_confirm: Create a new signing key? Tokens signed with the current key
+          keep working.
+        status:
+          active: Active
+          retired: Retired
+          retiring: Retiring
+        subtitle: Keys that sign sign-in tokens for %{platform_name}. Private keys
+          are never shown.
+        table_aria: Signing keys
+        title: Signing keys
+        unavailable: Turn on sign-in for other apps to create and rotate keys.
+      rotate:
+        rotated: A new signing key is now active.
+        unavailable: Turn on sign-in for other apps to create and rotate keys.
     page_authorship_notifier:
       added: You were added as an author on %{page_title}
       added_by: "%{actor_name} added you as an author on %{page_title}"
@@ -3939,6 +3965,13 @@ en:
         host_url_hint: The canonical public URL of this platform (e.g. https://example.com).
           Used to identify the platform in federation and generate OAuth endpoint
           URLs. Must be HTTPS for production.
+        identity_provider_enabled: Let other apps sign people in with this platform
+        identity_provider_heading: Sign-in for other apps
+        identity_provider_hint: Off by default. When on, apps you add can use %{issuer}
+          as their sign-in provider (OpenID Connect).
+        identity_provider_keys: Signing keys
+        identity_provider_needs_encryption: Set the Active Record encryption keys
+          for this app before turning this on.
         integrations_empty: No integrations are installed.
         integrations_env_fallback: Using the %{variable} environment variable. A value
           saved here replaces it.

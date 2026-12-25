@@ -568,7 +568,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
             end
 
             # Platform list
-            resources :platforms, only: %i[index show create edit update] do
+            resources :platforms, only: %i[index show create edit update] do # rubocop:todo Metrics/BlockLength
               member do
                 get :available_people
               end
@@ -593,6 +593,9 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                 end
               end
               resources :platform_identity_providers, except: %i[show], path: 'identity_providers'
+              resources :oidc_signing_keys, only: %i[index], path: 'signing_keys' do
+                post :rotate, on: :collection
+              end
               resources :platform_trusted_domains, except: %i[show], path: 'trusted_domains'
             end
 

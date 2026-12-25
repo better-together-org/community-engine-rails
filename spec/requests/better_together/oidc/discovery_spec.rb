@@ -11,6 +11,8 @@ RSpec.describe 'OpenID Connect discovery', :no_auth do
   end
 
   describe 'a platform that has not turned the provider on' do
+    before { platform.update!(identity_provider_enabled: false) }
+
     it 'publishes neither metadata nor keys and creates no key' do
       get '/.well-known/openid-configuration'
       expect(response).to have_http_status(:not_found)

@@ -701,6 +701,11 @@ uk:
       better_together/new_message_notifier: Сповіщувач Нових Повідомлень
       better_together/new_message_notifier/notification: Сповіщувач Нових Повідомлень/Сповіщення
       better_together/oauth_application: Додаток OAuth
+      better_together/oidc_signing_key:
+        few: Ключі підпису
+        many: Ключів підпису
+        one: Ключ підпису
+        other: Ключі підпису
       better_together/page: Сторінка
       better_together/person: Особа
       better_together/person_access_grant: Дозвіл доступу особи
@@ -3233,6 +3238,32 @@ uk:
       trusted_no: Ні
       trusted_yes: Так
       view: Переглянути додаток
+    oidc_signing_keys:
+      index:
+        back_to_platform: Назад до платформи
+        header_activated: Активовано
+        header_key: Ідентифікатор ключа
+        header_status: Стан
+        header_superseded: Замінено
+        none: Ключа підпису ще немає. Він створюється, коли застосунок уперше його
+          запитує.
+        rotate_btn: Замінити ключ
+        rotate_confirm: Створити новий ключ підпису? Токени, підписані поточним ключем,
+          і далі працюватимуть.
+        status:
+          active: Активний
+          retired: Виведений з ужитку
+          retiring: Виводиться з ужитку
+        subtitle: Ключі, якими підписуються токени входу для %{platform_name}. Приватні
+          ключі ніколи не показуються.
+        table_aria: Ключі підпису
+        title: Ключі підпису
+        unavailable: Увімкніть вхід для інших застосунків, щоб створювати й замінювати
+          ключі.
+      rotate:
+        rotated: Новий ключ підпису активний.
+        unavailable: Увімкніть вхід для інших застосунків, щоб створювати й замінювати
+          ключі.
     page_authorship_notifier:
       added: You were added as an author on %{page_title}
       added_by: "%{actor_name} added you as an author on %{page_title}"
@@ -4000,6 +4031,14 @@ uk:
         host_url_hint: Канонічна публічна URL-адреса цієї платформи (наприклад, https://example.com).
           Використовується для її ідентифікації у федерації та генерації URL-адрес
           OAuth-ендпоінту. Для production має бути HTTPS.
+        identity_provider_enabled: Дозволити іншим застосункам здійснювати вхід через
+          цю платформу
+        identity_provider_heading: Вхід для інших застосунків
+        identity_provider_hint: Типово вимкнено. Коли ввімкнено, додані вами застосунки
+          можуть використовувати %{issuer} як постачальника входу (OpenID Connect).
+        identity_provider_keys: Ключі підпису
+        identity_provider_needs_encryption: Перш ніж увімкнути, задайте ключі шифрування
+          Active Record для цього застосунку.
         integrations_empty: Інтеграцій не встановлено.
         integrations_env_fallback: Використовується змінна середовища %{variable}.
           Збережене тут значення замінює її.

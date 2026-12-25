@@ -712,6 +712,9 @@ es:
       better_together/new_message_notifier: Notificador de mensajes nuevos
       better_together/new_message_notifier/notification: Notificación
       better_together/oauth_application: Aplicación OAuth
+      better_together/oidc_signing_key:
+        one: Clave de firma
+        other: Claves de firma
       better_together/page: Página
       better_together/person: Persona
       better_together/person_access_grant: Permiso de acceso personal
@@ -3223,6 +3226,32 @@ es:
       trusted_no: 'No'
       trusted_yes: Sí
       view: Ver aplicación
+    oidc_signing_keys:
+      index:
+        back_to_platform: Volver a la plataforma
+        header_activated: Activada
+        header_key: ID de clave
+        header_status: Estado
+        header_superseded: Sustituida
+        none: Todavía no hay clave de firma. Se crea la primera vez que una aplicación
+          la solicita.
+        rotate_btn: Rotar clave
+        rotate_confirm: "¿Crear una nueva clave de firma? Los tokens firmados con
+          la clave actual seguirán funcionando."
+        status:
+          active: Activa
+          retired: Retirada
+          retiring: En retirada
+        subtitle: Claves que firman los tokens de inicio de sesión de %{platform_name}.
+          Las claves privadas nunca se muestran.
+        table_aria: Claves de firma
+        title: Claves de firma
+        unavailable: Active el inicio de sesión para otras aplicaciones para crear
+          y rotar claves.
+      rotate:
+        rotated: Ya está activa una nueva clave de firma.
+        unavailable: Active el inicio de sesión para otras aplicaciones para crear
+          y rotar claves.
     page_authorship_notifier:
       added: Has sido añadido como autor en %{page_title}
       added_by: "%{actor_name} te añadió como autor en %{page_title}"
@@ -4006,6 +4035,15 @@ es:
         host_url_hint: La URL pública canónica de esta plataforma (p. ej. https://example.com).
           Se usa para identificarla en la federación y generar las URLs del endpoint
           OAuth. Debe ser HTTPS en producción.
+        identity_provider_enabled: Permitir que otras aplicaciones inicien sesión
+          con esta plataforma
+        identity_provider_heading: Inicio de sesión para otras aplicaciones
+        identity_provider_hint: Desactivado de forma predeterminada. Al activarlo,
+          las aplicaciones que agregue pueden usar %{issuer} como proveedor de inicio
+          de sesión (OpenID Connect).
+        identity_provider_keys: Claves de firma
+        identity_provider_needs_encryption: Configure las claves de cifrado de Active
+          Record de esta aplicación antes de activarlo.
         integrations_empty: No hay integraciones instaladas.
         integrations_env_fallback: Se usa la variable de entorno %{variable}. Un valor
           guardado aquí la reemplaza.

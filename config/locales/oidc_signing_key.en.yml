@@ -1,6 +1,0 @@
-en:
-  activerecord:
-    models:
-      better_together/oidc_signing_key:
-        one: Oidc signing key
-        other: Oidc signing keys

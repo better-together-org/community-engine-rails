@@ -714,6 +714,9 @@ fr:
       better_together/new_message_notifier: Notificateur de Nouveau Message
       better_together/new_message_notifier/notification: Notification
       better_together/oauth_application: Application OAuth
+      better_together/oidc_signing_key:
+        one: Clé de signature
+        other: Clés de signature
       better_together/page: Page
       better_together/person: Personne
       better_together/person_access_grant: Autorisation d'accès personnel
@@ -3244,6 +3247,32 @@ fr:
       trusted_no: Non
       trusted_yes: Oui
       view: Voir l'application
+    oidc_signing_keys:
+      index:
+        back_to_platform: Retour à la plateforme
+        header_activated: Activée
+        header_key: Identifiant de clé
+        header_status: État
+        header_superseded: Remplacée
+        none: Aucune clé de signature pour le moment. Elle est créée à la première
+          demande d’une application.
+        rotate_btn: Renouveler la clé
+        rotate_confirm: Créer une nouvelle clé de signature ? Les jetons signés avec
+          la clé actuelle restent valides.
+        status:
+          active: Active
+          retired: Retirée
+          retiring: En cours de retrait
+        subtitle: Clés qui signent les jetons de connexion de %{platform_name}. Les
+          clés privées ne sont jamais affichées.
+        table_aria: Clés de signature
+        title: Clés de signature
+        unavailable: Activez la connexion pour d’autres applications pour créer et
+          renouveler des clés.
+      rotate:
+        rotated: Une nouvelle clé de signature est active.
+        unavailable: Activez la connexion pour d’autres applications pour créer et
+          renouveler des clés.
     page_authorship_notifier:
       added: Vous avez été ajouté comme auteur sur %{page_title}
       added_by: "%{actor_name} vous a ajouté comme auteur sur %{page_title}"
@@ -4040,6 +4069,15 @@ fr:
         host_url_hint: L'URL publique canonique de cette plateforme (ex. https://example.com).
           Utilisée pour l'identifier dans la fédération et générer les URLs du point
           de terminaison OAuth. Doit être HTTPS en production.
+        identity_provider_enabled: Permettre à d’autres applications de connecter
+          les personnes avec cette plateforme
+        identity_provider_heading: Connexion pour d’autres applications
+        identity_provider_hint: Désactivé par défaut. Une fois activé, les applications
+          que vous ajoutez peuvent utiliser %{issuer} comme fournisseur de connexion
+          (OpenID Connect).
+        identity_provider_keys: Clés de signature
+        identity_provider_needs_encryption: Définissez les clés de chiffrement Active
+          Record de cette application avant d’activer cette option.
         integrations_empty: Aucune intégration n'est installée.
         integrations_env_fallback: La variable d'environnement %{variable} est utilisée.
           Une valeur enregistrée ici la remplace.
