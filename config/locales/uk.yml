@@ -2253,12 +2253,19 @@ uk:
     governance:
       robot_author: Автор-робот
     hazard_alerts:
+      attribution:
+        environment_canada: 'Джерело даних: Environment and Climate Change Canada'
       levels:
         orange: Помаранчевий
         red: Червоний
         statement: Повідомлення
         unknown: Попередження
         yellow: Жовтий
+      types:
+        advisory: Оголошення
+        statement: Спеціальне повідомлення
+        warning: Попередження
+        watch: Спостереження
     host_nav:
       label: Навігація хоста
       toggle: Навігація хоста

@@ -19,7 +19,7 @@ module BetterTogether
                                    colour:, text_colour:)
           end
         )
-        ATTRIBUTION = 'Data Source: Environment and Climate Change Canada'
+        PROVINCES = %w[AB BC MB NB NL NS NT NU ON PE QC SK YT].freeze
         LICENCE_URL = 'https://eccc-msc.github.io/open-data/licence/readme_en/'
         OFFICIAL_URLS = { 'en' => 'https://weather.gc.ca/?layers=alert',
                           'fr' => 'https://meteo.gc.ca/?layers=alert' }.freeze
@@ -30,17 +30,31 @@ module BetterTogether
         end
 
         def fetch(_scope)
-          features, complete = @client.fetch(province: config[:province])
+          features, complete = @client.fetch(province:)
           alerts, readable = EnvironmentCanada::Parser.parse(features)
           Result.new(alerts:, complete: complete && readable)
         end
 
         def level_scheme = SCHEME
-        def attribution = ATTRIBUTION
+        def attribution = I18n.t('better_together.hazard_alerts.attribution.environment_canada')
         def licence_url = LICENCE_URL
 
         def official_url(locale = I18n.locale)
           OFFICIAL_URLS.fetch(locale.to_s, OFFICIAL_URLS['en'])
+        end
+
+        private
+
+        # A filter the feed does not know matches nothing, which would read as "no alerts".
+        # YAML turns an unquoted ON into true, so anything but a known code is refused.
+        def province
+          value = config[:province]
+          return if value.nil? || value == ''
+
+          code = value.to_s.upcase
+          return code if PROVINCES.include?(code)
+
+          raise Error, "Unknown province #{value.inspect}; quote it in YAML, for example \"NL\""
         end
       end
     end

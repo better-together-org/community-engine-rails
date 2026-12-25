@@ -14,25 +14,33 @@ module BetterTogether
             @http = http
           end
 
+          # Offset paging can skip a feature if the feed changes between pages, so the answer
+          # is complete only if the total held still and that many distinct features arrived.
+          #
           # @return [Array(Array<Hash>, Boolean)] the features and whether that is all of them
           def fetch(province: nil)
             features = []
+            totals = []
             MAX_PAGES.times do
-              body = page(province, features.size)
-              batch = body.fetch('features')
+              batch, total = page(province, features.size)
               features.concat(batch)
-              return [features, true] if features.size >= body.fetch('numberMatched')
-              break if batch.empty?
+              totals << total
+              break if batch.empty? || features.size >= total
             end
-            [features, false]
+            [features, complete?(features, totals)]
           end
 
           private
 
+          def complete?(features, totals)
+            totals.uniq.one? && features.map { |feature| feature['id'] || feature }.uniq.size >= totals.first
+          end
+
           def page(province, offset)
-            params = { f: 'json', limit: PAGE_SIZE, offset:, province: province.presence }.compact
-            JSON.parse(@http.get(URL, params:))
-          rescue JSON::ParserError, KeyError => e
+            params = { f: 'json', limit: PAGE_SIZE, offset:, province: }.compact
+            body = JSON.parse(@http.get(URL, params:))
+            [body.fetch('features'), Integer(body.fetch('numberMatched'))]
+          rescue JSON::ParserError, KeyError, TypeError, ArgumentError => e
             raise Base::Error, "Unreadable alert feed: #{e.message}"
           end
         end

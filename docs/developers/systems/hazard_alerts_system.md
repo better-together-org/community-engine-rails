@@ -51,8 +51,8 @@ Subclass `HazardAlerts::Providers::Base`, implement `fetch(scope)` and `level_sc
 
 ## Environment Canada (`environment_canada`)
 
-Weather alerts from the `weather-alerts` collection on `api.weather.gc.ca`. Set `config: { province: NL }` to read
-one province. Area codes are forecast zone ids (the `FEATURE_ID` of `public-standard-forecast-zones`).
+Weather alerts from the `weather-alerts` collection on `api.weather.gc.ca`. Set `config: { province: 'NL' }` to read
+one province. Quote the code: YAML reads an unquoted `ON` as `true`, and an unknown code is refused. Area codes are forecast zone ids (the `FEATURE_ID` of `public-standard-forecast-zones`).
 
 | Feed | Stored |
 |---|---|
@@ -65,4 +65,29 @@ one province. Area codes are forecast zone ids (the `FEATURE_ID` of `public-stan
 
 English and French text come from the feed. Data licence: ECCC Data Services End-use Licence (attribution shown).
 
-![From provider to core](../../diagrams/exports/png/hazard_alerts_provider_flow.png)
+```mermaid
+flowchart LR
+    subgraph Service
+        F[weather alert feed]
+        G[another country's feed]
+    end
+    subgraph Providers
+        E[EnvironmentCanada client and parser]
+        H[a host or future provider]
+    end
+    subgraph Core
+        N[AlertData in CAP terms]
+        S[LevelScheme]
+        R[RefreshSource]
+        DB[(alerts)]
+    end
+    F --> E --> N
+    G --> H --> N
+    E -. declares .-> S
+    H -. declares .-> S
+    N --> R --> DB
+    S --> V[pages and map]
+    DB --> V
+```
+
+[Source](../../diagrams/source/hazard_alerts_provider_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_provider_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_provider_flow.svg)

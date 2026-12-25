@@ -8,10 +8,6 @@ module BetterTogether
         # forecast zone and alert code, which is the alert's identity.
         class Parser
           SEVERITY = { 'Moderate' => 'Moderate', 'High' => 'Severe', 'Extreme' => 'Extreme' }.freeze
-          TYPE_LABELS = {
-            'warning' => %w[Warning Avertissement], 'watch' => %w[Watch Veille],
-            'advisory' => %w[Advisory Avis], 'statement' => ['Special statement', 'Bulletin spécial']
-          }.freeze
 
           # @return [Array(Array<AlertData>, Boolean)] alerts and whether every feature was readable
           def self.parse(features)
@@ -45,7 +41,7 @@ module BetterTogether
             AlertData.new(external_key: @key, active: @properties['status_en'] != 'ended',
                           event_code: @properties['alert_code'], level_key:,
                           severity: SEVERITY.fetch(@properties['impact_en'], 'Unknown'),
-                          texts: { 'en' => text('en', 0), 'fr' => text('fr', 1) },
+                          texts: { 'en' => text('en'), 'fr' => text('fr') },
                           area_codes: [@properties['feature_id']], geometry: @geometry, **times)
           end
 
@@ -59,11 +55,23 @@ module BetterTogether
             'statement' if @properties['alert_type'] == 'statement'
           end
 
-          def text(language, index)
-            { 'title' => @properties["alert_name_#{language}"].to_s.upcase_first,
-              'type_label' => TYPE_LABELS.dig(@properties['alert_type'], index),
-              'area_name' => @properties["feature_name_#{language}"],
-              'description' => @properties["alert_text_#{language}"] }
+          # A field the feed leaves out in one language is shown from the English.
+          def text(language)
+            { 'title' => field('alert_name', language).to_s.upcase_first,
+              'type_label' => type_label(language),
+              'area_name' => field('feature_name', language),
+              'description' => field('alert_text', language) }
+          end
+
+          def field(name, language)
+            @properties["#{name}_#{language}"].presence || @properties["#{name}_en"]
+          end
+
+          def type_label(language)
+            type = @properties['alert_type'].to_s
+            return type.upcase_first unless %w[warning watch advisory statement].include?(type)
+
+            I18n.t("better_together.hazard_alerts.types.#{type}", locale: language)
           end
 
           def times

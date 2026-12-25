@@ -2217,12 +2217,19 @@ en:
     governance:
       robot_author: Robot author
     hazard_alerts:
+      attribution:
+        environment_canada: 'Data Source: Environment and Climate Change Canada'
       levels:
         orange: Orange
         red: Red
         statement: Statement
         unknown: Alert
         yellow: Yellow
+      types:
+        advisory: Advisory
+        statement: Special statement
+        warning: Warning
+        watch: Watch
     host_nav:
       label: Host navigation
       toggle: Host navigation

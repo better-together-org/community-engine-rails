@@ -2232,12 +2232,19 @@ es:
     governance:
       robot_author: Autor robótico
     hazard_alerts:
+      attribution:
+        environment_canada: 'Fuente de datos: Environment and Climate Change Canada'
       levels:
         orange: Naranja
         red: Rojo
         statement: Boletín
         unknown: Alerta
         yellow: Amarillo
+      types:
+        advisory: Aviso
+        statement: Boletín especial
+        warning: Advertencia
+        watch: Vigilancia
     host_nav:
       label: Navegación del anfitrión
       toggle: Navegación del anfitrión

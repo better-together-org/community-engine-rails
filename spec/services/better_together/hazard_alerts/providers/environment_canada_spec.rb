@@ -51,6 +51,37 @@ RSpec.describe BetterTogether::HazardAlerts::Providers::EnvironmentCanada do
     end
   end
 
+  it 'refuses a province the feed would silently match nothing for' do
+    [true, 'XX'].each do |province|
+      expect { described_class.new({ 'province' => province }).fetch(scope) }
+        .to raise_error(BetterTogether::HazardAlerts::Providers::Base::Error, /province/)
+    end
+  end
+
+  it 'says the response is incomplete when the total changes between pages' do
+    first, second = JSON.parse(feed).fetch('features').each_slice(3).first(2)
+    stub_request(:get, url).to_return({ body: { features: first, numberMatched: 8 }.to_json },
+                                      { body: { features: second, numberMatched: 6 }.to_json })
+
+    expect(provider.fetch(scope).complete).to be(false)
+  end
+
+  it 'reports a response without its fields as unreadable' do
+    stub_feed(body: '{"code":"error"}')
+
+    expect { provider.fetch(scope) }.to raise_error(BetterTogether::HazardAlerts::Providers::Base::Error)
+  end
+
+  it 'shows English where the feed leaves French out' do
+    body = JSON.parse(feed)
+    body['features'].each { |item| item['properties']['alert_text_fr'] = nil }
+    stub_feed(body: body.to_json)
+
+    alert = provider.fetch(scope).alerts.first
+
+    expect(alert.texts.dig('fr', 'description')).to eq(alert.texts.dig('en', 'description'))
+  end
+
   it 'says the response is incomplete when the feed has more than it returned' do
     body = JSON.parse(feed).merge('numberMatched' => 900)
     stub_request(:get, url).to_return({ body: body.to_json }, { body: body.merge('features' => []).to_json })
