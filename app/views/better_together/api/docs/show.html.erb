@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= t('better_together.api.docs.title') %></title>
+    <link rel="stylesheet" href="<%= "#{request.path.chomp('/')}/assets/swagger-ui.css" %>">
+    <link rel="stylesheet" href="<%= "#{request.path.chomp('/')}/assets/docs.css" %>">
+  </head>
+  <body class="api-docs">
+    <a class="api-docs-skip-link" href="#api-docs-main"><%= t('better_together.api.docs.skip_to_content') %></a>
+    <main id="api-docs-main" tabindex="-1">
+      <header class="api-docs-header">
+        <h1 id="api-docs-heading"><%= t('better_together.api.docs.heading') %></h1>
+        <p><%= t('better_together.api.docs.intro') %></p>
+        <% if @definitions.size > 1 %>
+          <nav id="api-docs-definitions" aria-label="<%= t('better_together.api.docs.definitions_label') %>">
+            <ul>
+              <% @definitions.each_with_index do |(_url, name), index| %>
+                <li>
+                  <a href="?<%= { definition: index, locale: I18n.locale }.to_query %>"
+                     <% if index == @selected %>aria-current="page"<% end %>><%= name %></a>
+                </li>
+              <% end %>
+            </ul>
+          </nav>
+        <% end %>
+      </header>
+      <noscript><p class="api-docs-message"><%= t('better_together.api.docs.no_script') %></p></noscript>
+      <p id="api-docs-load-error" class="api-docs-message" role="alert" hidden>
+        <%= t('better_together.api.docs.load_error') %>
+        <a href="<%= @definitions[@selected].first %>"><%= t('better_together.api.docs.open_document') %></a>
+      </p>
+      <div id="swagger-ui" data-document-url="<%= @definitions[@selected].first %>"
+           data-servers-label="<%= t('better_together.api.docs.servers_label') %>"></div>
+    </main>
+    <script src="<%= "#{request.path.chomp('/')}/assets/swagger-ui-bundle.js" %>"></script>
+    <script src="<%= "#{request.path.chomp('/')}/assets/docs.js" %>"></script>
+  </body>
+</html>

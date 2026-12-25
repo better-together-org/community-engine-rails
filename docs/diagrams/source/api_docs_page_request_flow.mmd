@@ -1,0 +1,14 @@
+flowchart TD
+    A[Visitor opens /api/docs] --> B{Known locale in the address?}
+    B -->|yes| C[Page in that language]
+    B -->|no| D[Page in the default language]
+    C --> E[Browser loads the styles and scripts from this platform]
+    D --> E
+    E --> F[docs.js requests the chosen OpenAPI document]
+    F -->|not found or blocked| G[Error message with a link to the document]
+    F -->|engine document| H[Server address set to this platform and route scope]
+    F -->|host app document| I[Served by the host app]
+    H --> J[Swagger UI lists the operations]
+    I --> J
+    J --> K[Try it out calls this platform under the API's normal access rules]
+    A2[Request for any other asset name] --> L[404]

@@ -1,0 +1,65 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  module Api
+    # Public API reference: the page, the OpenAPI document and the Swagger UI assets. It needs no sign-in, platform
+    # record or host layout, so it renders the same on every platform.
+    class DocsController < ActionController::Base # rubocop:disable Rails/ApplicationController
+      ASSET_TYPES = {
+        'swagger-ui-bundle.js' => 'text/javascript',
+        'swagger-ui.css' => 'text/css',
+        'docs.js' => 'text/javascript',
+        'docs.css' => 'text/css'
+      }.freeze
+
+      layout false
+
+      protect_from_forgery with: :exception
+
+      # Rails refuses to answer a plain GET with JavaScript; these are static files with nothing per-user in them.
+      skip_after_action :verify_same_origin_request, only: :asset
+
+      around_action :use_requested_locale, only: :show
+
+      def show
+        @definitions = definitions
+        choice = params[:definition].to_s.to_i
+        @selected = choice.between?(0, @definitions.size - 1) ? choice : 0
+      end
+
+      # The committed document with the server set to the platform that is serving it.
+      def openapi
+        document = YAML.safe_load_file(BetterTogether::Engine.root.join('swagger/v1/swagger.yaml'))
+        document['servers'] = [{ 'url' => server_url }]
+        render plain: document.to_yaml, content_type: 'application/yaml'
+      end
+
+      def asset
+        type = ASSET_TYPES[params[:name]]
+        return head :not_found unless type
+
+        expires_in 1.hour, public: true
+        send_file BetterTogether::Engine.root.join('lib/better_together/api_docs/assets', params[:name]),
+                  type:, disposition: :inline
+      end
+
+      private
+
+      def definitions
+        own = ["#{request.path.chomp('/')}/v1/swagger.yaml", t('better_together.api.docs.default_definition')]
+        [own, *BetterTogether.swagger_additional_endpoints]
+      end
+
+      def server_url
+        # script_name is the prefix the host app mounts the engine under.
+        [request.script_name.chomp('/'), BetterTogether.route_scope_path.to_s.delete_prefix('/')].join('/').chomp('/').presence || '/'
+      end
+
+      def use_requested_locale(&)
+        requested = params[:locale].to_s
+        locale = I18n.available_locales.map(&:to_s).include?(requested) ? requested : I18n.default_locale
+        I18n.with_locale(locale, &)
+      end
+    end
+  end
+end

@@ -910,6 +910,20 @@ es:
         submit: Aceptar Acuerdos y Continuar
         title: Revisar Acuerdos Requeridos
         view_agreement: Ver Acuerdo
+    api:
+      docs:
+        default_definition: API principal
+        definitions_label: Definiciones de la API
+        heading: Referencia de la API
+        intro: Todos los puntos de acceso de esta plataforma. Inicia sesión con las
+          operaciones de autenticación y usa Authorize para probar llamadas.
+        load_error: No se pudo cargar el documento de la API.
+        no_script: Esta página necesita JavaScript. El documento de la API también
+          está disponible en YAML.
+        open_document: Abrir el documento
+        servers_label: Servidores
+        skip_to_content: Saltar al contenido
+        title: Referencia de la API
     application:
       name: Mejores Juntos
     authorable_contributor_visibility:

@@ -11,6 +11,8 @@ RSpec.describe 'uploads gallery', :js do # rubocop:disable Metrics/BlockLength
   before do
     configure_host_platform
     login_as_platform_manager
+    # The library also offers public Image blocks; drop any an earlier example left behind.
+    BetterTogether::Content::Image.find_each(&:destroy)
     # Malware scanning is disabled by default (ENV-gated) — this spec exercises
     # the content-security review/release workflow, so it must be enabled.
     allow(BetterTogether::ContentSecurity::Configuration).to receive_messages(enabled?: true, enabled_for_surface?: true)

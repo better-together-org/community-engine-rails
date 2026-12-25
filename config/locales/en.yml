@@ -915,6 +915,20 @@ en:
         submit: Accept Agreements and Continue
         title: Review Required Agreements
         view_agreement: View Agreement
+    api:
+      docs:
+        default_definition: Core API
+        definitions_label: API definitions
+        heading: API reference
+        intro: Every endpoint of this platform. Sign in through the Authentication
+          operations, then use Authorize to try calls.
+        load_error: The API document could not be loaded.
+        no_script: This page needs JavaScript. The API document is also available
+          as YAML.
+        open_document: Open the document
+        servers_label: Servers
+        skip_to_content: Skip to content
+        title: API reference
     application:
       name: Better Together
     authorable_contributor_visibility:
