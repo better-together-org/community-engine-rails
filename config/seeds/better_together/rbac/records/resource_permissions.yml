@@ -345,3 +345,10 @@ records:
     resource_type: BetterTogether::Community
     protected: true
   position: 15
+- key: manage_platform_support
+  attributes:
+    action: manage
+    target: platform_support
+    resource_type: BetterTogether::Platform
+    protected: true
+  position: 31

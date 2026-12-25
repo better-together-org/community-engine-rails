@@ -22,6 +22,10 @@ classifications:
     label: Safety sensitive
     description: Reports, disclosures and safety case data. Reviewed only through a logged safety review path.
     standing_role_may_read: false
+  support_correspondence:
+    label: Support correspondence
+    description: What a person sends to their platform's support staff, and the staff answers. Holders of manage_platform_support on the recipient platform read it, the requester reads all but internal notes, and it grants no access to any other member content.
+    standing_role_may_read: true
   outbound_message:
     label: Outbound message
     description: A message a platform or community addresses to its members, and who it is for. Those who may send it read it, recipients read it once sent, and platform managers read sent announcements of public communities only; the rows enforce that. It grants no access to any other member content.

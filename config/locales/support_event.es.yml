@@ -1,0 +1,6 @@
+es:
+  activerecord:
+    models:
+      better_together/support_event:
+        one: Support event
+        other: Support events

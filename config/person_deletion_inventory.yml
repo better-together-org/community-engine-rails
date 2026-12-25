@@ -199,6 +199,38 @@ entries:
     foreign_key: status_changed_by_id
     action: anonymize
 
+  - key: BetterTogether::SupportRequest#requester
+    kind: model_reference
+    owner: person
+    model: BetterTogether::SupportRequest
+    association: requester
+    foreign_key: requester_id
+    action: anonymize
+
+  - key: BetterTogether::SupportRequest#assignee
+    kind: model_reference
+    owner: person
+    model: BetterTogether::SupportRequest
+    association: assignee
+    foreign_key: assignee_id
+    action: anonymize
+
+  - key: BetterTogether::SupportMessage#author
+    kind: model_reference
+    owner: person
+    model: BetterTogether::SupportMessage
+    association: author
+    foreign_key: author_id
+    action: anonymize
+
+  - key: BetterTogether::SupportEvent#actor
+    kind: model_reference
+    owner: person
+    model: BetterTogether::SupportEvent
+    association: actor
+    foreign_key: actor_id
+    action: anonymize
+
   - key: BetterTogether::PersonPurgeAudit#person
     kind: model_reference
     owner: person

@@ -4545,6 +4545,676 @@
           "public": "deny"
         }
       }
+    },
+    "support_event": {
+      "create": {
+        "anonymous": {
+          "open": "deny"
+        },
+        "blocked_user": {
+          "open": "deny"
+        },
+        "community_contributor": {
+          "open": "deny"
+        },
+        "community_member": {
+          "open": "deny"
+        },
+        "community_organizer": {
+          "open": "deny"
+        },
+        "platform_manager": {
+          "open": "deny"
+        },
+        "platform_steward": {
+          "open": "deny"
+        },
+        "record_owner": {
+          "open": "deny"
+        },
+        "signed_in_non_member": {
+          "open": "deny"
+        }
+      },
+      "scope": {
+        "anonymous": {
+          "open": "deny"
+        },
+        "blocked_user": {
+          "open": "deny"
+        },
+        "community_contributor": {
+          "open": "deny"
+        },
+        "community_member": {
+          "open": "deny"
+        },
+        "community_organizer": {
+          "open": "deny"
+        },
+        "platform_manager": {
+          "open": "allow"
+        },
+        "platform_steward": {
+          "open": "allow"
+        },
+        "record_owner": {
+          "open": "deny"
+        },
+        "signed_in_non_member": {
+          "open": "deny"
+        }
+      },
+      "show": {
+        "anonymous": {
+          "open": "deny"
+        },
+        "blocked_user": {
+          "open": "deny"
+        },
+        "community_contributor": {
+          "open": "deny"
+        },
+        "community_member": {
+          "open": "deny"
+        },
+        "community_organizer": {
+          "open": "deny"
+        },
+        "platform_manager": {
+          "open": "allow"
+        },
+        "platform_steward": {
+          "open": "allow"
+        },
+        "record_owner": {
+          "open": "deny"
+        },
+        "signed_in_non_member": {
+          "open": "deny"
+        }
+      }
+    },
+    "support_message": {
+      "create": {
+        "anonymous": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "blocked_user": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_contributor": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_organizer": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "platform_manager": {
+          "internal_note": "allow",
+          "open": "allow"
+        },
+        "platform_steward": {
+          "internal_note": "allow",
+          "open": "allow"
+        },
+        "record_owner": {
+          "internal_note": "deny",
+          "open": "allow"
+        },
+        "signed_in_non_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        }
+      },
+      "destroy": {
+        "anonymous": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "blocked_user": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_contributor": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_organizer": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "platform_manager": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "platform_steward": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "record_owner": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "signed_in_non_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        }
+      },
+      "scope": {
+        "anonymous": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "blocked_user": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_contributor": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_organizer": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "platform_manager": {
+          "internal_note": "allow",
+          "open": "allow"
+        },
+        "platform_steward": {
+          "internal_note": "allow",
+          "open": "allow"
+        },
+        "record_owner": {
+          "internal_note": "deny",
+          "open": "allow"
+        },
+        "signed_in_non_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        }
+      },
+      "show": {
+        "anonymous": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "blocked_user": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_contributor": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_organizer": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "platform_manager": {
+          "internal_note": "allow",
+          "open": "allow"
+        },
+        "platform_steward": {
+          "internal_note": "allow",
+          "open": "allow"
+        },
+        "record_owner": {
+          "internal_note": "deny",
+          "open": "allow"
+        },
+        "signed_in_non_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        }
+      },
+      "update": {
+        "anonymous": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "blocked_user": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_contributor": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "community_organizer": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "platform_manager": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "platform_steward": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "record_owner": {
+          "internal_note": "deny",
+          "open": "deny"
+        },
+        "signed_in_non_member": {
+          "internal_note": "deny",
+          "open": "deny"
+        }
+      }
+    },
+    "support_request": {
+      "create": {
+        "anonymous": {
+          "new": "allow"
+        },
+        "blocked_user": {
+          "new": "na"
+        },
+        "community_contributor": {
+          "new": "allow"
+        },
+        "community_member": {
+          "new": "allow"
+        },
+        "community_organizer": {
+          "new": "allow"
+        },
+        "platform_manager": {
+          "new": "allow"
+        },
+        "platform_steward": {
+          "new": "allow"
+        },
+        "record_owner": {
+          "new": "na"
+        },
+        "signed_in_non_member": {
+          "new": "allow"
+        }
+      },
+      "destroy": {
+        "anonymous": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "blocked_user": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_contributor": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_organizer": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_manager": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_steward": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "record_owner": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "signed_in_non_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        }
+      },
+      "escalate": {
+        "anonymous": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "blocked_user": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_contributor": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_organizer": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_manager": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_steward": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "record_owner": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "signed_in_non_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        }
+      },
+      "index": {
+        "anonymous": {
+          "any": "deny"
+        },
+        "blocked_user": {
+          "any": "na"
+        },
+        "community_contributor": {
+          "any": "allow"
+        },
+        "community_member": {
+          "any": "allow"
+        },
+        "community_organizer": {
+          "any": "allow"
+        },
+        "platform_manager": {
+          "any": "allow"
+        },
+        "platform_steward": {
+          "any": "allow"
+        },
+        "record_owner": {
+          "any": "na"
+        },
+        "signed_in_non_member": {
+          "any": "allow"
+        }
+      },
+      "reopen": {
+        "anonymous": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "blocked_user": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_contributor": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_organizer": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_manager": {
+          "closed": "allow",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_steward": {
+          "closed": "allow",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "record_owner": {
+          "closed": "allow",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "signed_in_non_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        }
+      },
+      "reply": {
+        "anonymous": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "blocked_user": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_contributor": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_organizer": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_manager": {
+          "closed": "deny",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "platform_steward": {
+          "closed": "deny",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "record_owner": {
+          "closed": "deny",
+          "open": "allow",
+          "unconfirmed": "allow"
+        },
+        "signed_in_non_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        }
+      },
+      "scope": {
+        "anonymous": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "blocked_user": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_contributor": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_organizer": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_manager": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "platform_steward": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "record_owner": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "allow"
+        },
+        "signed_in_non_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        }
+      },
+      "show": {
+        "anonymous": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "blocked_user": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_contributor": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_organizer": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_manager": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "platform_steward": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "record_owner": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "allow"
+        },
+        "signed_in_non_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        }
+      },
+      "update": {
+        "anonymous": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "blocked_user": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_contributor": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "community_organizer": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "platform_manager": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "platform_steward": {
+          "closed": "allow",
+          "open": "allow",
+          "unconfirmed": "deny"
+        },
+        "record_owner": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        },
+        "signed_in_non_member": {
+          "closed": "deny",
+          "open": "deny",
+          "unconfirmed": "deny"
+        }
+      }
     }
   },
   "version": 1

@@ -1,0 +1,134 @@
+# Access contract: support requests. See communities.yml for how rows are matched.
+# Two platforms (a hosted platform and its operator) are covered by the policy specs, not this probe,
+# which runs on the host platform. Escalation needs an operator, which the host platform has none of.
+subsystem: support
+title: Support
+summary: Help requests from a person to their platform's support staff, and from a hosted platform to its operator.
+
+policy_pattern: ^support_
+deferred_policies: {}
+
+controllers: []
+controller_allowlist: {}
+
+decisions: {}
+
+resources:
+  support_request:
+    model: BetterTogether::SupportRequest
+    policy: BetterTogether::SupportRequestPolicy
+    classification: support_correspondence
+    title: Support request
+    states: [unconfirmed, open, closed]
+    permissions: [manage_platform_support]
+    controllers: []
+    rules:
+      - {id: own_request, question: "Is the actor the requester, on the platform it came from?", on_yes: allow}
+      - {id: recipient_staff, question: "Does the actor hold manage_platform_support on the recipient platform, for a confirmed request?", on_yes: allow}
+      - {id: public_form, question: "Is this a new request?", on_yes: allow}
+      - {id: signed_in, question: "Is the actor signed in?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [anonymous], outcome: deny, rule: default_deny, reason: "Guests use their private link."}
+          - {outcome: allow, rule: signed_in, reason: "Anyone signed in may open the list; the scope filters it."}
+      show:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters read their own request."}
+          - {states: [open, closed], personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff answer requests addressed to their platform."}
+          - {states: [unconfirmed], personas: [platform_manager, platform_steward], outcome: deny, rule: default_deny, reason: "Staff see nothing before the address is confirmed."}
+          - {outcome: deny, rule: default_deny, reason: "Nothing else grants it."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: allow, rule: public_form, reason: "Anyone may ask for help."}
+      reply:
+        rows:
+          - {states: [closed], outcome: deny, rule: default_deny, reason: "A closed request is reopened before anyone replies."}
+          - {personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters reply on their own request."}
+          - {states: [open], personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff reply."}
+          - {outcome: deny, rule: default_deny, reason: "Nothing else grants it."}
+      reopen:
+        rows:
+          - {states: [closed], personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters reopen."}
+          - {states: [closed], personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff reopen."}
+          - {outcome: deny, rule: default_deny, reason: "Nothing else grants it."}
+      update:
+        rows:
+          - {states: [open, closed], personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff claim, assign and set status."}
+          - {outcome: deny, rule: default_deny, reason: "Nothing else grants it."}
+      escalate:
+        rows:
+          - {outcome: deny, rule: default_deny, reason: "Nothing else grants it."}
+      destroy:
+        rows:
+          - {outcome: deny, rule: default_deny, reason: "Closing is the end state; nobody deletes a request."}
+      scope:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters read their own request."}
+          - {states: [open, closed], personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff answer requests addressed to their platform."}
+          - {states: [unconfirmed], personas: [platform_manager, platform_steward], outcome: deny, rule: default_deny, reason: "Staff see nothing before the address is confirmed."}
+          - {outcome: deny, rule: default_deny, reason: "Nothing else grants it."}
+
+  support_message:
+    model: BetterTogether::SupportMessage
+    policy: BetterTogether::SupportMessagePolicy
+    classification: support_correspondence
+    title: Support message
+    states: [open, internal_note]
+    permissions: [manage_platform_support]
+    controllers: []
+    rules:
+      - {id: own_request, question: "Is the actor the requester, on the platform it came from?", on_yes: allow}
+      - {id: recipient_staff, question: "Does the actor hold manage_platform_support on the recipient platform, for a confirmed request?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {states: [open], personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters read replies on their own request."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff read the thread and notes."}
+          - {outcome: deny, rule: default_deny, reason: "Internal notes and other people's threads stay closed."}
+      create:
+        rows:
+          - {states: [open], personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters read replies on their own request."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff read the thread and notes."}
+          - {outcome: deny, rule: default_deny, reason: "Internal notes and other people's threads stay closed."}
+      update:
+        rows:
+          - {outcome: deny, rule: default_deny, reason: "Messages are not edited."}
+      destroy:
+        rows:
+          - {outcome: deny, rule: default_deny, reason: "Messages are not deleted."}
+      scope:
+        rows:
+          - {states: [open], personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters read replies on their own request."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff read the thread and notes."}
+          - {outcome: deny, rule: default_deny, reason: "Internal notes and other people's threads stay closed."}
+
+  support_event:
+    model: BetterTogether::SupportEvent
+    policy: BetterTogether::SupportEventPolicy
+    classification: support_correspondence
+    title: Support history
+    states: [open]
+    permissions: [manage_platform_support]
+    controllers: []
+    rules:
+      - {id: recipient_staff, question: "Does the actor hold manage_platform_support on the recipient platform, for a confirmed request?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff read the history."}
+          - {outcome: deny, rule: default_deny, reason: "The history is for support staff."}
+      create:
+        rows:
+          - {outcome: deny, rule: default_deny, reason: "Only the app writes the history."}
+      scope:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff read the history."}
+          - {outcome: deny, rule: default_deny, reason: "The history is for support staff."}

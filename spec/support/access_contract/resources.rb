@@ -10,7 +10,7 @@ module AccessContractProbe
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
        JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, PlatformBroadcastProbe, CommunityBroadcastProbe,
        CategoryProbe, FollowProbe,
-       PostReadStateProbe]
+       PostReadStateProbe, SupportRequestProbe, SupportMessageProbe, SupportEventProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -628,6 +628,77 @@ module AccessContractProbe
           [privacy, BetterTogether::Comment.create!(commentable: post, creator: @owner.person, content: 'First reply',
                                                     platform: world.host)]
         end
+      end
+    end
+
+    # Requests addressed to the host platform; "record_owner" is the person who asked.
+    class SupportBase < Base
+      def owner_for(_state) = @owner
+
+      def record_for(target, state)
+        return self.class::MODEL.constantize.new(platform: world.host, recipient_platform: world.host) if target == :new
+
+        @records.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        @owner = world.new_user
+        @records = build_records
+      end
+
+      def support_request(status)
+        create(:better_together_support_request, platform: world.host, requester: @owner.person, status:)
+      end
+    end
+
+    class SupportRequestProbe < SupportBase
+      KEY = 'support_request'
+      POLICY = 'BetterTogether::SupportRequestPolicy'
+      MODEL = 'BetterTogether::SupportRequest'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'reply' => %i[reply? subject], 'reopen' => %i[reopen? subject], 'update' => %i[update? subject],
+        'escalate' => %i[escalate? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      private
+
+      def build_records
+        %w[unconfirmed open closed].index_with { |status| support_request(status) }
+      end
+    end
+
+    class SupportMessageProbe < SupportBase
+      KEY = 'support_message'
+      POLICY = 'BetterTogether::SupportMessagePolicy'
+      MODEL = 'BetterTogether::SupportMessage'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? subject], 'update' => %i[update? subject],
+        'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      private
+
+      def build_records
+        request = support_request('open')
+        { 'open' => 'reply', 'internal_note' => 'internal_note' }.transform_values do |kind|
+          create(:better_together_support_message, support_request: request, kind:)
+        end
+      end
+    end
+
+    class SupportEventProbe < SupportBase
+      KEY = 'support_event'
+      POLICY = 'BetterTogether::SupportEventPolicy'
+      MODEL = 'BetterTogether::SupportEvent'
+      ACTIONS = { 'show' => %i[show? subject], 'create' => %i[create? subject], 'scope' => :scope }.freeze
+
+      private
+
+      def build_records
+        { 'open' => create(:better_together_support_event, support_request: support_request('open')) }
       end
     end
   end
