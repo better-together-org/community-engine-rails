@@ -2,10 +2,10 @@
 <% offer = notification.offer %>
 <% request_record = notification.request %>
 <% viewer = notification.recipient %>
-<% own_offer = offer.creator_id == viewer.id %>
+<% own_offer = offer&.creator_id == viewer.id %>
 <%# Checked at display time too: older notifications and later privacy changes. %>
 <% counterpart = own_offer ? request_record : offer %>
-<% visible = BetterTogether::Joatu::Matchmaker.visible_to?(counterpart, viewer.user) %>
+<% visible = offer && request_record && BetterTogether::Joatu::Matchmaker.visible_to?(counterpart, viewer.user) %>
 <%= render layout: 'better_together/notifications/notification',
            locals: { notification: notification,
                      notification_title: t('better_together.joatu.matches.notification.title'),

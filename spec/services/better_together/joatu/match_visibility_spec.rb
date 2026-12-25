@@ -115,6 +115,29 @@ RSpec.describe 'Joatu match visibility' do # rubocop:disable RSpec/DescribeClass
     end
   end
 
+  describe 'blocks and limited roles' do
+    let(:matchmaker) { BetterTogether::Joatu::Matchmaker }
+
+    it 'hides a post across a block a manager made, whom the manager scope would not filter' do
+      manager = BetterTogether::User.find_by(email: 'manager@example.test') ||
+                create(:better_together_user, :confirmed, :platform_steward, email: 'manager@example.test')
+      shared = request('community')
+      BetterTogether::PersonBlock.create!(blocker: manager.person, blocked: request_person)
+
+      expect(matchmaker.visible_to?(shared, manager)).to be(false)
+    end
+
+    it 'never lists a connection request for someone who only manages Joatu' do
+      viewer = offer_person.user
+      allow(viewer).to receive(:permitted_to?) { |permission, *| permission.to_s == 'manage_joatu' }
+      connection = create(:better_together_joatu_connection_request, creator: request_person, privacy: 'community')
+      own_offer = create(:better_together_joatu_offer, creator: offer_person, categories: [connection.categories.first],
+                                                       target: connection.target)
+
+      expect(matchmaker.visible_matches(own_offer, viewer)).not_to include(connection)
+    end
+  end
+
   describe '.visible_matches' do
     it 'hides a private request from the offer owner' do
       private_request = request('private')

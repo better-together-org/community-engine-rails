@@ -39,6 +39,17 @@ RSpec.describe 'Joatu match privacy DOM contract', :as_user, type: :request do
     expect(response.body).not_to include('Unshared request name')
   end
 
+  it 'still renders the list when a matched post has been deleted' do
+    offer = create(:better_together_joatu_offer, creator: person, categories: [category])
+    request = create(:better_together_joatu_request, categories: [category], privacy: 'community')
+    BetterTogether::Joatu::MatchNotifier.with(offer:, request:, record: offer).deliver(person)
+    request.destroy!
+
+    get better_together.notifications_path(locale:)
+
+    expect(response).to have_http_status(:ok)
+  end
+
   # The navbar dropdown caches fragments, which must not outlive the viewer's access.
   it 'never caches match notifications in the dropdown' do
     offer = create(:better_together_joatu_offer, creator: person, categories: [category])

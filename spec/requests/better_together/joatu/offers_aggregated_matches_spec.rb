@@ -16,8 +16,8 @@ RSpec.describe 'Offers aggregated matches', :as_user do
     cat = create(:better_together_joatu_category)
 
     my_offer = create(:better_together_joatu_offer, creator: my_person, categories: [cat])
-    other_request = create(:better_together_joatu_request, categories: [cat], privacy: 'community')
-    private_request = create(:better_together_joatu_request, categories: [cat], privacy: 'private')
+    other_request = create(:better_together_joatu_request, categories: [cat], privacy: 'community', name: 'Shared request for matching')
+    private_request = create(:better_together_joatu_request, categories: [cat], privacy: 'private', name: 'Unshared request held back')
 
     # Visit the offers index
     get better_together.joatu_offers_path(locale: I18n.locale)

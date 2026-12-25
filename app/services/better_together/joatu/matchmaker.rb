@@ -107,10 +107,10 @@ module BetterTogether
 
       # Whether the user (nil for a guest) could open the offer or request.
       def self.visible_to?(record, user)
+        return false if user&.person&.block_between?(record.creator)
+
         # Another person's access is judged without the acting agent credential's community limit.
-        Current.set(platform: record.platform, credential_community: nil) do
-          policy_class(record).new(user, record).show?
-        end
+        Current.set(platform: record.platform, credential_community: nil) { policy_class(record).new(user, record).show? }
       end
 
       def self.policy_class(record)
@@ -125,8 +125,11 @@ module BetterTogether
         BetterTogether::Joatu::OfferPolicy::Scope.new(user, BetterTogether::Joatu::Offer).resolve.select(:id)
       end
 
+      # Connection requests are left to visible_connection_request_ids, which follows show?.
       def self.visible_request_ids(user)
-        BetterTogether::Joatu::RequestPolicy::Scope.new(user, BetterTogether::Joatu::Request).resolve.select(:id)
+        BetterTogether::Joatu::RequestPolicy::Scope.new(user, BetterTogether::Joatu::Request).resolve
+                                                   .where.not(type: BetterTogether::Joatu::ConnectionRequest.name)
+                                                   .select(:id)
       end
 
       # The request scope leaves out connection requests: network managers and owners may open them.
