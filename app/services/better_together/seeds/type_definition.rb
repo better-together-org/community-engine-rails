@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
+# rubocop:disable Metrics/AbcSize, Metrics/ClassLength, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
 
 module BetterTogether
   module Seeds
@@ -112,6 +112,11 @@ module BetterTogether
         super
       end
 
+      # Whether a lookup needs this parent: a required one, or one the entry says it has.
+      def requires_parent?(slot, entry)
+        !references.fetch(slot).optional || entry.refs.key?(slot.to_s)
+      end
+
       # The form a natural-key value takes once the model has stored it.
       def stored_key(value)
         stored_form(natural_key_columns.first, value)
@@ -143,8 +148,12 @@ module BetterTogether
       end
 
       def find_by_refs(scope, parent_refs)
-        conditions = by_refs.to_h { |ref| [model.reflect_on_association(ref).foreign_key, parent_refs.fetch(ref).id] }
-        scope.find_by(conditions)
+        scope.find_by(by_refs.to_h { |ref| [model.reflect_on_association(ref).foreign_key, parent_id(parent_refs, ref)] })
+      end
+
+      # An optional parent that a record does not have is part of its key too.
+      def parent_id(parent_refs, ref)
+        references.fetch(ref).optional ? parent_refs[ref]&.id : parent_refs.fetch(ref).id
       end
 
       # Collects the DSL calls; kept separate so a definition is read-only after registration.
@@ -218,4 +227,4 @@ module BetterTogether
     end
   end
 end
-# rubocop:enable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
+# rubocop:enable Metrics/AbcSize, Metrics/ClassLength, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength

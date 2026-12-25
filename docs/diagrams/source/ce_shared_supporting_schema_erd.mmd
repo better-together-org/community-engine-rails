@@ -6,6 +6,10 @@ erDiagram
   EXT_PERSON ||--o{ AGENT_GRANTS : "operator / operator_id"
   EXT_COMMUNITY o|--o{ AGENT_GRANTS : "community / community_id"
   EXT_PERSON o|--o{ AGENT_GRANTS : "granted_by / granted_by_id"
+  EXT_PLATFORM o|--o{ BROADCASTS : "platform / platform_id"
+  EXT_COMMUNITY o|--o{ BROADCASTS : "community / community_id"
+  EXT_PERSON ||--o{ BROADCASTS : "sender / sender_id"
+  EXT_PERSON o|--o{ BROADCASTS : "sent_by / sent_by_id"
   EXT_NOTICED_EVENT ||--o{ NOTICED_NOTIFICATIONS : "event / event_id"
   EXT_PLATFORM o|--o{ NOTICED_NOTIFICATIONS : "platform / platform_id"
   EXT_PLATFORM o|--o{ COMMENT_CONFIGS : "platform / platform_id"
@@ -33,6 +37,9 @@ erDiagram
   EXT_COMMUNITY ||--o{ PLATFORMS : "community / community_id"
   EXT_STORAGE_CONFIGURATION o|--o{ PLATFORMS : "active_storage_configuration / storage_configuration_id"
   EXT_PLATFORM_CONNECTION ||--o{ FEDERATION_CONTENT_GRANTS : "platform_connection / platform_connection_id"
+  EXT_PLATFORM o|--o{ FOLLOWS : "platform / platform_id"
+  EXT_PERSON ||--o{ FOLLOWS : "person / person_id"
+  EXT_COMMUNITY o|--o{ FOLLOWS : "community / community_id"
   EXT_ACTION_MAILBOX_INBOUND_EMAIL o|--o{ INBOUND_EMAIL_MESSAGES : "inbound_email / inbound_email_id"
   EXT_PLATFORM o|--o{ INBOUND_EMAIL_MESSAGES : "platform / platform_id"
   EXT_PERSON ||--o{ INBOUND_EMAIL_REPLY_TOKENS : "recipient / recipient_id"
@@ -134,6 +141,19 @@ erDiagram
     scopes string
     expires_at datetime
     revoked_at datetime
+  }
+
+  BROADCASTS {
+    community_id uuid
+    platform_id uuid
+    sender_id uuid
+    sent_by_id uuid
+    kind string
+    status string
+    recipient_count integer
+    scheduled_at datetime
+    sent_at datetime
+    audience jsonb
   }
 
   NOTICED_EVENTS {
@@ -275,6 +295,15 @@ erDiagram
     platform_connection_id uuid
     federatable_type string
     status string
+  }
+
+  FOLLOWS {
+    community_id uuid
+    followable_id uuid
+    person_id uuid
+    platform_id uuid
+    followable_type string
+    state string
   }
 
   INBOUND_EMAIL_MESSAGES {

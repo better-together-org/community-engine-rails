@@ -1,0 +1,49 @@
+{
+  "name": "notice_preferences_settings",
+  "device": "desktop",
+  "url": "/en/settings",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "notices",
+  "flow": "notice_preferences_settings",
+  "source_spec": "./spec/docs_screenshots/better_together/notice_preferences_spec.rb",
+  "callouts": [
+    {
+      "selector": "#notice-preferences",
+      "title": "Choose your notices",
+      "bullets": [
+        "One switch for each kind of notice.",
+        "Off stops it in the app and by email."
+      ],
+      "target": {
+        "x": 384.25,
+        "y": 374.390625,
+        "width": 1012.75,
+        "height": 709.0,
+        "right": 1397.0,
+        "bottom": 1083.390625,
+        "center_x": 890.625,
+        "center_y": 728.890625
+      },
+      "avoid": {
+        "x": 384.25,
+        "y": 374.390625,
+        "width": 1012.75,
+        "height": 709.0,
+        "right": 1397.0,
+        "bottom": 1083.390625,
+        "center_x": 890.625,
+        "center_y": 728.890625
+      },
+      "placement": {
+        "side": "above",
+        "x": 700.63,
+        "y": 170.39,
+        "width": 380,
+        "height": 184,
+        "score": 374.390625
+      }
+    }
+  ]
+}

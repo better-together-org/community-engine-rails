@@ -1,0 +1,11 @@
+{
+  "name": "broadcast_index_plain",
+  "device": "desktop",
+  "url": "/en/broadcasts",
+  "title": "Broadcasts | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_index",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb"
+}

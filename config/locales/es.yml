@@ -336,6 +336,11 @@ es:
         notifications: Notificaciones
         notify_by_email: Recibir notificaciones por correo electrónico
         notify_on_comments: Notificarme sobre comentarios
+        notify_on_community_announcements: Anuncios de la comunidad
+        notify_on_followed: Lo que sigo
+        notify_on_outages: Avisos de interrupciones programadas
+        notify_on_platform_updates: Novedades de la plataforma
+        notify_on_security: Avisos de seguridad
         person_community_memberships: Membresías de la comunidad de personas
         person_platform_memberships: Membresías de plataformas personales
         platform_roles: Roles de plataforma
@@ -956,6 +961,69 @@ es:
           e inténtalo de nuevo.
         submitted_too_quickly: Tómate un momento para revisar tu envío antes de enviarlo.
       trap_label: Deja este campo en blanco
+    broadcasts:
+      edit:
+        title: Editar difusión
+      form:
+        audience: Destinatarios
+        communities: Solo estas comunidades
+        community_audience_hint: Déjelo vacío para llegar a todos los miembros de
+          esta comunidad.
+        kind: Tipo de aviso
+        new_announcement: Nuevo anuncio
+        outage_hint: Use los avisos de interrupción solo para trabajos planificados.
+        people: Solo estas personas
+        people_hint: Solo aparecen las personas cuyos perfiles puede ver.
+        platform_audience_hint: Deje ambas listas vacías para llegar a todos los miembros
+          de la plataforma.
+        save: Guardar borrador
+        unavailable_pick: Seleccionado antes, ya no disponible (deseleccione para
+          quitar)
+      index:
+        empty: No hay difusiones para mostrar.
+        new: Nueva difusión
+        title: Difusiones
+      manage:
+        cancel: Cancelar el envío programado
+        confirm: He revisado el mensaje y el número de destinatarios
+        edit: Editar difusión
+        footer_address: 'Los correos mostrarán esta dirección postal: %{address}'
+        preview: Vista previa
+        recipients: Personas en el público
+        recipients_hint: Incluye a quienes desactivaron este tipo de aviso; no reciben
+          nada.
+        schedule: Programar
+        schedule_heading: Enviar más tarde
+        scheduled_at: Enviar el
+        send_heading: Enviar ahora
+        send_now: Enviar ahora
+        status: Estado
+        test: Enviarme una copia de prueba
+        time_zone: 'Zona horaria: %{zone}'
+      nav: Difusiones
+      new:
+        title: Nueva difusión
+      notices:
+        canceled: El envío programado se canceló.
+        saved: El borrador se guardó.
+        scheduled: La difusión está programada.
+        sending: La difusión se está enviando.
+        test_sent: Se envió una copia de prueba a su correo electrónico.
+      refused:
+        already_sent: Esta difusión ya se envió o se canceló.
+        audience: Algunas de las personas o comunidades elegidas no pueden recibir
+          esto.
+        confirm: Primero confirme que ha revisado el mensaje.
+        mailing_address: Añada una dirección postal pública a la comunidad antes de
+          enviar.
+        not_scheduled: Esta difusión no está programada.
+        schedule_time: Elija una hora futura.
+      statuses:
+        canceled: Cancelada
+        draft: Borrador
+        scheduled: Programada
+        sending: Enviando
+        sent: Enviada
     buildings:
       add: Agregar
       title: Edificios
@@ -2220,6 +2288,28 @@ es:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Activar anuncios
+        stop: Silenciar anuncios
+      category:
+        start: Seguir publicaciones nuevas en %{name}
+        stop: Dejar de seguir %{name}
+      community_panel:
+        heading: Seguimiento
+      flash:
+        failed: No se pudo guardar tu elección.
+        saved: Se guardó tu elección.
+      notices:
+        new_post:
+          body: 'Se publicó algo nuevo en una categoría que sigues: %{title}'
+          subject: 'Nueva publicación: %{title}'
+        new_reply:
+          body: 'Hay una respuesta nueva en una conversación que sigues: %{title}'
+          subject: Nueva respuesta en %{title}
+      post:
+        start: Seguir respuestas
+        stop: Dejar de seguir respuestas
     geography:
       boundary_credit:
         openstreetmap: 'Límite: OpenStreetMap'
@@ -3107,6 +3197,34 @@ es:
       description: La página que buscas pudo haber sido eliminada, cambiada o está
         temporalmente no disponible.
       title: 404 - Página no encontrada
+    notice_kinds:
+      community_announcement: anuncios de la comunidad
+      followed: novedades de lo que sigues
+      outage: avisos de interrupciones programadas
+      platform_update: novedades de la plataforma
+      security: avisos de seguridad
+    notice_mailer:
+      notice:
+        greeting: 'Hola, %{recipient_name}:'
+        sent_by: "%{sender_name} envió este mensaje como parte de sus %{kind}."
+        unsubscribe: Dejar de recibir %{kind}
+        view_link: Leer más
+    notice_unsubscribes:
+      create:
+        done: Ya no recibirás %{kind}.
+        manage: Gestionar todos tus avisos
+        title: Suscripción cancelada
+      invalid:
+        explanation: Puede que el enlace haya caducado o se haya copiado incompleto.
+          Inicia sesión para cambiar tus avisos.
+        manage: Iniciar sesión y gestionar avisos
+        title: Este enlace no funciona
+      show:
+        confirm: Cancelar suscripción
+        effect: Dejarán de llegar por correo y en la aplicación. Los demás avisos
+          no cambian.
+        question: "¿Dejar de recibir %{kind} de %{platform}?"
+        title: Cancelar suscripción
     notifications:
       comment_added:
         answered_title: "%{commenter_name} respondió a tu comentario"
@@ -3340,6 +3458,10 @@ es:
           title: Mensajería
         no_form_context: Las preferencias no se pueden mostrar sin un contexto de
           formulario.
+        notices:
+          description: Elige qué avisos recibes. Al desactivar uno, deja de llegar
+            en la aplicación y por correo.
+          title: Avisos
         notifications:
           description: Gestione cómo recibe notificaciones sobre conversaciones y
             mensajes.
@@ -4977,11 +5099,13 @@ es:
       recurring_badge_aria_label: 'Se repite: %{summary}'
       recurring_badge_label: Se repite
       translated_field_hints:
+        body: Escriba el mensaje (debe completar al menos un idioma)
         description: Descripción corta (al menos un idioma debe completarse)
         description_html: Descripción enriquecida (formatos admitidos; al menos un
           idioma debe completarse)
         name: Ingrese un nombre (al menos un idioma debe completarse)
         slug: Identificador amigable para URL (único entre idiomas)
+        subject: Un asunto breve y claro (debe completar al menos un idioma)
       unpublished: Unpublished
     short_links:
       edit:
@@ -6245,6 +6369,16 @@ es:
           un mensage no leído.
         notify_on_comments: Envía un correo electrónico cuando alguien comenta tu
           contenido.
+        notify_on_community_announcements: Anuncios de quienes organizan las comunidades
+          a las que pertenezco.
+        notify_on_followed: Publicaciones y respuestas nuevas en los temas y categorías
+          que sigo.
+        notify_on_outages: Avisarme antes de que la plataforma se desconecte por trabajos
+          programados.
+        notify_on_platform_updates: Informarme sobre el desarrollo y los cambios de
+          la plataforma.
+        notify_on_security: Informarme de asuntos de seguridad que puedan afectar
+          mi cuenta.
         profile_image: Sube una imagen de perfil para la persona.
         show_conversation_details: Mostrar el título de la conversación y el nombre
           del remitente en las notificaciones.

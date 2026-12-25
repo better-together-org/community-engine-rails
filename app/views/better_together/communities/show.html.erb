@@ -30,6 +30,11 @@
                    destroy_aria_label: t('better_together.communities.show.actions.destroy_aria') do %>
           <%= render 'shared/content_actions', record: @resource %>
         <% end %>
+        <% if policy(BetterTogether::Broadcast.new(platform: Current.platform, community: @resource)).create? %>
+          <%= link_to t('better_together.broadcasts.form.new_announcement'),
+                      new_broadcast_path(community_id: @resource.id, locale: I18n.locale),
+                      id: 'community-announce-link', class: 'btn btn-outline-primary btn-sm mt-2' %>
+        <% end %>
       </div>
     </div>
   </div>
@@ -50,6 +55,10 @@
       <%= render 'better_together/communities/membership_review_panel',
                  community: @community,
                  open_membership_request_count: @open_membership_request_count %>
+    <% end %>
+
+    <% if current_person %>
+      <%= render 'better_together/follows/community_panel', community: @community %>
     <% end %>
 
     <%# With a geocoded place the map sits beside the tabs, as on the event page. %>

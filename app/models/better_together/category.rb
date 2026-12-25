@@ -3,6 +3,7 @@
 module BetterTogether
   class Category < PlatformRecord # rubocop:todo Style/Documentation
     include Attachments::Images
+    include Followable
     include Identifier
     include Metrics::Viewable
     include Positioned

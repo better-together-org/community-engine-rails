@@ -15,6 +15,8 @@ module BetterTogether
         register_redirects
         register_rbac
         register_people
+        register_notices
+        register_follows
       end
 
       def self.register_content
@@ -86,6 +88,8 @@ module BetterTogether
           reference :community, to: :community
           reference :creator, to: :person, optional: true
           viewer_scoped
+          # A planted post is history: followers are not told about it, and planting it follows nothing.
+          before_save { |post, _platform| post.followers_notified_at ||= Time.current }
         end
         Registry.register(:categorization) do
           model 'BetterTogether::Categorization'
@@ -306,8 +310,44 @@ module BetterTogether
         end
       end
 
+      # Broadcasts are history once they leave their platform: planting sends nothing, and whatever had not
+      # been sent arrives canceled, so it can never be sent from the copy. Who was picked is not carried.
+      def self.register_notices
+        Registry.register(:broadcast) do
+          model 'BetterTogether::Broadcast'
+          natural_key :created_at, within: :sender, via_attribute: true
+          attributes :kind, :status, :scheduled_at, :sent_at, :recipient_count, :created_at
+          translated :subject, :body
+          reference :sender, to: :person
+          reference :sent_by, to: :person, optional: true
+          reference :community, to: :community, optional: true
+          viewer_scoped
+          # On every write, not only the first: a later managed packet must not revive a canceled copy, and what
+          # was sent here stays sent.
+          before_save do |broadcast, _platform|
+            next broadcast.status = 'sent' if broadcast.status_in_database == 'sent'
+
+            broadcast.status = 'canceled' unless broadcast.sent?
+          end
+        end
+      end
+
+      # Follows are personal: only the operator's full export carries them.
+      def self.register_follows
+        Registry.register(:follow) do
+          model 'BetterTogether::Follow'
+          natural_key by_refs: %i[person followable community]
+          attributes :state
+          reference :person, to: :person
+          reference :followable, to: %i[post category community]
+          reference :community, to: :community, optional: true
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
+        end
+      end
+
       private_class_method :register_content, :register_discussions, :register_navigation, :register_files_and_events, :register_contacts,
-                           :register_redirects, :register_rbac, :register_people
+                           :register_redirects, :register_rbac, :register_people,
+                           :register_notices, :register_follows
     end
   end
 end

@@ -78,6 +78,10 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
       get 'search', to: 'search#search'
 
+      # Signed unsubscribe links from notice emails work without signing in.
+      get 'notices/unsubscribe/:token', to: 'notice_unsubscribes#show', as: :notice_unsubscribe
+      post 'notices/unsubscribe/:token', to: 'notice_unsubscribes#create'
+
       # Public community viewing - must be BEFORE authenticated routes
       resources :communities, only: %i[index]
       resources :communities, only: %i[show], path: 'c', as: 'community' do
@@ -260,6 +264,15 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           end
         end
 
+        resources :broadcasts, only: %i[index show new create edit update] do
+          member do
+            post :deliver
+            post :schedule
+            post :cancel
+            post :test_send
+          end
+        end
+
         resources :reports, only: %i[index show new create] do
           resource :followup, only: :create, controller: 'report_followups'
         end
@@ -365,6 +378,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
             patch :restore
           end
         end
+        resources :follows, only: :create
         # Pages: open to any authenticated user at the routing layer, same as
         # events/posts/communities above — PagePolicy already does the
         # fine-grained per-action authorization (platform/community content

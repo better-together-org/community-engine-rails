@@ -8,7 +8,8 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, CategoryProbe,
+       JoatuRequestProbe, PlatformProbe, PostProbe, CommentProbe, PlatformBroadcastProbe, CommunityBroadcastProbe,
+       CategoryProbe, FollowProbe,
        PostReadStateProbe]
         .to_h do |klass|
         probe = klass.new(world)
@@ -354,6 +355,83 @@ module AccessContractProbe
           join_tenant_members(platform)
           [privacy, make_privacy(platform, privacy)]
         end
+      end
+    end
+
+    # A broadcast in each delivery state. The community_member persona received the sent one.
+    class BroadcastBase < Base
+      POLICY = 'BetterTogether::BroadcastPolicy'
+      MODEL = 'BetterTogether::Broadcast'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? new], 'update' => %i[update? subject],
+        'deliver' => %i[deliver? subject], 'cancel' => %i[cancel? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::Broadcast.new(platform: world.host, community: @community, sender: @sender) if target == :new
+
+        @records.fetch(state)
+      end
+
+      private
+
+      def applicable?(persona, _state) = persona != 'record_owner'
+
+      def build_fixtures
+        @sender = world.new_user.person
+        @community = build_community
+        @records = %w[draft scheduled sent].to_h do |status|
+          [status, create(:better_together_broadcast, platform: world.host, community: @community, sender: @sender, status:)]
+        end
+        @records['sent'].notifier.deliver([world.user_for('community_member').person], enqueue_job: false)
+        Current.platform = world.host
+      end
+    end
+
+    class PlatformBroadcastProbe < BroadcastBase
+      KEY = 'platform_broadcast'
+
+      private
+
+      def build_community = nil
+    end
+
+    class CommunityBroadcastProbe < BroadcastBase
+      KEY = 'community_broadcast'
+
+      private
+
+      def build_community
+        community = create(:better_together_community, platform: world.host, privacy: 'public')
+        world.join_personas(community)
+        community
+      end
+    end
+
+    # One person's follow of a public post, followed or muted.
+    class FollowProbe < Base
+      KEY = 'follow'
+      POLICY = 'BetterTogether::FollowPolicy'
+      MODEL = 'BetterTogether::Follow'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? subject], 'destroy' => %i[destroy? subject],
+        'scope' => :scope
+      }.freeze
+
+      def record_for(_target, state) = @follows.fetch(state)
+      def owner_for(_state) = @owner
+
+      private
+
+      def build_fixtures
+        @owner = world.new_user
+        community = create(:better_together_community, platform: world.host, privacy: 'public')
+        @follows = %w[following muted].to_h do |state|
+          post = create(:better_together_post, platform: world.host, community:, privacy: 'public',
+                                               published_at: 1.day.ago)
+          [state, BetterTogether::Follow.create!(platform: world.host, person: @owner.person, followable: post, state:)]
+        end
+        Current.platform = world.host
       end
     end
 

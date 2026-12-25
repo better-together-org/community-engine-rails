@@ -84,6 +84,11 @@
             </div>
 
             <div class="ms-2 d-flex align-items-start">
+              <% if current_person %>
+                <div class="post-follow mb-2">
+                  <%= render 'better_together/follows/toggle', followable: @post, kind: :post %>
+                </div>
+              <% end %>
               <%= render 'shared/resource_toolbar',
                          back_to_list_path: (policy(resource_class).index? ? posts_path : nil),
                          edit_path: policy(@post).edit? ? edit_post_path(@post) : nil,

@@ -205,6 +205,26 @@ All use Action Cable on the `notifications` queue; email is listed where the not
   - AgreementNotifier and AgreementStatusNotifier: `recipient.notification_preferences['notify_by_email']` (and presence of email) must be true.
   - MatchNotifier: `recipient_has_email?` checks email and preferences.
 
+## Broadcasts
+
+A `Broadcast` is a platform notice (planned outage, security, platform update) or a community announcement,
+delivered once through `NoticeNotifier`, so the recipient switches above apply.
+
+- Who: `send_platform_broadcasts` (platform manager and steward) or `send_community_broadcasts` in the
+  community (organizer). `BroadcastPolicy` decides; recipients read what was sent to them.
+- Audience: current, confirmed members of the platform or community, optionally narrowed to communities or
+  people the sender can already see. A pick outside that reach refuses the save.
+- Sending: `BroadcastSender` claims the broadcast with one conditional update; `BroadcastDeliveryJob` creates
+  the notices and marks it sent in one locked transaction, rechecking the sender's permission and the
+  mailing address. Nothing sends without confirmation or a mailing address.
+- API: `api/v1/broadcasts` (read), with create, update, `send`, `schedule` and `cancel` actions.
+
+- Seed packets carry the message, sender, community, status and counts, not who was picked. Planting sends
+  nothing: anything not already sent arrives canceled.
+
+Diagrams: [send flow](../../diagrams/source/notices_broadcast_send_flow.mmd),
+[models](../../diagrams/source/notices_following_models_erd.mmd).
+
 ## Data & Integrity
 
 - Noticed tables: `noticed_events` (indexed by `record_type, record_id`), `noticed_notifications` (indexed by `event_id`, `recipient`).

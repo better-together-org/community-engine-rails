@@ -11,6 +11,7 @@ This assessment is generated from the current live class set and the concern cap
 | `ActiveStorageSecurity` | Activestoragesecurity | `ContentSecurity::ActiveStorage::Representations::ProxyController`, `ContentSecurity::ActiveStorage::Blobs::ProxyController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `ActiveStorageVariantErrorHandling` | Activestoragevarianterrorhandling | `ContentSecurity::ActiveStorage::Representations::ProxyController`, `ContentSecurity::ActiveStorage::Blobs::ProxyController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Agentic` | Agentic | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `AnnouncesToFollowers` | Announcestofollowers | `Post` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::Auth::RegistrationHelpers` | Registrationhelpers | `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::LocaleScoping` | Localescoping | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::OauthAuthorization` | Oauthauthorization | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -49,6 +50,7 @@ This assessment is generated from the current live class set and the concern cap
 | `EventSeriesActions` | Eventseriesactions | `EventsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeriesDisposition` | Eventseriesdisposition | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Federatable` | Federatable | `Post`, `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Followable` | Followable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `FramedIndex` | Framedindex | `PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `FriendlySlug` | Adds translated/human-friendly slugs for routes and lookup. | `Role`, `ResourcePermission`, `Person`, `User`, `OauthUser` | Slug uniqueness and routing ambiguity become cross-domain concerns when federation is involved. |
 | `Geography::AddressLinks` | Addresslinks | `Address` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -91,6 +93,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Metrics::Utf8UrlHandler` | Utf8urlhandler | `Metrics::PageView`, `Metrics::LinkClick` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Metrics::Viewable` | Viewable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NamespacedSlug` | Namespacedslug | `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `NoticePreferences` | Noticepreferences | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NotificationReadable` | Notificationreadable | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PageBlockVisibility` | Pageblockvisibility | `PagesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PerUserThrottling` | Peruserthrottling | `PersonBlocksController`, `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |

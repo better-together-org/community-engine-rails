@@ -336,6 +336,11 @@ en:
         notifications: Notifications
         notify_by_email: Receive email notifications
         notify_on_comments: Notify me about comments
+        notify_on_community_announcements: Community announcements
+        notify_on_followed: Things I follow
+        notify_on_outages: Planned outage notices
+        notify_on_platform_updates: Platform updates
+        notify_on_security: Security updates
         person_community_memberships: Person community memberships
         person_platform_memberships: Person platform memberships
         platform_roles: Platform roles
@@ -962,6 +967,65 @@ en:
         submitted_too_quickly: Please take a moment to review your submission before
           sending it.
       trap_label: Leave this field blank
+    broadcasts:
+      edit:
+        title: Edit broadcast
+      form:
+        audience: Recipients
+        communities: Only these communities
+        community_audience_hint: Leave empty to reach every member of this community.
+        kind: Kind of notice
+        new_announcement: New announcement
+        outage_hint: Use outage notices for planned work only.
+        people: Only these people
+        people_hint: Only people whose profiles you can see are listed.
+        platform_audience_hint: Leave both lists empty to reach every member of the
+          platform.
+        save: Save draft
+        unavailable_pick: Picked before, no longer available (deselect to remove)
+      index:
+        empty: There are no broadcasts to show.
+        new: New broadcast
+        title: Broadcasts
+      manage:
+        cancel: Cancel scheduled send
+        confirm: I have checked the message and the number of recipients
+        edit: Edit broadcast
+        footer_address: 'Emails will show this mailing address: %{address}'
+        preview: Preview
+        recipients: People in the audience
+        recipients_hint: Includes people who have switched this kind of notice off;
+          they receive nothing.
+        schedule: Schedule
+        schedule_heading: Send later
+        scheduled_at: Send at
+        send_heading: Send now
+        send_now: Send now
+        status: Status
+        test: Send me a test copy
+        time_zone: 'Time zone: %{zone}'
+      nav: Broadcasts
+      new:
+        title: New broadcast
+      notices:
+        canceled: The scheduled send was cancelled.
+        saved: The draft was saved.
+        scheduled: The broadcast is scheduled.
+        sending: The broadcast is being sent.
+        test_sent: A test copy was sent to your email address.
+      refused:
+        already_sent: This broadcast has already been sent or cancelled.
+        audience: Some of the people or communities picked cannot receive this.
+        confirm: Confirm that you have checked the message first.
+        mailing_address: Add a public mailing address to the community before sending.
+        not_scheduled: This broadcast is not scheduled.
+        schedule_time: Choose a time in the future.
+      statuses:
+        canceled: Cancelled
+        draft: Draft
+        scheduled: Scheduled
+        sending: Sending
+        sent: Sent
     buildings:
       add: Add
       title: Buildings
@@ -2204,6 +2268,28 @@ en:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Turn announcements on
+        stop: Mute announcements
+      category:
+        start: Follow new posts in %{name}
+        stop: Stop following %{name}
+      community_panel:
+        heading: Following
+      flash:
+        failed: Your choice could not be saved.
+        saved: Your choice was saved.
+      notices:
+        new_post:
+          body: 'A new post was published in a category you follow: %{title}'
+          subject: 'New post: %{title}'
+        new_reply:
+          body: 'There is a new reply in a discussion you follow: %{title}'
+          subject: New reply in %{title}
+      post:
+        start: Follow replies
+        stop: Stop following replies
     geography:
       boundary_credit:
         openstreetmap: 'Boundary: OpenStreetMap'
@@ -3072,6 +3158,33 @@ en:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
       title: 404 - Page Not Found
+    notice_kinds:
+      community_announcement: community announcements
+      followed: updates on things you follow
+      outage: planned outage notices
+      platform_update: platform updates
+      security: security updates
+    notice_mailer:
+      notice:
+        greeting: Hello %{recipient_name},
+        sent_by: "%{sender_name} sent this as one of its %{kind}."
+        unsubscribe: Unsubscribe from %{kind}
+        view_link: Read more
+    notice_unsubscribes:
+      create:
+        done: You will no longer receive %{kind}.
+        manage: Manage all your notice settings
+        title: You are unsubscribed
+      invalid:
+        explanation: The link may have expired or been copied incompletely. Sign in
+          to change your notice settings.
+        manage: Sign in and manage notices
+        title: This link does not work
+      show:
+        confirm: Unsubscribe
+        effect: This stops them by email and in the app. Other notices are not changed.
+        question: Stop receiving %{kind} from %{platform}?
+        title: Unsubscribe
     notifications:
       comment_added:
         answered_title: "%{commenter_name} replied to your comment"
@@ -3303,6 +3416,10 @@ en:
             Enable to allow any community member to contact you.
           title: Messaging
         no_form_context: Preferences cannot be displayed without a form context.
+        notices:
+          description: Choose which notices you receive. Switching one off stops it
+            in the app and by email.
+          title: Notices
         notifications:
           description: Manage how you receive notifications about conversations and
             messages.
@@ -4889,11 +5006,13 @@ en:
       recurring_badge_aria_label: 'Repeats: %{summary}'
       recurring_badge_label: Repeats
       translated_field_hints:
+        body: Write the message (at least one language must be filled)
         description: Short description (at least one locale must be filled)
         description_html: Rich-text description (supports formatting; at least one
           locale must be filled)
         name: Enter a name (at least one locale must be filled)
         slug: URL‑friendly identifier (unique across locales)
+        subject: A short, clear subject (at least one language must be filled)
       unpublished: Unpublished
     short_links:
       edit:
@@ -6125,6 +6244,13 @@ en:
         name: Enter the full name of the person.
         notify_by_email: Send an email when a conversation has an unread message.
         notify_on_comments: Send an email when someone comments on your content.
+        notify_on_community_announcements: Announcements from the organizers of communities
+          I belong to.
+        notify_on_followed: New posts and replies in the topics and categories I follow.
+        notify_on_outages: Tell me before the platform is taken offline for planned
+          work.
+        notify_on_platform_updates: Tell me about development and changes to the platform.
+        notify_on_security: Tell me about security matters that may affect my account.
         profile_image: Upload a profile image for the person.
         show_conversation_details: Show conversation title and sender name in notifications.
         slug: A URL-friendly identifier, typically auto-generated.

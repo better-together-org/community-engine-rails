@@ -22,6 +22,7 @@ module BetterTogether
     # Notifies the commentable's credited authors (not just its creator row), except the replier and
     # anyone blocked either way.
     def self.announce(comment)
+      watch_and_tell_watchers(comment)
       commentable = comment.commentable
       answered = tell_answered_author(comment)
       recipients = commentable.respond_to?(:agent_authors) ? commentable.agent_authors : [commentable.try(:creator)]
@@ -53,6 +54,16 @@ module BetterTogether
         CommentAddedNotifier.with(record: comment, comment:, answered:).deliver_later(recipients)
       end
     end
+
+    # Replying watches the post (unless the person stopped before); other watchers hear about the reply.
+    def self.watch_and_tell_watchers(comment)
+      post = comment.commentable
+      return unless post.is_a?(BetterTogether::Post)
+
+      BetterTogether::Follow.watch!(comment.creator, post)
+      ActiveRecord.after_all_transactions_commit { BetterTogether::FollowNoticeJob.perform_later(comment) }
+    end
+    private_class_method :watch_and_tell_watchers
     private_class_method :tell_answered_author, :may_tell?, :tell
   end
 end

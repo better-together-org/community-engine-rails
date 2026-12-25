@@ -16,7 +16,8 @@ module BetterTogether
     end
 
     def create?
-      user.present? && record.reportable.present? && record.reporter == agent && !self_report?
+      user.present? && record.reportable.present? && record.reporter == agent && !self_report? &&
+        reportable_readable?
     end
 
     def add_followup?
@@ -34,6 +35,13 @@ module BetterTogether
     end
 
     private
+
+    # A broadcast can be reported only by someone it can be shown to.
+    def reportable_readable?
+      return true unless record.reportable.is_a?(BetterTogether::Broadcast)
+
+      BroadcastPolicy.new(user, record.reportable).show?
+    end
 
     def self_report?
       return true if record.reporter == record.reportable

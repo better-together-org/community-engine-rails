@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Following and muting
+
+- Members can follow a category in a community, watch a post, and mute a community's announcements. Posting or replying
+  watches the post; stopping stays stopped.
+- Followers are told once, with a title and link only, about posts and replies they can read. The `followed` notice switch
+  turns these off.
+- `GET/POST /api/v1/follows` for a person's own choices. Follows travel only in the operator's full seed export.
+- Migration adds `better_together_follows` and `posts.followers_notified_at` (already published posts count as announced).
+
+### Broadcasts
+
+- Platform managers can send platform broadcasts (planned outages, security, platform updates) and community organizers announcements to their community, on screen and through `api/v1/broadcasts`, with preview, test send, scheduling and cancel.
+- New permissions `send_platform_broadcasts` (platform manager and steward) and `send_community_broadcasts` (community organizer), seeded by migration.
+- Recipients can read and report what was sent to them.
+
 ### Added
 - With `forum_views` on, the topics view marks new topics and unread replies (with a link to the first one), and a post page marks the replies that arrived since the reader last opened it. Adds `post_read_states` (personal, deleted with the account) and its API.
 - Replies can answer another reply (`comments.reply_to_id`, also in the `comments` API): the thread nests it under what it answers, with a connecting line and a control to hide or show each thread, and its author is told once. Behind the `rich_replies` feature gate (off by default) replies can hold formatting and images; `content` stays their plain words. Only uploaded files can be embedded in a reply, and a reported reply's files stay on its safety case when it is changed or removed. The `posts` API no longer accepts sorting by `reply_count` or `last_activity_at`.
