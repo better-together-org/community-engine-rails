@@ -99,6 +99,7 @@ Welcome to the comprehensive documentation for the Better Together Community Eng
 - [I18n TODO](developers/development/i18n_todo.md) - Internationalization tasks
 
 ##### **API Integrations** - [`developers/`](developers/)
+- [API route inventory](reference/api/inventory.md) - Every machine-facing route, the starting list for the API contract
 - [GitHub API Integration](developers/github_api_integration.md) - OAuth-based GitHub API access with Octokit
 
 #### **Support Staff** - [`support_staff/`](support_staff/)
