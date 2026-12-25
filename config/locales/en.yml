@@ -665,6 +665,12 @@ en:
             target_url:
               invalid: is not a valid URL
               invalid_scheme: must use http or https
+        better_together/support_message:
+          attributes:
+            files:
+              too_large: must each be 10 MB or smaller
+              too_many: can include at most %{count} files
+              type_not_allowed: must be images, PDF or plain text
     models:
       action_text/encrypted_rich_text: Encrypted Rich Text
       action_text/rich_text: Rich Text
@@ -5146,6 +5152,73 @@ en:
       secret_key_hint: Leave blank to keep the existing value when editing.
       secret_key_placeholder: "••••••••"
       updated: Storage configuration was successfully updated.
+    support:
+      categories:
+        billing: Billing
+        content: Content
+        membership: Membership
+        other: Something else
+        privacy: Privacy
+        sign_in_account: Sign-in and account
+        technical: Technical problem
+      fields:
+        body: What do you need help with?
+        category: Category
+        files: Files (optional)
+        files_hint: 'Up to %{count} files of 10 MB each: images, PDF or plain text.'
+        subject: Subject
+      notices:
+        closed: The request is closed.
+        created: Your request has been sent.
+        open: The request is open again.
+        replied: Your reply has been sent.
+      notifications:
+        body: Open the request to read it.
+        request_opened: New support request
+        requester_replied: New reply on a support request
+        staff_replied: Support replied to your request
+      show:
+        ask_for_help: Ask for help
+        heading: Help and support
+        intro: Ask the people who look after this platform for help.
+        my_requests: My requests (%{count} open)
+        safety_heading: Someone is unsafe or breaking the rules?
+        safety_link: My safety reports
+        safety_text: Use the report option on the person or content. Safety reports
+          are handled separately from help requests.
+        sign_in: Sign in
+        sign_in_to_ask: Sign in to ask for help and to follow your requests.
+      statuses:
+        closed: Closed
+        in_progress: In progress
+        open: Open
+        resolved: Resolved
+        unconfirmed: Waiting for confirmation
+        waiting_on_requester: Waiting for your reply
+    support_mailer:
+      update_notice:
+        greeting: Hello %{recipient_name},
+        signature_html: "%{platform}"
+        view_link: Open the request
+    support_requests:
+      index:
+        breadcrumb: Breadcrumb
+        empty: You have not asked for help yet.
+        heading: My requests
+      new:
+        breadcrumb: Breadcrumb
+        choose_category: Choose a category
+        heading: Ask for help
+        recipient: The support staff of %{platform} will read this.
+        submit: Send request
+      show:
+        breadcrumb: Breadcrumb
+        close: Close request
+        close_confirm: Close this request?
+        reopen: Reopen request
+        reply_label: Your reply
+        send_reply: Send reply
+        unknown_author: A former member
     translations:
       errors:
         content_blank: Content cannot be blank
@@ -6575,6 +6648,7 @@ en:
     conversations: Conversations
     footer_legal_navigation: Site information
     footer_navigation: Footer links
+    help_and_support: Help and support
     host_mgmt_tooltip: Host Management
     locale_switcher_tooltip: Change Language
     log_out: Log Out

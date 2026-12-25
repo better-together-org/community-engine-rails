@@ -1,0 +1,46 @@
+{
+  "name": "support_request_thread",
+  "device": "desktop",
+  "url": "/en/support/requests/69cf3a6c-a8a1-4d36-9952-6a1bde211bbf",
+  "title": "Test Host Community",
+  "flow": "support_request_thread",
+  "role": "member",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-thread",
+      "title": "Support request thread",
+      "bullets": [
+        "Member view"
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 272.0,
+        "width": 1296.0,
+        "height": 222.0,
+        "right": 1368.0,
+        "bottom": 494.0,
+        "center_x": 720.0,
+        "center_y": 383.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 272.0,
+        "width": 1296.0,
+        "height": 222.0,
+        "right": 1368.0,
+        "bottom": 494.0,
+        "center_x": 720.0,
+        "center_y": 383.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 514.0,
+        "width": 380,
+        "height": 106,
+        "score": 963.0
+      }
+    }
+  ]
+}

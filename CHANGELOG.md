@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Recipients can read and report what was sent to them.
 
 ### Added
+- Members can ask their platform's support staff for help from **Help and support** in the account menu, follow their requests, reply with files, close and reopen them. Staff are notified; notices never repeat what was written.
 - Support requests, their messages and history (`BetterTogether::SupportRequest`), with a `manage_platform_support` permission for platform stewards, managers and tech support. No screens yet. Run the RBAC seed after upgrading.
 - With `forum_views` on, the topics view marks new topics and unread replies (with a link to the first one), and a post page marks the replies that arrived since the reader last opened it. Adds `post_read_states` (personal, deleted with the account) and its API.
 - Replies can answer another reply (`comments.reply_to_id`, also in the `comments` API): the thread nests it under what it answers, with a connecting line and a control to hide or show each thread, and its author is told once. Behind the `rich_replies` feature gate (off by default) replies can hold formatting and images; `content` stays their plain words. Only uploaded files can be embedded in a reply, and a reported reply's files stay on its safety case when it is changed or removed. The `posts` API no longer accepts sorting by `reply_count` or `last_activity_at`.

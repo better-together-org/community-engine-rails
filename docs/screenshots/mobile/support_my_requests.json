@@ -1,0 +1,46 @@
+{
+  "name": "support_my_requests",
+  "device": "mobile",
+  "url": "/en/support/requests",
+  "title": "Test Host Community",
+  "flow": "support_my_requests",
+  "role": "member",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-requests-list",
+      "title": "Support my requests",
+      "bullets": [
+        "Member view"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 267.390625,
+        "width": 476.0,
+        "height": 74.0,
+        "right": 488.0,
+        "bottom": 341.390625,
+        "center_x": 250.0,
+        "center_y": 304.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 267.390625,
+        "width": 476.0,
+        "height": 74.0,
+        "right": 488.0,
+        "bottom": 341.390625,
+        "center_x": 250.0,
+        "center_y": 304.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 361.39,
+        "width": 270.0,
+        "height": 138,
+        "score": 915.609375
+      }
+    }
+  ]
+}

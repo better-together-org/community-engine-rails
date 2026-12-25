@@ -8,7 +8,10 @@ summary: Help requests from a person to their platform's support staff, and from
 policy_pattern: ^support_
 deferred_policies: {}
 
-controllers: []
+controllers:
+  - better_together/support
+  - better_together/support_requests
+  - better_together/support_messages
 controller_allowlist: {}
 
 decisions: {}
@@ -21,7 +24,7 @@ resources:
     title: Support request
     states: [unconfirmed, open, closed]
     permissions: [manage_platform_support]
-    controllers: []
+    controllers: [better_together/support_requests]
     rules:
       - {id: own_request, question: "Is the actor the requester, on the platform it came from?", on_yes: allow}
       - {id: recipient_staff, question: "Does the actor hold manage_platform_support on the recipient platform, for a confirmed request?", on_yes: allow}
@@ -81,7 +84,7 @@ resources:
     title: Support message
     states: [open, internal_note]
     permissions: [manage_platform_support]
-    controllers: []
+    controllers: [better_together/support_messages]
     rules:
       - {id: own_request, question: "Is the actor the requester, on the platform it came from?", on_yes: allow}
       - {id: recipient_staff, question: "Does the actor hold manage_platform_support on the recipient platform, for a confirmed request?", on_yes: allow}

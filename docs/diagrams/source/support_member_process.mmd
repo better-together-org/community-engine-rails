@@ -1,0 +1,13 @@
+flowchart TD
+  A[Member opens Help and support<br>from the account menu] --> B[Ask for help:<br>category, subject, message, files]
+  B -->|missing or invalid| B
+  B --> C[Request is open;<br>support staff are notified]
+  C --> D[Member follows it in My requests]
+  D --> E{Staff reply?}
+  E -->|yes| F[Member is notified<br>and opens the thread]
+  F --> G{Still needs help?}
+  G -->|yes, replies| H[Staff are notified;<br>resolved or waiting becomes open]
+  H --> E
+  G -->|no| I[Member closes the request]
+  E -->|not yet| D
+  I -->|reopens| C

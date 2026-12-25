@@ -1,0 +1,46 @@
+{
+  "name": "support_help_page",
+  "device": "mobile",
+  "url": "/en/support",
+  "title": "Test Host Community",
+  "flow": "support_help_page",
+  "role": "member",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-hub-actions",
+      "title": "Support help page",
+      "bullets": [
+        "Member view"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 249.390625,
+        "width": 476.0,
+        "height": 38.0,
+        "right": 488.0,
+        "bottom": 287.390625,
+        "center_x": 250.0,
+        "center_y": 268.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 249.390625,
+        "width": 476.0,
+        "height": 38.0,
+        "right": 488.0,
+        "bottom": 287.390625,
+        "center_x": 250.0,
+        "center_y": 268.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 307.39,
+        "width": 270.0,
+        "height": 106,
+        "score": 969.609375
+      }
+    }
+  ]
+}

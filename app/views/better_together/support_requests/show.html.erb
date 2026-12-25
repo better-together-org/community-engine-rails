@@ -1,0 +1,56 @@
+<% policy = policy(@support_request) %>
+<div class="container my-4" id="<%= dom_id(@support_request) %>">
+  <nav aria-label="<%= t('.breadcrumb') %>">
+    <%= link_to t('better_together.support_requests.index.heading'), better_together.support_requests_path, id: 'support-requests-link' %>
+  </nav>
+  <h1 class="my-3 text-break" id="<%= dom_id(@support_request, :subject) %>"><%= @support_request.subject %></h1>
+  <p>
+    <%= render 'status_badge', support_request: @support_request %>
+    <span class="ms-2"><%= t("better_together.support.categories.#{@support_request.category}") %></span>
+  </p>
+
+  <ol class="list-unstyled" id="support-thread">
+    <% @messages.each do |message| %>
+      <li class="card mb-3 support-message<%= ' support-message-note border-warning' if message.kind_internal_note? %>" id="<%= dom_id(message) %>">
+        <div class="card-body">
+          <p class="small text-body-secondary mb-2">
+            <span class="support-message-author"><%= message.author&.name || t('.unknown_author') %></span>
+            <time datetime="<%= message.created_at.iso8601 %>"><%= l(message.created_at, format: :short) %></time>
+          </p>
+          <div class="support-message-body text-break"><%= simple_format(message.body) %></div>
+          <% if message.files.attached? %>
+            <ul class="list-inline support-message-files mb-0">
+              <% message.files.each do |file| %>
+                <li class="list-inline-item">
+                  <%= link_to file.filename.to_s, better_together.file_support_request_message_path(@support_request, message, file_id: file.id), data: { turbo: false } %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ol>
+
+  <% if policy.reply? %>
+    <%= form_with url: better_together.support_request_messages_path(@support_request), scope: :support_message, id: 'support-reply-form', html: { multipart: true } do %>
+      <div class="mb-3">
+        <label class="form-label" for="support_message_body"><%= t('.reply_label') %></label>
+        <textarea class="form-control" id="support_message_body" name="support_message[body]" rows="4" maxlength="20000" required></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="support_message_files"><%= t('better_together.support.fields.files') %></label>
+        <input class="form-control" type="file" id="support_message_files" name="support_message[files][]" multiple accept="<%= BetterTogether::SupportMessage::FILE_TYPES.join(',') %>">
+      </div>
+      <button type="submit" class="btn btn-primary" id="send-support-reply-btn"><%= t('.send_reply') %></button>
+    <% end %>
+  <% end %>
+
+  <div class="mt-3" id="support-request-actions">
+    <% if policy.close? %>
+      <%= button_to t('.close'), better_together.close_support_request_path(@support_request), id: 'close-support-request-btn', class: 'btn btn-outline-secondary', form: { data: { turbo_confirm: t('.close_confirm') } } %>
+    <% elsif policy.reopen? %>
+      <%= button_to t('.reopen'), better_together.reopen_support_request_path(@support_request), id: 'reopen-support-request-btn', class: 'btn btn-outline-primary' %>
+    <% end %>
+  </div>
+</div>
