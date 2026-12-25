@@ -19,12 +19,18 @@ module BetterTogether
       # Rails refuses to answer a plain GET with JavaScript; these are static files with nothing per-user in them.
       skip_after_action :verify_same_origin_request, only: :asset
 
-      around_action :use_requested_locale, only: :show
+      around_action :use_requested_locale, only: %i[show mcp]
 
       def show
         @definitions = definitions
         choice = params[:definition].to_s.to_i
         @selected = choice.between?(0, @definitions.size - 1) ? choice : 0
+      end
+
+      # The MCP tools, read from the running application.
+      def mcp
+        @docs_path = request.path.chomp('/').delete_suffix('/mcp')
+        @tools = McpToolCatalog.new.tools
       end
 
       # The committed document with the server set to the platform that is serving it.

@@ -70,4 +70,15 @@ RSpec.describe 'Documentation screenshots for the API reference page', :docs_scr
       expect(page).to have_css('#api-docs-load-error', visible: :visible, wait: 15)
     end
   end
+
+  it 'captures the MCP tool reference' do
+    capture('api_docs_mcp_tools', title: 'Tools for AI assistants',
+                                  step: 'I see which tools an assistant can use and what each one needs.',
+                                  callouts: [{ id: 'first_tool', selector: '.api-docs-tool .api-docs-tier',
+                                               title: 'Access tier', description: 'Says whether sign-in is needed.',
+                                               bullets: [] }]) do
+      visit '/api/docs/mcp'
+      expect(page).to have_css('.api-docs-tool', wait: 15)
+    end
+  end
 end

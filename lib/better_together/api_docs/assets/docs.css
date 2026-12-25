@@ -23,3 +23,14 @@ body.api-docs { margin: 0; background: #fff; color: #212529; font-family: system
 .swagger-ui .json-schema-2020-12-expand-deep-button {
   color: #4a4a4a;
 }
+
+/* MCP tool reference */
+.api-docs-tools { max-width: 1460px; margin: 0 auto; padding: 0 20px 2rem; }
+.api-docs-tool { border-top: 1px solid #ced4da; padding: 1rem 0; }
+.api-docs-tool h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.api-docs-tier { display: inline-block; border: 1px solid #5c6370; border-radius: .25rem; padding: .1rem .5rem; }
+.api-docs-table { overflow-x: auto; }
+.api-docs-table table { border-collapse: collapse; width: 100%; }
+.api-docs-table th, .api-docs-table td { border: 1px solid #ced4da; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.api-docs-table td:last-child { overflow-wrap: anywhere; }
+.api-docs a { color: #0b5ed7; }

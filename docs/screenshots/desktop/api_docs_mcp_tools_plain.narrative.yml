@@ -1,0 +1,9 @@
+---
+title: Tools for AI assistants
+audience:
+- developer
+journey_step: I see which tools an assistant can use and what each one needs.
+callouts: []
+accessibility_notes: Every operation is a button reachable from the keyboard.
+slug: api_docs_mcp_tools_plain
+device: desktop
