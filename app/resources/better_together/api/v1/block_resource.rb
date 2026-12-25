@@ -82,7 +82,8 @@ module BetterTogether
                        :template_path,
                        :diagram_source, :theme, :auto_height,
                        :markdown_file_path, :auto_sync_from_file,
-                       :html_content, :cta_url
+                       :html_content, :cta_url,
+                       :placement, :link_label
 
         # ── Translatable attrs (Mobility — via locale suffix accessors) ──────────
         # Pre-define both getter AND setter with respond_to? guards before calling
@@ -155,7 +156,7 @@ module BetterTogether
             card_image_shape show_hosts show_privacy show_location show_summary
             checklist_id navigation_area_id upload_id open_inline image_ids lightbox template_path
             diagram_source theme auto_height markdown_file_path auto_sync_from_file
-            html_content cta_url
+            html_content cta_url placement link_label
             markdown_source_en markdown_source_fr markdown_source_es markdown_source_uk
             heading_en heading_fr heading_es heading_uk
             cta_text_en cta_text_fr cta_text_es cta_text_uk

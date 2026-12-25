@@ -253,7 +253,7 @@ module BetterTogether
 
     def basic_page_attributes
       attrs = [
-        :meta_description, :keywords, :published_at, :sidebar_nav_id,
+        :meta_description, :keywords, :published_at, :sidebar_nav_id, :section_nav_placement,
         :privacy, :layout, :template, :show_title, :contributors_display_visibility, *Page.localized_attribute_list,
         *Page.extra_permitted_attributes
       ]

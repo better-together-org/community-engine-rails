@@ -1,0 +1,14 @@
+---
+title: Banner header
+audience:
+- organizer
+- developer
+journey_step: Uploaded banner centred, with the community social links.
+callouts:
+- :id: theme_banner_header
+  :title: Banner header
+  :description: Uploaded banner centred, with the community social links.
+accessibility_notes: The banner is a named home link; social links are named and keyboard
+  focusable.
+slug: theme_banner_header
+device: desktop

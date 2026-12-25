@@ -31,9 +31,11 @@ module BetterTogether
     # Pages the editor may choose from: those on the event's platform that they can see.
     def event_main_page_options(event)
       platform_id = event.platform_id || Current.platform&.id
-      policy_scope(BetterTogether::Page).where(platform_id:).includes(:string_translations)
-                                        .map { |page| ["#{page.title} (#{page.slug})", page.id] }
-                                        .sort_by { |title, _id| title.downcase }
+      pages = policy_scope(BetterTogether::Page).where(platform_id:).includes(:string_translations).to_a
+      # The page already chosen stays listed, so saving cannot clear one this editor cannot see.
+      pages |= [event.main_page].compact
+      pages.map { |page| ["#{page.title} (#{page.slug})", page.id] }
+           .sort_by { |title, _id| title.downcase }
     end
 
     def event_card_cache_key(event, show_series: true, options: {})
@@ -158,10 +160,9 @@ module BetterTogether
     # @param person [Person] The current viewer
     # @return [String] Conversion message or empty string
     def viewer_timezone_conversion(event, person = nil)
-      return '' unless event&.timezone && person&.time_zone
-      return '' if event.timezone == person.time_zone
+      return '' unless event&.timed? && person&.time_zone
 
-      viewer_tz = ActiveSupport::TimeZone[person.time_zone]
+      viewer_tz = ActiveSupport::TimeZone[person.time_zone] unless [nil, person.time_zone].include?(event.timezone)
       return '' unless viewer_tz
 
       start_in_viewer_tz = event.starts_at.in_time_zone(viewer_tz)

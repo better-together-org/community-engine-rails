@@ -91,8 +91,11 @@ module BetterTogether
         end
 
         def place_name=(value)
+          # A linked address or building is never replaced by a name.
+          return if location && !location.simple_location?
+
           if value.blank?
-            location&.mark_for_destruction if location&.simple_location?
+            location&.mark_for_destruction
           else
             (location || build_location).assign_attributes(location: nil, name: value.strip)
           end

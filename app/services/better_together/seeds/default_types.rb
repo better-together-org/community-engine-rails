@@ -20,7 +20,7 @@ module BetterTogether
       def self.register_content
         Registry.register(:page) do
           model 'BetterTogether::Page'
-          attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title
+          attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title, :section_nav_placement
           protectable
           translated :title, :content, :seo_title
           reference :community, to: :community, optional: true
