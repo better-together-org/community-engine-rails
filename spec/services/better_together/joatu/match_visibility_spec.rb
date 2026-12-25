@@ -127,6 +127,15 @@ RSpec.describe 'Joatu match visibility' do # rubocop:disable RSpec/DescribeClass
       expect(matchmaker.visible_to?(shared, manager)).to be(false)
     end
 
+    it 'leaves matches across the viewer own blocks out of another person\'s list' do
+      manager = BetterTogether::User.find_by(email: 'manager@example.test') ||
+                create(:better_together_user, :confirmed, :platform_steward, email: 'manager@example.test')
+      shared = request('community')
+      BetterTogether::PersonBlock.create!(blocker: manager.person, blocked: request_person)
+
+      expect(matchmaker.visible_matches(offer('community'), manager)).not_to include(shared)
+    end
+
     it 'never lists a connection request for someone who only manages Joatu' do
       viewer = offer_person.user
       allow(viewer).to receive(:permitted_to?) { |permission, *| permission.to_s == 'manage_joatu' }

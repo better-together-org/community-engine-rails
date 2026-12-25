@@ -91,11 +91,13 @@ module BetterTogether
           raise ArgumentError, "Unsupported record type: #{record.class.name}"
         end
       end
+      # rubocop:todo Metrics/AbcSize
       # rubocop:enable Metrics/MethodLength
 
       # Matches of the record that this user could open themselves.
       def self.visible_matches(record, user)
-        matches = match(record)
+        # Blocks between the viewer and a match count too, whatever role the viewer holds.
+        matches = match(record).where.not(creator_id: Array(user&.person&.block_related_person_ids))
 
         Current.set(platform: record.platform) do
           next matches.where(id: visible_offer_ids(user)) if record.is_a?(BetterTogether::Joatu::Request)
@@ -104,6 +106,7 @@ module BetterTogether
                  .or(matches.where(id: visible_connection_request_ids(record.platform, user)))
         end
       end
+      # rubocop:enable Metrics/AbcSize
 
       # Whether the user (nil for a guest) could open the offer or request.
       def self.visible_to?(record, user)
