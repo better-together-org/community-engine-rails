@@ -1,6 +1,18 @@
 # Operations not yet documented. This list may only shrink (bin/ci-api-contract-guard).
 ---
 operations:
+# Pending review.
+- delete /api/v1/me/deletion_requests/{id}
+- delete /api/v1/membership_requests/{id}
+- delete /api/v1/person_blocks/{id}
+- post /api/v1/invitations
+- post /api/v1/me/data_exports
+- post /api/v1/me/deletion_requests
+- post /api/v1/person_blocks
+- post /api/v1/person_community_memberships
+# Always refused: the policy has no update rule. Pruning candidates.
+- patch /api/v1/invitations/{id}
+- patch /api/v1/person_community_memberships/{id}
 # Answers 500 when the person record refuses deletion (jsonapi-resources cannot report it). Pruning candidate.
 - delete /api/v1/people/{id}
 - delete /api/auth/sign-up
@@ -32,8 +44,6 @@ operations:
 - delete /api/v1/joatu_requests/{id}
 - delete /api/v1/joatu_requests/{joatu_request_id}/relationships/agreements
 - delete /api/v1/joatu_requests/{joatu_request_id}/relationships/creator
-- delete /api/v1/me/deletion_requests/{id}
-- delete /api/v1/membership_requests/{id}
 - delete /api/v1/membership_requests/{membership_request_id}/relationships/agreements
 - delete /api/v1/membership_requests/{membership_request_id}/relationships/creator
 - delete /api/v1/messages/{message_id}/relationships/conversation
@@ -56,7 +66,6 @@ operations:
 - delete /api/v1/people/{person_id}/relationships/communities
 - delete /api/v1/people/{person_id}/relationships/person_community_memberships
 - delete /api/v1/people/{person_id}/relationships/user
-- delete /api/v1/person_blocks/{id}
 - delete /api/v1/person_blocks/{person_block_id}/relationships/blocked
 - delete /api/v1/person_blocks/{person_block_id}/relationships/blocker
 - delete /api/v1/person_community_memberships/{person_community_membership_id}/relationships/joinable
@@ -116,8 +125,6 @@ operations:
 - get /api/v1/geography_settlements/{id}
 - get /api/v1/geography_states
 - get /api/v1/geography_states/{id}
-- get /api/v1/invitations
-- get /api/v1/invitations/{id}
 - get /api/v1/invitations/{invitation_id}/invitee
 - get /api/v1/invitations/{invitation_id}/inviter
 - get /api/v1/invitations/{invitation_id}/relationships/invitee
@@ -142,11 +149,6 @@ operations:
 - get /api/v1/joatu_requests/{joatu_request_id}/creator
 - get /api/v1/joatu_requests/{joatu_request_id}/relationships/agreements
 - get /api/v1/joatu_requests/{joatu_request_id}/relationships/creator
-- get /api/v1/me/data_exports
-- get /api/v1/me/data_exports/{id}
-- get /api/v1/me/deletion_requests
-- get /api/v1/membership_requests
-- get /api/v1/membership_requests/{id}
 - get /api/v1/membership_requests/{membership_request_id}/agreements
 - get /api/v1/membership_requests/{membership_request_id}/creator
 - get /api/v1/membership_requests/{membership_request_id}/relationships/agreements
@@ -198,14 +200,10 @@ operations:
 - get /api/v1/people/{person_id}/relationships/person_community_memberships
 - get /api/v1/people/{person_id}/relationships/user
 - get /api/v1/people/{person_id}/user
-- get /api/v1/person_blocks
-- get /api/v1/person_blocks/{id}
 - get /api/v1/person_blocks/{person_block_id}/blocked
 - get /api/v1/person_blocks/{person_block_id}/blocker
 - get /api/v1/person_blocks/{person_block_id}/relationships/blocked
 - get /api/v1/person_blocks/{person_block_id}/relationships/blocker
-- get /api/v1/person_community_memberships
-- get /api/v1/person_community_memberships/{id}
 - get /api/v1/person_community_memberships/{person_community_membership_id}/joinable
 - get /api/v1/person_community_memberships/{person_community_membership_id}/member
 - get /api/v1/person_community_memberships/{person_community_membership_id}/relationships/joinable
@@ -248,7 +246,6 @@ operations:
 - patch /api/v1/blocks/{id}
 - patch /api/v1/conversations/{id}
 - patch /api/v1/events/{id}
-- patch /api/v1/invitations/{id}
 - patch /api/v1/joatu_agreements/{id}
 - patch /api/v1/joatu_offers/{id}
 - patch /api/v1/joatu_requests/{id}
@@ -257,7 +254,6 @@ operations:
 - patch /api/v1/notifications/{id}
 - patch /api/v1/page_blocks/{id}
 - patch /api/v1/pages/{id}
-- patch /api/v1/person_community_memberships/{id}
 - patch /api/v1/posts/{id}
 - patch /api/v1/robots/{id}
 - patch /api/v1/short_links/{id}
@@ -279,7 +275,6 @@ operations:
 - post /api/v1/conversations/{conversation_id}/relationships/participants
 - post /api/v1/events
 - post /api/v1/events/{event_id}/relationships/attendees
-- post /api/v1/invitations
 - post /api/v1/joatu_agreements
 - post /api/v1/joatu_agreements/{id}/accept
 - post /api/v1/joatu_agreements/{id}/cancel
@@ -288,9 +283,6 @@ operations:
 - post /api/v1/joatu_offers/{joatu_offer_id}/relationships/agreements
 - post /api/v1/joatu_requests
 - post /api/v1/joatu_requests/{joatu_request_id}/relationships/agreements
-- post /api/v1/me/data_exports
-- post /api/v1/me/deletion_requests
-- post /api/v1/membership_requests
 - post /api/v1/membership_requests/{membership_request_id}/relationships/agreements
 - post /api/v1/messages
 - post /api/v1/navigation_areas
@@ -305,8 +297,6 @@ operations:
 - post /api/v1/pages/{page_id}/relationships/page_blocks
 - post /api/v1/people/{person_id}/relationships/communities
 - post /api/v1/people/{person_id}/relationships/person_community_memberships
-- post /api/v1/person_blocks
-- post /api/v1/person_community_memberships
 - post /api/v1/posts
 - post /api/v1/robots
 - post /api/v1/short_links

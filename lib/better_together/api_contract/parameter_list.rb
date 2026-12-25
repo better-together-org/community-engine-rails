@@ -7,6 +7,18 @@ module BetterTogether
     module ParameterList
       private
 
+      def request_relationships(action)
+        names = schema.writable_relationships(action)
+        return { 'type' => 'object' } if names.empty?
+
+        { 'type' => 'object', 'properties' => names.sort.to_h { |name| [name, ref('Relationship')] } }
+      end
+
+      # Top-level members the controller reads beside `data`.
+      def with_request_fields(definition)
+        definition.merge('properties' => definition['properties'].merge(schema.settings.fetch('request_fields', {})))
+      end
+
       def request_body(action)
         return unless %w[create update].include?(action)
 
