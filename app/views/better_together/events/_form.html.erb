@@ -111,6 +111,22 @@
             <%= federation_content_grants_field(form:, record: event, connections: federation_connections_for(event)) %>
           </div>
 
+          <!-- Main page: the card opens it instead of the event -->
+          <div class="col mb-3 pb-3 border-bottom" id="event-main-page-field">
+            <%= form.label :main_page_id, t('better_together.events.labels.main_page'), class: 'form-label', for: 'event_main_page_id' %>
+            <%= form.select :main_page_id,
+              options_for_select(event_main_page_options(event), event.main_page_id),
+              { include_blank: true },
+              class: 'form-select', id: 'event_main_page_id', data: { controller: 'better_together--slim-select' },
+              'aria-describedby': dom_id(event, :main_page_hint) %>
+            <small class="form-text text-muted" id="<%= dom_id(event, :main_page_hint) %>"><%= t('better_together.events.hints.main_page') %></small>
+            <% if event.errors[:main_page_id].any? %>
+              <div class="invalid-feedback d-block">
+                <%= event.errors[:main_page_id].join(", ") %>
+              </div>
+            <% end %>
+          </div>
+
           <!-- Status Field -->
           <div class="col mb-3 pb-3 border-bottom" id="event-status-field">
             <%= form.label :status, t('better_together.events.labels.status'), class: 'form-label' %>

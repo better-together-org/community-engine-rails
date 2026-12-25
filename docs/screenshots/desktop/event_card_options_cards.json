@@ -1,0 +1,48 @@
+{
+  "name": "event_card_options_cards",
+  "device": "desktop",
+  "url": "/en/past-gatherings",
+  "title": "Past gatherings | Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_card_options",
+  "flow": "event_card_options_cards",
+  "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb",
+  "callouts": [
+    {
+      "selector": ".events-block-collection .card-title",
+      "title": "Card opens the main page",
+      "bullets": [
+        "The title and picture lead to the page that tells the story."
+      ],
+      "target": {
+        "x": 100.0,
+        "y": 740.0,
+        "width": 376.0,
+        "height": 24.0,
+        "right": 476.0,
+        "bottom": 764.0,
+        "center_x": 288.0,
+        "center_y": 752.0
+      },
+      "avoid": {
+        "x": 100.0,
+        "y": 740.0,
+        "width": 376.0,
+        "height": 24.0,
+        "right": 476.0,
+        "bottom": 764.0,
+        "center_x": 288.0,
+        "center_y": 752.0
+      },
+      "placement": {
+        "side": "right",
+        "x": 496.0,
+        "y": 657.0,
+        "width": 380,
+        "height": 190,
+        "score": 964.0
+      }
+    }
+  ]
+}

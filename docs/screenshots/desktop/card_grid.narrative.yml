@@ -1,0 +1,15 @@
+---
+title: Card grid
+audience:
+- organizer
+- developer
+journey_step: Neighbouring card blocks form a two column grid, one column on small
+  screens.
+callouts:
+- :id: card_grid
+  :title: Card grid
+  :description: Neighbouring card blocks form a two column grid, one column on small
+    screens.
+accessibility_notes: Each card has a heading and a named link.
+slug: card_grid
+device: desktop

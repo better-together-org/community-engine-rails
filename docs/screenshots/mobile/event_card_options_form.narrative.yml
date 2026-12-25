@@ -1,0 +1,13 @@
+---
+title: Main page
+audience:
+- organizer
+- developer
+journey_step: Choose the page this event card should open.
+callouts:
+- :id: event_card_options_form
+  :title: Main page
+  :description: Choose the page this event card should open.
+accessibility_notes: Links stay keyboard reachable; choices are labelled controls.
+slug: event_card_options_form
+device: mobile

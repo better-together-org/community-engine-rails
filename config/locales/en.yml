@@ -572,8 +572,12 @@ en:
                 — add the origin in Platform settings or contact a developer
         better_together/event:
           attributes:
+            date_precision:
+              year_cannot_repeat: cannot be year only for a repeating event
             event_hosts:
               too_short: Events must have at least one host
+            main_page_id:
+              other_platform: must be on the same platform as the event
         better_together/joatu/connection_request:
           attributes:
             base:
@@ -676,6 +680,7 @@ en:
       better_together/content/alert_block: Alert
       better_together/content/block: Block
       better_together/content/call_to_action_block: Call to Action
+      better_together/content/card_block: Card
       better_together/content/checklist_block: Checklist
       better_together/content/communities_block: Communities
       better_together/content/css: Custom CSS
@@ -1259,7 +1264,16 @@ en:
           invalid_url_title: This embedded content has an invalid URL
           open_in_new_tab: Open embedded content in a new tab
         events_block:
+          card_image_shape: Picture shape
+          card_options: Event cards
           empty: No events to display.
+          shapes:
+            landscape: Wide
+            portrait: Tall (poster or cover)
+          show_hosts: Show hosts
+          show_location: Show the place
+          show_privacy: Show the privacy label
+          show_summary: Show the description with its links
         fields:
           block:
             identifier_hint: An optional identifier makes this block easier to find
@@ -1270,6 +1284,8 @@ en:
             tab_label_hint: Blocks next to each other that have a tab label are shown
               as tabs. Leave empty for a normal block.
             tab_label_summary: Show as a page tab
+          card_block:
+            link_label_help: Leave empty to use the heading as the link text.
           image:
             library:
               empty: No reviewed image uploads are available in your library yet.
@@ -1282,6 +1298,13 @@ en:
               view_uploads: View uploads and review statuses
             link_url_help: 'Where the picture leads when clicked: a web address (https://...)
               or a page on this site (/en/about).'
+            placement: Picture position
+            placement_help: Beside the text lets the words wrap next to the picture
+              on wide screens.
+            placements:
+              end: Beside the text, at the end
+              full: Full width, above the text
+              start: Beside the text, at the start
         file_download_block:
           description_help: Short description (optional)
           empty: This file is not available.
@@ -1753,18 +1776,31 @@ en:
       attendees: Attendees
       back_to_events: View Events
       date_and_time: Date & Time
+      date_precisions:
+        day: Date only
+        time: Date and time
+        year: Year only
+      dates:
+        day: "%B %-d, %Y"
+        day_without_year: "%B %-d"
+        range: "%{from} to %{to}"
+        same_month: "%{month} %{first}-%{last}, %{year}"
       delete_event: Delete Event
       edit_event: Edit Event
       form_errors_heading: 'The following errors occurred:'
       greater_than_or_equal_to: must be greater than or equal to %{count}
       hints:
         create_permission_denied: Create permission denied
+        date_precision: With date only or year only, clock times are ignored. Use
+          year only for a past event whose date is not known.
         description: Provide details about what attendees can expect at this event
         duration_minutes: How long the event will last. Changes automatically when
           start or end time changes.
         ends_at: When the event concludes. Updates automatically when duration changes.
         location: Search for an existing address, building, or place. If it is not
           listed, choose "Create new address" or use your typed text as a custom name.
+        main_page: The page that tells this event's story, such as a report. The event
+          card opens it.
         name: A clear, descriptive title for your event
         slug: URL-friendly identifier for this event
         starts_at: When the event begins. All times are in the timezone selected above.
@@ -1812,9 +1848,11 @@ en:
           other: "%{count} events"
         toggle_filters: Filters
       labels:
+        date_precision: Date shows as
         duration_minutes: Duration
         ends_at: Ends at
         location: Location
+        main_page: Main page
         privacy: Privacy
         starts_at: Starts at
         status: Status
@@ -1844,8 +1882,10 @@ en:
         status_confirmed: Confirmed
         status_draft: Draft
         status_label: Status
+        status_not_held: Not held
       location: Location
       login_required: Please log in to manage RSVPs.
+      main_page_link: Read the main page
       model_invalid: 'Validation failed: %{errors}'
       no_attendees: No attendees yet.
       no_description_available: No description available.
@@ -1973,6 +2013,7 @@ en:
         cancelled: Cancelled
         confirmed: Confirmed
         draft: Draft
+        not_held: Not held
       tabs:
         details: Details
         hosts: Hosts
@@ -3230,6 +3271,11 @@ en:
         new_page: New page
         search_by_slug: Search by slug...
         search_by_title: Search by title...
+      section_nav:
+        placement_label: Section menu position
+        placements:
+          side: Beside the page
+          top: Band above the breadcrumbs
     people:
       allow_messages_from_members: Allow messages from platform members
       calendar:
@@ -4042,13 +4088,27 @@ en:
           band: Section band background
           body_text: Body text
           footer_bg: Footer background
+          footer_border: Footer top border
           footer_link: Footer links
+          heading: Heading colour
           link: Link colour
+          nav_active_bg: Current menu item background
+          nav_active_text: Current menu item text
           navbar_bg: Navigation background
           navbar_link: Navigation text and links
           page_bg: Page background
           primary: Primary colour
           primary_text: Text on primary buttons
+          secondary: Secondary colour
+          secondary_text: Text on secondary colour
+          section_nav_bg: Section menu background
+          section_nav_border: Section menu border
+          section_nav_text: Section menu text
+        content_width_label: Content width
+        content_width_options:
+          narrow: Narrow
+          standard: Standard
+          wide: Wide
         contrast_aaa: Passes AAA
         contrast_fail: Below AA, hard to read
         contrast_hint: Ratios update as you type. Normal text needs at least 4.5:1
@@ -4069,6 +4129,10 @@ en:
         dark_source_label: Dark colours
         default_mode_label: Default for new visitors
         default_option: Default
+        email_link_icon_label: Icon before email links
+        email_link_icon_options:
+          disabled: Hidden
+          enabled: Shown
         favicon_hint: A small square PNG, SVG or ICO shown in the browser tab.
         favicon_label: Favicon
         font_label: Font
@@ -4080,6 +4144,14 @@ en:
         header_banner_hint: A wide image for the page header. Available to the theme
           as --bts-header-banner.
         header_banner_label: Header banner
+        header_layout_label: Header layout
+        header_layout_options:
+          banner: Centred banner with social links
+          standard: Standard
+        heading_size_label: Heading size
+        heading_size_options:
+          compact: Compact
+          large: Large
         hint: Set the main colours, font and corner style. Leave a field empty to
           keep the default. The custom CSS below can still override anything set here.
         images_title: Images
@@ -4129,6 +4201,7 @@ en:
         preview_nav_two: About
         preview_primary: Primary action
         preview_secondary: Secondary action
+        preview_section_name: About
         preview_site_name: Your platform
         preview_text: Body text sits on the page background, with a
         preview_title: Preview

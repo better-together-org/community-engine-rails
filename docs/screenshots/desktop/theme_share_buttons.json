@@ -1,0 +1,48 @@
+{
+  "name": "theme_share_buttons",
+  "device": "desktop",
+  "url": "/en/share-this-page",
+  "title": "Share this page | Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_share_buttons",
+  "flow": "theme_share_buttons",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_share_buttons_spec.rb",
+  "callouts": [
+    {
+      "selector": ".social-share-buttons",
+      "title": "Share buttons",
+      "bullets": [
+        "Circles use the theme secondary colour."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 212.0,
+        "width": 1296.0,
+        "height": 70.390625,
+        "right": 1368.0,
+        "bottom": 282.390625,
+        "center_x": 720.0,
+        "center_y": 247.1953125
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 212.0,
+        "width": 1296.0,
+        "height": 70.390625,
+        "right": 1368.0,
+        "bottom": 282.390625,
+        "center_x": 720.0,
+        "center_y": 247.1953125
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 302.39,
+        "width": 380,
+        "height": 132,
+        "score": 1174.609375
+      }
+    }
+  ]
+}

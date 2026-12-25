@@ -16,10 +16,33 @@ module BetterTogether
     # hosts' versions: editing a host (name, profile image) or changing who hosts refreshes the card without the
     # event being saved. next_occurrence_at is refreshed with update_column, which does not touch updated_at.
     # A session's card also names its series (when show_series), so the series' version is part of the key.
-    def event_card_cache_key(event, show_series: true)
+    # The event's main page, when this viewer may read it; the card and the event page link to it.
+    def event_main_page(event)
+      page = event.main_page
+      page if page && policy(page).show?
+    end
+
+    # Where an event's card leads: the main page's public address, else the event itself.
+    def event_card_target(event)
+      page = event_main_page(event)
+      page ? better_together.render_page_path(page.slug) : event.becomes(event.class.base_class)
+    end
+
+    # Pages the editor may choose from: those on the event's platform that they can see.
+    def event_main_page_options(event)
+      platform_id = event.platform_id || Current.platform&.id
+      pages = policy_scope(BetterTogether::Page).where(platform_id:).includes(:string_translations).to_a
+      # The page already chosen stays listed, so saving cannot clear one this editor cannot see.
+      pages |= [event.main_page].compact
+      pages.map { |page| ["#{page.title} (#{page.slug})", page.id] }
+           .sort_by { |title, _id| title.downcase }
+    end
+
+    def event_card_cache_key(event, show_series: true, options: {})
       host_versions = event.event_hosts.map { |event_host| event_host.host&.cache_key_with_version }
       [event.cache_key_with_version, event.next_occurrence_at, host_versions, show_series,
-       event.parent_series&.cache_key_with_version]
+       event.parent_series&.cache_key_with_version,
+       event_main_page(event)&.cache_key_with_version, options]
     end
 
     # Intelligently displays event time based on duration and date span
@@ -44,6 +67,7 @@ module BetterTogether
     def display_event_time(event, start_time: nil, end_time: nil) # rubocop:todo Metrics/CyclomaticComplexity, Metrics/AbcSize, Metrics/MethodLength, Metrics/PerceivedComplexity
       raw_start = start_time || event&.starts_at
       return '' unless raw_start
+      return event.dates_label(starts: raw_start, ends: end_time || event.ends_at) unless event.timed?
 
       # Convert times to event timezone for display
       event_tz = ActiveSupport::TimeZone[event.timezone] || Time.zone
@@ -99,7 +123,7 @@ module BetterTogether
     # @param show_offset [Boolean] Whether to show GMT offset
     # @return [String] HTML badge with timezone info
     def event_timezone_badge(event, show_offset: true)
-      return '' unless event&.timezone
+      return '' unless event&.timezone && event.timed?
 
       tz = ActiveSupport::TimeZone[event.timezone]
       return '' unless tz
@@ -136,10 +160,9 @@ module BetterTogether
     # @param person [Person] The current viewer
     # @return [String] Conversion message or empty string
     def viewer_timezone_conversion(event, person = nil)
-      return '' unless event&.timezone && person&.time_zone
-      return '' if event.timezone == person.time_zone
+      return '' unless event&.timed? && person&.time_zone
 
-      viewer_tz = ActiveSupport::TimeZone[person.time_zone]
+      viewer_tz = ActiveSupport::TimeZone[person.time_zone] unless [nil, person.time_zone].include?(event.timezone)
       return '' unless viewer_tz
 
       start_in_viewer_tz = event.starts_at.in_time_zone(viewer_tz)

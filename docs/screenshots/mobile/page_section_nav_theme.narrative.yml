@@ -1,0 +1,14 @@
+---
+title: Section menu colours
+audience:
+- organizer
+- developer
+journey_step: Three optional theme colours, with contrast checks.
+callouts:
+- :id: page_section_nav_theme
+  :title: Section menu colours
+  :description: Three optional theme colours, with contrast checks.
+accessibility_notes: The band is a named navigation landmark; the current page is
+  marked.
+slug: page_section_nav_theme
+device: mobile

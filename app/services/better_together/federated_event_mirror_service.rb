@@ -117,6 +117,7 @@ module BetterTogether
       common_event_mirror_attributes(event).merge(
         starts_at: remote_attributes[:starts_at],
         ends_at: remote_attributes[:ends_at],
+        date_precision: remote_attributes[:date_precision].presence || 'time',
         duration_minutes: remote_attributes[:duration_minutes],
         registration_url: remote_attributes[:registration_url],
         timezone: normalized_timezone

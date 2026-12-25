@@ -59,7 +59,7 @@
                   </div>
                   <small class="text-muted">
                     <i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>
-                    <%= l(event.starts_at, format: :long) if event.starts_at %>
+                    <%= event.dates_label %>
                   </small>
                 <% end %>
               </div>
@@ -105,7 +105,7 @@
                   </div>
                   <small class="text-muted">
                     <i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>
-                    <%= l(event.starts_at, format: :long) if event.starts_at %>
+                    <%= event.dates_label %>
                   </small>
                 <% end %>
               </div>
@@ -146,7 +146,7 @@
                   </div>
                   <small class="text-muted">
                     <i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>
-                    <%= l(event.starts_at, format: :long) if event.starts_at %>
+                    <%= event.dates_label %>
                   </small>
                 <% end %>
               </div>

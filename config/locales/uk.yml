@@ -567,8 +567,12 @@ uk:
       models:
         better_together/event:
           attributes:
+            date_precision:
+              year_cannot_repeat: не може бути лише роком для повторюваної події
             event_hosts:
               too_short: Події повинні мати принаймні одного господаря
+            main_page_id:
+              other_platform: має бути на тій самій платформі, що й подія
         better_together/joatu/connection_request:
           attributes:
             base:
@@ -654,6 +658,7 @@ uk:
       better_together/content/alert_block: Сповіщення
       better_together/content/block: Блок
       better_together/content/call_to_action_block: Заклик до дії
+      better_together/content/card_block: Картка
       better_together/content/checklist_block: Контрольний список
       better_together/content/communities_block: Спільноти
       better_together/content/css: Користувацький CSS
@@ -1249,7 +1254,16 @@ uk:
           invalid_url_title: Цей вбудований вміст має недійсний URL
           open_in_new_tab: Відкрити вбудований вміст у новій вкладці
         events_block:
+          card_image_shape: Форма зображення
+          card_options: Картки подій
           empty: Немає подій для відображення.
+          shapes:
+            landscape: Широке
+            portrait: Високе (афіша чи обкладинка)
+          show_hosts: Показувати організаторів
+          show_location: Показувати місце
+          show_privacy: Показувати позначку приватності
+          show_summary: Показувати опис із посиланнями
         fields:
           block:
             identifier_hint: Необов'язковий ідентифікатор полегшує пошук цього блоку
@@ -1260,6 +1274,9 @@ uk:
             tab_label_hint: Сусідні блоки з назвою вкладки показуються як вкладки.
               Залиште порожнім для звичайного блока.
             tab_label_summary: Показати як вкладку сторінки
+          card_block:
+            link_label_help: Залиште порожнім, щоб використати заголовок як текст
+              посилання.
           image:
             library:
               empty: У вашій бібліотеці ще немає доступних перевірених завантажень
@@ -1273,6 +1290,12 @@ uk:
               view_uploads: Переглянути завантаження та статуси перевірки
             link_url_help: 'Куди веде зображення після натискання: вебадреса (https://...)
               або сторінка цього сайту (/uk/pro-nas).'
+            placement: Розташування зображення
+            placement_help: 'Поруч із текстом: на широких екранах текст обтікає зображення.'
+            placements:
+              end: Поруч із текстом, у кінці
+              full: На всю ширину, над текстом
+              start: Поруч із текстом, на початку
         file_download_block:
           description_help: Короткий опис (необов'язково)
           empty: Цей файл недоступний.
@@ -1753,12 +1776,23 @@ uk:
       attendees: Учасники
       back_to_events: Переглянути події
       date_and_time: Дата та Час
+      date_precisions:
+        day: Лише дата
+        time: Дата й час
+        year: Лише рік
+      dates:
+        day: "%-d %B %Y"
+        day_without_year: "%-d %B"
+        range: "%{from} – %{to}"
+        same_month: "%{first}-%{last} %{month} %{year}"
       delete_event: Видалити подію
       edit_event: Редагувати подію
       form_errors_heading: 'Виникли такі помилки:'
       greater_than_or_equal_to: повинно бути більше або дорівнювати %{count}
       hints:
         create_permission_denied: Дозвіл на створення відхилено
+        date_precision: Якщо вибрано лише дату або лише рік, час не враховується.
+          Лише рік підходить для минулої події, дата якої невідома.
         description: Надайте деталі про те, чого учасники можуть очікувати на цій
           події
         duration_minutes: Скільки часу триватиме подія. Змінюється автоматично при
@@ -1767,6 +1801,8 @@ uk:
         location: Знайдіть наявну адресу, будівлю або місце. Якщо його немає у списку,
           виберіть «Створити нову адресу» або використайте введений текст як власну
           назву.
+        main_page: Сторінка, що розповідає про цю подію, наприклад звіт. Картка події
+          відкриває її.
         name: Чіткий, описовий заголовок для вашої події
         slug: Дружній до URL ідентифікатор для цієї події
         starts_at: Коли починається подія. Весь час вказано в часовому поясі, вибраному
@@ -1820,9 +1856,11 @@ uk:
           other: "%{count} події"
         toggle_filters: Фільтри
       labels:
+        date_precision: Як показувати дату
         duration_minutes: Тривалість
         ends_at: Закінчується о
         location: Місце
+        main_page: Головна сторінка
         privacy: Конфіденційність
         starts_at: Починається о
         status: Статус
@@ -1852,8 +1890,10 @@ uk:
         status_confirmed: Підтверджено
         status_draft: Чернетка
         status_label: Статус
+        status_not_held: Не відбулася
       location: Місце
       login_required: Будь ласка, увійдіть для управління RSVP.
+      main_page_link: Читати головну сторінку
       model_invalid: 'Помилка валідації: %{errors}'
       no_attendees: Учасників поки що немає.
       no_description_available: Опис недоступний.
@@ -1990,6 +2030,7 @@ uk:
         cancelled: Скасовано
         confirmed: Підтверджено
         draft: Чернетка
+        not_held: Не відбулася
       tabs:
         details: Деталі
         hosts: Господарі
@@ -3275,6 +3316,11 @@ uk:
         new_page: New page
         search_by_slug: Search by slug...
         search_by_title: Search by title...
+      section_nav:
+        placement_label: Розташування меню розділу
+        placements:
+          side: Поруч зі сторінкою
+          top: Смуга над навігаційним ланцюжком
     people:
       allow_messages_from_members: Allow messages from platform members
       calendar:
@@ -4105,13 +4151,27 @@ uk:
           band: Тло смуг розділів
           body_text: Основний текст
           footer_bg: Тло підвалу
+          footer_border: Верхня межа нижнього колонтитула
           footer_link: Посилання підвалу
+          heading: Колір заголовків
           link: Колір посилань
+          nav_active_bg: Тло поточного пункту меню
+          nav_active_text: Текст поточного пункту меню
           navbar_bg: Тло навігації
           navbar_link: Текст і посилання навігації
           page_bg: Тло сторінки
           primary: Основний колір
           primary_text: Текст на основних кнопках
+          secondary: Вторинний колір
+          secondary_text: Текст на вторинному кольорі
+          section_nav_bg: Тло меню розділу
+          section_nav_border: Межа меню розділу
+          section_nav_text: Текст меню розділу
+        content_width_label: Ширина вмісту
+        content_width_options:
+          narrow: Вузька
+          standard: Стандартна
+          wide: Широка
         contrast_aaa: Відповідає AAA
         contrast_fail: Нижче AA, важко читати
         contrast_hint: Співвідношення оновлюються під час введення. Звичайний текст
@@ -4132,6 +4192,10 @@ uk:
         dark_source_label: Темні кольори
         default_mode_label: Типово для нових відвідувачів
         default_option: Типово
+        email_link_icon_label: Значок перед посиланнями на пошту
+        email_link_icon_options:
+          disabled: Приховано
+          enabled: Показано
         favicon_hint: Невеликий квадратний PNG, SVG або ICO, що показується на вкладці
           браузера.
         favicon_label: Фавікон
@@ -4143,6 +4207,14 @@ uk:
           tahoma: Tahoma
         header_banner_hint: Широке зображення для заголовка. Доступне темі як --bts-header-banner.
         header_banner_label: Банер заголовка
+        header_layout_label: Макет верхнього колонтитула
+        header_layout_options:
+          banner: Банер по центру з соцмережами
+          standard: Стандартний
+        heading_size_label: Розмір заголовків
+        heading_size_options:
+          compact: Компактний
+          large: Великий
         hint: Задайте основні кольори, шрифт і стиль кутів. Залиште поле порожнім,
           щоб зберегти типове значення. Власний CSS нижче все ще може перевизначити
           ці налаштування.
@@ -4192,6 +4264,7 @@ uk:
         preview_nav_two: Про нас
         preview_primary: Основна дія
         preview_secondary: Додаткова дія
+        preview_section_name: Про нас
         preview_site_name: Ваша платформа
         preview_text: Основний текст лежить на тлі сторінки, із
         preview_title: Перегляд

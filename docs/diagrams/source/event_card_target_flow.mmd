@@ -1,0 +1,6 @@
+flowchart TD
+  card["An event card is drawn"] --> named{"Does the event name a main page?"}
+  named -->|No| event["Card opens the event"]
+  named -->|Yes| readable{"Can this viewer read the page?"}
+  readable -->|No| event
+  readable -->|Yes| page["Card opens the main page"]

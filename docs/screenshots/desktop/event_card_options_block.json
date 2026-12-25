@@ -1,0 +1,48 @@
+{
+  "name": "event_card_options_block",
+  "device": "desktop",
+  "url": "/en/host/content/blocks/e2bc22eb-0856-4957-9817-6bf5650e64a5/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_card_options",
+  "flow": "event_card_options_block",
+  "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb",
+  "callouts": [
+    {
+      "selector": ".events-block-card-options",
+      "title": "Event card settings",
+      "bullets": [
+        "Choose the picture shape and what each card shows."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 586.0,
+        "width": 1296.0,
+        "height": 214.0,
+        "right": 1360.5,
+        "bottom": 800.0,
+        "center_x": 712.5,
+        "center_y": 693.0
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 586.0,
+        "width": 1296.0,
+        "height": 214.0,
+        "right": 1360.5,
+        "bottom": 800.0,
+        "center_x": 712.5,
+        "center_y": 693.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 522.5,
+        "y": 820.0,
+        "width": 380,
+        "height": 132,
+        "score": 657.0
+      }
+    }
+  ]
+}

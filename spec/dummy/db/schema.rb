@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_23_163447) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_170001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -727,10 +727,13 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_23_163447) do
     t.string "federation_visibility", limit: 50, default: "platform_default", null: false
     t.datetime "next_occurrence_at"
     t.boolean "series", default: false, null: false
+    t.string "date_precision", limit: 10, default: "time", null: false
+    t.uuid "main_page_id"
     t.index ["creator_id"], name: "by_better_together_events_creator"
     t.index ["ends_at"], name: "bt_events_by_ends_at"
     t.index ["federation_visibility"], name: "by_better_together_events_federation_visibility"
     t.index ["identifier", "platform_id"], name: "idx_bt_events_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
+    t.index ["main_page_id"], name: "bt_events_by_main_page"
     t.index ["next_occurrence_at"], name: "bt_events_by_next_occurrence_at"
     t.index ["platform_id", "source_id"], name: "index_bt_events_on_platform_and_source_id", unique: true, where: "(source_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_events_on_platform_id"
@@ -1627,6 +1630,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_23_163447) do
     t.datetime "source_updated_at"
     t.datetime "last_synced_at"
     t.string "federation_visibility", limit: 50, default: "platform_default", null: false
+    t.string "section_nav_placement", limit: 10, default: "side", null: false
     t.index ["community_id"], name: "by_better_together_pages_community"
     t.index ["creator_id"], name: "index_better_together_pages_on_creator_id"
     t.index ["federation_visibility"], name: "by_better_together_pages_federation_visibility"
@@ -3071,6 +3075,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_23_163447) do
   add_foreign_key "better_together_event_series_sessions", "better_together_events", column: "series_id"
   add_foreign_key "better_together_event_series_sessions", "better_together_events", column: "session_id"
   add_foreign_key "better_together_events", "better_together_people", column: "creator_id"
+  add_foreign_key "better_together_events", "better_together_pages", column: "main_page_id", on_delete: :nullify
   add_foreign_key "better_together_events", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_feature_access_grants", "better_together_people", column: "granted_by_person_id"
   add_foreign_key "better_together_feature_access_grants", "better_together_people", column: "person_id"

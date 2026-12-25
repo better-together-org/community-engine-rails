@@ -20,7 +20,7 @@ module BetterTogether
       # bounded regardless of how far into the past/future the grid is
       # navigated.
       @calendar_events = BetterTogether::CalendarOccurrenceExpander.call(
-        events: @calendar.events.includes(:recurrence, cover_image_attachment: :blob),
+        events: @calendar.events.calendar_exportable.includes(:recurrence, cover_image_attachment: :blob),
         window_start: calendar_window_start,
         window_end: calendar_window_end
       )

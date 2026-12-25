@@ -17,7 +17,8 @@ module BetterTogether
     #   ics_content = generator.generate
     class Generator
       def initialize(schedulable)
-        @events = Array.wrap(schedulable)
+        # A year on its own is not a calendar date, so year-dated events are left out of exports.
+        @events = Array.wrap(schedulable).reject { |event| event.try(:dated_to_year?) }
       end
 
       # Generate complete ICS file content

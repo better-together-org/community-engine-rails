@@ -1,0 +1,7 @@
+flowchart TD
+  save["Organizer saves theme settings"] --> check{"Every value valid?"}
+  check -->|No| reject["Form shows which field is wrong; nothing saved"]
+  check -->|Yes| vars["CSS variables, with rgb parts and derived dark values"]
+  vars --> rules{"Colour set?"}
+  rules -->|Yes| hooks["Bootstrap variables, buttons and share buttons follow it"]
+  rules -->|No| defaults["Bootstrap and brand defaults stay"]
