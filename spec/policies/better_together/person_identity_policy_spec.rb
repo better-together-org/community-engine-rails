@@ -25,6 +25,12 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
                                                          joinable: BetterTogether::Platform.find_by(host: true).community)
   end
 
+  def require_approval
+    host = BetterTogether::Platform.find_by(host: true)
+    host.update!(allow_membership_requests: true)
+    host.community.update!(allow_membership_requests: true)
+  end
+
   def converse(*people)
     create(:better_together_conversation, creator: people.first, participants: people)
   end
@@ -93,6 +99,7 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
     end
 
     it 'treats a join request awaiting approval as signed out, although the platform row is active' do
+      require_approval
       join_platform('active')
       join_community('pending')
 
@@ -120,6 +127,7 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
     end
 
     it 'lists no profile of a person whose join request is waiting' do
+      require_approval
       join_platform('active')
       create(:better_together_person_community_membership, member: person.reload, joinable: host.community,
                                                            status: 'pending')
@@ -129,10 +137,34 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
 
     it 'keeps the baseline row from counting where joining needs approval' do
       join_platform('active')
-      host.update!(allow_membership_requests: true)
-      host.community.update!(allow_membership_requests: true)
+      require_approval
 
       expect(described_class.new(viewer, person).show?).to be(false)
+    end
+
+    it 'bars someone suspended from the platform community although they belong to another of its communities' do
+      join_platform('active')
+      join_community('suspended')
+      create(:better_together_person_community_membership, member: viewer.person.reload, status: 'active',
+                                                           joinable: create(:better_together_community, platform: host))
+
+      expect(described_class.new(viewer, person).show?).to be(false)
+    end
+
+    it 'does not read a stray pending row on an open platform as a join request' do
+      join_platform('active')
+      join_community('pending')
+
+      expect(described_class.new(viewer, person).show?).to be(true)
+    end
+
+    it 'lists no unconfirmed sign-up, although its community membership is already active' do
+      join_platform('active')
+      create(:better_together_person_community_membership, member: person.reload, joinable: host.community,
+                                                           status: 'active')
+      host.person_platform_memberships.where(member: person).find_each { |m| m.update!(status: 'pending') }
+
+      expect(listed?(viewer, person)).to be(false)
     end
 
     it 'keeps a member whose community role has expired on an open platform' do

@@ -26,7 +26,7 @@ This PR completes the minimum coherent rollout for that contract across the shar
 
 ### People are the exception
 
-A `community` **profile** is visible to every member of the platform, not only to members of a shared community (`PersonPolicy` with `PlatformMembers`). A member has a current membership in one of the platform's communities, an extra platform role, or, where joining needs no approval, the baseline platform membership. A suspended person, and a person whose join request is still waiting, is not a member: they see no community profiles and theirs is listed to no one. Co-members of a shared community stay visible to members, which keeps unclaimed profiles as they were. Blocks and the platform privacy ceiling still apply.
+A `community` **profile** is visible to every member of the platform, not only to members of a shared community (`PersonPolicy` with `PlatformMembers`). A member has a current membership in one of the platform's communities, an extra platform role, or, where joining needs no approval, the baseline platform membership. A suspended or unconfirmed person, and on an approval-gated platform a person whose join request is still waiting, is not a member: they see no community profiles and theirs is listed to no one. Co-members of a shared community stay visible to members, which keeps unclaimed profiles as they were. Blocks and the platform privacy ceiling still apply.
 
 ## Core Implementation
 

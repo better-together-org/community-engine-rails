@@ -20,19 +20,37 @@ module BetterTogether
       relation.where.not(id: barred.select(:id))
     end
 
-    # Suspended on the platform, or still waiting on (or suspended from) its community.
+    # Not members whatever else they hold: suspended from the platform or its community, not yet
+    # confirmed (sign-up creates the community row first), or waiting for a join request.
     def barred
-      suspended = all_platform_memberships.where(status: 'suspended', role_id: baseline_role_ids)
-      waiting = BetterTogether::PersonCommunityMembership.where(joinable_id: @platform.community_id,
-                                                                status: %w[pending suspended])
+      suspended_platform = all_platform_memberships.where(status: 'suspended', role_id: baseline_role_ids)
+      unconfirmed = all_platform_memberships.where(status: 'pending', role_id: baseline_role_ids)
 
-      person_ids(suspended).or(person_ids(waiting).where.not(id: community_memberships.select(:member_id)))
+      person_ids(suspended_platform).or(person_ids(unconfirmed)).or(suspended_from_community).or(awaiting_approval)
     end
 
     private
 
     def person_ids(memberships)
       BetterTogether::Person.where(id: memberships.select(:member_id))
+    end
+
+    def primary_community_memberships
+      BetterTogether::PersonCommunityMembership.where(joinable_id: @platform.community_id)
+    end
+
+    # Another current role in that community keeps someone in.
+    def suspended_from_community
+      person_ids(primary_community_memberships.where(status: 'suspended'))
+        .where.not(id: primary_community_memberships.current.select(:member_id))
+    end
+
+    # Pending rows are join requests only where joining needs approval.
+    def awaiting_approval
+      return BetterTogether::Person.none unless approval_gated?
+
+      person_ids(primary_community_memberships.where(status: 'pending'))
+        .where.not(id: community_memberships.select(:member_id))
     end
 
     def community_memberships
