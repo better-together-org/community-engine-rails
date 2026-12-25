@@ -687,6 +687,12 @@ classDiagram
       concerns: BetterTogetherId, Seedable
       weak refs: owner: seeds
     }
+    class BetterTogether__SeedImport["SeedImport"] {
+      <<Model>>
+      table: better_together_seed_imports
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
     class BetterTogether__SeedProvenance["SeedProvenance"] {
       <<Model>>
       table: better_together_seed_provenances
@@ -956,6 +962,8 @@ classDiagram
   BetterTogether__QuotaUsage --> BetterTogether__Platform : platform
   BetterTogether__QuotaUsage --> BetterTogether__Quota : quota
   BetterTogether__Redirect --> BetterTogether__Platform : platform
+  BetterTogether__SeedImport --> BetterTogether__Platform : platform
+  BetterTogether__SeedImport --> BetterTogether__Person : confirmer
   BetterTogether__SeedProvenance --> BetterTogether__Platform : platform
   BetterTogether__SeedProvenance --> BetterTogether__Seed : seed
   BetterTogether__SeedProvenance --> BetterTogether__SeedPlanting : seed_planting

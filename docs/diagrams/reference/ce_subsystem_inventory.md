@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T15:37:46Z`.
+Generated from live Rails reflections at `2026-12-25T07:53:43Z`.
 
 ## Identity, access, and memberships
 
@@ -714,6 +714,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | SafetyReportDigestNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
 | SafetyReportSubmittedNotifier | `noticed_events` | Shares `noticed_events` columns with `CommentAddedNotifier` | Shares validation surface with `CommentAddedNotifier` | — | — |
 | SafetyReportSubmittedNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
+| SeedImport | `better_together_seed_imports` | `confirmer_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`filename` (string)<br>`service_name` (string)<br>`status` (string)<br>`storage_key` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>InclusionValidator: status (in=["staged", "previewing", "previewed", "queued", "planting", "completed", "failed", "cancelled"]) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network)<br>`confirmer` -> `Person` (identity_access) |
 | SeedProvenance | `better_together_seed_provenances` | `packet_id` (string FK)<br>`platform_id` (uuid FK)<br>`record_id` (uuid FK)<br>`seed_id` (uuid FK)<br>`seed_planting_id` (uuid FK)<br>`fingerprint` (string) | PresenceValidator: packet_id, record_type, record_key, record_class, record_id, fingerprint | `BetterTogetherId`<br>`Seedable` | `platform` -> `Platform` (platform_network)<br>`seed` -> `Seed` (exchange_governance)<br>`seed_planting` -> `SeedPlanting` (exchange_governance) |
 | ShortLink | `better_together_short_links` | `creator_id` (uuid FK)<br>`linkable_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`code` (string)<br>`linkable_type` (string)<br>`status` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: code<br>UniquenessValidator: code (scope=:platform_id, case_sensitive=false)<br>FormatValidator: code (with=/\A[a-z0-9-]+\z/)<br>PresenceValidator: target_url | `BetterTogetherId`<br>`Creatable`<br>`PlatformScoped`<br>`Seedable`<br>`Translatable` | `platform` -> `Platform` (platform_network)<br>`creator` -> `Person` (identity_access) |
 | SocialMediaAccount | `better_together_social_media_accounts` | `contact_detail_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`handle` (string)<br>`platform_name` (string)<br>`privacy` (string)<br>`url` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: privacy<br>InclusionValidator: privacy (in=["public", "community", "private"])<br>PresenceValidator: platform_name<br>InclusionValidator: platform_name (in=["Facebook", "Instagram", "LinkedIn", "YouTube", "TikTok", "Reddit", "What'sApp", "Flickr"])<br>UniquenessValidator: platform_name (scope=:contact_detail_id, message="account already exists for this contact") | `BetterTogetherId`<br>`PlatformScoped`<br>`Privacy`<br>`PrivacyCeilingValidatable`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
@@ -942,6 +943,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 - `SafetyReportDigestNotifier::Notification`: `recipient` (belongs_to)
 - `SafetyReportSubmittedNotifier`: `record` (belongs_to)
 - `SafetyReportSubmittedNotifier::Notification`: `recipient` (belongs_to)
+- `SeedImport`: `seeds` (has_many)
 - `SeedProvenance`: `seeds` (has_many)
 - `ShortLink`: `linkable` (belongs_to), `seeds` (has_many), `string_translations` (has_many)
 - `SocialMediaAccount`: `seeds` (has_many)

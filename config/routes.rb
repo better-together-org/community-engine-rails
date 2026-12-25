@@ -760,6 +760,9 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           post 'seed_import/confirm', to: 'new_platform_setup_steps#confirm_seed_import',
                                       defaults: { wizard_step_definition_id: :seed_import },
                                       as: :new_platform_setup_step_confirm_seed_import
+          post 'seed_import/retry', to: 'new_platform_setup_steps#retry_seed_import',
+                                    defaults: { wizard_step_definition_id: :seed_import },
+                                    as: :new_platform_setup_step_retry_seed_import
           get 'review_and_launch', to: 'new_platform_setup_steps#review_and_launch',
                                    defaults: { wizard_step_definition_id: :review_and_launch },
                                    as: :new_platform_setup_step_review_and_launch

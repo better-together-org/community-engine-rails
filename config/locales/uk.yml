@@ -3075,6 +3075,8 @@ uk:
       create_steward_account:
         flash:
           please_address_errors: Будь ласка, виправте помилки нижче.
+      seed_import_changed: Пакет на цій сторінці замінено. Перевірте попередній перегляд
+        ще раз.
       success_message: Вашу нову платформу успішно налаштовано.
     not_found:
       description: The page you are looking for might have been removed, had its name
@@ -5483,6 +5485,7 @@ uk:
             continue: Продовжити
             import: Імпортувати цей пакет
             refresh: Оновити
+            retry: Спробувати ще раз
             upload: Завантажити й переглянути
           counts: Створено %{created}, уже наявні %{unchanged}, залишено без змін
             через редагування %{skipped}.
@@ -5508,8 +5511,11 @@ uk:
           status:
             completed: Імпорт завершено.
             failed: Імпорт не завершено. Нічого не записано.
+            planting: Триває імпорт. Це може тривати кілька хвилин.
+            previewing: Перевірка пакета.
             queued: Імпорт у черзі.
-            running: Триває імпорт. Це може тривати кілька хвилин.
+            staged: Очікування перевірки пакета.
+            stalled: Імпорт перестав відповідати.
         steward_account:
           buttons:
             submit: Створити обліковий запис відповідальної особи

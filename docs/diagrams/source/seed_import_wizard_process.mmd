@@ -1,0 +1,13 @@
+%% Who does what when a packet is imported in the new platform wizard.
+flowchart TD
+  A[Operator uploads a packet] --> B{Right type and size?}
+  B -- no --> A
+  B -- yes --> C[Worker checks it and previews the import]
+  C --> D{Preview has errors?}
+  D -- yes --> A
+  D -- no --> E[Operator reviews the preview and confirms]
+  E --> F[Worker plants it]
+  F --> G{Succeeded?}
+  G -- yes --> H[Archive removed, operator continues the wizard]
+  G -- no --> I[Reason shown, operator retries or uploads again]
+  I --> C

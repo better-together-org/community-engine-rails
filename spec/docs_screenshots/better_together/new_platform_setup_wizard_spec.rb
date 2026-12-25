@@ -20,6 +20,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
                retry: 0,
                type: :feature do
   include BetterTogether::CapybaraFeatureHelpers
+  include NewPlatformSetupDriving
 
   let(:manager) { find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager) }
   let(:host_platform) do
@@ -469,6 +470,35 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       fill_in_steward_account_and_submit(suffix:)
       skip_invite_members_step
       expect(page).to have_css('#seed_import_packet', wait: 10)
+    end
+  end
+
+  # A draft platform on the seed import step with an import already in the given state.
+  def visit_seed_import_with(**attributes)
+    capybara_login_as_platform_manager
+    draft = drive_to_seed_import
+    create(:better_together_seed_import, platform: draft, **attributes)
+    visit better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale: I18n.default_locale)
+  end
+
+  {
+    'checking' => [{ status: 'previewing' }, '#seed-import-progress', 'Checking', 'The packet is checked in the background.'],
+    'preview' => [{ status: 'previewed',
+                    report: { packet: 'site-content', mode: 'merge', created: 12, updated: 0, unchanged: 3, skipped_edited: 0, errors: [] } },
+                  '#seed-import-plan', 'Preview', 'Nothing is written until the import is confirmed.'],
+    'failed' => [{ status: 'failed', failure_reason: 'The stored packet could not be read.' },
+                 '#seed-import-result', 'Why it failed', 'The reason is shown and the check can be run again.']
+  }.each do |state, (attributes, selector, title, bullet)|
+    it "captures the seed_import step while #{state}" do
+      BetterTogether::CapybaraScreenshotEngine.capture(
+        "new_platform_setup_seed_import_#{state}",
+        device: :both,
+        metadata: screenshot_metadata(flow: "new_platform_setup_seed_import_#{state}", role: 'platform_manager'),
+        callouts: [{ id: state, selector:, title:, bullets: [bullet] }]
+      ) do
+        visit_seed_import_with(**attributes)
+        expect(page).to have_css(selector, wait: 10)
+      end
     end
   end
 

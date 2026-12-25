@@ -5,9 +5,9 @@
 # covered by spec/policies/better_together/platform_policy_spec.rb.
 subsystem: platforms
 title: Platforms
-summary: Hosted tenant platform records, who may open and administer them, and who may export one as a seed packet.
+summary: Hosted tenant platform records, who may open and administer them, who may import into one and who may export one as a seed packet.
 
-policy_pattern: ^platform$
+policy_pattern: ^(platform|seed_import)$
 deferred_policies: {}
 
 controllers:
@@ -83,3 +83,45 @@ resources:
           - {states: [community], personas: [community_member, community_contributor, community_organizer], outcome: allow, rule: community_scope,
              reason: "Community-level platforms are listed to members of their community."}
           - {outcome: deny, rule: default_deny, reason: "Private platforms are listed to their stewards and host operators only."}
+  seed_import:
+    model: BetterTogether::SeedImport
+    policy: BetterTogether::SeedImportPolicy
+    classification: system
+    title: Seed import
+    states: [setting_up, set_up]
+    permissions: [manage_platform_settings, manage_platform, create_platform]
+    controllers: []
+    rules:
+      - {id: provisioning, question: "Is the platform still being set up, and does the actor hold create_platform on the host?", on_yes: allow}
+      - {id: tenant_steward, question: "Does the actor hold manage_platform or manage_platform_settings on the platform itself?", on_yes: allow, unprobed: "The probe's standing roles are host roles; a tenant steward is covered by the policy spec."}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [setting_up], personas: [platform_manager, platform_steward], outcome: allow, rule: provisioning,
+             reason: "Whoever provisions a platform runs its first import."}
+          - {outcome: deny, rule: default_deny, reason: "Once setup is finished only the platform's own stewards reach its imports."}
+      update:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [setting_up], personas: [platform_manager, platform_steward], outcome: allow, rule: provisioning,
+             reason: "Whoever provisions a platform runs its first import."}
+          - {outcome: deny, rule: default_deny, reason: "Once setup is finished only the platform's own stewards reach its imports."}
+      destroy:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [setting_up], personas: [platform_manager, platform_steward], outcome: allow, rule: provisioning,
+             reason: "Whoever provisions a platform runs its first import."}
+          - {outcome: deny, rule: default_deny, reason: "Once setup is finished only the platform's own stewards reach its imports."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: provisioning,
+             reason: "Whoever provisions a platform runs its first import."}
+          - {outcome: deny, rule: default_deny, reason: "Only the provisioning operator or the platform's stewards start an import."}
+      scope:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Imports are never listed; a screen reads the one current import of its platform."}

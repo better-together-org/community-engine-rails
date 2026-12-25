@@ -1,0 +1,72 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# The operator's seed import journey in the new platform wizard (acceptance criteria IMP-2, IMP-4 and IMP-5).
+RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibility, :js, retry: 0 do
+  include BetterTogether::CapybaraFeatureHelpers
+  include NewPlatformSetupDriving
+
+  let(:locale) { I18n.default_locale }
+  let(:work_dir) { Dir.mktmpdir('seed-import-feature') }
+  let(:archive) do
+    File.join(work_dir, 'packet.tar.gz').tap do |path|
+      build_packet(File.join(work_dir, 'src'), id: "feature-#{SecureRandom.hex(4)}", records: nav_records)
+      entries = Dir.glob('**/*', base: File.join(work_dir, 'src')).select { |f| File.file?(File.join(work_dir, 'src', f)) }
+                   .map { |f| [f, File.binread(File.join(work_dir, 'src', f))] }
+      tar_gz(path, entries)
+    end
+  end
+
+  before do
+    configure_host_platform
+    find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager)
+    capybara_login_as_platform_manager
+  end
+
+  after { FileUtils.remove_entry(work_dir) }
+
+  def upload_packet
+    draft = drive_to_seed_import
+    attach_file 'seed_import_packet', archive
+    find('#new-platform-setup-seed-import-submit-btn').click
+    expect(page).to have_css('#seed-import-progress', wait: 10)
+    BetterTogether::SeedImport.current_for(draft)
+  end
+
+  it 'IMP-2 checks in the background, previews, and imports after confirmation', :aggregate_failures do
+    import = upload_packet
+    BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+    find('#seed-import-refresh-btn').click
+
+    expect(page).to have_css('#seed-import-plan-created', wait: 10)
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+
+    find('#new-platform-setup-seed-import-confirm-btn').click
+    expect(page).to have_css('#seed-import-progress', wait: 10)
+    BetterTogether::Seeds::PlantJob.perform_now(import.id)
+    find('#seed-import-refresh-btn').click
+
+    expect(page).to have_css('#seed-import-result.alert-success', wait: 10)
+    expect(BetterTogether::NavigationItem.where(platform: import.platform, identifier: 'nav-home')).to exist
+  end
+
+  it 'IMP-4 states why a check failed and lets the operator retry', :aggregate_failures do
+    import = upload_packet
+    BetterTogether::Seeds::PacketStore.delete(import)
+    BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+    find('#seed-import-refresh-btn').click
+
+    expect(page).to have_css('#seed-import-failure-reason', wait: 10)
+    expect(page).to have_css('#new-platform-setup-seed-import-retry-btn')
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+  end
+
+  it 'IMP-5 offers a retry when an interrupted import stops reporting' do
+    import = upload_packet
+    import.update_columns(status: 'planting', updated_at: 2.hours.ago)
+    visit better_together.new_platform_setup_step_seed_import_path(platform_id: import.platform.to_param, locale:)
+
+    expect(page).to have_css('#new-platform-setup-seed-import-retry-btn', wait: 10)
+  end
+end

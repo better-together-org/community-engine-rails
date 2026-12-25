@@ -38,4 +38,25 @@ RSpec.describe 'New platform setup seed import step DOM contract', :as_platform_
       I18n.t('better_together.wizard_step_definitions.new_platform_setup.seed_import.progress.step_name')
     )
   end
+
+  # parsed_response is memoized per example, so parse each response as it arrives.
+  def page_now
+    Nokogiri::HTML(response.body)
+  end
+
+  it 'renders stable ids for the checking, preview and failed states', :aggregate_failures do
+    import = create(:better_together_seed_import, platform: draft, status: 'previewing')
+    get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+    expect(page_now.at_css('#seed-import-progress[role="status"] #seed-import-refresh-btn')).to be_present
+
+    import.update!(status: 'previewed', report: { errors: [] })
+    get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+    expect(page_now.at_css('#seed-import-plan #seed-import-plan-created')).to be_present
+    expect(page_now.at_css('#new-platform-setup-seed-import-confirm-btn')).to be_present
+
+    import.update!(status: 'failed', failure_reason: 'Unreadable.')
+    get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+    expect(page_now.at_css('#seed-import-result #seed-import-failure-reason')).to be_present
+    expect(page_now.at_css('#new-platform-setup-seed-import-retry-btn')).to be_present
+  end
 end

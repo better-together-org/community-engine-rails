@@ -1,0 +1,48 @@
+{
+  "name": "new_platform_setup_seed_import_failed",
+  "device": "mobile",
+  "url": "/en/w/new_platform_setup/tenant-platform-ae7720c7/seed_import",
+  "title": "Import a Seed Packet (Optional) | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "new_platform_setup",
+  "flow": "new_platform_setup_seed_import_failed",
+  "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
+  "callouts": [
+    {
+      "selector": "#seed-import-result",
+      "title": "Why it failed",
+      "bullets": [
+        "The reason is shown and the check can be run again."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 440.546875,
+        "width": 461.0,
+        "height": 107.0,
+        "right": 473.0,
+        "bottom": 547.546875,
+        "center_x": 242.5,
+        "center_y": 494.046875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 440.546875,
+        "width": 461.0,
+        "height": 107.0,
+        "right": 473.0,
+        "bottom": 547.546875,
+        "center_x": 242.5,
+        "center_y": 494.046875
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 567.55,
+        "width": 270.0,
+        "height": 158,
+        "score": 709.453125
+      }
+    }
+  ]
+}

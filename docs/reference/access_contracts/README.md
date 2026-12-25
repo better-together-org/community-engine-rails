@@ -9,9 +9,9 @@ An access contract records what access we decided each persona should have to ea
 | Measure | Count |
 | --- | --- |
 | subsystems | 4 |
-| resources | 9 |
+| resources | 10 |
 | personas | 12 |
-| cells | 1485 |
+| cells | 1566 |
 | known deviations | 0 |
 | undecided | 0 |
 
@@ -32,8 +32,8 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | `community_member` | allow | mixed | mixed | mixed | allow | mixed | allow | mixed |
 | `community_contributor` | allow | mixed | mixed | mixed | allow | mixed | allow | mixed |
 | `community_organizer` | allow | mixed | mixed | mixed | allow | mixed | allow | mixed |
-| `platform_manager` | allow | deny | mixed | mixed | allow | mixed | allow | allow |
-| `platform_steward` | allow | deny | mixed | mixed | allow | mixed | allow | allow |
+| `platform_manager` | allow | deny | mixed | mixed | allow | mixed | allow | mixed |
+| `platform_steward` | allow | deny | mixed | mixed | allow | mixed | allow | mixed |
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
@@ -53,8 +53,8 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | `community_member` | allow | mixed | mixed | mixed | allow | mixed | allow | mixed |
 | `community_contributor` | allow | mixed | mixed | mixed | allow | mixed | allow | mixed |
 | `community_organizer` | allow | mixed | mixed | mixed | allow | mixed | allow | mixed |
-| `platform_manager` | allow | deny | mixed | mixed | allow | mixed | allow | allow |
-| `platform_steward` | allow | deny | mixed | mixed | allow | mixed | allow | allow |
+| `platform_manager` | allow | deny | mixed | mixed | allow | mixed | allow | mixed |
+| `platform_steward` | allow | deny | mixed | mixed | allow | mixed | allow | mixed |
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
