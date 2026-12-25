@@ -1559,6 +1559,7 @@ es:
         edit_conversation: Editar Conversación
         leave_conversation: Dejar la Conversación
         options_tooltip: Opciones de Conversación
+        report_participant: Denunciar a %{name}
       empty:
         no_messages: Aún no hay mensajes. ¿Por qué no iniciar la conversación?
       errors:

@@ -84,9 +84,10 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 | 3 | `privacy_gate` | Is the profile effectively public? | allow |  |
 | 4 | `unclaimed_editor` | Is the person unclaimed (no confirmed linked user) and the actor a platform manager or steward, or a community organizer holding manage_unclaimed_profiles? | allow |  |
 | 5 | `shared_community` | Is the profile community-level and does the actor share an active community with the person? | allow |  |
-| 6 | `directory_permission` | Does a custom role grant read_person or list_person? | allow |  |
-| 7 | `member_status` | Is the actor a platform manager operating the member's status (not the profile)? | allow |  |
-| 8 | `default_deny` | Nothing above matched | deny |  |
+| 6 | `conversation_identity` | Does the actor share a conversation with the person? (name and picture only, never the page or a listing) | allow |  |
+| 7 | `directory_permission` | Does a custom role grant read_person or list_person? | allow |  |
+| 8 | `member_status` | Is the actor a platform manager operating the member's status (not the profile)? | allow |  |
+| 9 | `default_deny` | Nothing above matched | deny |  |
 
 ### index
 
@@ -136,6 +137,33 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 - allow via `shared_community`: Community-level profiles are visible to people who share a community. (community_contributor, community_member, community_organizer)
 - deny via `block`: A block hides the blocker's profile from the blocked person. (blocked_user)
 - deny via `default_deny`: Private profiles and profiles outside one's communities are not readable; standing roles do not read them. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+
+</details>
+
+### show_identity
+
+| Persona | public | community | private | unclaimed |
+| --- | --- | --- | --- | --- |
+| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>shared_community</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | allow <sub>privacy_gate</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>self</sub> | allow <sub>self</sub> | allow <sub>self</sub> | n/a |
+| `blocked_user` | deny <sub>block</sub> | deny <sub>block</sub> | deny <sub>block</sub> | allow <sub>privacy_gate</sub> |
+
+<details><summary>Reasons</summary>
+
+- allow via `privacy_gate`: Identity follows show. Public profiles are readable by anyone. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+- allow via `self`: Identity follows show. People always read their own profile. (record_owner)
+- allow via `shared_community`: Identity follows show. Community-level profiles are visible to people who share a community. (community_contributor, community_member, community_organizer)
+- deny via `block`: Identity follows show. A block hides the blocker's profile from the blocked person. (blocked_user)
+- deny via `default_deny`: Identity follows show. Private profiles and profiles outside one's communities are not readable; standing roles do not read them. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 
 </details>
 

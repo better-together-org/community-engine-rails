@@ -1553,6 +1553,7 @@ en:
         edit_conversation: Edit Conversation
         leave_conversation: Leave Conversation
         options_tooltip: Conversation Options
+        report_participant: Report %{name}
       empty:
         no_messages: No messages yet. Why not start the conversation?
       errors:

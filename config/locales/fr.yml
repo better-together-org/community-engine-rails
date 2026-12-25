@@ -1565,6 +1565,7 @@ fr:
         edit_conversation: Modifier la conversation
         leave_conversation: Quitter la conversation
         options_tooltip: Options de la conversation
+        report_participant: Signaler %{name}
       empty:
         no_messages: Aucun message pour l'instant. Pourquoi ne pas commencer la conversation
           ?
