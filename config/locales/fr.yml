@@ -592,6 +592,11 @@ fr:
                 confidentialité publique
             visibility_strategy:
               inclusion: doit être authentifié ou permission
+        better_together/oauth_application:
+          attributes:
+            scopes:
+              identity_needs_manager: ne peut pas inclure openid, email ou profile
+                sauf si un gestionnaire de la plateforme enregistre le client
         better_together/person_deletion_request:
           attributes:
             base:
@@ -714,6 +719,9 @@ fr:
       better_together/new_message_notifier: Notificateur de Nouveau Message
       better_together/new_message_notifier/notification: Notification
       better_together/oauth_application: Application OAuth
+      better_together/oauth_openid_request:
+        one: Demande de connexion
+        other: Demandes de connexion
       better_together/oidc_signing_key:
         one: Clé de signature
         other: Clés de signature
@@ -3247,6 +3255,23 @@ fr:
       trusted_no: Non
       trusted_yes: Oui
       view: Voir l'application
+    oidc:
+      refusals:
+        show:
+          home: Aller à la page d’accueil
+          next_step: Demandez à la personne qui gère cette plateforme si vous pensez
+            devoir y avoir accès.
+          reasons:
+            locked: Votre compte est verrouillé.
+            no_account: Votre compte n’a pas encore de profil.
+            not_a_member: Cette application est réservée aux membres d’une communauté
+              que vous n’avez pas rejointe.
+            provider_off: Cette plateforme ne connecte pas les personnes à d’autres
+              applications.
+            suspended: Votre adhésion à cette plateforme est suspendue.
+            unconfirmed: Confirmez d’abord votre adresse courriel, puis réessayez.
+            wrong_platform: Cette application n’est pas enregistrée sur cette plateforme.
+          title: Connexion impossible
     oidc_signing_keys:
       index:
         back_to_platform: Retour à la plateforme

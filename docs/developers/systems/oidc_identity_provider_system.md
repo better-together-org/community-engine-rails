@@ -25,8 +25,50 @@ separate issuer.
 | `/.well-known/openid-configuration` | provider metadata |
 | `/.well-known/jwks.json` | public keys |
 | `/api/oauth/authorize`, `/api/oauth/token`, `/api/oauth/revoke` | the existing Doorkeeper server |
+| `/api/oauth/userinfo` | claims about the person a token was issued for |
 
-Token issuing with ID tokens and userinfo are delivered by the next stage of the plan.
+## Signing in
+
+A client that asks for `openid`, `email` or `profile` receives an ID token signed with its platform's key. Claims:
+`sub` (the user id), `email`, `email_verified`, `name` and `preferred_username`, plus `nonce` and `auth_time` in the
+token. Only a platform manager may register a client with these scopes, and never for a robot.
+
+`BetterTogether::Oidc::Eligibility` is the one rule, applied at authorize, at the token endpoint and at userinfo:
+
+| Refused when | Reason shown |
+|---|---|
+| the platform is not a provider | `provider_off` |
+| the client belongs to another platform | `wrong_platform` |
+| the account has no profile, is unconfirmed or is locked | `no_account`, `unconfirmed`, `locked` |
+| the platform membership is suspended | `suspended` |
+| required agreements are outstanding | sent to accept them, then back |
+| the client is limited to a community the person is not an active member of | `not_a_member` |
+
+A membership that ends, is suspended or is deleted withdraws the codes and tokens it allowed. A platform role is not
+what admits someone to a client with no community limit, so removing one withdraws tokens but the account can sign in
+again; suspend the membership, or limit the client to a community, to keep someone out. The OAuth endpoints are
+limited to 120 requests a minute per address.
+
+```mermaid
+sequenceDiagram
+    participant App
+    participant Person
+    participant CE as CE platform
+    App->>CE: authorize (scope openid, PKCE, nonce)
+    CE->>Person: sign in, if needed
+    CE->>CE: may this person use this app?
+    alt no
+        CE->>Person: refusal page with the reason
+    else yes
+        CE->>Person: consent
+        CE->>App: authorization code
+        App->>CE: token (code, verifier)
+        CE->>CE: check again
+        CE->>App: access token and signed ID token
+        App->>CE: userinfo
+        CE->>App: claims
+    end
+```
 
 ## Signing keys
 
@@ -51,7 +93,8 @@ flowchart TD
 ```
 
 Diagrams: [model](../../diagrams/source/oidc_identity_provider_model_diagram.mmd),
-[rotation](../../diagrams/source/oidc_signing_key_rotation_flow.mmd).
+[rotation](../../diagrams/source/oidc_signing_key_rotation_flow.mmd),
+[sign-in](../../diagrams/source/oidc_authorization_code_flow.mmd).
 
 ## Security
 

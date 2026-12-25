@@ -600,6 +600,11 @@ en:
               cannot_be_used_with_public_privacy: cannot be used with public privacy
             visibility_strategy:
               inclusion: must be either authenticated or permission
+        better_together/oauth_application:
+          attributes:
+            scopes:
+              identity_needs_manager: cannot include openid, email or profile unless
+                a platform manager registers the client
         better_together/person_deletion_request:
           attributes:
             base:
@@ -723,6 +728,9 @@ en:
       better_together/new_message_notifier: New Message Notifier
       better_together/new_message_notifier/notification: New Message Notifier Notification
       better_together/oauth_application: OAuth Application
+      better_together/oauth_openid_request:
+        one: Sign-in request
+        other: Sign-in requests
       better_together/oidc_signing_key:
         one: Signing key
         other: Signing keys
@@ -3191,6 +3199,22 @@ en:
       trusted_no: 'No'
       trusted_yes: 'Yes'
       view: View Application
+    oidc:
+      refusals:
+        show:
+          home: Go to the home page
+          next_step: Ask the person who runs this platform if you think you should
+            have access.
+          reasons:
+            locked: Your account is locked.
+            no_account: Your account has no profile yet.
+            not_a_member: That app is only for members of a community you have not
+              joined.
+            provider_off: This platform does not sign people in to other apps.
+            suspended: Your membership of this platform is suspended.
+            unconfirmed: Confirm your email address first, then try again.
+            wrong_platform: That app is not registered with this platform.
+          title: Sign-in not possible
     oidc_signing_keys:
       index:
         back_to_platform: Back to platform

@@ -89,6 +89,11 @@ module Rack
     # Apply tighter per-IP limits than global request throttle.
 
     # Throttle all MCP requests by IP (60 per minute)
+    # OAuth and OpenID Connect endpoints. Generous, as one client server signs in many people.
+    throttle('oauth/ip', limit: 120, period: 1.minute) do |req|
+      req.ip if req.path.include?('/api/oauth/')
+    end
+
     throttle('mcp/ip', limit: 60, period: 1.minute) do |req|
       req.ip if req.path.start_with?('/mcp')
     end

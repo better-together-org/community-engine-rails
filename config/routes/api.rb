@@ -30,6 +30,9 @@ scope path: BetterTogether.route_scope_path do
                    confirmations: 'better_together/api/auth/confirmations'
                  }
 
+      # OpenID Connect userinfo
+      match 'oauth/userinfo', to: '/better_together/oidc/userinfo#show', via: %i[get post], as: :oidc_userinfo
+
       # OAuth application management (custom controller)
       resources :oauth_applications, controller: 'oauth/applications',
                                      only: %i[index show create update destroy]

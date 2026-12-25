@@ -17,3 +17,11 @@ interrupted.
 If you think a key may have leaked, press **Replace a leaked key** instead. It withdraws every earlier key at once,
 so apps reject anything those keys signed and people may have to sign in again. Apps may cache the key list for a few
 minutes.
+
+## Who can sign in
+
+Someone signing in to another app needs a confirmed account here with the required agreements accepted. An app can be
+limited to one community; then only its active members get in. People who are refused see the reason.
+
+Removing a membership or suspending it cancels the access that app was given. To keep someone out of an app that is
+open to everyone here, suspend their platform membership.

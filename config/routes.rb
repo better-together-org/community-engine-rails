@@ -111,6 +111,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
       # Agreement status page - authentication enforced by controller's before_action
       # Must come BEFORE the public resources :agreements route to avoid conflicts
+      get 'sign-in-refused', to: 'oidc/refusals#show', as: :oidc_refusal
       get 'agreements/status', to: 'agreements_status#index', as: :agreements_status
       post 'agreements/status', to: 'agreements_status#create'
 

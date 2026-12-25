@@ -84,7 +84,11 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
     :read_metrics,
     :write_metrics,
     # MCP-specific scope
-    :mcp_access
+    :mcp_access,
+    # OpenID Connect identity scopes
+    :openid,
+    :email,
+    :profile
   )
 
   # Grant flows enabled

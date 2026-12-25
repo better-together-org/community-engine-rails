@@ -582,6 +582,11 @@ uk:
                 особи, цільової особи та активного підключення платформи
             target:
               must_be_person: повинна бути особою
+        better_together/oauth_application:
+          attributes:
+            scopes:
+              identity_needs_manager: не може містити openid, email або profile, якщо
+                клієнта реєструє не керівник платформи
         better_together/person_deletion_request:
           attributes:
             base:
@@ -701,6 +706,11 @@ uk:
       better_together/new_message_notifier: Сповіщувач Нових Повідомлень
       better_together/new_message_notifier/notification: Сповіщувач Нових Повідомлень/Сповіщення
       better_together/oauth_application: Додаток OAuth
+      better_together/oauth_openid_request:
+        few: Запити на вхід
+        many: Запитів на вхід
+        one: Запит на вхід
+        other: Запити на вхід
       better_together/oidc_signing_key:
         few: Ключі підпису
         many: Ключів підпису
@@ -3238,6 +3248,23 @@ uk:
       trusted_no: Ні
       trusted_yes: Так
       view: Переглянути додаток
+    oidc:
+      refusals:
+        show:
+          home: На головну сторінку
+          next_step: Якщо ви вважаєте, що повинні мати доступ, зверніться до того,
+            хто керує цією платформою.
+          reasons:
+            locked: Ваш обліковий запис заблоковано.
+            no_account: Ваш обліковий запис ще не має профілю.
+            not_a_member: Цей застосунок лише для учасників спільноти, до якої ви
+              не приєдналися.
+            provider_off: Ця платформа не здійснює вхід до інших застосунків.
+            suspended: Ваше членство на цій платформі призупинено.
+            unconfirmed: Спершу підтвердьте свою електронну адресу, а потім спробуйте
+              ще раз.
+            wrong_platform: Цей застосунок не зареєстровано на цій платформі.
+          title: Увійти неможливо
     oidc_signing_keys:
       index:
         back_to_platform: Назад до платформи

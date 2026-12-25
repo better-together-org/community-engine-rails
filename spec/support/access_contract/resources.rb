@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, SigningKeyProbe]
+       JoatuRequestProbe, PlatformProbe, SigningKeyProbe, SignInProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -414,6 +414,53 @@ module AccessContractProbe
         @details = @owners.transform_values { |user| user.person.contact_detail }
         unclaimed = make_privacy(create(:better_together_person), 'public')
         @details['unclaimed'] = unclaimed.contact_detail.reload
+      end
+    end
+
+    # Signing in to an open client and to one limited to a community, both on a platform with the provider on.
+    class SignInProbe < Base
+      KEY = 'oidc_sign_in'
+      POLICY = 'BetterTogether::OidcSignInPolicy'
+      MODEL = 'BetterTogether::OauthApplication'
+      ACTIONS = { 'sign_in' => %i[sign_in? subject] }.freeze
+
+      def record_for(_target, state) = @clients.fetch(state)
+
+      def owner_for(_state) = world.new_user
+
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      private
+
+      # Every persona has accepted the required agreements, so the cells show the other rules.
+      def actor_for(persona, state)
+        super.tap { |user| accept_agreements(user&.person) }
+      end
+
+      def policy_result(actor, spec, state)
+        world.host.update!(identity_provider_enabled: true) unless world.host.identity_provider_enabled
+        previous = ::Current.platform
+        ::Current.platform = world.host
+        super
+      ensure
+        ::Current.platform = previous
+      end
+
+      def accept_agreements(person)
+        return unless person
+
+        BetterTogether::ChecksRequiredAgreements.unaccepted_required_agreements(person).each do |agreement|
+          create(:better_together_agreement_participant, agreement:, participant: person, person:,
+                                                         accepted_at: Time.current)
+        end
+      end
+
+      def build_fixtures
+        community = create(:better_together_community, creator: world.new_user.person, privacy: 'private')
+        world.join_personas(community)
+        @clients = { 'open_client' => nil, 'community_client' => community.id }.transform_values do |community_id|
+          BetterTogether::OauthApplication.new(platform: world.host, community_id:)
+        end
       end
     end
   end

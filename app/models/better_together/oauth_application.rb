@@ -27,8 +27,11 @@ module BetterTogether
     validates :name, presence: true
     validate :validate_scopes_for_owner
     validate :agent_credential_bound_to_platform
+    validate :identity_scopes_need_platform_manager
 
     TRUSTED_ONLY_SCOPES = %w[admin mcp_access].freeze
+    # Scopes that let a client learn who a person is.
+    IDENTITY_SCOPES = %w[openid email profile].freeze
 
     # Trusted (skips the consent screen) only when the application belongs to the host
     # platform and is owned by a manager of it. Tenant owned apps always get consent.
@@ -43,6 +46,11 @@ module BetterTogether
       return false if request_platform.blank?
 
       (platform || BetterTogether::Platform.find_by(host: true))&.id == request_platform.id
+    end
+
+    # The platform whose issuer and keys answer for this client.
+    def issuing_platform
+      platform || BetterTogether::Platform.find_by(host: true)
     end
 
     # An agent credential authenticates as a Robot instead of its owner.
@@ -71,6 +79,14 @@ module BetterTogether
     end
 
     private
+
+    # Only a platform manager registers a client that signs people in, and never for a robot.
+    def identity_scopes_need_platform_manager
+      return unless scopes.to_a.intersect?(IDENTITY_SCOPES)
+      return if !agent? && owner&.platform_manager?(platform || Current.platform)
+
+      errors.add(:scopes, :identity_needs_manager)
+    end
 
     def agent_credential_bound_to_platform
       return unless agent? && platform_id.blank?

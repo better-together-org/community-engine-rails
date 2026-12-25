@@ -6,9 +6,9 @@
 # platform serving the request has turned the provider on.
 subsystem: identity
 title: Identity provider
-summary: Who may see the status of a platform's sign-in signing keys and rotate them. Private keys are never readable.
+summary: Who may see and rotate a platform's sign-in signing keys, and who may sign in to another app through it. Private keys are never readable.
 
-policy_pattern: ^oidc_signing_key$
+policy_pattern: ^oidc_(signing_key|sign_in)$
 deferred_policies: {}
 
 controllers:
@@ -44,3 +44,26 @@ resources:
           - {states: [host_platform], personas: [platform_manager, platform_steward], outcome: allow, rule: own_platform,
              reason: "A platform's own managers rotate its key."}
           - {outcome: deny, rule: default_deny, reason: "Only the platform's managers rotate its key."}
+  oidc_sign_in:
+    model: BetterTogether::OauthApplication
+    policy: BetterTogether::OidcSignInPolicy
+    classification: system
+    title: Signing in to another app
+    states: [open_client, community_client]
+    permissions: []
+    controllers: []
+    rules:
+      - {id: no_standing, question: "Is there no confirmed, unlocked, unsuspended account with the required agreements accepted?", on_yes: deny}
+      - {id: open_client, question: "Is the client open to every account in good standing?", on_yes: allow}
+      - {id: member, question: "Is the actor an active member of the client's community?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      sign_in:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [anonymous], outcome: deny, rule: no_standing, reason: "Only a signed-in account can be named to another app."}
+          - {states: [open_client], outcome: allow, rule: open_client,
+             reason: "A client with no community limit admits any account in good standing."}
+          - {states: [community_client], personas: [community_member, community_contributor, community_organizer], outcome: allow,
+             rule: member, reason: "Active members of the client's community are admitted."}
+          - {outcome: deny, rule: default_deny, reason: "A standing role does not substitute for membership."}
