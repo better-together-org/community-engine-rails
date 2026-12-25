@@ -46,4 +46,22 @@ RSpec.describe 'API documentation page', :accessibility, :js, :no_auth, retry: 0
 
     expect(page).to have_css('#api-docs-load-error', visible: :visible, wait: 15)
   end
+
+  it 'DOC-5 lists the MCP tools with their tier and arguments' do
+    visit '/api/docs'
+    click_link 'Tools for AI assistants (MCP)'
+
+    expect(page).to have_css('.api-docs-tool', minimum: 20)
+    within('#mcp-tool-BetterTogetherMcpCreatePostTool') do
+      expect(page).to have_text('Sign-in needed')
+      expect(page).to have_css('tbody th', text: 'title')
+    end
+  end
+
+  it 'AL-1 passes axe on the MCP reference' do
+    visit '/api/docs/mcp'
+    expect(page).to have_css('.api-docs-tool', minimum: 20)
+
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+  end
 end

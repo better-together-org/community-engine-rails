@@ -918,6 +918,26 @@ es:
         intro: Todos los puntos de acceso de esta plataforma. Inicia sesión con las
           operaciones de autenticación y usa Authorize para probar llamadas.
         load_error: No se pudo cargar el documento de la API.
+        mcp:
+          back: Volver a la referencia de la API
+          columns:
+            argument: Argumento
+            description: Descripción
+            required: Obligatorio
+            type: Tipo
+          heading: Referencia de herramientas MCP
+          intro: Herramientas que un asistente de IA puede usar mediante el Model
+            Context Protocol. Cada llamada respeta los permisos de la persona o el
+            agente que la hace.
+          link: Herramientas para asistentes de IA (MCP)
+          'no': 'No'
+          no_arguments: Esta herramienta no recibe argumentos.
+          tiers:
+            admin: Solo administradores
+            authenticated: Requiere iniciar sesión
+            public: No requiere iniciar sesión
+          title: Referencia de herramientas MCP
+          'yes': Sí
         no_script: Esta página necesita JavaScript. El documento de la API también
           está disponible en YAML.
         open_document: Abrir el documento

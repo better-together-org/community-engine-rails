@@ -18,6 +18,15 @@ when it falls behind the code.
 
 ![Contract sources](../diagrams/exports/png/api_contract_sources.png)
 
+## MCP tools
+
+`/api/docs/mcp` lists the MCP tools of the running application, host and extension tools included. It is built on
+each request from the tool classes, so there is no file to regenerate. Every tool needs a `description` and one access
+tag (`public`, `authenticated` or `admin`), and every argument a description; `mcp_tool_catalog_spec.rb` enforces this for the engine's tools.
+
+The page is public: it names admin and sign-in tools too, so a host app must not put anything private in a tool's name
+or descriptions. Calling a tool still follows its tier and policies. With `MCP_ENABLED` off the page returns 404.
+
 ## Changing the API
 
 1. Change the route, resource or controller.

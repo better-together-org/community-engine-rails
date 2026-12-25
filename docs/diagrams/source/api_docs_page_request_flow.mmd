@@ -12,3 +12,7 @@ flowchart TD
     I --> J
     J --> K[Try it out calls this platform under the API's normal access rules]
     A2[Request for any other asset name] --> L[404]
+    C --> M[Link to the MCP tool reference, /api/docs/mcp]
+    D --> M
+    M --> N[McpToolCatalog reads every tool registered in this application]
+    N --> O[Page lists each tool with its access tier and arguments]
