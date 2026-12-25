@@ -70,7 +70,7 @@ RSpec.describe 'Joatu match visibility' do # rubocop:disable RSpec/DescribeClass
       end
 
       mail_to_offerer = ActionMailer::Base.deliveries.select { |m| m.to.include?(offer_person.email) }
-      expect(mail_to_offerer.map { |m| m.body.encoded }.join).not_to include(private_request.name)
+      mail_to_offerer.each { |mail| expect_no_mail_html_content(mail, private_request.name) }
     end
   end
 
@@ -88,6 +88,30 @@ RSpec.describe 'Joatu match visibility' do # rubocop:disable RSpec/DescribeClass
       expect(membership).to be_status_open
       expect(BetterTogether::Joatu::Matchmaker.match(membership_offer)).not_to include(membership)
       expect(BetterTogether::Joatu::Matchmaker.match(membership)).to be_empty
+    end
+  end
+
+  describe '.visible_to?' do
+    let(:described_matchmaker) { BetterTogether::Joatu::Matchmaker }
+
+    # A manager must see a private answer to their own post, as any other member does.
+    it 'lets a platform manager open a private response to their own post' do
+      manager = BetterTogether::User.find_by(email: 'manager@example.test') ||
+                create(:better_together_user, :confirmed, :platform_steward, email: 'manager@example.test')
+      own_offer = create(:better_together_joatu_offer, creator: manager.person)
+      answer = request('private')
+      BetterTogether::Joatu::ResponseLink.create!(source: own_offer, response: answer, creator: request_person)
+
+      expect(described_matchmaker.visible_to?(answer, manager)).to be(true)
+      expect(BetterTogether::Joatu::RequestPolicy.new(manager, answer).update?).to be(false)
+    end
+
+    it 'judges a recipient without the acting credential community limit' do
+      shared = offer('community')
+
+      Current.set(credential_community: create(:better_together_community)) do
+        expect(described_matchmaker.visible_to?(shared, request_person.user)).to be(true)
+      end
     end
   end
 

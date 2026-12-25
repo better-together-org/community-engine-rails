@@ -3,6 +3,7 @@
 subsystem: joatu
 title: Joatu
 summary: Offers and requests members post to match what the community can give with what it needs.
+# A private answer to someone's own post is readable by that person, managers included (policy specs; not probed here).
 
 policy_pattern: ^joatu/
 deferred_policies:

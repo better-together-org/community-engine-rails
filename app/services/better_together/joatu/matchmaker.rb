@@ -107,7 +107,10 @@ module BetterTogether
 
       # Whether the user (nil for a guest) could open the offer or request.
       def self.visible_to?(record, user)
-        Current.set(platform: record.platform) { policy_class(record).new(user, record).show? }
+        # Another person's access is judged without the acting agent credential's community limit.
+        Current.set(platform: record.platform, credential_community: nil) do
+          policy_class(record).new(user, record).show?
+        end
       end
 
       def self.policy_class(record)

@@ -38,4 +38,14 @@ RSpec.describe 'Joatu match privacy DOM contract', :as_user, type: :request do
     )
     expect(response.body).not_to include('Unshared request name')
   end
+
+  # The navbar dropdown caches fragments, which must not outlive the viewer's access.
+  it 'never caches match notifications in the dropdown' do
+    offer = create(:better_together_joatu_offer, creator: person, categories: [category])
+    request = create(:better_together_joatu_request, categories: [category], privacy: 'community')
+    BetterTogether::Joatu::MatchNotifier.with(offer:, request:, record: offer).deliver(person)
+    helper = Class.new { include BetterTogether::NotificationsHelper }.new
+
+    expect(helper.should_cache_notification?(person.notifications.last)).to be(false)
+  end
 end
