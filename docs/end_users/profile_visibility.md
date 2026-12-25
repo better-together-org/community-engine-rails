@@ -8,6 +8,7 @@ Go to **Settings → Privacy**. Your profile form also shows the current setting
 |---|---|
 | Private | Only you can open your profile. People you message see your name and picture. |
 | Community | Signed-in members of this platform can open your profile and find you. |
+| Public | Anyone on the web can open your profile. Offered only where your platform allows it, and limited to members and people invited to the platform if the platform itself is private. |
 
 Contact details you have marked public (phone, address and so on) are shown to the same audience as your profile. Check them before you open it.
 

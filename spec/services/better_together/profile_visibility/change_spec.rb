@@ -97,7 +97,13 @@ RSpec.describe BetterTogether::ProfileVisibility::Change do
     expect(I18n.with_locale(:en) { built.title }).to eq('Profile Publishing Agreement')
   end
 
-  it 'does not offer public yet' do
+  it 'offers public only when its own gate is on (AC-V13)' do
+    host.update!(feature_gate_rollouts: { 'profile_visibility' => 'stable', 'public_profiles' => 'stable' })
+
+    expect([change('public', accept_agreement: true).success?, person.reload.privacy]).to eq([true, 'public'])
+  end
+
+  it 'does not offer public without that gate (AC-V8)' do
     expect(change('public', accept_agreement: true).error).to eq(:unknown_level)
   end
 

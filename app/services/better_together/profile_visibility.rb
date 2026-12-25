@@ -5,6 +5,7 @@ module BetterTogether
   module ProfileVisibility
     AGREEMENT_IDENTIFIER = 'profile_publishing_agreement'
     FEATURE_KEY = 'profile_visibility'
+    PUBLIC_FEATURE_KEY = 'public_profiles'
     # From least to most open.
     LEVELS = %w[private community public].freeze
 
@@ -25,6 +26,23 @@ module BetterTogether
     rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
       # Another request built it first; anything else is a real error.
       BetterTogether::Agreement.find_by(identifier: AGREEMENT_IDENTIFIER) || raise
+    end
+
+    # The levels a person may choose now; `public` has its own gate.
+    def self.choices_for(person)
+      return LEVELS if BetterTogether::FeatureGate.enabled?(PUBLIC_FEATURE_KEY, actor: person)
+
+      LEVELS - ['public']
+    end
+
+    # A private platform keeps a public profile to members and to people it has invited.
+    def self.capped?(level)
+      level.to_s == 'public' && ::Current.platform.present? && !::Current.platform.privacy_public?
+    end
+
+    # Translation key for what a level means on this platform.
+    def self.wording_for(level)
+      capped?(level) ? "#{level}_capped" : level.to_s
     end
 
     # What the settings screen offers: the choices, only the way back to private, or nothing.

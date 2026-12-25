@@ -36,6 +36,10 @@ Only the person may make their claimed profile more open, and only after accepti
 
 Members use **Settings → Privacy** (`PATCH settings/profile_visibility`); the profile form shows the current level and links there. With the gate off there is no control, except the way back to private for someone who accepted the agreement. See the [member guide](../../end_users/profile_visibility.md).
 
+`public` is a choice only when the `public_profiles` gate is also on. The platform privacy ceiling still applies and the settings screen says so. The personal community does not cap its person and is not raised.
+
+![Public profiles and the platform ceiling](../../diagrams/exports/png/profile_visibility_public_ceiling_flow.png)
+
 ![Profile visibility and consent records](../../diagrams/exports/png/profile_visibility_consent_model.png)
 
 ## Core Implementation

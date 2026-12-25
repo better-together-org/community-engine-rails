@@ -5019,6 +5019,9 @@ es:
             que figura en tu perfil a la audiencia que elijas. Puedes volver a privado
             en cualquier momento. Las copias que otras personas ya hayan guardado
             o compartido no se pueden recuperar.
+        ceiling_note: 'Esta plataforma no es pública: si eliges Público, por ahora
+          solo podrán abrir tu perfil los miembros con sesión iniciada y las personas
+          invitadas. Si la plataforma se hace pública, cualquiera podrá abrirlo.'
         change_link: Cambiar la visibilidad del perfil
         contact_note: Los datos de contacto que hayas marcado como públicos se muestran
           a la misma audiencia que tu perfil.
@@ -5043,6 +5046,11 @@ es:
           public:
             description: Cualquier persona en la web puede abrir tu perfil.
             name: Público
+          public_capped:
+            description: Esta plataforma no es pública, así que solo los miembros
+              con sesión iniciada y las personas invitadas a ella pueden abrir tu
+              perfil.
+            name: Público
         make_private: Hacer privado mi perfil
         names_note: Tu nombre ya aparece ante otros miembros en lo que publicas.
         not_offered: Tu perfil está ahora en %{level}, una opción que aquí no se ofrece.
@@ -5054,19 +5062,24 @@ es:
             community: Página de perfil, nombre y foto
             label: Personas a las que escribes
             private: Tu nombre y tu foto
+            public: Página de perfil, nombre y foto
           members:
             community: Página de perfil, entrada en el directorio, nombre y foto
             label: Miembros con sesión iniciada
             private: Sin página de perfil ni entrada en el directorio
+            public: Página de perfil, entrada en el directorio, nombre y foto
           signed_out:
             community: Sin página de perfil
             label: Visitantes sin sesión
             private: Sin página de perfil
+            public: Página de perfil, nombre y foto
+            public_capped: Solo quienes tengan una invitación a esta plataforma
         save: Guardar visibilidad
         saved:
           community: Los miembros de esta plataforma ya pueden abrir tu perfil.
           private: Tu perfil ahora es privado.
           public: Tu perfil ahora es público.
+          public_capped: Tu perfil ahora es público para miembros y personas invitadas.
         title: Visibilidad del perfil
       usage:
         none: Todavía no tiene uso registrado.

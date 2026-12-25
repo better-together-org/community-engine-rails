@@ -8,7 +8,7 @@ RSpec.describe 'Profile visibility settings DOM contract', :no_auth, type: :requ
   let(:user) { create(:better_together_user, :confirmed, password:) }
 
   before do
-    configure_host_platform.update!(feature_gate_rollouts: { 'profile_visibility' => 'stable' })
+    configure_host_platform.update!(feature_gate_rollouts: { 'profile_visibility' => 'stable', 'public_profiles' => 'stable' })
     user.person.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
     login(user.email, password)
   end
@@ -18,7 +18,8 @@ RSpec.describe 'Profile visibility settings DOM contract', :no_auth, type: :requ
     page = Nokogiri::HTML(response.body)
 
     ids = %w[privacy-tab privacy profile-visibility-settings profile-visibility-current profile-visibility-form
-             profile-visibility-choice-private profile-visibility-choice-community profile-visibility-preview
+             profile-visibility-choice-private profile-visibility-choice-community profile-visibility-choice-public
+             profile-visibility-preview
              profile-visibility-agreement accept_agreement profile-visibility-save]
     expect(ids.reject { |id| page.at_css("##{id}") }).to be_empty
   end

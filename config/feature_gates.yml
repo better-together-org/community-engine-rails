@@ -35,6 +35,12 @@ features:
     default_rollout: 'off'
     owner_surface: both
     category: privacy
+  - key: public_profiles
+    name: Public Profiles
+    description: Adds Public to the profile visibility choices.
+    default_rollout: 'off'
+    owner_surface: both
+    category: privacy
   - key: robot_api_access
     name: Robot API Access
     description: Allows authenticated API clients to query and invoke robot capabilities via the JSON API.

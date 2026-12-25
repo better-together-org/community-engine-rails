@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_public_profile_form_annotated",
+  "device": "desktop",
+  "url": "/en/p/public-member/edit",
+  "title": "Test User | People | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_public_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-form-visibility",
+      "title": "Current visibility",
+      "bullets": [
+        "The profile form lists Public too when the platform offers it."
+      ],
+      "target": {
+        "x": 394.5,
+        "y": 230.0,
+        "width": 966.0,
+        "height": 240.1875,
+        "right": 1360.5,
+        "bottom": 470.1875,
+        "center_x": 877.5,
+        "center_y": 350.09375
+      },
+      "avoid": {
+        "x": 394.5,
+        "y": 230.0,
+        "width": 966.0,
+        "height": 240.1875,
+        "right": 1360.5,
+        "bottom": 470.1875,
+        "center_x": 877.5,
+        "center_y": 350.09375
+      },
+      "placement": {
+        "side": "below",
+        "x": 687.5,
+        "y": 490.19,
+        "width": 380,
+        "height": 158,
+        "score": 986.8125
+      }
+    }
+  ]
+}

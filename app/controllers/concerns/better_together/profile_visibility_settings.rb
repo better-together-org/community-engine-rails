@@ -33,7 +33,7 @@ module BetterTogether
     end
 
     def visibility_saved_notice
-      t("better_together.settings.profile_visibility.saved.#{@person.privacy}")
+      t("better_together.settings.profile_visibility.saved.#{BetterTogether::ProfileVisibility.wording_for(@person.privacy)}")
     end
 
     def render_profile_visibility_error(error)

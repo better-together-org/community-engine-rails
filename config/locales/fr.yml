@@ -5060,6 +5060,10 @@ fr:
             et les activités affichées sur votre profil au public que vous choisissez.
             Vous pouvez revenir à un profil privé à tout moment. Les copies que d’autres
             ont déjà enregistrées ou partagées ne peuvent pas être rappelées.
+        ceiling_note: 'Cette plateforme n’est pas publique : si vous choisissez Public,
+          seuls les membres connectés et les personnes invitées pourront ouvrir votre
+          profil pour le moment. Si la plateforme devient publique, tout le monde
+          pourra l’ouvrir.'
         change_link: Modifier la visibilité du profil
         contact_note: Les coordonnées que vous avez marquées comme publiques sont
           montrées au même public que votre profil.
@@ -5083,6 +5087,11 @@ fr:
           public:
             description: Toute personne sur le web peut ouvrir votre profil.
             name: Public
+          public_capped:
+            description: 'Cette plateforme n’est pas publique : seuls les membres
+              connectés et les personnes qui y sont invitées peuvent ouvrir votre
+              profil.'
+            name: Public
         make_private: Rendre mon profil privé
         names_note: Votre nom apparaît déjà aux autres membres sur ce que vous publiez.
         not_offered: Votre profil est actuellement %{level}, un réglage qui n’est
@@ -5094,20 +5103,26 @@ fr:
             community: Page de profil, nom et photo
             label: Personnes à qui vous écrivez
             private: Votre nom et votre photo
+            public: Page de profil, nom et photo
           members:
             community: Page de profil, entrée dans l’annuaire, nom et photo
             label: Membres connectés
             private: Aucune page de profil ni entrée dans l’annuaire
+            public: Page de profil, entrée dans l’annuaire, nom et photo
           signed_out:
             community: Aucune page de profil
             label: Visiteurs non connectés
             private: Aucune page de profil
+            public: Page de profil, nom et photo
+            public_capped: Uniquement les personnes invitées sur cette plateforme
         save: Enregistrer la visibilité
         saved:
           community: Les membres de cette plateforme peuvent maintenant ouvrir votre
             profil.
           private: Votre profil est maintenant privé.
           public: Votre profil est maintenant public.
+          public_capped: Votre profil est maintenant public pour les membres et les
+            personnes invitées.
         title: Visibilité du profil
       usage:
         none: Vous n'avez pas encore d'utilisation enregistrée.

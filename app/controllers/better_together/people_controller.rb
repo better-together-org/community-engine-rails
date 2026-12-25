@@ -274,10 +274,20 @@ module BetterTogether
              .per(PROFILE_TAB_PER_PAGE)
     end
 
+    # Only for viewers who get the calendar tab: loading it can create the person's calendar.
     def load_calendar_collections
-      @person.preload_calendar_associations!
-      @all_calendar_events = @person.all_calendar_events
+      @all_calendar_events = calendar_section_visible? ? person_calendar_events : []
       categorize_person_events(@all_calendar_events)
+    end
+
+    def person_calendar_events
+      @person.preload_calendar_associations!
+      @person.all_calendar_events
+    end
+
+    def calendar_section_visible?
+      section = BetterTogether::ProfileSections.for(:person).find { |candidate| candidate.key == 'calendar' }
+      section.present? && helpers.instance_exec(@person, &section.visible)
     end
 
     def pages_for_profile(scope, page: nil)

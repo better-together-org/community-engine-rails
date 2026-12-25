@@ -91,6 +91,58 @@ RSpec.describe 'Profile visibility settings', :no_auth do
     end
   end
 
+  context 'with public profiles on' do
+    before do
+      platform.update!(feature_gate_rollouts: { 'profile_visibility' => 'stable', 'public_profiles' => 'stable' })
+    end
+
+    it 'offers public (AC-V13)' do
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('profile-visibility-choice-public')
+    end
+
+    it 'warns when a private platform would hide a public profile (AC-V13)' do
+      platform.update!(privacy: 'private')
+
+      get better_together.settings_path(locale:)
+
+      expect(Nokogiri::HTML(response.body).at_css('#profile-visibility-ceiling')).to be_present
+    end
+
+    it 'does not warn on a public platform although the personal community is private (AC-V13)' do
+      platform.update!(privacy: 'public')
+
+      get better_together.settings_path(locale:)
+
+      expect(Nokogiri::HTML(response.body).at_css('#profile-visibility-ceiling')).to be_nil
+    end
+
+    it 'says invited people can see a public profile on a private platform (AC-V2, AC-V13)' do
+      platform.update!(privacy: 'private')
+
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('people invited to it', 'Only people holding an invitation')
+      expect(response.body).not_to include('Anyone on the web can open your profile.')
+    end
+
+    it 'does not create a calendar when a signed-out visitor opens a public profile' do
+      platform.update!(privacy: 'public')
+      person.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
+      logout
+
+      expect { get better_together.person_path(person, locale:) }.not_to change(BetterTogether::Calendar, :count)
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'saves public and leaves the personal community unlisted (AC-V13)' do
+      patch path, params: { privacy: 'public', accept_agreement: '1' }
+
+      expect([person.reload.privacy, person.community.reload.privacy]).to eq(%w[public private])
+    end
+  end
+
   context 'with the gate off (AC-V8)' do
     before { rollout(nil) }
 
