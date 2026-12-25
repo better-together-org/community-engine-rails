@@ -2248,8 +2248,20 @@ fr:
     governance:
       robot_author: Auteur robot
     hazard_alerts:
+      attribution:
+        environment_canada: 'Source des données : Environnement et Changement climatique
+          Canada'
       levels:
+        orange: Orange
+        red: Rouge
+        statement: Bulletin
         unknown: Alerte
+        yellow: Jaune
+      types:
+        advisory: Avis
+        statement: Bulletin spécial
+        warning: Avertissement
+        watch: Veille
     host_nav:
       label: Navigation de l’hôte
       toggle: Navigation de l’hôte

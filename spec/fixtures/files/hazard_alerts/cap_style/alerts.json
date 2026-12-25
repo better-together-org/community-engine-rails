@@ -1,0 +1,14 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {"geometry": null, "properties": {"id": "urn:oid:2.49.0.1.840.0.example.1", "areaDesc": "Northern Valley", "geocode": {"UGC": ["XXZ117"]},
+    "sent": "2026-01-05T00:47:00-08:00", "effective": "2026-01-05T00:47:00-08:00", "expires": "2026-01-05T09:00:00-08:00", "ends": "2026-01-06T16:00:00-08:00",
+    "messageType": "Update", "category": "Met", "severity": "Severe", "certainty": "Possible", "urgency": "Future", "event": "Winter Storm Watch",
+    "headline": "Winter Storm Watch in effect", "description": "Heavy, wet snow possible.", "instruction": "Monitor the latest forecasts."}},
+  {"geometry": {"type": "Polygon", "coordinates": [[[-70, 44], [-69, 44], [-69, 45], [-70, 45], [-70, 44]]]},
+    "properties": {"id": "urn:oid:2.49.0.1.840.0.example.2", "areaDesc": "Coastal County", "geocode": {"UGC": []},
+    "sent": "2026-01-05T01:00:00-05:00", "expires": "2026-01-05T06:00:00-05:00", "messageType": "Alert", "category": "Fire",
+    "severity": "Extreme", "certainty": "Observed", "urgency": "Immediate", "event": "Red Flag Warning", "headline": "Red Flag Warning",
+    "description": "Critical fire weather."}}
+ ]
+}
