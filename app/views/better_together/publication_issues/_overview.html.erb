@@ -1,5 +1,5 @@
 <%# locals: (issue:, articles:, upload:, readable:) %>
-<ul class="list-unstyled publication-contents">
+<ul class="publication-contents ps-3">
   <% articles.each do |article| %>
     <li class="mb-2" id="<%= dom_id(article) %>">
       <% names = publication_credit_names(article, BetterTogether::Authorship::AUTHOR_ROLE) %>

@@ -4340,6 +4340,13 @@ es:
       download_pdf: Descargar PDF (%{size})
       draft: Borrador
       edited_by: 'Edición: %{names}'
+      facts:
+        editor:
+          one: Editor
+          other: Editores
+        length: Extensión
+        pdf: PDF
+        published: Publicado
       file: Leer este número
       form:
         add_article: Añadir artículo

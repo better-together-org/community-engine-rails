@@ -8,26 +8,34 @@
   <%= render 'better_together/publications/breadcrumbs',
              publication: @publication, volume: @volume, current: issue_label(@issue) %>
 
-  <header class="mb-4">
-    <h1><%= @issue.to_s %></h1>
-    <div class="d-flex flex-column flex-sm-row gap-3">
-      <% if @issue.cover_image.attached? %>
-        <%= cover_image_tag(@issue, class: 'publication-cover-thumb publication-issue-cover rounded align-self-start',
-                                    alt: '', width: 300, height: 400) %>
-      <% end %>
-      <div>
-        <p class="text-body-secondary mb-2 publication-issue-meta">
-          <%= [publication_date(@issue.issue_date), publication_page_count(@issue)].compact.join(" \u00b7 ") %>
+  <%# The reader's buttons sit beside the cover and its frame below, so one wrapper holds both. %>
+  <%= tag.div(class: ('pdf-reader-block' if readable), **(readable ? pdf_reader_attributes(@issue.to_s) : {})) do %>
+    <header class="publication-issue-header mb-4">
+      <h1><%= @issue.to_s %></h1>
+      <div class="d-flex flex-column flex-md-row gap-4">
+        <% if @issue.cover_image.attached? %>
+          <%= cover_image_tag(@issue, class: 'publication-issue-cover rounded align-self-start',
+                                      alt: '', width: 600, height: 800) %>
+        <% end %>
+        <div class="publication-issue-summary">
           <% unless @issue.published? %>
-            <span class="badge text-bg-warning"><%= t('better_together.publications.draft') %></span>
+            <p><span class="badge text-bg-warning"><%= t('better_together.publications.draft') %></span></p>
           <% end %>
-        </p>
-        <div class="trix-content"><%= @issue.overview %></div>
-        <%= render 'better_together/shared/credits', record: @issue,
-                                                     roles: [BetterTogether::Authorship::EDITOR_ROLE] %>
+          <%= render 'better_together/publication_issues/facts', issue: @issue, upload:, readable: %>
+          <% if readable %>
+            <%= render 'better_together/shared/pdf_reader_actions',
+                       upload:, label: @issue.to_s, frame_id: dom_id(@issue, :reader), caption: false, outline: 'primary',
+                       download_label: t('better_together.publications.download_pdf',
+                                         size: number_to_human_size(upload.byte_size)) %>
+          <% end %>
+          <div class="trix-content mt-3"><%= @issue.overview %></div>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
+    <% if readable %>
+      <%= render 'better_together/shared/pdf_reader_frame', frame_id: dom_id(@issue, :reader) %>
+    <% end %>
+  <% end %>
 
   <% if current_person && policy(@issue).update? %>
     <div class="d-flex flex-wrap gap-2 mb-3 publication-actions">
@@ -36,13 +44,6 @@
                                                               locale: I18n.locale),
                   class: 'btn btn-outline-primary', id: 'edit-publication-issue-btn' %>
     </div>
-  <% end %>
-
-  <% if readable %>
-    <section class="mb-4" aria-label="<%= t('better_together.publications.file') %>">
-      <%= render 'better_together/shared/pdf_reader',
-                 upload:, label: @issue.to_s, frame_id: dom_id(@issue, :reader) %>
-    </section>
   <% end %>
 
   <% groups = @contributors.groups %>

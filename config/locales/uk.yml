@@ -4339,6 +4339,15 @@ uk:
       download_pdf: Завантажити PDF (%{size})
       draft: Чернетка
       edited_by: 'Редакція: %{names}'
+      facts:
+        editor:
+          few: Редактори
+          many: Редакторів
+          one: Редактор
+          other: Редактори
+        length: Обсяг
+        pdf: PDF
+        published: Опубліковано
       file: Читати цей випуск
       form:
         add_article: Додати статтю
