@@ -5248,12 +5248,15 @@ uk:
         category: Категорія
         files: Файли (необов’язково)
         files_hint: 'До %{count} файлів по 10 МБ: зображення, PDF або текст.'
+        status: Стан
         subject: Тема
       notices:
+        claimed: Запит призначено вам.
         closed: Запит закрито.
         created: Ваш запит надіслано.
         open: Запит знову відкрито.
         replied: Вашу відповідь надіслано.
+        updated: Запит оновлено.
       notifications:
         body: Відкрийте запит, щоб прочитати його.
         request_opened: Новий запит про допомогу
@@ -5283,6 +5286,23 @@ uk:
         greeting: Вітаємо, %{recipient_name}!
         signature_html: "%{platform}"
         view_link: Відкрити запит
+    support_queue:
+      index:
+        all_categories: Усі категорії
+        assigned_to: 'Призначено: %{name}'
+        empty: Нічого не очікує.
+        filter: Фільтрувати
+        heading: Черга підтримки
+        mine: Призначені мені
+        unassigned: Не призначено
+        waiting: Очікують
+      show:
+        add_note: Додати нотатку
+        assignee: Відповідальний
+        claim: Взяти в роботу
+        note_badge: Внутрішня нотатка
+        note_label: Внутрішня нотатка (автор запиту її не бачить)
+        save: Зберегти
     support_requests:
       index:
         breadcrumb: Навігаційний ланцюжок
@@ -6809,6 +6829,7 @@ uk:
     settings: Налаштування
     sign_in: Увійти
     skip_to_content: Перейти до основного вмісту
+    support_queue: Черга підтримки (%{count})
     toggle_navigation: Переключити навігацію
     user_nav_tooltip: Меню облікового запису
   navigation:

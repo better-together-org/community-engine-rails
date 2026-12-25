@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T08:40:39Z",
+  "generated_at": "2026-12-25T15:55:22Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -38042,6 +38042,21 @@
           ]
         },
         {
+          "name": "BetterTogether::SupportQueueController",
+          "label": "SupportQueueController",
+          "source_path": "app/controllers/better_together/support_queue_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::SupportRequestsController",
           "label": "SupportRequestsController",
           "source_path": "app/controllers/better_together/support_requests_controller.rb",
@@ -38422,6 +38437,7 @@
             "BotDefense::ChallengesController",
             "WeatherManagementController",
             "SupportRequestsController",
+            "SupportQueueController",
             "SupportMessagesController",
             "SupportController",
             "ShortLinkRedirectsController",
@@ -38664,6 +38680,7 @@
             "BotDefense::ChallengesController",
             "WeatherManagementController",
             "SupportRequestsController",
+            "SupportQueueController",
             "SupportMessagesController",
             "SupportController",
             "ShortLinkRedirectsController",
@@ -38747,6 +38764,7 @@
             "BotDefense::ChallengesController",
             "WeatherManagementController",
             "SupportRequestsController",
+            "SupportQueueController",
             "SupportMessagesController",
             "SupportController",
             "ShortLinkRedirectsController",
@@ -38830,6 +38848,7 @@
             "BotDefense::ChallengesController",
             "WeatherManagementController",
             "SupportRequestsController",
+            "SupportQueueController",
             "SupportMessagesController",
             "SupportController",
             "ShortLinkRedirectsController",
@@ -38936,6 +38955,7 @@
             "BotDefense::ChallengesController",
             "WeatherManagementController",
             "SupportRequestsController",
+            "SupportQueueController",
             "SupportMessagesController",
             "SupportController",
             "ShortLinkRedirectsController",
@@ -39454,6 +39474,7 @@
             "BotDefense::ChallengesController",
             "WeatherManagementController",
             "SupportRequestsController",
+            "SupportQueueController",
             "SupportMessagesController",
             "SupportController",
             "ShortLinkRedirectsController",

@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-25T08:40:39Z`.
+Generated from live Rails reflections at `2026-12-25T15:55:22Z`.
 
 ## Identity, access, and memberships
 
@@ -875,6 +875,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | ShortLinksController | `BetterTogether::ResourceController` | `ShortLink` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | SupportController | `BetterTogether::ApplicationController` | `Support` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | SupportMessagesController | `BetterTogether::ApplicationController` | `SupportMessage` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`PerUserThrottling` |
+| SupportQueueController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | SupportRequestsController | `BetterTogether::ApplicationController` | `SupportRequest` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`PerUserThrottling` |
 | Users::ConfirmationsController | `Devise::ConfirmationsController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Users::OmniauthCallbacksController | `BetterTogether::OmniauthCallbacksController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |

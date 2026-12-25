@@ -77,7 +77,8 @@ RSpec.describe 'Support requests', :as_user, :support_platforms do
     expect_no_html_content('Staff whisper')
 
     get better_together.support_requests_path(locale:)
-    expect_no_html_content('Not yours')
+    # The shared helpers cache the first response of an example, so parse this one afresh.
+    expect(Nokogiri::HTML(response.body).text).not_to include('Not yours')
 
     get better_together.support_request_path(other, locale:)
     expect(response).to have_http_status(:not_found)

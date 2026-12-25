@@ -29,10 +29,14 @@ module BetterTogether
       # Holders of manage_platform_support on the recipient platform; the assignee alone while
       # they are still one of them.
       def staff
-        holders = members(permission: 'manage_platform_support')
         return [request.assignee] if holders.include?(request.assignee)
 
         holders.presence || members(roles: FALLBACK_ROLES)
+      end
+
+      # Who may be given this request.
+      def holders
+        members(permission: 'manage_platform_support')
       end
 
       private

@@ -9,6 +9,11 @@ module BetterTogether
       user.present?
     end
 
+    # The staff queue of the platform being served.
+    def queue?
+      support_staff?(current_platform)
+    end
+
     # Anyone may ask for help; bot defence and rate limits guard the public form.
     # A new request is in the asker's own name and carries no staff decisions.
     def create?
@@ -86,6 +91,13 @@ module BetterTogether
 
     def support_staff?(platform)
       platform.present? && permitted_to?('manage_platform_support', platform)
+    end
+
+    # The staff queue: what this person handles, and nothing they asked for themselves.
+    class Queue < PlatformRecordPolicy::Scope
+      def resolve
+        BetterTogether::SupportRequestPolicy::Scope.new(user, scope).handled
+      end
     end
 
     class Scope < PlatformRecordPolicy::Scope # rubocop:todo Style/Documentation

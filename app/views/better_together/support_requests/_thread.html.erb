@@ -1,0 +1,29 @@
+<ol class="list-unstyled" id="support-thread">
+  <% messages.each do |message| %>
+    <li class="card mb-3 support-message<%= ' support-message-note border-warning' if message.kind_internal_note? %>" id="<%= dom_id(message) %>">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-2">
+          <span class="support-message-author"><%= message.author&.name || t('better_together.support_requests.show.unknown_author') %></span>
+          <time datetime="<%= message.created_at.iso8601 %>"><%= l(message.created_at, format: :short) %></time>
+          <% if message.kind_internal_note? %>
+            <span class="badge text-bg-warning support-message-note-label"><%= t('better_together.support_queue.show.note_badge') %></span>
+          <% end %>
+        </p>
+        <div class="support-message-body text-break"><%= simple_format(message.body) %></div>
+        <% if message.files.attached? %>
+          <ul class="list-inline support-message-files mb-0">
+            <% message.files.each do |file| %>
+              <li class="list-inline-item">
+                <% if BetterTogether::ContentSecurity::BlobAccessPolicy.catch_all_releasable?(file.blob) %>
+                  <%= link_to file.filename.to_s, better_together.file_support_request_message_path(support_request, message, file_id: file.id), data: { turbo: false } %>
+                <% else %>
+                  <span class="support-file-unavailable text-body-secondary"><%= t('better_together.support_requests.show.file_unavailable', name: file.filename.to_s) %></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+    </li>
+  <% end %>
+</ol>

@@ -5260,12 +5260,15 @@ es:
         category: Categoría
         files: Archivos (opcional)
         files_hint: 'Hasta %{count} archivos de 10 MB: imágenes, PDF o texto.'
+        status: Estado
         subject: Asunto
       notices:
+        claimed: La solicitud está asignada a ti.
         closed: La solicitud está cerrada.
         created: Tu solicitud se ha enviado.
         open: La solicitud está abierta de nuevo.
         replied: Tu respuesta se ha enviado.
+        updated: La solicitud se ha actualizado.
       notifications:
         body: Abre la solicitud para leerla.
         request_opened: Nueva solicitud de ayuda
@@ -5295,6 +5298,23 @@ es:
         greeting: 'Hola, %{recipient_name}:'
         signature_html: "%{platform}"
         view_link: Abrir la solicitud
+    support_queue:
+      index:
+        all_categories: Todas las categorías
+        assigned_to: Asignada a %{name}
+        empty: No hay nada pendiente.
+        filter: Filtrar
+        heading: Cola de soporte
+        mine: Asignadas a mí
+        unassigned: Sin asignar
+        waiting: Pendientes
+      show:
+        add_note: Añadir nota
+        assignee: Asignada a
+        claim: Encargarme
+        note_badge: Nota interna
+        note_label: Nota interna (quien preguntó nunca la ve)
+        save: Guardar
     support_requests:
       index:
         breadcrumb: Ruta de navegación
@@ -6800,6 +6820,7 @@ es:
     settings: Configuración
     sign_in: Iniciar sesión
     skip_to_content: Saltar al contenido principal
+    support_queue: Cola de soporte (%{count})
     toggle_navigation: Alternar navegación
     user_nav_tooltip: Menú de cuenta
   navigation:
