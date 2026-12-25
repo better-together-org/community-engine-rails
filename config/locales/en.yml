@@ -3218,6 +3218,7 @@ en:
         revoked: The earlier keys are withdrawn and a new signing key is active.
         rotated: A new signing key is now active.
         unavailable: Turn on sign-in for other apps to create and rotate keys.
+        withdrawn: The signing keys are withdrawn.
     page_authorship_notifier:
       added: You were added as an author on %{page_title}
       added_by: "%{actor_name} added you as an author on %{page_title}"

@@ -17,17 +17,24 @@ module BetterTogether
     def rotate
       authorize new_key
 
-      if @platform.identity_provider_available?
-        revoke = params[:revoke].present?
-        OidcSigningKey.rotate!(@platform, revoke:)
-        redirect_to platform_oidc_signing_keys_path(@platform), status: :see_other,
-                                                                notice: t(revoke ? '.revoked' : '.rotated')
-      else
-        redirect_to platform_oidc_signing_keys_path(@platform), status: :see_other, alert: t('.unavailable')
-      end
+      # A leaked key must be withdrawable even while the provider is off.
+      outcome = if @platform.identity_provider_available?
+                  rotate_key(revoke: params[:revoke].present?)
+                elsif params[:revoke].present?
+                  OidcSigningKey.revoke_all!(@platform)
+                  { notice: t('.withdrawn') }
+                else
+                  { alert: t('.unavailable') }
+                end
+      redirect_to platform_oidc_signing_keys_path(@platform), status: :see_other, **outcome
     end
 
     private
+
+    def rotate_key(revoke:)
+      OidcSigningKey.rotate!(@platform, revoke:)
+      { notice: t(revoke ? '.revoked' : '.rotated') }
+    end
 
     def set_platform
       @platform = ::BetterTogether::Platform.friendly.find(params[:platform_id])

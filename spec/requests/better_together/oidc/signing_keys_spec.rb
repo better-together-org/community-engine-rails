@@ -20,6 +20,16 @@ RSpec.describe 'Signing key management', :no_auth do
     expect(old.reload).to be_retiring
   end
 
+  it 'lets a manager withdraw a leaked key after the provider is turned off' do
+    old = BetterTogether::OidcSigningKey.current_for!(platform)
+    platform.update!(identity_provider_enabled: false)
+    find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager)
+    login('manager@example.test', 'SecureTest123!@#')
+
+    expect { post path, params: { revoke: '1' } }.not_to change(BetterTogether::OidcSigningKey, :count)
+    expect(old.reload).to be_retired
+  end
+
   # The host dashboard routes do not exist for anyone without platform management.
   it 'does not let an ordinary member or a visitor rotate it' do
     old = BetterTogether::OidcSigningKey.current_for!(platform)

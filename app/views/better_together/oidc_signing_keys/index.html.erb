@@ -6,18 +6,23 @@
   <h1><%= t('.title') %></h1>
   <p class="text-muted"><%= t('.subtitle', platform_name: @platform.name) %></p>
 
-  <% if @platform.identity_provider_available? %>
-    <div id="oidc-signing-key-actions" class="d-flex flex-wrap gap-2 mb-3">
+  <% available = @platform.identity_provider_available? %>
+  <% unless available %>
+    <div class="alert alert-info" id="oidc-signing-keys-unavailable"><%= t('.unavailable') %></div>
+  <% end %>
+
+  <div id="oidc-signing-key-actions" class="d-flex flex-wrap gap-2 mb-3">
+    <% if available %>
       <%= button_to t('.rotate_btn'), rotate_platform_oidc_signing_keys_path(@platform),
                     id: 'rotate-oidc-signing-key-btn', class: 'btn btn-primary',
                     form: { data: { turbo_confirm: t('.rotate_confirm') } } %>
+    <% end %>
+    <% if available || @signing_keys.any? { |key| !key.retired? } %>
       <%= button_to t('.revoke_btn'), rotate_platform_oidc_signing_keys_path(@platform, revoke: '1'),
                     id: 'revoke-oidc-signing-keys-btn', class: 'btn btn-outline-danger',
                     form: { data: { turbo_confirm: t('.revoke_confirm') } } %>
-    </div>
-  <% else %>
-    <div class="alert alert-info" id="oidc-signing-keys-unavailable"><%= t('.unavailable') %></div>
-  <% end %>
+    <% end %>
+  </div>
 
   <% if @signing_keys.any? %>
     <div class="table-responsive" tabindex="0" role="region" aria-label="<%= t('.table_aria') %>">

@@ -3268,6 +3268,7 @@ uk:
         rotated: Новий ключ підпису активний.
         unavailable: Увімкніть вхід для інших застосунків, щоб створювати й замінювати
           ключі.
+        withdrawn: Ключі підпису відкликано.
     page_authorship_notifier:
       added: You were added as an author on %{page_title}
       added_by: "%{actor_name} added you as an author on %{page_title}"

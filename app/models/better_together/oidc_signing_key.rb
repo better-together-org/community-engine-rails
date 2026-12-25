@@ -43,6 +43,11 @@ module BetterTogether
         end
       end
 
+      # Withdraws every published key without issuing another, for a provider that is switched off.
+      def revoke_all!(platform)
+        transaction { published.where(platform:).find_each(&:retire!) }
+      end
+
       def due_for_rotation
         active.where(activated_at: ..ROTATE_AFTER.ago)
       end

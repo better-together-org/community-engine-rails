@@ -3258,6 +3258,7 @@ es:
         rotated: Ya está activa una nueva clave de firma.
         unavailable: Active el inicio de sesión para otras aplicaciones para crear
           y rotar claves.
+        withdrawn: Las claves de firma se han retirado.
     page_authorship_notifier:
       added: Has sido añadido como autor en %{page_title}
       added_by: "%{actor_name} te añadió como autor en %{page_title}"
