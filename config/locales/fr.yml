@@ -5311,6 +5311,7 @@ fr:
       notifications:
         body: Ouvrez la demande pour la lire.
         request_opened: Nouvelle demande d’aide
+        request_reopened: Une demande d’aide a été rouverte
         requester_replied: Nouvelle réponse sur une demande d’aide
         staff_replied: L’assistance a répondu à votre demande
       show:
@@ -5351,6 +5352,7 @@ fr:
         breadcrumb: Fil d’Ariane
         close: Clore la demande
         close_confirm: Clore cette demande ?
+        file_unavailable: "%{name} (pas encore disponible : en cours de vérification)"
         reopen: Rouvrir la demande
         reply_label: Votre réponse
         send_reply: Envoyer la réponse

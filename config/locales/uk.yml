@@ -5257,6 +5257,7 @@ uk:
       notifications:
         body: Відкрийте запит, щоб прочитати його.
         request_opened: Новий запит про допомогу
+        request_reopened: Запит про допомогу відкрито знову
         requester_replied: Нова відповідь на запит про допомогу
         staff_replied: Служба підтримки відповіла на ваш запит
       show:
@@ -5297,6 +5298,7 @@ uk:
         breadcrumb: Навігаційний ланцюжок
         close: Закрити запит
         close_confirm: Закрити цей запит?
+        file_unavailable: "%{name} (ще недоступний: триває перевірка)"
         reopen: Відкрити запит знову
         reply_label: Ваша відповідь
         send_reply: Надіслати відповідь

@@ -5269,6 +5269,7 @@ es:
       notifications:
         body: Abre la solicitud para leerla.
         request_opened: Nueva solicitud de ayuda
+        request_reopened: Se reabrió una solicitud de ayuda
         requester_replied: Nueva respuesta en una solicitud de ayuda
         staff_replied: Soporte respondió a tu solicitud
       show:
@@ -5309,6 +5310,7 @@ es:
         breadcrumb: Ruta de navegación
         close: Cerrar solicitud
         close_confirm: "¿Cerrar esta solicitud?"
+        file_unavailable: "%{name} (aún no disponible: en revisión)"
         reopen: Reabrir solicitud
         reply_label: Tu respuesta
         send_reply: Enviar respuesta

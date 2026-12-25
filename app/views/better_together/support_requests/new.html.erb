@@ -6,10 +6,9 @@
   <p id="support-request-recipient"><%= t('.recipient', platform: @recipient_platform.name) %></p>
 
   <%= form_with model: @support_request, url: better_together.support_requests_path, id: 'support-request-form', html: { multipart: true } do |form| %>
-    <% if @support_request.errors.any? || @support_request.messages.any? { |message| message.errors.any? } %>
-      <div class="alert alert-danger" id="support-request-errors" role="alert">
-        <%= (@support_request.errors.full_messages + @support_request.messages.flat_map { |message| message.errors.full_messages }).uniq.to_sentence %>
-      </div>
+    <% errors = @support_request.errors.reject { |error| error.attribute == :messages }.map(&:full_message) + @support_request.messages.flat_map { |message| message.errors.full_messages } %>
+    <% if errors.any? %>
+      <div class="alert alert-danger" id="support-request-errors" role="alert"><%= errors.uniq.to_sentence %></div>
     <% end %>
 
     <div class="mb-3">

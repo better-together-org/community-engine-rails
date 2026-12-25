@@ -15,9 +15,15 @@ module BetterTogether
       end
 
       def replied(message)
-        return notify_requester if message.author_id != request.requester_id
+        return notify_staff(BetterTogether::SupportReplyNotifier) if message.author_id == request.requester_id
 
-        notify_staff(BetterTogether::SupportReplyNotifier)
+        notify_requester
+        # A colleague on the asking side of an operator request: the answering staff need to know.
+        notify_staff(BetterTogether::SupportReplyNotifier) unless answering_staff?(message.author)
+      end
+
+      def reopened
+        deliver(BetterTogether::SupportRequestOpenedNotifier, staff, platform, staff_side: true, reopened: true)
       end
 
       # Holders of manage_platform_support on the recipient platform; the assignee alone while
@@ -35,6 +41,10 @@ module BetterTogether
 
       def platform
         request.recipient_platform
+      end
+
+      def answering_staff?(author)
+        !request.sent_to_operator? || author&.permitted_to?('manage_platform_support', platform)
       end
 
       def members(roles: nil, permission: nil)
@@ -58,11 +68,11 @@ module BetterTogether
       end
 
       # Stored and linked on the platform where the recipient will read it.
-      def deliver(notifier, people, on_platform, staff_side:)
+      def deliver(notifier, people, on_platform, **params)
         return if people.empty?
 
         Current.set(platform: on_platform) do
-          notifier.with(record: request, support_request: request, staff_side:).deliver_later(people)
+          notifier.with(record: request, support_request: request, **params).deliver_later(people)
         end
       end
     end

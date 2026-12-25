@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Recipients can read and report what was sent to them.
 
 ### Added
+- `/support` is now the help page. A CMS page with the slug `support` must be given another slug.
 - Members can ask their platform's support staff for help from **Help and support** in the account menu, follow their requests, reply with files, close and reopen them. Staff are notified; notices never repeat what was written.
 - Support requests, their messages and history (`BetterTogether::SupportRequest`), with a `manage_platform_support` permission for platform stewards, managers and tech support. No screens yet. Run the RBAC seed after upgrading.
 - With `forum_views` on, the topics view marks new topics and unread replies (with a link to the first one), and a post page marks the replies that arrived since the reader last opened it. Adds `post_read_states` (personal, deleted with the account) and its API.

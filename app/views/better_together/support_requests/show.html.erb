@@ -22,7 +22,11 @@
             <ul class="list-inline support-message-files mb-0">
               <% message.files.each do |file| %>
                 <li class="list-inline-item">
-                  <%= link_to file.filename.to_s, better_together.file_support_request_message_path(@support_request, message, file_id: file.id), data: { turbo: false } %>
+                  <% if BetterTogether::ContentSecurity::BlobAccessPolicy.catch_all_releasable?(file.blob) %>
+                    <%= link_to file.filename.to_s, better_together.file_support_request_message_path(@support_request, message, file_id: file.id), data: { turbo: false } %>
+                  <% else %>
+                    <span class="support-file-unavailable text-body-secondary"><%= t('.file_unavailable', name: file.filename.to_s) %></span>
+                  <% end %>
                 </li>
               <% end %>
             </ul>

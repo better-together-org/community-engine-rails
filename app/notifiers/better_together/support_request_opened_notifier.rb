@@ -6,7 +6,7 @@ module BetterTogether
     required_param :support_request
 
     def title_key
-      'request_opened'
+      params[:reopened] ? 'request_reopened' : 'request_opened'
     end
   end
 end

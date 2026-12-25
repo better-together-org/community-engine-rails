@@ -5175,6 +5175,7 @@ en:
       notifications:
         body: Open the request to read it.
         request_opened: New support request
+        request_reopened: A support request was reopened
         requester_replied: New reply on a support request
         staff_replied: Support replied to your request
       show:
@@ -5215,6 +5216,7 @@ en:
         breadcrumb: Breadcrumb
         close: Close request
         close_confirm: Close this request?
+        file_unavailable: "%{name} (not available yet: being checked)"
         reopen: Reopen request
         reply_label: Your reply
         send_reply: Send reply

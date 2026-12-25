@@ -152,4 +152,39 @@ RSpec.describe 'Support requests', :as_user, :support_platforms do
     expect(mail.subject).to eq(I18n.t('better_together.support.notifications.staff_replied', locale: :fr))
     expect(request.reload.updated_at).to be > 1.minute.ago
   end
+
+  it 'tells staff when a member reopens, and keeps the resolved time on close' do
+    staff = host_staff.person
+    request = my_request(status: 'resolved', resolved_at: 1.day.ago)
+
+    post better_together.close_support_request_path(request, locale:)
+    expect(request.reload.resolved_at).to be_present
+
+    perform_enqueued_jobs { post better_together.reopen_support_request_path(request, locale:) }
+    expect(staff.notifications.map { |notification| notification.event.type })
+      .to include('BetterTogether::SupportRequestOpenedNotifier')
+  end
+
+  it 'shows a file that is still being checked without a link' do
+    message = create(:better_together_support_message, support_request: my_request, author: me)
+    message.files.attach(io: StringIO.new('log'), filename: 'log.txt', content_type: 'text/plain')
+    allow(BetterTogether::ContentSecurity::BlobAccessPolicy).to receive(:catch_all_releasable?).and_return(false)
+
+    get better_together.support_request_path(message.support_request, locale:)
+
+    expect(response.body).to include('support-file-unavailable')
+  end
+
+  it 'tells the operator when a colleague of the asker replies' do
+    operator = host_staff.person
+    request = create(:better_together_support_request, platform: tenant, requester: tenant_staff.person)
+    colleague = support_staff_of(tenant).person
+
+    perform_enqueued_jobs do
+      BetterTogether::Support::ReplyCreator.new(message: request.messages.new(body: 'More detail', author: colleague)).call
+    end
+
+    expect(operator.notifications.map { |notification| notification.event.type })
+      .to include('BetterTogether::SupportReplyNotifier')
+  end
 end
