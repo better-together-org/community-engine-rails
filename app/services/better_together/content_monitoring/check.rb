@@ -8,16 +8,18 @@ module BetterTogether
       include Holding
       include Reason
 
-      def initialize(record, platform: nil)
+      def initialize(record, platform: nil, local_only: false)
         @record = record
         @platform = platform
+        @local_only = local_only
       end
 
       def call
-        return if rules.empty? && !Dispatch.provider_for(platform)
+        outside = !@local_only && Dispatch.provider_for(platform, record)
+        return if rules.empty? && !outside
 
         text = record.monitored_text
-        Dispatch.queue(record, platform:, text:)
+        Dispatch.queue(record, platform:, text:) if outside
         check_locally(text) unless rules.empty?
       end
 

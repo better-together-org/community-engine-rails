@@ -1,0 +1,20 @@
+<% platform = ::Current.platform || ::Current.host_platform %>
+<% provider = BetterTogether::ContentMonitoring.providers.find { |known| known.name == platform&.content_monitoring_provider } %>
+<section class="card border-0 shadow-sm mt-4" id="content-checks" aria-labelledby="content-checks-title">
+  <div class="card-body">
+    <h3 class="card-title h5" id="content-checks-title"><%= t('better_together.content_checks.title') %></h3>
+    <%= render 'better_together/shared/content_checks_notice' %>
+
+    <% if provider && !provider.self_hosted? %>
+      <% if BetterTogether::ContentMonitoring::Consent.given?(current_user.person.id, platform, provider.name) %>
+        <p class="fw-semibold" id="content-checks-state"><%= t('better_together.content_checks.state_on', name: provider.label) %></p>
+        <%= button_to t('better_together.content_checks.withdraw'), scanning_consent_path(locale: I18n.locale),
+                      method: :delete, class: 'btn btn-outline-secondary', form: { id: 'withdraw-scanning-consent' } %>
+      <% else %>
+        <p class="fw-semibold" id="content-checks-state"><%= t('better_together.content_checks.state_off', name: provider.label) %></p>
+        <%= button_to t('better_together.content_checks.agree', name: provider.label), scanning_consent_path(locale: I18n.locale),
+                      params: { provider: provider.name }, class: 'btn btn-primary', form: { id: 'give-scanning-consent' } %>
+      <% end %>
+    <% end %>
+  </div>
+</section>

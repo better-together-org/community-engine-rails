@@ -1533,6 +1533,36 @@ fr:
         label: Signaler un problème de sécurité
       trigger_label: Plus d'actions pour %{resource}
       trigger_text: Actions
+    content_checks:
+      agree: Autoriser %{name} à vérifier ce que je partage
+      agreement:
+        description: Permet à un service d’une autre organisation de vérifier les
+          publications, réponses, offres et demandes que vous partagez. Jamais les
+          messages directs, les publications privées ni le contenu d’une communauté
+          privée.
+        title: Vérification des contenus par un tiers
+      given: Consentement enregistré.
+      notice:
+        no_service: Aucun autre service ne reçoit vos textes.
+        reviewers: Les responsables de la sécurité voient le texte signalé, et chaque
+          consultation est consignée.
+        self_hosted: Un service d’analyse hébergé sur les serveurs de la plateforme,
+          %{name}, vérifie aussi ce qu’écrivent les membres. Il reçoit les mots et
+          une référence aléatoire, sans nom ni information de compte.
+        third_party: "%{name}, géré par une autre organisation, vérifie les publications,
+          réponses, offres et demandes publiées et partagées, seulement pour les membres
+          qui l’acceptent. Jamais les messages directs, les publications privées ni
+          le contenu d’une communauté privée. Il reçoit les mots et une référence
+          aléatoire, sans nom ni information de compte."
+        watch_list: Si la plateforme a une liste de surveillance, ce qu’écrivent les
+          membres, messages directs et publications privées compris, y est comparé
+          à l’intérieur de la plateforme.
+      state_off: Vous n’avez pas autorisé %{name}. Rien de ce que vous écrivez ne
+        lui est envoyé.
+      state_on: Vous avez autorisé %{name}.
+      title: Vérification des contenus
+      withdraw: Ne plus envoyer mes textes à ce service
+      withdrawn: Consentement retiré. Plus rien de vous n’est envoyé.
     content_security:
       attachments:
         held:
@@ -3171,6 +3201,7 @@ fr:
         none: Aucun
         save: Enregistrer le service d’analyse
         saved: Service d’analyse enregistré.
+        third_party: "%{name} (autre organisation)"
         title: Analyse complémentaire
       review:
         back: Retour au dossier

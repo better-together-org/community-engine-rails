@@ -13,6 +13,7 @@ module BetterTogether
         return head(:unprocessable_content) unless name.empty? || offered.include?(name)
 
         platform.update!(content_monitoring_provider: name.presence)
+        ask_members_for(name)
         redirect_to_rules
       end
 
@@ -28,7 +29,13 @@ module BetterTogether
       end
 
       def offered
-        BetterTogether::ContentMonitoring.providers.select(&:self_hosted?).map(&:name)
+        BetterTogether::ContentMonitoring.providers.map(&:name)
+      end
+
+      # The agreement members accept or not has to exist before they can be asked.
+      def ask_members_for(name)
+        provider = BetterTogether::ContentMonitoring.providers.find { |known| known.name == name }
+        BetterTogether::ContentMonitoring::Consent.agreement_for(platform) if provider && !provider.self_hosted?
       end
     end
   end

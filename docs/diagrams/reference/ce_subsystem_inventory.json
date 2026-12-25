@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:17:10Z",
+  "generated_at": "2026-12-25T05:13:02Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -37808,6 +37808,21 @@
           ]
         },
         {
+          "name": "BetterTogether::ScanningConsentsController",
+          "label": "ScanningConsentsController",
+          "source_path": "app/controllers/better_together/scanning_consents_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::SeedCatalogController",
           "label": "SeedCatalogController",
           "source_path": "app/controllers/better_together/seed_catalog_controller.rb",
@@ -38224,6 +38239,7 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "ScanningConsentsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -38475,6 +38491,7 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "ScanningConsentsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -38558,6 +38575,7 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "ScanningConsentsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -38641,6 +38659,7 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "ScanningConsentsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -38747,6 +38766,7 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "ScanningConsentsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -39270,6 +39290,7 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "ScanningConsentsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",

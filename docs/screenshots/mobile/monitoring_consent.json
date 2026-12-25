@@ -1,0 +1,49 @@
+{
+  "name": "monitoring_consent",
+  "device": "mobile",
+  "url": "/en/settings",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_consent",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb",
+  "callouts": [
+    {
+      "selector": "#content-checks",
+      "title": "Your words, your say",
+      "bullets": [
+        "Says what is checked and where it goes",
+        "Off until you agree, and you can withdraw"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 464.84375,
+        "width": 461.0,
+        "height": 494.0,
+        "right": 473.0,
+        "bottom": 958.84375,
+        "center_x": 242.5,
+        "center_y": 711.84375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 464.84375,
+        "width": 461.0,
+        "height": 494.0,
+        "right": 473.0,
+        "bottom": 958.84375,
+        "center_x": 242.5,
+        "center_y": 711.84375
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 176.84,
+        "width": 270.0,
+        "height": 268,
+        "score": 464.84375
+      }
+    }
+  ]
+}

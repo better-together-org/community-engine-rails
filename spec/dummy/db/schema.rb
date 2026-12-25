@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_210000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -153,6 +153,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_210000) do
     t.string "participant_type", null: false
     t.uuid "participant_id", null: false
     t.uuid "platform_id"
+    t.datetime "withdrawn_at"
     t.index ["agreement_id", "participant_type", "participant_id"], name: "idx_better_together_agreement_participants_unique_participant", unique: true
     t.index ["agreement_id", "person_id"], name: "index_bt_agreement_participants_on_agreement_and_person", unique: true
     t.index ["agreement_id"], name: "index_better_together_agreement_participants_on_agreement_id"

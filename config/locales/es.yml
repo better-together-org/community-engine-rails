@@ -1528,6 +1528,34 @@ es:
         label: Reportar problema de seguridad
       trigger_label: Más acciones para %{resource}
       trigger_text: Acciones
+    content_checks:
+      agree: Permitir que %{name} revise lo que comparto
+      agreement:
+        description: Permite que un servicio de otra organización revise las publicaciones,
+          respuestas, ofertas y solicitudes que compartes. Nunca mensajes directos,
+          publicaciones privadas ni nada de una comunidad privada.
+        title: Revisión de contenidos por terceros
+      given: Consentimiento guardado.
+      notice:
+        no_service: Ningún otro servicio recibe tus palabras.
+        reviewers: Quienes revisan la seguridad ven el texto marcado, y cada consulta
+          queda registrada.
+        self_hosted: Un servicio de análisis en los servidores de la plataforma, %{name},
+          también revisa lo que escriben los miembros. Recibe las palabras y una referencia
+          aleatoria, sin nombres ni datos de cuentas.
+        third_party: "%{name}, de otra organización, revisa las publicaciones, respuestas,
+          ofertas y solicitudes publicadas y compartidas, solo de quienes lo aceptan.
+          Nunca mensajes directos, publicaciones privadas ni nada de una comunidad
+          privada. Recibe las palabras y una referencia aleatoria, sin nombres ni
+          datos de cuentas."
+        watch_list: Si la plataforma tiene una lista de vigilancia, lo que escriben
+          sus miembros, incluidos los mensajes directos y las publicaciones privadas,
+          se compara con ella dentro de la plataforma.
+      state_off: No has autorizado a %{name}. No recibe nada tuyo.
+      state_on: Has autorizado a %{name}.
+      title: Revisión de contenidos
+      withdraw: Dejar de enviar mis palabras a este servicio
+      withdrawn: Consentimiento retirado. No se envía nada más tuyo.
     content_security:
       attachments:
         held:
@@ -3150,6 +3178,7 @@ es:
         none: Ninguno
         save: Guardar servicio de análisis
         saved: Servicio de análisis guardado.
+        third_party: "%{name} (otra organización)"
         title: Análisis adicional
       review:
         back: Volver al caso

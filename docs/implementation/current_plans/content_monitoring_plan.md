@@ -100,6 +100,13 @@ and `uk`. Every new record is platform scoped, with two-platform specs.
 - Scan records hold no words and are not carried in seed packets.
 - Hosts schedule `better_together:content_monitoring:retry_unscanned`.
 
+## Built in S4
+
+- Consent to a named third-party provider, recorded with the agreements system; withdrawal keeps the record.
+- Third parties receive posts, replies, offers and requests only. Pages and events have other editors.
+- Consent records are not carried in seed packets, so planting can never grant consent.
+- Backfill task, watch list only unless the operator asks for the provider.
+
 ## Reuse
 
 `ContentSecurity::RuleEngine`, `Report` and `Safety::Case`, `SafetyReportNotificationService`,

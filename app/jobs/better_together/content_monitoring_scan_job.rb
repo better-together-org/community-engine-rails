@@ -16,7 +16,8 @@ module BetterTogether
       return unless scan&.awaiting_verdict?
 
       Current.platform = scan.platform
-      provider = BetterTogether::ContentMonitoring::Dispatch.provider_for(scan.platform)
+      # Asked again here, so a withdrawn consent or a record since made private stops the send.
+      provider = BetterTogether::ContentMonitoring::Dispatch.provider_for(scan.platform, scan.scannable)
       text = current_text(scan)
       # The record may be gone, the platform may have chosen otherwise, or the words changed. Such a scan
       # can never be answered, so it goes; the same words saved again are sent afresh.

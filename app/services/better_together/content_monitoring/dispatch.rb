@@ -4,16 +4,24 @@ module BetterTogether
   module ContentMonitoring
     # Whether a record's words may go to the platform's provider, and queueing them when they may.
     module Dispatch
-      # Only a self-hosted service receives anything. A third party needs each member's consent.
-      def self.provider_for(platform)
+      # A self-hosted service may check anything. A third party only gets what its writer already shares
+      # with others and has consented to send there.
+      def self.provider_for(platform, record)
         chosen = platform&.content_monitoring_provider
         return if chosen.blank?
 
-        BetterTogether::ContentMonitoring.providers.find { |provider| provider.name == chosen && provider.self_hosted? }
+        provider = BetterTogether::ContentMonitoring.providers.find { |known| known.name == chosen }
+        provider if provider && (provider.self_hosted? || allowed_out?(record, platform, provider))
       end
 
+      def self.allowed_out?(record, platform, provider)
+        column = record&.monitored_writer_column
+        column && Shareable.shared?(record) && Consent.given?(record[column], platform, provider.name)
+      end
+      private_class_method :allowed_out?
+
       def self.queue(record, platform:, text:)
-        provider = provider_for(platform)
+        provider = provider_for(platform, record)
         return unless provider && text.present?
 
         scan = BetterTogether::MonitoringScan.find_or_create_by!(

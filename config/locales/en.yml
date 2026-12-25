@@ -1520,6 +1520,33 @@ en:
         label: Report safety issue
       trigger_label: More actions for %{resource}
       trigger_text: Actions
+    content_checks:
+      agree: Allow %{name} to check what I share
+      agreement:
+        description: Lets a service run by another organisation check the posts, replies,
+          offers and requests you share with others. Never direct messages, private
+          posts or anything in a private community.
+        title: Third-party content checks
+      given: Consent saved.
+      notice:
+        no_service: No other service receives your words.
+        reviewers: Safety reviewers of this platform see text that is flagged, and
+          each time they open it is logged.
+        self_hosted: A scanning service on this platform’s own servers, %{name}, also
+          checks what members write. It receives the words and a random reference,
+          with no names or account details.
+        third_party: "%{name}, run by another organisation, checks published posts,
+          replies, offers and requests that members share with others, only for members
+          who agree. Never direct messages, private posts or anything in a private
+          community. It receives the words and a random reference, with no names or
+          account details."
+        watch_list: Where this platform has a watch list, what members write, including
+          direct messages and private posts, is checked against it inside the platform.
+      state_off: You have not allowed %{name}. Nothing of yours goes to it.
+      state_on: You have allowed %{name}.
+      title: Content checks
+      withdraw: Stop sending my words to this service
+      withdrawn: Consent withdrawn. Nothing more of yours is sent.
     content_security:
       attachments:
         held:
@@ -3109,6 +3136,7 @@ en:
         none: None
         save: Save scanning service
         saved: Scanning service saved.
+        third_party: "%{name} (another organisation)"
         title: Additional scanning
       review:
         back: Back to the case
