@@ -5083,6 +5083,8 @@ fr:
             name: Public
         make_private: Rendre mon profil privé
         names_note: Votre nom apparaît déjà aux autres membres sur ce que vous publiez.
+        not_offered: Votre profil est actuellement %{level}, un réglage qui n’est
+          pas proposé ici. Choisir une option ci-dessous le rendra moins ouvert.
         preview:
           audience: Qui regarde
           caption: Ce que voit chaque public

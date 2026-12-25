@@ -4949,6 +4949,8 @@ en:
             name: Public
         make_private: Make my profile private
         names_note: Your name already appears to other members on things you post.
+        not_offered: Your profile is currently %{level}, which is not offered here.
+          Choosing an option below makes it less open.
         preview:
           audience: Who is looking
           caption: What each audience sees

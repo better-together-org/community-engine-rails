@@ -5043,6 +5043,8 @@ es:
             name: Público
         make_private: Hacer privado mi perfil
         names_note: Tu nombre ya aparece ante otros miembros en lo que publicas.
+        not_offered: Tu perfil está ahora en %{level}, una opción que aquí no se ofrece.
+          Elegir una de las siguientes lo hará menos abierto.
         preview:
           audience: Quién mira
           caption: Qué ve cada audiencia

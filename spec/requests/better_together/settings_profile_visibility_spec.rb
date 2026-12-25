@@ -53,6 +53,28 @@ RSpec.describe 'Profile visibility settings', :no_auth do
       expect([response.status, person.reload.privacy]).to eq([422, 'private'])
     end
 
+    it 'asks for the agreement only when saving could open the profile' do
+      person.update_columns(privacy: 'community') # rubocop:disable Rails/SkipsModelValidations
+
+      get better_together.settings_path(locale:)
+
+      expect(response.body).not_to include('profile-visibility-agreement')
+    end
+
+    it 'says why nothing is selected for a level it does not offer' do
+      person.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
+
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('profile-visibility-not-offered', 'profile-visibility-make-private')
+    end
+
+    it 'sends a reload after a failed save back to the privacy tab' do
+      get path
+
+      expect(response).to redirect_to(better_together.settings_path(locale:, anchor: 'privacy'))
+    end
+
     it 'ignores any attempt to name another person (AC-V7)' do
       other = create(:better_together_user, :confirmed).person
       other.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
@@ -79,6 +101,17 @@ RSpec.describe 'Profile visibility settings', :no_auth do
       patch path, params: { privacy: 'community', accept_agreement: '1' }
 
       expect([response.status, person.reload.privacy]).to eq([403, 'private'])
+    end
+
+    it 'keeps the way back after the agreement they accepted is superseded' do
+      rollout('stable')
+      patch path, params: { privacy: 'community', accept_agreement: '1' }
+      rollout(nil)
+      allow(BetterTogether::ProfileVisibility).to receive(:agreement_accepted?).and_return(false)
+
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('profile-visibility-make-private')
     end
 
     it 'still offers the way back to private to someone who opened their profile' do
