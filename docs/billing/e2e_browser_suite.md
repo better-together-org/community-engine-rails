@@ -33,6 +33,17 @@ Data comes from factories. The specs run with the other billing browser specs in
   job workers running.
 - Rate limiting applies. Exempt the machine that runs the suite for the run, then remove the exemption.
 
-## Not covered yet
+## MVP 1 criteria
 
-Card payments, card renewals and refunds. Card flows need the Stripe extension gem.
+Each example is tagged `story: %w[...]` with the ids from [user stories](user_stories_and_coverage.md) that it
+exercises. `spec/lib/better_together/e2_e_criteria_spec.rb` fails when a story in the MVP 1 exit criteria has no
+tagged example. A tag says the story's screens are driven, not that every sentence of the story is proved.
+
+Specs in `local_*_spec.rb` run on the local app only: they switch billing off, change tax, currencies, payment
+methods or terms for the whole platform, move the clock, or need a second platform.
+
+## Not covered
+
+- Card payments, card renewals and refunds through a card processor. These need the Stripe extension gem.
+- What a browser spec cannot prove: a person's walk-through on a configured public platform, and review of the
+  es, fr and uk wording.

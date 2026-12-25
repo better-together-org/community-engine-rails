@@ -8,7 +8,7 @@ RSpec.describe 'Billing e2e: purchases', :js, :no_auth, :skip_host_setup, retry:
   include_context 'with a billing e2e world'
 
   %w[cash etransfer cheque].each do |method|
-    it "takes a plan paid by #{method} through to a subscription and a receipt", :aggregate_failures do
+    it "takes a plan paid by #{method} through to a subscription and a receipt", :aggregate_failures, story: %w[2.11 2.12 1.2] do
       buyer = buyer_account
       sign_in_to_target(buyer)
       order = buy_plan(cash_plan, method)
@@ -25,7 +25,7 @@ RSpec.describe 'Billing e2e: purchases', :js, :no_auth, :skip_host_setup, retry:
     end
   end
 
-  it 'cancels the order when the steward rejects the payment, and tells the buyer why' do
+  it 'cancels the order when the steward rejects the payment, and tells the buyer why', story: %w[2.12] do
     buyer = buyer_account
     sign_in_to_target(buyer)
     order = buy_plan(cash_plan, 'etransfer')
@@ -40,7 +40,7 @@ RSpec.describe 'Billing e2e: purchases', :js, :no_auth, :skip_host_setup, retry:
     eventually_shows(order[:path], 'E2E: nothing arrived')
   end
 
-  it 'gives a free plan without asking how to pay' do
+  it 'gives a free plan without asking how to pay', story: %w[0.5 3.1] do
     sign_in_to_target(buyer_account)
     open_checkout_for(free_plan_name)
     choose_billing_address(state: 'Newfoundland')
@@ -49,7 +49,7 @@ RSpec.describe 'Billing e2e: purchases', :js, :no_auth, :skip_host_setup, retry:
     expect(order[:number]).to be_present
   end
 
-  it 'lets a subscriber cancel at period end and keep it after all, and ask for another plan', :aggregate_failures do
+  it 'lets a subscriber cancel at period end and keep it after all, and ask for another plan', :aggregate_failures, story: %w[4.4 4.5] do
     buyer = buyer_account
     sign_in_to_target(buyer)
     order = buy_plan(cash_plan, 'cash')
