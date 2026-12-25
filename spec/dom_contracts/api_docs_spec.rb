@@ -28,6 +28,15 @@ RSpec.describe 'API documentation DOM contract', :no_auth, type: :request do # r
     expect(page.at_css('a#api-docs-rest-link')['href']).to start_with('/api/docs?')
   end
 
+  it 'hides the MCP reference when the platform has MCP turned off', :aggregate_failures do
+    allow(Rails.application.config.mcp).to receive(:enabled).and_return(false)
+
+    get '/api/docs'
+    expect(Nokogiri::HTML(response.body).at_css('a#api-docs-mcp-link')).to be_nil
+    get '/api/docs/mcp'
+    expect(response).to have_http_status(:not_found)
+  end
+
   it 'links to the MCP reference from the API reference' do
     get '/api/docs'
 

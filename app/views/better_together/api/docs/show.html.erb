@@ -13,7 +13,9 @@
       <header class="api-docs-header">
         <h1 id="api-docs-heading"><%= t('better_together.api.docs.heading') %></h1>
         <p><%= t('better_together.api.docs.intro') %></p>
-        <p><a id="api-docs-mcp-link" href="<%= "#{request.path.chomp('/')}/mcp?#{{ locale: I18n.locale }.to_query}" %>"><%= t('better_together.api.docs.mcp.link') %></a></p>
+        <% if Rails.application.config.mcp.enabled %>
+          <p><a id="api-docs-mcp-link" href="<%= "#{request.path.chomp('/')}/mcp?#{{ locale: I18n.locale }.to_query}" %>"><%= t('better_together.api.docs.mcp.link') %></a></p>
+        <% end %>
         <% if @definitions.size > 1 %>
           <nav id="api-docs-definitions" aria-label="<%= t('better_together.api.docs.definitions_label') %>">
             <ul>

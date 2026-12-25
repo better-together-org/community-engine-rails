@@ -7,6 +7,7 @@ callouts:
 - :id: first_tool
   :title: Access tier
   :description: Says whether sign-in is needed.
-accessibility_notes: Every operation is a button reachable from the keyboard.
+accessibility_notes: Each tool is a headed section; wide argument tables scroll by
+  keyboard.
 slug: api_docs_mcp_tools
 device: desktop

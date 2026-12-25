@@ -14,11 +14,11 @@ RSpec.describe 'Documentation screenshots for the API reference page', :docs_scr
   end
 
   # Each state is captured twice: annotated, and plain for reuse without callouts.
-  def capture(name, title:, step:, callouts:, &)
+  def capture(name, title:, step:, callouts:, note: 'Every operation is a button reachable from the keyboard.', &)
     [[name, callouts], ["#{name}_plain", []]].each do |file, shown|
       BetterTogether::CapybaraScreenshotEngine.capture(
         file, device: :both, metadata: metadata_for(file), callouts: shown.map { |callout| callout.except(:description) },
-              narrative: narrative_for(title, step, shown), &
+              narrative: narrative_for(title, step, shown, note), &
       )
     end
   end
@@ -28,10 +28,10 @@ RSpec.describe 'Documentation screenshots for the API reference page', :docs_scr
       source_spec: self.class.metadata[:file_path] }
   end
 
-  def narrative_for(title, step, callouts)
+  def narrative_for(title, step, callouts, note)
     { title:, audience: %w[developer], journey_step: step,
       callouts: callouts.map { |callout| callout.slice(:id, :title, :description) },
-      accessibility_notes: 'Every operation is a button reachable from the keyboard.' }
+      accessibility_notes: note }
   end
 
   it 'captures the reference as a visitor sees it' do
@@ -73,6 +73,7 @@ RSpec.describe 'Documentation screenshots for the API reference page', :docs_scr
 
   it 'captures the MCP tool reference' do
     capture('api_docs_mcp_tools', title: 'Tools for AI assistants',
+                                  note: 'Each tool is a headed section; wide argument tables scroll by keyboard.',
                                   step: 'I see which tools an assistant can use and what each one needs.',
                                   callouts: [{ id: 'first_tool', selector: '.api-docs-tool .api-docs-tier',
                                                title: 'Access tier', description: 'Says whether sign-in is needed.',

@@ -10,7 +10,7 @@ module BetterTogether
       TIERS = %w[public authenticated admin].freeze
 
       def tools
-        tool_classes.map { |klass| tool(klass) }.sort_by { |tool| [TIERS.index(tool.tier) || TIERS.size, tool.name] }
+        tool_classes.map { |klass| tool(klass) }.sort_by { |tool| [TIERS.index(tool.tier), tool.name] }
       end
 
       private
@@ -18,11 +18,19 @@ module BetterTogether
       def tool_classes
         # Tools register by subclassing, so they must all be loaded before they can be listed.
         Rails.application.eager_load! unless Rails.application.config.eager_load
-        BetterTogether::Mcp::ApplicationTool.descendants.select(&:name)
+        # Keyed by name as the server's registry is, so an override replaces the tool it shadows.
+        BetterTogether::Mcp::ApplicationTool.descendants.select(&:name).index_by(&:tool_name).values
       end
 
       def tool(klass)
-        Tool.new(klass.tool_name, klass.description, klass.tags.first.to_s, arguments(klass.input_schema_to_json))
+        Tool.new(klass.tool_name, klass.description, tier(klass.tags), arguments(klass.input_schema_to_json))
+      end
+
+      # The same rule as the server's tool filter: untagged tools need sign-in.
+      def tier(tags)
+        return 'admin' if tags.include?(:admin)
+
+        tags.include?(:public) ? 'public' : 'authenticated'
       end
 
       def arguments(schema)

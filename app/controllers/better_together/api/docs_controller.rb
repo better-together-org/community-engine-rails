@@ -29,6 +29,8 @@ module BetterTogether
 
       # The MCP tools, read from the running application.
       def mcp
+        return head :not_found unless Rails.application.config.mcp.enabled
+
         @docs_path = request.path.chomp('/').delete_suffix('/mcp')
         @tools = McpToolCatalog.new.tools
       end

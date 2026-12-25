@@ -19,12 +19,12 @@
           <section class="api-docs-tool" id="mcp-tool-<%= tool.name %>" aria-labelledby="mcp-tool-<%= tool.name %>-name">
             <h2 id="mcp-tool-<%= tool.name %>-name"><%= tool.name %></h2>
             <p class="api-docs-tier"><%= t("better_together.api.docs.mcp.tiers.#{tool.tier}", default: tool.tier) %></p>
-            <p><%= tool.description %></p>
+            <p class="api-docs-tool-description" lang="en"><%= tool.description %></p>
             <% if tool.arguments.empty? %>
               <p><%= t('better_together.api.docs.mcp.no_arguments') %></p>
             <% else %>
               <div class="api-docs-table" role="region" tabindex="0" aria-labelledby="mcp-tool-<%= tool.name %>-name">
-                <table>
+                <table class="api-docs-arguments">
                   <thead>
                     <tr>
                       <% %w[argument type required description].each do |column| %>
@@ -34,11 +34,11 @@
                   </thead>
                   <tbody>
                     <% tool.arguments.each do |argument| %>
-                      <tr>
-                        <th scope="row"><code><%= argument.name %></code></th>
-                        <td><%= argument.type %></td>
-                        <td><%= t("better_together.api.docs.mcp.#{argument.required ? 'yes' : 'no'}") %></td>
-                        <td><%= argument.description %></td>
+                      <tr class="api-docs-argument" id="mcp-tool-<%= tool.name %>-<%= argument.name %>">
+                        <th scope="row" class="api-docs-argument-name"><code><%= argument.name %></code></th>
+                        <td class="api-docs-argument-type"><%= argument.type %></td>
+                        <td class="api-docs-argument-required"><%= t("better_together.api.docs.mcp.#{argument.required ? 'yes' : 'no'}") %></td>
+                        <td class="api-docs-argument-description" lang="en"><%= argument.description %></td>
                       </tr>
                     <% end %>
                   </tbody>
