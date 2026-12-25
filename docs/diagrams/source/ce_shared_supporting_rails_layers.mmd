@@ -336,6 +336,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
+    class BetterTogether__Oidc__RefusalsController["Oidc::RefusalsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__OidcSigningKeysController["OidcSigningKeysController"] {
       <<Controller>>
       models: OidcSigningKey
@@ -602,6 +606,12 @@ classDiagram
       concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: owner: seeds
     }
+    class BetterTogether__OauthOpenidRequest["OauthOpenidRequest"] {
+      <<Model>>
+      table: better_together_oauth_openid_requests
+      concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
+    }
     class BetterTogether__OidcSigningKey["OidcSigningKey"] {
       <<Model>>
       table: better_together_oidc_signing_keys
@@ -853,6 +863,7 @@ classDiagram
   BetterTogether__Metrics__UserAccountReportsController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupStepsController --|> BetterTogether__WizardStepsController
+  BetterTogether__Oidc__RefusalsController --|> BetterTogether__ApplicationController
   BetterTogether__OidcSigningKeysController ..> BetterTogether__OidcSigningKey : manages
   BetterTogether__OidcSigningKeysController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformDeletionRequestsController ..> BetterTogether__PlatformDeletionRequest : manages
@@ -936,6 +947,7 @@ classDiagram
   BetterTogether__MessageRequest --> BetterTogether__Person : sender
   BetterTogether__MessageRequest --> BetterTogether__Person : recipient
   BetterTogether__MessageRequest --> BetterTogether__Platform : platform
+  BetterTogether__OauthOpenidRequest --> BetterTogether__OauthAccessGrant : access_grant
   BetterTogether__OidcSigningKey --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Person : grantor
