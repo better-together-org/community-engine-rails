@@ -1,0 +1,15 @@
+%% How an open wizard page follows an import. The signals carry no record data.
+sequenceDiagram
+  participant P as Wizard page
+  participant A as Web app
+  participant C as Cable
+  participant J as Import job
+  P->>A: load step (authorized)
+  A-->>P: stored state and signed stream name
+  P->>C: subscribe
+  J->>C: status changed, refresh
+  C-->>P: refresh
+  P->>A: load step again (authorized)
+  J->>C: records done of total
+  C-->>P: update the count
+  Note over P,A: Without a socket the page reloads itself every 30 seconds

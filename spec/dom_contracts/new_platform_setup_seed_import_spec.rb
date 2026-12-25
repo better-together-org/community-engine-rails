@@ -48,6 +48,8 @@ RSpec.describe 'New platform setup seed import step DOM contract', :as_platform_
     import = create(:better_together_seed_import, platform: draft, status: 'previewing')
     get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
     expect(page_now.at_css('#seed-import-progress[role="status"] #seed-import-refresh-btn')).to be_present
+    expect(page_now.at_css('#seed-import-progress #seed-import-progress-count')).to be_present
+    expect(page_now.at_css('turbo-cable-stream-source')).to be_present
 
     import.update!(status: 'previewed', report: { errors: [] })
     get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)

@@ -29,7 +29,8 @@ module BetterTogether
 
       def plant(import)
         PacketStore.with_local_copy(import) do |path|
-          Plant.call(path:, platform: import.platform, apply: true, planted_by: import.confirmer)
+          Plant.call(path:, platform: import.platform, apply: true, planted_by: import.confirmer,
+                     on_progress: ImportProgress.new(import))
         end
       end
 

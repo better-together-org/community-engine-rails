@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
+# rubocop:disable-next Metrics/ClassLength, Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
 module BetterTogether
   module Seeds
     # Executes a Plan inside the caller's transaction. Each record is written in a savepoint,
@@ -10,23 +10,31 @@ module BetterTogether
       Outcome = Data.define(:provenance, :errors)
 
       # attach_files: callable(record:, entry:) that attaches entry.files (blob transport).
-      def initialize(plan:, platform:, attach_files: nil)
+      def initialize(plan:, platform:, attach_files: nil, on_progress: nil)
         @plan = plan
         @platform = platform
         @attach_files = attach_files
+        @on_progress = on_progress
         @targets = {}
         @provenance = {}
         @errors = []
       end
 
       def call
-        plan.items.each { |item| apply(item) }
+        apply_all
         Outcome.new(@provenance, @errors)
       end
 
       private
 
       attr_reader :plan, :platform
+
+      def apply_all
+        plan.items.each.with_index(1) do |item, done|
+          apply(item)
+          @on_progress&.call(done, plan.items.size)
+        end
+      end
 
       def apply(item)
         definition = Registry.fetch(item.type)

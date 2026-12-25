@@ -481,6 +481,21 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
     visit better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale: I18n.default_locale)
   end
 
+  it 'captures the seed_import step while importing, with counts' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_seed_import_importing',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_seed_import_importing', role: 'platform_manager'),
+      callouts: [{ id: 'progress', selector: '#seed-import-progress', title: 'Live progress',
+                   bullets: ['The phase and the number of records done update without reloading.'] }]
+    ) do
+      visit_seed_import_with(status: 'planting')
+      expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all, wait: 10)
+      BetterTogether::Seeds::ImportProgress.new(BetterTogether::SeedImport.latest_first.first).call(1200, 7000)
+      expect(page).to have_css('#seed-import-progress-count', text: '1200 / 7000', wait: 10)
+    end
+  end
+
   {
     'checking' => [{ status: 'previewing' }, '#seed-import-progress', 'Checking', 'The packet is checked in the background.'],
     'preview' => [{ status: 'previewed',
