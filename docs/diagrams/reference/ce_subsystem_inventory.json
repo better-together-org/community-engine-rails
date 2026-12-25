@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T21:12:05Z",
+  "generated_at": "2026-12-25T00:42:23Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8255,6 +8255,12 @@
         },
         {
           "from": "BetterTogether::PublicationVolume",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::PublicationIssuePage",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -34442,6 +34448,80 @@
           ]
         },
         {
+          "name": "BetterTogether::PublicationIssuePage",
+          "label": "PublicationIssuePage",
+          "source_path": "app/models/better_together/publication_issue_page.rb",
+          "table_name": "better_together_publication_issue_pages",
+          "columns": [
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "publication_issue_id",
+              "uuid FK"
+            ],
+            [
+              "number",
+              "integer"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: number",
+            "NumericalityValidator: number (only_integer=true, greater_than=0)",
+            "UniquenessValidator: number (scope=:publication_issue_id)",
+            "AttachedValidator: image",
+            "ContentTypeValidator: image (in=[\"image/jpeg\", \"image/png\", \"image/webp\", \"image/gif\"])",
+            "SizeValidator: image (less_than=10485760)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "issue",
+              "foreign_key": "publication_issue_id",
+              "target": "BetterTogether::PublicationIssue",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "image_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::PublicationPlatformConsistency",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::PublicationVolume",
           "label": "PublicationVolume",
           "source_path": "app/models/better_together/publication_volume.rb",
@@ -37659,6 +37739,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PublicationIssueFile",
+            "BetterTogether::PublicationIssuePageFiles",
             "BetterTogether::PublicationNeighbours",
             "BetterTogether::PublicationPages",
             "BetterTogether::ThirdPartyTracking"
@@ -38203,6 +38284,7 @@
             "QuotaBalance",
             "Quota",
             "PublicationVolume",
+            "PublicationIssuePage",
             "PublicationIssue",
             "PublicationArticle",
             "Publication",
@@ -39031,6 +39113,7 @@
             "QuotaBalance",
             "Quota",
             "PublicationVolume",
+            "PublicationIssuePage",
             "PublicationIssue",
             "PublicationArticle",
             "Publication",
@@ -39186,6 +39269,15 @@
           ]
         },
         {
+          "name": "BetterTogether::PublicationIssuePageFiles",
+          "label": "PublicationIssuePageFiles",
+          "capability": "Publicationissuepagefiles",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationIssuesController"
+          ]
+        },
+        {
           "name": "BetterTogether::PublicationNeighbours",
           "label": "PublicationNeighbours",
           "capability": "Publicationneighbours",
@@ -39213,6 +39305,7 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "PublicationVolume",
+            "PublicationIssuePage",
             "PublicationIssue",
             "PublicationArticle",
             "Publication"
@@ -39321,6 +39414,7 @@
             "QuotaBalance",
             "Quota",
             "PublicationVolume",
+            "PublicationIssuePage",
             "PublicationIssue",
             "PublicationArticle",
             "Publication",
@@ -40074,6 +40168,12 @@
           "to": "BetterTogether::Upload",
           "label": "upload (upload_id)",
           "target_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::PublicationIssuePage",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
         },
         {
           "from": "BetterTogether::PublicationVolume",

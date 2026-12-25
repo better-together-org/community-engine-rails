@@ -4261,6 +4261,7 @@ en:
       article_by: "%{title}, by %{names}"
       breadcrumb: Breadcrumb
       contents: Contents
+      contributors_tab: Contributors
       download_pdf: Download PDF (%{size})
       draft: Draft
       edited_by: Edited by %{names}
@@ -4295,8 +4296,18 @@ en:
         not_a_pdf: must be a PDF
         order: Order
         page_count: Number of pages
+        page_image_name: 'These file names do not end with a page number: %{name}'
+        page_image_repeated: 'Two of these files have the same page number: %{name}'
+        page_images: Page pictures
+        page_images_count:
+          one: 1 page picture now.
+          other: "%{count} page pictures now."
+          zero: No page pictures yet.
+        page_images_help: Pictures of single pages, shown with that page's contributors.
+          End each file name with its page number, such as page-3.jpg.
         published_at: Publish on
         remove_article: Remove article
+        remove_page_images: Remove the current page pictures
         save: Save
         send_file: Or add a PDF
         start_page: Starting page
@@ -4311,15 +4322,18 @@ en:
       neighbours: Before and after
       no_issues: No issues have been published yet.
       none: There are no publications yet.
+      overview_tab: Overview
       page_number: Page %{number}
       page_total:
         one: "%{count} page"
         other: "%{count} pages"
+      page_unknown: Page not identified
       read_from_page: Read %{title} from page %{number}
       report: Report this issue
       role_total: "%{role}: %{count}"
       title: Publications
       volume_number: Volume %{number}
+      whole_issue: Whole issue
     quota_grants:
       created: Quota grant created.
       edit:

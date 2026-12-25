@@ -9,7 +9,7 @@ module AccessContractProbe
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
        JoatuRequestProbe, PlatformProbe, UploadProbe, RecordPickerProbe, PublicationProbe, PublicationVolumeProbe,
-       PublicationIssueProbe, PublicationArticleProbe, PostProbe, CommentProbe, CategoryProbe]
+       PublicationIssueProbe, PublicationArticleProbe, PublicationIssuePageProbe, PostProbe, CommentProbe, CategoryProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -436,6 +436,25 @@ module AccessContractProbe
 
       def new_record
         BetterTogether::PublicationArticle.new(issue: @records.fetch('public').issue, platform: world.host)
+      end
+    end
+
+    class PublicationIssuePageProbe < PublicationBase
+      KEY = 'publication_issue_page'
+      POLICY = 'BetterTogether::PublicationIssuePagePolicy'
+      MODEL = 'BetterTogether::PublicationIssuePage'
+      ACTIONS = PublicationProbe::ACTIONS
+
+      private
+
+      def build_record(state)
+        volume = create(:better_together_publication_volume, publication: publication_in('public'))
+        issue = apply_state(create(:better_together_publication_issue, volume:), state)
+        create(:better_together_publication_issue_page, issue:)
+      end
+
+      def new_record
+        BetterTogether::PublicationIssuePage.new(issue: @records.fetch('public').issue, platform: world.host)
       end
     end
 

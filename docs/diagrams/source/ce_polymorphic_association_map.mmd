@@ -304,6 +304,7 @@ flowchart TB
     BetterTogether__Publication_polymorphic_summary["Publication\nowner: seeds, owner: contributions, owner: authorships, owner: author_contributions, owner: editor_contributions +16"]
     BetterTogether__PublicationArticle_polymorphic_summary["PublicationArticle\nowner: seeds, owner: contributions, owner: authorships, owner: author_contributions, owner: editor_contributions +16"]
     BetterTogether__PublicationIssue_polymorphic_summary["PublicationIssue\nowner: seeds, owner: contributions, owner: authorships, owner: author_contributions, owner: editor_contributions +16"]
+    BetterTogether__PublicationIssuePage_polymorphic_summary["PublicationIssuePage\nowner: seeds, owner: image_attachment"]
     BetterTogether__PublicationVolume_polymorphic_summary["PublicationVolume\nowner: seeds, owner: string_translations, owner: rich_text_translations, owner: rich_text_description, owner: rich_text_description_en +4"]
     BetterTogether__Quota_polymorphic_summary["Quota\ntarget: owner, owner: seeds"]
     BetterTogether__QuotaBalance_polymorphic_summary["QuotaBalance\nowner: seeds"]
@@ -358,7 +359,8 @@ flowchart TB
     BetterTogether__PlatformTrustedDomain_polymorphic_summary ~~~ BetterTogether__Publication_polymorphic_summary
     BetterTogether__Publication_polymorphic_summary ~~~ BetterTogether__PublicationArticle_polymorphic_summary
     BetterTogether__PublicationArticle_polymorphic_summary ~~~ BetterTogether__PublicationIssue_polymorphic_summary
-    BetterTogether__PublicationIssue_polymorphic_summary ~~~ BetterTogether__PublicationVolume_polymorphic_summary
+    BetterTogether__PublicationIssue_polymorphic_summary ~~~ BetterTogether__PublicationIssuePage_polymorphic_summary
+    BetterTogether__PublicationIssuePage_polymorphic_summary ~~~ BetterTogether__PublicationVolume_polymorphic_summary
     BetterTogether__PublicationVolume_polymorphic_summary ~~~ BetterTogether__Quota_polymorphic_summary
     BetterTogether__Quota_polymorphic_summary ~~~ BetterTogether__QuotaBalance_polymorphic_summary
     BetterTogether__QuotaBalance_polymorphic_summary ~~~ BetterTogether__QuotaGrant_polymorphic_summary

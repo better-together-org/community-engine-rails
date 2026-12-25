@@ -4336,6 +4336,7 @@ es:
       article_by: "%{title}, por %{names}"
       breadcrumb: Ruta de navegación
       contents: Contenido
+      contributors_tab: Colaboradores
       download_pdf: Descargar PDF (%{size})
       draft: Borrador
       edited_by: 'Edición: %{names}'
@@ -4370,8 +4371,21 @@ es:
         not_a_pdf: debe ser un PDF
         order: Orden
         page_count: Cantidad de páginas
+        page_image_name: 'Estos nombres de archivo no terminan en un número de página:
+          %{name}'
+        page_image_repeated: 'Dos de estos archivos tienen el mismo número de página:
+          %{name}'
+        page_images: Imágenes de páginas
+        page_images_count:
+          one: 1 imagen de página ahora.
+          other: "%{count} imágenes de páginas ahora."
+          zero: Aún no hay imágenes de páginas.
+        page_images_help: Imágenes de páginas sueltas, que se muestran con los colaboradores
+          de esa página. Termine cada nombre de archivo con su número de página, por
+          ejemplo page-3.jpg.
         published_at: Publicar el
         remove_article: Quitar artículo
+        remove_page_images: Quitar las imágenes de páginas actuales
         save: Guardar
         send_file: O añadir un PDF
         start_page: Página inicial
@@ -4386,15 +4400,18 @@ es:
       neighbours: Anterior y siguiente
       no_issues: Todavía no se ha publicado ningún número.
       none: Todavía no hay publicaciones.
+      overview_tab: Resumen
       page_number: Página %{number}
       page_total:
         one: "%{count} página"
         other: "%{count} páginas"
+      page_unknown: Página sin identificar
       read_from_page: Leer %{title} desde la página %{number}
       report: Denunciar este número
       role_total: "%{role}: %{count}"
       title: Publicaciones
       volume_number: Volumen %{number}
+      whole_issue: Todo el número
     quota_grants:
       created: Concesión de cuota creada.
       edit:

@@ -12,11 +12,17 @@ covered by the [seed packet protocol](seed_packet_protocol.md).
 | `/publications` | publications the visitor may read |
 | `/publications/:identifier` | the publication, its credits, volumes and issues |
 | `/publications/:identifier/volumes/:number` | one volume and its issues |
-| `/publications/:identifier/volumes/:number/issues/:number` | the issue: reader, download, contents and credits |
+| `/publications/:identifier/volumes/:number/issues/:number` | the issue: reader, download, and Overview and Contributors tabs |
 
 A record the visitor may not see returns 404. Drafts are shown only to those who may write them. The reader and the
 "Page N" links appear only when `UploadPolicy#download?` allows the file. Adding `#page-N` to an issue address opens the
 reader at that page.
+
+The **Overview** tab lists each article with its authors. The **Contributors** tab groups credits by page: work on the
+whole issue first, then each page (from a credit's `pages` field, or the article's start page), then work whose page is
+not recorded. A page may carry a picture (`PublicationIssuePage`), added on the issue form as image files whose names end
+with the page number, or planted by a seed packet. Pictures show the file's content, so they are served only to someone
+who may read the issue and download its file.
 
 Publications, issues and articles are searchable, filtered by the same policy scopes. An article result links to its page
 in the issue. Public publications and issues are listed in the platform's sitemap. Signed-in people can report an issue.
@@ -77,11 +83,13 @@ flowchart TD
   pub --> issue[Issue page]
   hit --> issue
   issue --> file{May download the file?}
-  file -->|No| contents[Read the contents and credits]
+  file -->|No| contents[Read the overview, or contributors by page]
   file -->|Yes| choice{Read or download}
   choice -->|Read| reader[Reader opens in the page, at an article's page if one was chosen]
   choice -->|Download| save[Save the PDF]
   reader --> contents
+  contents --> tabs{Overview or Contributors}
+  tabs -->|Contributors| bypage[Whole issue, then each page with its picture]
 ```
 
 ```mermaid

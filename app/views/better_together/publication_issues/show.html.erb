@@ -23,7 +23,8 @@
           <% end %>
         </p>
         <div class="trix-content"><%= @issue.overview %></div>
-        <%= render 'better_together/shared/credits', record: @issue %>
+        <%= render 'better_together/shared/credits', record: @issue,
+                                                     roles: [BetterTogether::Authorship::EDITOR_ROLE] %>
       </div>
     </div>
   </header>
@@ -44,32 +45,46 @@
     </section>
   <% end %>
 
-  <% if @articles.any? %>
-    <section aria-labelledby="publication-contents">
-      <h2 class="h4" id="publication-contents"><%= t('better_together.publications.contents') %></h2>
-      <ol class="list-group mb-4">
-        <% @articles.each do |article| %>
-          <li class="list-group-item" id="<%= dom_id(article) %>">
-            <div class="d-flex justify-content-between gap-3 flex-wrap">
-              <h3 class="h6 mb-1"><%= article.title %></h3>
-              <% if article.start_page %>
-                <% page_label = t('better_together.publications.page_number', number: article.start_page) %>
-                <% if readable %>
-                  <%= link_to page_label, pdf_viewer_path(upload, page: article.start_page),
-                              data: { turbo: false, pdf_reader: dom_id(@issue, :reader) },
-                              aria: { label: t('better_together.publications.read_from_page',
-                                               title: article.title, number: article.start_page) } %>
-                <% else %>
-                  <span class="text-body-secondary"><%= page_label %></span>
-                <% end %>
-              <% end %>
-            </div>
-            <div class="trix-content small"><%= article.summary %></div>
-            <%= render 'better_together/shared/credits', record: article %>
-          </li>
-        <% end %>
-      </ol>
-    </section>
+  <% groups = @contributors.groups %>
+  <% first_tab = @articles.any? ? :overview : :contributors %>
+  <% if @articles.any? || groups.any? %>
+    <ul class="nav nav-tabs mb-3 publication-issue-tabs" role="tablist">
+      <% if first_tab == :overview %>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link active" id="publication-overview-tab" data-bs-toggle="tab"
+                  data-bs-target="#publication-overview" role="tab" aria-controls="publication-overview"
+                  aria-selected="true"><%= t('better_together.publications.overview_tab') %></button>
+        </li>
+      <% end %>
+      <% if groups.any? %>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link<%= ' active' if first_tab == :contributors %>" id="publication-contributors-tab" data-bs-toggle="tab"
+                  data-bs-target="#publication-contributors" role="tab" aria-controls="publication-contributors"
+                  aria-selected="<%= first_tab == :contributors %>">
+            <%= t('better_together.publications.contributors_tab') %>
+            <span class="badge text-bg-secondary publication-contributor-count"><%= @contributors.people_count %></span>
+          </button>
+        </li>
+      <% end %>
+    </ul>
+    <div class="tab-content mb-4">
+      <% if first_tab == :overview %>
+        <div class="tab-pane active show" id="publication-overview" role="tabpanel"
+             aria-labelledby="publication-overview-tab" tabindex="0">
+          <h2 class="visually-hidden"><%= t('better_together.publications.contents') %></h2>
+          <%= render 'better_together/publication_issues/overview',
+                     issue: @issue, articles: @articles, upload:, readable: %>
+        </div>
+      <% end %>
+      <% if groups.any? %>
+        <div class="tab-pane<%= ' active show' if first_tab == :contributors %>" id="publication-contributors" role="tabpanel"
+             aria-labelledby="publication-contributors-tab" tabindex="0">
+          <h2 class="visually-hidden"><%= t('better_together.publications.contributors_tab') %></h2>
+          <%= render 'better_together/publication_issues/contributors',
+                     issue: @issue, groups:, pages: @page_images, upload:, readable: %>
+        </div>
+      <% end %>
+    </div>
   <% end %>
 
   <%= render 'better_together/publications/neighbours',

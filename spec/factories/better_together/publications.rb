@@ -30,4 +30,13 @@ FactoryBot.define do
     sequence(:identifier) { |n| "article-#{n}" }
     start_page { 3 }
   end
+
+  factory :better_together_publication_issue_page, class: 'BetterTogether::PublicationIssuePage' do
+    issue { create(:better_together_publication_issue) }
+    sequence(:number) { |n| n }
+    image do
+      Rack::Test::UploadedFile.new(BetterTogether::Engine.root.join('spec/fixtures/files/publication_cover.png'),
+                                   'image/png')
+    end
+  end
 end

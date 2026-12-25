@@ -10,6 +10,7 @@ module BetterTogether
         register_volume
         register_issue
         register_article
+        register_issue_page
       end
 
       def self.register_publication
@@ -59,7 +60,19 @@ module BetterTogether
         end
       end
 
-      private_class_method :register_publication, :register_volume, :register_issue, :register_article
+      def self.register_issue_page
+        Registry.register(:publication_issue_page) do
+          model 'BetterTogether::PublicationIssuePage'
+          natural_key :number, within: :issue, via_attribute: true
+          attributes :number
+          attachment :image
+          reference :issue, to: :publication_issue
+          viewer_scoped
+        end
+      end
+
+      private_class_method :register_publication, :register_volume, :register_issue, :register_article,
+                           :register_issue_page
     end
   end
 end

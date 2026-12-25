@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2229,6 +2229,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.index ["publication_issue_id"], name: "by_publication_articles_publication_issue"
   end
 
+  create_table "better_together_publication_issue_pages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "publication_issue_id", null: false
+    t.integer "number", null: false
+    t.uuid "platform_id", null: false
+    t.index ["platform_id"], name: "by_publication_issue_pages_platform"
+    t.index ["publication_issue_id", "number"], name: "idx_bt_publication_issue_pages_on_issue_number", unique: true
+  end
+
   create_table "better_together_publication_issues", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -3343,6 +3354,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_posts", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_publication_articles", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_publication_articles", "better_together_publication_issues", column: "publication_issue_id"
+  add_foreign_key "better_together_publication_issue_pages", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_publication_issue_pages", "better_together_publication_issues", column: "publication_issue_id"
   add_foreign_key "better_together_publication_issues", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_publication_issues", "better_together_publication_volumes", column: "publication_volume_id"
   add_foreign_key "better_together_publication_issues", "better_together_uploads", column: "upload_id", on_delete: :nullify

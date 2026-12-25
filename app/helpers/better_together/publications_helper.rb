@@ -43,6 +43,22 @@ module BetterTogether
       record.contribution_roles_with_contributors[role]&.map(&:name)&.to_sentence
     end
 
+    # "Page 5", opening the reader there when the viewer may read the file.
+    def publication_page_link(issue, upload, readable, number, title: nil)
+      label = t('better_together.publications.page_number', number:)
+      return tag.span(label, class: 'text-body-secondary') unless readable
+
+      name = title && t('better_together.publications.read_from_page', title:, number:)
+      link_to label, pdf_viewer_path(upload, page: number),
+              data: { turbo: false, pdf_reader: dom_id(issue, :reader) }, aria: { label: name }
+    end
+
+    # A credited name, linked only when the viewer may open the profile.
+    def publication_actor_link(actor)
+      path = mention_profile_path(actor) unless actor.is_a?(BetterTogether::Robot)
+      path ? link_to(actor.name, path) : actor.name
+    end
+
     # One person's role, in the singular.
     def publication_role_name(role)
       t("better_together.contributions.role_names.#{role}", default: role.to_s.humanize)

@@ -9,9 +9,9 @@ An access contract records what access we decided each persona should have to ea
 | Measure | Count |
 | --- | --- |
 | subsystems | 9 |
-| resources | 18 |
+| resources | 19 |
 | personas | 12 |
-| cells | 2844 |
+| cells | 3042 |
 | known deviations | 1 |
 | undecided | 0 |
 
