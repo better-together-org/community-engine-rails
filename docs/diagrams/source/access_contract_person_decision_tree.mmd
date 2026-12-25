@@ -24,17 +24,21 @@ flowchart TD
   r4 -- yes --> r4o(["allow"])
   class r4o out_allow
   r4 -- no --> r5
-  r5{"directory_permission: Does a custom role grant read_person or list_person?"}
+  r5{"conversation_identity: Does the actor share a conversation with the person? name and picture only, never the page or a listing"}
   r5 -- yes --> r5o(["allow"])
   class r5o out_allow
   r5 -- no --> r6
-  r6{"member_status: Is the actor a platform manager operating the member's status not the profile?"}
+  r6{"directory_permission: Does a custom role grant read_person or list_person?"}
   r6 -- yes --> r6o(["allow"])
   class r6o out_allow
   r6 -- no --> r7
-  r7["default_deny: Nothing above matched"]
-  r7 --> r7o(["deny"])
-  class r7o out_deny
+  r7{"member_status: Is the actor a platform manager operating the member's status not the profile?"}
+  r7 -- yes --> r7o(["allow"])
+  class r7o out_allow
+  r7 -- no --> r8
+  r8["default_deny: Nothing above matched"]
+  r8 --> r8o(["deny"])
+  class r8o out_deny
   classDef out_allow fill:#cfe8cf,stroke:#2e6b2e,color:#111
   classDef out_deny fill:#f3d0d0,stroke:#8a2a2a,color:#111
   classDef out_conditional fill:#f6e7b4,stroke:#8a6d1a,color:#111
