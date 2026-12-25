@@ -249,6 +249,35 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 </details>
 
+### see_match
+
+| Persona | public | community | private |
+| --- | --- | --- | --- |
+| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | allow <sub>own_record</sub> |
+| `blocked_user` | deny <sub>block</sub> | deny <sub>block</sub> | deny <sub>block</sub> |
+
+<details><summary>Reasons</summary>
+
+- allow via `own_record`: Creators read their own offers. (record_owner)
+- allow via `privacy_gate`: Any signed-in member reads community-level offers. (community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
+- allow via `privacy_gate`: Public offers are readable by anyone. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
+- deny via `block`: The creator blocked this person. (blocked_user)
+- deny via `default_deny`: Community-level offers are for signed-in members of the platform. (anonymous)
+- deny via `default_deny`: No standing role reads private offers. (platform_manager, platform_steward)
+- deny via `default_deny`: Private offers are for their creator. (anonymous, community_contributor, community_member, community_organizer, signed_in_non_member)
+
+</details>
+
 ## Joatu request
 
 `BetterTogether::Joatu::Request` · policy `BetterTogether::Joatu::RequestPolicy` · classification `platform_shared`
@@ -427,6 +456,35 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 </details>
 
 ### scope
+
+| Persona | public | community | private |
+| --- | --- | --- | --- |
+| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>privacy_gate</sub> | allow <sub>own_record</sub> |
+| `blocked_user` | deny <sub>block</sub> | deny <sub>block</sub> | deny <sub>block</sub> |
+
+<details><summary>Reasons</summary>
+
+- allow via `own_record`: Creators read their own requests. (record_owner)
+- allow via `privacy_gate`: Any signed-in member reads community-level requests. (community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
+- allow via `privacy_gate`: Public requests are readable by anyone. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
+- deny via `block`: The creator blocked this person. (blocked_user)
+- deny via `default_deny`: Community-level requests are for signed-in members of the platform. (anonymous)
+- deny via `default_deny`: No standing role reads private requests. (platform_manager, platform_steward)
+- deny via `default_deny`: Private requests are for their creator. (anonymous, community_contributor, community_member, community_organizer, signed_in_non_member)
+
+</details>
+
+### see_match
 
 | Persona | public | community | private |
 | --- | --- | --- | --- |

@@ -11,6 +11,7 @@ module BetterTogether
       include Privacy
       include Protected
       include PrimaryCommunity
+      include Versioned
 
       has_community
 

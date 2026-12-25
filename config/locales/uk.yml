@@ -1342,6 +1342,14 @@ uk:
           select_prompt: "— Виберіть область навігації —"
         people_block:
           empty: Немає людей для відображення.
+          people_filter:
+            all: Усіх
+            contributors: Лише учасників
+            label: Кого показувати
+          people_order:
+            label: Порядок
+            name: За іменем
+            newest: Спочатку нові
         posts_block:
           empty: Немає публікацій для відображення.
         resource_block:
@@ -1475,6 +1483,7 @@ uk:
         edit_conversation: Редагувати розмову
         leave_conversation: Покинути розмову
         options_tooltip: Параметри розмови
+        report_participant: Поскаржитися на %{name}
       empty:
         no_messages: Повідомлень поки що немає. Чому б не почати розмову?
       errors:
@@ -2204,6 +2213,8 @@ uk:
           heading: Section feedback
           label: Section feedback
     geography:
+      boundary_credit:
+        openstreetmap: 'Межа: OpenStreetMap'
       locatable_location:
         errors:
           no_location_source: Потрібно вказати або ім'я, або місцезнаходження
@@ -2437,6 +2448,14 @@ uk:
         matches_offer: 'Matches offer:'
         matches_request: 'Matches request:'
         none: No matches found right now.
+        notification:
+          not_visible: У вас є збіг, але інший допис вам недоступний.
+          title: Знайдено новий збіг
+          your_offer_html: Ваша пропозиція %{offer} збігається із запитом %{request}.
+          your_request_html: Ваш запит %{request} збігається з пропозицією %{offer}.
+        privacy_hint: Приватний допис також бере участь у пошуку збігів. Ви отримуєте
+          сповіщення про збіги з дописами, які можете відкрити. Тих, хто не може відкрити
+          ваш допис, про нього не сповіщають.
         title: Potential Matches
       nav:
         agreements: Agreements

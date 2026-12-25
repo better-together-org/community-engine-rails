@@ -123,6 +123,23 @@ module BetterTogether
       end
     end
 
+    describe '#download_allowed?' do
+      it 'refuses when the policy answers nil' do
+        # A verdict of nil is a refusal, not "no opinion".
+        policy = Struct.new(:owner) do
+          def show?
+            owner && owner == :viewer
+          end
+        end.new
+
+        expect(controller.send(:download_allowed?, policy, 'file')).to be_falsey
+      end
+
+      it 'allows when the policy has no verdict method' do
+        expect(controller.send(:download_allowed?, Object.new, 'file')).to be true
+      end
+    end
+
     describe '#publicly_accessible?' do
       context 'when the record is nil' do
         it 'returns false' do

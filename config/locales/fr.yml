@@ -1356,6 +1356,14 @@ fr:
           select_prompt: "— Sélectionner une zone de navigation —"
         people_block:
           empty: Aucune personne à afficher.
+          people_filter:
+            all: Tout le monde
+            contributors: Contributeurs seulement
+            label: Personnes à afficher
+          people_order:
+            label: Ordre
+            name: Par nom
+            newest: Plus récents d’abord
         posts_block:
           empty: Aucune publication à afficher.
         resource_block:
@@ -1488,6 +1496,7 @@ fr:
         edit_conversation: Modifier la conversation
         leave_conversation: Quitter la conversation
         options_tooltip: Options de la conversation
+        report_participant: Signaler %{name}
       empty:
         no_messages: Aucun message pour l'instant. Pourquoi ne pas commencer la conversation
           ?
@@ -2199,6 +2208,8 @@ fr:
           heading: Section feedback
           label: Section feedback
     geography:
+      boundary_credit:
+        openstreetmap: 'Limite : OpenStreetMap'
       locatable_location:
         errors:
           no_location_source: Vous devez préciser soit un nom, soit un emplacement
@@ -2433,6 +2444,15 @@ fr:
         matches_offer: 'Correspond à l''offre :'
         matches_request: 'Correspond à la demande :'
         none: Aucune correspondance trouvée pour l'instant.
+        notification:
+          not_visible: Vous avez une correspondance, mais l’autre publication ne vous
+            est pas visible.
+          title: Nouvelle correspondance
+          your_offer_html: Votre offre %{offer} correspond à la demande %{request}.
+          your_request_html: Votre demande %{request} correspond à l’offre %{offer}.
+        privacy_hint: Une publication privée est quand même mise en correspondance.
+          Vous êtes informé des correspondances avec les publications que vous pouvez
+          ouvrir. Les personnes qui ne peuvent pas ouvrir la vôtre n’en sont pas informées.
         title: Correspondances potentielles
       nav:
         agreements: Accords

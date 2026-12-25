@@ -5,8 +5,8 @@ flowchart TD
     A[Start] --> B{Create Listing}
     B -->|Offer| O[Offer created<br>status = open]
     B -->|Request| R[Request created<br>status = open]
-    O --> M1[Matchmaker finds Request matches<br>Notify both creators]
-    R --> M2[Matchmaker finds Offer matches<br>Notify both creators]
+    O --> M1[Matchmaker finds Request matches<br>Notify creators who can open the other post]
+    R --> M2[Matchmaker finds Offer matches<br>Notify creators who can open the other post]
   end
 
   %% Direct Response Flows

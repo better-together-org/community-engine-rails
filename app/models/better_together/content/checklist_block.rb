@@ -19,7 +19,7 @@ module BetterTogether
       def checklist
         return nil if checklist_id.blank?
 
-        BetterTogether::Checklist.find_by(id: checklist_id)
+        platform_records(BetterTogether::Checklist).find_by(id: checklist_id)
       end
     end
   end

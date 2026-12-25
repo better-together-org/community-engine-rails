@@ -1349,6 +1349,14 @@ en:
           select_prompt: "— Select a navigation area —"
         people_block:
           empty: No people to display.
+          people_filter:
+            all: Everyone
+            contributors: Contributors only
+            label: People to show
+          people_order:
+            label: Order
+            name: By name
+            newest: Newest first
         posts_block:
           empty: No posts to display.
         resource_block:
@@ -1478,6 +1486,7 @@ en:
         edit_conversation: Edit Conversation
         leave_conversation: Leave Conversation
         options_tooltip: Conversation Options
+        report_participant: Report %{name}
       empty:
         no_messages: No messages yet. Why not start the conversation?
       errors:
@@ -2168,6 +2177,8 @@ en:
           heading: Section feedback
           label: Section feedback
     geography:
+      boundary_credit:
+        openstreetmap: 'Boundary: OpenStreetMap'
       locatable_location:
         errors:
           no_location_source: Must specify either a name or location
@@ -2401,6 +2412,14 @@ en:
         matches_offer: 'Matches offer:'
         matches_request: 'Matches request:'
         none: No matches found right now.
+        notification:
+          not_visible: You have a match, but the other post is not visible to you.
+          title: New match found
+          your_offer_html: Your offer %{offer} matches the request %{request}.
+          your_request_html: Your request %{request} matches the offer %{offer}.
+        privacy_hint: A private post is still matched. You are told about matches
+          with posts you can open. People who cannot open your post are not told about
+          it.
         title: Potential Matches
       nav:
         agreements: Agreements
