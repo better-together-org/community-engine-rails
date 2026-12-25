@@ -4993,10 +4993,6 @@ es:
           save: Guardar Cambios
           saved: Preferencia guardada exitosamente.
           title: Preferencias
-        privacy:
-          coming_soon: La configuración de privacidad estará disponible pronto.
-          description: Controle sus preferencias de privacidad y compartir datos.
-          title: Configuración de Privacidad
         tabs:
           account: Cuenta
           blocked_people: Personas Bloqueadas
@@ -5015,6 +5011,59 @@ es:
           description: Cuánto de su almacenamiento y otros límites de cuota está utilizando
             actualmente.
           title: Uso
+      profile_visibility:
+        agreement:
+          accept: Acepto el Acuerdo de publicación de perfil
+          read: Leer el acuerdo (se abre en una pestaña nueva)
+          summary: Abrir tu perfil muestra tu nombre, foto, descripción y la actividad
+            que figura en tu perfil a la audiencia que elijas. Puedes volver a privado
+            en cualquier momento. Las copias que otras personas ya hayan guardado
+            o compartido no se pueden recuperar.
+        change_link: Cambiar la visibilidad del perfil
+        current: 'Configuración actual: %{level}.'
+        current_badge: Actual
+        errors:
+          agreement_required: Para abrir tu perfil, acepta el Acuerdo de publicación
+            de perfil. No se ha cambiado nada.
+          invalid: No se pudo guardar tu elección. No se ha cambiado nada.
+          unknown_level: Elige una de las opciones de la lista. No se ha cambiado
+            nada.
+        legend: Quién puede ver tu perfil
+        levels:
+          community:
+            description: Los miembros de esta plataforma que hayan iniciado sesión
+              pueden abrir tu perfil y encontrarte.
+            name: Comunidad
+          private:
+            description: Solo tú puedes abrir tu perfil. Las personas a las que escribes
+              ven tu nombre y tu foto.
+            name: Privado
+          public:
+            description: Cualquier persona en la web puede abrir tu perfil.
+            name: Público
+        make_private: Hacer privado mi perfil
+        names_note: Tu nombre ya aparece ante otros miembros en lo que publicas.
+        preview:
+          audience: Quién mira
+          caption: Qué ve cada audiencia
+          conversations:
+            community: Página de perfil, nombre y foto
+            label: Personas a las que escribes
+            private: Tu nombre y tu foto
+          members:
+            community: Página de perfil, entrada en el directorio, nombre y foto
+            label: Miembros con sesión iniciada
+            private: Sin página de perfil ni entrada en el directorio
+          signed_out:
+            community: Sin página de perfil
+            label: Visitantes sin sesión
+            private: Sin página de perfil
+        save: Guardar visibilidad
+        saved:
+          community: Los miembros de esta plataforma ya pueden abrir tu perfil.
+          private: Tu perfil ahora es privado.
+          public: Tu perfil ahora es público.
+        title: Visibilidad del perfil
       usage:
         none: Todavía no tiene uso registrado.
     setup_wizard_steps:

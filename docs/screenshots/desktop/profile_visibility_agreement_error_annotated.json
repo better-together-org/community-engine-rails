@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_agreement_error_annotated",
+  "device": "desktop",
+  "url": "/en/settings/profile_visibility",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_settings_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-visibility-agreement",
+      "title": "Agreement needed",
+      "bullets": [
+        "Saving without agreeing keeps your choice on screen and changes nothing."
+      ],
+      "target": {
+        "x": 388.0,
+        "y": 738.578125,
+        "width": 1024.0,
+        "height": 140.0,
+        "right": 1412.0,
+        "bottom": 878.578125,
+        "center_x": 900.0,
+        "center_y": 808.578125
+      },
+      "avoid": {
+        "x": 388.0,
+        "y": 738.578125,
+        "width": 1024.0,
+        "height": 140.0,
+        "right": 1412.0,
+        "bottom": 878.578125,
+        "center_x": 900.0,
+        "center_y": 808.578125
+      },
+      "placement": {
+        "side": "above",
+        "x": 710.0,
+        "y": 560.58,
+        "width": 380,
+        "height": 158,
+        "score": 738.578125
+      }
+    }
+  ]
+}

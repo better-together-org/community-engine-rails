@@ -1,0 +1,95 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe 'Profile visibility settings', :no_auth do
+  let(:locale) { I18n.default_locale }
+  let(:password) { 'SecureTest123!@#' }
+  let!(:platform) { configure_host_platform }
+  let(:user) { create(:better_together_user, :confirmed, password:) }
+  let(:person) { user.person }
+  let(:path) { better_together.settings_profile_visibility_path(locale:) }
+
+  def rollout(value)
+    platform.update!(feature_gate_rollouts: value ? { 'profile_visibility' => value } : {})
+  end
+
+  before do
+    person.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
+    login(user.email, password)
+  end
+
+  context 'with the gate on' do
+    before { rollout('stable') }
+
+    it 'offers both levels and shows the current one (AC-V1)' do
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('profile-visibility-choice-private', 'profile-visibility-choice-community',
+                                       'data-visibility="private"')
+    end
+
+    it 'keeps the choice and changes nothing without the agreement (AC-V3, AC-V5)' do
+      patch path, params: { privacy: 'community' }
+
+      expect([response.status, person.reload.privacy]).to eq([422, 'private'])
+      page = Nokogiri::HTML(response.body)
+      expect(page.at_css('#profile-visibility-error')).to be_present
+      expect(page.at_css('#profile-visibility-choice-community')['checked']).to be_present
+    end
+
+    it 'saves with the agreement and returns to private without it (AC-V3, AC-V4)' do
+      patch path, params: { privacy: 'community', accept_agreement: '1' }
+      opened = person.reload.privacy
+      patch path, params: { privacy: 'private' }
+
+      expect([opened, person.reload.privacy]).to eq(%w[community private])
+      expect(response).to redirect_to(better_together.settings_path(locale:, anchor: 'privacy'))
+    end
+
+    it 'refuses a level it does not offer (AC-V5)' do
+      patch path, params: { privacy: 'public', accept_agreement: '1' }
+
+      expect([response.status, person.reload.privacy]).to eq([422, 'private'])
+    end
+
+    it 'ignores any attempt to name another person (AC-V7)' do
+      other = create(:better_together_user, :confirmed).person
+      other.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
+
+      patch path, params: { privacy: 'community', accept_agreement: '1', id: other.id, person_id: other.id }
+
+      expect(other.reload.privacy).to eq('private')
+    end
+  end
+
+  context 'with the gate off (AC-V8)' do
+    before { rollout(nil) }
+
+    it 'shows no control on settings or the profile form' do
+      get better_together.settings_path(locale:)
+      settings = response.body
+      get better_together.edit_person_path(person, locale:)
+
+      expect(settings).not_to include('privacy-tab')
+      expect(response.body).not_to include('profile-form-visibility')
+    end
+
+    it 'refuses a crafted request' do
+      patch path, params: { privacy: 'community', accept_agreement: '1' }
+
+      expect([response.status, person.reload.privacy]).to eq([403, 'private'])
+    end
+
+    it 'still offers the way back to private to someone who opened their profile' do
+      rollout('stable')
+      patch path, params: { privacy: 'community', accept_agreement: '1' }
+      rollout(nil)
+
+      get better_together.settings_path(locale:)
+
+      expect(response.body).to include('profile-visibility-make-private')
+      expect(response.body).not_to include('profile-visibility-form')
+    end
+  end
+end

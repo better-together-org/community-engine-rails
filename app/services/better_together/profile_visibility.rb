@@ -24,6 +24,13 @@ module BetterTogether
       end
     end
 
+    # What the settings screen offers: the choices, only the way back to private, or nothing.
+    def self.panel_for(person)
+      return :choose if BetterTogether::FeatureGate.enabled?(FEATURE_KEY, actor: person)
+
+      :revert_only if person.privacy != 'private' && agreement_accepted?(person)
+    end
+
     def self.agreement_accepted?(person)
       BetterTogether::ChecksRequiredAgreements.accepted_agreement?(person, identifier: AGREEMENT_IDENTIFIER)
     end

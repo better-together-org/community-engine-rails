@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_profile_form_annotated",
+  "device": "mobile",
+  "url": "/en/p/visibility-member/edit",
+  "title": "Test User | People | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_settings_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-form-visibility",
+      "title": "Current visibility",
+      "bullets": [
+        "The profile form shows your current level and links to the settings."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 395.390625,
+        "width": 461.0,
+        "height": 233.1875,
+        "right": 473.0,
+        "bottom": 628.578125,
+        "center_x": 242.5,
+        "center_y": 511.984375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 395.390625,
+        "width": 461.0,
+        "height": 233.1875,
+        "right": 473.0,
+        "bottom": 628.578125,
+        "center_x": 242.5,
+        "center_y": 511.984375
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 648.58,
+        "width": 270.0,
+        "height": 184,
+        "score": 628.421875
+      }
+    }
+  ]
+}

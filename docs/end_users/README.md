@@ -25,3 +25,5 @@ Welcome! This guide helps community members use Better Together platform feature
 
 ## Need Help?
 Contact your community organizers or platform support staff for assistance with any platform features.
+
+- [Who can see your profile](profile_visibility.md)

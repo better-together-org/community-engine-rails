@@ -1,5 +1,7 @@
 <!-- filepath: /home/rob/projects/better-together/community-engine-rails/app/views/better_together/settings/index.html.erb -->
 <% content_for :page_title, t('.title') %>
+<% visibility_panel = BetterTogether::ProfileVisibility.panel_for(@person) %>
+<% privacy_active = @profile_visibility_error.present? %>
 
 <div class="container-fluid mt-4" data-controller="better_together--tabs better_together--integration-notifications">
   <div class="row">
@@ -25,7 +27,7 @@
           <i class="fa-solid fa-user me-2" aria-hidden="true"></i>
           <%= t('.tabs.personal') %>
         </button> -->
-        <button class="nav-link text-start active" id="account-tab" data-bs-toggle="pill" data-bs-target="#account" type="button" role="tab" aria-controls="account" aria-selected="false" data-better_together--tabs-target="tab">
+        <button class="nav-link text-start<%= ' active' unless privacy_active %>" id="account-tab" data-bs-toggle="pill" data-bs-target="#account" type="button" role="tab" aria-controls="account" aria-selected="false" data-better_together--tabs-target="tab">
           <i class="fa-solid fa-key me-2" aria-hidden="true"></i>
           <%= t('.tabs.account') %>
         </button>
@@ -65,10 +67,12 @@
           <i class="fa-solid fa-gauge-high me-2" aria-hidden="true"></i>
           <%= t('.tabs.usage') %>
         </button>
-        <!-- <button class="nav-link" id="privacy-tab" data-bs-toggle="pill" data-bs-target="#privacy" type="button" role="tab" aria-controls="privacy" aria-selected="false" data-better_together--tabs-target="tab">
-          <i class="fa-solid fa-shield-alt me-2" aria-hidden="true"></i>
-          <%= t('.tabs.privacy') %>
-        </button> -->
+        <% if visibility_panel %>
+          <button class="nav-link text-start<%= ' active' if privacy_active %>" id="privacy-tab" data-bs-toggle="pill" data-bs-target="#privacy" type="button" role="tab" aria-controls="privacy" aria-selected="<%= privacy_active %>" data-better_together--tabs-target="tab">
+            <i class="fa-solid fa-shield-alt me-2" aria-hidden="true"></i>
+            <%= t('.tabs.privacy') %>
+          </button>
+        <% end %>
       </div>
     </div>
 
@@ -113,7 +117,7 @@
       </div>
 
       <!-- Account Tab -->
-      <div class="nav-tab-pane tab-pane fade show active" id="account" role="tabpanel" aria-labelledby="account-tab">
+      <div class="nav-tab-pane tab-pane fade<%= ' show active' unless privacy_active %>" id="account" role="tabpanel" aria-labelledby="account-tab">
         <div class="card border-0 shadow-sm">
           <div class="card-body">
             <h3 class="card-title h5">
@@ -291,23 +295,11 @@
       </div>
 
       <!-- Privacy Tab -->
-      <div class="nav-tab-pane tab-pane fade" id="privacy" role="tabpanel" aria-labelledby="privacy-tab">
-        <div class="card border-0 shadow-sm">
-          <div class="card-body">
-            <h3 class="card-title h5">
-              <i class="fa-solid fa-shield-alt me-2" aria-hidden="true"></i>
-              <%= t('.privacy.title') %>
-            </h3>
-            <p class="text-muted mb-4"><%= t('.privacy.description') %></p>
-
-            <!-- Privacy settings content will go here -->
-            <div class="alert alert-info" role="status">
-              <i class="fa-solid fa-info-circle me-2" aria-hidden="true"></i>
-              <%= t('.privacy.coming_soon') %>
-            </div>
-          </div>
+      <% if visibility_panel %>
+        <div class="nav-tab-pane tab-pane fade<%= ' show active' if privacy_active %>" id="privacy" role="tabpanel" aria-labelledby="privacy-tab">
+          <%= render 'better_together/settings/profile_visibility', person: @person, panel: visibility_panel %>
         </div>
-      </div>
+      <% end %>
 
       <!-- Developer Tab -->
       <% if @show_developer_settings %>
