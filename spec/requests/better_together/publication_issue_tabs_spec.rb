@@ -70,6 +70,28 @@ RSpec.describe 'Publication issue tabs' do
     expect(page_html.css('img.publication-page-thumb')).to be_empty
   end
 
+  it 'leaves a restricted file\'s pages out of lists and exports' do
+    scope = -> { BetterTogether::PublicationIssuePagePolicy::Scope.new(nil, BetterTogether::PublicationIssuePage.all).resolve }
+    expect(scope.call.map(&:number)).to eq([3])
+
+    BetterTogether::Upload.where(id: issue.upload_id).update_all(privacy: 'private')
+    expect(scope.call).to be_empty
+  end
+
+  it 'lists an article credit under its own pages' do
+    BetterTogether::Authorship.create!(authorable: records[:article], author: writer, role: 'photographer',
+                                       details: { 'pages' => '8' })
+
+    expect(group_texts.map { |text| text.split.first(2).join(' ') }).to include('Page 8')
+  end
+
+  it 'opens on contributors when an issue has credits and no contents' do
+    records[:article].destroy!
+
+    expect(page_html.css('#publication-overview-tab')).to be_empty
+    expect(page_html.css('#publication-contributors.active')).to be_one
+  end
+
   describe 'sending page pictures with the issue form' do
     let(:manager) { create(:better_together_user, :confirmed) }
 
@@ -91,6 +113,13 @@ RSpec.describe 'Publication issue tabs' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('cover.png')
       expect(issue.reload.title).to eq('Autumn issue')
+    end
+
+    it 'refuses two files for one page' do
+      send_pictures.call(picture('page-3.png'), picture('ad-3.png'))
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include('ad-3.png')
     end
 
     it 'removes the pictures on request' do

@@ -8,6 +8,9 @@ module BetterTogether
     belongs_to :issue, class_name: 'BetterTogether::PublicationIssue', foreign_key: :publication_issue_id,
                        inverse_of: :pages
 
+    # Raster only: every picture is shown as a resized copy.
+    IMAGE_TYPES = %w[image/jpeg image/png image/webp image/gif].freeze
+
     has_one_attached :image do |attachable|
       attachable.variant :thumbnail, resize_to_limit: [240, 320], preprocessed: true
     end
@@ -20,7 +23,7 @@ module BetterTogether
                        numericality: { only_integer: true, greater_than: 0 },
                        uniqueness: { scope: :publication_issue_id }
     validates :image, attached: true,
-                      content_type: BetterTogether::Attachments::Images::VALID_IMAGE_CONTENT_TYPES,
+                      content_type: IMAGE_TYPES,
                       size: { less_than: 10.megabytes }
 
     def to_s = "#{issue} (#{number})"

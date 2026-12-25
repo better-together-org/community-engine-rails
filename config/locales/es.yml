@@ -4373,6 +4373,8 @@ es:
         page_count: Cantidad de páginas
         page_image_name: 'Estos nombres de archivo no terminan en un número de página:
           %{name}'
+        page_image_repeated: 'Dos de estos archivos tienen el mismo número de página:
+          %{name}'
         page_images: Imágenes de páginas
         page_images_count:
           one: 1 imagen de página ahora.

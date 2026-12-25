@@ -283,6 +283,8 @@ resources:
     policy: BetterTogether::PublicationIssuePagePolicy
     classification: platform_shared
     title: Publication page picture
+    # A picture shows the file's content: a restricted file hides it from everyone who may not download
+    # that file, content managers included.
     states: [public, community, private, draft]
     permissions: [manage_community_content, manage_platform_settings, manage_platform]
     controllers: []

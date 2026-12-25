@@ -38,7 +38,10 @@ module BetterTogether
 
     def add_article_credits(collected)
       @articles.each do |article|
-        credits(article).each { |credit| add(collected, article.start_page || :unknown, credit, article) }
+        credits(article).each do |credit|
+          pages = pages_in(credit.details.to_h['pages']).presence || [article.start_page || :unknown]
+          pages.each { |page| add(collected, page, credit, article) }
+        end
       end
     end
 

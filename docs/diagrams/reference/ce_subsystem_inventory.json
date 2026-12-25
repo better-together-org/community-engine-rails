@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:37:46Z",
+  "generated_at": "2026-12-24T23:01:21Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -34472,7 +34472,7 @@
             "NumericalityValidator: number (only_integer=true, greater_than=0)",
             "UniquenessValidator: number (scope=:publication_issue_id)",
             "AttachedValidator: image",
-            "ContentTypeValidator: image (in=[\"image/jpeg\", \"image/png\", \"image/gif\", \"image/webp\", \"image/svg+xml\"])",
+            "ContentTypeValidator: image (in=[\"image/jpeg\", \"image/png\", \"image/webp\", \"image/gif\"])",
             "SizeValidator: image (less_than=10485760)"
           ],
           "belongs_to": [

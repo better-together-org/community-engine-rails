@@ -47,7 +47,7 @@
       <%= t('better_together.publications.form.page_images_count', count: issue.pages.size) %>
     </p>
     <%= file_field_tag 'publication_issue[page_images][]', id: 'publication_issue_page_images', multiple: true,
-                                                          accept: 'image/*', class: 'form-control',
+                                                          accept: BetterTogether::PublicationIssuePage::IMAGE_TYPES.join(','), class: 'form-control',
                                                           aria: { label: t('better_together.publications.form.page_images'),
                                                                   describedby: 'publication-page-images-help' } %>
     <% if issue.persisted? && issue.pages.any? %>

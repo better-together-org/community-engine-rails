@@ -9,7 +9,18 @@ module BetterTogether
     class Scope < PlatformRecordPolicy::Scope
       def resolve
         issues = PublicationIssuePolicy::Scope.new(robot || user, BetterTogether::PublicationIssue.all).resolve
-        platform_scoped.where(publication_issue_id: issues.select(:id))
+        platform_scoped.where(publication_issue_id: with_readable_file(issues).select(:id))
+      end
+
+      private
+
+      # The same file rule as show?, so lists and exports never carry a restricted file's pages.
+      def with_readable_file(issues)
+        uploads = BetterTogether::Upload.arel_table
+        allowed = uploads[:privacy].eq('public')
+        allowed = allowed.or(uploads[:creator_id].eq(agent.id)) if agent
+        issues = issues.reorder(nil)
+        issues.where(upload_id: nil).or(issues.where(upload_id: BetterTogether::Upload.where(allowed).select(:id)))
       end
     end
 

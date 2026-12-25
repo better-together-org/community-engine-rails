@@ -4410,6 +4410,7 @@ fr:
         page_count: Nombre de pages
         page_image_name: 'Ces noms de fichier ne se terminent pas par un numéro de
           page : %{name}'
+        page_image_repeated: 'Deux de ces fichiers ont le même numéro de page : %{name}'
         page_images: Images des pages
         page_images_count:
           one: 1 image de page actuellement.

@@ -46,18 +46,21 @@
   <% end %>
 
   <% groups = @contributors.groups %>
+  <% first_tab = @articles.any? ? :overview : :contributors %>
   <% if @articles.any? || groups.any? %>
     <ul class="nav nav-tabs mb-3 publication-issue-tabs" role="tablist">
-      <li class="nav-item" role="presentation">
-        <button type="button" class="nav-link active" id="publication-overview-tab" data-bs-toggle="tab"
-                data-bs-target="#publication-overview" role="tab" aria-controls="publication-overview"
-                aria-selected="true"><%= t('better_together.publications.overview_tab') %></button>
-      </li>
+      <% if first_tab == :overview %>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link active" id="publication-overview-tab" data-bs-toggle="tab"
+                  data-bs-target="#publication-overview" role="tab" aria-controls="publication-overview"
+                  aria-selected="true"><%= t('better_together.publications.overview_tab') %></button>
+        </li>
+      <% end %>
       <% if groups.any? %>
         <li class="nav-item" role="presentation">
-          <button type="button" class="nav-link" id="publication-contributors-tab" data-bs-toggle="tab"
+          <button type="button" class="nav-link<%= ' active' if first_tab == :contributors %>" id="publication-contributors-tab" data-bs-toggle="tab"
                   data-bs-target="#publication-contributors" role="tab" aria-controls="publication-contributors"
-                  aria-selected="false">
+                  aria-selected="<%= first_tab == :contributors %>">
             <%= t('better_together.publications.contributors_tab') %>
             <span class="badge text-bg-secondary publication-contributor-count"><%= @contributors.people_count %></span>
           </button>
@@ -65,14 +68,16 @@
       <% end %>
     </ul>
     <div class="tab-content mb-4">
-      <div class="tab-pane active show" id="publication-overview" role="tabpanel"
-           aria-labelledby="publication-overview-tab" tabindex="0">
-        <h2 class="visually-hidden"><%= t('better_together.publications.contents') %></h2>
-        <%= render 'better_together/publication_issues/overview',
-                   issue: @issue, articles: @articles, upload:, readable: %>
-      </div>
+      <% if first_tab == :overview %>
+        <div class="tab-pane active show" id="publication-overview" role="tabpanel"
+             aria-labelledby="publication-overview-tab" tabindex="0">
+          <h2 class="visually-hidden"><%= t('better_together.publications.contents') %></h2>
+          <%= render 'better_together/publication_issues/overview',
+                     issue: @issue, articles: @articles, upload:, readable: %>
+        </div>
+      <% end %>
       <% if groups.any? %>
-        <div class="tab-pane" id="publication-contributors" role="tabpanel"
+        <div class="tab-pane<%= ' active show' if first_tab == :contributors %>" id="publication-contributors" role="tabpanel"
              aria-labelledby="publication-contributors-tab" tabindex="0">
           <h2 class="visually-hidden"><%= t('better_together.publications.contributors_tab') %></h2>
           <%= render 'better_together/publication_issues/contributors',

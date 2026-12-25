@@ -4297,6 +4297,7 @@ en:
         order: Order
         page_count: Number of pages
         page_image_name: 'These file names do not end with a page number: %{name}'
+        page_image_repeated: 'Two of these files have the same page number: %{name}'
         page_images: Page pictures
         page_images_count:
           one: 1 page picture now.

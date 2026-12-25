@@ -4371,6 +4371,7 @@ uk:
         order: Порядок
         page_count: Кількість сторінок
         page_image_name: 'Ці назви файлів не закінчуються номером сторінки: %{name}'
+        page_image_repeated: 'Два з цих файлів мають однаковий номер сторінки: %{name}'
         page_images: Зображення сторінок
         page_images_count:
           few: 'Зараз зображень сторінок: %{count}.'
