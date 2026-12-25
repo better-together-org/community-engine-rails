@@ -8,12 +8,17 @@
     <% if provider && !provider.self_hosted? %>
       <% if BetterTogether::ContentMonitoring::Consent.given?(current_user.person.id, platform, provider.name) %>
         <p class="fw-semibold" id="content-checks-state"><%= t('better_together.content_checks.state_on', name: provider.label) %></p>
-        <%= button_to t('better_together.content_checks.withdraw'), scanning_consent_path(locale: I18n.locale),
-                      method: :delete, class: 'btn btn-outline-secondary', form: { id: 'withdraw-scanning-consent' } %>
+        <%= button_to scanning_consent_path(locale: I18n.locale), method: :delete, class: 'btn btn-outline-secondary text-wrap',
+                                                                  form: { id: 'withdraw-scanning-consent' } do %>
+          <%= t('better_together.content_checks.withdraw') %>
+        <% end %>
       <% else %>
         <p class="fw-semibold" id="content-checks-state"><%= t('better_together.content_checks.state_off', name: provider.label) %></p>
-        <%= button_to t('better_together.content_checks.agree', name: provider.label), scanning_consent_path(locale: I18n.locale),
-                      params: { provider: provider.name }, class: 'btn btn-primary', form: { id: 'give-scanning-consent' } %>
+        <%= button_to scanning_consent_path(locale: I18n.locale), params: { provider: provider.name },
+                                                                  class: 'btn btn-primary text-wrap',
+                                                                  form: { id: 'give-scanning-consent' } do %>
+          <%= t('better_together.content_checks.agree', name: provider.label) %>
+        <% end %>
       <% end %>
     <% end %>
   </div>
