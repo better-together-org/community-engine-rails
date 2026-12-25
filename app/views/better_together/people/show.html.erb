@@ -20,7 +20,7 @@
   <div class="profile-info-container container">
     <div class="row align-items-end">
       <div class="col">
-        <h1 class="profile-name mt-3"><%= @person.name %></h1>
+        <h1 id="profile-name" class="profile-name mt-3"><%= @person.name %></h1>
         <!-- Display the slug prefixed with @ -->
         <p class="profile-username">@<%= @person.slug %></p>
         <%= privacy_badge(@person) %>

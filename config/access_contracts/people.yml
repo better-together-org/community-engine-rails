@@ -56,7 +56,7 @@ resources:
       - {id: block, question: "Has the person blocked the actor (or the actor the person)?", on_yes: deny}
       - {id: privacy_gate, question: "Is the profile effectively public?", on_yes: allow}
       - {id: unclaimed_editor, question: "Is the person unclaimed (no confirmed linked user) and the actor a platform manager or steward, or a community organizer holding manage_unclaimed_profiles?", on_yes: allow}
-      - {id: platform_member, question: "Is the profile community-level (or public on a non-public platform) and is the actor an active member of this platform?", on_yes: allow}
+      - {id: platform_member, question: "Is the profile community-level (or public on a non-public platform) and is the actor an active member of this platform? A join request awaiting approval does not count.", on_yes: allow}
       - {id: conversation_identity, question: "Does the actor share a conversation with the person? (name and picture only, never the page or a listing)", on_yes: allow, unprobed: "Needs a conversation fixture; covered by spec/policies/better_together/person_identity_policy_spec.rb."}
       - {id: directory_permission, question: "Does a custom role grant read_person or list_person?", on_yes: allow, unprobed: "No persona holds a custom role; opt-in permission."}
       - {id: member_status, question: "Is the actor a platform manager operating the member's status (not the profile)?", on_yes: allow}

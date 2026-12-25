@@ -20,6 +20,11 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
     host.person_platform_memberships.where(member: viewer.person).find_each { |m| m.update!(status:) }
   end
 
+  def join_community(status)
+    create(:better_together_person_community_membership, member: viewer.person.reload, status:,
+                                                         joinable: BetterTogether::Platform.find_by(host: true).community)
+  end
+
   def converse(*people)
     create(:better_together_conversation, creator: people.first, participants: people)
   end
@@ -70,6 +75,7 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
 
   describe 'community profiles belong to platform members (AC-V9)' do
     let!(:person) { create(:better_together_person, privacy: 'community') }
+    let(:host) { BetterTogether::Platform.find_by(host: true) }
 
     it 'opens and lists them for an active member who shares no community' do
       join_platform('active')
@@ -82,6 +88,26 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
 
       expect([described_class.new(viewer, person).show?, listed?(viewer, person), listed?(nil, person)])
         .to eq([false, false, false])
+    end
+
+    it 'treats a join request awaiting approval as signed out, although the platform row is active' do
+      join_platform('active')
+      join_community('pending')
+
+      expect([described_class.new(viewer, person).show?, listed?(viewer, person)]).to eq([false, false])
+    end
+
+    it 'counts a member whose join flow created only the community membership' do
+      join_community('active')
+
+      expect(described_class.new(viewer, person).show?).to be(true)
+    end
+
+    it 'gives nothing to a suspended platform member' do
+      join_platform('suspended')
+      join_community('active')
+
+      expect(described_class.new(viewer, person).show?).to be(false)
     end
   end
 end

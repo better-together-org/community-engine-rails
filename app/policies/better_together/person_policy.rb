@@ -123,8 +123,29 @@ module BetterTogether
         blocked_ids + blocker_ids
       end
 
+      # A join request awaiting approval counts as signed out, although confirming an email already
+      # activates the baseline platform row. Some join flows create only a community membership.
       def platform_member?
-        current_platform.person_platform_memberships.active.exists?(member_id: agent.id)
+        return false if platform_memberships.where(status: 'suspended').exists?
+
+        own = community_memberships.where(joinable_id: current_platform.community_id)
+        return own.current.exists? if own.where.not(status: 'ended').exists?
+
+        platform_memberships.current.exists? || member_of_a_platform_community?
+      end
+
+      def member_of_a_platform_community?
+        communities = BetterTogether::Community.where(platform_id: current_platform.id)
+
+        community_memberships.current.where(joinable_id: communities.select(:id)).exists?
+      end
+
+      def platform_memberships
+        current_platform.person_platform_memberships.where(member_id: agent.id)
+      end
+
+      def community_memberships
+        BetterTogether::PersonCommunityMembership.where(member_id: agent.id)
       end
     end
 

@@ -33,7 +33,7 @@ RSpec.describe 'Documentation screenshots for community profile visibility', # r
 
   { 'annotated' => true, 'plain' => false }.each do |variant, annotated|
     it "captures a community profile as a platform member, #{variant}" do
-      callout = { id: 'name', selector: 'h1', title: 'Community profile',
+      callout = { id: 'name', selector: '#profile-name', title: 'Community profile',
                   bullets: ['What a platform member sees when they share no community with the person.'] }
       callouts = annotated ? [callout] : []
       BetterTogether::CapybaraScreenshotEngine.capture(

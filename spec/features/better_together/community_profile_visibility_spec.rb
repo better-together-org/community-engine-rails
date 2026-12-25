@@ -24,5 +24,6 @@ RSpec.describe 'Community profile visibility', :accessibility, :js, :no_auth do
     capybara_sign_in_user('community-viewer@example.test', 'SecureTest123!@#')
     visit better_together.person_path(person, locale:)
     expect(page).to have_css('h1', text: 'Neighbourly Member', wait: 15)
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
   end
 end

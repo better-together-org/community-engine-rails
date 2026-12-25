@@ -20,7 +20,7 @@ flowchart TD
   r3 -- yes --> r3o(["allow"])
   class r3o out_allow
   r3 -- no --> r4
-  r4{"platform_member: Is the profile community-level or public on a non-public platform and is the actor an active member of this platform?"}
+  r4{"platform_member: Is the profile community-level or public on a non-public platform and is the actor an active member of this platform? A join request awaiting approval does not count."}
   r4 -- yes --> r4o(["allow"])
   class r4o out_allow
   r4 -- no --> r5

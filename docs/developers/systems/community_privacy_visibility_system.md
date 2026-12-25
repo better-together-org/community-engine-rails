@@ -24,6 +24,10 @@ This PR completes the minimum coherent rollout for that contract across the shar
 | Platform / community manager | Yes | Yes | Yes |
 | Invite / host / other special cases | Existing policy-specific rules still apply | Existing policy-specific rules still apply | Existing policy-specific rules still apply |
 
+### People are the exception
+
+A `community` **profile** is visible to every member of the platform, not only to members of a shared community (`PersonPolicy`). A member has a current platform membership or a current membership in one of the platform's communities. These count as signed out: a join request awaiting approval (even when the baseline platform membership is already active) and a suspended platform membership. Blocks and the platform privacy ceiling still apply.
+
 ## Core Implementation
 
 ### Shared concern
