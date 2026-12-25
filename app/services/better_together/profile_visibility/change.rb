@@ -1,0 +1,78 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  module ProfileVisibility
+    # A person changing their own profile visibility. Staff lower visibility through the ordinary
+    # update path; Person itself refuses anyone else opening a claimed profile.
+    class Change
+      # Levels a member may choose. `public` arrives with its own gate.
+      CHOICES = %w[private community].freeze
+
+      Result = Struct.new(:error) do
+        def success?
+          error.nil?
+        end
+      end
+
+      def self.call(...)
+        new(...).call
+      end
+
+      def initialize(person:, privacy:, actor:, accept_agreement: false, context: {})
+        @person = person
+        @privacy = privacy.to_s
+        @actor = actor
+        @accept_agreement = ActiveModel::Type::Boolean.new.cast(accept_agreement)
+        @context = context
+      end
+
+      def call
+        refusal = refusal_reason
+        return Result.new(refusal) if refusal
+
+        previous = person.privacy
+        return Result.new(:invalid) unless save
+
+        record_change(previous)
+        Result.new
+      end
+
+      private
+
+      attr_reader :person, :privacy, :actor, :accept_agreement, :context
+
+      def refusal_reason
+        return :not_allowed unless actor.present? && actor == person
+        return :unavailable unless BetterTogether::FeatureGate.enabled?(FEATURE_KEY, actor:)
+        return :unknown_level unless CHOICES.include?(privacy)
+
+        :agreement_required if consent_missing?
+      end
+
+      def consent_missing?
+        ProfileVisibility.opening?(person.privacy, privacy) && !accept_agreement &&
+          !ProfileVisibility.agreement_accepted?(person)
+      end
+
+      # The acceptance and the change stand or fall together.
+      def save
+        person.transaction do
+          record_acceptance if accept_agreement && ProfileVisibility.opening?(person.privacy, privacy)
+
+          ::Current.set(agent: actor) { person.update(privacy:) } || raise(ActiveRecord::Rollback)
+        end || false
+      end
+
+      def record_acceptance
+        BetterTogether::AgreementAcceptanceRecorder.record!(
+          agreement: ProfileVisibility.agreement, participant: person,
+          acceptance_method: 'agreement_review', context:
+        )
+      end
+
+      def record_change(previous)
+        Rails.logger.info("[profile_visibility] person=#{person.id} actor=#{actor.id} from=#{previous} to=#{person.privacy}")
+      end
+    end
+  end
+end

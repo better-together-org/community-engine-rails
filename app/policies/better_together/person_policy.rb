@@ -24,6 +24,12 @@ module BetterTogether
       show? || conversation_partner?
     end
 
+    # Only the person chooses how open their profile is. The rollout gate is checked by
+    # ProfileVisibility::Change; Person refuses anyone else opening a claimed profile.
+    def change_visibility?
+      me?
+    end
+
     def download_attachment?(name)
       name.to_s == 'profile_image' ? show_identity? : download?
     end

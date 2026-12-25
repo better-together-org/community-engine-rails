@@ -252,6 +252,30 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 </details>
 
+### change_visibility
+
+| Persona | community | private | unclaimed |
+| --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>self</sub> | allow <sub>self</sub> | n/a |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+
+<details><summary>Reasons</summary>
+
+- allow via `self`: Only the person chooses how open their profile is, after accepting the profile agreement. (record_owner)
+- deny via `default_deny`: Nobody else may choose for a person; staff can only lower visibility through ordinary edits. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
+
+</details>
+
 ### suspend
 
 | Persona | claimed | unclaimed |

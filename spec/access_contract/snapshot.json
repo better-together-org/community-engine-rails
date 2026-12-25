@@ -2057,6 +2057,53 @@
       }
     },
     "person": {
+      "change_visibility": {
+        "anonymous": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        },
+        "blocked_user": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        },
+        "community_contributor": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        },
+        "community_member": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        },
+        "community_organizer": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        },
+        "platform_manager": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        },
+        "platform_steward": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        },
+        "record_owner": {
+          "community": "allow",
+          "private": "allow",
+          "unclaimed": "na"
+        },
+        "signed_in_non_member": {
+          "community": "deny",
+          "private": "deny",
+          "unclaimed": "deny"
+        }
+      },
       "create": {
         "anonymous": {
           "new": "deny"

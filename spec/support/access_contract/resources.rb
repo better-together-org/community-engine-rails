@@ -185,7 +185,7 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'download' => %i[download? subject],
-        'show_identity' => %i[show_identity? subject],
+        'show_identity' => %i[show_identity? subject], 'change_visibility' => %i[change_visibility? subject],
         'suspend' => %i[suspend? subject], 'restore' => %i[restore? subject], 'scope' => :scope
       }.freeze
 

@@ -28,6 +28,12 @@ This PR completes the minimum coherent rollout for that contract across the shar
 
 A `community` **profile** is visible to every member of the platform, not only to members of a shared community (`PersonPolicy` with `PlatformMembers`). A member has an extra platform role, or a current membership in one of the platform's communities or the baseline platform membership. Where joining needs approval, only the primary community (or a granted role) admits. A suspended, removed or unconfirmed person, and on an approval-gated platform a person whose join request is still waiting, is not a member: they see no community profiles and theirs is listed to no one. Co-members of a shared community stay visible to members, which keeps unclaimed profiles as they were. Blocks and the platform privacy ceiling still apply.
 
+### Opening a profile
+
+Only the person may make their claimed profile more open, and only after accepting the Profile Publishing Agreement. `Person` enforces this for every write path; `ProfileVisibility::Change` is the member-facing service and also checks the `profile_visibility` gate (off by default). Staff can lower visibility. The personal community is lowered with the profile and never raised, because raising it would list it in the communities directory. Unclaimed profiles keep the content publishing agreement rule.
+
+![Profile visibility change flow](../../diagrams/exports/png/profile_visibility_change_flow.png)
+
 ## Core Implementation
 
 ### Shared concern

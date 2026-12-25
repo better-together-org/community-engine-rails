@@ -592,6 +592,12 @@ fr:
                 confidentialité publique
             visibility_strategy:
               inclusion: doit être authentifié ou permission
+        better_together/person:
+          attributes:
+            privacy:
+              agreement_required: nécessite votre acceptation de l'accord de publication
+                du profil
+              only_self: ne peut être ouvert que par la personne concernée
         better_together/person_deletion_request:
           attributes:
             base:
