@@ -66,6 +66,28 @@ RSpec.describe 'Monitoring rules', :accessibility, :js, :no_auth, retry: 0 do
     expect(page).to have_css('#monitoring-rules-empty')
   end
 
+  it 'AC-S7 lets a reviewer choose a provider the operator defined, and no third party', :aggregate_failures do
+    { 'ours' => :self_hosted, 'theirs' => :third_party }.each do |name, hosting|
+      BetterTogether::ContentMonitoring.register_provider(
+        BetterTogether::ContentMonitoring::WebhookProvider.new(name:, endpoint: "https://#{name}.example.test",
+                                                               secret: 's' * 32, hosting:)
+      )
+    end
+    capybara_sign_in_user(manager.email, password)
+    visit better_together.safety_monitoring_rules_path(locale:)
+    expect(page).to have_no_css('#monitoring-provider-select option', text: 'theirs')
+    expect_no_axe_violations
+
+    select 'ours', from: I18n.t('better_together.monitoring_rules.provider.label')
+    find_by_id('save-monitoring-provider').click
+
+    expect(page).to have_text(I18n.t('better_together.monitoring_rules.provider.saved'))
+    expect(platform.reload.content_monitoring_provider).to eq('ours')
+    expect_no_axe_violations
+  ensure
+    BetterTogether.clear_adapters!(:content_monitoring)
+  end
+
   it 'AC-X2 keeps the list from members' do
     create(:better_together_monitoring_rule, platform:, value: 'lottery')
     member = create(:better_together_user, :confirmed, password:)

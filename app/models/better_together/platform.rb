@@ -295,6 +295,15 @@ module BetterTogether
       self.settings = settings.merge('quota_default_limits' => BetterTogether::Quotas::Defaults.sanitize_overrides(normalized))
     end
 
+    # The scanning provider a safety reviewer chose, by the operator's name for it.
+    def content_monitoring_provider
+      settings&.fetch('content_monitoring_provider', nil)
+    end
+
+    def content_monitoring_provider=(value)
+      self.settings = (settings || {}).merge('content_monitoring_provider' => value.presence)
+    end
+
     # Values for settings declared through BetterTogether.register_platform_setting, as
     # { 'group' => { 'field' => value } }. Unregistered keys are never stored.
     def integration_settings

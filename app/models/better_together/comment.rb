@@ -45,6 +45,11 @@ module BetterTogether
       reply_to ? ActionView::RecordIdentifier.dom_id(reply_to, :replies) : comments_stream_target
     end
 
+    # For a hold decided after the reply was shown: open threads swap its words for the placeholder.
+    def withdraw_from_open_pages
+      broadcast_replacement
+    end
+
     def hidden?
       hidden_at.present?
     end

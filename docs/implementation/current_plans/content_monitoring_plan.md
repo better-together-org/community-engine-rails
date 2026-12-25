@@ -93,6 +93,13 @@ and `uk`. Every new record is platform scoped, with two-platform specs.
 - The writer is told in the application, not by email.
 - Files and images are still reachable by their own address while the record is held, unless a scan holds them.
 
+## Built in S3
+
+- [Provider contract](../../developers/systems/content_monitoring_providers.md).
+- Only self-hosted providers receive anything until members can consent (S4).
+- Scan records hold no words and are not carried in seed packets.
+- Hosts schedule `better_together:content_monitoring:retry_unscanned`.
+
 ## Reuse
 
 `ContentSecurity::RuleEngine`, `Report` and `Safety::Case`, `SafetyReportNotificationService`,

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_200000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_210000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1577,6 +1577,23 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_200000) do
     t.index ["platform_id"], name: "index_better_together_monitoring_rules_on_platform_id"
   end
 
+  create_table "better_together_monitoring_scans", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.string "scannable_type", null: false
+    t.uuid "scannable_id", null: false
+    t.string "provider", null: false
+    t.string "digest", null: false
+    t.string "status", default: "pending", null: false
+    t.string "category"
+    t.string "severity"
+    t.datetime "completed_at"
+    t.index ["platform_id"], name: "index_better_together_monitoring_scans_on_platform_id"
+    t.index ["scannable_type", "scannable_id", "provider", "digest"], name: "index_bt_monitoring_scans_on_record_provider_digest", unique: true
+  end
+
   create_table "better_together_navigation_areas", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
@@ -2457,6 +2474,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_200000) do
     t.string "source", default: "person", null: false
     t.string "monitoring_digest"
     t.datetime "held_at"
+    t.string "reviewed_digest"
     t.index ["category"], name: "index_better_together_reports_on_category"
     t.index ["harm_level"], name: "index_better_together_reports_on_harm_level"
     t.index ["platform_id"], name: "index_better_together_reports_on_platform_id"
@@ -3274,6 +3292,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_200000) do
   add_foreign_key "better_together_metrics_user_account_reports", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_metrics_user_account_reports", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_monitoring_rules", "better_together_platforms", column: "platform_id", on_delete: :cascade
+  add_foreign_key "better_together_monitoring_scans", "better_together_platforms", column: "platform_id", on_delete: :cascade
   add_foreign_key "better_together_navigation_areas", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_navigation_items", "better_together_navigation_areas", column: "navigation_area_id"
   add_foreign_key "better_together_navigation_items", "better_together_navigation_items", column: "parent_id"

@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T21:10:51Z`.
+Generated from live Rails reflections at `2026-12-25T02:17:10Z`.
 
 ## Identity, access, and memberships
 
@@ -686,6 +686,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | MembershipUpdatedNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
 | MessageRequest | `better_together_message_requests` | `platform_id` (uuid FK)<br>`recipient_id` (uuid FK)<br>`sender_id` (uuid FK)<br>`status` (string)<br>`note` (text)<br>`responded_at` (datetime) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: note<br>UniquenessValidator: sender_id (scope=[:recipient_id, :platform_id, :status], conditions=dynamic, message=:already_pending) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `sender` -> `Person` (identity_access)<br>`recipient` -> `Person` (identity_access)<br>`platform` -> `Platform` (platform_network) |
 | MonitoringRule | `better_together_monitoring_rules` | `platform_id` (uuid FK)<br>`category` (string)<br>`kind` (string)<br>`severity` (string)<br>`value` (string)<br>`active` (boolean) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>InclusionValidator: kind (in=["term", "phrase", "link_domain"])<br>InclusionValidator: severity (in=["low", "high"])<br>InclusionValidator: category (in=["spam_or_scam", "harassment", "hate_speech", "discrimination", "fraud", "other"])<br>PresenceValidator: value<br>UniquenessValidator: value (scope=[:platform_id, :kind], case_sensitive=false) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
+| MonitoringScan | `better_together_monitoring_scans` | `platform_id` (uuid FK)<br>`scannable_id` (uuid FK)<br>`category` (string)<br>`digest` (string)<br>`provider` (string)<br>`scannable_type` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: provider, digest, status | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
 | NewMessageNotifier | `noticed_events` | Shares `noticed_events` columns with `CommentAddedNotifier` | Shares validation surface with `CommentAddedNotifier` | — | — |
 | NewMessageNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
 | NoticeNotifier | `noticed_events` | Shares `noticed_events` columns with `CommentAddedNotifier` | Shares validation surface with `CommentAddedNotifier` | — | — |
@@ -866,6 +867,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | Safety::ActionsController | `BetterTogether::ApplicationController` | `Safety::Action` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | Safety::AgreementsController | `BetterTogether::ApplicationController` | `Safety::Agreement` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | Safety::FlaggedContentsController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
+| Safety::MonitoringProvidersController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | Safety::MonitoringRulesController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | SeedCatalogController | `BetterTogether::ApplicationController` | `SeedCatalog` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | ShortLinkRedirectsController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
@@ -935,6 +937,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 - `MembershipUpdatedNotifier::Notification`: `recipient` (belongs_to)
 - `MessageRequest`: `seeds` (has_many)
 - `MonitoringRule`: `seeds` (has_many)
+- `MonitoringScan`: `scannable` (belongs_to), `seeds` (has_many)
 - `NewMessageNotifier`: `record` (belongs_to)
 - `NewMessageNotifier::Notification`: `recipient` (belongs_to)
 - `NoticeNotifier`: `record` (belongs_to)

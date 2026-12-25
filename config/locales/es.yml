@@ -3119,10 +3119,10 @@ es:
       edit_named: Editar la regla de %{value}
       edit_title: Editar regla de supervisión
       explanation: Palabras, frases y dominios de enlaces que la plataforma vigila
-        en lo que escriben sus miembros. Una coincidencia abre un caso de seguridad.
-        No se envía nada fuera de esta plataforma. Sin reglas activas no se comprueba
-        nada. Una coincidencia grave además retiene la publicación, respuesta o mensaje
-        hasta que se decida.
+        en lo que escriben sus miembros. Una coincidencia abre un caso de seguridad,
+        y una grave además retiene la publicación, respuesta o mensaje hasta que se
+        decida. Estas reglas se comprueban dentro de la plataforma. Sin reglas activas
+        ni servicio de análisis no se comprueba nada.
       held: Retenido para revisión. Solo usted puede verlo hasta que decida una persona
         revisora.
       held_notice:
@@ -3138,9 +3138,19 @@ es:
         many_links: muchos enlaces
         phrase: la frase «%{value}»
         posting_rate: un ritmo de publicación muy alto
+        provider: marcado por el servicio de análisis
         repetition: texto repetido
         term: la palabra «%{value}»
-      none: Todavía no hay reglas, así que no se comprueba nada.
+      none: Todavía no hay reglas.
+      provider:
+        hint: Un servicio de análisis en sus propios servidores también puede revisar
+          el texto. Recibe las palabras y una referencia aleatoria, sin nombres ni
+          datos de cuentas.
+        label: Servicio de análisis
+        none: Ninguno
+        save: Guardar servicio de análisis
+        saved: Servicio de análisis guardado.
+        title: Análisis adicional
       review:
         back: Volver al caso
         dismiss: Descartar la marca
