@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T15:37:46Z`.
+Generated from live Rails reflections at `2026-12-25T00:59:02Z`.
 
 ## Identity, access, and memberships
 
@@ -684,6 +684,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | NewMessageNotifier | `noticed_events` | Shares `noticed_events` columns with `CommentAddedNotifier` | Shares validation surface with `CommentAddedNotifier` | — | — |
 | NewMessageNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
 | OauthPlatform | `better_together_platforms` | Shares `better_together_platforms` columns with `FederatedPlatform` | Shares validation surface with `FederatedPlatform` | `BetterTogetherId`<br>`Creatable`<br>`FriendlySlug`<br>`Identifier`<br>`Joinable`<br>`Metrics::Viewable` | `creator` -> `Person` (identity_access)<br>`community` -> `Community` (platform_network)<br>`active_storage_configuration` -> `StorageConfiguration` (platform_network) |
+| OidcSigningKey | `better_together_oidc_signing_keys` | `platform_id` (uuid FK)<br>`algorithm` (string)<br>`kid` (string)<br>`status` (string)<br>`private_key` (text)<br>`activated_at` (datetime) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: kid<br>UniquenessValidator: kid<br>InclusionValidator: algorithm (in=["RS256"])<br>PresenceValidator: private_key (unless=:retired?) | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
 | OperatorPlatform | `better_together_platforms` | Shares `better_together_platforms` columns with `FederatedPlatform` | Shares validation surface with `FederatedPlatform` | `BetterTogetherId`<br>`Creatable`<br>`FriendlySlug`<br>`Identifier`<br>`Joinable`<br>`Metrics::Viewable` | `creator` -> `Person` (identity_access)<br>`community` -> `Community` (platform_network)<br>`active_storage_configuration` -> `StorageConfiguration` (platform_network) |
 | PageAuthorshipNotifier | `noticed_events` | Shares `noticed_events` columns with `CommentAddedNotifier` | Shares validation surface with `CommentAddedNotifier` | — | — |
 | PageAuthorshipNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
@@ -832,6 +833,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | Metrics::UserAccountReportsController | `BetterTogether::ApplicationController` | `Metrics::UserAccountReport` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`Metrics::PlatformContext` |
 | NewPlatformSetupController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | NewPlatformSetupStepsController | `BetterTogether::WizardStepsController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
+| OidcSigningKeysController | `BetterTogether::ApplicationController` | `OidcSigningKey` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | OmniauthCallbacksController | `Devise::OmniauthCallbacksController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | PlatformDeletionRequestsController | `BetterTogether::ApplicationController` | `PlatformDeletionRequest` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | PlatformDomainsController | `BetterTogether::ApplicationController` | `PlatformDomain` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
@@ -912,6 +914,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 - `NewMessageNotifier`: `record` (belongs_to)
 - `NewMessageNotifier::Notification`: `recipient` (belongs_to)
 - `OauthPlatform`: `seeds` (has_many), `slugs` (has_many), `views` (has_many), `rich_text_translations` (has_many), `rich_text_description` (has_one), `rich_text_description_en` (has_one), `rich_text_description_fr` (has_one), `rich_text_description_es` (has_one), `rich_text_description_uk` (has_one), `quotas` (has_many), `string_translations` (has_many), `profile_image_attachment` (has_one), `cover_image_attachment` (has_one), `header_banner_attachment` (has_one), `favicon_attachment` (has_one), `dark_logo_attachment` (has_one)
+- `OidcSigningKey`: `seeds` (has_many)
 - `OperatorPlatform`: `seeds` (has_many), `slugs` (has_many), `views` (has_many), `rich_text_translations` (has_many), `rich_text_description` (has_one), `rich_text_description_en` (has_one), `rich_text_description_fr` (has_one), `rich_text_description_es` (has_one), `rich_text_description_uk` (has_one), `quotas` (has_many), `string_translations` (has_many), `profile_image_attachment` (has_one), `cover_image_attachment` (has_one), `header_banner_attachment` (has_one), `favicon_attachment` (has_one), `dark_logo_attachment` (has_one)
 - `PageAuthorshipNotifier`: `record` (belongs_to)
 - `PageAuthorshipNotifier::Notification`: `recipient` (belongs_to)

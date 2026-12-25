@@ -1,0 +1,16 @@
+erDiagram
+    better_together_platforms ||--o{ better_together_oidc_signing_keys : "signs with"
+    better_together_platforms {
+        uuid id PK
+        jsonb settings "identity_provider_enabled, off by default"
+    }
+    better_together_oidc_signing_keys {
+        uuid id PK
+        uuid platform_id FK
+        string kid UK "JWK thumbprint"
+        string algorithm "RS256"
+        text private_key "encrypted, erased on retirement"
+        string status "active, retiring or retired"
+        datetime activated_at
+        datetime superseded_at
+    }
