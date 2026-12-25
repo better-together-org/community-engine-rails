@@ -11,8 +11,9 @@ module BetterTogether
     # Returns the page title for the current page, combining any page-specific title with the platform name
     def page_title(title = nil)
       title_parts = []
-      title_parts << plain_text_content(title) if title.present?
-      title_parts << host_platform.name if host_platform.present? && !turbo_native_app?
+      title_parts << title if title.present?
+      # A page titled with the platform's own name (often the home page) says it once.
+      title_parts << host_platform.name if host_platform.present? && !turbo_native_app? && title_parts.first.to_s.squish != host_platform.name
       title_parts.compact.join(' | ')
     end
 
