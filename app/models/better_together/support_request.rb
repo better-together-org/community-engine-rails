@@ -44,7 +44,9 @@ module BetterTogether
     private
 
     def assign_recipient_platform
-      self.recipient_platform ||= platform && BetterTogether::Support::RecipientResolver.recipient_for(platform, requester)
+      return unless platform
+
+      self.recipient_platform = BetterTogether::Support::RecipientResolver.recipient_for(platform, requester)
     end
   end
 end

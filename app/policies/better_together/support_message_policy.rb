@@ -4,7 +4,7 @@ module BetterTogether
   # A message follows its request. Internal notes are for the recipient platform's support staff only.
   class SupportMessagePolicy < PlatformRecordPolicy
     def show?
-      record.kind_internal_note? ? request_policy.recipient_staff? : request_policy.show?
+      record.kind_internal_note? ? request_policy.private_record? : request_policy.show?
     end
 
     def create?
@@ -27,7 +27,7 @@ module BetterTogether
     private
 
     def written_as_someone_else?
-      record.new_record? && record.author_id.present? && record.author_id != agent&.id
+      record.new_record? && user.present? && record.author_id != agent&.id
     end
 
     def request_policy

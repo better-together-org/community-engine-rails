@@ -94,9 +94,9 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Internal notes and other people's threads stay closed."}
       create:
         rows:
-          - {states: [open], personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters read replies on their own request."}
-          - {personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff read the thread and notes."}
-          - {outcome: deny, rule: default_deny, reason: "Internal notes and other people's threads stay closed."}
+          - {states: [open], personas: [record_owner], outcome: allow, rule: own_request, reason: "Requesters reply on their own open request, in their own name."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: recipient_staff, reason: "Support staff reply and add notes, in their own name."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody writes internal notes about their own request or into another person's thread."}
       update:
         rows:
           - {outcome: deny, rule: default_deny, reason: "Messages are not edited."}

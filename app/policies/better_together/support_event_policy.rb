@@ -4,7 +4,7 @@ module BetterTogether
   # The history of a request is for the recipient platform's support staff. Nobody edits it.
   class SupportEventPolicy < PlatformRecordPolicy
     def show?
-      BetterTogether::SupportRequestPolicy.new(user, record.support_request).recipient_staff?
+      BetterTogether::SupportRequestPolicy.new(user, record.support_request).private_record?
     end
 
     def create?

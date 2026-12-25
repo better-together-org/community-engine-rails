@@ -80,4 +80,24 @@ RSpec.describe BetterTogether::SupportRequestPolicy, :support_platforms do
       end
     end
   end
+
+  it 'refuses a new request in another name or with staff decisions already made' do
+    build_request = ->(**attrs) { BetterTogether::SupportRequest.new(platform: tenant, **attrs) }
+
+    on(tenant) do
+      expect(described_class.new(member, build_request.call(requester: member.person)).create?).to be(true)
+      expect(described_class.new(member, build_request.call(requester: tenant_staff.person)).create?).to be(false)
+      expect(described_class.new(member, build_request.call(assignee: tenant_staff.person)).create?).to be(false)
+      expect(described_class.new(member, build_request.call(status: 'resolved')).create?).to be(false)
+    end
+  end
+
+  it 'blocks deleting a platform that others have asked for help' do
+    operator = create(:better_together_platform, host: false)
+    create(:better_together_support_request, platform: tenant, requester: member.person)
+      .update!(recipient_platform: operator)
+
+    expect(operator.destroy).to be_falsey
+    expect(operator.errors.full_messages.join).to match(/support/i)
+  end
 end

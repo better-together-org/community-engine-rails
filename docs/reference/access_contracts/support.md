@@ -327,9 +327,9 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 <details><summary>Reasons</summary>
 
-- allow via `own_request`: Requesters read replies on their own request. (record_owner)
-- allow via `recipient_staff`: Support staff read the thread and notes. (platform_manager, platform_steward)
-- deny via `default_deny`: Internal notes and other people's threads stay closed. (anonymous, blocked_user, community_contributor, community_member, community_organizer, record_owner, signed_in_non_member)
+- allow via `own_request`: Requesters reply on their own open request, in their own name. (record_owner)
+- allow via `recipient_staff`: Support staff reply and add notes, in their own name. (platform_manager, platform_steward)
+- deny via `default_deny`: Nobody writes internal notes about their own request or into another person's thread. (anonymous, blocked_user, community_contributor, community_member, community_organizer, record_owner, signed_in_non_member)
 
 </details>
 

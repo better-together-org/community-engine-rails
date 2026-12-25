@@ -10,8 +10,9 @@ module BetterTogether
     end
 
     # Anyone may ask for help; bot defence and rate limits guard the public form.
+    # A new request is in the asker's own name and carries no staff decisions.
     def create?
-      true
+      !record.is_a?(BetterTogether::SupportRequest) || !record.new_record? || plain_new_request?
     end
     alias new? create?
 
@@ -28,11 +29,16 @@ module BetterTogether
       record.status_closed? && (requester? || recipient_staff?)
     end
 
+    # Internal notes and history. Never for the person who asked, whatever their role.
+    def private_record?
+      recipient_staff? && !(agent && record.requester_id == agent.id)
+    end
+
     # Claim, assign and change status.
     def update?
       recipient_staff?
     end
-    alias add_internal_note? update?
+    alias add_internal_note? private_record?
 
     def escalate?
       recipient_staff? && !record.sent_to_operator? && !record.status_closed? && !escalation_in_progress? &&
@@ -60,6 +66,11 @@ module BetterTogether
 
     private
 
+    def plain_new_request?
+      [nil, agent&.id].include?(record.requester_id) && record.assignee_id.nil? && record.parent_id.nil? &&
+        (record.status_open? || record.status_unconfirmed?)
+    end
+
     def escalation_in_progress?
       record.escalations.where.not(status: %w[resolved closed]).exists?
     end
@@ -81,7 +92,8 @@ module BetterTogether
       def handled
         return scope.none unless agent && current_platform && support_staff?
 
-        addressed_here
+        # IS DISTINCT FROM keeps guests' requests, which have no requester.
+        addressed_here.where(scope.arel_table[:requester_id].is_distinct_from(agent.id))
       end
 
       private
