@@ -672,6 +672,7 @@ fr:
       better_together/content/alert_block: Alerte
       better_together/content/block: Bloc
       better_together/content/call_to_action_block: Appel à l'action
+      better_together/content/card_block: Carte
       better_together/content/checklist_block: Liste de contrôle
       better_together/content/communities_block: Communautés
       better_together/content/css: CSS Personnalisé
@@ -1286,6 +1287,8 @@ fr:
             tab_label_hint: Les blocs voisins qui ont un nom d’onglet s’affichent
               sous forme d’onglets. Laissez vide pour un bloc normal.
             tab_label_summary: Afficher comme onglet de la page
+          card_block:
+            link_label_help: Laissez vide pour utiliser le titre comme texte du lien.
           image:
             library:
               empty: Aucun téléversement d'image révisé n'est encore disponible dans
@@ -1299,6 +1302,13 @@ fr:
               view_uploads: Voir les téléversements et leurs statuts de révision
             link_url_help: 'Où mène l’image au clic : une adresse web (https://...)
               ou une page de ce site (/fr/a-propos).'
+            placement: Position de l'image
+            placement_help: 'À côté du texte : sur les grands écrans, le texte entoure
+              l''image.'
+            placements:
+              end: À côté du texte, à la fin
+              full: Pleine largeur, au-dessus du texte
+              start: À côté du texte, au début
         file_download_block:
           description_help: Brève description (facultatif)
           empty: Ce fichier n'est pas disponible.

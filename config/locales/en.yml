@@ -680,6 +680,7 @@ en:
       better_together/content/alert_block: Alert
       better_together/content/block: Block
       better_together/content/call_to_action_block: Call to Action
+      better_together/content/card_block: Card
       better_together/content/checklist_block: Checklist
       better_together/content/communities_block: Communities
       better_together/content/css: Custom CSS
@@ -1283,6 +1284,8 @@ en:
             tab_label_hint: Blocks next to each other that have a tab label are shown
               as tabs. Leave empty for a normal block.
             tab_label_summary: Show as a page tab
+          card_block:
+            link_label_help: Leave empty to use the heading as the link text.
           image:
             library:
               empty: No reviewed image uploads are available in your library yet.
@@ -1295,6 +1298,13 @@ en:
               view_uploads: View uploads and review statuses
             link_url_help: 'Where the picture leads when clicked: a web address (https://...)
               or a page on this site (/en/about).'
+            placement: Picture position
+            placement_help: Beside the text lets the words wrap next to the picture
+              on wide screens.
+            placements:
+              end: Beside the text, at the end
+              full: Full width, above the text
+              start: Beside the text, at the start
         file_download_block:
           description_help: Short description (optional)
           empty: This file is not available.
