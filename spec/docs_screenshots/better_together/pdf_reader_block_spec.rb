@@ -10,6 +10,8 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
                :skip_host_setup,
                retry: 0,
                type: :feature do
+  include BetterTogether::CapybaraFeatureHelpers
+
   let(:locale) { I18n.default_locale }
   let(:host_platform) do
     configure_host_platform.tap { |platform| platform.update!(privacy: 'public', host_url: 'http://www.example.com') }
@@ -23,6 +25,14 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
   let(:page_record) do
     create(:better_together_page, title: 'Spring newsletter', privacy: 'public', published_at: 1.day.ago).tap do |page|
       page.page_blocks.create!(block: create(:content_pdf_reader_block, upload:, label_en: 'Spring newsletter'))
+    end
+  end
+
+  # An imported file has no uploader, so it is offered only to those who manage the platform.
+  let(:imported) do
+    create(:better_together_upload, creator: nil, privacy: 'public', platform: host_platform,
+                                    name: 'Imported newsletter, issue 1').tap do |record|
+      record.file.attach(io: StringIO.new(sample_pdf), filename: 'issue-1.pdf', content_type: 'application/pdf')
     end
   end
 
@@ -75,6 +85,20 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
     page.execute_script("window.scrollBy({top: -60, behavior: 'instant'})")
   end
 
+  def visit_picker
+    imported
+    capybara_login_as_platform_manager
+    visit better_together.edit_content_block_path(page_record.blocks.first, locale:)
+    expect(page).to have_css('.pdf-reader-block-fields .ss-main', wait: 10)
+    scroll_to(find('.pdf-reader-block-fields'), align: :top)
+    open_picker
+  end
+
+  def open_picker
+    find('.pdf-reader-block-fields .ss-main').click
+    sleep 1
+  end
+
   def capture(name, **, &)
     BetterTogether::CapybaraScreenshotEngine.capture(
       name, device: :both,
@@ -97,5 +121,9 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
 
   it 'captures the plain reader' do # rubocop:disable RSpec/NoExpectationExample
     capture('pdf_reader_block_plain') { show }
+  end
+
+  it 'captures the file picker on the block editor' do # rubocop:disable RSpec/NoExpectationExample
+    capture(ENV.fetch('PICKER_SHOT', 'pdf_reader_block_picker')) { visit_picker }
   end
 end

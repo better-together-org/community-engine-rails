@@ -1343,6 +1343,7 @@ uk:
           select_prompt: "— Виберіть область навігації —"
         pdf_reader_block:
           close: Закрити переглядач
+          current_file: Поточний файл
           download: Завантажити
           empty: Цей файл недоступний.
           frame_title: "%{name}, переглядач PDF"
