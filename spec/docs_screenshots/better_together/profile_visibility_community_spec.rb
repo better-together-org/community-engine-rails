@@ -26,7 +26,9 @@ RSpec.describe 'Documentation screenshots for community profile visibility', # r
     skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
 
     Current.platform = host_platform
-    BetterTogether::BaselinePlatformMembership.call(person: viewer.person, platform: host_platform)
+    [viewer.person, person].each do |member|
+      BetterTogether::BaselinePlatformMembership.call(person: member, platform: host_platform)
+    end
   end
 
   after { Current.platform = nil }
@@ -44,7 +46,7 @@ RSpec.describe 'Documentation screenshots for community profile visibility', # r
       ) do
         capybara_sign_in_user('community-viewer@example.test', 'SecureTest123!@#')
         visit better_together.person_path(person, locale:)
-        expect(page).to have_css('h1', wait: 15)
+        expect(page).to have_css('#profile-name', text: 'Neighbourly Member', wait: 15)
       end
     end
   end

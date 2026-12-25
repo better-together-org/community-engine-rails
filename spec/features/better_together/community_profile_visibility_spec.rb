@@ -13,8 +13,10 @@ RSpec.describe 'Community profile visibility', :accessibility, :js, :no_auth do
   let!(:person) { create(:better_together_person, name: 'Neighbourly Member', privacy: 'community') }
 
   before do
-    BetterTogether::BaselinePlatformMembership.call(person: viewer.person,
-                                                    platform: BetterTogether::Platform.find_by(host: true))
+    host = BetterTogether::Platform.find_by(host: true)
+    [viewer.person, person].each do |member|
+      BetterTogether::BaselinePlatformMembership.call(person: member, platform: host)
+    end
   end
 
   it 'opens a community profile to a platform member, not to a signed-out visitor (AC-V9)' do

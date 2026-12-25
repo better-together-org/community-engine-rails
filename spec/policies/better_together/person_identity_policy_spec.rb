@@ -77,6 +77,8 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
     let!(:person) { create(:better_together_person, privacy: 'community') }
     let(:host) { BetterTogether::Platform.find_by(host: true) }
 
+    before { BetterTogether::BaselinePlatformMembership.call(person:, platform: host) }
+
     it 'opens and lists them for an active member who shares no community' do
       join_platform('active')
 
@@ -108,6 +110,37 @@ RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFileP
       join_community('active')
 
       expect(described_class.new(viewer, person).show?).to be(false)
+    end
+
+    it 'lists no profile of a suspended person' do
+      join_platform('active')
+      host.person_platform_memberships.where(member: person).find_each { |m| m.update!(status: 'suspended') }
+
+      expect([described_class.new(viewer, person).show?, listed?(viewer, person)]).to eq([false, false])
+    end
+
+    it 'lists no profile of a person whose join request is waiting' do
+      join_platform('active')
+      create(:better_together_person_community_membership, member: person.reload, joinable: host.community,
+                                                           status: 'pending')
+
+      expect(listed?(viewer, person)).to be(false)
+    end
+
+    it 'keeps the baseline row from counting where joining needs approval' do
+      join_platform('active')
+      host.update!(allow_membership_requests: true)
+      host.community.update!(allow_membership_requests: true)
+
+      expect(described_class.new(viewer, person).show?).to be(false)
+    end
+
+    it 'keeps a member whose community role has expired on an open platform' do
+      join_platform('active')
+      join_community('active')
+      viewer.person.person_community_memberships.update_all(starts_at: 2.days.ago, ends_at: 1.day.ago) # rubocop:disable Rails/SkipsModelValidations
+
+      expect(described_class.new(viewer, person).show?).to be(true)
     end
   end
 end

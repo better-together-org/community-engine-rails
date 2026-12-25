@@ -80,7 +80,7 @@ module BetterTogether
         # Authenticated users can see:
         # 1. Their own profile
         # 2. Public profiles, within the platform ceiling
-        # 3. Community-level people, when the viewer is an active member of this platform
+        # 3. Community-level people, when the viewer is a member of this platform (see PlatformMembers)
         # Sharing a conversation grants identity only (see #show_identity?), never a listing.
 
         people_table = scope.arel_table
@@ -91,8 +91,8 @@ module BetterTogether
         # Add own profile
         query = query.or(people_table[:id].eq(agent.id))
 
-        # "Community" means any active member of this platform; a pending account counts as signed out.
-        query = query.or(people_table[:privacy].in(%w[community public])) if platform_member?
+        members = BetterTogether::PlatformMembers.new(current_platform)
+        query = query.or(community_level(people_table, members)) if members.include?(agent)
 
         excluded_ids = blocked_person_ids
         query = query.and(people_table[:id].not_in(excluded_ids)) if excluded_ids.any?
@@ -116,36 +116,30 @@ module BetterTogether
 
       private
 
+      # Members see each other. Co-members of a shared community (including unclaimed profiles, which
+      # hold no platform membership) stay visible. Suspended and waiting people are listed to no one.
+      def community_level(people_table, members)
+        people_table[:privacy].in(%w[community public]).and(listable_ids(people_table[:id], members))
+      end
+
+      def listable_ids(person_id, members)
+        audience = person_id.in(members.people.select(:id).arel)
+        shared = person_id.in(shared_community_member_ids.arel)
+
+        audience.or(shared).and(person_id.not_in(members.barred.select(:id).arel))
+      end
+
+      def shared_community_member_ids
+        memberships = BetterTogether::PersonCommunityMembership.current
+
+        memberships.where(joinable_id: memberships.where(member_id: agent.id).select(:joinable_id)).select(:member_id)
+      end
+
       # IDs of people the agent has blocked or who have blocked the agent.
       def blocked_person_ids
         blocked_ids = agent.person_blocks.pluck(:blocked_id)
         blocker_ids = BetterTogether::PersonBlock.where(blocked_id: agent.id).pluck(:blocker_id)
         blocked_ids + blocker_ids
-      end
-
-      # A join request awaiting approval counts as signed out, although confirming an email already
-      # activates the baseline platform row. Some join flows create only a community membership.
-      def platform_member?
-        return false if platform_memberships.where(status: 'suspended').exists?
-
-        own = community_memberships.where(joinable_id: current_platform.community_id)
-        return own.current.exists? if own.where.not(status: 'ended').exists?
-
-        platform_memberships.current.exists? || member_of_a_platform_community?
-      end
-
-      def member_of_a_platform_community?
-        communities = BetterTogether::Community.where(platform_id: current_platform.id)
-
-        community_memberships.current.where(joinable_id: communities.select(:id)).exists?
-      end
-
-      def platform_memberships
-        current_platform.person_platform_memberships.where(member_id: agent.id)
-      end
-
-      def community_memberships
-        BetterTogether::PersonCommunityMembership.where(member_id: agent.id)
       end
     end
 
