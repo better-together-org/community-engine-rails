@@ -88,7 +88,7 @@ module BetterTogether
       BetterTogether::Seeds::PacketStore.delete(self)
       update!(storage_key: nil)
     rescue StandardError => e
-      # The import's outcome stands; a leftover archive is retried the next time its job or a new upload sees it.
+      # The import's outcome stands; the next upload for this platform tries the leftover archive again.
       Rails.logger.error("SeedImport #{id}: archive not deleted: #{e.class}: #{e.message}")
     end
 

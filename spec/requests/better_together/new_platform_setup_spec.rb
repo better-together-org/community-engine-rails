@@ -560,6 +560,26 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       allow(BetterTogether::Seeds::PacketStore).to receive(:delete).and_call_original
     end
 
+    it 'keeps the checked packet when upload is pressed with no file', :aggregate_failures do
+      upload.call(build_archive.call)
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+
+      upload.call(nil)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(import.reload).to be_previewed
+      expect(import.storage_key).to be_present
+    end
+
+    it 'deletes an archive left behind by a finished import on the next upload' do
+      left_behind = create(:better_together_seed_import, platform: draft, status: 'cancelled')
+      allow(BetterTogether::Seeds::PacketStore).to receive(:delete).and_call_original
+
+      upload.call(build_archive.call)
+
+      expect(left_behind.reload.storage_key).to be_nil
+    end
+
     it 'does not queue anything when nothing is staged' do
       expect do
         post better_together.new_platform_setup_step_confirm_seed_import_path(platform_id: draft.to_param, locale:),

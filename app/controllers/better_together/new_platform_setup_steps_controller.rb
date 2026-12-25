@@ -201,10 +201,10 @@ module BetterTogether
       render wizard_step_definition.template
     end
 
-    # Stores an uploaded packet and checks it in the background; a blank upload or "skip_step" moves on.
+    # Stores an uploaded packet and checks it in the background. Only the continue button ("skip_step") moves on.
     def create_seed_import
       @platform = target_platform
-      return skip_seed_import if params[:skip_step].present? || params[:packet].blank?
+      return skip_seed_import if params[:skip_step].present?
       return render_not_found unless wizard
 
       authorize ::BetterTogether::SeedImport.new(platform: @platform), :create?
@@ -214,11 +214,9 @@ module BetterTogether
     # Plants the checked packet in the background. Only a preview with no errors can be confirmed.
     def confirm_seed_import
       @platform = target_platform
-      import = shown_seed_import
-      return redirect_to(seed_import_step_path) unless import&.ready_to_plant?
+      import = queue_shown_seed_import
+      return redirect_to(seed_import_step_path) unless import
 
-      authorize import, :update?
-      import.update!(status: 'queued', confirmer: helpers.current_person)
       ::BetterTogether::Seeds::PlantJob.perform_later(import.id)
       redirect_to seed_import_step_path, notice: t('.flash.import_started')
     end
@@ -277,15 +275,42 @@ module BetterTogether
       return if current_seed_import&.live?
 
       import = ::BetterTogether::Seeds::PacketStore.store!(@platform, params[:packet])
-      cancel_seed_imports_before(import)
-      ::BetterTogether::Seeds::PreviewJob.perform_later(import.id)
+      ::BetterTogether::Seeds::PreviewJob.perform_later(import.id) if keep_seed_import?(import)
     end
 
-    def cancel_seed_imports_before(import)
+    # Holds the platform lock, as confirm does: an import confirmed while this one was uploading keeps going.
+    def keep_seed_import?(import)
       @platform.with_lock do
-        ::BetterTogether::SeedImport.for_platform(@platform).where.not(status: %w[completed cancelled])
-                                    .where(created_at: ...import.created_at)
-                                    .reject(&:running?).each(&:cancel!)
+        others = ::BetterTogether::SeedImport.for_platform(@platform).where.not(id: import.id).to_a
+        if others.any? { |other| (other.queued? || other.planting?) && other.live? }
+          import.cancel!
+          next false
+        end
+
+        replace_seed_imports(others, before: import)
+        true
+      end
+    end
+
+    # Cancels earlier unfinished imports and retries any archive an earlier delete left behind.
+    def replace_seed_imports(others, before:)
+      others.each do |other|
+        if other.completed? || other.cancelled?
+          other.discard_archive!
+        elsif other.created_at < before.created_at && !other.running?
+          other.cancel!
+        end
+      end
+    end
+
+    def queue_shown_seed_import
+      @platform.with_lock do
+        import = shown_seed_import
+        next unless import&.ready_to_plant?
+
+        authorize import, :update?
+        import.update!(status: 'queued', confirmer: helpers.current_person)
+        import
       end
     end
 

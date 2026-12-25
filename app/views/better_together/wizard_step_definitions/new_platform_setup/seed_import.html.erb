@@ -69,7 +69,7 @@
                       method: :post, multipart: true, id: 'seed-import-upload-form' do |f| %>
           <div class="mb-3">
             <%= f.label :packet, t('.fields.packet.label'), for: 'seed_import_packet', class: 'form-label' %>
-            <%= f.file_field :packet, id: 'seed_import_packet', accept: '.tar.gz,.tgz,application/gzip', class: 'form-control',
+            <%= f.file_field :packet, id: 'seed_import_packet', accept: '.tar.gz,.tgz,application/gzip', class: 'form-control', required: true,
                              'aria-describedby': 'seed_import_packet_help' %>
             <small id="seed_import_packet_help" class="form-text text-muted"><%= t('.fields.packet.help') %></small>
           </div>
