@@ -18,8 +18,9 @@ module BetterTogether
       Current.platform = scan.platform
       provider = BetterTogether::ContentMonitoring::Dispatch.provider_for(scan.platform)
       text = current_text(scan)
-      # The platform may have chosen otherwise, or the words changed, since this was queued.
-      return unless text && provider&.name == scan.provider
+      # The record may be gone, the platform may have chosen otherwise, or the words changed. Such a scan
+      # can never be answered, so it goes; the same words saved again are sent afresh.
+      return scan.destroy unless text && provider&.name == scan.provider
 
       submit(scan, provider, text)
     end

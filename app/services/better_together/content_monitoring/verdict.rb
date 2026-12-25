@@ -31,7 +31,7 @@ module BetterTogether
 
       def record_and_act
         scan.update!(status: data['verdict'], category:, severity:, completed_at: Time.current)
-        flag if scan.status_flagged? && current?
+        flag if scan.status_flagged? && current? && new_finding?
       end
 
       attr_reader :scan, :data
@@ -54,8 +54,15 @@ module BetterTogether
         record.present? && Digest::SHA256.hexdigest(record.monitored_text) == scan.digest
       end
 
+      # As with the local rules, finding the same thing again in edited words reopens nothing.
+      def new_finding?
+        !BetterTogether::MonitoringScan.status_flagged
+                                       .where(scannable: scan.scannable, category: scan.category, severity: scan.severity)
+                                       .where.not(id: scan.id).exists?
+      end
+
       def flag
-        Check.new(scan.scannable, platform: scan.platform).flag_from_provider(scan.category, scan.severity)
+        Check.new(scan.scannable, platform: scan.platform).flag_from_provider
       end
     end
   end

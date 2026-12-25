@@ -40,7 +40,8 @@ module BetterTogether
         raise ProviderError, "#{name} answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 
         verdict_in(response.body)
-      rescue IOError, SystemCallError, SocketError, Timeout::Error, OpenSSL::SSL::SSLError => e
+      rescue IOError, SystemCallError, SocketError, Timeout::Error, OpenSSL::SSL::SSLError,
+             Net::HTTPBadResponse, Net::ProtocolError, Zlib::Error => e
         raise ProviderError, "#{name}: #{e.class}"
       end
 

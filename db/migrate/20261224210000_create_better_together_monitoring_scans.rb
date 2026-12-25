@@ -6,6 +6,9 @@ class CreateBetterTogetherMonitoringScans < ActiveRecord::Migration[7.2]
   UNIQUE = 'index_bt_monitoring_scans_on_record_provider_digest'
 
   def change
+    # The words a reviewer last decided about, so a late verdict cannot undo the decision.
+    reports = :better_together_reports
+    add_column reports, :reviewed_digest, :string unless column_exists?(reports, :reviewed_digest)
     create_scans unless table_exists?(SCANS)
     add_index SCANS, :platform_id unless index_exists?(SCANS, :platform_id)
     unless foreign_key_exists?(SCANS, column: :platform_id)

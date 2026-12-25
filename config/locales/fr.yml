@@ -3162,7 +3162,7 @@ fr:
         provider: signalé par le service d’analyse
         repetition: du texte répété
         term: le mot « %{value} »
-      none: Il n’y a encore aucune règle, donc rien n’est vérifié.
+      none: Il n’y a pas encore de règles.
       provider:
         hint: Un service d’analyse hébergé sur vos propres serveurs peut aussi vérifier
           le texte. Il reçoit les mots et une référence aléatoire, sans nom ni information

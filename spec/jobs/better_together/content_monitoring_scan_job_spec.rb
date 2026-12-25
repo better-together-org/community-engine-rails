@@ -79,6 +79,53 @@ RSpec.describe BetterTogether::ContentMonitoringScanJob do
     expect(post).not_to be_held
   end
 
+  it 'keeps a reviewer’s release when a verdict arrives late, and keeps the local finding', :aggregate_failures do
+    create(:better_together_monitoring_rule, platform:, value: 'threat', severity: 'high', category: 'harassment')
+    answer(verdict: 'flagged', severity: 'high')
+    post = post_saying('a threat')
+    reviewer = create(:better_together_person)
+    BetterTogether::ContentMonitoring::Review.new(report_of(post).safety_case, reviewer).release
+
+    perform_enqueued_jobs(only: described_class)
+
+    expect(post).not_to be_held
+    expect(report_of(post).safety_case).to be_status_closed_no_action
+    expect(report_of(post)).to have_attributes(category: 'harassment')
+  end
+
+  it 'adds a provider finding to the local one without replacing it', :aggregate_failures do
+    create(:better_together_monitoring_rule, platform:, value: 'lottery', category: 'fraud')
+    answer(verdict: 'flagged', category: 'other', severity: 'low')
+    post = post_saying('lottery')
+
+    perform_enqueued_jobs(only: described_class)
+
+    expect(report_of(post).category).to eq('fraud')
+    expect(report_of(post).reason).to include('lottery', I18n.t('better_together.monitoring_rules.matches.provider'))
+  end
+
+  it 'withdraws a message already on screen when a verdict holds it' do
+    answer(verdict: 'flagged', severity: 'high')
+    message = create(:better_together_message, sender: author, content: 'words')
+    allow(Turbo::StreamsChannel).to receive(:broadcast_remove_to)
+
+    perform_enqueued_jobs(only: described_class)
+
+    expect(message).to be_held
+    expect(Turbo::StreamsChannel).to have_received(:broadcast_remove_to).at_least(:once)
+  end
+
+  it 'drops a scan that can never be answered' do
+    post = post_saying('first words')
+    scan = scan_of(post)
+    post.update_column(:creator_id, author.id) # rubocop:disable Rails/SkipsModelValidations
+    platform.update!(content_monitoring_provider: nil)
+
+    described_class.perform_now(scan.id)
+
+    expect(BetterTogether::MonitoringScan.where(id: scan.id)).to be_empty
+  end
+
   it 'sends nothing for words already sent' do
     answer(verdict: 'clean')
     post = post_saying('Once')

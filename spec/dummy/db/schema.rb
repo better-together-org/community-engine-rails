@@ -2474,6 +2474,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_210000) do
     t.string "source", default: "person", null: false
     t.string "monitoring_digest"
     t.datetime "held_at"
+    t.string "reviewed_digest"
     t.index ["category"], name: "index_better_together_reports_on_category"
     t.index ["harm_level"], name: "index_better_together_reports_on_harm_level"
     t.index ["platform_id"], name: "index_better_together_reports_on_platform_id"

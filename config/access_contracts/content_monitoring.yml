@@ -1,7 +1,8 @@
 # Access contract: content monitoring (watch list and automated reports).
 # See communities.yml for how rows are matched.
 # An automated report has no reporter: only safety reviewers see it (spec/policies/better_together/report_policy_monitoring_spec.rb).
-# Checking runs inside the application; nothing is sent anywhere.
+# The watch list is checked inside the application. Member text leaves it only when a reviewer has chosen a
+# self-hosted provider, which gets the words and a random reference; third parties receive nothing.
 # Provider choice: whoever may add a rule (MonitoringRulePolicy#create?). Providers, endpoints and whether each is
 # self-hosted are the server operator's, in code. The callback is open to the network and accepts only a fresh
 # signature from the named provider (spec/requests/better_together/content_monitoring_callbacks_spec.rb).

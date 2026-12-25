@@ -4,11 +4,9 @@ module BetterTogether
   module ContentMonitoring
     # Checks one saved record and opens, or adds to, the single automated safety case about it.
     class Check
+      include Findings
       include Holding
       include Reason
-
-      RATE_WINDOW = 10.minutes
-      RATE_LIMIT = 15
 
       def initialize(record, platform: nil)
         @record = record
@@ -23,15 +21,16 @@ module BetterTogether
         check_locally(text) unless rules.empty?
       end
 
-      # A provider's verdict joins the record's one case. The record's own matches are left as they were.
-      def flag_from_provider(category, severity)
-        matches = [Matcher::Match.new('provider', nil, category, severity)]
+      # A provider's verdict joins the record's one case, unless a reviewer has already decided about
+      # these words. It arrives after the save, so what is already on open pages is withdrawn.
+      def flag_from_provider
         report = automated_report
-        if report.new_record?
-          open_case(report, matches, matches.first, nil)
-        else
-          update_case(report, matches, matches.first, report.monitoring_digest)
-        end
+        text = record.monitored_text
+        return if report.reviewed_digest == Digest::SHA256.hexdigest(text)
+
+        was_held = report.held_at.present?
+        add_provider_finding(report, findings(local_matches(text), text))
+        record.try(:withdraw_from_open_pages) if report.held_at && !was_held
       end
 
       private
@@ -39,48 +38,22 @@ module BetterTogether
       attr_reader :record
 
       def check_locally(text)
-        matches = Matcher.new(text, rules, signals: spam_signals?).matches + rate_matches
-        flag(matches) if matches.any?
+        matches = local_matches(text) + rate_matches
+        flag(matches, findings(matches, text)) if matches.any?
       end
 
-      def platform
-        @platform ||= record.try(:platform) || Current.platform
-      end
-
-      def rules
-        @rules ||= BetterTogether::MonitoringRule.active.where(platform_id: platform&.id).to_a
-      end
-
-      def spam_signals?
-        !record.is_a?(BetterTogether::Content::Block)
-      end
-
-      # Chat is quick by nature, and only the record that crosses the limit is flagged.
-      def rate_matches
-        return [] unless rated? && recent_by_writer == RATE_LIMIT + 1
-
-        [Matcher::Match.new('posting_rate', nil, 'spam_or_scam', 'low')]
-      end
-
-      def rated?
-        column = record.monitored_writer_column
-        column && record.previously_new_record? && record[column] && !record.is_a?(BetterTogether::Message)
-      end
-
-      def recent_by_writer
-        column = record.monitored_writer_column
-        record.class.where(column => record[column], created_at: RATE_WINDOW.ago..).count
-      end
-
-      # The same matches are flagged once, so editing around them does not reopen a case.
-      def flag(matches)
+      # The record's own matches are flagged once, so editing around them does not reopen a case.
+      def flag(matches, found)
         report = automated_report
         digest = digest_of(matches)
         return if report.monitoring_digest == digest
 
-        worst = matches.find { |match| match.severity == 'high' } || matches.first
-        report.new_record? ? open_case(report, matches, worst, digest) : update_case(report, matches, worst, digest)
+        report.new_record? ? open_case(report, found, digest) : update_case(report, found, digest)
         report
+      end
+
+      def add_provider_finding(report, found)
+        report.new_record? ? open_case(report, found, nil) : update_case(report, found, report.monitoring_digest)
       end
 
       def automated_report
@@ -91,7 +64,12 @@ module BetterTogether
         Digest::SHA256.hexdigest(matches.map { |match| "#{match.label}:#{match.value}" }.uniq.sort.join("\n"))
       end
 
-      def open_case(report, matches, worst, digest)
+      def worst_of(matches)
+        matches.find { |match| match.severity == 'high' } || matches.first
+      end
+
+      def open_case(report, matches, digest)
+        worst = worst_of(matches)
         report.assign_attributes(details(matches, worst, digest))
         report.held_at = hold_time(worst)
         report.save!
@@ -99,7 +77,8 @@ module BetterTogether
       end
 
       # A new or worse match moves the case with it and tells reviewers again.
-      def update_case(report, matches, worst, digest)
+      def update_case(report, matches, digest)
+        worst = worst_of(matches)
         escalated = report.harm_level != 'high' && worst.severity == 'high'
         update_report(report, matches, worst, digest)
         safety_case = report.safety_case

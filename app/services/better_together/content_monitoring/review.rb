@@ -19,14 +19,17 @@ module BetterTogether
       def release
         was_held = report.held_at.present?
         report.transaction do
-          report.update!(held_at: nil)
+          report.update!(held_at: nil, reviewed_digest: reviewed_words)
           close('closed_no_action', 'released')
         end
         send_what_was_held_back if was_held
       end
 
       def uphold
-        report.transaction { close('resolved', 'upheld') }
+        report.transaction do
+          report.update!(reviewed_digest: reviewed_words)
+          close('resolved', 'upheld')
+        end
       end
 
       private
@@ -35,6 +38,12 @@ module BetterTogether
 
       def report
         safety_case.report
+      end
+
+      # So a verdict that arrives late does not undo the decision.
+      def reviewed_words
+        text = report.reportable&.monitored_text
+        text && Digest::SHA256.hexdigest(text)
       end
 
       def close(status, step)

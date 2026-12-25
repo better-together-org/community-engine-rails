@@ -3141,7 +3141,7 @@ es:
         provider: marcado por el servicio de análisis
         repetition: texto repetido
         term: la palabra «%{value}»
-      none: Todavía no hay reglas, así que no se comprueba nada.
+      none: Todavía no hay reglas.
       provider:
         hint: Un servicio de análisis en sus propios servidores también puede revisar
           el texto. Recibe las palabras y una referencia aleatoria, sin nombres ni
