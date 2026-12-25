@@ -1,0 +1,681 @@
+{
+ "type": "FeatureCollection",
+ "numberMatched": 8,
+ "numberReturned": 8,
+ "features": [
+  {
+   "type": "Feature",
+   "id": "729578171169568051202612240507_fea1-862",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -58.56779582,
+       48.1
+      ],
+      [
+       -59.09562692,
+       48.10033781
+      ],
+      [
+       -59.46401862,
+       47.9589276
+      ],
+      [
+       -59.39092516,
+       47.73354787
+      ],
+      [
+       -59.36494959,
+       47.58761001
+      ],
+      [
+       -59.16260648,
+       47.51524585
+      ],
+      [
+       -58.41953018,
+       47.60236086
+      ],
+      [
+       -58.42,
+       47.66664325
+      ],
+      [
+       -58.42,
+       47.68288401
+      ],
+      [
+       -58.42,
+       48.1
+      ],
+      [
+       -58.56779582,
+       48.1
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "WWW",
+    "alert_type": "warning",
+    "alert_name_en": "Wreckhouse wind warning",
+    "alert_name_fr": "avertissement de vent Wreckhouse",
+    "alert_short_name_en": "Wreckhouse wind",
+    "alert_short_name_fr": "Vent Wreckhouse",
+    "publication_datetime": "2026-12-25T01:48:32.611Z",
+    "expiration_datetime": "2026-12-25T17:48:32.611Z",
+    "validity_datetime": "2026-12-25T09:00:00.000Z",
+    "event_end_datetime": "2026-12-26T06:00:00.000Z",
+    "alert_text_en": "Damaging winds are expected.\n\nMaximum wind gusts: southeasterly 120 km/h in the Wreckhouse area.\n\nTime span: Christmas (Friday) morning until near midnight Christmas night.\n\nRemarks: The strongest winds can be expected Friday afternoon and evening.\n\nLocal utility outages are possible. Driving conditions will likely be difficult. High-sided vehicles will be pushed around by the wind.\n\nWind warnings are issued when there is a significant risk of damaging winds.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "Des vents destructeurs sont prévus.\n\nRafales maximales : du sud-est à 120 km/h dans le secteur de Wreckhouse.\n\nPériode : du matin de Noël (vendredi) jusqu'à environ minuit la nuit de Noël.\n\nRemarques : les vents les plus forts devraient survenir vendredi après-midi et vendredi soir.\n\nDes pannes de courant sont possibles par endroits. Les conditions routières seront probablement difficiles. Les véhicules à profil élevé seront bousculés par le vent.\n\nUn avertissement de vent est émis lorsqu'il y a un risque important que des vents destructeurs soufflent.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": "yellow",
+    "risk_colour_fr": "jaune",
+    "confidence_en": "High",
+    "confidence_fr": "élevée",
+    "impact_en": "Moderate",
+    "impact_fr": "modéré",
+    "feature_name_en": "Channel-Port aux Basques and vicinity",
+    "feature_name_fr": "Channel-Port aux Basques et les environs",
+    "province": "NL",
+    "status_en": "continued",
+    "status_fr": "maintenu",
+    "feature_id": "fea1-862"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "740364011169568051202612240507_fea1-861",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -56.42,
+       48.25
+      ],
+      [
+       -56.4660402,
+       48.24966448
+      ],
+      [
+       -57.45999908,
+       48.25
+      ],
+      [
+       -58.0764389,
+       48.64231873
+      ],
+      [
+       -58.56779582,
+       48.1
+      ],
+      [
+       -58.42,
+       47.68288401
+      ],
+      [
+       -58.42,
+       47.65351964
+      ],
+      [
+       -57.65235257,
+       47.55621318
+      ],
+      [
+       -57.44078364,
+       47.47212993
+      ],
+      [
+       -56.86016734,
+       47.47703328
+      ],
+      [
+       -56.42,
+       48.25
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "RFW",
+    "alert_type": "warning",
+    "alert_name_en": "rainfall warning",
+    "alert_name_fr": "avertissement de pluie",
+    "alert_short_name_en": "Rainfall",
+    "alert_short_name_fr": "Pluie",
+    "publication_datetime": "2026-12-25T01:45:06.512Z",
+    "expiration_datetime": "2026-12-25T17:45:06.512Z",
+    "validity_datetime": "2026-12-25T12:00:00.000Z",
+    "event_end_datetime": "2026-12-26T09:00:00.000Z",
+    "alert_text_en": "Very heavy rain is expected. The ground has a reduced ability to absorb rainfall.\n\nLocations: Channel-Port aux Basques and vicinity, and Burgeo - Ramea.\n\nTotal rainfall: 50 to 80 mm, except up to 120 inland and over higher terrain.\n\nTime span: Christmas (Friday) morning until late overnight Christmas night.\n\nSimilar storms in the past have caused:\n- rapid runoff due to frozen or saturated ground\n- accelerated snowmelt adding to runoff volumes\n- localized flooding where storm drains are blocked by snow and ice\n- creeks and rivers to rise quickly, with water levels nearing or exceeding banks\n- erosion along road shoulders and smaller washouts\n\nRemarks: The rain will combine with warm temperatures and strong southerly winds to cause significant snowmelt. Clear snow and ice from storm drains and downspouts prior to Friday to help water flow more freely.\n\nLocalized flooding is likely. Some roads may become impassable.\n\nStay away from rivers, creeks and culverts.\n\nRainfall warnings are issued when significant impacts are expected due to rainfall amounts.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "De la pluie très forte est prévue. Le sol a une capacité réduite à absorber les précipitations.\n\nRégions : Channel - Port aux Basques et les environs, ainsi que Burgeo - Ramea.\n\nQuantité totale de pluie : de 50 à 80 mm, mais jusqu'à 120 mm sur l'intérieur des terres et en secteurs montagneux.\n\nPériode : de vendredi matin (jour de Noël) jusque tard dans la nuit de Noël.\n\nPar le passé, des tempêtes similaires ont causé :\n- un ruissellement rapide en raison du sol gelé ou saturé d'eau;\n- une fonte accélérée de la neige, ce qui accroît les volumes de ruissellement;\n- des inondations par endroits là où les collecteurs d'eau pluviale sont bloqués par la neige et la glace;\n- une augmentation rapide du niveau des cours d'eau jusqu'à leurs berges, ou au-delà de celles-ci;\n- de l'érosion le long des accotements de routes et de petits effondrements.\n\nRemarques : ensemble, la pluie, les températures élevées et les vents forts du sud causeront une importante fonte de la neige. Veuillez dégager la neige et la glace des collecteurs d'eau pluviale et des tuyaux d'évacuation d'eau avant vendredi afin de favoriser une circulation plus libre de l'eau.\n\nDes inondations sont probables par endroits. Certaines routes pourraient devenir impraticables.\n\nNe vous approchez pas des rivières, des ruisseaux et des ponceaux.\n\nUn avertissement de pluie est émis lorsque des impacts importants sont attendus en raison de la quantité de pluie prévue.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": "orange",
+    "risk_colour_fr": "orange",
+    "confidence_en": "High",
+    "confidence_fr": "élevée",
+    "impact_en": "High",
+    "impact_fr": "élevé",
+    "feature_name_en": "Burgeo - Ramea",
+    "feature_name_fr": "Burgeo - Ramea",
+    "province": "NL",
+    "status_en": "continued",
+    "status_fr": "maintenu",
+    "feature_id": "fea1-861"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "63458545332911016202612230507_fea1-866",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -57.45999908,
+       48.25
+      ],
+      [
+       -56.81704331,
+       49.20731354
+      ],
+      [
+       -57.34999847,
+       49.58000183
+      ],
+      [
+       -57.68275833,
+       49.15047836
+      ],
+      [
+       -58.0764389,
+       48.64231873
+      ],
+      [
+       -58.0381333,
+       48.63268498
+      ],
+      [
+       -57.83000183,
+       48.58000183
+      ],
+      [
+       -57.45999908,
+       48.25
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "SPS",
+    "alert_type": "statement",
+    "alert_name_en": "special weather statement",
+    "alert_name_fr": "bulletin météorologique spécial",
+    "alert_short_name_en": "Special weather",
+    "alert_short_name_fr": "Météorologique spécial",
+    "publication_datetime": "2026-12-25T01:54:36.769Z",
+    "expiration_datetime": "2026-12-25T17:54:36.769Z",
+    "validity_datetime": "2026-12-25T15:00:00.000Z",
+    "event_end_datetime": "2026-12-26T09:00:00.000Z",
+    "alert_text_en": "Rain and strong winds are expected over the Christmas period.\n\nLocations: Deer Lake - Humber Valley, and Port Saunders and the Straits.\n\nTime span: Christmas Day (Friday) afternoon through Christmas Night (Friday night).\n\nPotential rainfall amounts: 20 to 35 mm, with locally higher amounts possible.  \nPotential wind gusts: southerly 80 km/h.\n\nRemarks: Rain, at times heavy, mild temperatures, and strong winds will combine to cause significant snowmelt.  Clear snow and ice from storm drains and downspouts prior to Friday to help water flow more freely. \n\nSimilar storms in the past have caused:\n- difficult travel conditions \n- localized flooding\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "On prévoit de la pluie et des vents forts pendant la période de Noël.\n\nRégions : Deer Lake - vallée de Humber et Port Saunders et le détroit.\n\nPériode : du jour de Noël (vendredi) en après-midi jusqu'à la nuit de Noël (vendredi soir et dans la nuit de vendredi à samedi).\n\nQuantité de pluie possible : de 20 à 35 mm, mais possibilité de quantités plus importantes par endroits.\nRafales possibles : du sud à 80 km/h.\n\nRemarques : ensemble, de la pluie parfois forte, du temps doux et des vents forts occasionneront une importante fonte de la neige. Veuillez dégager la neige et la glace des collecteurs d'eau pluviale et des tuyaux d'évacuation d'eau avant vendredi afin de favoriser une circulation plus libre de l'eau.\n\nPar le passé, des tempêtes similaires ont causé :\n- des conditions routières difficiles;\n- des inondations par endroits.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": null,
+    "risk_colour_fr": null,
+    "confidence_en": null,
+    "confidence_fr": null,
+    "impact_en": null,
+    "impact_fr": null,
+    "feature_name_en": "Deer Lake - Humber Valley",
+    "feature_name_fr": "Deer Lake - vallée de Humber",
+    "province": "NL",
+    "status_en": "continued",
+    "status_fr": "maintenu",
+    "feature_id": "fea1-866"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "1905135242087925212202612220507_fea1-882",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -57.10127766,
+       51.33260608
+      ],
+      [
+       -56.14703571,
+       51.75740477
+      ],
+      [
+       -55.68224996,
+       52.10161823
+      ],
+      [
+       -57.11324907,
+       52.10001783
+      ],
+      [
+       -57.11598213,
+       52.00263086
+      ],
+      [
+       -57.10753838,
+       51.92213029
+      ],
+      [
+       -57.10689123,
+       51.84365148
+      ],
+      [
+       -57.1062958,
+       51.78980314
+      ],
+      [
+       -57.10548619,
+       51.65645134
+      ],
+      [
+       -57.1058589,
+       51.5909755
+      ],
+      [
+       -57.10808466,
+       51.52052998
+      ],
+      [
+       -57.10759841,
+       51.50680146
+      ],
+      [
+       -57.10127766,
+       51.33260608
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "SPS",
+    "alert_type": "statement",
+    "alert_name_en": "special weather statement",
+    "alert_name_fr": "bulletin météorologique spécial",
+    "alert_short_name_en": "Special weather",
+    "alert_short_name_fr": "Météorologique spécial",
+    "publication_datetime": "2026-12-24T10:05:49.534Z",
+    "expiration_datetime": "2026-12-25T02:05:49.534Z",
+    "validity_datetime": "2026-12-24T18:00:00.000Z",
+    "event_end_datetime": "2026-12-26T09:00:00.000Z",
+    "alert_text_en": "Please continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "Veuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": null,
+    "risk_colour_fr": null,
+    "confidence_en": null,
+    "confidence_fr": null,
+    "impact_en": null,
+    "impact_fr": null,
+    "feature_name_en": "Red Bay to L'Anse-au-Clair",
+    "feature_name_fr": "de Red Bay à L'Anse-au-Clair",
+    "province": "NL",
+    "status_en": "ended",
+    "status_fr": "terminé",
+    "feature_id": "fea1-882"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "1036131272047630690202612240503_fea1-1227",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -78.31310578,
+       45.56108339
+      ],
+      [
+       -78.97261266,
+       45.37785362
+      ],
+      [
+       -78.95353857,
+       45.3611338
+      ],
+      [
+       -78.93487656,
+       45.32394819
+      ],
+      [
+       -78.91754975,
+       45.284428
+      ],
+      [
+       -78.90216844,
+       45.2611126
+      ],
+      [
+       -78.88636778,
+       45.22658718
+      ],
+      [
+       -78.87049789,
+       45.21030091
+      ],
+      [
+       -78.86889573,
+       45.18799645
+      ],
+      [
+       -78.85284299,
+       45.16748485
+      ],
+      [
+       -78.27858946,
+       45.49748868
+      ],
+      [
+       -78.31310578,
+       45.56108339
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "SSW",
+    "alert_type": "warning",
+    "alert_name_en": "snow squall warning",
+    "alert_name_fr": "avertissement de bourrasques de neige",
+    "alert_short_name_en": "Snow squall",
+    "alert_short_name_fr": "Bourrasques de neige",
+    "publication_datetime": "2026-12-24T21:36:45.827Z",
+    "expiration_datetime": "2026-12-25T13:36:45.827Z",
+    "validity_datetime": "2026-12-25T06:00:00.000Z",
+    "event_end_datetime": "2026-12-26T03:00:00.000Z",
+    "alert_text_en": "Snow squalls are expected. Under the snow squall bands, visibility will be significantly reduced due to the heavy snow combined with blowing snow, and snow will rapidly accumulate.\n\nLake effect snow squalls are expected beginning late tonight.\n\nWhat:\nTotal snowfall amounts of 10 to 15 cm.\nWind gusts up to 70 km/h.\nSignificantly reduced visibility due to heavy snow and blowing snow. Worst conditions are expected to begin early Friday morning over northern portions. \n\nWhen:\nBeginning late tonight and ending Friday night.\n\nAdditional information:\nStrong southwesterly winds are expected to develop behind a cold front triggering lake effect snow squalls off Georgian Bay. The lake effect bands are expected to shift considerably. As a result, the main threat is from poor visibility as opposed to very heavy accumulations.\n\nTravel will likely be hazardous. Visibility will likely be suddenly reduced to near-zero at times. Road closures are possible.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to ONstorm@ec.gc.ca or post reports on social media using #ONStorm.",
+    "alert_text_fr": "On prévoit des bourrasques de neige. Sous les bandes de bourrasques de neige, la visibilité sera grandement réduite en raison de l’effet combiné de la neige forte et de la poudrerie, et la neige s'accumulera rapidement.\n\nOn prévoit des bourrasques de neige dues à l'effet de lac à compter de tard cette nuit.\n\nQuoi :\nDe 10 à 15 cm de neige au total.\nDes rafales jusqu'à 70 km/h.\nVisibilité considérablement réduite en raison de la neige forte et de la poudrerie. Les pires conditions devraient débuter tôt vendredi matin sur les secteurs nord.\n\nQuand :\nCommençant tard cette nuit et cessant vendredi soir ou dans la nuit de vendredi à samedi.\n\nRenseignements supplémentaires :\nDes vents forts du sud-ouest devraient se lever dans le sillage d'un front froid, ce qui occasionnera des bourrasques de neige dues à l'effet de lac en provenance de la baie Georgienne. Les bandes causées par l'effet de lac devraient se déplacer considérablement. Par conséquent, le principal danger sera une visibilité réduite, et non des accumulations très importantes.\n\nLes déplacements seront probablement dangereux. La visibilité sera probablement subitement réduite à presque nulle par moments. Des fermetures de routes sont possibles.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoON@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #ONMeteo.",
+    "risk_colour_en": "yellow",
+    "risk_colour_fr": "jaune",
+    "confidence_en": "High",
+    "confidence_fr": "élevée",
+    "impact_en": "Moderate",
+    "impact_fr": "modéré",
+    "feature_name_en": "Oxtongue Lake - Fort Irwin - Northern Haliburton County",
+    "feature_name_fr": "Oxtongue Lake - Fort Irwin - comté d'Haliburton Nord",
+    "province": "ON",
+    "status_en": "changed_from",
+    "status_fr": "remplace",
+    "feature_id": "fea1-1227"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "195707634704309648202612230519_fea1-2010",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -112.93076325,
+       49.65450668
+      ],
+      [
+       -112.907547,
+       49.6230011
+      ],
+      [
+       -112.86824799,
+       49.63576889
+      ],
+      [
+       -112.801857,
+       49.6475296
+      ],
+      [
+       -112.76804352,
+       49.67930222
+      ],
+      [
+       -112.77871704,
+       49.70026398
+      ],
+      [
+       -112.84134945,
+       49.75647815
+      ],
+      [
+       -112.85536957,
+       49.73248291
+      ],
+      [
+       -112.87943268,
+       49.7137146
+      ],
+      [
+       -112.90830994,
+       49.72080612
+      ],
+      [
+       -112.93076325,
+       49.65450668
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "BSA",
+    "alert_type": "advisory",
+    "alert_name_en": "blowing snow advisory",
+    "alert_name_fr": "avis de poudrerie",
+    "alert_short_name_en": "Blowing snow (advisory)",
+    "alert_short_name_fr": "Poudrerie (avis)",
+    "publication_datetime": "2026-12-24T21:47:10.021Z",
+    "expiration_datetime": "2026-12-25T08:30:10.021Z",
+    "validity_datetime": "2026-12-24T21:46:00.000Z",
+    "event_end_datetime": "2026-12-25T06:30:00.000Z",
+    "alert_text_en": "Travel will likely be hazardous in some locations.\n\nConsider postponing non-essential travel and outdoor activities until conditions improve. If driving, turn on your lights, slow down and maintain a safe following distance. Protect yourself from wind, cold and disorientation by staying sheltered, indoors or with your vehicle.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to ABstorm@ec.gc.ca, call 1-800-239-0484 or post reports on social media using #ABStorm.",
+    "alert_text_fr": "Les déplacements seront probablement dangereux dans certains endroits.\n\nSongez à reporter les déplacements non essentiels et les activités en plein air jusqu’à ce que les conditions s’améliorent. Si vous conduisez, allumez vos phares, ralentissez et maintenez une distance sécuritaire. Protégez-vous du vent, du froid et de la désorientation en restant à l'abri, à l'intérieur ou dans votre véhicule.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoAB@ec.gc.ca, appelez au 1-800-239-0484 ou publiez un message sur les réseaux sociaux en utilisant #ABMeteo.",
+    "risk_colour_en": "yellow",
+    "risk_colour_fr": "jaune",
+    "confidence_en": null,
+    "confidence_fr": null,
+    "impact_en": null,
+    "impact_fr": null,
+    "feature_name_en": "City of Lethbridge",
+    "feature_name_fr": "ville de Lethbridge",
+    "province": "AB",
+    "status_en": "ended",
+    "status_fr": "terminé",
+    "feature_id": "fea1-2010"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "1611478592092971498202612230503_fea1-1153",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.10527519,
+       42.74180303
+      ],
+      [
+       -79.44044034,
+       42.879194
+      ],
+      [
+       -79.46951136,
+       42.91347567
+      ],
+      [
+       -79.49980181,
+       42.95059246
+      ],
+      [
+       -79.5329073,
+       42.97207264
+      ],
+      [
+       -79.5837365,
+       42.98973033
+      ],
+      [
+       -79.70728424,
+       43.03409049
+      ],
+      [
+       -79.76591975,
+       43.05465896
+      ],
+      [
+       -79.8240518,
+       43.0752312
+      ],
+      [
+       -79.9792218,
+       43.13023784
+      ],
+      [
+       -80.10527519,
+       42.74180303
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "SSV",
+    "alert_type": "watch",
+    "alert_name_en": "snow squall watch",
+    "alert_name_fr": "veille de bourrasques de neige",
+    "alert_short_name_en": "Snow squall",
+    "alert_short_name_fr": "Bourrasques de neige",
+    "publication_datetime": "2026-12-25T01:55:23.014Z",
+    "expiration_datetime": "2026-12-25T17:55:23.014Z",
+    "validity_datetime": "2026-12-25T03:00:00.000Z",
+    "event_end_datetime": "2026-12-26T00:05:00.000Z",
+    "alert_text_en": "Roads and walkways may be very difficult to navigate due to accumulating snow.\n\nConsider rescheduling travel and outdoor activities. Prepare for the possibility of quickly changing and deteriorating travel conditions.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to ONstorm@ec.gc.ca or post reports on social media using #ONStorm.",
+    "alert_text_fr": "Il pourrait être très difficile de circuler sur les routes et les trottoirs en raison de l’accumulation de neige.\n\nSongez à reporter les déplacements et les activités en plein air. Préparez-vous à composer avec des conditions routières qui pourraient changer et se détériorer rapidement.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoON@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #ONMeteo.",
+    "risk_colour_en": "yellow",
+    "risk_colour_fr": "jaune",
+    "confidence_en": "Low",
+    "confidence_fr": "faible",
+    "impact_en": "High",
+    "impact_fr": "élevé",
+    "feature_name_en": "Dunnville - Caledonia - Haldimand",
+    "feature_name_fr": "Dunnville - Caledonia - Haldimand",
+    "province": "ON",
+    "status_en": "continued",
+    "status_fr": "maintenue",
+    "feature_id": "fea1-1153"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "174302073219684003202612220503_fea1-1234",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -78.65506628,
+        44.79440348
+       ],
+       [
+        -78.64613457,
+        44.77466562
+       ],
+       [
+        -78.6302699,
+        44.73978291
+       ],
+       [
+        -78.61025539,
+        44.69453593
+       ],
+       [
+        -78.55809498,
+        44.58037831
+       ],
+       [
+        -78.52737969,
+        44.5499188
+       ],
+       [
+        -78.51931369,
+        44.53320862
+       ],
+       [
+        -78.49267496,
+        44.50008307
+       ],
+       [
+        -78.36614037,
+        44.4998127
+       ],
+       [
+        -78.19630844,
+        44.4994513
+       ],
+       [
+        -78.12898974,
+        44.92026522
+       ],
+       [
+        -78.65506628,
+        44.79440348
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -78.51029534,
+        44.5001029
+       ],
+       [
+        -78.51296153,
+        44.50010631
+       ],
+       [
+        -78.51296121,
+        44.5001056
+       ],
+       [
+        -78.51029534,
+        44.5001029
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "SPS",
+    "alert_type": "statement",
+    "alert_name_en": "special weather statement",
+    "alert_name_fr": "bulletin météorologique spécial",
+    "alert_short_name_en": "Special weather",
+    "alert_short_name_fr": "Météorologique spécial",
+    "publication_datetime": "2026-12-24T20:01:43.878Z",
+    "expiration_datetime": "2026-12-25T11:05:43.878Z",
+    "validity_datetime": "2026-12-24T19:55:00.000Z",
+    "event_end_datetime": "2026-12-25T09:00:00.000Z",
+    "alert_text_en": "Please continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to ONstorm@ec.gc.ca or post reports on social media using #ONStorm.",
+    "alert_text_fr": "Veuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoON@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #ONMeteo.",
+    "risk_colour_en": null,
+    "risk_colour_fr": null,
+    "confidence_en": null,
+    "confidence_fr": null,
+    "impact_en": null,
+    "impact_fr": null,
+    "feature_name_en": "Apsley - Woodview - Northern Peterborough County",
+    "feature_name_fr": "Apsley - Woodview - comté de Peterborough Nord",
+    "province": "ON",
+    "status_en": "ended",
+    "status_fr": "terminé",
+    "feature_id": "fea1-1234"
+   }
+  }
+ ]
+}

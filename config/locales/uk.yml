@@ -2254,7 +2254,11 @@ uk:
       robot_author: Автор-робот
     hazard_alerts:
       levels:
+        orange: Помаранчевий
+        red: Червоний
+        statement: Повідомлення
         unknown: Попередження
+        yellow: Жовтий
     host_nav:
       label: Навігація хоста
       toggle: Навігація хоста

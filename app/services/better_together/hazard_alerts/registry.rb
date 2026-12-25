@@ -5,7 +5,9 @@ module BetterTogether
     # Allow-list of alert providers. Hosts register more inside config.to_prepare:
     # Registry.register('my_service', 'MyApp::MyServiceAlerts').
     module Registry
-      BUILT_IN = {}.freeze
+      BUILT_IN = {
+        'environment_canada' => 'BetterTogether::HazardAlerts::Providers::EnvironmentCanada'
+      }.freeze
 
       class UnknownProvider < StandardError; end
 

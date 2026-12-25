@@ -48,3 +48,21 @@ Subclass `HazardAlerts::Providers::Base`, implement `fetch(scope)` and `level_sc
 - `external_key` is the alert's identity across fetches; the provider decides what it is.
 - Return `complete: false` for a truncated or partly unreadable response.
 - Never guess a level: pass through what the service publishes. Unknown keys show first, neutrally styled.
+
+## Environment Canada (`environment_canada`)
+
+Weather alerts from the `weather-alerts` collection on `api.weather.gc.ca`. Set `config: { province: NL }` to read
+one province. Area codes are forecast zone ids (the `FEATURE_ID` of `public-standard-forecast-zones`).
+
+| Feed | Stored |
+|---|---|
+| `risk_colour_en` red, orange, yellow | level, as published |
+| no colour on a statement | `statement` level |
+| no colour on anything else | unknown level (shown first) |
+| `impact_en` Moderate, High, Extreme | CAP severity Moderate, Severe, Extreme |
+| `status_en` | ended only when `ended`; `issued`, `continued` and `changed_from` are live |
+| `feature_id` and `alert_code` | identity |
+
+English and French text come from the feed. Data licence: ECCC Data Services End-use Licence (attribution shown).
+
+![From provider to core](../../diagrams/exports/png/hazard_alerts_provider_flow.png)

@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph Service
+        F[weather alert feed]
+        G[another country's feed]
+    end
+    subgraph Providers
+        E[EnvironmentCanada client and parser]
+        H[a host or future provider]
+    end
+    subgraph Core
+        N[AlertData in CAP terms]
+        S[LevelScheme]
+        R[RefreshSource]
+        DB[(alerts)]
+    end
+    F --> E --> N
+    G --> H --> N
+    E -. declares .-> S
+    H -. declares .-> S
+    N --> R --> DB
+    S --> V[pages and map]
+    DB --> V

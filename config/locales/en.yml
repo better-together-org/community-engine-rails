@@ -2218,7 +2218,11 @@ en:
       robot_author: Robot author
     hazard_alerts:
       levels:
+        orange: Orange
+        red: Red
+        statement: Statement
         unknown: Alert
+        yellow: Yellow
     host_nav:
       label: Host navigation
       toggle: Host navigation

@@ -2233,7 +2233,11 @@ es:
       robot_author: Autor robótico
     hazard_alerts:
       levels:
+        orange: Naranja
+        red: Rojo
+        statement: Boletín
         unknown: Alerta
+        yellow: Amarillo
     host_nav:
       label: Navegación del anfitrión
       toggle: Navegación del anfitrión
