@@ -32,6 +32,7 @@ module BetterTogether
         {
           'tags' => [settings.fetch('tag')],
           'summary' => settings.dig('summaries', action) || "#{SUMMARY.fetch(action)} #{schema.type.tr('_', ' ')}",
+          'description' => settings.dig('descriptions', action),
           'operationId' => "#{action}_#{schema.name}",
           'security' => security(action),
           'parameters' => parameters(action, path),
