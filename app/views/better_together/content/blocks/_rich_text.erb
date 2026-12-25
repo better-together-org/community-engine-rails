@@ -1,6 +1,6 @@
 
 <%= render layout: 'better_together/content/blocks/block', locals: { block: rich_text } do %>
   <%= cache rich_text.cache_key_with_version do %>
-    <%= rich_text.content %>
+    <%= with_heading_anchors(rich_text.content.to_s) %>
   <% end %>
 <% end %>

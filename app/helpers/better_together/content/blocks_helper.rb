@@ -4,6 +4,7 @@ module BetterTogether
   module Content
     # Helpers for Content Blocks
     module BlocksHelper # rubocop:todo Metrics/ModuleLength
+      include BetterTogether::Content::HeadingAnchorsHelper
       include BetterTogether::Content::RecordBlocksHelper
 
       TEMPLATE_TRANSLATION_KEYS = {

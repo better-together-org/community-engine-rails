@@ -8,7 +8,8 @@ module BetterTogether
     COLOR_KEYS = %w[primary primary_text accent accent_dark page_bg band body_text link
                     navbar_bg navbar_link footer_bg footer_link].freeze
     # Colours a theme may leave out; the page falls back to its other colours for them.
-    OPTIONAL_COLOR_KEYS = %w[section_nav_bg section_nav_text section_nav_border secondary secondary_text].freeze
+    OPTIONAL_COLOR_KEYS = %w[section_nav_bg section_nav_text section_nav_border secondary secondary_text
+                             nav_active_bg nav_active_text footer_border heading].freeze
     ALL_COLOR_KEYS = (COLOR_KEYS + OPTIONAL_COLOR_KEYS).freeze
     THEMES_PATH = BetterTogether::Engine.root.join('config/platform_themes.yml')
     FONT_STACKS = {
@@ -18,10 +19,15 @@ module BetterTogether
       'monospace' => 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
     }.freeze
     RADII = { 'none' => '0', 'small' => '0.25rem', 'medium' => '0.5rem', 'large' => '1rem' }.freeze
+    HEADING_SIZES = { 'compact' => %w[2rem 1.5rem 1.17rem], 'large' => %w[3rem 2.25rem 1.75rem] }.freeze
+    CONTENT_WIDTHS = { 'narrow' => '860px', 'standard' => '1000px', 'wide' => '1320px' }.freeze
+    # Settings chosen from a fixed list, with the values each accepts.
+    CHOICES = { 'heading_size' => HEADING_SIZES.keys, 'email_link_icon' => %w[enabled disabled],
+                'content_width' => CONTENT_WIDTHS.keys, 'header_layout' => %w[standard banner] }.freeze
     DARK_COLOR_KEYS = ALL_COLOR_KEYS.map { |key| "dark_#{key}" }.freeze
     MODE_KEYS = %w[dark_mode default_mode dark_source].freeze
     COLOR_MODES = %w[auto light dark].freeze
-    KEYS = (ALL_COLOR_KEYS + DARK_COLOR_KEYS + MODE_KEYS + %w[font radius preset]).freeze
+    KEYS = (ALL_COLOR_KEYS + DARK_COLOR_KEYS + MODE_KEYS + %w[font radius preset] + CHOICES.keys).freeze
     HEX = /\A#\h{6}\z/
     AA_NORMAL = 4.5
     AAA_NORMAL = 7.0
@@ -35,7 +41,8 @@ module BetterTogether
     ].freeze
     # Checked only when a theme sets these colours.
     OPTIONAL_CONTRAST_PAIRS = [['section_nav_text', 'section_nav_bg', AA_NORMAL],
-                               ['secondary_text', 'secondary', AA_NORMAL]].freeze
+                               ['secondary_text', 'secondary', AA_NORMAL],
+                               ['nav_active_text', 'nav_active_bg', AA_NORMAL], ['heading', 'page_bg', AA_NORMAL]].freeze
     ALL_CONTRAST_PAIRS = (CONTRAST_PAIRS + OPTIONAL_CONTRAST_PAIRS).freeze
     DEFAULT_PAGE_BG = '#ffffff'
     # Bootstrap 5.3 dark surfaces, used as the backdrop for pairs whose background is unset.
@@ -179,14 +186,20 @@ module BetterTogether
     end
 
     def self.invalid_value?(key, value)
+      allowed = allowed_values(key)
+      allowed ? allowed.exclude?(value) : !HEX.match?(value)
+    end
+
+    # The accepted values of a setting chosen from a list; nil for colours.
+    def self.allowed_values(key)
       case key
-      when 'preset' then themes.keys.exclude?(value)
-      when 'dark_mode' then %w[enabled disabled].exclude?(value)
-      when 'default_mode' then COLOR_MODES.exclude?(value)
-      when 'dark_source' then %w[derive custom].exclude?(value)
-      when 'font' then FONT_STACKS.exclude?(value)
-      when 'radius' then RADII.exclude?(value)
-      else !HEX.match?(value)
+      when 'preset' then themes.keys
+      when 'dark_mode' then %w[enabled disabled]
+      when 'default_mode' then COLOR_MODES
+      when 'dark_source' then %w[derive custom]
+      when 'font' then FONT_STACKS.keys
+      when 'radius' then RADII.keys
+      else CHOICES[key]
       end
     end
 
@@ -234,6 +247,7 @@ module BetterTogether
       'accent_dark' => [0.7, %w[page_bg], AA_NORMAL, 1.0], 'accent' => [0.6, %w[page_bg], AA_NON_TEXT, 1.0],
       'navbar_link' => [0.93, %w[navbar_bg], AA_NORMAL, 0.3],
       'section_nav_text' => [0.93, %w[section_nav_bg], AA_NORMAL, 0.3],
+      'heading' => [0.92, %w[page_bg band], AA_NORMAL, 0.3],
       'section_nav_border' => [0.6, %w[page_bg], AA_NON_TEXT, 1.0], 'footer_link' => [0.93, %w[footer_bg], AA_NORMAL, 0.3]
     }.freeze
 
@@ -342,6 +356,16 @@ module BetterTogether
                              'footer .navbar-brand', '#app-footer a:not(.dropdown-item)', '#app-footer .nav-link',
                              '#app-footer .navbar-text'].join(', ').freeze
 
+    # Outline buttons keep the page's text colour, readable in either colour mode; the border carries the theme.
+    def self.outline_button_rule(token)
+      colour = "var(--bts-#{token})"
+      text = "var(--bts-#{token}-text, #fff)"
+      ".btn-outline-#{token} { --bs-btn-color: var(--bs-emphasis-color); --bs-btn-border-color: #{colour}; " \
+        "--bs-btn-hover-bg: #{colour}; --bs-btn-hover-border-color: #{colour}; --bs-btn-hover-color: #{text}; " \
+        "--bs-btn-active-bg: #{colour}; --bs-btn-active-border-color: #{colour}; --bs-btn-active-color: #{text}; }"
+    end
+    private_class_method :outline_button_rule
+
     # Each rule is emitted only when its token is set. They override the neutral Bootstrap colours and the
     # light-only colours baked into the engine and host stylesheets, so a theme reads correctly whichever colour
     # mode is active (a dark theme shown in light mode, or a light theme in dark mode).
@@ -356,7 +380,8 @@ module BetterTogether
                    '.nav-pills { --bs-nav-pills-link-active-bg: var(--bts-primary); ' \
                    '--bs-nav-pills-link-active-color: var(--bts-primary-text, #fff); } ' \
                    '.badge.text-bg-primary, .badge.bg-primary { background-color: var(--bts-primary) !important; ' \
-                   'color: var(--bts-primary-text, #fff) !important; }',
+                   'color: var(--bts-primary-text, #fff) !important; } ' \
+                   "#{outline_button_rule('primary')}",
       'accent' => ':focus-visible { outline: 2px solid var(--bts-accent); outline-offset: 2px; } ' \
                   '.alert-primary { --bs-alert-border-color: var(--bts-accent); }',
       'accent_dark' => '.btn-secondary { --bs-btn-bg: var(--bts-accent-dark); --bs-btn-border-color: var(--bts-accent-dark); ' \
@@ -370,7 +395,11 @@ module BetterTogether
                      '--bs-btn-hover-color: var(--bts-secondary-text, #fff); ' \
                      '--bs-btn-active-bg: var(--bts-secondary); --bs-btn-active-border-color: var(--bts-secondary); ' \
                      '--bs-btn-active-color: var(--bts-secondary-text, #fff); } ' \
-                     '.btn-secondary:hover { filter: brightness(0.9); }',
+                     '.btn-secondary:hover { filter: brightness(0.9); } ' \
+                     '.badge.text-bg-secondary, .badge.bg-secondary { ' \
+                     'background-color: var(--bts-secondary) !important; ' \
+                     'color: var(--bts-secondary-text, #fff) !important; } ' \
+                     "#{outline_button_rule('secondary')}",
       'page_bg' => ':root { --bs-body-bg: var(--bts-page-bg); --bs-body-bg-rgb: var(--bts-page-bg-rgb); } ' \
                    'body { background-color: var(--bts-page-bg); } ' \
                    '.dropdown-menu { --bs-dropdown-bg: var(--bts-page-bg); } ' \
@@ -416,6 +445,22 @@ module BetterTogether
                        'footer .navbar, #app-footer .navbar { --bs-navbar-color: var(--bts-footer-link); ' \
                        '--bs-nav-link-color: var(--bts-footer-link); } ' \
                        'footer .navbar-toggler, #app-footer .navbar-toggler { color: var(--bts-footer-link); }',
+      'nav_active_bg' => '#main-nav .navbar-nav a.nav-link.nav-link.active, ' \
+                         '#main-nav .navbar-nav a.nav-link.nav-link[aria-current="page"], ' \
+                         '#main-nav .navbar-nav a.nav-link.nav-link:hover, ' \
+                         '#main-nav .navbar-nav a.nav-link.nav-link:focus-visible, ' \
+                         '#main-nav .dropdown-item[aria-current="page"] { background-color: var(--bts-nav-active-bg); ' \
+                         'color: var(--bts-nav-active-text, var(--bts-navbar-link)); border-bottom-color: transparent; ' \
+                         'border-radius: var(--bs-border-radius); opacity: 1; } ' \
+                         '#main-nav .navbar-nav a.nav-link.nav-link { padding-left: 0.8em; padding-right: 0.8em; }',
+      'footer_border' => '#app-footer { border-top: 4px solid var(--bts-footer-border); }',
+      'heading' => 'main { --bs-heading-color: var(--bts-heading); }',
+      'heading_size' => ':where(main) h1 { font-size: var(--bts-h1-size); } ' \
+                        ':where(main) h2 { font-size: var(--bts-h2-size); } ' \
+                        ':where(main) h3 { font-size: var(--bts-h3-size); }',
+      'content_width' => 'main .container { max-width: min(100%, var(--bts-content-width)); }',
+      'email_link_icon' => '.trix-content a[href^="mailto:"]:not(:has(i))::before, ' \
+                           '.content_rich_text a[href^="mailto:"]:not(:has(i))::before { content: none; margin: 0; }',
       'font' => 'body, h1, h2, h3, h4, h5, h6, p { font-family: var(--bts-font); }',
       'radius' => ':root { --bs-border-radius: var(--bts-radius); }'
     }.freeze
@@ -469,6 +514,7 @@ module BetterTogether
       vars = self.class.with_rgb_companions(values.slice(*ALL_COLOR_KEYS))
       vars['--bts-font'] = FONT_STACKS[self['font']] if self['font']
       vars['--bts-radius'] = RADII[self['radius']] if self['radius']
+      vars.merge!(size_variables, nav_active_text_variables)
       vars
     end
 
@@ -493,6 +539,22 @@ module BetterTogether
 
     private
 
+    # Without a chosen text colour, black or white, whichever reads on the highlight in both colour modes.
+    def nav_active_text_variables
+      background = self['nav_active_bg']
+      return {} if background.blank? || self['nav_active_text'].present?
+
+      text = %w[#000000 #ffffff].max_by { |colour| self.class.contrast_ratio(colour, background) }
+      { '--bts-nav-active-text' => text }
+    end
+
+    def size_variables
+      sizes = HEADING_SIZES.fetch(self['heading_size'], [])
+      variables = sizes.each_with_index.to_h { |size, index| ["--bts-h#{index + 1}-size", size] }
+      variables['--bts-content-width'] = CONTENT_WIDTHS[self['content_width']] if self['content_width']
+      variables
+    end
+
     # Same custom properties under Bootstrap 5.3's dark colour mode.
     def dark_block
       tokens = dark_values
@@ -502,7 +564,9 @@ module BetterTogether
     end
 
     def consumer_rules
-      RULES.slice(*values.keys).values.join("\n")
+      rules = RULES.slice(*values.keys) # header_layout has no rule: the header renders it
+      rules = rules.except('email_link_icon') unless self['email_link_icon'] == 'disabled'
+      rules.values.join("\n")
     end
   end
 end

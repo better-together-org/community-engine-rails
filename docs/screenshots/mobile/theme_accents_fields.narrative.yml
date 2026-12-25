@@ -1,0 +1,13 @@
+---
+title: Menu, footer and heading
+audience:
+- organizer
+- developer
+journey_step: Optional colours and choices, with contrast checks.
+callouts:
+- :id: theme_accents_fields
+  :title: Menu, footer and heading
+  :description: Optional colours and choices, with contrast checks.
+accessibility_notes: The current menu item is marked by aria-current and by colour.
+slug: theme_accents_fields
+device: mobile

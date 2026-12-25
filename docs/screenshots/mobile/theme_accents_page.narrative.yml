@@ -1,0 +1,13 @@
+---
+title: Theme accents
+audience:
+- organizer
+- developer
+journey_step: Current menu item, heading and footer border come from the theme.
+callouts:
+- :id: theme_accents_page
+  :title: Theme accents
+  :description: Current menu item, heading and footer border come from the theme.
+accessibility_notes: The current menu item is marked by aria-current and by colour.
+slug: theme_accents_page
+device: mobile
