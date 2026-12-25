@@ -17,7 +17,8 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
   let(:community) { create(:better_together_community) }
   let(:role) { BetterTogether::Role.find_by(identifier: 'community_member') || create(:better_together_role) }
   let(:target_person) do
-    regular_user.person.tap { |person| person.update!(privacy: 'community') }
+    # Set directly: opening a claimed profile needs the person's own consent, which this spec is not about.
+    regular_user.person.tap { |person| person.update_columns(privacy: 'community') } # rubocop:disable Rails/SkipsModelValidations
   end
   let!(:community_manager_membership) { make_community_organizer(manager_user, community) }
 

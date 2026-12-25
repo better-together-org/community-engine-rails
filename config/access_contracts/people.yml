@@ -121,6 +121,12 @@ resources:
           - {personas: [community_organizer], states: [unclaimed], outcome: deny, rule: default_deny,
              reason: "Organizers edit an unclaimed profile only with the opt-in manage_unclaimed_profiles grant; no default role holds it."}
           - {outcome: deny, rule: default_deny, reason: "Only the person (or an opt-in update_person grant) edits a claimed profile."}
+      change_visibility:
+        states: [community, private, unclaimed]
+        rows:
+          - {personas: [record_owner], states: [unclaimed], outcome: na}
+          - {personas: [record_owner], outcome: allow, rule: self, reason: "Only the person chooses how open their profile is, after accepting the profile agreement."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else may choose for a person; staff can only lower visibility through ordinary edits."}
       suspend:
         states: [claimed, unclaimed]
         rows:

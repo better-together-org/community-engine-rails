@@ -1,0 +1,14 @@
+flowchart TD
+  A[Person asks to change their profile visibility] --> B{Is it their own profile?}
+  B -->|no| NO[Refused]
+  B -->|yes| D{Opening it further?}
+  D -->|no| SAVE[Save the new level]
+  D -->|yes| C{profile_visibility gate on for this platform?}
+  C -->|no| NO
+  C -->|yes| E{Profile Publishing Agreement accepted, now or before?}
+  E -->|no| NO
+  E -->|yes| REC[Record the acceptance if given now] --> SAVE
+  SAVE --> F{Level below the personal community?}
+  F -->|yes| LOW[Lower the personal community too]
+  F -->|no| LOG[Log who changed what]
+  LOW --> LOG

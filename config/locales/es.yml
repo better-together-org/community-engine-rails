@@ -590,6 +590,12 @@ es:
                 pública
             visibility_strategy:
               inclusion: debe ser autenticado o permiso
+        better_together/person:
+          attributes:
+            privacy:
+              agreement_required: requiere que aceptes el Acuerdo de publicación de
+                perfil
+              only_self: solo puede abrirlo la persona a quien pertenece
         better_together/person_deletion_request:
           attributes:
             base:

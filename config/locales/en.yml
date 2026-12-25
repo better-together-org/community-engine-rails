@@ -600,6 +600,11 @@ en:
               cannot_be_used_with_public_privacy: cannot be used with public privacy
             visibility_strategy:
               inclusion: must be either authenticated or permission
+        better_together/person:
+          attributes:
+            privacy:
+              agreement_required: needs your agreement to the Profile Publishing Agreement
+              only_self: can only be opened by the person it belongs to
         better_together/person_deletion_request:
           attributes:
             base:

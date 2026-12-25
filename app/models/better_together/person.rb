@@ -434,6 +434,29 @@ module BetterTogether
       end
     end
 
+    # Once a profile has an account, confirmed or not, only its person opens it, after accepting the
+    # profile agreement. This replaces the content publishing agreement; other profiles keep that one.
+    def require_publishing_agreement_for_public_visibility
+      return super if new_record? || user.blank?
+      return unless opening_profile?
+
+      errors.add(:privacy, :only_self) unless ::Current.agent == self
+      errors.add(:privacy, :agreement_required) unless BetterTogether::ProfileVisibility.agreement_accepted?(self)
+    end
+
+    def opening_profile?
+      will_save_change_to_privacy? && !externally_governed_privacy? &&
+        BetterTogether::ProfileVisibility.opening?(privacy_in_database, privacy)
+    end
+
+    # The personal community follows downward only: opening it would list it in the communities directory.
+    def lower_personal_community_privacy
+      return unless community && BetterTogether::ProfileVisibility.opening?(privacy, community.privacy)
+
+      # Written directly: an invalid older community must not stop its person going private.
+      community.update_columns(privacy:, updated_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
+    end
+
     def after_record_created
       return unless community
 
@@ -506,6 +529,8 @@ module BetterTogether
 
       self
     end
+
+    after_update :lower_personal_community_privacy, if: :saved_change_to_privacy?
 
     include ::BetterTogether::RemoveableAttachment
   end

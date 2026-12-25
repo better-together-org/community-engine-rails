@@ -582,6 +582,11 @@ uk:
                 особи, цільової особи та активного підключення платформи
             target:
               must_be_person: повинна бути особою
+        better_together/person:
+          attributes:
+            privacy:
+              agreement_required: потребує вашої згоди з Угодою про публікацію профілю
+              only_self: може відкрити лише людина, якій належить профіль
         better_together/person_deletion_request:
           attributes:
             base:
