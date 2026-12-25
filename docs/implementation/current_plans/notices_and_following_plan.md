@@ -47,11 +47,33 @@ Important notices reach members by default. Every kind can be switched off.
 
 Each criterion has a model, request, policy or job spec **and** an end-to-end browser spec under
 `spec/features/notices/`, with the id in the example description. Mail criteria read the captured email
-and follow its link. Nothing closes on a skipped or pending spec. The table of id to spec file is filled
-in by the PR that delivers the criterion.
+and follow its link. Nothing closes on a skipped or pending spec.
 
-Following and muting (N3): AC-N13 to AC-N17 are in `spec/features/notices/following_spec.rb`, with model, policy,
-API and DOM contract specs for `Follow`.
+| Id | Browser specs | Other specs |
+|---|---|---|
+| AC-N1 | `features/notices/notice_preferences_spec.rb` | - |
+| AC-N2 | `features/notices/notice_preferences_spec.rb` | `jobs/better_together/broadcast_delivery_job_spec.rb` |
+| AC-N3 | `features/notices/notice_preferences_spec.rb` | `jobs/better_together/broadcast_delivery_job_spec.rb` |
+| AC-N4 | `features/notices/notice_preferences_spec.rb` | - |
+| AC-N5 | `features/notices/notice_preferences_spec.rb` | `requests/better_together/notice_unsubscribes_spec.rb` |
+| AC-N6 | `features/notices/notice_preferences_spec.rb` | - |
+| AC-N7 | `features/notices/broadcasts_spec.rb` | - |
+| AC-N8 | `features/notices/broadcast_safeguards_spec.rb`<br>`features/notices/broadcasts_spec.rb` | `jobs/better_together/broadcast_delivery_job_spec.rb` |
+| AC-N9 | `features/notices/broadcasts_spec.rb` | `requests/better_together/api/v1/broadcasts_api_spec.rb` |
+| AC-N10 | `features/notices/broadcasts_spec.rb` | - |
+| AC-N11 | `features/notices/broadcast_safeguards_spec.rb`<br>`features/notices/broadcasts_spec.rb` | `policies/better_together/broadcast_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb` |
+| AC-N12 | `features/notices/broadcasts_spec.rb` | `requests/better_together/api/v1/broadcasts_api_spec.rb` |
+| AC-N13 | `features/notices/following_spec.rb` | - |
+| AC-N14 | `features/notices/following_spec.rb` | - |
+| AC-N15 | `features/notices/following_spec.rb` | - |
+| AC-N16 | `features/notices/following_spec.rb` | - |
+| AC-N17 | `features/notices/following_spec.rb` | - |
+| AC-S1 | `features/forum/rich_replies_spec.rb`<br>`features/notices/broadcasts_spec.rb` | - |
+| AC-X1 | `features/categories/category_colors_spec.rb`<br>`features/forum/topics_spec.rb`<br>`features/notices/broadcasts_spec.rb`<br>`features/notices/narrow_screens_spec.rb` | - |
+| AC-X2 | `features/notices/following_spec.rb` | `policies/better_together/follow_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb` |
+| AC-X3 | `features/notices/broadcast_safeguards_spec.rb`<br>`features/notices/broadcasts_spec.rb` | `models/better_together/follow_spec.rb`<br>`policies/better_together/broadcast_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb`<br>`services/better_together/seeds/platform_export_broadcasts_spec.rb` |
+| AC-X4 | `features/portability_and_api_parity_spec.rb` | `services/better_together/seeds/platform_export_broadcasts_spec.rb` |
+| AC-X5 | `features/portability_and_api_parity_spec.rb` | `requests/better_together/api/v1/broadcasts_api_spec.rb`<br>`requests/better_together/api/v1/categories_api_spec.rb`<br>`requests/better_together/api/v1/comments_api_spec.rb`<br>`requests/better_together/api/v1/follows_api_spec.rb`<br>`requests/better_together/api/v1/post_read_states_api_spec.rb` |
 
 ## Design
 
