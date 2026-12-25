@@ -13,11 +13,12 @@ module BetterTogether
         belongs_to :member,
                    class_name: member_class,
                    touch: true
-        belongs_to :role, -> { where(resource_type: joinable_class) }
+        belongs_to :role, -> { where(resource_type: BetterTogether::Membership.role_resource_types(joinable_class)) }
 
         validates :member, :role, :joinable, presence: true
         validate :role_not_already_held
         validate :role_belongs_to_joinable_platform
+        validate :role_fits_joinable
       end
 
       def self.extra_permitted_attributes
@@ -25,7 +26,28 @@ module BetterTogether
       end
     end
 
+    # The joinable class plus any registered subtypes of it (CommunitySubtype), whose roles it can hold.
+    def self.role_resource_types(joinable_class)
+      base = joinable_class.constantize
+      subtypes = Resourceful.allowed_resource_classes.select { |name| name.safe_constantize&.then { |klass| klass < base } }
+
+      [joinable_class, *subtypes]
+    end
+
     private
+
+    # A subtype's own roles belong to that subtype: an ordinary community, or another subtype, cannot hold them.
+    def role_fits_joinable
+      return if role.blank? || joinable.blank? || !subtype_role?
+
+      errors.add(:role, :invalid) unless joinable.class.ancestors.map(&:name).include?(role.resource_type)
+    end
+
+    def subtype_role?
+      base = self.class.reflect_on_association(:joinable).klass
+
+      BetterTogether::Membership.role_resource_types(base.name).drop(1).include?(role.resource_type)
+    end
 
     # A role can be held again in a later term, but not twice over the same period. Ended rows are history.
     def role_not_already_held

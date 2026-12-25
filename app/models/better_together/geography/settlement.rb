@@ -12,6 +12,7 @@ module BetterTogether
       include Protected
       include PrimaryCommunity
       include SettlementRecords
+      include Versioned
       include Attachments::Images
 
       attachable_cover_image
