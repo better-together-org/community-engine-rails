@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:02:10Z",
+  "generated_at": "2026-12-25T02:17:10Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -20184,12 +20184,12 @@
               "string"
             ],
             [
-              "source",
+              "reviewed_digest",
               "string"
             ],
             [
-              "private_details",
-              "text"
+              "source",
+              "string"
             ]
           ],
           "validations": [

@@ -2976,6 +2976,7 @@ Table "better_together_reports" {
   "source" varchar [not null, default: 'person']
   "monitoring_digest" varchar
   "held_at" timestamp
+  "reviewed_digest" varchar
 
   indexes {
     "category" [name: "index_better_together_reports_on_category"]
