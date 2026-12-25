@@ -104,6 +104,11 @@ module BetterTogether
         base_scope.where(query).distinct
       end
 
+      # Partners on this platform, for surfaces that may name them without listing them.
+      def conversation_partners
+        platform_scoped(scope).where(id: conversation_partner_ids)
+      end
+
       # People sharing a conversation with the agent, minus blocks in either direction.
       def conversation_partner_ids
         return [] unless agent

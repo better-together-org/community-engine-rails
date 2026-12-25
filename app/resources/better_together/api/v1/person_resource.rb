@@ -49,6 +49,17 @@ module BetterTogether
         filter :privacy
         filter :identifier
 
+        # Conversation endpoints set :conversation_identity so participants and senders stay named.
+        def self.records(options = {})
+          visible = super
+          return visible unless options.dig(:context, :conversation_identity)
+
+          user = options.dig(:context, :current_user)
+          partners = ::BetterTogether::PersonPolicy::Scope.new(user, ::BetterTogether::Person).conversation_partners
+          _model_class.where(id: visible.reorder(nil).select(:id))
+                      .or(_model_class.where(id: partners.select(:id)))
+        end
+
         # Custom attribute methods
         def handle
           @model.identifier

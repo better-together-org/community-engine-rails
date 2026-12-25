@@ -36,6 +36,17 @@
 													<% end %>
 										</li>
 										<% end %>
+											<%# A partner whose profile is closed to you must still be reportable. %>
+											<% conversation.participants.each do |participant| %>
+												<% next if participant == current_person || policy(participant).show? %>
+												<li>
+													<%= link_to new_report_path(locale: I18n.locale, reportable_type: 'BetterTogether::Person', reportable_id: participant.id),
+														class: 'btn conversation-report-participant', data: { turbo_frame: '_top' } do %>
+														<i class="fas fa-flag me-1" aria-hidden="true"></i>
+														<%= t('.report_participant', name: participant.name) %>
+													<% end %>
+												</li>
+											<% end %>
 											<%# TODO: Implement conversation owner can delete/archive a conversation %>
 												<!-- <li>
 												<hr class="dropdown-divider">

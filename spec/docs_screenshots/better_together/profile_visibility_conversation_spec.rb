@@ -57,6 +57,16 @@ RSpec.describe 'Documentation screenshots for profile visibility in conversation
       end
     end
 
+    it "captures the conversation menu, #{variant}" do
+      capture("profile_visibility_report_menu_#{variant}",
+              title: 'Report a participant', annotated:, selector: '.conversation-report-participant',
+              step: 'A partner whose profile is closed to you can still be reported.') do
+        visit better_together.conversation_path(conversation, locale:)
+        find('.conversation-details [data-bs-toggle="dropdown"]').click
+        expect(page).to have_css('.conversation-report-participant', visible: true)
+      end
+    end
+
     it "captures the partner profile address, #{variant}" do
       capture("profile_visibility_partner_profile_#{variant}",
               title: 'Private profile address', annotated:, selector: 'main h1, #main-content h1, h1',

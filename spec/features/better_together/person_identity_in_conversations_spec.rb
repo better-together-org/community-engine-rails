@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Profile visibility in conversations', :accessibility, :js do
+RSpec.describe 'Profile visibility in conversations', :accessibility, :js, :no_auth do
   include BetterTogether::CapybaraFeatureHelpers
 
   let(:locale) { I18n.default_locale }
@@ -20,12 +20,22 @@ RSpec.describe 'Profile visibility in conversations', :accessibility, :js do
   it 'names a private conversation partner without linking or opening their profile (AC-V10)' do
     visit better_together.conversation_path(conversation, locale:)
 
-    expect(page).to have_css('.conversation-participants', text: 'Quiet Partner')
+    expect(page).to have_css('.conversation-participants', text: 'Quiet Partner', wait: 15)
     expect(page).to have_no_link('Quiet Partner')
 
     visit better_together.person_path(partner, locale:)
     expect(page).to have_text('Page Not Found')
     expect(page).to have_no_text('Quiet Partner')
+  end
+
+  it 'keeps a private conversation partner reportable' do
+    visit better_together.conversation_path(conversation, locale:)
+    find('.conversation-details [data-bs-toggle="dropdown"]').click
+    click_link 'Report Quiet Partner'
+
+    expect(page).to have_current_path(/reports/, wait: 15)
+    expect(page).to have_css('form', text: /\S/)
+    expect(page).to have_no_text('Page Not Found')
   end
 
   it 'offers no visibility control on the profile form (AC-V8)' do

@@ -1475,6 +1475,7 @@ uk:
         edit_conversation: Редагувати розмову
         leave_conversation: Покинути розмову
         options_tooltip: Параметри розмови
+        report_participant: Поскаржитися на %{name}
       empty:
         no_messages: Повідомлень поки що немає. Чому б не почати розмову?
       errors:
