@@ -61,11 +61,7 @@
                 <% if @post.respond_to?(:categories) && @post.categories.any? %>
                   <div class="ms-sm-3">
                     <% @post.categories.each do |cat| %>
-                      <% if (policy(cat).show? rescue false) %>
-                        <%= link_to cat.to_s, cat, class: 'badge bg-secondary text-decoration-none me-1', title: cat.to_s %>
-                      <% else %>
-                        <span class="badge bg-secondary text-decoration-none me-1" aria-hidden="true"><%= cat.to_s %></span>
-                      <% end %>
+                      <%= category_chip(cat, link: (cat if policy(cat).show?)) %>
                     <% end %>
                   </div>
                 <% end %>

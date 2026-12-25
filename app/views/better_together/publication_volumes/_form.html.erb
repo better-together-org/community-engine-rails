@@ -1,0 +1,25 @@
+<%= form_with(model: volume, url: url, skip_default_ids: false, id: dom_id(volume, :form)) do |form| %>
+  <%= render 'layouts/better_together/errors', object: volume if volume.errors.any? %>
+
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6">
+      <%= form.label :number, t('better_together.publications.form.volume_number'), class: 'form-label' %>
+      <%= form.number_field :number, min: 1, required: true, class: 'form-control' %>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :year, t('better_together.publications.form.year'), class: 'form-label' %>
+      <%= form.number_field :year, min: 1, class: 'form-control' %>
+    </div>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_string_field', model: volume, form:, attribute: 'title' %>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_rich_text_field', model: volume, form:, attribute: 'description' %>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/fields/attachments/cover_image', form: form %>
+  </div>
+
+  <%= render 'better_together/publications/form_actions', form:, cancel_path: %>
+<% end %>

@@ -97,9 +97,11 @@ module BetterTogether
              BetterTogether::Content::EventsBlock,
              BetterTogether::Content::PostsBlock
           "#{block.block_name} — limit #{block.item_limit}"
+        when BetterTogether::Content::PublicationIssuesBlock
+          "publication_id=#{block.publication_id} limit #{block.item_limit}"
         when BetterTogether::Content::NavigationAreaBlock
           "nav_area_id=#{block.navigation_area_id}"
-        when BetterTogether::Content::FileDownloadBlock
+        when BetterTogether::Content::FileDownloadBlock, BetterTogether::Content::PdfReaderBlock
           "upload_id=#{block.upload_id}"
         when BetterTogether::Content::ImageGalleryBlock
           "images=#{block.parsed_image_ids.size} layout=#{block.layout}"

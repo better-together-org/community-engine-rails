@@ -1,0 +1,11 @@
+{
+  "name": "publication_empty_plain",
+  "device": "desktop",
+  "url": "/en/publications/new-bulletin",
+  "title": "New bulletin | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb"
+}

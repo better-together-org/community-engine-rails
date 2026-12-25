@@ -1,0 +1,40 @@
+<% content_for :page_title, @publication.title %>
+<% content_for :meta_description, publication_summary(@publication.description) %>
+<% content_for :og_image, main_app.url_for(@publication.cover_image) if @publication.cover_image.attached? %>
+
+<div class="container my-4" id="<%= dom_id(@publication) %>">
+  <%= render 'better_together/publications/breadcrumbs', current: @publication.title %>
+
+  <header class="mb-4">
+    <h1><%= @publication.title %></h1>
+    <div class="trix-content"><%= @publication.description %></div>
+    <%= render 'better_together/shared/credits', record: @publication %>
+  </header>
+
+  <% if current_person && policy(@publication).update? %>
+    <div class="d-flex flex-wrap gap-2 mb-3 publication-actions">
+      <%= link_to t('better_together.publications.form.edit_publication'),
+                  better_together.edit_publication_path(@publication.identifier, locale: I18n.locale),
+                  class: 'btn btn-outline-primary', id: 'edit-publication-btn' %>
+      <% if policy(BetterTogether::PublicationVolume.new(publication: @publication)).create? %>
+        <%= link_to t('better_together.publications.form.new_volume'),
+                    better_together.new_publication_volume_path(@publication.identifier, locale: I18n.locale),
+                    class: 'btn btn-outline-primary', id: 'new-publication-volume-btn' %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @issues.empty? %>
+    <p class="text-body-secondary"><%= t('better_together.publications.no_issues') %></p>
+  <% end %>
+  <% if @volumes.any? %>
+    <ul class="row row-cols-1 row-cols-md-2 list-unstyled g-3 mb-4" id="publication-volumes">
+      <% @volumes.each do |volume| %>
+        <li class="col">
+          <%= render 'better_together/publication_volumes/volume_card',
+                     volume:, issues: @issues.fetch(volume.id, []) %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

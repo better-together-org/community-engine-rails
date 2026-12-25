@@ -1,0 +1,11 @@
+{
+  "name": "contribution_fields_page_before_plain",
+  "device": "desktop",
+  "url": "/en/pages/field-guide/edit",
+  "title": "Edit Field guide | Pages | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_credits",
+  "flow": "credit_contributor",
+  "source_spec": "./spec/docs_screenshots/better_together/zz_contribution_before_spec.rb"
+}

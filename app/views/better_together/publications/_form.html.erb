@@ -1,0 +1,33 @@
+<%= form_with(model: publication, url: url, skip_default_ids: false, id: dom_id(publication, :form),
+              data: { controller: 'better_together--form-validation' }) do |form| %>
+  <%= render 'layouts/better_together/errors', object: publication if publication.errors.any? %>
+
+  <% if publication.new_record? %>
+    <div class="mb-3">
+      <%= form.label :community_id, BetterTogether::Community.model_name.human, class: 'form-label' %>
+      <%= form.select :community_id, @communities.map { |community| [community.name, community.id] }, {},
+                      class: 'form-select' %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_string_field', model: publication, form:, attribute: 'title' %>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/translated_rich_text_field', model: publication, form:, attribute: 'description' %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :privacy, BetterTogether::Publication.human_attribute_name(:privacy), class: 'form-label' %>
+    <%= privacy_field(form:, klass: publication.class) %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :published_at, t('better_together.publications.form.published_at'), class: 'form-label' %>
+    <%= form.datetime_field :published_at, include_seconds: false, class: 'form-control' %>
+  </div>
+  <div class="mb-3">
+    <%= render 'better_together/shared/fields/attachments/cover_image', form: form %>
+  </div>
+  <%= contributions_fieldset(form:, record: publication) %>
+
+  <%= render 'better_together/publications/form_actions', form:, cancel_path: %>
+<% end %>

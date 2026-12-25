@@ -38,6 +38,14 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
     }
+    class BetterTogether__Api__V1__CategoriesController["Api::V1::CategoriesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization
+    }
+    class BetterTogether__Api__V1__CommentsController["Api::V1::CommentsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, PerUserThrottling
+    }
     class BetterTogether__Api__V1__CommunitiesController["Api::V1::CommunitiesController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
@@ -135,6 +143,22 @@ classDiagram
       concerns: Api::LocaleScoping, Api::OauthAuthorization
     }
     class BetterTogether__Api__V1__PersonDeletionRequestsController["Api::V1::PersonDeletionRequestsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization
+    }
+    class BetterTogether__Api__V1__PublicationArticlesController["Api::V1::PublicationArticlesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::PublicationCredentialLimit
+    }
+    class BetterTogether__Api__V1__PublicationIssuesController["Api::V1::PublicationIssuesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::PublicationCredentialLimit
+    }
+    class BetterTogether__Api__V1__PublicationVolumesController["Api::V1::PublicationVolumesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::PublicationCredentialLimit
+    }
+    class BetterTogether__Api__V1__PublicationsController["Api::V1::PublicationsController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization
     }
@@ -364,6 +388,21 @@ classDiagram
       models: PlatformTrustedDomain
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__PublicationIssuesController["PublicationIssuesController"] {
+      <<Controller>>
+      models: PublicationIssue
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +7
+    }
+    class BetterTogether__PublicationVolumesController["PublicationVolumesController"] {
+      <<Controller>>
+      models: PublicationVolume
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +5
+    }
+    class BetterTogether__PublicationsController["PublicationsController"] {
+      <<Controller>>
+      models: Publication
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
+    }
     class BetterTogether__QuotaGrantsController["QuotaGrantsController"] {
       <<Controller>>
       models: QuotaGrant
@@ -469,7 +508,7 @@ classDiagram
     class BetterTogether__CommentConfig["CommentConfig"] {
       <<Model>>
       table: better_together_comment_configs
-      concerns: BetterTogetherId, Seedable
+      concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: target: commentable, owner: seeds
     }
     class BetterTogether__ContactDetail["ContactDetail"] {
@@ -651,6 +690,40 @@ classDiagram
       concerns: BetterTogetherId, Seedable
       weak refs: owner: seeds
     }
+    class BetterTogether__Publication["Publication"] {
+      <<Model>>
+      table: better_together_publications
+      translates: description, slug, title
+      concerns: Attachments::Images, Authorable, BetterTogetherId, FriendlySlug +11
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
+    }
+    class BetterTogether__PublicationArticle["PublicationArticle"] {
+      <<Model>>
+      table: better_together_publication_articles
+      translates: slug, summary, title
+      concerns: Authorable, BetterTogetherId, FriendlySlug, Identifier +6
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
+    }
+    class BetterTogether__PublicationIssue["PublicationIssue"] {
+      <<Model>>
+      table: better_together_publication_issues
+      translates: overview, title
+      concerns: Attachments::Images, Authorable, BetterTogetherId, Metrics::Shareable +11
+      weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +17
+    }
+    class BetterTogether__PublicationIssuePage["PublicationIssuePage"] {
+      <<Model>>
+      table: better_together_publication_issue_pages
+      concerns: BetterTogetherId, PlatformScoped, PublicationPlatformConsistency, Seedable
+      weak refs: owner: seeds, owner: image_attachment
+    }
+    class BetterTogether__PublicationVolume["PublicationVolume"] {
+      <<Model>>
+      table: better_together_publication_volumes
+      translates: description, title
+      concerns: Attachments::Images, BetterTogetherId, PlatformScoped, PublicationPlatformConsistency +3
+      weak refs: owner: seeds, owner: string_translations, owner: rich_text_translations, owner: rich_text_description +5
+    }
     class BetterTogether__Quota["Quota"] {
       <<Model>>
       table: better_together_quotas
@@ -769,6 +842,8 @@ classDiagram
   BetterTogether__Api__Oauth__ApplicationsController --|> BetterTogether__ApplicationController
   BetterTogether__Api__V1__AuthorshipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__BlocksController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CategoriesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CommentsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__CommunitiesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__ConversationsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__EventsController --|> BetterTogether__Api__ApplicationController
@@ -794,6 +869,10 @@ classDiagram
   BetterTogether__Api__V1__PersonCommunityMembershipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDataExportsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDeletionRequestsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationArticlesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationIssuesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationVolumesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PublicationsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaBalancesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaUsagesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotasController --|> BetterTogether__Api__ApplicationController
@@ -851,6 +930,12 @@ classDiagram
   BetterTogether__PlatformSnippetsController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformTrustedDomainsController ..> BetterTogether__PlatformTrustedDomain : manages
   BetterTogether__PlatformTrustedDomainsController --|> BetterTogether__ApplicationController
+  BetterTogether__PublicationIssuesController ..> BetterTogether__PublicationIssue : manages
+  BetterTogether__PublicationIssuesController --|> BetterTogether__ApplicationController
+  BetterTogether__PublicationVolumesController ..> BetterTogether__PublicationVolume : manages
+  BetterTogether__PublicationVolumesController --|> BetterTogether__ApplicationController
+  BetterTogether__PublicationsController ..> BetterTogether__Publication : manages
+  BetterTogether__PublicationsController --|> BetterTogether__ApplicationController
   BetterTogether__QuotaGrantsController ..> BetterTogether__QuotaGrant : manages
   BetterTogether__QuotaGrantsController --|> BetterTogether__ApplicationController
   BetterTogether__RedirectsController ..> BetterTogether__Redirect : manages
@@ -875,6 +960,7 @@ classDiagram
   BetterTogether__AgentGrant --> BetterTogether__Person : granted_by
   BetterTogether__CommentAddedNotifier__Notification --> Noticed__Event : event
   BetterTogether__CommentAddedNotifier__Notification --> BetterTogether__Platform : platform
+  BetterTogether__CommentConfig --> BetterTogether__Platform : platform
   BetterTogether__ContactDetail --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__ContentSecurity__Item : item
@@ -947,6 +1033,17 @@ classDiagram
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Platform : platform
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Role : role
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Person : created_by
+  BetterTogether__Publication --> BetterTogether__Platform : platform
+  BetterTogether__Publication --> BetterTogether__Community : community
+  BetterTogether__PublicationArticle --> BetterTogether__Platform : platform
+  BetterTogether__PublicationArticle --> BetterTogether__PublicationIssue : issue
+  BetterTogether__PublicationIssue --> BetterTogether__Platform : platform
+  BetterTogether__PublicationIssue --> BetterTogether__PublicationVolume : volume
+  BetterTogether__PublicationIssue --> BetterTogether__Upload : upload
+  BetterTogether__PublicationIssuePage --> BetterTogether__Platform : platform
+  BetterTogether__PublicationIssuePage --> BetterTogether__PublicationIssue : issue
+  BetterTogether__PublicationVolume --> BetterTogether__Platform : platform
+  BetterTogether__PublicationVolume --> BetterTogether__Publication : publication
   BetterTogether__Quota --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Quota : quota

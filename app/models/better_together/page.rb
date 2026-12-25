@@ -7,6 +7,10 @@ module BetterTogether
   class Page < PlatformRecord # rubocop:disable Metrics/ClassLength
     include Attachments::Images
     include Authorable
+
+    def self.credits_listable?
+      true
+    end
     include Base64ImageInput
     # When adding authors via `author_ids=` or association ops, controllers can
     # set BetterTogether::Authorship.creator_context_id = current_person.id
@@ -76,6 +80,8 @@ module BetterTogether
     belongs_to :creator, class_name: 'BetterTogether::Person', optional: true, inverse_of: :created_pages
 
     accepts_nested_attributes_for :page_blocks, allow_destroy: true
+
+    validate :sidebar_nav_belongs_to_platform, if: :sidebar_nav_id_changed?
 
     translates :title, type: :string
     alias name title
@@ -261,6 +267,12 @@ module BetterTogether
     # to invalidate their navigation area cache. We only touch each distinct
     # navigation area once to avoid redundant writes when multiple items in
     # the same area link to this page.
+    def sidebar_nav_belongs_to_platform
+      return if sidebar_nav.nil? || [nil, platform_id].include?(sidebar_nav.platform_id)
+
+      errors.add(:sidebar_nav, :invalid)
+    end
+
     def touch_navigation_items
       return if BetterTogether.skip_navigation_touches
 

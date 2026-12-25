@@ -1,0 +1,10 @@
+flowchart TD
+  W[Web form] --> S[Reply creation service]
+  E[Reply by email] --> S
+  A[API] --> S
+  S --> P{CommentPolicy create?}
+  P -- no --> X[Refused, nothing stored]
+  P -- yes --> V{Valid and not locked?}
+  V -- no --> X
+  V -- yes --> C[Save reply on the commentable's platform]
+  C --> N[Notify after commit]

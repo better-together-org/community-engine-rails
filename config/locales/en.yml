@@ -690,9 +690,11 @@ en:
       better_together/content/mermaid_diagram: Mermaid Diagram
       better_together/content/navigation_area_block: Navigation Area
       better_together/content/page_block: Page Block
+      better_together/content/pdf_reader_block: PDF Reader
       better_together/content/people_block: People
       better_together/content/platform_block: Platform
       better_together/content/posts_block: Posts
+      better_together/content/publication_issues_block: Publication issues
       better_together/content/quote_block: Quote
       better_together/content/rich_text: Rich Text
       better_together/content/statistics_block: Statistics
@@ -739,6 +741,18 @@ en:
       better_together/platform_domain: Platform Domain
       better_together/platform_invitation: Platform Invitation
       better_together/post: Post
+      better_together/publication:
+        one: Publication
+        other: Publications
+      better_together/publication_article:
+        one: Publication article
+        other: Publication articles
+      better_together/publication_issue:
+        one: Publication issue
+        other: Publication issues
+      better_together/publication_volume:
+        one: Publication volume
+        other: Publication volumes
       better_together/redirect: Redirect
       better_together/resource_permission: Resource Permission
       better_together/role: Role
@@ -1031,6 +1045,21 @@ en:
         completed_message: Checklist complete
         items_title: Items
         no_items: No items to display
+    color_field:
+      help: 'Six-digit hex code such as #0072B2. Leave empty for no colour.'
+      picker: Pick a colour
+      preview: 'Preview:'
+      preview_name: Category name
+      swatches:
+        blue: Blue
+        green: Green
+        grey: Grey
+        orange: Orange
+        purple: Purple
+        red: Red
+        sky: Sky
+        yellow: Yellow
+      use_color: Use a colour
     color_mode:
       announce:
         dark: 'Colour mode: dark.'
@@ -1347,10 +1376,34 @@ en:
         navigation_area_block:
           not_found: Navigation area not found.
           select_prompt: "— Select a navigation area —"
+        pdf_reader_block:
+          close: Close reader
+          current_file: Current file
+          download: Download
+          empty: This file is not available.
+          frame_title: "%{name}, PDF reader"
+          fullscreen: Full screen
+          label_help: Name shown with the reader (optional, defaults to the file name)
+          not_a_pdf: is not a PDF
+          read: Read online
+          select_prompt: Choose a PDF
+          start_page: Open at page (optional)
         people_block:
           empty: No people to display.
+          people_filter:
+            all: Everyone
+            contributors: Contributors only
+            label: People to show
+          people_order:
+            label: Order
+            name: By name
+            newest: Newest first
         posts_block:
           empty: No posts to display.
+        publication_issues_block:
+          all_issues: All issues of %{name}
+          item_limit: Number of issues to show
+          select_prompt: Choose a publication
         resource_block:
           all_communities: All communities (platform-wide)
           resource_ids_help: If set, only these records will be displayed, ignoring
@@ -1438,6 +1491,8 @@ en:
         entry_help: Choose a contributor type, contributor, and role.
         heading: Contributors
         new_entry: New contributor
+        pages: Pages
+        pages_help: Page numbers for this credit, such as 12-15.
         person: Person
         preview_heading: Preview contributor attribution
         preview_hint: This is how the contributor byline will appear when contributor
@@ -1445,7 +1500,27 @@ en:
         remove: Remove contributor
         robot: Robot
         role: Role
+        search_people: Search for a person
         select_contributor: Select contributor
+      role_names:
+        artist: Artist
+        author: Author
+        cover_artist: Cover artist
+        editor: Editor
+        photographer: Photographer
+        translator: Translator
+      roles:
+        artist: Artists
+        author: Authors
+        cover_artist: Cover artists
+        editor: Editors
+        exchange_initiator: Exchange initiators
+        exchange_participant: Exchange participants
+        idea_source: Idea sources
+        moderator: Moderators
+        photographer: Photographers
+        reviewer: Reviewers
+        translator: Translators
     conversation_mailer:
       new_message_notification:
         from_address: New message via %{from_address}
@@ -3272,6 +3347,7 @@ en:
         time_zone:
           title: Time Zone
       show:
+        contributions_tab: Contributions
         memberships:
           showing_count: Showing %{shown} of %{total}
       submit:
@@ -4179,6 +4255,85 @@ en:
         platform: This platform is not public, so this content is only visible as
           %{level} for now. It goes live at the privacy you choose once the platform
           becomes public.
+    publications:
+      all_issues_in: All issues in %{name}
+      all_volumes: All volumes of %{name}
+      article_by: "%{title}, by %{names}"
+      breadcrumb: Breadcrumb
+      contents: Contents
+      contributors_tab: Contributors
+      download_pdf: Download PDF (%{size})
+      draft: Draft
+      edited_by: Edited by %{names}
+      file: Read this issue
+      form:
+        add_article: Add article
+        article_title: Article title
+        cancel: Cancel
+        delete_issue: Delete issue
+        delete_issue_warning: Delete this issue and its contents list?
+        delete_publication: Delete publication
+        delete_publication_warning: Delete this publication with all its volumes,
+          issues and articles?
+        delete_volume: Delete volume
+        delete_volume_warning: Delete this volume with all its issues and articles?
+        edit: Edit %{name}
+        edit_issue: Edit issue
+        edit_publication: Edit publication
+        edit_volume: Edit volume
+        existing_file: Use a file already added
+        file: Issue file
+        file_not_available: is not a file you can use
+        file_not_public: 'Readers cannot open the file yet: it is not public.'
+        issue_date: Issue date
+        issue_number: Issue number
+        make_file_public: Make this file public, so readers can open it
+        new_article: New article
+        new_issue: New issue
+        new_publication: New publication
+        new_volume: New volume
+        no_file: No file
+        not_a_pdf: must be a PDF
+        order: Order
+        page_count: Number of pages
+        page_image_name: 'These file names do not end with a page number: %{name}'
+        page_image_repeated: 'Two of these files have the same page number: %{name}'
+        page_images: Page pictures
+        page_images_count:
+          one: 1 page picture now.
+          other: "%{count} page pictures now."
+          zero: No page pictures yet.
+        page_images_help: Pictures of single pages, shown with that page's contributors.
+          End each file name with its page number, such as page-3.jpg.
+        published_at: Publish on
+        remove_article: Remove article
+        remove_page_images: Remove the current page pictures
+        save: Save
+        send_file: Or add a PDF
+        start_page: Starting page
+        volume_number: Volume number
+        year: Year
+      issue_count:
+        one: "%{count} issue"
+        other: "%{count} issues"
+      issue_number: Issue %{number}
+      issue_roles: 'On this issue: %{roles}'
+      month_format: "%B %Y"
+      neighbours: Before and after
+      no_issues: No issues have been published yet.
+      none: There are no publications yet.
+      overview_tab: Overview
+      page_number: Page %{number}
+      page_total:
+        one: "%{count} page"
+        other: "%{count} pages"
+      page_unknown: Page not identified
+      read_from_page: Read %{title} from page %{number}
+      report: Report this issue
+      role_total: "%{role}: %{count}"
+      title: Publications
+      volume_number: Volume %{number}
+      whole_issue: Whole issue
     quota_grants:
       created: Quota grant created.
       edit:
@@ -5829,11 +5984,14 @@ en:
     messages:
       accepted: must be accepted
       already_confirmed: was already confirmed, please try signing in
+      already_credited: is already credited in this role
       blank: can't be blank
+      cannot_move: cannot be moved to another publication
       confirmation: doesn't match %{attribute}
       confirmation_period_expired: needs to be confirmed within %{period}, please
         request a new one
       denied_for_trusted_domain: cannot be granted by an email domain
+      duplicate_contribution: The same contributor is listed twice in one role
       empty: can't be empty
       equal_to: must be equal to %{count}
       even: must be even
@@ -5859,6 +6017,8 @@ en:
       not_saved:
         one: '1 error prohibited this %{resource} from being saved:'
         other: "%{count} errors prohibited this %{resource} from being saved:"
+      not_the_publication_platform: must be on the same platform as the publication
+      not_the_record_platform: must be the same platform as the credited record
       odd: must be odd
       other_than: must be other than %{count}
       present: must be blank
@@ -6518,10 +6678,11 @@ en:
       host_dashboard: Host Dashboard
     confirm_delete: Confirm delete
     seed_export:
-      description: 'Download everything this platform owns as a seed packet: content,
-        files, navigation, redirects, roles, and its people and memberships. Sign-in
-        credentials are never included. You can import the packet when provisioning
-        a platform on another host.'
+      description: 'Download the parts of this platform that you can view as a seed
+        packet: content, files, navigation, redirects, roles, people and memberships.
+        Private content you cannot view is left out; the server operator can make
+        a full export. Sign-in credentials are never included. You can import the
+        packet when provisioning a platform on another host.'
       download: Download packet
       refresh: Refresh
       start: Prepare export

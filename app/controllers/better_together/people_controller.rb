@@ -203,12 +203,17 @@ module BetterTogether
       @past_events = all_events.select(&:past?)
     end
 
+    helper BetterTogether::PublicationsHelper
+
     PROFILE_TAB_PER_PAGE = 12
 
     def load_profile_content_collections
       @authored_pages         = load_authored_pages
       @contributed_pages      = load_contributed_pages
       @contributed_posts      = load_contributed_posts
+      @contributed_issues     = load_contributed_issues
+      @issue_credits          = BetterTogether::PublicationCredits.new(@person, @contributed_issues, pundit_user)
+      @credit_totals          = publication_credit_totals
       @agreement_participants = load_agreement_participants
     end
 
@@ -228,6 +233,31 @@ module BetterTogether
         BetterTogether::Post.where(id: @person.contributed_posts.select(:id)),
         page: params[:contributed_posts_page]
       )
+    end
+
+    # Issues the viewer may read in which the person is credited, on the issue or on one of its articles.
+    # Counts every visible credit, not only those on this page of the list.
+    def publication_credit_totals
+      records = {
+        BetterTogether::PublicationIssue => { volume: { publication: :community } },
+        BetterTogether::PublicationArticle => { issue: { volume: { publication: :community } } }
+      }.flat_map { |model, preload| policy_scope(model).where(id: credited_ids(model)).includes(preload).to_a }
+      BetterTogether::PublicationCredits.totals(records, @person) { |record| helpers.contributor_display_visible_for?(record) }
+    end
+
+    def load_contributed_issues
+      issues = policy_scope(BetterTogether::PublicationIssue)
+      articles = policy_scope(BetterTogether::PublicationArticle).where(id: credited_ids(BetterTogether::PublicationArticle))
+
+      issues.where(id: credited_ids(BetterTogether::PublicationIssue))
+            .or(issues.where(id: articles.select(:publication_issue_id)))
+            .includes(volume: :publication)
+            .newest_first
+            .page(params[:contributed_issues_page]).per(PROFILE_TAB_PER_PAGE)
+    end
+
+    def credited_ids(model)
+      BetterTogether::Authorship.where(author: @person, authorable_type: model.name).select(:authorable_id)
     end
 
     def load_agreement_participants

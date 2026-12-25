@@ -1,0 +1,37 @@
+<%# locals: (issue:, articles:) %>
+<% editors = publication_credit_names(issue, BetterTogether::Authorship::EDITOR_ROLE) %>
+<% meta = [publication_date(issue.issue_date),
+           editors && t('better_together.publications.edited_by', names: editors),
+           publication_page_count(issue)].compact %>
+<article class="publication-issue-summary d-flex flex-column flex-sm-row gap-3 border-top py-3" id="<%= dom_id(issue) %>">
+  <% if issue.cover_image.attached? %>
+    <%= cover_image_tag(issue, class: 'publication-cover-thumb rounded align-self-start', alt: '',
+                               width: 300, height: 400) %>
+  <% end %>
+  <div>
+    <h2 class="h5 mb-1">
+      <%= link_to issue.to_s, issue_page_path(issue) %>
+      <% unless issue.published? %>
+        <span class="badge text-bg-warning"><%= t('better_together.publications.draft') %></span>
+      <% end %>
+    </h2>
+    <% if meta.any? %>
+      <p class="small text-body-secondary mb-2 publication-issue-meta"><%= meta.join(" \u00b7 ") %></p>
+    <% end %>
+    <% if articles.any? %>
+      <ul class="publication-issue-contents mb-2">
+        <% articles.each do |article| %>
+          <% authors = publication_credit_names(article, BetterTogether::Authorship::AUTHOR_ROLE) %>
+          <li>
+            <%= authors ? t('better_together.publications.article_by', title: article.title, names: authors) : article.title %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <% if readable_pdf?(issue.upload) %>
+      <% download = t('better_together.publications.download_pdf', size: number_to_human_size(issue.upload.byte_size)) %>
+      <%= link_to download, better_together.short_file_download_path(issue.upload),
+                  class: 'publication-download', aria: { label: "#{download}: #{issue}" } %>
+    <% end %>
+  </div>
+</article>

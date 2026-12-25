@@ -1,0 +1,48 @@
+{
+  "name": "publication_issues_block_picker",
+  "device": "desktop",
+  "url": "/en/pages/read-the-latest/edit",
+  "title": "Edit Read the latest | Pages | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "publication_issues_block_picker",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_profile_and_block_spec.rb",
+  "callouts": [
+    {
+      "selector": "a[href*=\"PublicationIssuesBlock\"]",
+      "title": "Publications",
+      "bullets": [
+        "The new block among the others."
+      ],
+      "target": {
+        "x": 32.0,
+        "y": 929.390625,
+        "width": 322.25,
+        "height": 144.0,
+        "right": 354.25,
+        "bottom": 1073.390625,
+        "center_x": 193.125,
+        "center_y": 1001.390625
+      },
+      "avoid": {
+        "x": 32.0,
+        "y": 929.390625,
+        "width": 322.25,
+        "height": 144.0,
+        "right": 354.25,
+        "bottom": 1073.390625,
+        "center_x": 193.125,
+        "center_y": 1001.390625
+      },
+      "placement": {
+        "side": "right",
+        "x": 374.25,
+        "y": 935.39,
+        "width": 380,
+        "height": 132,
+        "score": 1085.75
+      }
+    }
+  ]
+}

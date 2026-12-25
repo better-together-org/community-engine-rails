@@ -1,0 +1,15 @@
+%% Page requests, privacy checks, file delivery, search and sitemap
+flowchart TD
+  req[GET /publications/...] --> found{Record on this platform?}
+  found -->|No| nf[404]
+  found -->|Yes| policy{Policy show?}
+  policy -->|No| nf
+  policy -->|Yes| scope[Children read through their policy scope]
+  scope --> page[Page]
+  page --> dl{UploadPolicy download?}
+  dl -->|No| noreader[No reader and no page links]
+  dl -->|Yes| reader[Reader loads the file from /f/id]
+  search[GET /search] --> sscope[Results filtered by each model's policy scope]
+  sscope --> page
+  gen[Sitemap job] --> public[Published, public records within the privacy ceiling]
+  public --> xml[Publication and issue addresses]

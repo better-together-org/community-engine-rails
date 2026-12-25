@@ -1,0 +1,16 @@
+<%# locals: (previous_link:, next_link:, all_label:, all_path:) %>
+<nav class="publication-neighbours border-top pt-3 mb-4" aria-label="<%= t('better_together.publications.neighbours') %>">
+  <div class="d-flex justify-content-between flex-wrap gap-3 mb-2">
+    <span>
+      <% if previous_link %>
+        <%= link_to "\u2190 #{previous_link.first}", previous_link.last, class: 'publication-previous', rel: 'prev' %>
+      <% end %>
+    </span>
+    <span>
+      <% if next_link %>
+        <%= link_to "#{next_link.first} \u2192", next_link.last, class: 'publication-next', rel: 'next' %>
+      <% end %>
+    </span>
+  </div>
+  <%= link_to all_label, all_path, class: 'publication-all' %>
+</nav>

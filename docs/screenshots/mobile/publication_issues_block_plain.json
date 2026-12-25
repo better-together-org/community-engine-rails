@@ -1,0 +1,11 @@
+{
+  "name": "publication_issues_block_plain",
+  "device": "mobile",
+  "url": "/en/read-the-latest",
+  "title": "Read the latest | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "publication_issues_block_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_profile_and_block_spec.rb"
+}

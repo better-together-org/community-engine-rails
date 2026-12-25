@@ -89,3 +89,25 @@
     text-align: start;
   }
 }
+
+// A publication cover beside its details, shown whole.
+// The second class outranks the full-width .cover-image rule.
+img.cover-image.publication-cover-thumb {
+  width: 8rem;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+// A cover card that shows the whole portrait cover.
+img.cover-image.card-img-portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 17 / 22;
+  object-fit: contain;
+}
+
+// Page pictures beside an issue's contributors.
+.publication-page-thumb-column {
+  width: 6rem;
+}

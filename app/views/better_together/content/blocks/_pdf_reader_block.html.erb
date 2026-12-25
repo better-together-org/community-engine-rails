@@ -1,0 +1,13 @@
+<%# locals: (pdf_reader_block:) -%>
+<% upload = pdf_reader_block.upload %>
+<%= render layout: 'better_together/content/blocks/block', locals: { block: pdf_reader_block } do %>
+  <% if upload.nil? || !upload.attached? || !policy(upload).download? %>
+    <p class="pdf-reader-block__empty text-muted">
+      <%= t('better_together.content.blocks.pdf_reader_block.empty') %>
+    </p>
+  <% else %>
+    <%= render 'better_together/shared/pdf_reader',
+               upload:, label: pdf_reader_block.display_label,
+               frame_id: dom_id(pdf_reader_block, :reader), start_page: pdf_reader_block.start_page %>
+  <% end %>
+<% end %>

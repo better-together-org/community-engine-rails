@@ -1,0 +1,11 @@
+{
+  "name": "publication_form_new_plain",
+  "device": "desktop",
+  "url": "/en/publications/new",
+  "title": "New publication | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "manage_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_forms_spec.rb"
+}

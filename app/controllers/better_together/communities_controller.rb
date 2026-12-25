@@ -110,10 +110,13 @@ module BetterTogether
 
     # DELETE /communities/1
     def destroy
-      @community.destroy
+      flash_message = if @community.destroy
+                        { notice: t('flash.generic.destroyed', resource: t('resources.community')) }
+                      else
+                        { alert: @community.errors.full_messages.to_sentence }
+                      end
       redirect_to BetterTogether::Engine.routes.url_helpers.communities_url(**default_url_options),
-                  notice: t('flash.generic.destroyed', resource: t('resources.community')),
-                  status: :see_other
+                  status: :see_other, **flash_message
     end
 
     private

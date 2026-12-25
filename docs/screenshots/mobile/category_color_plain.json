@@ -1,0 +1,11 @@
+{
+  "name": "category_color_plain",
+  "device": "mobile",
+  "url": "/en/host/categories/event-category-1-c7ea29df/edit",
+  "title": "Edit Regular Council Meeting | Category | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "category_color",
+  "flow": "category_color",
+  "source_spec": "./spec/docs_screenshots/better_together/category_color_spec.rb"
+}

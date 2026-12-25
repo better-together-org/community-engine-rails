@@ -32,6 +32,11 @@ FactoryBot.define do
     posts_scope { 'published' }
   end
 
+  factory :content_publication_issues_block, class: 'BetterTogether::Content::PublicationIssuesBlock' do
+    privacy { 'public' }
+    item_limit { 4 }
+  end
+
   factory :content_checklist_block, class: 'BetterTogether::Content::ChecklistBlock' do
     privacy { 'public' }
     display_style { 'grid' }
@@ -83,6 +88,12 @@ FactoryBot.define do
     privacy { 'public' }
     upload_id { SecureRandom.uuid }
     label_en { 'Download the report' }
+  end
+
+  factory :content_pdf_reader_block, class: 'BetterTogether::Content::PdfReaderBlock' do
+    privacy { 'public' }
+    upload_id { SecureRandom.uuid }
+    label_en { 'Spring issue' }
   end
 
   factory :content_image_gallery_block, class: 'BetterTogether::Content::ImageGalleryBlock' do

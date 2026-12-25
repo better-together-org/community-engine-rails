@@ -6,6 +6,9 @@ module BetterTogether
     # a checklist, a navigation area, a gallery, a download). Any cache around such a block, including the page's,
     # keys on #dynamic_block_cache_stamp so it follows the data instead of freezing at the last page edit.
     module RecordBlocksHelper
+      include BetterTogether::Content::PublicationBlocksHelper
+      include PeopleBlockListingHelper
+
       include BetterTogether::MediaCacheContextHelper
 
       # Who is looking, as far as record visibility goes, so cached output is never shared across viewers who can
@@ -23,8 +26,9 @@ module BetterTogether
         case block
         when BetterTogether::Content::EventsBlock then event_block_collection(block)
         when BetterTogether::Content::PostsBlock then post_block_collection(block)
+        when BetterTogether::Content::PublicationIssuesBlock then publication_issues_block_collection(block)
         when BetterTogether::Content::PeopleBlock
-          resource_block_collection(block, BetterTogether::Person, extra_scope: ->(s) { s.order(created_at: :desc) })
+          people_block_collection(block)
         when BetterTogether::Content::CommunitiesBlock
           resource_block_collection(block, BetterTogether::Community,
                                     extra_scope: ->(s) { s.order(created_at: :desc) })
@@ -48,6 +52,7 @@ module BetterTogether
       def collection_parts(block, collection)
         parts = [collection_fingerprint(collection)]
         parts << post_card_fingerprint(collection) if block.is_a?(BetterTogether::Content::PostsBlock)
+        parts << issue_parents_fingerprint(block) if block.is_a?(BetterTogether::Content::PublicationIssuesBlock)
         parts
       end
 
@@ -79,7 +84,8 @@ module BetterTogether
         when BetterTogether::Content::ChecklistBlock then checklist_fingerprint(block.checklist)
         when BetterTogether::Content::NavigationAreaBlock then navigation_area_fingerprint(block.navigation_area)
         when BetterTogether::Content::ImageGalleryBlock then gallery_fingerprint(block)
-        when BetterTogether::Content::FileDownloadBlock then upload_fingerprint(block.upload)
+        when BetterTogether::Content::FileDownloadBlock, BetterTogether::Content::PdfReaderBlock
+          upload_fingerprint(block.upload)
         end
       end
 

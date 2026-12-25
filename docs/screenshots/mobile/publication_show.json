@@ -1,0 +1,48 @@
+{
+  "name": "publication_show",
+  "device": "mobile",
+  "url": "/en/publications/field-notes",
+  "title": "Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
+  "callouts": [
+    {
+      "selector": "#publication-volumes .card",
+      "title": "Publications",
+      "bullets": [
+        "Volumes, newest first, with cover and issue count."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 223.390625,
+        "width": 476.0,
+        "height": 172.65625,
+        "right": 488.0,
+        "bottom": 396.046875,
+        "center_x": 250.0,
+        "center_y": 309.71875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 223.390625,
+        "width": 476.0,
+        "height": 172.65625,
+        "right": 488.0,
+        "bottom": 396.046875,
+        "center_x": 250.0,
+        "center_y": 309.71875
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 416.05,
+        "width": 270.0,
+        "height": 158,
+        "score": 860.953125
+      }
+    }
+  ]
+}

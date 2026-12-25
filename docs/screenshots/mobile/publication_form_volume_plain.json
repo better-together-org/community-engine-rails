@@ -1,0 +1,11 @@
+{
+  "name": "publication_form_volume_plain",
+  "device": "mobile",
+  "url": "/en/publications/field-notes/volumes/new",
+  "title": "New volume | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "manage_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_forms_spec.rb"
+}

@@ -1,0 +1,13 @@
+---
+title: Publications
+audience:
+- community_member
+- platform_organizer
+journey_step: The new block among the others.
+callouts:
+- :id: publication_issues_block_picker
+  :title: Publications
+  :description: The new block among the others.
+accessibility_notes: Lists and headings keep their order for screen readers.
+slug: publication_issues_block_picker
+device: desktop
