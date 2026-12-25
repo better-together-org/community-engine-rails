@@ -27,6 +27,10 @@
               code: *id001
               redirect_uri: *id001
               refresh_token: *id001
+              code_verifier:
+                type: string
+                description: Required when the authorization request sent a code_challenge; public clients must
+                  use PKCE.
             required:
             - grant_type
     responses:

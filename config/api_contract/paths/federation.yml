@@ -13,6 +13,11 @@
       required: true
       schema: &id001
         type: string
+    - name: Accept
+      in: header
+      required: true
+      schema:
+        const: application/json
     description: Uses the client credentials of a platform connection.
     requestBody:
       required: true

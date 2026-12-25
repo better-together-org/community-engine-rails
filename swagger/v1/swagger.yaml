@@ -5009,7 +5009,7 @@ paths:
       summary: Resend confirmation email
       tags:
       - Authentication
-      description: Resend email confirmation instructions. Returns success even for non-existent emails to prevent email enumeration.
+      description: Resend email confirmation instructions. Returns success even for non-existent emails to prevent email enumeration. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '200':
           description: confirmation email sent (or email not found)
@@ -5055,7 +5055,7 @@ paths:
       summary: Request password reset email
       tags:
       - Authentication
-      description: Send password reset instructions to the user email. Returns success even for non-existent emails to prevent email enumeration.
+      description: Send password reset instructions to the user email. Returns success even for non-existent emails to prevent email enumeration. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '200':
           description: password reset email sent (or email not found)
@@ -5081,7 +5081,7 @@ paths:
       summary: Reset password with token
       tags:
       - Authentication
-      description: Reset password using the token received via email
+      description: Reset password using the token received via email Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '204':
           description: password reset successfully
@@ -5164,7 +5164,7 @@ paths:
       summary: Register a new user account
       tags:
       - Authentication
-      description: Create a new user account with email, password, and person details. Sends a confirmation email.
+      description: Create a new user account with email, password, and person details. Sends a confirmation email. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
       responses:
         '201':
           description: user registered successfully
@@ -5375,6 +5375,9 @@ paths:
                   type: string
                 refresh_token:
                   type: string
+                code_verifier:
+                  type: string
+                  description: Required when the authorization request sent a code_challenge; public clients must use PKCE.
               required:
               - grant_type
       responses:
@@ -5537,81 +5540,6 @@ paths:
                 - applications
         '401':
           "$ref": "#/components/responses/Unauthorized"
-    post:
-      tags:
-      - OAuth applications
-      summary: Register an application
-      operationId: create_oauth_application
-      security:
-      - bearer_auth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                oauth_application:
-                  type: object
-                  additionalProperties: false
-                  properties:
-                    name:
-                      type: string
-                    redirect_uri:
-                      type: string
-                    scopes:
-                      type: string
-                    confidential:
-                      type: boolean
-              required:
-              - oauth_application
-      responses:
-        '201':
-          description: Registered. The secret is shown only here.
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties: false
-                properties:
-                  application:
-                    type: object
-                    additionalProperties: false
-                    properties:
-                      id:
-                        type: string
-                      name:
-                        type: string
-                      uid:
-                        type: string
-                      redirect_uri:
-                        type:
-                        - string
-                        - 'null'
-                      scopes:
-                        type: string
-                      confidential:
-                        type: boolean
-                      created_at:
-                        type: string
-                      secret:
-                        type: string
-                    required:
-                    - id
-                    - name
-                    - uid
-                    - redirect_uri
-                    - scopes
-                    - confidential
-                    - created_at
-                    - secret
-                required:
-                - application
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '422':
-          "$ref": "#/components/responses/Invalid"
   "/api/oauth_applications/{id}":
     get:
       tags:
@@ -5665,106 +5593,6 @@ paths:
                     - created_at
                 required:
                 - application
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '404':
-          "$ref": "#/components/responses/NotFound"
-    patch:
-      tags:
-      - OAuth applications
-      summary: Change one of your applications
-      operationId: update_oauth_application
-      security:
-      - bearer_auth: []
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                oauth_application:
-                  type: object
-                  additionalProperties: false
-                  properties:
-                    name:
-                      type: string
-                    redirect_uri:
-                      type: string
-                    scopes:
-                      type: string
-                    confidential:
-                      type: boolean
-              required:
-              - oauth_application
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties: false
-                properties:
-                  application:
-                    type: object
-                    additionalProperties: false
-                    properties:
-                      id:
-                        type: string
-                      name:
-                        type: string
-                      uid:
-                        type: string
-                      redirect_uri:
-                        type:
-                        - string
-                        - 'null'
-                      scopes:
-                        type: string
-                      confidential:
-                        type: boolean
-                      created_at:
-                        type: string
-                    required:
-                    - id
-                    - name
-                    - uid
-                    - redirect_uri
-                    - scopes
-                    - confidential
-                    - created_at
-                required:
-                - application
-        '401':
-          "$ref": "#/components/responses/Unauthorized"
-        '404':
-          "$ref": "#/components/responses/NotFound"
-        '422':
-          "$ref": "#/components/responses/Invalid"
-    delete:
-      tags:
-      - OAuth applications
-      summary: Delete one of your applications
-      operationId: destroy_oauth_application
-      security:
-      - bearer_auth: []
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '204':
-          description: Deleted
         '401':
           "$ref": "#/components/responses/Unauthorized"
         '404':
@@ -10133,6 +9961,11 @@ paths:
         required: true
         schema:
           type: string
+      - name: Accept
+        in: header
+        required: true
+        schema:
+          const: application/json
       description: Uses the client credentials of a platform connection.
       requestBody:
         required: true
@@ -10226,7 +10059,7 @@ paths:
       requestBody:
         required: true
         content:
-          application/x-www-form-urlencoded:
+          application/json:
             schema:
               type: object
               additionalProperties: false
@@ -10235,6 +10068,10 @@ paths:
                   type: string
                 page_url:
                   type: string
+                locale:
+                  type: string
+                internal:
+                  type: boolean
               required:
               - url
       responses:
@@ -10250,6 +10087,8 @@ paths:
                     type: boolean
                 required:
                 - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
   "/{locale}/metrics/page_views":
     post:
       tags:
@@ -10272,7 +10111,7 @@ paths:
       requestBody:
         required: true
         content:
-          application/x-www-form-urlencoded:
+          application/json:
             schema:
               type: object
               additionalProperties: false
@@ -10280,6 +10119,8 @@ paths:
                 viewable_type:
                   type: string
                 viewable_id:
+                  type: string
+                locale:
                   type: string
               required:
               - viewable_type
@@ -10297,6 +10138,8 @@ paths:
                     type: boolean
                 required:
                 - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
         '422':
           description: Invalid parameters
           content:
@@ -10331,7 +10174,7 @@ paths:
       requestBody:
         required: true
         content:
-          application/x-www-form-urlencoded:
+          application/json:
             schema:
               type: object
               additionalProperties: false
@@ -10356,6 +10199,8 @@ paths:
                     type: boolean
                 required:
                 - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
         '422':
           description: Invalid parameters
           content:
@@ -10390,7 +10235,7 @@ paths:
       requestBody:
         required: true
         content:
-          application/x-www-form-urlencoded:
+          application/json:
             schema:
               type: object
               additionalProperties: false
@@ -10419,6 +10264,8 @@ paths:
                     type: boolean
                 required:
                 - success
+        '302':
+          description: On a private platform, visitors who are not signed in are sent to sign in
         '422':
           description: Invalid parameters
           content:

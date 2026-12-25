@@ -22,17 +22,21 @@
     requestBody:
       required: true
       content:
-        application/x-www-form-urlencoded:
+        application/json:
           schema:
             type: object
             additionalProperties: false
             properties:
               url: *id001
               page_url: *id001
+              locale: &id004
+                type: string
+              internal:
+                type: boolean
             required:
             - url
     responses:
-      '200': &id004
+      '200': &id005
         description: Success
         content:
           application/json:
@@ -44,6 +48,8 @@
                   type: boolean
               required:
               - success
+      '302':
+        description: On a private platform, visitors who are not signed in are sent to sign in
 /{locale}/metrics/page_views:
   post:
     tags:
@@ -58,19 +64,22 @@
     requestBody:
       required: true
       content:
-        application/x-www-form-urlencoded:
+        application/json:
           schema:
             type: object
             additionalProperties: false
             properties:
               viewable_type: *id001
               viewable_id: *id001
+              locale: *id004
             required:
             - viewable_type
             - viewable_id
     responses:
-      '200': *id004
-      '422': &id005
+      '200': *id005
+      '302':
+        description: On a private platform, visitors who are not signed in are sent to sign in
+      '422': &id006
         description: Invalid parameters
         content:
           application/json:
@@ -95,7 +104,7 @@
     requestBody:
       required: true
       content:
-        application/x-www-form-urlencoded:
+        application/json:
           schema:
             type: object
             additionalProperties: false
@@ -107,8 +116,10 @@
             - query
             - results_count
     responses:
-      '200': *id004
-      '422': *id005
+      '200': *id005
+      '302':
+        description: On a private platform, visitors who are not signed in are sent to sign in
+      '422': *id006
 /{locale}/metrics/shares:
   post:
     tags:
@@ -123,7 +134,7 @@
     requestBody:
       required: true
       content:
-        application/x-www-form-urlencoded:
+        application/json:
           schema:
             type: object
             additionalProperties: false
@@ -136,5 +147,7 @@
             - platform
             - url
     responses:
-      '200': *id004
-      '422': *id005
+      '200': *id005
+      '302':
+        description: On a private platform, visitors who are not signed in are sent to sign in
+      '422': *id006

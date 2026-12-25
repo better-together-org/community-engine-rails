@@ -21,19 +21,19 @@
                   items:
                     type: object
                     additionalProperties: false
-                    properties: &id006
+                    properties: &id003
                       id: &id001
                         type: string
                       name: *id001
                       uid: *id001
-                      redirect_uri: &id004
+                      redirect_uri:
                         type:
                         - string
                         - 'null'
                       scopes: *id001
-                      confidential: &id003
+                      confidential:
                         type: boolean
-                      created_at: &id005
+                      created_at:
                         type: string
                     required:
                     - id
@@ -47,66 +47,6 @@
               - applications
       '401':
         $ref: '#/components/responses/Unauthorized'
-  post:
-    tags:
-    - OAuth applications
-    summary: Register an application
-    operationId: create_oauth_application
-    security: *id002
-    requestBody: &id008
-      required: true
-      content:
-        application/json:
-          schema:
-            type: object
-            additionalProperties: false
-            properties:
-              oauth_application:
-                type: object
-                additionalProperties: false
-                properties:
-                  name: *id001
-                  redirect_uri: *id001
-                  scopes: *id001
-                  confidential: *id003
-            required:
-            - oauth_application
-    responses:
-      '201':
-        description: Registered. The secret is shown only here.
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              properties:
-                application:
-                  type: object
-                  additionalProperties: false
-                  properties:
-                    id: *id001
-                    name: *id001
-                    uid: *id001
-                    redirect_uri: *id004
-                    scopes: *id001
-                    confidential: *id003
-                    created_at: *id005
-                    secret: *id001
-                  required:
-                  - id
-                  - name
-                  - uid
-                  - redirect_uri
-                  - scopes
-                  - confidential
-                  - created_at
-                  - secret
-              required:
-              - application
-      '401':
-        $ref: '#/components/responses/Unauthorized'
-      '422':
-        $ref: '#/components/responses/Invalid'
 /api/oauth_applications/{id}:
   get:
     tags:
@@ -114,7 +54,7 @@
     summary: Get one of your applications
     operationId: show_oauth_application
     security: *id002
-    parameters: &id007
+    parameters:
     - name: id
       in: path
       required: true
@@ -124,14 +64,14 @@
         description: Success
         content:
           application/json:
-            schema: &id009
+            schema:
               type: object
               additionalProperties: false
               properties:
                 application:
                   type: object
                   additionalProperties: false
-                  properties: *id006
+                  properties: *id003
                   required:
                   - id
                   - name
@@ -142,40 +82,6 @@
                   - created_at
               required:
               - application
-      '401':
-        $ref: '#/components/responses/Unauthorized'
-      '404':
-        $ref: '#/components/responses/NotFound'
-  patch:
-    tags:
-    - OAuth applications
-    summary: Change one of your applications
-    operationId: update_oauth_application
-    security: *id002
-    parameters: *id007
-    requestBody: *id008
-    responses:
-      '200':
-        description: Success
-        content:
-          application/json:
-            schema: *id009
-      '401':
-        $ref: '#/components/responses/Unauthorized'
-      '404':
-        $ref: '#/components/responses/NotFound'
-      '422':
-        $ref: '#/components/responses/Invalid'
-  delete:
-    tags:
-    - OAuth applications
-    summary: Delete one of your applications
-    operationId: destroy_oauth_application
-    security: *id002
-    parameters: *id007
-    responses:
-      '204':
-        description: Deleted
       '401':
         $ref: '#/components/responses/Unauthorized'
       '404':
