@@ -20,7 +20,7 @@ module BetterTogether
       def self.register_content
         Registry.register(:page) do
           model 'BetterTogether::Page'
-          attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title
+          attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title, :section_nav_placement
           protectable
           translated :title, :content, :seo_title
           reference :community, to: :community, optional: true
@@ -91,7 +91,7 @@ module BetterTogether
         end
         Registry.register(:event) do
           model 'BetterTogether::Event'
-          attributes :privacy, :starts_at, :ends_at, :date_precision, :duration_minutes, :timezone, :registration_url, :status
+          attributes :privacy, :starts_at, :ends_at, :date_precision, :duration_minutes, :timezone, :registration_url, :status, :place_name
           translated :name, :description
           reference :main_page, to: :page, optional: true
           attachment :cover_image

@@ -60,6 +60,7 @@ RSpec.describe 'Documentation screenshots for page breadcrumbs',
       visit better_together.render_page_path(path: 'crumbs-docs', locale: I18n.default_locale)
 
       expect(page).to have_css('#breadcrumbs-list li', count: 3)
+      expect(page.evaluate_script("getComputedStyle(document.getElementById('breadcrumbs')).marginBottom")).to eq('24px')
     end
 
     expect(result[:desktop]).to end_with('docs/screenshots/desktop/page_breadcrumbs_nested.png')

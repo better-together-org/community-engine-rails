@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_140000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_170001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1630,6 +1630,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_140000) do
     t.datetime "source_updated_at"
     t.datetime "last_synced_at"
     t.string "federation_visibility", limit: 50, default: "platform_default", null: false
+    t.string "section_nav_placement", limit: 10, default: "side", null: false
     t.index ["community_id"], name: "by_better_together_pages_community"
     t.index ["creator_id"], name: "index_better_together_pages_on_creator_id"
     t.index ["federation_visibility"], name: "by_better_together_pages_federation_visibility"

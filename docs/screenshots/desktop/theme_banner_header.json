@@ -1,0 +1,48 @@
+{
+  "name": "theme_banner_header",
+  "device": "desktop",
+  "url": "/en/users/sign-in",
+  "title": "Sign In | Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_banner_header",
+  "flow": "theme_banner_header",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_banner_header_spec.rb",
+  "callouts": [
+    {
+      "selector": "#header-banner",
+      "title": "Banner header",
+      "bullets": [
+        "Uploaded banner centred, with the community social links."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1440.0,
+        "height": 200.0,
+        "right": 1440.0,
+        "bottom": 200.0,
+        "center_x": 720.0,
+        "center_y": 100.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1440.0,
+        "height": 200.0,
+        "right": 1440.0,
+        "bottom": 200.0,
+        "center_x": 720.0,
+        "center_y": 100.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 220.0,
+        "width": 380,
+        "height": 158,
+        "score": 1257.0
+      }
+    }
+  ]
+}

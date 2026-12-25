@@ -1,0 +1,34 @@
+<%# locals: (nav:, current_page:) %>
+<%# The section menu as a band: the section's name, then its items; an item with children opens a menu. %>
+<%# A first item titled like the section is the section's own page, so the name links to it. %>
+<% items = section_nav_items(nav) %>
+<% home, children = items.first %>
+<% home = nil unless home && children.empty? && home.title.to_s.casecmp?(nav.name.to_s) %>
+<% items = items.drop(1) if home %>
+<nav id="page-section-nav" class="page-section-nav" aria-labelledby="page-section-nav-name">
+  <div class="container d-flex flex-wrap justify-content-center align-items-center gap-1 py-1">
+    <span id="page-section-nav-name" class="page-section-nav-name d-flex align-items-center fw-bold me-3">
+      <%= home ? section_nav_link(home, current_page, class: "nav-link px-0 #{'active' if home.linkable == current_page}") : nav.name %>
+    </span>
+    <ul class="nav flex-wrap justify-content-center align-items-center mb-0">
+      <% items.each do |item, children| %>
+        <% active = section_nav_active?(item, children, current_page) %>
+        <li class="nav-item <%= 'dropdown' if children.any? %>" id="<%= dom_id(item, :section) %>">
+          <% if children.any? %>
+            <button type="button" class="nav-link dropdown-toggle <%= 'active' if active %>" data-bs-toggle="dropdown" aria-expanded="false">
+              <%= item.title %>
+            </button>
+            <ul class="dropdown-menu">
+              <% [item, *children].each do |entry| %>
+                <% next if entry == item && !section_nav_target?(entry) %>
+                <li><%= section_nav_link(entry, current_page, class: 'dropdown-item') %></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <%= section_nav_link(item, current_page, class: "nav-link #{'active' if active}") %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</nav>

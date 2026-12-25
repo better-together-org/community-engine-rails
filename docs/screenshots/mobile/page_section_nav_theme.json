@@ -1,0 +1,48 @@
+{
+  "name": "page_section_nav_theme",
+  "device": "mobile",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "page_section_nav",
+  "flow": "page_section_nav_theme",
+  "source_spec": "./spec/docs_screenshots/better_together/page_section_nav_spec.rb",
+  "callouts": [
+    {
+      "selector": "#platform_theme_section_nav_bg",
+      "title": "Section menu colours",
+      "bullets": [
+        "Three optional theme colours, with contrast checks."
+      ],
+      "target": {
+        "x": 49.0,
+        "y": 609.578125,
+        "width": 424.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 647.578125,
+        "center_x": 261.0,
+        "center_y": 628.578125
+      },
+      "avoid": {
+        "x": 49.0,
+        "y": 609.578125,
+        "width": 424.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 647.578125,
+        "center_x": 261.0,
+        "center_y": 628.578125
+      },
+      "placement": {
+        "side": "above",
+        "x": 126.0,
+        "y": 399.58,
+        "width": 270.0,
+        "height": 190,
+        "score": 609.578125
+      }
+    }
+  ]
+}

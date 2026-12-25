@@ -1,6 +1,6 @@
 <%# locals: (event:) %>
 <%# Cancelling or deleting a series needs a choice for its sessions; nothing is preselected. %>
-<% live = event.sessions.reject(&:status_cancelled?) %>
+<% live = event.sessions.reject(&:off?) %>
 <section class="event-series-disposition mb-3" id="<%= dom_id(event, :disposition) %>">
   <button class="btn btn-outline-danger btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#<%= dom_id(event, :disposition_panel) %>" aria-expanded="false" aria-controls="<%= dom_id(event, :disposition_panel) %>">
     <i class="fas fa-ban me-2" aria-hidden="true"></i><%= t('better_together.events.series.disposition.open') %>
@@ -8,7 +8,7 @@
   <div class="collapse mt-3" id="<%= dom_id(event, :disposition_panel) %>">
     <div class="card card-body">
       <p class="mb-3"><%= t('better_together.events.series.disposition.explain', count: event.sessions.size) %></p>
-      <% if policy(event).update? && !event.status_cancelled? %>
+      <% if policy(event).update? && !event.off? %>
         <%= form_with url: event_path(event), method: :patch, class: 'mb-4', id: dom_id(event, :cancel_form) do |form| %>
           <%= hidden_field_tag 'series_action', 'cancel' %>
           <fieldset>

@@ -1,0 +1,11 @@
+{
+  "name": "theme_layout_fields_plain",
+  "device": "desktop",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_banner_header",
+  "flow": "theme_layout_fields",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_banner_header_spec.rb"
+}

@@ -1,0 +1,14 @@
+---
+title: Section menu band
+audience:
+- organizer
+- developer
+journey_step: The section name comes first, above the breadcrumbs.
+callouts:
+- :id: page_section_nav_band
+  :title: Section menu band
+  :description: The section name comes first, above the breadcrumbs.
+accessibility_notes: The band is a named navigation landmark; the current page is
+  marked.
+slug: page_section_nav_band
+device: desktop
