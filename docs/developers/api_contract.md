@@ -38,9 +38,12 @@ regenerate and add the request spec.
 | Freshness | the committed file differs from a regenerated one | `spec/api_contract` |
 | Completeness | a route is neither documented, a known gap nor excluded | `spec/api_contract` |
 | Truth | a response does not match the document | every request spec |
-| Exercise | no spec received a response from a documented operation | `bin/ci-api-contract-exercised` |
+| Exercise | no spec received a successful response from a documented operation | `bin/ci-api-contract-exercised` |
 | Gaps | an entry was added to `gaps.yml` | `bin/ci-api-contract-guard` |
-| Compatibility | an operation or field was removed, or a field became required | `bin/ci-api-contract-guard` |
+| Compatibility | an operation, parameter, field or success status was removed, a type changed, or something became required | `bin/ci-api-contract-guard` |
+
+A resource YAML file also takes `write_only`, `restricted`, `read_only` and `types`.
+Timestamps are always read-only. A status the operation does not list fails the response check.
 
 An intended breaking change needs this line in the pull request body:
 

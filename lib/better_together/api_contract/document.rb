@@ -61,7 +61,8 @@ module BetterTogether
 
       def operations_for(name)
         @inventory.operations.select do |op|
-          op.controller == "better_together/api/v1/#{name}" && ResourceOperations::SUCCESS.key?(op.action)
+          op.controller == "better_together/api/v1/#{name}" && ResourceOperations::SUCCESS.key?(op.action) &&
+            @config.gaps.exclude?(op.key)
         end
       end
     end

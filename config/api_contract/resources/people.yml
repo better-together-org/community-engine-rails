@@ -19,3 +19,7 @@ types:
   show_conversation_details: boolean
   profile_image_url: string
   cover_image_url: string
+read_only:
+- profile_image_url
+- cover_image_url
+- handle

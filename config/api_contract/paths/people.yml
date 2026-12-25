@@ -29,5 +29,3 @@
                   type: object
       '401':
         $ref: '#/components/responses/Unauthorized'
-      default:
-        $ref: '#/components/responses/Error'

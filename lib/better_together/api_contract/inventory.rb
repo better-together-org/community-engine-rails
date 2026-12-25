@@ -32,7 +32,12 @@ module BetterTogether
         path = route.path.spec.to_s.sub('(.:format)', '')
         return unless controller && path.match?(API_PATH) && !path.match?(NOT_API)
 
-        Operation.new(verb: route.verb.to_s.downcase, path: template(path), controller:, action: route.defaults[:action])
+        Operation.new(verb: verb_of(route), path: template(path), controller:, action: route.defaults[:action])
+      end
+
+      # Relationship updates are routed as PUT|PATCH; PATCH is the documented verb.
+      def verb_of(route)
+        route.verb.to_s.downcase.split('|').last
       end
 
       def template(path)

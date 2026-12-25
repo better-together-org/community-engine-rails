@@ -35,11 +35,16 @@ components:
   schemas:
     Error:
       type: object
+      additionalProperties: false
       properties:
-        errors:
-          type: array
+        errors: {}
         error:
           type: string
+      anyOf:
+      - required:
+        - errors
+      - required:
+        - error
     Relationship:
       type: object
       properties:
@@ -74,12 +79,15 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
-    Error:
-      description: Any other error
-      content:
+    BadRequest:
+      description: The request could not be processed
+      content: &id001
         application/vnd.api+json:
           schema:
             $ref: '#/components/schemas/Error'
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: The credential does not allow this
+      content: *id001

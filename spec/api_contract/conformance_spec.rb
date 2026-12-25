@@ -43,7 +43,6 @@ RSpec.describe 'API contract conformance', :skip_host_setup, type: :request do
     %w[communities people roles].each do |name|
       get "/api/v1/#{name}", headers: { 'Accept' => 'application/vnd.api+json' }
       expect(response).to have_http_status(:unauthorized)
-      expect(ApiContractConformance::EXERCISED).to include("get /api/v1/#{name}")
     end
   end
 
@@ -54,6 +53,43 @@ RSpec.describe 'API contract conformance', :skip_host_setup, type: :request do
                                                   password_confirmation: 'Harbour-Lantern-7492!q' } }, as: :json
 
     expect(response).to have_http_status(:no_content)
+  end
+
+  it 'DOC-3 creates and deletes a community as documented' do
+    post '/api/v1/communities', headers: headers, params: {
+      data: { type: 'communities', attributes: { name: 'Documented', description: 'Made by the contract spec' } }
+    }.to_json
+    expect(response).to have_http_status(:created), response.body
+
+    public_community = create(:better_together_community, privacy: 'public', creator: manager.person)
+    delete "/api/v1/communities/#{public_community.id}", headers: headers
+    expect(response).to have_http_status(:no_content), response.body
+  end
+
+  it 'DOC-3 creates a person as documented' do
+    # Creating people is an opt-in permission, so grant it to this spec's manager.
+    BetterTogether::Platform.find_by(host: true).person_platform_memberships.find_by!(member: manager.person)
+                            .role.assign_resource_permissions(%w[create_person])
+
+    post '/api/v1/people', headers: headers,
+                           params: { data: { type: 'people', attributes: { name: 'Documented Person' } } }.to_json
+
+    expect(response).to have_http_status(:created), response.body
+  end
+
+  it 'DOC-3 changes a person as documented' do
+    patch "/api/v1/people/#{manager.person.id}", headers: headers,
+                                                 params: update_body('people', manager.person, name: 'Renamed')
+
+    expect(response).to have_http_status(:ok), response.body
+  end
+
+  it 'KEEP-3 fails a status the document does not declare' do
+    get "/api/v1/roles/#{role.id}", headers: headers
+    stubbed = ActionDispatch::TestResponse.new(500, { 'content-type' => 'application/json' }, ['{"error":"boom"}'])
+
+    expect { ApiContractConformance.check!(:get, "/api/v1/roles/#{role.id}", request, stubbed) }
+      .to raise_error(ApiContractConformance::Mismatch)
   end
 
   it 'KEEP-3 fails a response that carries an undeclared field' do

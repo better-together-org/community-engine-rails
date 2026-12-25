@@ -28,6 +28,7 @@ end
 require_relative 'api_contract/inventory'
 require_relative 'api_contract/config'
 require_relative 'api_contract/resource_schema'
+require_relative 'api_contract/parameter_list'
 require_relative 'api_contract/resource_operations'
 require_relative 'api_contract/document'
 require_relative 'api_contract/check'

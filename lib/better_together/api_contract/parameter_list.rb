@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+module BetterTogether
+  module ApiContract
+    # Parameters and request body of a resource operation. The including class provides `schema`,
+    # `component_name` and `ref`.
+    module ParameterList
+      private
+
+      def request_body(action)
+        return unless %w[create update].include?(action)
+
+        { 'required' => true, 'content' => { ResourceOperations::JSONAPI_TYPE => { 'schema' => ref("#{component_name}#{action.camelize}") } } }
+      end
+
+      def parameters(action, path)
+        list = path.scan(/\{(\w+)\}/).flatten.map { |name| parameter(name, 'path', { 'type' => 'string' }, true) }
+        list += collection_parameters if action == 'index'
+        list << parameter('include', 'query', { 'type' => 'string' }) if %w[index show].include?(action)
+        list.presence
+      end
+
+      def collection_parameters
+        schema.filters.map { |f| parameter("filter[#{f}]", 'query', { 'type' => 'string' }) } +
+          [parameter('page[number]', 'query', { 'type' => 'integer', 'minimum' => 1 }),
+           parameter('page[size]', 'query', { 'type' => 'integer', 'minimum' => 1, 'maximum' => 100 }),
+           parameter('sort', 'query', { 'type' => 'string' })]
+      end
+
+      def parameter(name, place, definition, required = false) # rubocop:disable Style/OptionalBooleanParameter
+        { 'name' => name, 'in' => place, 'required' => required, 'schema' => definition }
+      end
+    end
+  end
+end

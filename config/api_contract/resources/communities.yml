@@ -22,3 +22,7 @@ types:
   profile_image_filename: string
   address_data: object
   contact_data: object
+read_only:
+- profile_image_url
+- cover_image_url
+- logo_url

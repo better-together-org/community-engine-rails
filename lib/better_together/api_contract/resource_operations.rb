@@ -4,9 +4,14 @@ module BetterTogether
   module ApiContract
     # The schemas and CRUD operations of one JSON:API resource.
     class ResourceOperations
+      include ParameterList
+
       JSONAPI_TYPE = 'application/vnd.api+json'
       SUCCESS = { 'index' => '200', 'show' => '200', 'create' => '201', 'update' => '200', 'destroy' => '204' }.freeze
       SUMMARY = { 'index' => 'List', 'show' => 'Get', 'create' => 'Create', 'update' => 'Update', 'destroy' => 'Delete' }.freeze
+
+      # Set by the server, whatever the resource's writable fields say.
+      TIMESTAMPS = %w[created_at updated_at].freeze
 
       attr_reader :schema
 
@@ -18,8 +23,8 @@ module BetterTogether
         name = component_name
         { "#{name}Attributes" => object(attribute_properties(schema.readable_attributes, :read)),
           "#{name}Resource" => resource_object(name),
-          "#{name}Create" => request_object(schema.creatable_attributes, false),
-          "#{name}Update" => request_object(schema.updatable_attributes, true) }
+          "#{name}Create" => request_object(writable(schema.creatable_attributes), false),
+          "#{name}Update" => request_object(writable(schema.updatable_attributes), true) }
       end
 
       def operation(action, path)
@@ -36,6 +41,10 @@ module BetterTogether
       end
 
       private
+
+      def writable(attributes)
+        attributes - TIMESTAMPS - Array(schema.settings['read_only'])
+      end
 
       def component_name
         schema.type.camelize.singularize
@@ -82,44 +91,36 @@ module BetterTogether
         controller.required_scopes_for_action(action).map(&:to_s).sort
       end
 
-      def parameters(action, path)
-        list = path.scan(/\{(\w+)\}/).flatten.map { |name| parameter(name, 'path', { 'type' => 'string' }, true) }
-        list += collection_parameters if action == 'index'
-        list << parameter('include', 'query', { 'type' => 'string' }) if %w[index show].include?(action)
-        list.presence
-      end
-
-      def collection_parameters
-        schema.filters.map { |f| parameter("filter[#{f}]", 'query', { 'type' => 'string' }) } +
-          [parameter('page[number]', 'query', { 'type' => 'integer', 'minimum' => 1 }),
-           parameter('page[size]', 'query', { 'type' => 'integer', 'minimum' => 1, 'maximum' => 100 }),
-           parameter('sort', 'query', { 'type' => 'string' })]
-      end
-
-      def parameter(name, place, definition, required = false) # rubocop:disable Style/OptionalBooleanParameter
-        { 'name' => name, 'in' => place, 'required' => required, 'schema' => definition }
-      end
-
-      def request_body(action)
-        return unless %w[create update].include?(action)
-
-        { 'required' => true, 'content' => { JSONAPI_TYPE => { 'schema' => ref("#{component_name}#{action.camelize}") } } }
-      end
-
       def responses(action)
         statuses = { SUCCESS.fetch(action) => success(action) }
-        statuses['401'] = { '$ref' => '#/components/responses/Unauthorized' } unless Array(schema.settings['public']).include?(action)
-        statuses['404'] = { '$ref' => '#/components/responses/NotFound' } unless action == 'index'
-        statuses['422'] = { '$ref' => '#/components/responses/Invalid' } if %w[create update].include?(action)
-        statuses['default'] = { '$ref' => '#/components/responses/Error' }
+        error_statuses(action).each { |code, name| statuses[code] = { '$ref' => "#/components/responses/#{name}" } }
         statuses.sort.to_h
+      end
+
+      # Every status a client can expect; anything else fails the response check.
+      def error_statuses(action)
+        errors = { '400' => 'BadRequest', '403' => 'Forbidden' }
+        errors['401'] = 'Unauthorized' unless Array(schema.settings['public']).include?(action)
+        errors['404'] = 'NotFound' unless action == 'index'
+        errors['422'] = 'Invalid' if %w[create update].include?(action)
+        errors
+      end
+
+      def success_data(action, resource)
+        case action
+        when 'index' then { 'type' => 'array', 'items' => resource }
+        when 'create'
+          # A new record the caller may not read is reported as null.
+          { 'anyOf' => [resource, { 'type' => 'null' }] }
+        else resource
+        end
       end
 
       def success(action)
         return { 'description' => 'Deleted' } if action == 'destroy'
 
         resource = ref("#{component_name}Resource")
-        data = action == 'index' ? { 'type' => 'array', 'items' => resource } : resource
+        data = success_data(action, resource)
         body = { 'data' => data, 'included' => { 'type' => 'array' }, 'links' => { 'type' => 'object' },
                  'meta' => { 'type' => 'object' } }
         { 'description' => 'Success', 'content' => { JSONAPI_TYPE => { 'schema' => object(body, %w[data]) } } }
