@@ -68,7 +68,12 @@ module BetterTogether
 
     def plain_new_request?
       [nil, agent&.id].include?(record.requester_id) && record.assignee_id.nil? && record.parent_id.nil? &&
-        (record.status_open? || record.status_unconfirmed?)
+        starting_status?
+    end
+
+    # Without an account the request waits for email confirmation before staff see it.
+    def starting_status?
+      record.status_unconfirmed? || (agent.present? && record.status_open?)
     end
 
     def escalation_in_progress?

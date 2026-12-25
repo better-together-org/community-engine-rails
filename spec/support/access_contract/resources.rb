@@ -636,12 +636,19 @@ module AccessContractProbe
       def owner_for(_state) = @owner
 
       def record_for(target, state)
-        return self.class::MODEL.constantize.new(platform: world.host, recipient_platform: world.host) if target == :new
+        return new_support_record(world) if target == :new
 
         @records.fetch(state)
       end
 
       private
+
+      # A guest may only create an unconfirmed request, so the probe asks for that one.
+      def new_support_record(world)
+        record = self.class::MODEL.constantize.new(platform: world.host, recipient_platform: world.host)
+        record.status = 'unconfirmed' if record.is_a?(BetterTogether::SupportRequest)
+        record
+      end
 
       def build_fixtures
         @owner = world.new_user

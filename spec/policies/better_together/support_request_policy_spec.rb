@@ -100,4 +100,13 @@ RSpec.describe BetterTogether::SupportRequestPolicy, :support_platforms do
     expect(operator.destroy).to be_falsey
     expect(operator.errors.full_messages.join).to match(/support/i)
   end
+
+  it 'makes a guest request wait for email confirmation' do
+    guest = ->(status) { BetterTogether::SupportRequest.new(platform: tenant, guest_email: 'g@example.test', status:) }
+
+    on(tenant) do
+      expect(described_class.new(nil, guest.call('unconfirmed')).create?).to be(true)
+      expect(described_class.new(nil, guest.call('open')).create?).to be(false)
+    end
+  end
 end
