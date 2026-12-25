@@ -7,6 +7,10 @@ module BetterTogether
   # unimplemented stub, so each step is hand-written here, mirroring
   # SetupWizardStepsController.
   class NewPlatformSetupStepsController < WizardStepsController # rubocop:todo Metrics/ClassLength
+    # Serialises uploads and confirms for a platform without blocking behind a running import, whose inserts hold
+    # a key-share lock on the platform row.
+    SEED_IMPORT_LOCK = 'FOR NO KEY UPDATE'
+
     # Form classes are hardcoded per action rather than resolved dynamically
     # via WizardStepDefinition#form_class + SafeClassResolver, matching
     # SetupWizardStepsController's precedent.
@@ -280,7 +284,7 @@ module BetterTogether
 
     # Holds the platform lock, as confirm does: an import confirmed while this one was uploading keeps going.
     def keep_seed_import?(import)
-      @platform.with_lock do
+      @platform.with_lock(SEED_IMPORT_LOCK) do
         others = ::BetterTogether::SeedImport.for_platform(@platform).where.not(id: import.id).to_a
         if others.any? { |other| (other.queued? || other.planting?) && other.live? }
           import.cancel!
@@ -304,7 +308,7 @@ module BetterTogether
     end
 
     def queue_shown_seed_import
-      @platform.with_lock do
+      @platform.with_lock(SEED_IMPORT_LOCK) do
         import = shown_seed_import
         next unless import&.ready_to_plant?
 
@@ -321,7 +325,14 @@ module BetterTogether
         authorize import, :destroy?
         import.cancel!
       end
+      discard_leftover_archives
       finish_seed_import_step
+    end
+
+    # Archives an earlier delete failed to remove.
+    def discard_leftover_archives
+      ::BetterTogether::SeedImport.for_platform(@platform).where(status: %w[completed cancelled])
+                                  .where.not(storage_key: nil).each(&:discard_archive!)
     end
 
     # The import the page was showing; nil when another upload has replaced it since.
