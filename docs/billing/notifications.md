@@ -30,6 +30,7 @@ Billing tells people what is happening through the same Noticed notifications th
 | `refund_recorded` | buyer | | the seller recorded handing money back |
 | `subscription_renewing` | buyer | | a renewal is coming up |
 | `subscription_canceled` | buyer, seller | | a subscription ended |
+| `subscription_past_due` | buyer | yes | the vendor could not take a renewal payment; links to the subscription, with no order summary |
 | `trial_ending`, `trial_ended` | buyer | | a trial |
 | `dispute_opened` | seller | yes | a buyer disputed a payment |
 | `dispute_resolved` | seller | | the dispute was resolved |

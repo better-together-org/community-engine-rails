@@ -20,7 +20,11 @@
                 <span>
                   <%= link_to term.plan.name, billing_subscription_path(term, locale: I18n.locale, back_to: billing_hub_path(locale: I18n.locale)) %>
                   <span class="d-block small text-body-secondary">
-                    <%= t('better_together.billing.hub.renews', date: billing_time_text(term.pay_subscription.current_period_end, date_only: true)) %>
+                    <% if billing_renewal_unpaid?(term.pay_subscription) %>
+                      <%= billing_subscription_status_badge(term.pay_subscription) %>
+                    <% else %>
+                      <%= t('better_together.billing.hub.renews', date: billing_time_text(term.pay_subscription.current_period_end, date_only: true)) %>
+                    <% end %>
                   </span>
                 </span>
                 <span><%= billing_amount(term.unit_amount_cents, term.currency) %></span>

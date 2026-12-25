@@ -19,7 +19,7 @@
             <dl id="<%= dom_id(term, :hosting_details) %>" class="row mb-3">
               <dt class="col-sm-4"><%= t('better_together.billing.hosting_plan.price') %></dt>
               <dd class="col-sm-8"><%= billing_amount(term.unit_amount_cents, term.currency) %> / <%= billing_interval_label(term.plan.billing_interval) %></dd>
-              <% if term.pay_subscription.current_period_end %>
+              <% if term.pay_subscription.current_period_end && !billing_renewal_unpaid?(term.pay_subscription) %>
                 <dt class="col-sm-4"><%= t('better_together.billing.hosting_plan.renews') %></dt>
                 <dd class="col-sm-8" id="<%= dom_id(term, :hosting_renews) %>"><%= billing_time(term.pay_subscription.current_period_end, date_only: true) %></dd>
               <% end %>

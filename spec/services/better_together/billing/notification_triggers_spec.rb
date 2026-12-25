@@ -179,6 +179,35 @@ RSpec.describe 'Billing notification triggers' do # rubocop:disable RSpec/Descri
     end
   end
 
+  describe 'a renewal the vendor could not take' do
+    include_context 'with subscription fixtures'
+
+    let(:term) { start_subscription }
+    let(:order) { BetterTogether::Billing::Order.where(purpose: 'subscription').order(:created_at).first }
+
+    before do
+      term
+      order.update_columns(pay_subscription_id: term.pay_subscription_id) # rubocop:disable Rails/SkipsModelValidations
+      clear_enqueued_jobs
+      Noticed::Notification.delete_all
+      allow(adapter).to receive(:process_event).and_return(
+        BetterTogether::Billing::EventResult.new(status: :alerted, outcome_kind: :subscription_past_due, subject: order)
+      )
+    end
+
+    it 'tells the buyer, critically, naming the plan and linking to the subscription', :aggregate_failures do
+      event = create(:better_together_billing_event)
+      deliver_now { BetterTogether::Billing::EventProcessor.call(event) }
+
+      notice = inbox(buyer).first.event
+      expect(kinds_for(buyer)).to eq(['subscription_past_due'])
+      expect(notice).to be_critical
+      expect(notice.title).to include(term.plan.name)
+      expect(notice.url).to include("/billing/subscriptions/#{term.id}")
+      expect(notice.order_summary).to be_nil
+    end
+  end
+
   describe 'operations' do
     it 'tells the stewards when an event is dead-lettered' do
       event = create(:better_together_billing_event)

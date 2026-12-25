@@ -47,7 +47,8 @@ module BetterTogether
 
       # What the order says about money, for the email; nil when the notice is not about an order.
       def order_summary
-        order = Notifications::Links.order_of(record)
+        # The order behind a failed renewal was paid long ago, so its summary would mislead.
+        order = Notifications::Links.order_of(record) unless kind == 'subscription_past_due'
         Orders::Summary.for_order(order) if order
       end
 
@@ -134,6 +135,7 @@ module BetterTogether
         case record
         when SubscriptionTerm then record
         when SubscriptionPeriod then record.term
+        else Notifications::Links.past_due_term(kind, record)
         end
       end
 

@@ -1493,6 +1493,7 @@ es:
           payment_action_required: Un pago necesita su acción
           payment_failed: Un pago falló
           renewal_overdue: Una renovación está vencida
+          subscription_past_due: Falló el pago de una suscripción
         save: Guardar
         saved: Configuración de notificaciones guardada.
         title: Notificaciones de facturación
@@ -1717,6 +1718,10 @@ es:
           seller:
             body: Se ha cancelado una suscripción.
             title: Se canceló una suscripción
+        subscription_past_due:
+          body: Su suscripción tiene un pago atrasado. Revise los datos de su tarjeta
+            o abra su suscripción para ver su estado.
+          title: Falló el pago de renovación de %{plan}
         subscription_renewing:
           body: Su suscripción se renovará en breve. Puede gestionarla desde su cuenta.
           title: Su suscripción se renovará pronto

@@ -1,0 +1,14 @@
+---
+title: A subscription with an unpaid renewal
+audience:
+- end_user
+journey_step: As a subscriber whose card was declined, I see that I am past due and
+  how far I have paid.
+callouts:
+- :id: through
+  :title: Paid through
+  :description: The last day covered by a payment.
+accessibility_notes: The status is a text badge; the date is in a labelled description
+  list.
+slug: billing_subscription_past_due
+device: desktop

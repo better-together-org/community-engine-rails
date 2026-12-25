@@ -1492,6 +1492,7 @@ en:
           payment_action_required: A payment needs your action
           payment_failed: A payment failed
           renewal_overdue: A renewal is overdue
+          subscription_past_due: A subscription payment did not go through
         save: Save
         saved: Notification settings saved.
         title: Billing notifications
@@ -1716,6 +1717,10 @@ en:
           seller:
             body: A subscription has been cancelled.
             title: A subscription was cancelled
+        subscription_past_due:
+          body: Your subscription is past due. Please check your card details, or
+            open your subscription to see where it stands.
+          title: Your %{plan} renewal payment did not go through
         subscription_renewing:
           body: Your subscription will renew shortly. You can manage it from your
             account.

@@ -1509,6 +1509,7 @@ fr:
           payment_action_required: Un paiement demande votre action
           payment_failed: Un paiement a échoué
           renewal_overdue: Un renouvellement est en retard
+          subscription_past_due: Le paiement d’un abonnement n’a pas abouti
         save: Enregistrer
         saved: Paramètres de notification enregistrés.
         title: Notifications de facturation
@@ -1743,6 +1744,10 @@ fr:
           seller:
             body: Un abonnement a été annulé.
             title: Un abonnement a été annulé
+        subscription_past_due:
+          body: Votre abonnement est en retard de paiement. Vérifiez les informations
+            de votre carte ou ouvrez votre abonnement pour voir son état.
+          title: Le paiement du renouvellement de %{plan} n’a pas abouti
         subscription_renewing:
           body: Votre abonnement sera renouvelé sous peu. Vous pouvez le gérer depuis
             votre compte.
