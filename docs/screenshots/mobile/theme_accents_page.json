@@ -1,0 +1,48 @@
+{
+  "name": "theme_accents_page",
+  "device": "mobile",
+  "url": "/en/our-story",
+  "title": "Our story | Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_accents",
+  "flow": "theme_accents_page",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_accents_spec.rb",
+  "callouts": [
+    {
+      "selector": "#app-footer",
+      "title": "Theme accents",
+      "bullets": [
+        "Current menu item, heading and footer border come from the theme."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 1039.0,
+        "width": 500.0,
+        "height": 218.0,
+        "right": 500.0,
+        "bottom": 1257.0,
+        "center_x": 250.0,
+        "center_y": 1148.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 1039.0,
+        "width": 500.0,
+        "height": 218.0,
+        "right": 500.0,
+        "bottom": 1257.0,
+        "center_x": 250.0,
+        "center_y": 1148.0
+      },
+      "placement": {
+        "side": "above",
+        "x": 115.0,
+        "y": 835.0,
+        "width": 270.0,
+        "height": 184,
+        "score": 1039.0
+      }
+    }
+  ]
+}

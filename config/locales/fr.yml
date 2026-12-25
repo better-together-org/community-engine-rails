@@ -672,6 +672,7 @@ fr:
       better_together/content/alert_block: Alerte
       better_together/content/block: Bloc
       better_together/content/call_to_action_block: Appel à l'action
+      better_together/content/card_block: Carte
       better_together/content/checklist_block: Liste de contrôle
       better_together/content/communities_block: Communautés
       better_together/content/css: CSS Personnalisé
@@ -1286,6 +1287,8 @@ fr:
             tab_label_hint: Les blocs voisins qui ont un nom d’onglet s’affichent
               sous forme d’onglets. Laissez vide pour un bloc normal.
             tab_label_summary: Afficher comme onglet de la page
+          card_block:
+            link_label_help: Laissez vide pour utiliser le titre comme texte du lien.
           image:
             library:
               empty: Aucun téléversement d'image révisé n'est encore disponible dans
@@ -1299,6 +1302,13 @@ fr:
               view_uploads: Voir les téléversements et leurs statuts de révision
             link_url_help: 'Où mène l’image au clic : une adresse web (https://...)
               ou une page de ce site (/fr/a-propos).'
+            placement: Position de l'image
+            placement_help: 'À côté du texte : sur les grands écrans, le texte entoure
+              l''image.'
+            placements:
+              end: À côté du texte, à la fin
+              full: Pleine largeur, au-dessus du texte
+              start: À côté du texte, au début
         file_download_block:
           description_help: Brève description (facultatif)
           empty: Ce fichier n'est pas disponible.
@@ -1895,6 +1905,7 @@ fr:
         status_confirmed: Confirmé
         status_draft: Brouillon
         status_label: Statut
+        status_not_held: Non tenu
       location: Lieu
       login_required: Veuillez vous connecter pour gérer les confirmations de présence.
       main_page_link: Lire la page principale
@@ -2028,6 +2039,7 @@ fr:
         cancelled: Annulé
         confirmed: Confirmé
         draft: Brouillon
+        not_held: Non tenu
       tabs:
         details: Détails
         hosts: Hôtes
@@ -4183,16 +4195,27 @@ fr:
           band: Fond des bandeaux de section
           body_text: Texte courant
           footer_bg: Fond du pied de page
+          footer_border: Bordure supérieure du pied de page
           footer_link: Liens du pied de page
+          heading: Couleur des titres
           link: Couleur des liens
+          nav_active_bg: Fond de l’élément de menu actuel
+          nav_active_text: Texte de l’élément de menu actuel
           navbar_bg: Fond de la navigation
           navbar_link: Texte et liens de la navigation
           page_bg: Fond de la page
           primary: Couleur principale
           primary_text: Texte des boutons principaux
+          secondary: Couleur secondaire
+          secondary_text: Texte sur la couleur secondaire
           section_nav_bg: Fond du menu de section
           section_nav_border: Bordure du menu de section
           section_nav_text: Texte du menu de section
+        content_width_label: Largeur du contenu
+        content_width_options:
+          narrow: Étroite
+          standard: Standard
+          wide: Large
         contrast_aaa: Conforme AAA
         contrast_fail: Sous AA, difficile à lire
         contrast_hint: Les rapports se mettent à jour pendant la saisie. Le texte
@@ -4213,6 +4236,10 @@ fr:
         dark_source_label: Couleurs sombres
         default_mode_label: Par défaut pour les nouveaux visiteurs
         default_option: Par défaut
+        email_link_icon_label: Icône devant les liens de courriel
+        email_link_icon_options:
+          disabled: Masquée
+          enabled: Affichée
         favicon_hint: Un petit PNG, SVG ou ICO carré affiché dans l'onglet du navigateur.
         favicon_label: Favicon
         font_label: Police
@@ -4224,6 +4251,14 @@ fr:
         header_banner_hint: Une image large pour l'en-tête. Disponible pour le thème
           sous --bts-header-banner.
         header_banner_label: Bannière d'en-tête
+        header_layout_label: Disposition de l’en-tête
+        header_layout_options:
+          banner: Bannière centrée avec liens sociaux
+          standard: Standard
+        heading_size_label: Taille des titres
+        heading_size_options:
+          compact: Compacte
+          large: Grande
         hint: Définissez les couleurs principales, la police et le style des coins.
           Laissez un champ vide pour garder la valeur par défaut. Le CSS personnalisé
           ci-dessous peut toujours remplacer ces réglages.

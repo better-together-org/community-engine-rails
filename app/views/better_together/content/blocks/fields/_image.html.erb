@@ -83,6 +83,15 @@
     </div>
   </div>
 
+  <div class="mb-3 image-placement-field">
+    <%= label_tag "#{scope}[placement]", t('better_together.content.blocks.fields.image.placement'), class: 'form-label' %>
+    <%= select_tag "#{scope}[placement]",
+                   options_for_select(BetterTogether::Content::Image::PLACEMENTS.map { |value| [t("better_together.content.blocks.fields.image.placements.#{value}"), value] },
+                                      block.placement),
+                   class: 'form-select' %>
+    <small class="form-text text-muted"><%= t('better_together.content.blocks.fields.image.placement_help') %></small>
+  </div>
+
   <div class="row row-cols-1 row-cols-sm-2 align-items-end">
     <div class="col mb-3 pb-3 border-bottom">
       <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field', locals: { model: block, attribute: 'alt_text', scope: } %>
