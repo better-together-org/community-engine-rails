@@ -26,6 +26,7 @@ separate issuer.
 | `/.well-known/jwks.json` | public keys |
 | `/api/oauth/authorize`, `/api/oauth/token`, `/api/oauth/revoke` | the existing Doorkeeper server |
 | `/api/oauth/userinfo` | claims about the person a token was issued for |
+| `/api/oauth/end_session` | signs the person out after they confirm |
 
 ## Signing in
 
@@ -110,3 +111,38 @@ Diagrams: [model](../../diagrams/source/oidc_identity_provider_model_diagram.mmd
 - CE enforces `form-action 'self'`. Pages whose form leads to an authorize request also allow that client's
   registered redirect origin (`Oidc::FormAction`). A host app that replaces CE's content security policy must keep
   this source, or browsers will block the return to the other app.
+
+## Consent
+
+A client that is not trusted asks the person first. The page uses CE's styling with no navigation
+(`layouts/better_together/consent`), names the app, the account signed in, the values that will be shared, any community
+limit and the address the person will be sent to. "Use a different account" repeats the request with `prompt=login`.
+
+## Signing out
+
+`/api/oauth/end_session` follows OpenID Connect RP-Initiated Logout.
+
+```mermaid
+sequenceDiagram
+    participant App
+    participant Browser
+    participant Provider
+    App->>Browser: send to end_session (id_token_hint or client_id, post_logout_redirect_uri, state)
+    Browser->>Provider: GET (a POST is first redirected to the same GET)
+    Provider-->>Browser: ask the person to confirm
+    Browser->>Provider: DELETE with the CSRF token
+    Provider->>Provider: withdraw this app's codes and tokens, end the session
+    alt address registered for the app
+        Provider-->>Browser: redirect there with state
+    else
+        Provider-->>Browser: signed-out page
+    end
+```
+
+- Nothing changes on a GET: a link from elsewhere cannot sign a person out.
+- The app is identified by an ID token this platform signed (it may have expired) or by `client_id`; if both are sent
+  they must agree. It must be a sign-in client of the platform serving the request.
+- The person is only sent to an address registered on that client, matched exactly.
+- Only the asking app's codes and tokens are withdrawn. Other apps keep their own sessions: CE does not yet send
+  back-channel logout.
+

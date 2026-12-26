@@ -1,8 +1,8 @@
 {
   "name": "oidc_consent_plain",
   "device": "mobile",
-  "url": "/api/oauth/authorize?client_id=7-Cq3rI4h5MsXpq4k9BkUvTBH9CA7vrNM7kKeDAotqc&code_challenge=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&code_challenge_method=S256&locale=en&nonce=n-1&redirect_uri=https%3A%2F%2Fclient.example.test%2Fcallback&response_type=code&scope=openid+email+profile&state=st",
-  "title": "OAuth authorization required",
+  "url": "/api/oauth/authorize?client_id=3BngjfXohp-K4sUbk4b_ICcBnnAwwB1GGNoDoUu2Ro8&code_challenge=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&code_challenge_method=S256&locale=en&nonce=n-1&redirect_uri=https%3A%2F%2Fclient.example.test%2Fcallback&response_type=code&scope=openid+email+profile&state=st",
+  "title": "Allow access",
   "locale": "en",
   "role": "member",
   "feature_set": "identity_provider",

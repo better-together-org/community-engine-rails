@@ -1,0 +1,28 @@
+<div class="container my-4" id="oidc-end-session">
+  <div class="card mx-auto" style="max-width: 36rem;">
+    <div class="card-body">
+      <h1 class="h3 card-title"><%= t('better_together.oidc.end_session.title') %></h1>
+      <p id="oidc-end-session-prompt">
+        <% if @logout_request.client %>
+          <%= t('better_together.oidc.end_session.prompt_app_html', client_name: tag.strong(@logout_request.client.name),
+                                                                    platform: ::Current.platform.name) %>
+        <% else %>
+          <%= t('better_together.oidc.end_session.prompt', platform: ::Current.platform.name) %>
+        <% end %>
+      </p>
+
+      <div class="d-flex flex-wrap gap-2" id="oidc-end-session-actions">
+        <%= form_tag better_together.api_oidc_end_session_path, method: :delete, id: 'oidc-end-session-form',
+                                                                data: { turbo: false } do %>
+          <% BetterTogether::Oidc::LogoutRequest::PARAMS.each do |name| %>
+            <%= hidden_field_tag name, params[name], id: nil if params[name].present? %>
+          <% end %>
+          <%= submit_tag t('better_together.oidc.end_session.confirm'), id: 'oidc-end-session-confirm',
+                                                                        class: 'btn btn-dark' %>
+        <% end %>
+        <%= link_to t('better_together.oidc.end_session.cancel'), better_together.home_page_path(locale: I18n.locale),
+                    id: 'oidc-end-session-cancel', class: 'btn btn-outline-secondary' %>
+      </div>
+    </div>
+  </div>
+</div>

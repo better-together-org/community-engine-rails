@@ -28,6 +28,7 @@ module BetterTogether
     validate :validate_scopes_for_owner
     validate :agent_credential_bound_to_platform
     validate :identity_scopes_need_platform_manager
+    validate :sign_in_community_on_this_platform
 
     TRUSTED_ONLY_SCOPES = %w[admin mcp_access].freeze
     # Scopes that let a client learn who a person is.
@@ -84,7 +85,21 @@ module BetterTogether
     def approval_changing?
       new_record? ||
         changed.intersect?(%w[scopes owner_id owner_type platform_id robot_id confidential community_id]) ||
-        redirect_uri.to_s.split != redirect_uri_in_database.to_s.split
+        redirect_uri.to_s.split != redirect_uri_in_database.to_s.split ||
+        post_logout_redirect_uris != post_logout_redirect_uris_in_database.to_s.split
+    end
+
+    def sign_in_community_on_this_platform
+      return if community_id.blank? || !scopes.to_a.intersect?(IDENTITY_SCOPES) || community_here?
+
+      errors.add(:community, :not_on_this_platform)
+    end
+
+    def community_here?
+      here = issuing_platform
+      return false unless community && here
+
+      community.platform_id == here.id || community_id == here.community_id
     end
 
     # Only a platform manager registers a client that signs people in, and never for a robot.

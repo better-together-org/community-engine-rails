@@ -1,0 +1,14 @@
+---
+title: Setup details
+journey_step: The issuer and discovery address to copy into the other app.
+audience:
+- end_user
+- platform_manager
+- developer
+callouts:
+- :id: oidc_client_details
+  :title: Setup details
+  :description: The issuer and discovery address to copy into the other app.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: oidc_client_details
+device: desktop

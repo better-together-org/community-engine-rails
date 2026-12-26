@@ -10,6 +10,12 @@ module BetterTogether
 
       protect_from_forgery with: :exception
       CLAIMS = %w[sub iss aud exp iat nonce auth_time email email_verified name preferred_username].freeze
+      ENDPOINTS = {
+        jwks_uri: :oidc_jwks_path, authorization_endpoint: :api_oauth_authorization_path,
+        token_endpoint: :api_oauth_token_path, revocation_endpoint: :api_oauth_revoke_path,
+        userinfo_endpoint: :api_oidc_userinfo_path, end_session_endpoint: :api_oidc_end_session_path
+      }.freeze
+
       before_action :require_identity_provider
 
       # GET /.well-known/openid-configuration
@@ -40,13 +46,7 @@ module BetterTogether
       end
 
       def endpoints
-        {
-          jwks_uri: issuer_url(better_together.oidc_jwks_path),
-          authorization_endpoint: issuer_url(better_together.api_oauth_authorization_path),
-          token_endpoint: issuer_url(better_together.api_oauth_token_path),
-          revocation_endpoint: issuer_url(better_together.api_oauth_revoke_path),
-          userinfo_endpoint: issuer_url(better_together.api_oidc_userinfo_path)
-        }
+        ENDPOINTS.transform_values { |route| issuer_url(better_together.public_send(route)) }
       end
 
       def protocol_support

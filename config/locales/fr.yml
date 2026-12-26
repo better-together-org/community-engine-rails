@@ -595,6 +595,22 @@ fr:
               inclusion: doit être authentifié ou permission
         better_together/oauth_application:
           attributes:
+            community:
+              not_on_this_platform: n'est pas sur cette plateforme
+            post_logout_redirect_uris:
+              forbidden_uri: n'est pas autorisée
+              fragment_present: ne doit pas contenir de fragment
+              invalid_uri: n'est pas une adresse valide
+              relative_uri: doit être une adresse complète
+              secured_uri: doit utiliser https
+              unspecified_scheme: doit inclure http:// ou https://
+            redirect_uri:
+              forbidden_uri: n'est pas autorisée
+              fragment_present: ne doit pas contenir de fragment
+              invalid_uri: n'est pas une adresse valide
+              relative_uri: doit être une adresse complète
+              secured_uri: doit utiliser https
+              unspecified_scheme: doit inclure http:// ou https://
             scopes:
               identity_needs_manager: ne peut pas inclure openid, email ou profile
                 sauf si un gestionnaire de la plateforme enregistre le client
@@ -3229,6 +3245,10 @@ fr:
     oauth_applications:
       actions_aria: Actions de l'application
       back_to_list: Retour aux applications
+      community_anyone: Toute personne ayant un compte sur cette plateforme
+      community_help: Choisissez une communauté pour que seuls ses membres actifs
+        puissent se connecter par cette application.
+      community_label: Qui peut se connecter
       confidential: Confidentiel
       confidential_help: Les clients confidentiels peuvent stocker leurs identifiants
         de manière sécurisée (applications côté serveur). Les clients publics ne le
@@ -3237,6 +3257,7 @@ fr:
       default_scopes: Portées par défaut
       delete_aria: Supprimer l'application OAuth
       details: Détails de l'application
+      discovery_url: Adresse de découverte
       edit_aria: Modifier l'application OAuth
       field_client_id: ID du client
       field_created: Créé
@@ -3258,17 +3279,25 @@ fr:
         no_applications: Aucune application OAuth n'a été enregistrée.
         table_aria: Liste des applications OAuth
         title: Applications OAuth
+      issuer: Émetteur
       name_help: Un nom descriptif pour cette application OAuth.
       name_placeholder: ex., Mon application d'intégration
       no_redirect: Non configuré
       no_scopes: Par défaut
       no_secret_public: Non applicable (client public)
+      post_logout_help: Une adresse par ligne. Après la déconnexion ici, l'application
+        ne peut envoyer les personnes qu'à ces adresses.
+      post_logout_label: Adresses après déconnexion
       public_type: Public
       redirect_help: Une URI de redirection par ligne. Pour les flux machine-à-machine
         (client_credentials), utilisez urn:ietf:wg:oauth:2.0:oob
       save: Enregistrer l'application
       scopes_help: Sélectionnez les permissions que cette application devrait avoir.
       secret_aria: Valeur du secret du client
+      secret_hidden: Affiché une seule fois, à la création de l'application.
+      secret_shown_once: Copiez ce secret maintenant. Il est conservé uniquement sous
+        forme de hachage et ne sera plus affiché.
+      sign_in_legend: Connexion des personnes
       title: Applications OAuth
       toggle_secret: Basculer la visibilité du secret
       trusted_no: Non
@@ -3279,7 +3308,10 @@ fr:
         able_to: 'Elle pourra :'
         allow: Autoriser
         deny: Refuser
+        members_only: Seuls les membres de %{community} peuvent se connecter à cette
+          application.
         prompt_html: "%{client_name} souhaite utiliser votre compte."
+        returns_to: Vous serez renvoyé vers %{address}.
         scopes:
           admin: Administrer la plateforme par l’API
           email: Voir votre adresse courriel
@@ -3299,7 +3331,18 @@ fr:
           write_events: Modifier les événements
           write_metrics: Enregistrer des statistiques d’utilisation
           write_posts: Rédiger des publications
+        signed_in_as: Connecté en tant que %{name} (%{email}).
+        switch_account: Utiliser un autre compte
         title: Autoriser l’accès
+      end_session:
+        cancel: Rester connecté
+        confirm: Se déconnecter
+        home: Aller à la page d'accueil
+        prompt: Voulez-vous vous déconnecter de %{platform} ?
+        prompt_app_html: "%{client_name} vous demande de vous déconnecter de %{platform}."
+        signed_out_message: Vous êtes déconnecté de %{platform}.
+        signed_out_title: Déconnexion effectuée
+        title: Se déconnecter
       refusals:
         show:
           home: Aller à la page d’accueil

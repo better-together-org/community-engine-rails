@@ -603,6 +603,22 @@ en:
               inclusion: must be either authenticated or permission
         better_together/oauth_application:
           attributes:
+            community:
+              not_on_this_platform: is not on this platform
+            post_logout_redirect_uris:
+              forbidden_uri: is not allowed
+              fragment_present: must not contain a fragment
+              invalid_uri: is not a valid address
+              relative_uri: must be a full address
+              secured_uri: must use https
+              unspecified_scheme: must include http:// or https://
+            redirect_uri:
+              forbidden_uri: is not allowed
+              fragment_present: must not contain a fragment
+              invalid_uri: is not a valid address
+              relative_uri: must be a full address
+              secured_uri: must use https
+              unspecified_scheme: must include http:// or https://
             scopes:
               identity_needs_manager: cannot include openid, email or profile unless
                 a platform manager registers the client
@@ -3173,6 +3189,10 @@ en:
     oauth_applications:
       actions_aria: Application actions
       back_to_list: Back to Applications
+      community_anyone: Anyone with an account on this platform
+      community_help: Choose a community to let only its active members sign in through
+        this app.
+      community_label: Who can sign in
       confidential: Confidential
       confidential_help: Confidential clients can securely store their credentials
         (server-side apps). Public clients cannot (SPAs, mobile apps).
@@ -3180,6 +3200,7 @@ en:
       default_scopes: Default scopes
       delete_aria: Delete OAuth application
       details: Application Details
+      discovery_url: Discovery address
       edit_aria: Edit OAuth application
       field_client_id: Client ID
       field_created: Created
@@ -3201,17 +3222,25 @@ en:
         no_applications: No OAuth applications have been registered yet.
         table_aria: OAuth applications list
         title: OAuth Applications
+      issuer: Issuer
       name_help: A descriptive name for this OAuth application.
       name_placeholder: e.g., My Integration App
       no_redirect: Not configured
       no_scopes: Default
       no_secret_public: Not applicable (public client)
+      post_logout_help: One address per line. After signing out here, the app may
+        only send people to these.
+      post_logout_label: Addresses after sign-out
       public_type: Public
       redirect_help: One redirect URI per line. For machine-to-machine (client_credentials)
         flows, use urn:ietf:wg:oauth:2.0:oob
       save: Save Application
       scopes_help: Select the permissions this application should have.
       secret_aria: Client secret value
+      secret_hidden: Shown only once, when the application was created.
+      secret_shown_once: Copy this secret now. It is stored only as a hash and will
+        not be shown again.
+      sign_in_legend: Signing people in
       title: OAuth Applications
       toggle_secret: Toggle secret visibility
       trusted_no: 'No'
@@ -3222,7 +3251,9 @@ en:
         able_to: 'It will be able to:'
         allow: Allow
         deny: Deny
+        members_only: Only members of %{community} can sign in to this app.
         prompt_html: "%{client_name} wants to use your account."
+        returns_to: You will be sent back to %{address}.
         scopes:
           admin: Administer the platform through the API
           email: See your email address
@@ -3242,7 +3273,18 @@ en:
           write_events: Change events
           write_metrics: Record usage figures
           write_posts: Write posts
+        signed_in_as: Signed in as %{name} (%{email}).
+        switch_account: Use a different account
         title: Allow access
+      end_session:
+        cancel: Stay signed in
+        confirm: Sign out
+        home: Go to the home page
+        prompt: Do you want to sign out of %{platform}?
+        prompt_app_html: "%{client_name} is asking you to sign out of %{platform}."
+        signed_out_message: You are signed out of %{platform}.
+        signed_out_title: Signed out
+        title: Sign out
       refusals:
         show:
           home: Go to the home page

@@ -593,6 +593,22 @@ es:
               inclusion: debe ser autenticado o permiso
         better_together/oauth_application:
           attributes:
+            community:
+              not_on_this_platform: no pertenece a esta plataforma
+            post_logout_redirect_uris:
+              forbidden_uri: no está permitida
+              fragment_present: no debe contener un fragmento
+              invalid_uri: no es una dirección válida
+              relative_uri: debe ser una dirección completa
+              secured_uri: debe usar https
+              unspecified_scheme: debe incluir http:// o https://
+            redirect_uri:
+              forbidden_uri: no está permitida
+              fragment_present: no debe contener un fragmento
+              invalid_uri: no es una dirección válida
+              relative_uri: debe ser una dirección completa
+              secured_uri: debe usar https
+              unspecified_scheme: debe incluir http:// o https://
             scopes:
               identity_needs_manager: no puede incluir openid, email ni profile salvo
                 que un administrador de la plataforma registre el cliente
@@ -3207,6 +3223,10 @@ es:
     oauth_applications:
       actions_aria: Acciones de la aplicación
       back_to_list: Volver a aplicaciones
+      community_anyone: Cualquier persona con una cuenta en esta plataforma
+      community_help: Elige una comunidad para que solo sus miembros activos puedan
+        iniciar sesión mediante esta aplicación.
+      community_label: Quién puede iniciar sesión
       confidential: Confidencial
       confidential_help: Los clientes confidenciales pueden almacenar sus credenciales
         de forma segura (aplicaciones del lado del servidor). Los clientes públicos
@@ -3215,6 +3235,7 @@ es:
       default_scopes: Alcances predeterminados
       delete_aria: Eliminar aplicación OAuth
       details: Detalles de la aplicación
+      discovery_url: Dirección de descubrimiento
       edit_aria: Editar aplicación OAuth
       field_client_id: ID del cliente
       field_created: Creado
@@ -3236,17 +3257,25 @@ es:
         no_applications: No se han registrado aplicaciones OAuth todavía.
         table_aria: Lista de aplicaciones OAuth
         title: Aplicaciones OAuth
+      issuer: Emisor
       name_help: Un nombre descriptivo para esta aplicación OAuth.
       name_placeholder: ej., Mi aplicación de integración
       no_redirect: No configurado
       no_scopes: Predeterminado
       no_secret_public: No aplica (cliente público)
+      post_logout_help: Una dirección por línea. Después de cerrar sesión aquí, la
+        aplicación solo podrá enviar a las personas a estas direcciones.
+      post_logout_label: Direcciones tras cerrar sesión
       public_type: Público
       redirect_help: Una URI de redirección por línea. Para flujos máquina-a-máquina
         (client_credentials), use urn:ietf:wg:oauth:2.0:oob
       save: Guardar aplicación
       scopes_help: Seleccione los permisos que esta aplicación debería tener.
       secret_aria: Valor del secreto del cliente
+      secret_hidden: Se mostró una sola vez, al crear la aplicación.
+      secret_shown_once: Copia este secreto ahora. Solo se guarda como hash y no volverá
+        a mostrarse.
+      sign_in_legend: Inicio de sesión de personas
       title: Aplicaciones OAuth
       toggle_secret: Alternar visibilidad del secreto
       trusted_no: 'No'
@@ -3257,7 +3286,10 @@ es:
         able_to: 'Podrá:'
         allow: Permitir
         deny: Rechazar
+        members_only: Solo los miembros de %{community} pueden iniciar sesión en esta
+          aplicación.
         prompt_html: "%{client_name} quiere usar su cuenta."
+        returns_to: Volverás a %{address}.
         scopes:
           admin: Administrar la plataforma mediante la API
           email: Ver su correo electrónico
@@ -3277,7 +3309,18 @@ es:
           write_events: Modificar eventos
           write_metrics: Registrar cifras de uso
           write_posts: Escribir publicaciones
+        signed_in_as: Sesión iniciada como %{name} (%{email}).
+        switch_account: Usar otra cuenta
         title: Permitir acceso
+      end_session:
+        cancel: Seguir conectado
+        confirm: Cerrar sesión
+        home: Ir a la página de inicio
+        prompt: "¿Quieres cerrar tu sesión en %{platform}?"
+        prompt_app_html: "%{client_name} te pide cerrar sesión en %{platform}."
+        signed_out_message: Has cerrado tu sesión en %{platform}.
+        signed_out_title: Sesión cerrada
+        title: Cerrar sesión
       refusals:
         show:
           home: Ir a la página de inicio

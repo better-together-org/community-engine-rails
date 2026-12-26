@@ -53,7 +53,8 @@ RSpec.describe 'OAuth Applications API', :as_user do
       json = JSON.parse(response.body)
       expect(json['application']['name']).to eq('Test Application')
       # Secret should be included on creation
-      expect(json['application']['secret']).to be_present
+      secret = json['application']['secret']
+      expect(BetterTogether::OauthApplication.by_uid_and_secret(json['application']['uid'], secret)).to be_present
       expect(json['application']['uid']).to be_present
     end
 

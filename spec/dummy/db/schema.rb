@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_26_060000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_26_070000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1620,6 +1620,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_060000) do
     t.uuid "community_id"
     t.datetime "last_used_at"
     t.datetime "rotated_at"
+    t.text "post_logout_redirect_uris"
     t.index ["community_id"], name: "index_better_together_oauth_applications_on_community_id"
     t.index ["owner_id"], name: "index_bt_oauth_apps_on_owner_id"
     t.index ["platform_id"], name: "index_better_together_oauth_applications_on_platform_id"

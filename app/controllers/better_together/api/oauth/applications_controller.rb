@@ -104,7 +104,7 @@ module BetterTogether
             confidential: app.confidential,
             created_at: app.created_at
           }
-          data[:secret] = app.secret if include_secret
+          data[:secret] = app.plaintext_secret if include_secret
           { application: data }
         end
 
