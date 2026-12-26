@@ -1,6 +1,6 @@
 <%# locals: (import:) %>
-<% waiting = import.files_awaiting_scan %>
-<% total = waiting.count %>
+<% waiting = BetterTogether::Seeds::FilesAwaitingScan.call(import.platform) %>
+<% total = waiting.size %>
 <section id="seed-import-files" class="card mb-3" aria-labelledby="seed-import-files-heading">
   <div class="card-body">
     <h2 class="h5" id="seed-import-files-heading"><%= t('.heading') %></h2>
@@ -9,10 +9,11 @@
     <% else %>
       <p id="seed-import-files-waiting-count"><%= t('.waiting', number: total) %></p>
       <ul id="seed-import-files-list" class="list-unstyled small">
-        <% waiting.includes(:blob).limit(20).each do |item| %>
+        <% blobs = ActiveStorage::Blob.where(id: waiting.keys.first(20)).index_by(&:id) %>
+        <% waiting.first(20).each do |blob_id, kind| %>
           <li class="d-flex justify-content-between gap-2 border-top py-1">
-            <span class="text-break"><%= item.blob&.filename %></span>
-            <span class="text-nowrap text-muted"><%= t(item.lifecycle_state_pending_scan? ? '.pending' : '.held') %></span>
+            <span class="text-break"><%= blobs[blob_id]&.filename %></span>
+            <span class="text-nowrap text-muted"><%= t(".#{kind}") %></span>
           </li>
         <% end %>
       </ul>

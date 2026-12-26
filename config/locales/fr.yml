@@ -5635,8 +5635,9 @@ fr:
               fichier pour reprendre là où il s’est arrêté.'
             uploading: Téléversement en cours
         seed_import_files:
+          blocked: Bloqué
           check_again: Vérifier à nouveau
-          clear: Tous les fichiers ont passé l’analyse de sécurité.
+          clear: Aucun fichier n’attend l’analyse de sécurité.
           heading: Analyse de sécurité
           held: Retenu pour examen
           more: Et %{number} de plus.

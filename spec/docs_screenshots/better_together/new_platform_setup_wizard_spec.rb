@@ -21,6 +21,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
                type: :feature do
   include BetterTogether::CapybaraFeatureHelpers
   include NewPlatformSetupDriving
+  include ContentSecurityScanningHelpers
 
   let(:manager) { find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager) }
   let(:host_platform) do
@@ -570,6 +571,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
   end
 
   it 'captures the seed_import step with files still waiting for a scan' do
+    allow(BetterTogether::ContentSecurity::Configuration).to receive(:enabled?).and_return(true)
     BetterTogether::CapybaraScreenshotEngine.capture(
       'new_platform_setup_seed_import_waiting_files',
       device: :both,
@@ -579,12 +581,8 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
     ) do
       visit_seed_import_with(status: 'completed', report: { created: 12 })
       platform = BetterTogether::SeedImport.order(:created_at).last.platform
-      { 'annual-report.pdf' => 'pending_scan', 'poster.pdf' => 'review_required' }.each do |name, state|
-        blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new(name), filename: name, content_type: 'application/pdf')
-        BetterTogether::ContentSecurity::Item.create!(platform:, blob:, attachable: platform, attachment_name: name,
-                                                      source_surface: 'attachments', lifecycle_state: state,
-                                                      aggregate_verdict: state)
-      end
+      scanned_file(platform, 'annual-report.pdf', 'pending_scan')
+      scanned_file(platform, 'poster.pdf', 'review_required')
       visit better_together.new_platform_setup_step_seed_import_path(platform_id: platform.to_param, locale: I18n.default_locale)
       expect(page).to have_css('#seed-import-files-list', wait: 10)
       page.execute_script("document.getElementById('seed-import-files').scrollIntoView({block: 'center'})")

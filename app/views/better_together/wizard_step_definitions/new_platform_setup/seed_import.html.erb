@@ -42,7 +42,7 @@
             <p class="mb-0 small"><%= [error[:record], error[:message]].compact.join(': ') %></p>
           <% end %>
         </div>
-        <% if import.completed? && import.content_files.exists? %>
+        <% if import.completed? && BetterTogether::ContentSecurity::Configuration.enabled? %>
           <%= render 'better_together/wizard_step_definitions/new_platform_setup/seed_import_files', import: import %>
         <% end %>
         <% if import.retryable? %>

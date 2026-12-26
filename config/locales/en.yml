@@ -5475,8 +5475,9 @@ en:
               continue where it stopped.'
             uploading: Uploading
         seed_import_files:
+          blocked: Blocked
           check_again: Check again
-          clear: Every file has passed its security scan.
+          clear: No file is waiting for a security scan.
           heading: Security scan
           held: Held for review
           more: And %{number} more.

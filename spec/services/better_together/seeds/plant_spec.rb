@@ -335,8 +335,8 @@ RSpec.describe BetterTogether::Seeds::Plant do
 
       Current.set(platform:) { plant }
 
-      import = BetterTogether::SeedImport.new(platform:)
-      expect(import.files_awaiting_scan.map(&:blob)).to eq([BetterTogether::Upload.where(platform:).last.file.blob])
+      blob = BetterTogether::Upload.where(platform:).last.file.blob
+      expect(BetterTogether::Seeds::FilesAwaitingScan.call(platform)).to eq(blob.id => :pending)
     ensure
       BetterTogether.content_security = original
     end
