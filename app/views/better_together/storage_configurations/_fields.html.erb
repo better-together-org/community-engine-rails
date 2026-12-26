@@ -22,7 +22,7 @@
         <div class="form-group mb-3">
           <%= form.label :access_key_id, t('activerecord.attributes.better_together/storage_configuration.access_key_id', default: 'Access Key ID'),
                          class: 'form-label', for: 'storage_configuration_access_key_id' %>
-          <%= form.text_field :access_key_id, id: 'storage_configuration_access_key_id',
+          <%= form.text_field :access_key_id, id: 'storage_configuration_access_key_id', value: '',
                               class: 'form-control',
                               autocomplete: 'off',
                               placeholder: t('better_together.storage_configurations.access_key_placeholder', default: 'AKIAIOSFODNN7EXAMPLE') %>

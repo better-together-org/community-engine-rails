@@ -3066,6 +3066,8 @@ es:
           please_address_errors: Por favor, corrija los errores a continuación.
       seed_import_changed: El paquete de esta página fue reemplazado. Revisa la vista
         previa de nuevo.
+      storage_holds_files: Ya hay archivos guardados en este bucket, así que su tipo,
+        dirección, nombre y región no se pueden cambiar. Sus claves sí se pueden actualizar.
       storage_not_tested: El almacenamiento de la plataforma no ha superado la prueba
         de conexión. Corrígelo primero en el paso de almacenamiento.
       success_message: Tu nueva plataforma se ha aprovisionado correctamente.

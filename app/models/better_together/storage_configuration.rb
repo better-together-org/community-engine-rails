@@ -45,6 +45,11 @@ module BetterTogether
     validate :bucket_not_used_by_another_platform, if: :s3_service?
     validates :health_status, inclusion: { in: HEALTH_STATUSES }, allow_nil: true
 
+    LOCATION_ATTRIBUTES = %w[service_type endpoint bucket region].freeze
+
+    # A passed test says nothing about a different store.
+    before_update :forget_health, if: :location_changed?
+
     scope :s3_services, -> { where.not(service_type: 'local') }
     scope :for_platform, ->(platform) { where(platform:) }
 
@@ -82,10 +87,24 @@ module BetterTogether
 
     # Runs a write, read and delete probe and records the result on the row.
     def test_connection!
-      result = Storage::ConnectionTest.new(self).call
+      Storage::ConnectionTest.new(self).call.tap { |result| record_health!(result) }
+    end
+
+    def record_health!(result)
       update_columns(health_status: result.ok? ? 'ok' : 'failed', health_message: result.message, # rubocop:disable Rails/SkipsModelValidations
                      health_checked_at: Time.current)
-      result
+    end
+
+    def location_changed?
+      LOCATION_ATTRIBUTES.any? { |name| will_save_change_to_attribute?(name) }
+    end
+
+    # Whether files or an import archive are already stored here; pointing it elsewhere would lose them.
+    def holds_files?
+      return false unless persisted?
+
+      ActiveStorage::Blob.where(service_name: storage_key).exists? ||
+        BetterTogether::SeedImport.where(service_name: storage_key).where.not(storage_key: nil).exists?
     end
 
     # Replaces the key pair only after the new pair passes a connection test, so a typo cannot lock
@@ -105,6 +124,12 @@ module BetterTogether
     end
 
     private
+
+    def forget_health
+      self.health_status = nil
+      self.health_message = nil
+      self.health_checked_at = nil
+    end
 
     def persist_rotation(candidate) # rubocop:disable Naming/PredicateMethod
       update!(candidate.slice(:access_key_id, :secret_access_key)

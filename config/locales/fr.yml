@@ -3086,6 +3086,9 @@ fr:
           please_address_errors: Veuillez corriger les erreurs ci-dessous.
       seed_import_changed: Le paquet de cette page a été remplacé. Vérifiez de nouveau
         l’aperçu.
+      storage_holds_files: 'Des fichiers sont déjà conservés dans ce compartiment
+        : son type, son adresse, son nom et sa région ne peuvent pas changer. Ses
+        clés peuvent être mises à jour.'
       storage_not_tested: Le stockage de la plateforme n’a pas réussi son test de
         connexion. Corrigez-le d’abord à l’étape du stockage.
       success_message: Votre nouvelle plateforme a été provisionnée avec succès.

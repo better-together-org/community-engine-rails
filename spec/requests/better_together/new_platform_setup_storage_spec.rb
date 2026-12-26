@@ -72,23 +72,66 @@ RSpec.describe 'New platform setup: storage step', :as_platform_manager do # rub
     expect(draft.reload.active_storage_configuration).to be_nil
   end
 
+  it 'saves nothing from a bucket that fails its test' do
+    allow(connection).to receive(:call).and_return(failing)
+
+    submit.call(bucket_params)
+
+    expect(draft.storage_configurations).to be_empty
+  end
+
   it 'keeps the saved keys when a correction leaves them blank', :aggregate_failures do
-    allow(connection).to receive(:call).and_return(failing, passing)
     submit.call(bucket_params)
 
     submit.call(bucket_params.merge(bucket: "fixed-#{suffix}", access_key_id: '', secret_access_key: ''))
 
     expect(draft.storage_configurations.count).to eq(1)
     expect(draft.reload.active_storage_configuration).to have_attributes(bucket: "fixed-#{suffix}", secret_access_key: 'not-a-real-secret')
+    get better_together.new_platform_setup_step_storage_path(platform_id: draft.to_param, locale:)
+    expect(response.body).not_to include('AKIDEXAMPLE', 'not-a-real-secret')
   end
 
-  it 'stops using a bucket that no longer passes' do
+  it 'leaves a working bucket in place when a change fails its test', :aggregate_failures do
     allow(connection).to receive(:call).and_return(passing, failing)
     submit.call(bucket_params)
 
+    submit.call(bucket_params.merge(bucket: "other-#{suffix}"))
+
+    expect(draft.reload.active_storage_configuration).to have_attributes(bucket: "tenant-#{suffix}", health_status: 'ok')
+  end
+
+  it 'refuses to point storage that holds files somewhere else', :aggregate_failures do
+    submit.call(bucket_params)
+    configuration = draft.reload.active_storage_configuration
+    create(:better_together_seed_import, platform: draft, service_name: configuration.storage_key, storage_key: "seed-import-#{suffix}")
+
+    submit.call(bucket_params.merge(bucket: "other-#{suffix}"))
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(configuration.reload.bucket).to eq("tenant-#{suffix}")
+    BetterTogether::SeedImport.for_platform(draft).update_all(storage_key: nil) # rubocop:disable Rails/SkipsModelValidations
+  end
+
+  it 'forgets a passed test when the bucket is changed elsewhere' do
+    submit.call(bucket_params)
+    configuration = draft.reload.active_storage_configuration
+
+    configuration.update!(bucket: "moved-#{suffix}")
+
+    expect(configuration.health_status).to be_nil
+  end
+
+  it 'has no storage step for a wizard started before it existed', :aggregate_failures do
+    wizard = BetterTogether::Wizard.for_platform(draft)
+                                   .find_by(identifier: BetterTogether::NewPlatformSetupWizardBuilder::IDENTIFIER)
+    wizard.wizard_steps.where(identifier: 'storage').delete_all
+    wizard.wizard_step_definitions.find_by(identifier: 'storage').destroy!
+
     submit.call(bucket_params)
 
+    expect(response).to have_http_status(:not_found)
     expect(draft.reload.active_storage_configuration).to be_nil
+    expect(wizard.reload.completed?).to be false
   end
 
   it 'accepts only a bucket, not a local disk', :aggregate_failures do

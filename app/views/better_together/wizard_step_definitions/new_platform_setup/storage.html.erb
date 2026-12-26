@@ -16,9 +16,9 @@
                     class: 'btn btn-primary mb-4' %>
 
       <h2 class="h5"><%= t('.own.heading') %></h2>
-      <% if @storage_configuration.persisted? && @storage_configuration.health_status == 'failed' %>
+      <% if @connection_failure %>
         <div id="new-platform-setup-storage-failure" class="alert alert-danger" role="alert">
-          <%= t('.failed', message: @storage_configuration.health_message) %>
+          <%= t('.failed', message: @connection_failure) %>
         </div>
       <% end %>
 
