@@ -9,12 +9,12 @@ module BetterTogether
         class Parser
           SEVERITY = { 'Moderate' => 'Moderate', 'High' => 'Severe', 'Extreme' => 'Extreme' }.freeze
 
-          # @return [Array(Array<AlertData>, Boolean)] alerts and whether every feature was readable
+          # @return [Array(Array<AlertData>, Integer)] alerts and how many features had no identity
           def self.parse(features)
             readable = features.select { |feature| identity(feature) }
             alerts = readable.group_by { |feature| identity(feature) }
                              .map { |key, group| new(key, newest(group)).alert }
-            [alerts, readable.size == features.size]
+            [alerts, features.size - readable.size]
           end
 
           def self.identity(feature)
@@ -41,11 +41,16 @@ module BetterTogether
             AlertData.new(external_key: @key, active: @properties['status_en'] != 'ended',
                           event_code: @properties['alert_code'], level_key:,
                           severity: SEVERITY.fetch(@properties['impact_en'], 'Unknown'),
-                          texts: { 'en' => text('en'), 'fr' => text('fr') },
+                          texts: languages.index_with { |language| text(language) },
                           area_codes: [@properties['feature_id']], geometry: @geometry, **times)
           end
 
           private
+
+          # A host need not have French among its locales.
+          def languages
+            %w[en fr].select { |language| I18n.available_locales.include?(language.to_sym) } | ['en']
+          end
 
           # nil (an unknown level, shown first) when a non-statement carries no colour.
           def level_key
