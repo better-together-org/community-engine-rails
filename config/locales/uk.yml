@@ -3273,9 +3273,24 @@ uk:
         deny: Відхилити
         prompt_html: "%{client_name} хоче використати ваш обліковий запис."
         scopes:
+          admin: Керувати платформою через API
           email: Бачити вашу електронну адресу
+          mcp_access: Користуватися інструментами помічника (MCP)
           openid: Підтверджувати, хто ви
           profile: Бачити ваше ім’я та ім’я профілю
+          read: Читати ваші дані
+          read_communities: Читати спільноти
+          read_conversations: Читати розмови
+          read_events: Читати події
+          read_metrics: Читати статистику використання
+          read_people: Читати профілі
+          read_posts: Читати дописи
+          write: Змінювати ваші дані
+          write_communities: Змінювати спільноти
+          write_conversations: Надсилати повідомлення
+          write_events: Змінювати події
+          write_metrics: Записувати статистику використання
+          write_posts: Писати дописи
         title: Дозволити доступ
       refusals:
         show:

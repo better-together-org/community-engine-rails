@@ -3224,9 +3224,24 @@ en:
         deny: Deny
         prompt_html: "%{client_name} wants to use your account."
         scopes:
+          admin: Administer the platform through the API
           email: See your email address
+          mcp_access: Use assistant tools (MCP)
           openid: Confirm who you are
           profile: See your name and profile name
+          read: Read your data
+          read_communities: Read communities
+          read_conversations: Read conversations
+          read_events: Read events
+          read_metrics: Read usage figures
+          read_people: Read profiles
+          read_posts: Read posts
+          write: Change your data
+          write_communities: Change communities
+          write_conversations: Send messages
+          write_events: Change events
+          write_metrics: Record usage figures
+          write_posts: Write posts
         title: Allow access
       refusals:
         show:

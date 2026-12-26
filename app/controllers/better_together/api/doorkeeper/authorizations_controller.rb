@@ -9,6 +9,10 @@ module BetterTogether
       class AuthorizationsController < ::Doorkeeper::AuthorizationsController
         # Runs after Doorkeeper has authenticated the person and before any code is issued.
         prepend_before_action :stamp_auth_time, only: %i[new create]
+        include BetterTogether::Oidc::SignedOutPrompt
+
+        # Doorkeeper's controller does not run CE's locale handling.
+        prepend_around_action :with_request_locale
         before_action :refuse_ineligible_identity_request, only: %i[new create]
 
         AUTHORIZE_PARAMS = %i[client_id redirect_uri response_type response_mode scope state nonce code_challenge
@@ -19,6 +23,12 @@ module BetterTogether
         # The OpenID Connect gem honours prompt and max_age only on Doorkeeper's default controller path.
         def authorization_request_on_authorize_endpoint?
           action_name == 'new' && pre_auth.authorizable?
+        end
+
+        def with_request_locale(&)
+          wanted = params[:locale] || session[:locale] || warden.user(:user)&.person&.locale
+          locale = I18n.available_locales.map(&:to_s).include?(wanted.to_s) ? wanted : I18n.default_locale
+          I18n.with_locale(locale, &)
         end
 
         # Overwrites anything the client sent under this name.

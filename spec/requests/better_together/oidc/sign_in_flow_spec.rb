@@ -219,6 +219,65 @@ RSpec.describe 'Signing in to another app', :no_auth do
     end
   end
 
+  it 'keeps the person signed in to other apps when they lose one of two roles' do
+    membership
+    create(:better_together_person_platform_membership, member: user.person, joinable: platform, status: 'active')
+    token = exchange(approve).fetch('access_token')
+    membership.destroy!
+
+    expect(BetterTogether::OauthAccessToken.by_token(token)).not_to be_revoked
+  end
+
+  it 'shows the consent screen in the language of the request' do
+    BetterTogether::PersonPlatformMembership.where(member: manager.person).destroy_all
+
+    get "#{api}/authorize", params: authorize_params.merge(locale: 'fr')
+
+    expect(parsed_response.at_css('#oidc-consent-allow')['value']).to eq(I18n.t('better_together.oidc.authorize.allow', locale: :fr))
+  end
+
+  it 'submits the agreements form as a full page when it leads back to another app' do
+    agreements = "#{BetterTogether.route_scope_path}/en/agreements/status"
+
+    BetterTogether::AgreementParticipant.where(participant: user.person).destroy_all
+
+    get agreements, params: { return_to: "#{api}/authorize?#{authorize_params.to_query}" }
+
+    expect(parsed_response.at_css('form[action*="agreements/status"]')['data-turbo']).to eq('false')
+  end
+
+  it 'allows the origin of a loopback app that chose its own port' do
+    client.update_columns(redirect_uri: 'http://127.0.0.1/callback') # rubocop:disable Rails/SkipsModelValidations
+    url = "#{api}/authorize?#{{ client_id: client.uid, redirect_uri: 'http://127.0.0.1:53817/callback' }.to_query}"
+
+    expect(BetterTogether::Oidc::FormAction.origin_for(url)).to eq('http://127.0.0.1:53817')
+  end
+
+  it 'has a label for every scope an app may ask for, in every locale' do
+    %i[en es fr uk].each do |locale|
+      missing = Doorkeeper.config.scopes.to_a.reject { |s| I18n.exists?("better_together.oidc.authorize.scopes.#{s}", locale) }
+      expect(missing).to be_empty
+    end
+  end
+
+  context 'when the person is signed out' do
+    before { reset! }
+
+    it 'answers a silent request with login_required' do
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'none')
+
+      expect(response.location).to start_with(redirect_uri)
+      expect(response.location).to include('error=login_required', 'state=st')
+    end
+
+    it 'asks a prompt=login request to sign in only once' do
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'login')
+
+      expect(response.location).to include('/api/oauth/authorize?')
+      expect(response.location).not_to include('prompt=login')
+    end
+  end
+
   it 'rejects a token on a platform other than the client’s' do
     token = exchange(approve).fetch('access_token')
     client.update_columns(platform_id: create(:better_together_platform).id) # rubocop:disable Rails/SkipsModelValidations

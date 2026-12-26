@@ -6,7 +6,8 @@ module BetterTogether
     # authorize request therefore has to allow that client's registered redirect origin.
     module FormAction
       def self.sources(controller)
-        request = controller.request
+        # A response with no controller hands the request itself to the policy.
+        request = controller.respond_to?(:request) ? controller.request : controller
         return [] unless request.get? || request.post?
 
         [request.fullpath, request.params['return_to'], request.session['user_return_to']]
@@ -24,9 +25,13 @@ module BetterTogether
         params = Rack::Utils.parse_query(query)
         client = BetterTogether::OauthApplication.find_by(uid: params['client_id'].to_s)
         redirect_uri = params['redirect_uri'].to_s
-        return unless client && client.redirect_uri.to_s.split.include?(redirect_uri)
+        return unless client && registered?(redirect_uri, client)
 
         origin_of(URI.parse(redirect_uri))
+      end
+
+      def self.registered?(redirect_uri, client)
+        ::Doorkeeper::OAuth::Helpers::URIChecker.valid_for_authorization?(redirect_uri, client.redirect_uri)
       end
 
       def self.origin_of(uri)

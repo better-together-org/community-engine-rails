@@ -18,6 +18,9 @@ module BetterTogether
     end
 
     def revoke_sign_in_tokens
+      # Losing one of several roles leaves the person a member.
+      return if self.class.current.where(member_id:, joinable_id:).exists?
+
       BetterTogether::Oidc::Revocation.revoke_for_membership!(self)
     end
   end

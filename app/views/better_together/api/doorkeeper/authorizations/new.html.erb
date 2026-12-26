@@ -14,14 +14,14 @@
 
       <ul>
         <% @pre_auth.scopes.each do |scope| %>
-          <li><%= t("better_together.oidc.authorize.scopes.#{scope}", default: t(scope, scope: [:doorkeeper, :scopes])) %></li>
+          <li id="oidc-consent-scope-<%= scope %>"><%= t("better_together.oidc.authorize.scopes.#{scope}") %></li>
         <% end %>
       </ul>
     </div>
   <% end %>
 
   <div class="actions">
-    <%= form_tag better_together.api_oauth_authorization_path, method: :post do %>
+    <%= form_tag better_together.api_oauth_authorization_path, method: :post, id: 'oidc-consent-allow-form' do %>
       <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
       <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
       <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
@@ -33,7 +33,7 @@
       <%= hidden_field_tag :nonce, @pre_auth.nonce, id: nil %>
       <%= submit_tag t('better_together.oidc.authorize.allow'), id: 'oidc-consent-allow', class: 'btn btn-dark btn-lg' %>
     <% end %>
-    <%= form_tag better_together.api_oauth_authorization_path, method: :delete do %>
+    <%= form_tag better_together.api_oauth_authorization_path, method: :delete, id: 'oidc-consent-deny-form' do %>
       <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
       <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
       <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
