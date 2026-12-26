@@ -37,5 +37,28 @@ module BetterTogether
     def anchor_id
       ActionView::RecordIdentifier.dom_id(self)
     end
+
+    private
+
+    # Where names are protected, a broadcast has to know its readers. It renders now, while the
+    # comment's platform is known, once for members and once for everyone else.
+    def broadcast_appended(streamable, target)
+      return super unless BetterTogether::PersonIdentity.protection_on?(platform)
+
+      ::Current.set(platform:) do
+        broadcast_append_to streamable, target:, html: rendered_for(members_view: false)
+        broadcast_append_to streamable, :members, target:, html: rendered_for(members_view: true)
+      end
+    end
+
+    def rendered_for(members_view:)
+      BetterTogether::ApplicationController.render(partial: 'better_together/comments/comment',
+                                                   locals: { comment: self, members_view: })
+    end
+
+    def broadcast_removed(streamable)
+      super
+      broadcast_remove_to streamable, :members if BetterTogether::PersonIdentity.protection_on?(platform)
+    end
   end
 end

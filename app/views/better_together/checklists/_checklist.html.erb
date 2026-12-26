@@ -4,7 +4,7 @@
   <div>
     <%= link_to checklist.title, better_together.checklist_path(checklist, locale: I18n.locale), class: 'h6 mb-0' %>
     <% if checklist.creator.present? %>
-      <small class="text-muted ms-2">&middot; <%= checklist.creator.to_s %></small>
+      <small class="text-muted ms-2">&middot; <%= identity_name(checklist.creator) %></small>
     <% end %>
   </div>
 

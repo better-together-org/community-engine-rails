@@ -421,6 +421,8 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
         patch 'settings/profile_visibility', to: 'settings#update_profile_visibility',
                                              as: :settings_profile_visibility
         get 'settings/profile_visibility', to: 'settings#show_profile_visibility'
+        patch 'settings/profile_identity', to: 'settings#update_profile_identity', as: :settings_profile_identity
+        get 'settings/profile_identity', to: 'settings#show_profile_visibility'
         patch 'settings/cookie_consent', to: 'cookie_consents#update', as: :settings_cookie_consent
         get 'settings/my_data', to: 'settings#my_data', as: :settings_my_data
         get 'settings/usage', to: 'settings#usage', as: :settings_usage

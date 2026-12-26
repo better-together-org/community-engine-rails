@@ -1,0 +1,68 @@
+<% scope = 'better_together.settings.profile_identity' %>
+<% offered = BetterTogether::PersonIdentity.protection_on? %>
+<% disclosure = @profile_identity_choice&.dig('identity_disclosure').presence || person.identity_disclosure %>
+<% hide_credits = @profile_identity_choice ? @profile_identity_choice['anonymous_credits'].present? : person.anonymous_credits? %>
+<% pseudonym = BetterTogether::PersonIdentity.new(person).pseudonym %>
+<div class="card border-0 shadow-sm mt-3" id="profile-identity-settings">
+  <div class="card-body">
+    <h3 class="card-title h5">
+      <i class="fa-solid fa-id-badge me-2" aria-hidden="true"></i>
+      <%= t('title', scope:) %>
+    </h3>
+    <p id="profile-identity-intro"><%= t('intro', scope:) %></p>
+    <p id="profile-identity-pseudonym"><strong><%= t('pseudonym', scope:, name: pseudonym) %></strong></p>
+    <% if person.privacy == 'public' %>
+      <p class="text-muted" id="profile-identity-public-note"><%= t('public_note', scope:) %></p>
+    <% end %>
+
+    <% if @profile_identity_error %>
+      <div class="alert alert-danger" role="alert" id="profile-identity-error">
+        <%= t("errors.#{@profile_identity_error}", scope:) %>
+      </div>
+    <% end %>
+
+    <%= form_tag better_together.settings_profile_identity_path(locale: I18n.locale),
+                 method: :patch, id: 'profile-identity-form', data: { turbo: false } do %>
+      <fieldset class="mb-3">
+        <legend class="h6"><%= t('legend', scope:) %></legend>
+        <% (offered ? %w[anonymous named] : ['anonymous']).each do |choice| %>
+          <div class="form-check mb-2">
+            <%= radio_button_tag :identity_disclosure, choice, choice == disclosure || !offered, class: 'form-check-input',
+                                 id: "profile-identity-choice-#{choice}", required: true,
+                                 aria: { describedby: "profile-identity-help-#{choice}" } %>
+            <label class="form-check-label fw-semibold" for="profile-identity-choice-<%= choice %>">
+              <%= t("choices.#{choice}.name", scope:) %>
+            </label>
+            <div class="form-text" id="profile-identity-help-<%= choice %>"><%= t("choices.#{choice}.description", scope:) %></div>
+          </div>
+        <% end %>
+      </fieldset>
+
+      <% if offered %>
+      <div class="form-check mb-3">
+        <%= check_box_tag :anonymous_credits, '1', hide_credits, class: 'form-check-input',
+                          id: 'profile-identity-anonymous-credits', aria: { describedby: 'profile-identity-credits-help' } %>
+        <label class="form-check-label" for="profile-identity-anonymous-credits"><%= t('credits.label', scope:) %></label>
+        <div class="form-text" id="profile-identity-credits-help"><%= t('credits.help', scope:) %></div>
+      </div>
+      <% end %>
+
+      <% if offered && !BetterTogether::ProfileVisibility.agreement_accepted?(person) %>
+        <div class="border rounded p-3 mb-3" id="profile-identity-agreement">
+          <p class="mb-2"><%= t('agreement_summary', scope:) %></p>
+          <div class="form-check">
+            <%= check_box_tag :accept_identity_agreement, '1', false, class: 'form-check-input', id: 'profile-identity-accept' %>
+            <label class="form-check-label" for="profile-identity-accept">
+              <%= t('better_together.settings.profile_visibility.agreement.accept') %>
+            </label>
+          </div>
+          <%= link_to t('better_together.settings.profile_visibility.agreement.read'),
+                      better_together.agreement_path(BetterTogether::ProfileVisibility.agreement, locale: I18n.locale),
+                      target: '_blank', rel: 'noopener', class: 'small' %>
+        </div>
+      <% end %>
+
+      <%= submit_tag t('save', scope:), class: 'btn btn-primary', id: 'profile-identity-save' %>
+    <% end %>
+  </div>
+</div>

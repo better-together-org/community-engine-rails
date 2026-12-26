@@ -52,12 +52,14 @@ module BetterTogether
       }
     end
 
-    def person_attributes
+    def person_attributes # rubocop:disable Metrics/MethodLength
       person.slice(
         :id,
         :identifier,
         :name,
         :privacy,
+        :identity_disclosure,
+        :anonymous_credits,
         :preferences,
         :notification_preferences,
         :email

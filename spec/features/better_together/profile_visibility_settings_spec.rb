@@ -15,6 +15,9 @@ RSpec.describe 'Choosing profile visibility', :accessibility, :js, :no_auth do
   let!(:user) { find_or_create_test_user('visibility-chooser@example.test', 'SecureTest123!@#', :user) }
   let(:wcag) { %i[wcag2a wcag2aa wcag21a wcag21aa] }
 
+  # Platforms outlive browser examples, so the gates and privacy set above must not carry over.
+  after { platform.reload.update!(privacy: 'public', feature_gate_rollouts: {}) }
+
   before do
     user.person.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
     capybara_sign_in_user('visibility-chooser@example.test', 'SecureTest123!@#')

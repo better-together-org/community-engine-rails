@@ -42,6 +42,14 @@ Members use **Settings → Privacy** (`PATCH settings/profile_visibility`); the 
 
 ![Profile visibility and consent records](../../diagrams/exports/png/profile_visibility_consent_model.png)
 
+### How people are named
+
+`PersonIdentity` is the one answer to "what may this viewer see of this person". It does nothing until `public_profiles` is on. Views use `person_identity` / `identity_name`, `people/mention` and `profile_image_tag`, which go through it. Members see names; others see a stable pseudonym unless the person is public, chose to be named (`identity_disclosure`), or is credited without opting out (`anonymous_credits`). Only the person may choose to be named (`ProfileVisibility::IdentityChange`; `Person` enforces it). Fragment cache keys carry the audience while protection is on. Live comments are broadcast twice, on a members-only stream and a general one. A change to anyone's name or visibility expires cached fragments. API, MCP, federation, calendar files, meta tags and caches are not covered by this helper.
+
+![Identity resolution](../../diagrams/exports/png/profile_identity_resolution_flow.png)
+
+![Identity choice records](../../diagrams/exports/png/profile_identity_choice_model.png)
+
 ## Core Implementation
 
 ### Shared concern

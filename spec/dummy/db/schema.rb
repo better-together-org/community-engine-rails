@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_220000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_124259) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1671,6 +1671,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_220000) do
     t.datetime "deleted_at"
     t.datetime "anonymized_at"
     t.uuid "platform_id"
+    t.string "identity_disclosure", default: "anonymous", null: false
+    t.boolean "anonymous_credits", default: false, null: false
     t.index ["community_id"], name: "by_person_community"
     t.index ["identifier", "platform_id"], name: "idx_bt_people_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_people_on_platform_id"

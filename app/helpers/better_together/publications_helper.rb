@@ -40,7 +40,7 @@ module BetterTogether
     def publication_credit_names(record, role)
       return unless contributor_display_visible_for?(record)
 
-      record.contribution_roles_with_contributors[role]&.map(&:name)&.to_sentence
+      record.contribution_roles_with_contributors[role]&.map { |actor| identity_name(actor, context: :credit) }&.to_sentence
     end
 
     # "Page 5", opening the reader there when the viewer may read the file.
@@ -56,7 +56,8 @@ module BetterTogether
     # A credited name, linked only when the viewer may open the profile.
     def publication_actor_link(actor)
       path = mention_profile_path(actor) unless actor.is_a?(BetterTogether::Robot)
-      path ? link_to(actor.name, path) : actor.name
+      name = identity_name(actor, context: :credit)
+      path && name == actor.name ? link_to(name, path) : name
     end
 
     # One person's role, in the singular.

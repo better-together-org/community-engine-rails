@@ -14,6 +14,15 @@ Contact details you have marked public (phone, address and so on) are shown to t
 
 Your name already appears to other members on things you post, whichever you choose.
 
+## How your name appears
+
+Where your platform offers public profiles, people who are **not signed in** see a pseudonym and a plain generated picture on your comments, offers, requests and similar posts, not your name. Under **How your name appears** you can:
+
+- **Show my name**: your name appears to everyone on the things you post. This needs your agreement. Your profile keeps the visibility you chose.
+- **Do not name me in credits**: authorship and contributor credits normally name you; this shows your pseudonym there too.
+
+Signed-in members of the platform always see your name. If your profile is public, your name is shown to everyone.
+
 ## Opening your profile
 
 Choose **Community**, tick **I accept the Profile Publishing Agreement**, then **Save visibility**. Nothing changes unless you agree. Only you can do this: nobody else can open your profile for you.
@@ -23,3 +32,5 @@ Choose **Community**, tick **I accept the Profile Publishing Agreement**, then *
 Select **Make my profile private**. There is no agreement step, and it works even if your platform has since turned the feature off. Copies others have already saved or shared cannot be recalled.
 
 ![The privacy settings](../screenshots/desktop/profile_visibility_settings_plain.png)
+
+![The name settings](../screenshots/desktop/profile_identity_settings_plain.png)

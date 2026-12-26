@@ -1,0 +1,11 @@
+{
+  "name": "profile_identity_visitor_byline_opted_out_plain",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-1",
+  "title": "Community garden update | Posts | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_spec.rb"
+}

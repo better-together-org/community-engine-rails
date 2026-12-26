@@ -1,7 +1,9 @@
 <!-- filepath: /home/rob/projects/better-together/community-engine-rails/app/views/better_together/settings/index.html.erb -->
 <% content_for :page_title, t('.title') %>
 <% visibility_panel = BetterTogether::ProfileVisibility.panel_for(@person) %>
-<% privacy_active = visibility_panel.present? && @profile_visibility_error.present? %>
+<% identity_panel = BetterTogether::PersonIdentity.protection_on? || @person.identity_disclosure_named? %>
+<% privacy_tab = visibility_panel.present? || identity_panel %>
+<% privacy_active = privacy_tab && (@profile_visibility_error || @profile_identity_error).present? %>
 
 <div class="container-fluid mt-4" data-controller="better_together--tabs better_together--integration-notifications">
   <div class="row">
@@ -67,7 +69,7 @@
           <i class="fa-solid fa-gauge-high me-2" aria-hidden="true"></i>
           <%= t('.tabs.usage') %>
         </button>
-        <% if visibility_panel %>
+        <% if privacy_tab %>
           <button class="nav-link text-start<%= ' active' if privacy_active %>" id="privacy-tab" data-bs-toggle="pill" data-bs-target="#privacy" type="button" role="tab" aria-controls="privacy" aria-selected="<%= privacy_active %>" data-better_together--tabs-target="tab">
             <i class="fa-solid fa-shield-alt me-2" aria-hidden="true"></i>
             <%= t('.tabs.privacy') %>
@@ -295,9 +297,14 @@
       </div>
 
       <!-- Privacy Tab -->
-      <% if visibility_panel %>
+      <% if privacy_tab %>
         <div class="nav-tab-pane tab-pane fade<%= ' show active' if privacy_active %>" id="privacy" role="tabpanel" aria-labelledby="privacy-tab">
-          <%= render 'better_together/settings/profile_visibility', person: @person, panel: visibility_panel %>
+          <% if visibility_panel %>
+            <%= render 'better_together/settings/profile_visibility', person: @person, panel: visibility_panel %>
+          <% end %>
+          <% if identity_panel %>
+            <%= render 'better_together/settings/profile_identity', person: @person %>
+          <% end %>
         </div>
       <% end %>
 

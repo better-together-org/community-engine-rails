@@ -24,6 +24,16 @@ RSpec.describe 'Profile visibility settings DOM contract', :no_auth, type: :requ
     expect(ids.reject { |id| page.at_css("##{id}") }).to be_empty
   end
 
+  it 'keeps the name settings ids' do
+    get better_together.settings_path(locale:)
+    page = Nokogiri::HTML(response.body)
+
+    ids = %w[profile-identity-settings profile-identity-intro profile-identity-pseudonym profile-identity-form
+             profile-identity-choice-anonymous profile-identity-choice-named profile-identity-anonymous-credits
+             profile-identity-agreement profile-identity-accept profile-identity-save]
+    expect(ids.reject { |id| page.at_css("##{id}") }).to be_empty
+  end
+
   it 'keeps the profile form entry' do
     get better_together.edit_person_path(user.person, locale:)
 

@@ -24,7 +24,10 @@ RSpec.describe 'Documentation screenshots for profile visibility settings', # ru
     Current.platform = host_platform
   end
 
-  after { Current.platform = nil }
+  after do
+    host_platform.reload.update!(privacy: 'public', feature_gate_rollouts: {})
+    Current.platform = nil
+  end
 
   # Both devices run in one example, so each starts from a private profile with no agreement on record.
   def start_private

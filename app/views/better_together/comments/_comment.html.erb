@@ -1,4 +1,5 @@
-<%# locals: (comment:) %>
+<%# locals: (comment:, members_view: false) %>
+<% assume_member_viewer if members_view %>
 <div id="<%= comment.anchor_id %>" class="comment mb-3" data-comment-id="<%= comment.id %>">
   <div class="comment-header d-flex align-items-center">
     <% if comment.creator.present? %>

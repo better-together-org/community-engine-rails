@@ -274,7 +274,7 @@ module BetterTogether
         Registry.register(:person) do
           model 'BetterTogether::Person'
           viewer_scoped
-          attributes :privacy
+          attributes :privacy, :identity_disclosure, :anonymous_credits
           translated :name, :description
           attachment :profile_image
         end

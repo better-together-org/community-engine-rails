@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:42:23Z",
+  "generated_at": "2026-12-25T13:37:58Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -804,8 +804,16 @@
               "string"
             ],
             [
+              "identity_disclosure",
+              "string"
+            ],
+            [
               "privacy",
               "string"
+            ],
+            [
+              "anonymous_credits",
+              "boolean"
             ],
             [
               "anonymized_at",
@@ -6187,6 +6195,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::ProfileVisibilitySettings",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6881,6 +6890,15 @@
             "Platform",
             "NavigationItem",
             "Community"
+          ]
+        },
+        {
+          "name": "BetterTogether::ProfileVisibilitySettings",
+          "label": "ProfileVisibilitySettings",
+          "capability": "Profilevisibilitysettings",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "SettingsController"
           ]
         },
         {

@@ -47,7 +47,7 @@
       <% if @authors&.any? %>
         <div class="mb-3">
           <%= f.label :author_ids, t('.authors_label'), class: 'form-label' %>
-          <% author_options = @authors.map { |author| [author.select_option_title, author.id] } %>
+          <% author_options = author_filter_options(@authors) %>
           <%= f.select :author_ids,
                        options_for_select(author_options, Array(params[:author_ids]).map(&:to_s)),
                        { include_hidden: false },
