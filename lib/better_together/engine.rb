@@ -223,6 +223,11 @@ module BetterTogether
       application/xml application/rss+xml application/atom+xml image/svg+xml
     ].freeze
 
+    initializer 'better_together.pdfjs_assets' do |app|
+      require root.join('app/middleware/better_together/pdfjs_assets').to_s
+      app.middleware.use BetterTogether::PdfjsAssets
+    end
+
     initializer 'better_together.delivery_middleware' do |app|
       next unless Rails.env.production?
 
