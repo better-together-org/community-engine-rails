@@ -35,7 +35,30 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
     expect(page).to have_css('#second-factor-start', wait: 10)
   end
 
+  # A member with a factor on, stopped between the password and the code.
+  def open_challenge # rubocop:disable Metrics/AbcSize
+    user = find_or_create_test_user('member@example.test', 'SecureTest123!@#', :user)
+    user.remove_second_factor!
+    user.start_second_factor_enrolment!
+    user.confirm_second_factor!(ROTP::TOTP.new(user.otp_secret).at(Time.current))
+    Capybara.reset_session!
+    visit better_together.new_user_session_path(locale:)
+    fill_in 'user[email]', with: user.email
+    fill_in 'user[password]', with: 'SecureTest123!@#'
+    find_field('user[password]').send_keys(:enter)
+    expect(page).to have_css('#second-factor-challenge-form', wait: 10)
+  end
+
   [false, true].each do |annotated|
+    it "captures the sign-in code page#{' annotated' if annotated}" do
+      capture('second_factor_challenge', annotated,
+              { selector: '#second-factor-challenge-cancel [type="submit"]', title: 'Code or cancel', position: 'below',
+                bullets: ['App code or backup code above.', 'Cancel starts over.'] }) do
+        open_challenge
+        expect(page).to have_css('#otp_attempt')
+      end
+    end
+
     it "captures the three steps#{' annotated' if annotated}" do
       capture('second_factor_off', annotated,
               { selector: '#second-factor-start', title: 'Set up', position: 'below', bullets: ['Starts enrolment.'] }) do

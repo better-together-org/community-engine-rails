@@ -5202,6 +5202,20 @@ en:
         review_status_heading: Review status
         sort_by_aria: Sort uploads by
         storage_usage: You're using %{size} of storage
+    users:
+      second_factor_challenges:
+        create:
+          too_many: Too many codes were tried. Wait 15 minutes, then sign in again.
+        expired: That sign-in timed out. Sign in again.
+        show:
+          cancel: Cancel and sign in again
+          code: Code
+          code_refused: That code did not work. Check the time on your phone, or use
+            a backup code.
+          continue: Continue
+          help: Open your code app and enter the 6-digit code for this site. You can
+            use one of your backup codes instead.
+          title: Enter your code
     validators:
       safe_federation_url:
         credentials_in_url: must not include credentials (user:password@)
@@ -5837,6 +5851,7 @@ en:
       last_attempt: You have one more attempt before your account is locked.
       locked: Your account is locked.
       not_found_in_database: Invalid %{authentication_keys} or password.
+      second_factor_required: Enter a code to finish signing in.
       timeout: Your session expired. Please sign in again to continue.
       unauthenticated: You need to sign in or sign up before continuing.
       unconfirmed: You have to confirm your email address before continuing.

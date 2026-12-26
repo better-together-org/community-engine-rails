@@ -1,0 +1,26 @@
+<% content_for :page_title, t('.title') %>
+
+<div class="container my-4" id="second-factor-challenge">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h1 class="h2 mb-3"><%= t('.title') %></h1>
+      <p id="second-factor-challenge-help"><%= t('.help') %></p>
+
+      <%= form_tag better_together.second_factor_challenge_path(locale: I18n.locale), id: 'second-factor-challenge-form', class: 'card card-body', data: { turbo: false } do %>
+        <div class="mb-3">
+          <%= label_tag :otp_attempt, t('.code'), class: 'form-label' %>
+          <%= text_field_tag :otp_attempt, nil, class: ['form-control', ('is-invalid' if @code_refused)], autocomplete: 'one-time-code',
+                                                autocapitalize: 'off', spellcheck: false, autofocus: true, required: true,
+                                                aria: { describedby: ['second-factor-challenge-help', ('otp-attempt-error' if @code_refused)].compact.join(' ') } %>
+          <% if @code_refused %>
+            <div class="invalid-feedback d-block" id="otp-attempt-error" role="alert"><%= t('.code_refused') %></div>
+          <% end %>
+        </div>
+        <%= submit_tag t('.continue'), class: 'btn btn-primary', id: 'second-factor-challenge-submit' %>
+      <% end %>
+
+      <%= button_to t('.cancel'), better_together.second_factor_challenge_path(locale: I18n.locale), method: :delete,
+                    class: 'btn btn-link px-0 mt-2', form: { id: 'second-factor-challenge-cancel', data: { turbo: false } } %>
+    </div>
+  </div>
+</div>

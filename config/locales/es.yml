@@ -5308,6 +5308,21 @@ es:
         review_status_heading: Estado de revisión
         sort_by_aria: Ordenar cargas por
         storage_usage: Estás usando %{size} de almacenamiento
+    users:
+      second_factor_challenges:
+        create:
+          too_many: Se probaron demasiados códigos. Espera 15 minutos y vuelve a iniciar
+            sesión.
+        expired: El inicio de sesión caducó. Inicia sesión de nuevo.
+        show:
+          cancel: Cancelar e iniciar sesión de nuevo
+          code: Código
+          code_refused: Ese código no funcionó. Revisa la hora de tu teléfono o usa
+            un código de respaldo.
+          continue: Continuar
+          help: Abre tu aplicación de códigos e introduce el código de 6 dígitos de
+            este sitio. También puedes usar uno de tus códigos de respaldo.
+          title: Introduce tu código
     validators:
       safe_federation_url:
         credentials_in_url: no debe incluir credenciales (usuario:contraseña@)
@@ -5960,6 +5975,7 @@ es:
       last_attempt: Tienes un intento más antes de que tu cuenta sea bloqueada.
       locked: Tu cuenta está bloqueada.
       not_found_in_database: "%{authentication_keys} o contraseña inválidos."
+      second_factor_required: Introduce un código para terminar de iniciar sesión.
       timeout: Tu sesión expiró. Por favor, inicia sesión nuevamente para continuar.
       unauthenticated: Tienes que iniciar sesión o registrarte para poder continuar.
       unconfirmed: Tienes que confirmar tu cuenta para poder continuar.

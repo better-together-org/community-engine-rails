@@ -46,6 +46,8 @@ module BetterTogether
         self.otp_backup_codes = digests
         self.otp_required_for_login = true
         self.otp_enabled_at = Time.current
+        # Cancels "remember me" cookies made before there was a second factor.
+        self.remember_created_at = nil
         save!(validate: false)
         codes
       end
