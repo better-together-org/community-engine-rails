@@ -120,4 +120,39 @@ RSpec.describe BetterTogether::HeldContentPolicy do
     expect(upheld_case.reload).to be_status_resolved
     expect(upheld_case.notes.map(&:author)).to eq([reviewer])
   end
+
+  it 'keeps a role that may edit from opening a held record to edit', :aggregate_failures do
+    post = post_saying('a threat')
+
+    expect(Pundit.policy(manager, post).edit?).to be(false)
+    expect(Pundit.policy(manager, post).update?).to be(false)
+    expect(Pundit.policy(writer_user, post).update?).to be(true)
+  end
+
+  it 'holds a membership request from the managers who would list it', :aggregate_failures do
+    request = create('better_together/joatu/membership_request', creator: writer, description: 'a threat')
+
+    expect(request).to be_held
+    expect(Pundit.policy(manager, request).show?).to be(false)
+    expect(BetterTogether::Joatu::MembershipRequestPolicy::Scope.new(manager, BetterTogether::Joatu::Request).resolve)
+      .not_to include(request)
+  end
+
+  it 'leaves the decision about a held record to a reviewer who did not write it', :aggregate_failures do
+    post = create(:better_together_post, :published, :public, platform:, creator: manager.person,
+                                                              author: manager.person, title: 'a threat')
+    safety_case = held_report(post).safety_case
+
+    expect(Pundit.policy(manager, safety_case).update?).to be(true)
+    expect(Pundit.policy(manager, safety_case).decide?).to be(false)
+  end
+
+  it 'does not hide what is already on view when an unrelated change saves it', :aggregate_failures do
+    post = post_saying('open day')
+    create(:better_together_monitoring_rule, platform:, value: 'open day', severity: 'high')
+
+    BetterTogether::Post.find(post.id).update!(pinned_at: Time.current)
+
+    expect(post).not_to be_held
+  end
 end

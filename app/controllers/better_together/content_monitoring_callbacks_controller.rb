@@ -4,7 +4,12 @@ module BetterTogether
   # Where a scanning provider posts its verdicts. Only a fresh signature made with that provider's secret
   # is accepted, and each scan takes one verdict.
   class ContentMonitoringCallbacksController < ActionController::API
+    # A verdict is a reference and a few words; anything larger is refused before it is hashed.
+    MAX_BODY = 64.kilobytes
+
     def create
+      return head(413) if request.content_length.to_i > MAX_BODY
+
       return head(:unauthorized) unless provider && signed?
 
       scan = scan_named_in_body

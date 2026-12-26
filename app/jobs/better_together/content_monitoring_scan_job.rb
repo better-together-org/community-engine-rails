@@ -42,7 +42,8 @@ module BetterTogether
     end
 
     def submit(scan, provider, text)
-      scan.status_pending!
+      # Marks the time of this send, also when already pending, so the next retry waits its hour.
+      scan.update!(status: 'pending', updated_at: Time.current)
       verdict = provider.call('reference' => scan.id, 'text' => text)
       BetterTogether::ContentMonitoring::Verdict.apply(scan, verdict) if verdict
     end

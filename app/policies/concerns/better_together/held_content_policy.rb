@@ -8,6 +8,15 @@ module BetterTogether
       !withheld? && super
     end
 
+    # Editing shows the words, so a role that may edit does not read a held record that way either.
+    def update?
+      !withheld? && super
+    end
+
+    def edit?
+      !withheld? && super
+    end
+
     private
 
     def withheld?
