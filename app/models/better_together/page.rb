@@ -27,7 +27,7 @@ module BetterTogether
     include Monitorable
     include Holdable
 
-    monitors :title, :content, :meta_description, :keywords
+    monitors :title, :seo_title, :content, :meta_description, :keywords
     include Searchable
     include Seedable
     include Shortlinkable
