@@ -38,6 +38,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'devise'
   spec.add_dependency 'devise-i18n'
   spec.add_dependency 'devise-jwt'
+  spec.add_dependency 'devise-two-factor', '~> 6.4'
   spec.add_dependency 'devise_zxcvbn'
   spec.add_dependency 'doorkeeper', '>= 5.9.9', '< 6.0'
   spec.add_dependency 'doorkeeper-openid_connect', '>= 2.1.1', '< 3.0'

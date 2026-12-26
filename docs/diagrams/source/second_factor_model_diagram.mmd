@@ -1,0 +1,9 @@
+%% A person's second sign-in factor lives on their account and is readable by nobody else.
+erDiagram
+  better_together_users {
+    string otp_secret "encrypted, the code app secret"
+    int consumed_timestep "last code used, so none works twice"
+    boolean otp_required_for_login "true once a code is confirmed"
+    datetime otp_enabled_at
+    string_array otp_backup_codes "digests, each removed when used"
+  }
