@@ -32,6 +32,8 @@ module BetterTogether
                foreign_key: 'platform_role_id',
                optional: true
 
+    include InvitationRoleLimit
+
     enum :status, STATUS_VALUES, prefix: :status
 
     has_rich_text :greeting, encrypted: true
@@ -69,6 +71,9 @@ module BetterTogether
     end
 
     def after_accept!; end
+
+    def offered_role = community_role
+    def offered_community = invitable&.community
 
     def expired?
       valid_until.present? && valid_until < Time.current

@@ -28,6 +28,7 @@ module BetterTogether
         end
 
         source = source_klass.with_translations.includes(:categories, :address, creator: :string_translations).find_by(id: source_id) # rubocop:disable Layout/LineLength
+        # One the person cannot open is treated as not found: responding copies its contents.
         unless source && policy(source).show?
           return redirect_back fallback_location: joatu_hub_path, alert: 'Source not found'
         end
