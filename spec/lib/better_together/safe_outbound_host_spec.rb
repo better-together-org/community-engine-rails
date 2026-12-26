@@ -31,4 +31,9 @@ RSpec.describe BetterTogether::SafeOutboundHost do
     end
     expect { stack.get('http://meta.example.org/x') }.to raise_error(described_class::UnsafeHost)
   end
+
+  it 'treats the unspecified and translated IPv6 addresses as private', :aggregate_failures do
+    expect(described_class.private_address?('::')).to be(true)
+    expect(described_class.private_address?('64:ff9b::7f00:1')).to be(true)
+  end
 end

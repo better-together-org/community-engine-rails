@@ -66,7 +66,7 @@ module BetterTogether
 
       # Use SHA-256 for ETag generation (security best practice)
       # Include calendar ID, last modified time, locale, and format to ensure cache correctness
-      cache_key = "#{@calendar.id}-#{last_modified_time}-#{I18n.locale}-#{request.format.symbol}"
+      cache_key = "#{@calendar.id}-#{last_modified_time}-#{I18n.locale}-#{request.format.symbol}-#{helpers.current_person&.id}"
       response.etag = Digest::SHA256.hexdigest(cache_key)
 
       # Return 304 Not Modified if content hasn't changed
@@ -84,7 +84,7 @@ module BetterTogether
         end
 
         format.json do
-          json_content = BetterTogether::CalendarExport::GoogleCalendarJson.new(events).generate
+          json_content = BetterTogether::CalendarExport::GoogleCalendarJson.new(events, viewer: helpers.current_person).generate
           send_data json_content,
                     type: 'application/json; charset=utf-8',
                     disposition: "inline; filename=\"#{@calendar.slug}.json\""

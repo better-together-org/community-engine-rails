@@ -293,3 +293,22 @@ table.nav-items-table tr.navigation_item_children > td > table {
 main#main-content:focus {
   outline: none;
 }
+
+// Narrow screens: an open header menu scrolls within the screen, whatever its submenus add to its height. Hosts
+// often make the header sticky, where the page scrolled behind a menu whose lower items could not be reached.
+@media (max-width: 991.98px) {
+  #main-nav:has(#headerNav.show) {
+    flex-shrink: 0;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  // Open submenus sit in the menu's flow and scroll with it, not in a second scroll box of their own.
+  #main-nav #headerNav .dropdown-menu {
+    position: static !important;
+    max-height: none;
+    overflow: visible;
+  }
+}

@@ -6,8 +6,10 @@ module BetterTogether
     class GoogleCalendarJson
       attr_reader :events
 
-      def initialize(events)
+      # +viewer+ is the person downloading: only their own address is ever included.
+      def initialize(events, viewer: nil)
         @events = Array.wrap(events)
+        @viewer = viewer
       end
 
       def generate
@@ -54,9 +56,9 @@ module BetterTogether
         return nil unless creator
 
         {
-          email: creator.email,
+          email: own_email(creator),
           displayName: creator.name
-        }
+        }.compact
       end
 
       def attendees_json(event)
@@ -64,11 +66,15 @@ module BetterTogether
 
         event.event_attendances.includes(:person).map do |attendance|
           {
-            email: attendance.person.email,
+            email: own_email(attendance.person),
             displayName: attendance.person.name,
             responseStatus: attendance_status(attendance.status)
-          }
+          }.compact
         end
+      end
+
+      def own_email(person)
+        person.email if @viewer && person == @viewer
       end
 
       def attendance_status(status)

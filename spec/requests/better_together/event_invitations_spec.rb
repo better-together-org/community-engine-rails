@@ -33,6 +33,8 @@ RSpec.describe 'Event Invitations', :as_platform_manager do
     it 'uses person locale and email when inviting existing user' do # rubocop:todo RSpec/MultipleExpectations
       # Create a person with Spanish locale
       invitee = create(:better_together_person, locale: 'es')
+      create(:better_together_person_platform_membership,
+             member: invitee, joinable: BetterTogether::Platform.find_by(host: true))
 
       expect do
         post better_together.event_invitations_path(event_id: event.slug, locale: locale),
