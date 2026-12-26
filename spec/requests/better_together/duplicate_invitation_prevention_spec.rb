@@ -85,6 +85,8 @@ describe 'with existing user', :as_platform_manager do
 
   before do
     make_community_organizer(platform_manager, community)
+    create(:better_together_person_platform_membership,
+           member: person, joinable: BetterTogether::Platform.find_by(host: true))
   end
 
   context 'when an invitation is pending' do
