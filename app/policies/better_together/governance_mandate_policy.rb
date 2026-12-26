@@ -9,7 +9,7 @@ module BetterTogether
     def index? = true
 
     def show?
-      own_record? || manages_governance? || (record.listed? && body_visible?)
+      own_record? || manages_governance? || (record.listed? && recorded? && body_visible?)
     end
 
     def create? = manages_governance?
@@ -18,7 +18,7 @@ module BetterTogether
 
     class Scope < Scope # rubocop:todo Style/Documentation
       def resolve
-        visible = platform_scoped.where(listed: true, membership_id: memberships_in(visible_bodies))
+        visible = platform_scoped.where(listed: true, membership_id: memberships_in(visible_bodies).recorded)
         return visible unless agent
 
         visible.or(platform_scoped.where(membership_id: own_memberships))
@@ -44,7 +44,7 @@ module BetterTogether
                    .select { |body| agent.permitted_to?(PERMISSION, body) }.map(&:id)
         return ids unless platform_manager?
 
-        ids + BetterTogether::Community.where(privacy: 'public').pluck(:id)
+        ids + BetterTogether::Community.where(privacy: 'public').within_privacy_ceiling.pluck(:id)
       end
     end
 
@@ -62,9 +62,13 @@ module BetterTogether
       body.present? && BetterTogether::CommunityPolicy.new(user, body).show?
     end
 
+    def recorded?
+      BetterTogether::PersonCommunityMembership.recorded.exists?(id: record.membership_id)
+    end
+
     def manages_governance?
       return false unless agent.present? && body.present?
-      return false unless record.platform_id.nil? || record_on_current_platform?
+      return false unless body.platform_id == current_platform&.id
 
       permitted_to?(PERMISSION, body) || (platform_manager? && privacy_public?(body))
     end

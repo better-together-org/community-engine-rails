@@ -6,6 +6,9 @@ module BetterTogether
   class GoverningBody < Community
     include CommunitySubtype
 
+    # The role that may change the body's records. It is given on the member screen only.
+    RECORDS_KEEPER_ROLE = 'governing_body_records_keeper'
+
     belongs_to :governed_community, class_name: 'BetterTogether::Community', optional: true,
                                     inverse_of: :governing_bodies
 
