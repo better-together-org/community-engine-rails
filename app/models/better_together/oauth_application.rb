@@ -61,6 +61,12 @@ module BetterTogether
       robot_id.present?
     end
 
+    # Doorkeeper reads an empty list as every configured scope, so fall back to the default ones,
+    # for new applications and for rows already saved without any.
+    def scopes
+      super.presence || ::Doorkeeper.config.default_scopes
+    end
+
     # List of all available OAuth scopes for documentation
     # @return [Array<String>]
     def self.available_scopes

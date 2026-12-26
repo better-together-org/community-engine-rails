@@ -98,8 +98,9 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
   grant_flows %w[authorization_code client_credentials]
 
   # Restrict token introspection to the token's own application
-  allow_token_introspection do |token, _authorized_token|
-    token&.application.present?
+  allow_token_introspection do |token, client_application, authorized_token|
+    caller = client_application || authorized_token&.application
+    caller.present? && token&.application_id == caller.id
   end
 
   # Skip authorization screen for trusted applications
