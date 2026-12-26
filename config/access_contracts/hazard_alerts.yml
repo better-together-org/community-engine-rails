@@ -9,7 +9,8 @@ policy_pattern: ^hazard_alerts
 deferred_policies:
   hazard_alerts: "Headless steward gate for the management page; the same rule as the source policy, covered by its policy spec."
 
-controllers: []
+controllers:
+  - better_together/hazard_alerts_management
 controller_allowlist: {}
 
 decisions: {}
@@ -65,7 +66,7 @@ resources:
     title: Alert source
     states: [configured]
     permissions: [manage_platform_settings]
-    controllers: []
+    controllers: [better_together/hazard_alerts_management]
     rules:
       - {id: host_operate, question: "Does the actor hold manage_platform_settings on the host platform?", on_yes: allow}
       - {id: default_deny, question: "Nothing above matched", on_yes: deny}

@@ -63,6 +63,7 @@ module BetterTogether
 
     def set_overview
       @overview = Weather::StewardOverview.new
+      @hazard_alerts_overview = HazardAlerts::StewardOverview.new
     end
 
     def set_source

@@ -1,0 +1,36 @@
+<%# locals: (settlement:, id_prefix: '') -%>
+<%# Official warnings for one settlement. Never says "no alerts" unless every source was checked recently. -%>
+<% summary = hazard_alerts_for(settlement) %>
+<% if summary %>
+  <section id="<%= id_prefix %>hazard-alerts" class="hazard-alerts mb-3" data-status="<%= summary.status %>"
+           aria-labelledby="<%= id_prefix %>hazard-alerts-heading">
+    <h2 id="<%= id_prefix %>hazard-alerts-heading" class="h5"><%= t('better_together.hazard_alerts.page.heading') %></h2>
+
+    <% if summary.status == :unconfirmed %>
+      <div id="<%= id_prefix %>hazard-alerts-unconfirmed" class="alert alert-warning">
+        <%= t('better_together.hazard_alerts.page.unconfirmed') %>
+      </div>
+    <% elsif !summary.reliable? %>
+      <div id="<%= id_prefix %>hazard-alerts-out-of-date" class="alert alert-warning">
+        <%= t('better_together.hazard_alerts.page.out_of_date') %>
+        <% if summary.checked_at %>
+          <%= t('better_together.hazard_alerts.page.last_checked', time: hazard_alert_time(summary.checked_at)) %>
+        <% end %>
+      </div>
+    <% elsif summary.alerts.empty? %>
+      <p id="<%= id_prefix %>hazard-alerts-clear" class="mb-1">
+        <%= t('better_together.hazard_alerts.page.clear', time: hazard_alert_time(summary.checked_at)) %>
+      </p>
+    <% end %>
+
+    <% if summary.alerts.any? %>
+      <ul id="<%= id_prefix %>hazard-alerts-list" class="list-unstyled mb-2">
+        <% summary.alerts.each do |alert| %>
+          <%= render 'better_together/hazard_alerts/alert', alert: alert, id_prefix: id_prefix %>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= render 'better_together/hazard_alerts/sources', sources: summary.coverages.map(&:source).uniq, id_prefix: id_prefix %>
+  </section>
+<% end %>

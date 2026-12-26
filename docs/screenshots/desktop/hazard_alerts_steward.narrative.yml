@@ -1,0 +1,12 @@
+---
+title: 'Hazard alerts: steward'
+audience:
+- operator
+journey_step: 'Hazard alerts: steward'
+callouts:
+- :id: steward
+  :title: Stewards see each source, its settlements, last check and last error.
+  :description: Stewards see each source, its settlements, last check and last error.
+accessibility_notes: Each level has a text label; colour is never the only cue.
+slug: hazard_alerts_steward
+device: desktop

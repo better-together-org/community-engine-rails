@@ -1,0 +1,12 @@
+---
+title: 'Hazard alerts: none'
+audience:
+- end_user
+journey_step: 'Hazard alerts: none'
+callouts:
+- :id: none
+  :title: No alerts in effect, with the time of the last check.
+  :description: No alerts in effect, with the time of the last check.
+accessibility_notes: Each level has a text label; colour is never the only cue.
+slug: hazard_alerts_none
+device: desktop

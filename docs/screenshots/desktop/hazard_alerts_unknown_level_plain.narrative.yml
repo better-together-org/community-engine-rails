@@ -1,0 +1,9 @@
+---
+title: 'Hazard alerts: unknown level plain'
+audience:
+- end_user
+journey_step: 'Hazard alerts: unknown level plain'
+callouts: []
+accessibility_notes: Each level has a text label; colour is never the only cue.
+slug: hazard_alerts_unknown_level_plain
+device: desktop

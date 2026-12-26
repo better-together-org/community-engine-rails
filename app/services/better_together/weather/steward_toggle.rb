@@ -38,18 +38,22 @@ module BetterTogether
 
       private
 
+      def platform_attribute
+        :weather_enabled
+      end
+
       def platform?
         @record.is_a?(BetterTogether::Platform)
       end
 
       def currently_enabled?
-        (platform? ? @record.weather_enabled : @record.enabled) != false
+        (platform? ? @record.public_send(platform_attribute) : @record.enabled) != false
       end
 
       # The platform skips validation like the snippet switch: only one settings flag changes.
       def write_value
         if platform?
-          @record.weather_enabled = @enabled
+          @record.public_send("#{platform_attribute}=", @enabled)
           @record.save!(validate: false)
         else
           @record.update!(enabled: @enabled)
@@ -58,9 +62,9 @@ module BetterTogether
 
       def record_activity(before)
         BetterTogether::Activity.create!(
-          trackable: @record, owner: @actor, key: KEYS.fetch(@record.class.base_class.name),
+          trackable: @record, owner: @actor, key: self.class::KEYS.fetch(@record.class.base_class.name),
           privacy: 'private', platform: Current.host_platform,
-          parameters: { 'attribute' => platform? ? 'weather_enabled' : 'enabled',
+          parameters: { 'attribute' => platform? ? platform_attribute.to_s : 'enabled',
                         'before' => before, 'after' => @enabled, 'label' => label }
         )
       end

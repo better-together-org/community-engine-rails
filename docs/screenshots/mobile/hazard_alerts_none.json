@@ -1,0 +1,46 @@
+{
+  "name": "hazard_alerts_none",
+  "device": "mobile",
+  "url": "/en/g/settlements/settlement-6",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "hazard_alerts",
+  "flow": "hazard_alerts_none",
+  "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#hazard-alerts-sources",
+      "title": "No alerts in effect, with the time of the last check.",
+      "bullets": [],
+      "target": {
+        "x": 12.0,
+        "y": 621.390625,
+        "width": 476.0,
+        "height": 42.0,
+        "right": 488.0,
+        "bottom": 663.390625,
+        "center_x": 250.0,
+        "center_y": 642.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 537.390625,
+        "width": 476.0,
+        "height": 126.0,
+        "right": 488.0,
+        "bottom": 663.390625,
+        "center_x": 250.0,
+        "center_y": 600.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 683.39,
+        "width": 270.0,
+        "height": 176,
+        "score": 593.609375
+      }
+    }
+  ]
+}
