@@ -20,7 +20,7 @@ module BetterTogether
       end
 
       def sources
-        @sources ||= Source.includes(coverages: { settlement: :string_translations }).order(:identifier).to_a
+        @sources ||= Source.includes(coverages: { settlement: %i[string_translations space] }).order(:identifier).to_a
       end
 
       def settlement_names(source)
@@ -29,10 +29,21 @@ module BetterTogether
 
       # Settlements whose pages cannot confirm "no alerts" although the source may be healthy.
       def unplaceable_names(source)
-        names(source.coverages.reject { |coverage| coverage.placeable?(now:) })
+        names(source.coverages.reject { |coverage| placeable?(coverage) })
       end
 
       private
+
+      # Whether there is a blind spot depends only on the source and on what the coverage
+      # can match by, so it is asked once for each such combination.
+      def placeable?(coverage)
+        return false unless coverage.matchable?
+
+        key = [coverage.source_id, coverage.area_codes.empty?, coverage.point.present?]
+        @blind_spots ||= {}
+        @blind_spots[key] = coverage.blind_spot?(now:) unless @blind_spots.key?(key)
+        !@blind_spots[key]
+      end
 
       def names(coverages)
         coverages.filter_map { |coverage| coverage.settlement&.name }.sort_by(&:downcase)

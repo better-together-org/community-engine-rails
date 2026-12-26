@@ -284,7 +284,11 @@ export default class extends Controller {
     const heading = popup.appendChild(document.createElement('strong'))
     heading.textContent = title
     heading.lang = lang
-    popup.appendChild(document.createElement('div')).textContent = [level, area].filter(Boolean).join(' · ')
+    const detail = popup.appendChild(document.createElement('div'))
+    detail.appendChild(document.createTextNode(area ? `${level} · ` : level))
+    const place = detail.appendChild(document.createElement('span'))
+    place.textContent = area || ''
+    place.lang = lang
     return popup
   }
 

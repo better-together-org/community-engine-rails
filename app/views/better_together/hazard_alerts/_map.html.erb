@@ -12,7 +12,7 @@
     <figcaption>
       <ul id="<%= id_prefix %>hazard-alerts-legend" class="list-inline small mb-0 mt-1"
           aria-label="<%= t('better_together.hazard_alerts.page.legend') %>">
-        <% shown.map(&:level).uniq(&:key).sort_by { |level| -level.rank }.each do |level| %>
+        <% shown.map(&:level).uniq { |level| [level.key, level.label, level.colour] }.sort_by { |level| -level.rank }.each do |level| %>
           <li class="list-inline-item hazard-alerts-legend-item">
             <span class="hazard-alerts-swatch" style="background-color: <%= level.colour %>;" aria-hidden="true"></span>
             <%= level.label %>

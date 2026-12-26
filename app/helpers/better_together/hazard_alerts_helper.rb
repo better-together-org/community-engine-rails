@@ -33,6 +33,12 @@ module BetterTogether
       I18n.l(time.in_time_zone, format: :long) if time
     end
 
+    # One per distinct set of credits, so two sources of one service are credited once.
+    def hazard_alert_providers(sources)
+      sources.filter_map { |source| hazard_alert_provider(source) }
+             .uniq { |provider| [provider.official_url(I18n.locale), provider.attribution, provider.licence_url] }
+    end
+
     # nil when the source's provider is no longer installed.
     def hazard_alert_provider(source)
       source.provider

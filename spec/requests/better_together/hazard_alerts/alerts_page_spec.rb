@@ -25,6 +25,15 @@ RSpec.describe 'Hazard alerts page and areas', :hazard_pages do
     expect(page_html.css('.hazard-alerts-legend-item').map { |node| node.text.strip }).to eq(['Yellow'])
   end
 
+  it 'credits one service once, however many sources use it' do
+    source
+    create(:hazard_alerts_source, identifier: 'eccc-ns', provider_key: 'environment_canada', config: { 'province' => 'NS' })
+
+    get better_together.hazard_alerts_path(locale:)
+
+    expect(page_html.css('.hazard-alerts-official-link').size).to eq(1)
+  end
+
   it 'does not say there are no alerts when a source is stale' do
     source.update!(last_success_at: 1.hour.ago)
 
