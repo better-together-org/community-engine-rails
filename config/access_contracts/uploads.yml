@@ -1,0 +1,78 @@
+# Access contract: uploads subsystem (files people upload, and files brought in by seed or migration).
+# Rows are matched top to bottom; the first row covering a persona and state wins.
+subsystem: uploads
+title: Uploads
+summary: Uploaded files, who may see and change their records, and who may download their contents.
+
+policy_pattern: ^upload$
+deferred_policies: {}
+
+controllers:
+  - better_together/uploads
+controller_allowlist: {}
+
+decisions: {}
+
+opt_in_permissions: {}
+
+resources:
+  upload:
+    model: BetterTogether::Upload
+    policy: BetterTogether::UploadPolicy
+    classification: member_private
+    title: Upload
+    states: [public, community, private, unowned]
+    permissions: []
+    controllers: [better_together/uploads]
+    rules:
+      - {id: public_file, question: "Is the file public?", on_yes: allow}
+      - {id: uploader, question: "Is the actor the person who uploaded the file? A file with no recorded uploader has none.", on_yes: allow}
+      - {id: platform_library, question: "Is the file public, and does the actor hold manage_platform or manage_platform_settings on the platform?", on_yes: allow}
+      - {id: signed_in, question: "Is the actor signed in?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [anonymous], outcome: deny, rule: default_deny, reason: "The file list needs a signed-in actor."}
+          - {outcome: allow, rule: signed_in, reason: "Signed-in people may open their file list; the scope filters the rows."}
+      show:
+        rows:
+          - {personas: [record_owner], states: [unowned], outcome: na}
+          - {personas: [record_owner], outcome: allow, rule: uploader, reason: "Uploaders see their own file records."}
+          - {outcome: deny, rule: default_deny, reason: "A file record belongs to its uploader; no standing role reads it."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [anonymous], outcome: deny, rule: default_deny, reason: "Uploading needs a signed-in person."}
+          - {outcome: allow, rule: signed_in, reason: "Signed-in people may upload files."}
+      update:
+        rows:
+          - {personas: [record_owner], states: [unowned], outcome: na}
+          - {personas: [record_owner], outcome: allow, rule: uploader, reason: "Uploaders edit their own file records."}
+          - {outcome: deny, rule: default_deny, reason: "Only the uploader changes a file record."}
+      destroy:
+        rows:
+          - {personas: [record_owner], states: [unowned], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "The policy grants deletion to nobody."}
+      download:
+        rows:
+          - {personas: [record_owner], states: [unowned], outcome: na}
+          - {states: [public], outcome: allow, rule: public_file, reason: "Public files reach everyone, including signed-out visitors."}
+          - {personas: [record_owner], outcome: allow, rule: uploader, reason: "Uploaders download their own files."}
+          - {outcome: deny, rule: default_deny,
+             reason: "Other files stay with their uploader. A file with no recorded uploader that is not public reaches nobody."}
+      scope:
+        rows:
+          - {personas: [record_owner], states: [unowned], outcome: na}
+          - {personas: [record_owner], outcome: allow, rule: uploader, reason: "The file list holds the actor's own uploads."}
+          - {outcome: deny, rule: default_deny, reason: "Other people's files are not listed, whatever their privacy."}
+      selectable:
+        rows:
+          - {personas: [record_owner], states: [unowned], outcome: na}
+          - {personas: [record_owner], outcome: allow, rule: uploader, reason: "Uploaders can place their own files in a block."}
+          - {states: [public], personas: [platform_manager, platform_steward], outcome: allow, rule: platform_library,
+             reason: "Those who manage the platform can place any of its public files, including imported ones."}
+          - {outcome: deny, rule: default_deny, reason: "Other people's files are not offered, and private ones never are."}

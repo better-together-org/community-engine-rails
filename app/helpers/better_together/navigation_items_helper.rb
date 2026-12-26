@@ -66,7 +66,7 @@ module BetterTogether
     def render_better_together_nav_items
       return unless better_together_nav_area
 
-      Rails.cache.fetch(cache_key_for_nav_area(better_together_nav_area)) do
+      cached_nav_with_current_links(cache_key_for_nav_area(better_together_nav_area)) do
         render_navigation_items_list(
           navigation_items: better_together_nav_items,
           navigation_area: better_together_nav_area
@@ -137,7 +137,7 @@ module BetterTogether
     def render_platform_host_nav_items
       return unless platform_host_nav_area
 
-      Rails.cache.fetch(cache_key_for_nav_area(platform_host_nav_area)) do
+      cached_nav_with_current_links(cache_key_for_nav_area(platform_host_nav_area)) do
         render_navigation_items_list(
           navigation_items: platform_host_nav_items,
           navigation_area: platform_host_nav_area
@@ -222,7 +222,7 @@ module BetterTogether
     def render_platform_footer_nav_items
       return unless platform_footer_nav_area
 
-      Rails.cache.fetch(cache_key_for_nav_area(platform_footer_nav_area)) do
+      cached_nav_with_current_links(cache_key_for_nav_area(platform_footer_nav_area)) do
         render_navigation_items_list(
           navigation_items: platform_footer_nav_items,
           navigation_area: platform_footer_nav_area
@@ -251,7 +251,7 @@ module BetterTogether
     def render_platform_header_nav_items
       return unless platform_header_nav_area
 
-      Rails.cache.fetch(cache_key_for_nav_area(platform_header_nav_area)) do
+      cached_nav_with_current_links(cache_key_for_nav_area(platform_header_nav_area)) do
         render_navigation_items_list(
           navigation_items: platform_header_nav_items,
           navigation_area: platform_header_nav_area
@@ -375,12 +375,41 @@ module BetterTogether
       return false if navigation_path.blank? || current_request_path.blank?
 
       # Host dashboard should only be active on exact match, not child routes
-      if navigation_path.match?(%r{/host/?$})
+      if navigation_path.match?(%r{/host/?$}) || nav_root_path?(navigation_path)
         current_request_path == navigation_path
       else
         current_request_path == navigation_path ||
           current_request_path.start_with?("#{navigation_path}/")
       end
+    end
+
+    # "/en" is a prefix of every page, so the home link only matches itself.
+    def nav_root_path?(path)
+      path.match?(%r{\A/((#{I18n.available_locales.join('|')})/?)?\z})
+    end
+
+    # The menu HTML is cached across pages, so the current link is marked after the cache is read.
+    def cached_nav_with_current_links(cache_key, &)
+      html = Rails.cache.fetch(cache_key, &)
+      return html if html.blank?
+
+      fragment = Nokogiri::HTML5.fragment(html.to_s)
+      # Document order puts a dropdown toggle before its items, so clearing never undoes a mark.
+      fragment.css('a.nav-link, a.dropdown-item').each do |link|
+        link.remove_class('active')
+        link.remove_attribute('aria-current')
+        mark_current_nav_link(link) if nav_link_matches_path?(link['href'])
+      end
+      fragment.to_html.html_safe # rubocop:disable Rails/OutputSafety
+    end
+
+    # A current link also marks the dropdown it sits in, so the section shows as current.
+    def mark_current_nav_link(link)
+      return if nav_url_inactive?(link['href'])
+
+      link.add_class('active')
+      link['aria-current'] = 'page' if normalize_nav_path(link['href']) == current_request_path(nil).to_s.split('?').first
+      link.ancestors('li.dropdown').each { |menu| menu.at_css('> a.dropdown-toggle')&.add_class('active') }
     end
 
     def normalize_nav_path(value)

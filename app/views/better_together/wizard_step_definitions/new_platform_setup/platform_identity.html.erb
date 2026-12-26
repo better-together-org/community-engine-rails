@@ -14,6 +14,11 @@
 
       <%= render 'better_together/wizard_step_definitions/new_platform_setup/errors', form_object: @form %>
 
+      <%# A public or community platform needs the publishing agreement, so offer it where privacy is chosen. %>
+      <div id="new-platform-publishing-agreement">
+        <%= render 'better_together/shared/publishing_agreement_notice' %>
+      </div>
+
       <%= form_for @form, url: new_platform_setup_step_create_platform_identity_path(platform_id: @platform.to_param),
                   method: :post, class: 'needs-validation', data: { controller: 'better_together--form-validation' } do |f| %>
         <div class="mb-3">
