@@ -235,6 +235,10 @@ module BetterTogether
            joinable_type: 'platform'
 
     slugged :identifier, use: %i[slugged mobility], dependent: :delete_all
+
+    enum :identity_disclosure, { anonymous: 'anonymous', named: 'named' }, prefix: true, validate: true
+    validate :naming_opened_by_owner, if: :opening_name?
+    after_commit :expire_identity_fragments, on: %i[update destroy]
     store_attributes :preferences do
       locale String, default: I18n.default_locale.to_s
       time_zone String, default: ENV.fetch('APP_TIME_ZONE', 'America/St_Johns')
@@ -393,11 +397,16 @@ module BetterTogether
     end
 
     def content_contribution_records
-      contribution_records.where(authorable_type: ['BetterTogether::Page', 'BetterTogether::Post'])
+      contribution_records.where(authorable_type: BetterTogether::Authorable.listable_models.map(&:name))
     end
 
     def handle
       identifier
+    end
+
+    # Label in the content pickers' search results.
+    def picker_label
+      select_option_title
     end
 
     def select_option_title
@@ -406,6 +415,21 @@ module BetterTogether
 
     def to_s
       name
+    end
+
+    # A remote or mirrored profile: its origin decides how it is shown.
+    def expire_identity_fragments
+      BetterTogether::PersonIdentity.expire_cache_stamp
+    end
+
+    # Chose to be named and did not opt out of credits, so the picture shown in a credit is public.
+    def credit_photo_public?
+      BetterTogether::PersonIdentity.protection_on? && claimed? && !governed_elsewhere? &&
+        identity_disclosure_named? && !anonymous_credits?
+    end
+
+    def governed_elsewhere?
+      externally_governed_privacy?
     end
 
     def primary_community_extra_attrs
@@ -427,6 +451,40 @@ module BetterTogether
       rescue ActiveRecord::RecordNotUnique
         calendars.find_by!(identifier: calendar_identifier, community:)
       end
+    end
+
+    # Once a profile has an account, confirmed or not, only its person opens it, after accepting the
+    # profile agreement. This replaces the content publishing agreement; other profiles keep that one.
+    def require_publishing_agreement_for_public_visibility
+      return super if new_record? || user.blank?
+      return unless opening_profile?
+
+      errors.add(:privacy, :only_self) unless ::Current.agent == self
+      errors.add(:privacy, :agreement_required) unless BetterTogether::ProfileVisibility.agreement_accepted?(self)
+    end
+
+    # Naming yourself to the public, or taking back a credit opt-out, is yours alone to do.
+    def naming_opened_by_owner
+      errors.add(:identity_disclosure, :only_self) unless ::Current.agent == self
+    end
+
+    def opening_name?
+      return false if new_record? || !claimed?
+
+      will_save_change_to_identity_disclosure?(to: 'named') || will_save_change_to_anonymous_credits?(to: false)
+    end
+
+    def opening_profile?
+      will_save_change_to_privacy? && !externally_governed_privacy? &&
+        BetterTogether::ProfileVisibility.opening?(privacy_in_database, privacy)
+    end
+
+    # The personal community follows downward only: opening it would list it in the communities directory.
+    def lower_personal_community_privacy
+      return unless community && BetterTogether::ProfileVisibility.opening?(privacy, community.privacy)
+
+      # Written directly: an invalid older community must not stop its person going private.
+      community.update_columns(privacy:, updated_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
     end
 
     def after_record_created
@@ -501,6 +559,8 @@ module BetterTogether
 
       self
     end
+
+    after_update :lower_personal_community_privacy, if: :saved_change_to_privacy?
 
     include ::BetterTogether::RemoveableAttachment
   end

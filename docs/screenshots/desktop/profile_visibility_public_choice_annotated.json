@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_public_choice_annotated",
+  "device": "desktop",
+  "url": "/en/settings",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_public_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-visibility-choice-public",
+      "title": "Public",
+      "bullets": [
+        "Offered only when the platform turns public profiles on."
+      ],
+      "target": {
+        "x": 384.25,
+        "y": 463.578125,
+        "width": 16.0,
+        "height": 16.0,
+        "right": 400.25,
+        "bottom": 479.578125,
+        "center_x": 392.25,
+        "center_y": 471.578125
+      },
+      "avoid": {
+        "x": 384.25,
+        "y": 463.578125,
+        "width": 16.0,
+        "height": 16.0,
+        "right": 400.25,
+        "bottom": 479.578125,
+        "center_x": 392.25,
+        "center_y": 471.578125
+      },
+      "placement": {
+        "side": "right",
+        "x": 420.25,
+        "y": 392.58,
+        "width": 380,
+        "height": 158,
+        "score": 1039.75
+      }
+    }
+  ]
+}

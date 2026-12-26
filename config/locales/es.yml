@@ -591,6 +591,14 @@ es:
                 pública
             visibility_strategy:
               inclusion: debe ser autenticado o permiso
+        better_together/person:
+          attributes:
+            identity_disclosure:
+              only_self: solo puede elegirlo la persona a quien pertenece
+            privacy:
+              agreement_required: requiere que aceptes el Acuerdo de publicación de
+                perfil
+              only_self: solo puede abrirlo la persona a quien pertenece
         better_together/person_deletion_request:
           attributes:
             base:
@@ -680,9 +688,11 @@ es:
       better_together/content/mermaid_diagram: Diagrama Mermaid
       better_together/content/navigation_area_block: Área de navegación
       better_together/content/page_block: Bloqueo de página
+      better_together/content/pdf_reader_block: Lector de PDF
       better_together/content/people_block: Personas
       better_together/content/platform_block: Plataforma
       better_together/content/posts_block: Publicaciones
+      better_together/content/publication_issues_block: Números de publicación
       better_together/content/quote_block: Cita
       better_together/content/rich_text: Texto enriquecido
       better_together/content/statistics_block: Estadísticas
@@ -729,6 +739,18 @@ es:
       better_together/platform_domain: Dominio de plataforma
       better_together/platform_invitation: Invitación a plataforma
       better_together/post: Publicación
+      better_together/publication:
+        one: Publicación
+        other: Publicaciones
+      better_together/publication_article:
+        one: Artículo de publicación
+        other: Artículos de publicación
+      better_together/publication_issue:
+        one: Número de publicación
+        other: Números de publicación
+      better_together/publication_volume:
+        one: Volumen de publicación
+        other: Volúmenes de publicación
       better_together/redirect: Redirección
       better_together/resource_permission: Permiso de recursos
       better_together/role: Papel
@@ -986,7 +1008,7 @@ es:
         time-and-place: Hora y lugar
       view_call_for_interest: Ver convocatoria de interés
     categories:
-      back_to_categories: Volver a categorías
+      back_to_categories: Volver a categorías para no usar color.'
       index:
         new_btn_text: Nueva categoría
       save_category: Guardar categoría
@@ -1026,6 +1048,22 @@ es:
         completed_message: Lista de verificación completa
         items_title: Elementos
         no_items: No hay elementos para mostrar
+    color_field:
+      help: 'Código hexadecimal de seis dígitos, como #0072B2. Déjalo vacío para no
+        usar color.'
+      picker: Elegir un color
+      preview: 'Vista previa:'
+      preview_name: Nombre de la categoría
+      swatches:
+        blue: Azul
+        green: Verde
+        grey: Gris
+        orange: Naranja
+        purple: Morado
+        red: Rojo
+        sky: Celeste
+        yellow: Amarillo
+      use_color: Usar un color
     color_mode:
       announce:
         dark: 'Modo de color: oscuro.'
@@ -1348,6 +1386,19 @@ es:
         navigation_area_block:
           not_found: Área de navegación no encontrada.
           select_prompt: "— Seleccionar un área de navegación —"
+        pdf_reader_block:
+          close: Cerrar el lector
+          current_file: Archivo actual
+          download: Descargar
+          empty: Este archivo no está disponible.
+          frame_title: "%{name}, lector de PDF"
+          fullscreen: Pantalla completa
+          label_help: Nombre que se muestra con el lector (opcional, por defecto el
+            nombre del archivo)
+          not_a_pdf: no es un PDF
+          read: Leer en línea
+          select_prompt: Elige un PDF
+          start_page: Abrir en la página (opcional)
         people_block:
           empty: No hay personas para mostrar.
           people_filter:
@@ -1360,6 +1411,10 @@ es:
             newest: Más recientes primero
         posts_block:
           empty: No hay publicaciones para mostrar.
+        publication_issues_block:
+          all_issues: Todos los números de %{name}
+          item_limit: Cantidad de números que se muestran
+          select_prompt: Elige una publicación
         resource_block:
           all_communities: Todas las comunidades (en toda la plataforma)
           resource_ids_help: Si se establece, solo se mostrarán estos registros, ignorando
@@ -1451,6 +1506,8 @@ es:
         entry_help: Elige un tipo de colaborador, el colaborador y el rol.
         heading: Colaboradores
         new_entry: Nuevo colaborador
+        pages: Páginas
+        pages_help: Números de página de este crédito, por ejemplo 12-15.
         person: Persona
         preview_heading: Vista previa de la atribución de colaboradores
         preview_hint: Así es como aparecerá la atribución de colaboradores cuando
@@ -1458,7 +1515,27 @@ es:
         remove: Quitar colaborador
         robot: Robot
         role: Rol
+        search_people: Buscar una persona
         select_contributor: Seleccionar colaborador
+      role_names:
+        artist: Artista
+        author: Autoría
+        cover_artist: Arte de portada
+        editor: Edición
+        photographer: Fotografía
+        translator: Traducción
+      roles:
+        artist: Artistas
+        author: Autores
+        cover_artist: Artistas de portada
+        editor: Editores
+        exchange_initiator: Iniciadores del intercambio
+        exchange_participant: Participantes del intercambio
+        idea_source: Fuentes de ideas
+        moderator: Moderadores
+        photographer: Fotógrafos
+        reviewer: Revisores
+        translator: Traductores
     conversation_mailer:
       new_message_notification:
         from_address: Nuevo mensaje vía %{from_address}
@@ -3410,6 +3487,9 @@ es:
       errors:
         last_organizer: Eres la única persona organizadora de esta comunidad. Designa
           a otra persona como organizadora antes de salir.
+    person_identity:
+      pseudonym: "%{word} %{code}"
+      words: Aliso,Álamo,Abedul,Arroyo,Cedro,Acantilado,Cala,Duna,Helecho,Fiordo,Claro,Arboleda,Puerto,Brezal,Enebro,Lago,Alerce,Arce,Prado,Musgo,Arrecife,Río,Abeto,Sauce
     person_linked_seeds:
       index:
         description: Contenido privado compartido contigo a través de permisos de
@@ -4271,6 +4351,88 @@ es:
         platform: Esta plataforma no es pública, así que este contenido solo es visible
           como %{level} por ahora. Se publicará con la privacidad elegida cuando la
           plataforma sea pública.
+    publications:
+      all_issues_in: Todos los números de %{name}
+      all_volumes: Todos los volúmenes de %{name}
+      article_by: "%{title}, por %{names}"
+      breadcrumb: Ruta de navegación
+      contents: Contenido
+      contributors_tab: Colaboradores
+      download_pdf: Descargar PDF (%{size})
+      draft: Borrador
+      edited_by: 'Edición: %{names}'
+      file: Leer este número
+      form:
+        add_article: Añadir artículo
+        article_title: Título del artículo
+        cancel: Cancelar
+        delete_issue: Eliminar número
+        delete_issue_warning: "¿Eliminar este número y su índice?"
+        delete_publication: Eliminar publicación
+        delete_publication_warning: "¿Eliminar esta publicación con todos sus volúmenes,
+          números y artículos?"
+        delete_volume: Eliminar volumen
+        delete_volume_warning: "¿Eliminar este volumen con todos sus números y artículos?"
+        edit: Editar %{name}
+        edit_issue: Editar número
+        edit_publication: Editar publicación
+        edit_volume: Editar volumen
+        existing_file: Usar un archivo ya añadido
+        file: Archivo del número
+        file_not_available: no es un archivo que pueda usar
+        file_not_public: 'Los lectores aún no pueden abrir el archivo: no es público.'
+        issue_date: Fecha del número
+        issue_number: Número de la edición
+        make_file_public: Hacer público este archivo para que se pueda abrir
+        new_article: Nuevo artículo
+        new_issue: Nuevo número
+        new_publication: Nueva publicación
+        new_volume: Nuevo volumen
+        no_file: Sin archivo
+        not_a_pdf: debe ser un PDF
+        order: Orden
+        page_count: Cantidad de páginas
+        page_image_name: 'Estos nombres de archivo no terminan en un número de página:
+          %{name}'
+        page_image_repeated: 'Dos de estos archivos tienen el mismo número de página:
+          %{name}'
+        page_images: Imágenes de páginas
+        page_images_count:
+          one: 1 imagen de página ahora.
+          other: "%{count} imágenes de páginas ahora."
+          zero: Aún no hay imágenes de páginas.
+        page_images_help: Imágenes de páginas sueltas, que se muestran con los colaboradores
+          de esa página. Termine cada nombre de archivo con su número de página, por
+          ejemplo page-3.jpg.
+        published_at: Publicar el
+        remove_article: Quitar artículo
+        remove_page_images: Quitar las imágenes de páginas actuales
+        save: Guardar
+        send_file: O añadir un PDF
+        start_page: Página inicial
+        volume_number: Número de volumen
+        year: Año
+      issue_count:
+        one: "%{count} número"
+        other: "%{count} números"
+      issue_number: Número %{number}
+      issue_roles: 'En este número: %{roles}'
+      month_format: "%B de %Y"
+      neighbours: Anterior y siguiente
+      no_issues: Todavía no se ha publicado ningún número.
+      none: Todavía no hay publicaciones.
+      overview_tab: Resumen
+      page_number: Página %{number}
+      page_total:
+        one: "%{count} página"
+        other: "%{count} páginas"
+      page_unknown: Página sin identificar
+      read_from_page: Leer %{title} desde la página %{number}
+      report: Denunciar este número
+      role_total: "%{role}: %{count}"
+      title: Publicaciones
+      volume_number: Volumen %{number}
+      whole_issue: Todo el número
     quota_grants:
       created: Concesión de cuota creada.
       edit:
@@ -4845,10 +5007,6 @@ es:
           save: Guardar Cambios
           saved: Preferencia guardada exitosamente.
           title: Preferencias
-        privacy:
-          coming_soon: La configuración de privacidad estará disponible pronto.
-          description: Controle sus preferencias de privacidad y compartir datos.
-          title: Configuración de Privacidad
         tabs:
           account: Cuenta
           blocked_people: Personas Bloqueadas
@@ -4867,6 +5025,108 @@ es:
           description: Cuánto de su almacenamiento y otros límites de cuota está utilizando
             actualmente.
           title: Uso
+      profile_identity:
+        agreement_summary: Mostrar tu nombre permite que cualquiera en la web lo lea.
+          Puedes volver atrás cuando quieras. Las copias que otros ya guardaron o
+          compartieron no se pueden retirar.
+        choices:
+          anonymous:
+            description: No se muestran tu nombre, usuario ni foto.
+            name: Mostrar mi seudónimo
+          named:
+            description: Tu nombre aparece en lo que publicas. Tu perfil mantiene
+              la visibilidad que elegiste.
+            name: Mostrar mi nombre
+        credits:
+          help: Los créditos de autoría y colaboración normalmente te nombran. Con
+            esto activado, quienes no han iniciado sesión también ven allí tu seudónimo.
+          label: No nombrarme en los créditos
+        errors:
+          agreement_required: Acepta el acuerdo para mostrar tu nombre.
+          invalid: No se pudieron guardar los ajustes de tu nombre.
+          unknown_choice: Elige cómo aparece tu nombre.
+        intro: Los miembros de esta plataforma que han iniciado sesión ven tu nombre.
+          Quienes no han iniciado sesión ven un seudónimo en lo que publicas, salvo
+          que tu perfil sea público o elijas aparecer con tu nombre.
+        legend: Para quienes no han iniciado sesión
+        pseudonym: 'Tu seudónimo: %{name}'
+        public_note: Tu perfil es público, así que tu nombre se muestra a todos elijas
+          lo que elijas aquí.
+        save: Guardar ajustes del nombre
+        saved: Se guardaron los ajustes de tu nombre.
+        title: Cómo aparece tu nombre
+      profile_visibility:
+        agreement:
+          accept: Acepto el Acuerdo de publicación de perfil
+          read: Leer el acuerdo (se abre en una pestaña nueva)
+          summary: Abrir tu perfil muestra tu nombre, foto, descripción y la actividad
+            que figura en tu perfil a la audiencia que elijas. Puedes volver a privado
+            en cualquier momento. Las copias que otras personas ya hayan guardado
+            o compartido no se pueden recuperar.
+        ceiling_note: 'Esta plataforma no es pública: si eliges Público, por ahora
+          solo podrán abrir tu perfil los miembros con sesión iniciada y las personas
+          invitadas. Si la plataforma se hace pública, cualquiera podrá abrirlo.'
+        change_link: Cambiar la visibilidad del perfil
+        contact_note: Los datos de contacto que hayas marcado como públicos se muestran
+          a la misma audiencia que tu perfil.
+        current: 'Configuración actual: %{level}.'
+        current_badge: Actual
+        errors:
+          agreement_required: Para abrir tu perfil, acepta el Acuerdo de publicación
+            de perfil. No se ha cambiado nada.
+          invalid: No se pudo guardar tu elección. No se ha cambiado nada.
+          unknown_level: Elige una de las opciones de la lista. No se ha cambiado
+            nada.
+        federation_note: Las copias en las plataformas conectadas cambian en su próxima
+          actualización, no de inmediato.
+        legend: Quién puede ver tu perfil
+        levels:
+          community:
+            description: Los miembros de esta plataforma que hayan iniciado sesión
+              pueden abrir tu perfil y encontrarte.
+            name: Comunidad
+          private:
+            description: Solo tú puedes abrir tu perfil. Las personas a las que escribes
+              ven tu nombre y tu foto.
+            name: Privado
+          public:
+            description: Cualquier persona en la web puede abrir tu perfil.
+            name: Público
+          public_capped:
+            description: Esta plataforma no es pública, así que solo los miembros
+              con sesión iniciada y las personas invitadas a ella pueden abrir tu
+              perfil.
+            name: Público
+        make_private: Hacer privado mi perfil
+        names_note: Tu nombre ya aparece ante otros miembros en lo que publicas.
+        not_offered: Tu perfil está ahora en %{level}, una opción que aquí no se ofrece.
+          Elegir una de las siguientes lo hará menos abierto.
+        preview:
+          audience: Quién mira
+          caption: Qué ve cada audiencia
+          conversations:
+            community: Página de perfil, nombre y foto
+            label: Personas a las que escribes
+            private: Tu nombre y tu foto
+            public: Página de perfil, nombre y foto
+          members:
+            community: Página de perfil, entrada en el directorio, nombre y foto
+            label: Miembros con sesión iniciada
+            private: Sin página de perfil ni entrada en el directorio
+            public: Página de perfil, entrada en el directorio, nombre y foto
+          signed_out:
+            community: Sin página de perfil
+            label: Visitantes sin sesión
+            private: Sin página de perfil
+            public: Página de perfil, nombre y foto
+            public_capped: Solo quienes tengan una invitación a esta plataforma
+        save: Guardar visibilidad
+        saved:
+          community: Los miembros de esta plataforma ya pueden abrir tu perfil.
+          private: Tu perfil ahora es privado.
+          public: Tu perfil ahora es público.
+          public_capped: Tu perfil ahora es público para miembros y personas invitadas.
+        title: Visibilidad del perfil
       usage:
         none: Todavía no tiene uso registrado.
     setup_wizard_steps:
@@ -5966,11 +6226,14 @@ es:
     messages:
       accepted: debe ser aceptado
       already_confirmed: ya ha sido confirmado, por favor intenta iniciar sesión
+      already_credited: ya figura con esta función
       blank: no puede estar en blanco
+      cannot_move: no se puede mover a otra publicación
       confirmation: no coincide con %{attribute}
       confirmation_period_expired: necesita confirmarse dentro de %{period}, por favor
         solicita una nueva
       denied_for_trusted_domain: no puede otorgarse por un dominio de correo
+      duplicate_contribution: La misma persona figura dos veces con la misma función
       empty: no puede estar vacío
       equal_to: debe ser igual a %{count}
       even: debe ser par
@@ -5996,6 +6259,8 @@ es:
       not_saved:
         one: 'Ocurrió un error al tratar de guardar %{resource}:'
         other: 'Ocurrieron %{count} errores al tratar de guardar %{resource}:'
+      not_the_publication_platform: debe estar en la misma plataforma que la publicación
+      not_the_record_platform: debe ser la misma plataforma que la del registro acreditado
       odd: debe ser impar
       other_than: debe ser distinto de %{count}
       present: debe estar en blanco
@@ -6675,10 +6940,11 @@ es:
       host_dashboard: Panel de Control del Anfitrión
     confirm_delete: Confirmar eliminación
     seed_export:
-      description: 'Descarga todo lo que posee esta plataforma como un paquete de
-        semillas: contenido, archivos, navegación, redirecciones, roles, y sus personas
-        y membresías. Las credenciales de acceso nunca se incluyen. Puedes importar
-        el paquete al aprovisionar una plataforma en otro anfitrión.'
+      description: 'Descarga como paquete semilla lo que puedes ver de esta plataforma:
+        contenido, archivos, navegación, redirecciones, roles, personas y membresías.
+        El contenido privado que no puedes ver se omite; quien opera el servidor puede
+        hacer una exportación completa. Nunca se incluyen las credenciales de acceso.
+        Puedes importar el paquete al crear una plataforma en otro servidor.'
       download: Descargar paquete
       refresh: Actualizar
       start: Preparar exportación

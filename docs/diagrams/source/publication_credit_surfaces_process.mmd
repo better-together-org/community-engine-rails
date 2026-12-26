@@ -1,0 +1,17 @@
+%% Where publication credits and issues appear outside the publication pages
+flowchart TD
+  subgraph profile[A person's Contributions tab]
+    p1([Viewer opens a profile]) --> p2[Issues the viewer may read]
+    p2 --> p3{Person credited on the issue or a readable article?}
+    p3 -->|No| p4[Issue is left out]
+    p3 -->|Yes| p5[Issue with roles and credited articles]
+  end
+  subgraph index[Contributor index: people block]
+    i1([Viewer opens the page]) --> i2[Readable publications, issues, articles, pages and posts]
+    i2 --> i3[People credited on any of them]
+  end
+  subgraph block[Publication issues block]
+    b1([Viewer opens the page]) --> b2{May the viewer open the publication?}
+    b2 -->|No| b3[Say there are no issues]
+    b2 -->|Yes| b4[Latest published issues, up to the chosen number]
+  end

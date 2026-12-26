@@ -6,6 +6,7 @@ module BetterTogether
       # Serializes the Person class
       class PersonResource < ::BetterTogether::Api::ApplicationResource
         model_name '::BetterTogether::Person'
+        include ::BetterTogether::Api::V1::PersonIdentityMasking
 
         # Basic attributes
         attributes :name, :slug, :identifier, :privacy
@@ -48,12 +49,16 @@ module BetterTogether
         # Filters. On identity-only lists they match nothing, so hidden fields cannot be probed.
         %i[privacy identifier].each do |field|
           filter field, apply: lambda { |records, value, options|
-            options.dig(:context, :conversation_identity) ? records.none : records.where(field => value)
+            next records.none if options.dig(:context, :conversation_identity)
+
+            probe_safe(records.where(field => value), options[:context])
           }
         end
 
         def self.sortable_fields(context = nil)
-          context&.dig(:conversation_identity) ? %i[id name] : super
+          return %i[id name] if context&.dig(:conversation_identity)
+
+          hidden_names_possible?(context) ? %i[id] : super
         end
 
         # Conversation endpoints set :conversation_identity so participants and senders stay named.
@@ -68,9 +73,6 @@ module BetterTogether
         end
 
         # Custom attribute methods
-        def handle
-          @model.identifier
-        end
 
         def email
           @model.email
@@ -98,14 +100,6 @@ module BetterTogether
 
         def show_conversation_details
           @model.show_conversation_details
-        end
-
-        def profile_image_url
-          attachment_url(:profile_image)
-        end
-
-        def cover_image_url
-          attachment_url(:cover_image)
         end
 
         # People cannot change their own visibility through the API.
@@ -145,8 +139,7 @@ module BetterTogether
 
         # A conversation partner whose profile the viewer may not open.
         def identity_only?
-          context[:conversation_identity] &&
-            !::BetterTogether::PersonPolicy.new(context[:current_user], @model).show?
+          context[:conversation_identity] && !profile_open?
         end
 
         def private_fields_visible?

@@ -1,0 +1,48 @@
+{
+  "name": "publication_issues_block",
+  "device": "desktop",
+  "url": "/en/read-the-latest",
+  "title": "Read the latest | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "publication_issues_block",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_profile_and_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".publication-issues-block-collection",
+      "title": "Publications",
+      "bullets": [
+        "The latest published issues of one publication."
+      ],
+      "target": {
+        "x": 76.0,
+        "y": 180.0,
+        "width": 1288.0,
+        "height": 94.1875,
+        "right": 1364.0,
+        "bottom": 274.1875,
+        "center_x": 720.0,
+        "center_y": 227.09375
+      },
+      "avoid": {
+        "x": 76.0,
+        "y": 180.0,
+        "width": 1288.0,
+        "height": 94.1875,
+        "right": 1364.0,
+        "bottom": 274.1875,
+        "center_x": 720.0,
+        "center_y": 227.09375
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 294.19,
+        "width": 380,
+        "height": 132,
+        "score": 1182.8125
+      }
+    }
+  ]
+}

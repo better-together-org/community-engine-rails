@@ -601,6 +601,13 @@ en:
               cannot_be_used_with_public_privacy: cannot be used with public privacy
             visibility_strategy:
               inclusion: must be either authenticated or permission
+        better_together/person:
+          attributes:
+            identity_disclosure:
+              only_self: can only be chosen by the person it belongs to
+            privacy:
+              agreement_required: needs your agreement to the Profile Publishing Agreement
+              only_self: can only be opened by the person it belongs to
         better_together/person_deletion_request:
           attributes:
             base:
@@ -691,9 +698,11 @@ en:
       better_together/content/mermaid_diagram: Mermaid Diagram
       better_together/content/navigation_area_block: Navigation Area
       better_together/content/page_block: Page Block
+      better_together/content/pdf_reader_block: PDF Reader
       better_together/content/people_block: People
       better_together/content/platform_block: Platform
       better_together/content/posts_block: Posts
+      better_together/content/publication_issues_block: Publication issues
       better_together/content/quote_block: Quote
       better_together/content/rich_text: Rich Text
       better_together/content/statistics_block: Statistics
@@ -740,6 +749,18 @@ en:
       better_together/platform_domain: Platform Domain
       better_together/platform_invitation: Platform Invitation
       better_together/post: Post
+      better_together/publication:
+        one: Publication
+        other: Publications
+      better_together/publication_article:
+        one: Publication article
+        other: Publication articles
+      better_together/publication_issue:
+        one: Publication issue
+        other: Publication issues
+      better_together/publication_volume:
+        one: Publication volume
+        other: Publication volumes
       better_together/redirect: Redirect
       better_together/resource_permission: Resource Permission
       better_together/role: Role
@@ -1032,6 +1053,21 @@ en:
         completed_message: Checklist complete
         items_title: Items
         no_items: No items to display
+    color_field:
+      help: 'Six-digit hex code such as #0072B2. Leave empty for no colour.'
+      picker: Pick a colour
+      preview: 'Preview:'
+      preview_name: Category name
+      swatches:
+        blue: Blue
+        green: Green
+        grey: Grey
+        orange: Orange
+        purple: Purple
+        red: Red
+        sky: Sky
+        yellow: Yellow
+      use_color: Use a colour
     color_mode:
       announce:
         dark: 'Colour mode: dark.'
@@ -1348,6 +1384,18 @@ en:
         navigation_area_block:
           not_found: Navigation area not found.
           select_prompt: "— Select a navigation area —"
+        pdf_reader_block:
+          close: Close reader
+          current_file: Current file
+          download: Download
+          empty: This file is not available.
+          frame_title: "%{name}, PDF reader"
+          fullscreen: Full screen
+          label_help: Name shown with the reader (optional, defaults to the file name)
+          not_a_pdf: is not a PDF
+          read: Read online
+          select_prompt: Choose a PDF
+          start_page: Open at page (optional)
         people_block:
           empty: No people to display.
           people_filter:
@@ -1360,6 +1408,10 @@ en:
             newest: Newest first
         posts_block:
           empty: No posts to display.
+        publication_issues_block:
+          all_issues: All issues of %{name}
+          item_limit: Number of issues to show
+          select_prompt: Choose a publication
         resource_block:
           all_communities: All communities (platform-wide)
           resource_ids_help: If set, only these records will be displayed, ignoring
@@ -1447,6 +1499,8 @@ en:
         entry_help: Choose a contributor type, contributor, and role.
         heading: Contributors
         new_entry: New contributor
+        pages: Pages
+        pages_help: Page numbers for this credit, such as 12-15.
         person: Person
         preview_heading: Preview contributor attribution
         preview_hint: This is how the contributor byline will appear when contributor
@@ -1454,7 +1508,27 @@ en:
         remove: Remove contributor
         robot: Robot
         role: Role
+        search_people: Search for a person
         select_contributor: Select contributor
+      role_names:
+        artist: Artist
+        author: Author
+        cover_artist: Cover artist
+        editor: Editor
+        photographer: Photographer
+        translator: Translator
+      roles:
+        artist: Artists
+        author: Authors
+        cover_artist: Cover artists
+        editor: Editors
+        exchange_initiator: Exchange initiators
+        exchange_participant: Exchange participants
+        idea_source: Idea sources
+        moderator: Moderators
+        photographer: Photographers
+        reviewer: Reviewers
+        translator: Translators
     conversation_mailer:
       new_message_notification:
         from_address: New message via %{from_address}
@@ -3372,6 +3446,9 @@ en:
       errors:
         last_organizer: You are the only organizer of this community. Make someone
           else an organizer before you leave.
+    person_identity:
+      pseudonym: "%{word} %{code}"
+      words: Alder,Aspen,Birch,Brook,Cedar,Cliff,Cove,Dune,Fern,Fjord,Glade,Grove,Harbour,Heath,Juniper,Lake,Larch,Maple,Meadow,Moss,Reef,River,Spruce,Willow
     person_linked_seeds:
       index:
         description: Private content shared with you through federation access grants.
@@ -4198,6 +4275,85 @@ en:
         platform: This platform is not public, so this content is only visible as
           %{level} for now. It goes live at the privacy you choose once the platform
           becomes public.
+    publications:
+      all_issues_in: All issues in %{name}
+      all_volumes: All volumes of %{name}
+      article_by: "%{title}, by %{names}"
+      breadcrumb: Breadcrumb
+      contents: Contents
+      contributors_tab: Contributors
+      download_pdf: Download PDF (%{size})
+      draft: Draft
+      edited_by: Edited by %{names}
+      file: Read this issue
+      form:
+        add_article: Add article
+        article_title: Article title
+        cancel: Cancel
+        delete_issue: Delete issue
+        delete_issue_warning: Delete this issue and its contents list?
+        delete_publication: Delete publication
+        delete_publication_warning: Delete this publication with all its volumes,
+          issues and articles?
+        delete_volume: Delete volume
+        delete_volume_warning: Delete this volume with all its issues and articles?
+        edit: Edit %{name}
+        edit_issue: Edit issue
+        edit_publication: Edit publication
+        edit_volume: Edit volume
+        existing_file: Use a file already added
+        file: Issue file
+        file_not_available: is not a file you can use
+        file_not_public: 'Readers cannot open the file yet: it is not public.'
+        issue_date: Issue date
+        issue_number: Issue number
+        make_file_public: Make this file public, so readers can open it
+        new_article: New article
+        new_issue: New issue
+        new_publication: New publication
+        new_volume: New volume
+        no_file: No file
+        not_a_pdf: must be a PDF
+        order: Order
+        page_count: Number of pages
+        page_image_name: 'These file names do not end with a page number: %{name}'
+        page_image_repeated: 'Two of these files have the same page number: %{name}'
+        page_images: Page pictures
+        page_images_count:
+          one: 1 page picture now.
+          other: "%{count} page pictures now."
+          zero: No page pictures yet.
+        page_images_help: Pictures of single pages, shown with that page's contributors.
+          End each file name with its page number, such as page-3.jpg.
+        published_at: Publish on
+        remove_article: Remove article
+        remove_page_images: Remove the current page pictures
+        save: Save
+        send_file: Or add a PDF
+        start_page: Starting page
+        volume_number: Volume number
+        year: Year
+      issue_count:
+        one: "%{count} issue"
+        other: "%{count} issues"
+      issue_number: Issue %{number}
+      issue_roles: 'On this issue: %{roles}'
+      month_format: "%B %Y"
+      neighbours: Before and after
+      no_issues: No issues have been published yet.
+      none: There are no publications yet.
+      overview_tab: Overview
+      page_number: Page %{number}
+      page_total:
+        one: "%{count} page"
+        other: "%{count} pages"
+      page_unknown: Page not identified
+      read_from_page: Read %{title} from page %{number}
+      report: Report this issue
+      role_total: "%{role}: %{count}"
+      title: Publications
+      volume_number: Volume %{number}
+      whole_issue: Whole issue
     quota_grants:
       created: Quota grant created.
       edit:
@@ -4758,10 +4914,6 @@ en:
           save: Save Changes
           saved: Preference saved successfully.
           title: Preferences
-        privacy:
-          coming_soon: Privacy settings are coming soon.
-          description: Control your privacy and data sharing preferences.
-          title: Privacy Settings
         tabs:
           account: Account
           blocked_people: Blocked People
@@ -4780,6 +4932,106 @@ en:
           description: How much of your storage and other quota-governed limits you
             are currently using.
           title: Usage
+      profile_identity:
+        agreement_summary: Showing your name makes it readable by anyone on the web.
+          You can go back at any time. Copies others have already saved or shared
+          cannot be recalled.
+        choices:
+          anonymous:
+            description: Your name, handle and picture are not shown.
+            name: Show my pseudonym
+          named:
+            description: Your name appears on the things you post. Your profile stays
+              at the visibility you chose.
+            name: Show my name
+        credits:
+          help: Authorship and contributor credits normally name you. With this on,
+            people who are not signed in see your pseudonym there too.
+          label: Do not name me in credits
+        errors:
+          agreement_required: Accept the agreement to show your name.
+          invalid: Your name settings could not be saved.
+          unknown_choice: Choose how your name appears.
+        intro: Signed-in members of this platform see your name. People who are not
+          signed in see a pseudonym on the things you post, unless your profile is
+          public or you choose to be named.
+        legend: For people who are not signed in
+        pseudonym: 'Your pseudonym: %{name}'
+        public_note: Your profile is public, so your name is shown to everyone whatever
+          you choose here.
+        save: Save name settings
+        saved: Your name settings are saved.
+        title: How your name appears
+      profile_visibility:
+        agreement:
+          accept: I accept the Profile Publishing Agreement
+          read: Read the agreement (opens in a new tab)
+          summary: Opening your profile shows your name, picture, description and
+            the activity listed on your profile to the audience you choose. You can
+            return to private at any time. Copies others have already saved or shared
+            cannot be recalled.
+        ceiling_note: This platform is not public, so choosing Public opens your profile
+          only to signed-in members and invited people for now. If the platform becomes
+          public, anyone will be able to open it.
+        change_link: Change profile visibility
+        contact_note: Contact details you have marked public are shown to the same
+          audience as your profile.
+        current: 'Current setting: %{level}.'
+        current_badge: Current
+        errors:
+          agreement_required: To open your profile, accept the Profile Publishing
+            Agreement. Nothing has changed.
+          invalid: Your choice could not be saved. Nothing has changed.
+          unknown_level: Choose one of the listed settings. Nothing has changed.
+        federation_note: Copies on connected platforms change at their next update,
+          not at once.
+        legend: Who can see your profile
+        levels:
+          community:
+            description: Signed-in members of this platform can open your profile
+              and find you.
+            name: Community
+          private:
+            description: Only you can open your profile. People you message see your
+              name and picture.
+            name: Private
+          public:
+            description: Anyone on the web can open your profile.
+            name: Public
+          public_capped:
+            description: This platform is not public, so only signed-in members and
+              people invited to it can open your profile.
+            name: Public
+        make_private: Make my profile private
+        names_note: Your name already appears to other members on things you post.
+        not_offered: Your profile is currently %{level}, which is not offered here.
+          Choosing an option below makes it less open.
+        preview:
+          audience: Who is looking
+          caption: What each audience sees
+          conversations:
+            community: Profile page, name and picture
+            label: People you message
+            private: Your name and picture
+            public: Profile page, name and picture
+          members:
+            community: Profile page, directory entry, name and picture
+            label: Signed-in members
+            private: No profile page or directory entry
+            public: Profile page, directory entry, name and picture
+          signed_out:
+            community: No profile page
+            label: Signed-out visitors
+            private: No profile page
+            public: Profile page, name and picture
+            public_capped: Only people holding an invitation to this platform
+        save: Save visibility
+        saved:
+          community: Members of this platform can now open your profile.
+          private: Your profile is now private.
+          public: Your profile is now public.
+          public_capped: Your profile is now public to members and invited people.
+        title: Profile visibility
       usage:
         none: You have no recorded usage yet.
     setup_wizard_steps:
@@ -5850,11 +6102,14 @@ en:
     messages:
       accepted: must be accepted
       already_confirmed: was already confirmed, please try signing in
+      already_credited: is already credited in this role
       blank: can't be blank
+      cannot_move: cannot be moved to another publication
       confirmation: doesn't match %{attribute}
       confirmation_period_expired: needs to be confirmed within %{period}, please
         request a new one
       denied_for_trusted_domain: cannot be granted by an email domain
+      duplicate_contribution: The same contributor is listed twice in one role
       empty: can't be empty
       equal_to: must be equal to %{count}
       even: must be even
@@ -5880,6 +6135,8 @@ en:
       not_saved:
         one: '1 error prohibited this %{resource} from being saved:'
         other: "%{count} errors prohibited this %{resource} from being saved:"
+      not_the_publication_platform: must be on the same platform as the publication
+      not_the_record_platform: must be the same platform as the credited record
       odd: must be odd
       other_than: must be other than %{count}
       present: must be blank
@@ -6539,10 +6796,11 @@ en:
       host_dashboard: Host Dashboard
     confirm_delete: Confirm delete
     seed_export:
-      description: 'Download everything this platform owns as a seed packet: content,
-        files, navigation, redirects, roles, and its people and memberships. Sign-in
-        credentials are never included. You can import the packet when provisioning
-        a platform on another host.'
+      description: 'Download the parts of this platform that you can view as a seed
+        packet: content, files, navigation, redirects, roles, people and memberships.
+        Private content you cannot view is left out; the server operator can make
+        a full export. Sign-in credentials are never included. You can import the
+        packet when provisioning a platform on another host.'
       download: Download packet
       refresh: Refresh
       start: Prepare export

@@ -1,0 +1,12 @@
+---
+title: Contributor fields
+audience:
+- content_editor
+journey_step: Credit a contributor
+callouts:
+- :id: contributors
+  :title: Contributor
+  :description: Search for a person, choose a role and, if useful, the pages.
+accessibility_notes: Every field has a visible label.
+slug: contribution_fields_post_plain
+device: mobile

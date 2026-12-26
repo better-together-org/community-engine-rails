@@ -24,6 +24,42 @@ This PR completes the minimum coherent rollout for that contract across the shar
 | Platform / community manager | Yes | Yes | Yes |
 | Invite / host / other special cases | Existing policy-specific rules still apply | Existing policy-specific rules still apply | Existing policy-specific rules still apply |
 
+### People are the exception
+
+A `community` **profile** is visible to every member of the platform, not only to members of a shared community (`PersonPolicy` with `PlatformMembers`). A member has an extra platform role, or a current membership in one of the platform's communities or the baseline platform membership. Where joining needs approval, only the primary community (or a granted role) admits. A suspended, removed or unconfirmed person, and on an approval-gated platform a person whose join request is still waiting, is not a member: they see no community profiles and theirs is listed to no one. Co-members of a shared community stay visible to members, which keeps unclaimed profiles as they were. Blocks and the platform privacy ceiling still apply.
+
+### Opening a profile
+
+Only the person may make their claimed profile more open, and only after accepting the Profile Publishing Agreement. `Person` enforces this for every write path; `ProfileVisibility::Change` is the member-facing service and also checks the `profile_visibility` gate (off by default). Staff can lower visibility. The personal community is lowered with the profile and never raised, because raising it would list it in the communities directory. Unclaimed profiles keep the content publishing agreement rule.
+
+![Profile visibility change flow](../../diagrams/exports/png/profile_visibility_change_flow.png)
+
+Members use **Settings → Privacy** (`PATCH settings/profile_visibility`); the profile form shows the current level and links there. With the gate off there is no control, except the way back to private for someone who accepted the agreement. See the [member guide](../../end_users/profile_visibility.md).
+
+`public` is a choice only when the `public_profiles` gate is also on. The platform privacy ceiling still applies and the settings screen says so. The personal community does not cap its person and is not raised.
+
+![Public profiles and the platform ceiling](../../diagrams/exports/png/profile_visibility_public_ceiling_flow.png)
+
+![Profile visibility and consent records](../../diagrams/exports/png/profile_visibility_consent_model.png)
+
+### How people are named
+
+`PersonIdentity` is the one answer to "what may this viewer see of this person". It does nothing until `public_profiles` is on. Views use `person_identity` / `identity_name`, `people/mention` and `profile_image_tag`, which go through it. Members see names; others see a stable pseudonym unless the person is public, chose to be named (`identity_disclosure`), or is credited without opting out (`anonymous_credits`). Only the person may choose to be named (`ProfileVisibility::IdentityChange`; `Person` enforces it). Fragment cache keys carry the audience while protection is on. Live comments are broadcast twice, on a members-only stream and a general one. A change to anyone's name or visibility expires cached fragments. 
+
+![Identity resolution](../../diagrams/exports/png/profile_identity_resolution_flow.png)
+
+![Identity choice records](../../diagrams/exports/png/profile_identity_choice_model.png)
+
+#### Software and files
+
+- API: `PersonIdentityMasking` masks name, slug, identifier, handle and pictures on a person the viewer reaches but cannot open.
+- MCP tools name people through `ApplicationTool#person_name`.
+- Calendar JSON names people through `PersonIdentity` and gives an email address only to its owner. ICS files carry no person data. Feed validators change when a name or visibility changes.
+- Federation content exports carry no person names.
+- `spec/guards/person_identity_guard_spec.rb` fails on a new direct read of a person. Route it through the resolver, or list it with a reason in `person_identity_allowlist.yml`.
+
+![Identity on machine surfaces](../../diagrams/exports/png/profile_identity_machine_surfaces.png)
+
 ## Core Implementation
 
 ### Shared concern

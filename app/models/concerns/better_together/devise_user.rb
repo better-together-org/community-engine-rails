@@ -13,6 +13,8 @@ module BetterTogether
       has_many :person_platform_integrations, dependent: :destroy
 
       after_commit :grant_trusted_domain_memberships, if: :saved_change_to_confirmed_at?
+      # Confirming an account turns name protection on, so cached names are stale.
+      after_commit -> { BetterTogether::PersonIdentity.expire_cache_stamp }, if: :saved_change_to_confirmed_at?
 
       validates :email, presence: true
 

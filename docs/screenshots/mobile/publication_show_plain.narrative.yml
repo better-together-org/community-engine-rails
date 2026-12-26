@@ -1,0 +1,12 @@
+---
+title: Publications
+audience:
+- public
+journey_step: Read an issue
+callouts:
+- :id: publication_show
+  :title: Publications
+  :description: Volumes, newest first, with cover and issue count.
+accessibility_notes: Headings, breadcrumbs and links are keyboard reachable.
+slug: publication_show_plain
+device: mobile

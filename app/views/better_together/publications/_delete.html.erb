@@ -1,0 +1,3 @@
+<%# locals: (path:, label:, warning:) %>
+<%= button_to label, path, method: :delete, class: 'btn btn-outline-danger publication-delete',
+                            form: { data: { turbo_confirm: warning } } %>

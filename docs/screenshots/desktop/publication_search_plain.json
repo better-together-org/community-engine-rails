@@ -1,0 +1,11 @@
+{
+  "name": "publication_search_plain",
+  "device": "desktop",
+  "url": "/en/search?q=Chanterelle",
+  "title": "Search Results for &quot;Chanterelle&quot; | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb"
+}

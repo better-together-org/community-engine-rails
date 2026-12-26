@@ -1,0 +1,12 @@
+flowchart TD
+  editor[Category editor] --> form[Category form: picker, hex field, swatches, preview]
+  client[API client with write scope] --> api[categories API]
+  form --> policy{CategoryPolicy allows?}
+  api --> policy
+  policy -- no --> refused[Refused]
+  policy -- yes --> format{Six digit hex or empty?}
+  format -- no --> error[Validation error]
+  format -- yes --> saved[Colour saved on the category]
+  saved --> chip[Category chip: name on the colour]
+  chip --> text[Text colour chosen for 4.5:1 contrast or better]
+  saved -- empty --> neutral[Neutral chip]

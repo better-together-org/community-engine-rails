@@ -1,0 +1,11 @@
+{
+  "name": "publication_profile_credits_plain",
+  "device": "mobile",
+  "url": "/en/p/person-a427d193d6e89e9318a4",
+  "title": "Ann Writer | People | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "publication_profile_credits_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_profile_and_block_spec.rb"
+}

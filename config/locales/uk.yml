@@ -583,6 +583,13 @@ uk:
                 особи, цільової особи та активного підключення платформи
             target:
               must_be_person: повинна бути особою
+        better_together/person:
+          attributes:
+            identity_disclosure:
+              only_self: може обрати лише сама людина
+            privacy:
+              agreement_required: потребує вашої згоди з Угодою про публікацію профілю
+              only_self: може відкрити лише людина, якій належить профіль
         better_together/person_deletion_request:
           attributes:
             base:
@@ -669,9 +676,11 @@ uk:
       better_together/content/mermaid_diagram: Діаграма Mermaid
       better_together/content/navigation_area_block: Область навігації
       better_together/content/page_block: Блок сторінки
+      better_together/content/pdf_reader_block: Переглядач PDF
       better_together/content/people_block: Люди
       better_together/content/platform_block: Платформа
       better_together/content/posts_block: Публікації
+      better_together/content/publication_issues_block: Випуски видання
       better_together/content/quote_block: Цитата
       better_together/content/rich_text: Багатий текст
       better_together/content/statistics_block: Статистика
@@ -720,6 +729,26 @@ uk:
       better_together/platform_domain: Домен платформи
       better_together/platform_invitation: Запрошення платформи
       better_together/post: Публікація
+      better_together/publication:
+        few: Видання
+        many: Видань
+        one: Видання
+        other: Видання
+      better_together/publication_article:
+        few: Статті видання
+        many: Статей видання
+        one: Стаття видання
+        other: Статті видання
+      better_together/publication_issue:
+        few: Випуски видання
+        many: Випусків видання
+        one: Випуск видання
+        other: Випуски видання
+      better_together/publication_volume:
+        few: Томи видання
+        many: Томів видання
+        one: Том видання
+        other: Томи видання
       better_together/redirect: Перенаправлення
       better_together/resource_permission: Дозвіл ресурсу
       better_together/role: Роль
@@ -973,7 +1002,7 @@ uk:
         time-and-place: Час і місце
       view_call_for_interest: Переглянути заклик до зацікавленості
     categories:
-      back_to_categories: Назад до категорій
+      back_to_categories: Назад до категорій порожнім, щоб не використовувати колір.'
       index:
         new_btn_text: Нова категорія
       save_category: Зберегти категорію
@@ -1014,6 +1043,22 @@ uk:
         completed_message: Чек-лист завершено
         items_title: Елементи
         no_items: Немає елементів для відображення
+    color_field:
+      help: 'Шістнадцятковий код із шести знаків, наприклад #0072B2. Залиште порожнім,
+        щоб не використовувати колір.'
+      picker: Вибрати колір
+      preview: 'Попередній перегляд:'
+      preview_name: Назва категорії
+      swatches:
+        blue: Синій
+        green: Зелений
+        grey: Сірий
+        orange: Помаранчевий
+        purple: Фіолетовий
+        red: Червоний
+        sky: Блакитний
+        yellow: Жовтий
+      use_color: Використовувати колір
     color_mode:
       announce:
         dark: 'Режим кольорів: темний.'
@@ -1341,6 +1386,18 @@ uk:
         navigation_area_block:
           not_found: Область навігації не знайдено.
           select_prompt: "— Виберіть область навігації —"
+        pdf_reader_block:
+          close: Закрити переглядач
+          current_file: Поточний файл
+          download: Завантажити
+          empty: Цей файл недоступний.
+          frame_title: "%{name}, переглядач PDF"
+          fullscreen: На весь екран
+          label_help: Назва біля переглядача (необов'язково, типово назва файлу)
+          not_a_pdf: не є файлом PDF
+          read: Читати онлайн
+          select_prompt: Виберіть PDF
+          start_page: Відкрити на сторінці (необов'язково)
         people_block:
           empty: Немає людей для відображення.
           people_filter:
@@ -1353,6 +1410,10 @@ uk:
             newest: Спочатку нові
         posts_block:
           empty: Немає публікацій для відображення.
+        publication_issues_block:
+          all_issues: Усі випуски «%{name}»
+          item_limit: Скільки випусків показувати
+          select_prompt: Виберіть видання
         resource_block:
           all_communities: Усі спільноти (на рівні платформи)
           resource_ids_help: Якщо встановлено, відображатимуться лише ці записи, ігноруючи
@@ -1443,6 +1504,8 @@ uk:
         entry_help: Виберіть тип учасника, самого учасника та роль.
         heading: Учасники внеску
         new_entry: Новий учасник
+        pages: Сторінки
+        pages_help: Номери сторінок для цієї згадки, наприклад 12-15.
         person: Людина
         preview_heading: Попередній перегляд атрибуції учасників
         preview_hint: Так виглядатиме позначення учасників, якщо його відображення
@@ -1451,7 +1514,27 @@ uk:
         remove: Видалити учасника
         robot: Робот
         role: Роль
+        search_people: Знайти особу
         select_contributor: Виберіть учасника
+      role_names:
+        artist: Художник
+        author: Автор
+        cover_artist: Художник обкладинки
+        editor: Редактор
+        photographer: Фотограф
+        translator: Перекладач
+      roles:
+        artist: Художники
+        author: Автори
+        cover_artist: Художники обкладинки
+        editor: Редактори
+        exchange_initiator: Ініціатори обміну
+        exchange_participant: Учасники обміну
+        idea_source: Джерела ідей
+        moderator: Модератори
+        photographer: Фотографи
+        reviewer: Рецензенти
+        translator: Перекладачі
     conversation_mailer:
       new_message_notification:
         from_address: Нове повідомлення через %{from_address}
@@ -3419,6 +3502,9 @@ uk:
       errors:
         last_organizer: Ви єдиний організатор цієї спільноти. Призначте іншого організатора,
           перш ніж піти.
+    person_identity:
+      pseudonym: "%{word} %{code}"
+      words: Вільха,Осика,Береза,Струмок,Кедр,Скеля,Затока,Дюна,Папороть,Фіорд,Галявина,Гай,Гавань,Верес,Ялівець,Озеро,Модрина,Клен,Луг,Мох,Риф,Річка,Ялина,Верба
     person_linked_seeds:
       index:
         description: Приватний вміст, яким поділилися з вами через дозволи федерації.
@@ -4263,6 +4349,92 @@ uk:
         platform: Ця платформа не є публічною, тому цей вміст наразі видимий лише
           як %{level}. Він стане доступним із вибраним рівнем, щойно платформа стане
           публічною.
+    publications:
+      all_issues_in: 'Усі випуски: %{name}'
+      all_volumes: 'Усі томи: %{name}'
+      article_by: "%{title} — %{names}"
+      breadcrumb: Навігаційний ланцюжок
+      contents: Зміст
+      contributors_tab: Учасники
+      download_pdf: Завантажити PDF (%{size})
+      draft: Чернетка
+      edited_by: 'Редакція: %{names}'
+      file: Читати цей випуск
+      form:
+        add_article: Додати статтю
+        article_title: Назва статті
+        cancel: Скасувати
+        delete_issue: Видалити випуск
+        delete_issue_warning: Видалити цей випуск і його зміст?
+        delete_publication: Видалити видання
+        delete_publication_warning: Видалити це видання з усіма томами, випусками
+          та статтями?
+        delete_volume: Видалити том
+        delete_volume_warning: Видалити цей том з усіма випусками та статтями?
+        edit: Редагувати %{name}
+        edit_issue: Редагувати випуск
+        edit_publication: Редагувати видання
+        edit_volume: Редагувати том
+        existing_file: Використати вже доданий файл
+        file: Файл випуску
+        file_not_available: не є файлом, який ви можете використати
+        file_not_public: 'Читачі ще не можуть відкрити файл: він не публічний.'
+        issue_date: Дата випуску
+        issue_number: Номер випуску
+        make_file_public: Зробити файл загальнодоступним, щоб читачі могли його відкрити
+        new_article: Нова стаття
+        new_issue: Новий випуск
+        new_publication: Нове видання
+        new_volume: Новий том
+        no_file: Без файлу
+        not_a_pdf: має бути PDF
+        order: Порядок
+        page_count: Кількість сторінок
+        page_image_name: 'Ці назви файлів не закінчуються номером сторінки: %{name}'
+        page_image_repeated: 'Два з цих файлів мають однаковий номер сторінки: %{name}'
+        page_images: Зображення сторінок
+        page_images_count:
+          few: 'Зараз зображень сторінок: %{count}.'
+          many: 'Зараз зображень сторінок: %{count}.'
+          one: Зараз 1 зображення сторінки.
+          other: 'Зараз зображень сторінок: %{count}.'
+          zero: Зображень сторінок ще немає.
+        page_images_help: Зображення окремих сторінок, які показуються поруч з учасниками
+          цієї сторінки. Закінчуйте назву кожного файлу номером сторінки, наприклад
+          page-3.jpg.
+        published_at: Опублікувати
+        remove_article: Прибрати статтю
+        remove_page_images: Вилучити поточні зображення сторінок
+        save: Зберегти
+        send_file: Або додати PDF
+        start_page: Початкова сторінка
+        volume_number: Номер тому
+        year: Рік
+      issue_count:
+        few: "%{count} випуски"
+        many: "%{count} випусків"
+        one: "%{count} випуск"
+        other: "%{count} випусків"
+      issue_number: Випуск %{number}
+      issue_roles: 'У цьому випуску: %{roles}'
+      month_format: "%B %Y"
+      neighbours: Попередній і наступний
+      no_issues: Ще не опубліковано жодного випуску.
+      none: Видань ще немає.
+      overview_tab: Огляд
+      page_number: Сторінка %{number}
+      page_total:
+        few: "%{count} сторінки"
+        many: "%{count} сторінок"
+        one: "%{count} сторінка"
+        other: "%{count} сторінок"
+      page_unknown: Сторінку не визначено
+      read_from_page: Читати %{title} зі сторінки %{number}
+      report: Поскаржитися на цей випуск
+      role_total: "%{role}: %{count}"
+      title: Видання
+      volume_number: Том %{number}
+      whole_issue: Увесь випуск
     quota_grants:
       created: Грант квоти створено.
       edit:
@@ -4830,10 +5002,6 @@ uk:
           save: Зберегти зміни
           saved: Налаштування успішно збережено.
           title: Налаштування
-        privacy:
-          coming_soon: Privacy settings are coming soon.
-          description: Control your privacy and data sharing preferences.
-          title: Privacy Settings
         tabs:
           account: Обліковий запис
           blocked_people: Заблоковані люди
@@ -4852,6 +5020,105 @@ uk:
           description: Скільки з вашого обсягу зберігання та інших лімітів квоти ви
             використовуєте зараз.
           title: Використання
+      profile_identity:
+        agreement_summary: Якщо показувати ім’я, його зможе прочитати будь-хто в інтернеті.
+          Ви можете повернутися назад будь-коли. Копії, які інші вже зберегли чи поширили,
+          неможливо відкликати.
+        choices:
+          anonymous:
+            description: Ваші ім’я, нікнейм і фото не показуються.
+            name: Показувати мій псевдонім
+          named:
+            description: Ваше ім’я видно на ваших дописах. Видимість профілю лишається
+              такою, яку ви вибрали.
+            name: Показувати моє ім’я
+        credits:
+          help: Зазвичай у відомостях про авторство та внесок вказано ваше ім’я. Якщо
+            ввімкнути це, ті, хто не увійшов, і там бачитимуть псевдонім.
+          label: Не називати мене в авторстві
+        errors:
+          agreement_required: Прийміть угоду, щоб показувати ім’я.
+          invalid: Не вдалося зберегти налаштування імені.
+          unknown_choice: Виберіть, як відображати ваше ім’я.
+        intro: Учасники цієї платформи, які увійшли, бачать ваше ім’я. Ті, хто не
+          увійшов, бачать псевдонім на ваших дописах, якщо ваш профіль не публічний
+          і ви не вирішили показувати ім’я.
+        legend: Для тих, хто не увійшов
+        pseudonym: 'Ваш псевдонім: %{name}'
+        public_note: Ваш профіль публічний, тому ваше ім’я бачать усі, хоч би що ви
+          вибрали тут.
+        save: Зберегти налаштування імені
+        saved: Налаштування імені збережено.
+        title: Як відображається ваше ім’я
+      profile_visibility:
+        agreement:
+          accept: Я приймаю Угоду про публікацію профілю
+          read: Прочитати угоду (відкриється в новій вкладці)
+          summary: Відкривши профіль, ви показуєте своє ім’я, фото, опис і діяльність
+            із профілю обраній аудиторії. Ви можете будь-коли повернутися до приватного
+            профілю. Копії, які інші вже зберегли або поширили, відкликати неможливо.
+        ceiling_note: 'Ця платформа не є публічною: якщо вибрати «Публічний», поки
+          що ваш профіль зможуть відкрити лише учасники, які увійшли, та запрошені
+          люди. Якщо платформа стане публічною, його зможе відкрити будь-хто.'
+        change_link: Змінити видимість профілю
+        contact_note: Контактні дані, які ви позначили як публічні, бачить та сама
+          аудиторія, що й ваш профіль.
+        current: 'Поточне налаштування: %{level}.'
+        current_badge: Зараз
+        errors:
+          agreement_required: Щоб відкрити профіль, прийміть Угоду про публікацію
+            профілю. Нічого не змінено.
+          invalid: Ваш вибір не вдалося зберегти. Нічого не змінено.
+          unknown_level: Виберіть одне з наведених налаштувань. Нічого не змінено.
+        federation_note: Копії на підключених платформах зміняться під час наступного
+          оновлення, а не одразу.
+        legend: Хто може бачити ваш профіль
+        levels:
+          community:
+            description: Учасники цієї платформи, які увійшли, можуть відкрити ваш
+              профіль і знайти вас.
+            name: Спільнота
+          private:
+            description: Лише ви можете відкрити свій профіль. Люди, яким ви пишете,
+              бачать ваше ім’я та фото.
+            name: Приватний
+          public:
+            description: Будь-хто в інтернеті може відкрити ваш профіль.
+            name: Публічний
+          public_capped:
+            description: Ця платформа не є публічною, тому ваш профіль можуть відкрити
+              лише учасники, які увійшли, та запрошені на неї люди.
+            name: Публічний
+        make_private: Зробити мій профіль приватним
+        names_note: Інші учасники вже бачать ваше ім’я на тому, що ви публікуєте.
+        not_offered: 'Зараз ваш профіль: %{level}. Цей варіант тут не пропонується.
+          Вибір нижче зробить профіль менш відкритим.'
+        preview:
+          audience: Хто дивиться
+          caption: Що бачить кожна аудиторія
+          conversations:
+            community: Сторінка профілю, ім’я та фото
+            label: Люди, яким ви пишете
+            private: Ваше ім’я та фото
+            public: Сторінка профілю, ім’я та фото
+          members:
+            community: Сторінка профілю, запис у каталозі, ім’я та фото
+            label: Учасники, які увійшли
+            private: Немає сторінки профілю та запису в каталозі
+            public: Сторінка профілю, запис у каталозі, ім’я та фото
+          signed_out:
+            community: Немає сторінки профілю
+            label: Відвідувачі без входу
+            private: Немає сторінки профілю
+            public: Сторінка профілю, ім’я та фото
+            public_capped: Лише ті, хто має запрошення на цю платформу
+        save: Зберегти видимість
+        saved:
+          community: Учасники цієї платформи тепер можуть відкрити ваш профіль.
+          private: Ваш профіль тепер приватний.
+          public: Ваш профіль тепер публічний.
+          public_capped: Ваш профіль тепер публічний для учасників і запрошених.
+        title: Видимість профілю
       usage:
         none: У вас ще немає зафіксованого використання.
     setup_wizard_steps:
@@ -5955,11 +6222,14 @@ uk:
     messages:
       accepted: має бути прийнято
       already_confirmed: вже підтверджено, будь ласка, спробуйте увійти
+      already_credited: уже вказано в цій ролі
       blank: не може бути пустим
+      cannot_move: не можна перемістити до іншого видання
       confirmation: не співпадає з %{attribute}
       confirmation_period_expired: потрібно підтвердити протягом %{period}, будь ласка
         запросіть новий
       denied_for_trusted_domain: не може надаватися поштовим доменом
+      duplicate_contribution: Того самого учасника вказано двічі в одній ролі
       empty: не може бути порожнім
       equal_to: має дорівнювати %{count}
       even: має бути парним
@@ -5987,6 +6257,8 @@ uk:
         many: "%{count} помилок заборонили збереження цього %{resource}:"
         one: '1 помилка заборонила збереження цього %{resource}:'
         other: "%{count} помилок заборонили збереження цього %{resource}:"
+      not_the_publication_platform: має бути на тій самій платформі, що й видання
+      not_the_record_platform: має бути тією самою платформою, що й у запису
       odd: має бути непарним
       other_than: має бути іншим ніж %{count}
       present: має бути порожнім
@@ -6679,10 +6951,11 @@ uk:
       host_dashboard: Панель Керування Хоста
     confirm_delete: Підтвердіть видалення
     seed_export:
-      description: 'Завантажте все, чим володіє ця платформа, як пакет насіння: вміст,
-        файли, навігацію, перенаправлення, ролі, а також людей і членство. Облікові
-        дані для входу ніколи не включаються. Пакет можна імпортувати під час створення
-        платформи на іншому хості.'
+      description: 'Завантажте як насіннєвий пакет те, що ви можете переглядати на
+        цій платформі: вміст, файли, навігацію, переспрямування, ролі, людей і членства.
+        Приватний вміст, який ви не можете переглядати, не включається; повний експорт
+        може зробити оператор сервера. Облікові дані для входу ніколи не включаються.
+        Пакет можна імпортувати під час розгортання платформи на іншому сервері.'
       download: Завантажити пакет
       refresh: Оновити
       start: Підготувати експорт

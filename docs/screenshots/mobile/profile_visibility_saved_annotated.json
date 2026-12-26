@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_saved_annotated",
+  "device": "mobile",
+  "url": "/en/settings",
+  "title": "Settings | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_settings_spec.rb",
+  "callouts": [
+    {
+      "selector": "#profile-visibility-make-private",
+      "title": "Back to private",
+      "bullets": [
+        "One click closes the profile again, with no agreement step."
+      ],
+      "target": {
+        "x": 28.0,
+        "y": 905.03125,
+        "width": 215.578125,
+        "height": 38.0,
+        "right": 243.578125,
+        "bottom": 943.03125,
+        "center_x": 135.7890625,
+        "center_y": 924.03125
+      },
+      "avoid": {
+        "x": 28.0,
+        "y": 905.03125,
+        "width": 215.578125,
+        "height": 38.0,
+        "right": 243.578125,
+        "bottom": 943.03125,
+        "center_x": 135.7890625,
+        "center_y": 924.03125
+      },
+      "placement": {
+        "side": "above",
+        "x": 24,
+        "y": 701.03,
+        "width": 270.0,
+        "height": 184,
+        "score": 905.03125
+      }
+    }
+  ]
+}

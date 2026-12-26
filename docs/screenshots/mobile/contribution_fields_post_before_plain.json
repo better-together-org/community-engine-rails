@@ -1,0 +1,11 @@
+{
+  "name": "contribution_fields_post_before_plain",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-1/edit",
+  "title": "Edit Post | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_credits",
+  "flow": "credit_contributor",
+  "source_spec": "./spec/docs_screenshots/better_together/zz_contribution_before_spec.rb"
+}

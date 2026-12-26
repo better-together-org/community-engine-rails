@@ -1,0 +1,33 @@
+<%# locals: (block:, scope: BetterTogether::Content::Block.block_name, temp_id: SecureRandom.uuid) -%>
+<%- temp_id = temp_id_for(block, temp_id:) %>
+<%- pdfs = selectable_uploads(block).select { |u| u.attached? && u.content_type == 'application/pdf' } %>
+<div class="pdf-reader-block-fields">
+  <div class="mb-3 pdf-reader-block-upload-field">
+    <%= label_tag "#{scope}[upload_id]", BetterTogether::Upload.model_name.human, class: 'form-label' %>
+    <%= select_tag "#{scope}[upload_id]",
+                   options_for_select(pdfs.map do |u|
+                     name = policy(u).download? ? u.name.presence || u.filename.to_s : t('better_together.content.blocks.pdf_reader_block.current_file')
+                     [name, u.id]
+                   end, block.upload_id),
+                   include_blank: t('better_together.content.blocks.pdf_reader_block.select_prompt'),
+                   class: 'form-select',
+                   data: { controller: 'better_together--slim-select' } %>
+    <% if block.errors[:upload_id].any? %>
+      <div class="invalid-feedback d-block"><%= block.errors[:upload_id].join(', ') %></div>
+    <% end %>
+  </div>
+
+  <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field',
+             locals: { model: block, scope: scope, temp_id: temp_id, attribute: 'label',
+                       help_text: t('better_together.content.blocks.pdf_reader_block.label_help') } %>
+
+  <div class="mb-3">
+    <%= label_tag "#{scope}_start_page_#{temp_id}", t('better_together.content.blocks.pdf_reader_block.start_page'),
+                  class: 'form-label' %>
+    <%= number_field_tag "#{scope}[start_page]", block.start_page, min: 1, step: 1, class: 'form-control',
+                         id: "#{scope}_start_page_#{temp_id}" %>
+    <% if block.errors[:start_page].any? %>
+      <div class="invalid-feedback d-block"><%= block.errors[:start_page].join(', ') %></div>
+    <% end %>
+  </div>
+</div>

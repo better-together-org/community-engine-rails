@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Visible
+  Visible --> Edited: author edits
+  Edited --> Edited: author edits
+  Visible --> Hidden: moderator hides
+  Edited --> Hidden: moderator hides
+  Hidden --> Visible: moderator restores
+  Visible --> Removed: author or moderator
+  Edited --> Removed: author or moderator
+  Hidden --> Removed: moderator
+  Removed --> [*]

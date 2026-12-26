@@ -8,6 +8,7 @@ erDiagram
   EXT_PERSON o|--o{ AGENT_GRANTS : "granted_by / granted_by_id"
   EXT_NOTICED_EVENT ||--o{ NOTICED_NOTIFICATIONS : "event / event_id"
   EXT_PLATFORM o|--o{ NOTICED_NOTIFICATIONS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ COMMENT_CONFIGS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTACT_DETAILS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTENT_SECURITY_FINDINGS : "platform / platform_id"
   CONTENT_SECURITY_ITEMS ||--o{ CONTENT_SECURITY_FINDINGS : "item / item_id"
@@ -80,6 +81,17 @@ erDiagram
   EXT_PLATFORM ||--o{ PLATFORM_TRUSTED_DOMAINS : "platform / platform_id"
   EXT_ROLE ||--o{ PLATFORM_TRUSTED_DOMAINS : "role / role_id"
   EXT_PERSON o|--o{ PLATFORM_TRUSTED_DOMAINS : "created_by / created_by_id"
+  EXT_PLATFORM o|--o{ PUBLICATIONS : "platform / platform_id"
+  EXT_COMMUNITY ||--o{ PUBLICATIONS : "community / community_id"
+  EXT_PLATFORM o|--o{ PUBLICATION_ARTICLES : "platform / platform_id"
+  PUBLICATION_ISSUES ||--o{ PUBLICATION_ARTICLES : "issue / publication_issue_id"
+  EXT_PLATFORM o|--o{ PUBLICATION_ISSUES : "platform / platform_id"
+  PUBLICATION_VOLUMES ||--o{ PUBLICATION_ISSUES : "volume / publication_volume_id"
+  EXT_UPLOAD o|--o{ PUBLICATION_ISSUES : "upload / upload_id"
+  EXT_PLATFORM o|--o{ PUBLICATION_ISSUE_PAGES : "platform / platform_id"
+  PUBLICATION_ISSUES ||--o{ PUBLICATION_ISSUE_PAGES : "issue / publication_issue_id"
+  EXT_PLATFORM o|--o{ PUBLICATION_VOLUMES : "platform / platform_id"
+  PUBLICATIONS ||--o{ PUBLICATION_VOLUMES : "publication / publication_id"
   EXT_PLATFORM o|--o{ QUOTAS : "platform / platform_id"
   EXT_PLATFORM o|--o{ QUOTA_BALANCES : "platform / platform_id"
   QUOTAS ||--o{ QUOTA_BALANCES : "quota / quota_id"
@@ -152,6 +164,7 @@ erDiagram
 
   COMMENT_CONFIGS {
     commentable_id uuid
+    platform_id uuid
     commentable_type string
     permission string
     visibility string
@@ -455,6 +468,46 @@ erDiagram
     role_ceiling_confirmed boolean
   }
 
+  PUBLICATIONS {
+    community_id uuid
+    platform_id uuid
+    identifier string
+    privacy string
+    published_at datetime
+  }
+
+  PUBLICATION_ARTICLES {
+    platform_id uuid
+    publication_issue_id uuid
+    identifier string
+    position integer
+    start_page integer
+  }
+
+  PUBLICATION_ISSUES {
+    platform_id uuid
+    publication_volume_id uuid
+    upload_id uuid
+    privacy string
+    number integer
+    page_count integer
+    published_at datetime
+    issue_date date
+  }
+
+  PUBLICATION_ISSUE_PAGES {
+    platform_id uuid
+    publication_issue_id uuid
+    number integer
+  }
+
+  PUBLICATION_VOLUMES {
+    platform_id uuid
+    publication_id uuid
+    number integer
+    year integer
+  }
+
   QUOTAS {
     owner_id uuid
     platform_id uuid
@@ -671,6 +724,10 @@ erDiagram
   }
 
   EXT_ROLE {
+    string export_ref
+  }
+
+  EXT_UPLOAD {
     string export_ref
   }
 
