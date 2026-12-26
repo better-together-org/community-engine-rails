@@ -86,6 +86,27 @@ module BetterTogether
           # Requests owned by the agent (any privacy, including private)
           owned = base.where(creator_id: agent_id)
 
+          response_to_my_offer = responses_to_my_offers(base)
+
+          # rubocop:todo-next Layout/LineLength
+          result = base.where(id: community_visible.select(:id))
+                       .or(base.where(id: owned.select(:id)))
+                       .or(base.where(id: response_to_my_offer.select(:id)))
+
+          exclude_blocked_creators(result)
+        end
+
+        private
+
+        # Managers see everything except other people's private requests, keeping what any
+        # member has: their own, and answers to their own offers.
+        def manager_visible(relation)
+          relation.where.not(privacy: 'private')
+                  .or(relation.where(creator_id: agent.id))
+                  .or(relation.where(id: responses_to_my_offers(relation).select(:id)))
+        end
+
+        def responses_to_my_offers(relation) # rubocop:todo Metrics/AbcSize
           # Requests that are responses to an Offer owned by the agent
           rl       = BetterTogether::Joatu::ResponseLink.arel_table
           offers   = BetterTogether::Joatu::Offer.arel_table
@@ -101,21 +122,7 @@ module BetterTogether
                                    .join(offers, Arel::Nodes::InnerJoin).on(join_on_offers)
                                    .join_sources
 
-          response_to_my_offer = base.joins(join_sources).where(offers[:creator_id].eq(agent_id))
-
-          # rubocop:todo-next Layout/LineLength
-          result = base.where(id: community_visible.select(:id))
-                       .or(base.where(id: owned.select(:id)))
-                       .or(base.where(id: response_to_my_offer.select(:id)))
-
-          exclude_blocked_creators(result)
-        end
-
-        private
-
-        # Managers see everything except other people's private requests.
-        def manager_visible(relation)
-          relation.where.not(privacy: 'private').or(relation.where(creator_id: agent.id))
+          relation.joins(join_sources).where(offers[:creator_id].eq(agent.id))
         end
 
         # Filter out requests created by people the agent has blocked or been blocked by.

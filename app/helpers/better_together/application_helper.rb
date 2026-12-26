@@ -11,10 +11,16 @@ module BetterTogether
     # Returns the page title for the current page, combining any page-specific title with the platform name
     def page_title(title = nil)
       title_parts = []
-      title_parts << title if title.present?
-      title_parts << host_platform.name if host_platform.present? && !turbo_native_app?
+      title_parts << plain_text_content(title) if title.present?
+      title_parts << host_platform.name if append_platform_name?(title_parts.first)
       title_parts.compact.join(' | ')
     end
+
+    # A page titled with the platform's own name (often the home page) says it once.
+    def append_platform_name?(title)
+      host_platform.present? && !turbo_native_app? && title.to_s.squish != host_platform.name
+    end
+    private :append_platform_name?
 
     # Returns the base URL configured for BetterTogether.
     def base_url
@@ -394,7 +400,15 @@ module BetterTogether
     # Reads a content_for value as single-line text. Views capture ERB blocks,
     # so the raw value carries the indentation and newlines around the content.
     def meta_content_for(name)
-      content_for(name).to_s.squish
+      plain_text_content(content_for(name).to_s).squish
+    end
+
+    # content_for has already escaped what a view captured, and the title and meta tag helpers escape again, so
+    # "O'Brien" would reach the browser as "O&#39;Brien". Hand them the plain text.
+    def plain_text_content(value)
+      return value.to_s unless value.respond_to?(:html_safe?) && value.html_safe?
+
+      CGI.unescapeHTML(value.to_str)
     end
 
     # Open Graph type for the page. Views may set `content_for :og_type` to one

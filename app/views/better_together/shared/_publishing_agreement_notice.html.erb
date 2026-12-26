@@ -7,7 +7,7 @@
       <p class="mb-2"><%= t('.message') %></p>
       <%= link_to t('.accept_link'),
                   better_together.agreement_path(publishing_agreement, locale: I18n.locale),
-                  class: 'btn btn-sm btn-primary agreement-modal-link',
+                  class: 'btn btn-sm btn-outline-dark agreement-modal-link',
                   role: 'button',
                   data: {
                     agreement_identifier: publishing_agreement.identifier,

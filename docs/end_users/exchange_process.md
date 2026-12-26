@@ -42,7 +42,10 @@ This document captures the current exchange system (Offers, Requests, Agreements
 
 ## Automatic Matching & Notifications
 
-- When an Offer or Request is created, the system queries for matches using Matchmaker and sends a “New match found” notification to the creators of both sides for each match.
+Diagram: [match visibility flow](../diagrams/source/joatu_match_visibility_flow.mmd).
+
+- When an Offer or Request is created, the system queries for matches using Matchmaker and sends a “New match found” notification to each creator who could open the other post.
+- A private post is still matched. Its owner is told about matches with posts they can open; people who cannot open it are not told about it and do not see it in match lists. Membership requests are never matched.
 - Viewing an Offer/Request automatically marks its related match notifications as read for the current person. Viewing an Agreement marks its agreement-related notifications as read.
 
 ## Primary Flows
@@ -50,7 +53,7 @@ This document captures the current exchange system (Offers, Requests, Agreements
 1) Create Listing
 - User creates an Offer or Request (valid name, description, ≥1 category; optional address; optional target polymorphic).
 - Status=open.
-- System runs Matchmaker; sends match notifications to involved creators; matches appear on listing pages (and Hub aggregates).
+- System runs Matchmaker; sends match notifications to the creators who can open the other post; each viewer sees only matches they can open on listing pages (and Hub aggregates).
 
 2) Direct Response (explicit link)
 - From Offer → Respond with Request: Prefilled Request form from Offer details; builds nested ResponseLink Offer→Request if source respondable; on create: mark Offer matched; notify offer creator via ResponseLink.
