@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:35:12Z",
+  "generated_at": "2026-12-26T16:55:30Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -3693,6 +3693,12 @@
         },
         {
           "from": "BetterTogether::Content::PeopleBlock",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Content::PdfReaderBlock",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
           "source_subsystem": "content_publishing"
@@ -7396,6 +7402,12 @@
           "source_subsystem": "content_publishing"
         },
         {
+          "from": "BetterTogether::Content::PdfReaderBlock",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
           "from": "BetterTogether::Content::NavigationAreaBlock",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -9165,7 +9177,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::AlertBlock",
@@ -9307,7 +9319,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Block",
@@ -9449,6 +9461,7 @@
             "Content::Markdown",
             "Content::MermaidDiagram",
             "Content::NavigationAreaBlock",
+            "Content::PdfReaderBlock",
             "Content::PeopleBlock",
             "Content::PostsBlock",
             "Content::QuoteBlock",
@@ -9475,6 +9488,7 @@
             "BetterTogether::Content::Markdown",
             "BetterTogether::Content::MermaidDiagram",
             "BetterTogether::Content::NavigationAreaBlock",
+            "BetterTogether::Content::PdfReaderBlock",
             "BetterTogether::Content::PeopleBlock",
             "BetterTogether::Content::PostsBlock",
             "BetterTogether::Content::QuoteBlock",
@@ -9483,7 +9497,7 @@
             "BetterTogether::Content::Template",
             "BetterTogether::Content::VideoBlock"
           ],
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::CallToActionBlock",
@@ -9630,7 +9644,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::ChecklistBlock",
@@ -9766,7 +9780,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::CommunitiesBlock",
@@ -9902,7 +9916,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Css",
@@ -10037,7 +10051,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::EventsBlock",
@@ -10173,7 +10187,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::FileDownloadBlock",
@@ -10321,7 +10335,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Hero",
@@ -10496,7 +10510,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Html",
@@ -10631,7 +10645,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::IframeBlock",
@@ -10768,7 +10782,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Image",
@@ -10915,7 +10929,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::ImageGalleryBlock",
@@ -11050,7 +11064,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Link",
@@ -11246,7 +11260,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::MermaidDiagram",
@@ -11388,7 +11402,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::NavigationAreaBlock",
@@ -11524,7 +11538,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::PageBlock",
@@ -11578,6 +11592,141 @@
           ],
           "concern_notes": [],
           "cross_subsystem_targets": []
+        },
+        {
+          "name": "BetterTogether::Content::PdfReaderBlock",
+          "label": "Content::PdfReaderBlock",
+          "source_path": "app/models/better_together/content/pdf_reader_block.rb",
+          "table_name": "better_together_content_blocks",
+          "columns": [
+            [
+              "creator_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "identifier",
+              "string"
+            ],
+            [
+              "privacy",
+              "string"
+            ],
+            [
+              "type",
+              "string"
+            ],
+            [
+              "protected",
+              "boolean"
+            ],
+            [
+              "visible",
+              "boolean"
+            ],
+            [
+              "accessibility_attributes",
+              "jsonb"
+            ],
+            [
+              "content_area_settings",
+              "jsonb"
+            ],
+            [
+              "content_data",
+              "jsonb"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: privacy",
+            "InclusionValidator: privacy (in=[\"public\", \"community\", \"private\"])",
+            "InclusionValidator: protected (in=[true, false])",
+            "InclusionValidator: visible (in=[true, false])",
+            "ContentTypeValidator: background_image_file (in=[\"image/jpeg\", \"image/png\", \"image/gif\", \"image/webp\", \"image/svg+xml\"])",
+            "SizeValidator: background_image_file (less_than=20971520, message=\"is too large\")",
+            "InclusionValidator: container_class (allow_blank=true, in=[\"container\", \"container-fluid\"], message=\"must be a valid Bootstrap container class (container, container-fluid) or none.\")"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "creator",
+              "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "background_image_file_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reports_received",
+              "as": "reportable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "label"
+          ],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::Content::BlockAttributes",
+            "BetterTogether::Creatable",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Privacy",
+            "BetterTogether::PrivacyCeilingValidatable",
+            "BetterTogether::Protected",
+            "BetterTogether::RemoveableAttachment",
+            "BetterTogether::Reportable",
+            "BetterTogether::Seedable",
+            "BetterTogether::Translatable",
+            "BetterTogether::Visible"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "creator",
+              "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            }
+          ],
+          "shared_table_reference": "Content::Block",
+          "shared_table_reference_name": "BetterTogether::Content::Block",
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::PeopleBlock",
@@ -11713,7 +11862,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::PlatformBlock",
@@ -11903,7 +12052,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::QuoteBlock",
@@ -12047,7 +12196,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::RichText",
@@ -12212,7 +12361,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::StatisticsBlock",
@@ -12354,7 +12503,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::Template",
@@ -12481,7 +12630,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Content::VideoBlock",
@@ -12617,7 +12766,7 @@
           ],
           "shared_table_reference": "Content::Block",
           "shared_table_reference_name": "BetterTogether::Content::Block",
-          "shared_table_group_size": 24
+          "shared_table_group_size": 25
         },
         {
           "name": "BetterTogether::Page",
@@ -13589,6 +13738,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -13733,6 +13883,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -13794,6 +13945,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14028,6 +14180,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14085,6 +14238,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14122,6 +14276,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14156,6 +14311,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14203,6 +14359,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14239,6 +14396,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14293,6 +14451,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14376,6 +14535,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14428,6 +14588,7 @@
             "Content::QuoteBlock",
             "Content::PostsBlock",
             "Content::PeopleBlock",
+            "Content::PdfReaderBlock",
             "Content::NavigationAreaBlock",
             "Content::MermaidDiagram",
             "Content::Markdown",
@@ -14702,6 +14863,18 @@
         },
         {
           "from": "BetterTogether::Content::NavigationAreaBlock",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::Content::PdfReaderBlock",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::Content::PdfReaderBlock",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

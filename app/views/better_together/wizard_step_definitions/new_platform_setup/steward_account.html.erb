@@ -36,8 +36,8 @@
                   class: "form-control#{' is-invalid' if @form.errors[:password].any?}",
                   'aria-describedby': 'new_platform_steward_password_help',
                   data: { action: 'blur->better_together--form-validation#checkValidity',
-                          'better_together--form-validation-min-length-value': min_password_length,
-                          target: 'better_together--password-toggle.field' } %>
+                          target: 'better_together--password-toggle.field' },
+                  'data-better_together--form-validation-min-length-value': min_password_length %>
             <button type="button" data-action="click->better_together--password-toggle#password"
                     class="btn btn-outline-secondary" data-bs-toggle="tooltip"
                     title="<%= t('devise.sessions.new.password.toggle') %>"
@@ -57,8 +57,8 @@
                   id: 'new_platform_steward_password_confirmation',
                   class: "form-control#{' is-invalid' if @form.errors[:password_confirmation].any?}",
                   data: { action: 'blur->better_together--form-validation#checkValidity',
-                          'better_together--form-validation-min-length-value': min_password_length,
-                          target: 'better_together--password-toggle.field' } %>
+                          target: 'better_together--password-toggle.field' },
+                  'data-better_together--form-validation-min-length-value': min_password_length %>
             <button type="button" data-action="click->better_together--password-toggle#password"
                     class="btn btn-outline-secondary" data-bs-toggle="tooltip"
                     title="<%= t('devise.sessions.new.password.toggle') %>"
