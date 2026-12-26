@@ -70,4 +70,11 @@ RSpec.describe 'OpenID Connect request phase', :no_auth do
     expect(sources).to include('https://client.example.test')
     expect(sources).not_to include(issuer)
   end
+
+  it 'does no sign-in source work for a data response', :aggregate_failures do
+    request = ActionDispatch::Request.new(Rack::MockRequest.env_for('http://www.example.com/data.json'))
+    expect(BetterTogether::IdentityProviderCredentials).not_to receive(:choices)
+
+    expect(BetterTogether::Oidc::FormAction.sources(request)).to eq([])
+  end
 end
