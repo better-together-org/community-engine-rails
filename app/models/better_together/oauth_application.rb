@@ -101,7 +101,7 @@ module BetterTogether
     end
 
     def edited_by_manager?
-      !new_record? && ::Current.person&.permitted_to?('manage_platform', platform || ::Current.platform)
+      !new_record? && ::Current.person&.platform_manager?(platform || ::Current.platform)
     end
 
     def agent_credential_bound_to_platform
