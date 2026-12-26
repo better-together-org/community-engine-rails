@@ -31,6 +31,8 @@ module BetterTogether
 
         # GET /api/oauth_applications/:id
         def show
+          return if performed?
+
           authorize @application
           respond_to do |format|
             format.json { render json: serialize_application(@application, include_secret: false) }
@@ -59,6 +61,8 @@ module BetterTogether
 
         # PATCH/PUT /api/oauth_applications/:id
         def update
+          return if performed?
+
           authorize @application
           if @application.update(application_params)
             respond_to do |format|
@@ -73,6 +77,8 @@ module BetterTogether
 
         # DELETE /api/oauth_applications/:id
         def destroy
+          return if performed?
+
           authorize @application
           @application.destroy!
 

@@ -26,6 +26,8 @@ module BetterTogether
       IPAddr.new('224.0.0.0/4'),        # Multicast
       IPAddr.new('240.0.0.0/4'),        # Reserved
       IPAddr.new('::1/128'),            # IPv6 loopback
+      IPAddr.new('::/128'),             # IPv6 unspecified, which reaches loopback
+      IPAddr.new('64:ff9b::/96'),       # NAT64 translation of IPv4 addresses
       IPAddr.new('fc00::/7'),           # IPv6 unique local
       IPAddr.new('fe80::/10'),          # IPv6 link-local
       IPAddr.new('ff00::/8')            # IPv6 multicast
