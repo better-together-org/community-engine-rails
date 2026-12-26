@@ -2,17 +2,20 @@
 
 module BetterTogether
   module Oidc
-    # Chrome applies form-action to the redirects after a form post. A page whose form leads to an
-    # authorize request therefore has to allow that client's registered redirect origin.
+    # Chrome applies form-action to the redirects after a form post, so the policy has to allow where our
+    # forms end up: a client's registered redirect origin, and the providers our sign-in buttons lead to.
     module FormAction
       LOGOUT_RETURN = 'better_together.oidc_logout_return'
+      # A host name or IPv4 address only: a ";" or "," would break the header, and it cannot express IPv6.
+      HOST = /\A[a-z0-9._-]+\z/i
 
       def self.sources(controller)
         # A response with no controller hands the request itself to the policy.
         request = controller.respond_to?(:request) ? controller.request : controller
         return [] unless request.get? || request.post?
 
-        authorize_urls(request).filter_map { |url| origin_for(url) }.push(logout_origin(request)).compact.uniq
+        authorize_urls(request).filter_map { |url| origin_for(url) }
+                               .push(logout_origin(request), *provider_origins(request)).compact.uniq
       rescue StandardError => e
         Rails.logger.warn("OIDC form-action source skipped: #{e.class}")
         []
@@ -41,12 +44,54 @@ module BetterTogether
         origin_of(URI.parse(address)) if address
       end
 
+      # On every page: the browser keeps the policy of the page it first loaded, and Turbo and frames
+      # bring the buttons in later. Cached briefly, as this runs for each response.
+      def self.provider_origins(request)
+        domain = BetterTogether::OmniauthFullHost.domain_for(request.env)
+        return [] unless domain
+
+        Rails.cache.fetch(['better_together/sign_in_origins', domain.id], expires_in: 1.minute) do
+          provider_addresses(domain).filter_map { |address| web_origin(address) }
+        end
+      rescue StandardError => e
+        # A broken provider record must not take the client and sign-out sources with it.
+        Rails.logger.warn("Sign-in form-action sources skipped: #{e.class}")
+        []
+      end
+
+      def self.provider_addresses(domain)
+        BetterTogether::User.omniauth_providers.flat_map { |key| addresses_for(key, domain) }
+      end
+
+      # Each provider on its own: a broken record must not take the other providers with it.
+      def self.addresses_for(key, domain)
+        provider = BetterTogether::IdentityProviders.find(key)
+        return [] unless provider
+
+        credentials = BetterTogether::IdentityProviderCredentials
+        return credentials.choices(key, domain:).map(&:issuer) if provider.requires_issuer
+
+        credentials.configured?(key, domain:) ? [provider.platform_url] : []
+      rescue StandardError => e
+        Rails.logger.warn("Sign-in form-action source for #{key} skipped: #{e.class}")
+        []
+      end
+
+      # One unreadable address is skipped, so it cannot take the others with it.
+      def self.web_origin(address)
+        uri = URI.parse(address.to_s)
+        origin_of(uri) if uri.is_a?(URI::HTTP)
+      rescue URI::InvalidURIError
+        nil
+      end
+
       def self.registered?(redirect_uri, client)
         ::Doorkeeper::OAuth::Helpers::URIChecker.valid_for_authorization?(redirect_uri, client.redirect_uri)
       end
 
       def self.origin_of(uri)
         return "#{uri.scheme}:" unless uri.is_a?(URI::HTTP)
+        return unless HOST.match?(uri.host.to_s)
 
         "#{uri.scheme}://#{uri.host}#{":#{uri.port}" unless uri.port == uri.default_port}"
       end

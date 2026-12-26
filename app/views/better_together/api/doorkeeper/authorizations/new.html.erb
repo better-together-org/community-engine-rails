@@ -45,7 +45,7 @@
   <% if destination.scheme != 'urn' %>
     <p class="text-body-secondary" id="oidc-consent-destination">
       <%= t('better_together.oidc.authorize.returns_to',
-            address: BetterTogether::Oidc::FormAction.origin_of(destination)) %>
+            address: BetterTogether::Oidc::FormAction.origin_of(destination) || destination.host) %>
     </p>
   <% end %>
 
