@@ -30,12 +30,14 @@ components:
           scopes:
             read: Read what you can see
             write: Create, change and delete what you are allowed to
+            admin: Manage webhook endpoints (trusted applications only)
         authorizationCode:
           authorizationUrl: /api/oauth/authorize
           tokenUrl: /api/oauth/token
           scopes:
             read: Read what you can see
             write: Create, change and delete what you are allowed to
+            admin: Manage webhook endpoints (trusted applications only)
     inbound_email_password:
       type: http
       scheme: basic

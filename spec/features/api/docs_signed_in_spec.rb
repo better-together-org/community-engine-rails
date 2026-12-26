@@ -72,6 +72,23 @@ RSpec.describe 'API reference signed-in calls', :js, :no_auth, retry: 0 do
     expect(status_of('People', 'me_people')).to eq('200')
   end
 
+  it 'DOC-2 returns the code to an application on another origin' do
+    allow(Doorkeeper.config).to receive(:force_ssl_in_redirect_uri).and_return(false)
+    visit '/api/docs'
+    # The same test server under its other name, which the browser treats as another origin.
+    other = URI(page.server_url)
+    other.host = other.host == 'localhost' ? '127.0.0.1' : 'localhost'
+    redirect = "#{other}/api/docs/assets/oauth2-redirect.html"
+    application = create(:better_together_oauth_application, owner: user.person, redirect_uri: redirect, scopes: 'read')
+    capybara_sign_in_user(user.email, password)
+
+    visit "/api/oauth/authorize?#{{ client_id: application.uid, redirect_uri: redirect, response_type: 'code',
+                                    scope: 'read', code_challenge: 'a' * 43, code_challenge_method: 'S256' }.to_query}"
+    click_button 'Authorize', match: :first
+
+    expect(page).to have_current_path(/\A#{Regexp.escape(redirect)}\?code=/, url: true, wait: 10)
+  end
+
   it 'DOC-2 links to a single operation' do
     visit '/api/docs#/People/me_people'
 

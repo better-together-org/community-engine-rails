@@ -108,5 +108,5 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
 end
 
 Rails.application.config.to_prepare do
-  Doorkeeper::AuthorizationsController.helper(BetterTogether::DoorkeeperRouteHelper)
+  Doorkeeper::AuthorizationsController.include(BetterTogether::DoorkeeperConsent)
 end
