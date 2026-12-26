@@ -5474,6 +5474,15 @@ en:
             unfinished: 'Upload not finished: %{filename}. Choose the same file to
               continue where it stopped.'
             uploading: Uploading
+        seed_import_files:
+          blocked: Blocked
+          check_again: Check again
+          clear: No file is waiting for a security scan.
+          heading: Security scan
+          held: Held for review
+          more: And %{number} more.
+          pending: Waiting for a scan
+          waiting: 'Files nobody can open yet: %{number}'
         steward_account:
           buttons:
             submit: Create Steward Account
