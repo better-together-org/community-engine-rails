@@ -1,0 +1,20 @@
+<%# locals: (sources:, id_prefix: '') -%>
+<ul id="<%= id_prefix %>hazard-alerts-sources" class="list-unstyled small text-muted mb-0">
+  <% hazard_alert_providers(sources).each do |provider| %>
+    <li class="hazard-alerts-source">
+      <% if provider.official_url(I18n.locale) %>
+        <%= link_to t('better_together.hazard_alerts.page.official_link'), provider.official_url(I18n.locale),
+                    class: 'hazard-alerts-official-link', data: { turbo_frame: '_top' } %>
+      <% end %>
+      <% if provider.attribution.present? %>
+        <span class="ms-1">&middot;
+          <% if provider.licence_url %>
+            <%= link_to provider.attribution, provider.licence_url, data: { turbo_frame: '_top' } %>
+          <% else %>
+            <%= provider.attribution %>
+          <% end %>
+        </span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

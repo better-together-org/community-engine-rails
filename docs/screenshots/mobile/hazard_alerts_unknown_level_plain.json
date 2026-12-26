@@ -1,0 +1,11 @@
+{
+  "name": "hazard_alerts_unknown_level_plain",
+  "device": "mobile",
+  "url": "/en/g/settlements/settlement-4",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "hazard_alerts",
+  "flow": "hazard_alerts_unknown_level_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb"
+}

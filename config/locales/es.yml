@@ -2241,6 +2241,35 @@ es:
         images: Imágenes
     governance:
       robot_author: Autor robótico
+    hazard_alerts:
+      attribution:
+        environment_canada: 'Fuente de datos: Environment and Climate Change Canada'
+      levels:
+        orange: Naranja
+        red: Rojo
+        statement: Boletín
+        unknown: Alerta
+        yellow: Amarillo
+      page:
+        all_heading: Alertas oficiales en esta región
+        clear: 'No hay alertas vigentes. Última consulta: %{time}.'
+        full_text: Leer la alerta completa
+        heading: Alertas oficiales
+        issued: Emitida el %{time}
+        last_checked: 'Última consulta correcta: %{time}.'
+        legend: Niveles de alerta en el mapa
+        map_label: Mapa de las zonas en alerta
+        official_link: Ver las alertas oficiales
+        out_of_date: 'Las alertas pueden estar desactualizadas: no pudimos consultar
+          la fuente oficial recientemente. Consúltela directamente.'
+        unconfirmed: No podemos confirmar qué alertas afectan a este lugar. Consulte
+          directamente la fuente oficial.
+        view_all: Ver todas las alertas de la región
+      types:
+        advisory: Aviso
+        statement: Boletín especial
+        warning: Advertencia
+        watch: Vigilancia
     host_nav:
       label: Navegación del anfitrión
       toggle: Navegación del anfitrión
@@ -6235,6 +6264,46 @@ es:
       type: Tipo
     type_select_field: Seleccione el tipo para este campo.
   host_dashboard:
+    hazard_alerts:
+      caption: Fuentes de alertas
+      columns:
+        actions: Acciones
+        last_error: Último error
+        last_success: Última consulta correcta
+        settlements: Localidades
+        source: Fuente
+        status: Estado
+      confirm:
+        feature:
+          disable_effect: Las fuentes dejan de consultarse y no se muestra ninguna
+            alerta.
+          disable_heading: "¿Desactivar las alertas de peligros?"
+          enable_effect: Las fuentes se consultan de nuevo y las alertas aparecen
+            en las páginas de las localidades.
+          enable_heading: "¿Activar las alertas de peligros?"
+        source:
+          disable_effect: Esta fuente deja de consultarse y sus alertas se ocultan.
+          disable_heading: "¿Desactivar %{name}?"
+          enable_effect: Esta fuente se consulta de nuevo y sus alertas se muestran.
+          enable_heading: "¿Activar %{name}?"
+      description: Advertencias oficiales que se muestran en las páginas de las localidades.
+      empty: Todavía no hay ninguna fuente de alertas.
+      flash:
+        env_forced_off: El servidor ha desactivado las alertas de peligros.
+        feature_disabled: Las alertas de peligros están desactivadas.
+        feature_enabled: Las alertas de peligros están activadas.
+        source_disabled: "%{name} está desactivada."
+        source_enabled: "%{name} está activada."
+        unchanged: No hubo cambios.
+      heading: Alertas de peligros
+      none: Ninguno
+      status:
+        forced_off: Desactivadas por el servidor
+        'off': Desactivadas
+        'on': Activadas
+      turn_off: Desactivar las alertas
+      turn_on: Activar las alertas
+      unplaceable: No se pueden confirmar las alertas de %{names}
     index:
       better_together: Mejor juntos
       content: Contenido
@@ -6407,6 +6476,8 @@ es:
         heading: Historial de cambios
         kinds:
           feature: Clima en este servidor
+          hazard_feature: Alertas de peligros
+          hazard_source: Fuente de alertas
           location: Ubicación
           source: Fuente
         unknown_actor: Persona desconocida

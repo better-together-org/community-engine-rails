@@ -1,0 +1,24 @@
+<%# locals: (alerts:, url:, id_prefix: '', center: nil) -%>
+<%# Alert areas in their level colours. Everything on the map is also in the list beside it. -%>
+<% shown = hazard_alert_mapped(alerts) %>
+<% if shown.any? %>
+  <figure id="<%= id_prefix %>hazard-alerts-map-figure" class="mb-2">
+    <div id="<%= id_prefix %>hazard-alerts-map" class="map hazard-alerts-map" role="region"
+         aria-label="<%= t('better_together.hazard_alerts.page.map_label') %>"
+         data-controller="better_together--map"
+         data-better_together--map-center-value="<%= center || '0,0' %>"
+         data-better_together--map-zoom-value="<%= center ? 7 : 2 %>"
+         data-better_together--map-layers-value="<%= [{ key: 'hazard-alerts', url:, levels: true }].to_json %>"></div>
+    <figcaption>
+      <ul id="<%= id_prefix %>hazard-alerts-legend" class="list-inline small mb-0 mt-1"
+          aria-label="<%= t('better_together.hazard_alerts.page.legend') %>">
+        <% shown.map(&:level).uniq { |level| [level.key, level.label, level.colour] }.sort_by { |level| -level.rank }.each do |level| %>
+          <li class="list-inline-item hazard-alerts-legend-item">
+            <span class="hazard-alerts-swatch" style="background-color: <%= level.colour %>;" aria-hidden="true"></span>
+            <%= level.label %>
+          </li>
+        <% end %>
+      </ul>
+    </figcaption>
+  </figure>
+<% end %>

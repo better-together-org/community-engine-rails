@@ -1,0 +1,46 @@
+{
+  "name": "hazard_alerts_out_of_date",
+  "device": "desktop",
+  "url": "/en/g/settlements/settlement-3",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "hazard_alerts",
+  "flow": "hazard_alerts_out_of_date",
+  "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#hazard-alerts-sources",
+      "title": "Says alerts may be out of date.",
+      "bullets": [],
+      "target": {
+        "x": 72.0,
+        "y": 641.0,
+        "width": 1296.0,
+        "height": 21.0,
+        "right": 1368.0,
+        "bottom": 662.0,
+        "center_x": 720.0,
+        "center_y": 651.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 510.0,
+        "width": 1296.0,
+        "height": 152.0,
+        "right": 1368.0,
+        "bottom": 662.0,
+        "center_x": 720.0,
+        "center_y": 586.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 682.0,
+        "width": 380,
+        "height": 112,
+        "score": 795.0
+      }
+    }
+  ]
+}

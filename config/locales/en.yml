@@ -2226,6 +2226,35 @@ en:
         images: Images
     governance:
       robot_author: Robot author
+    hazard_alerts:
+      attribution:
+        environment_canada: 'Data Source: Environment and Climate Change Canada'
+      levels:
+        orange: Orange
+        red: Red
+        statement: Statement
+        unknown: Alert
+        yellow: Yellow
+      page:
+        all_heading: Official alerts in this region
+        clear: No alerts in effect. Last checked %{time}.
+        full_text: Read the full alert
+        heading: Official alerts
+        issued: Issued %{time}
+        last_checked: 'Last successful check: %{time}.'
+        legend: Alert levels on the map
+        map_label: Map of alert areas
+        official_link: See the official alerts
+        out_of_date: 'Alerts may be out of date: we could not check the official source
+          recently. Check it directly.'
+        unconfirmed: We cannot confirm which alerts apply to this place. Check the
+          official source directly.
+        view_all: See all alerts in this region
+      types:
+        advisory: Advisory
+        statement: Special statement
+        warning: Warning
+        watch: Watch
     host_nav:
       label: Host navigation
       toggle: Host navigation
@@ -6114,6 +6143,46 @@ en:
       type: Type
     type_select_field: Select the type for this field.
   host_dashboard:
+    hazard_alerts:
+      caption: Alert sources
+      columns:
+        actions: Actions
+        last_error: Last error
+        last_success: Last successful check
+        settlements: Settlements
+        source: Source
+        status: Status
+      confirm:
+        feature:
+          disable_effect: Sources are no longer checked and no alerts are shown on
+            any page.
+          disable_heading: Turn hazard alerts off?
+          enable_effect: Sources are checked again and alerts appear on settlement
+            pages.
+          enable_heading: Turn hazard alerts on?
+        source:
+          disable_effect: This source is no longer checked and its alerts are hidden.
+          disable_heading: Turn off %{name}?
+          enable_effect: This source is checked again and its alerts are shown.
+          enable_heading: Turn on %{name}?
+      description: Official warnings shown on settlement pages.
+      empty: No alert source is loaded yet.
+      flash:
+        env_forced_off: Hazard alerts are forced off by the server.
+        feature_disabled: Hazard alerts are off.
+        feature_enabled: Hazard alerts are on.
+        source_disabled: "%{name} is off."
+        source_enabled: "%{name} is on."
+        unchanged: Nothing changed.
+      heading: Hazard alerts
+      none: None
+      status:
+        forced_off: Forced off by the server
+        'off': 'Off'
+        'on': 'On'
+      turn_off: Turn alerts off
+      turn_on: Turn alerts on
+      unplaceable: Cannot confirm alerts for %{names}
     index:
       better_together: Better together
       content: Content
@@ -6280,6 +6349,8 @@ en:
         heading: Change history
         kinds:
           feature: Weather on this host
+          hazard_feature: Hazard alerts
+          hazard_source: Alert source
           location: Location
           source: Source
         unknown_actor: Unknown person

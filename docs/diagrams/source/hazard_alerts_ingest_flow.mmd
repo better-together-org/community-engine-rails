@@ -1,0 +1,12 @@
+flowchart TD
+    A[ScanJob every 5 minutes] --> B[RefreshSourceJob per enabled source]
+    B --> C[Provider adapter fetches its service]
+    C --> D{Response complete?}
+    D -- "no, or it failed" --> E[Record the error and change nothing]
+    D -- yes --> F[Add or update listed alerts]
+    F --> G[Close alerts reported ended or no longer listed]
+    G --> H[Record the success time]
+    H --> I[Emit issued, updated and ended events]
+    E --> J{Last success over 20 minutes old?}
+    J -- yes --> K[Pages say alerts may be out of date]
+    J -- no --> L[Pages keep showing stored alerts]

@@ -51,6 +51,7 @@ end
 # rubocop:todo Metrics/PerceivedComplexity
 # rubocop:todo-next Lint/CopDirectiveSyntax
 ESSENTIAL_TABLES = %w[
+  spatial_ref_sys
   better_together_communities
   better_together_platforms
   better_together_roles

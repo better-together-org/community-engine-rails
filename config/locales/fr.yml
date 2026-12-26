@@ -2257,6 +2257,36 @@ fr:
         images: Images
     governance:
       robot_author: Auteur robot
+    hazard_alerts:
+      attribution:
+        environment_canada: 'Source des données : Environnement et Changement climatique
+          Canada'
+      levels:
+        orange: Orange
+        red: Rouge
+        statement: Bulletin
+        unknown: Alerte
+        yellow: Jaune
+      page:
+        all_heading: Alertes officielles dans la région
+        clear: 'Aucune alerte en vigueur. Dernière vérification : %{time}.'
+        full_text: Lire l'alerte au complet
+        heading: Alertes officielles
+        issued: Émise le %{time}
+        last_checked: 'Dernière vérification réussie : %{time}.'
+        legend: Niveaux d’alerte sur la carte
+        map_label: Carte des zones visées par les alertes
+        official_link: Voir les alertes officielles
+        out_of_date: 'Les alertes ne sont peut-être pas à jour : la source officielle
+          n''a pas pu être consultée récemment. Consultez-la directement.'
+        unconfirmed: Nous ne pouvons pas confirmer quelles alertes visent cet endroit.
+          Consultez directement la source officielle.
+        view_all: Voir toutes les alertes de la région
+      types:
+        advisory: Avis
+        statement: Bulletin spécial
+        warning: Avertissement
+        watch: Veille
     host_nav:
       label: Navigation de l’hôte
       toggle: Navigation de l’hôte
@@ -6288,6 +6318,47 @@ fr:
       type: Type
     type_select_field: Sélectionnez le type pour ce champ.
   host_dashboard:
+    hazard_alerts:
+      caption: Sources d'alertes
+      columns:
+        actions: Actions
+        last_error: Dernière erreur
+        last_success: Dernière vérification réussie
+        settlements: Localités
+        source: Source
+        status: État
+      confirm:
+        feature:
+          disable_effect: Les sources ne seront plus consultées et aucune alerte ne
+            sera affichée.
+          disable_heading: Désactiver les alertes de dangers ?
+          enable_effect: Les sources seront de nouveau consultées et les alertes apparaîtront
+            sur les pages des localités.
+          enable_heading: Activer les alertes de dangers ?
+        source:
+          disable_effect: Cette source ne sera plus consultée et ses alertes seront
+            masquées.
+          disable_heading: Désactiver %{name} ?
+          enable_effect: Cette source sera de nouveau consultée et ses alertes affichées.
+          enable_heading: Activer %{name} ?
+      description: Alertes officielles affichées sur les pages des localités.
+      empty: Aucune source d'alertes n'est encore chargée.
+      flash:
+        env_forced_off: Les alertes de dangers sont désactivées par le serveur.
+        feature_disabled: Les alertes de dangers sont désactivées.
+        feature_enabled: Les alertes de dangers sont activées.
+        source_disabled: "%{name} est désactivée."
+        source_enabled: "%{name} est activée."
+        unchanged: Rien n'a changé.
+      heading: Alertes de dangers
+      none: Aucune
+      status:
+        forced_off: Désactivées par le serveur
+        'off': Désactivées
+        'on': Activées
+      turn_off: Désactiver les alertes
+      turn_on: Activer les alertes
+      unplaceable: Alertes impossibles à confirmer pour %{names}
     index:
       better_together: Mieux ensemble
       content: Contenu
@@ -6460,6 +6531,8 @@ fr:
         heading: Historique des modifications
         kinds:
           feature: Météo sur cet hôte
+          hazard_feature: Alertes de dangers
+          hazard_source: Source d'alertes
           location: Emplacement
           source: Source
         unknown_actor: Personne inconnue

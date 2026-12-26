@@ -1,0 +1,27 @@
+<% content_for :page_title, t('better_together.hazard_alerts.page.all_heading') %>
+<div id="hazard-alerts-page" class="container my-3" data-status="<%= @region.status %>">
+  <h1 id="hazard-alerts-page-heading" class="h2"><%= t('better_together.hazard_alerts.page.all_heading') %></h1>
+
+  <% if !@region.reliable? %>
+    <div id="hazard-alerts-out-of-date" class="alert alert-warning">
+      <%= t('better_together.hazard_alerts.page.out_of_date') %>
+      <% if @region.checked_at %>
+        <%= t('better_together.hazard_alerts.page.last_checked', time: hazard_alert_time(@region.checked_at)) %>
+      <% end %>
+    </div>
+  <% elsif @region.alerts.empty? %>
+    <p id="hazard-alerts-clear"><%= t('better_together.hazard_alerts.page.clear', time: hazard_alert_time(@region.checked_at)) %></p>
+  <% end %>
+
+  <% if @region.alerts.any? %>
+    <%= render 'better_together/hazard_alerts/map', alerts: @region.alerts, url: areas_hazard_alerts_path %>
+    <h2 id="hazard-alerts-list-heading" class="h5 mt-3"><%= t('better_together.hazard_alerts.page.heading') %></h2>
+    <ul id="hazard-alerts-list" class="list-unstyled mb-2">
+      <% @region.alerts.each do |alert| %>
+        <%= render 'better_together/hazard_alerts/alert', alert: alert %>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= render 'better_together/hazard_alerts/sources', sources: @region.sources %>
+</div>

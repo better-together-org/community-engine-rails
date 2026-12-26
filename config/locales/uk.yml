@@ -2262,6 +2262,35 @@ uk:
         images: Зображення
     governance:
       robot_author: Автор-робот
+    hazard_alerts:
+      attribution:
+        environment_canada: 'Джерело даних: Environment and Climate Change Canada'
+      levels:
+        orange: Помаранчевий
+        red: Червоний
+        statement: Повідомлення
+        unknown: Попередження
+        yellow: Жовтий
+      page:
+        all_heading: Офіційні попередження в регіоні
+        clear: 'Чинних попереджень немає. Остання перевірка: %{time}.'
+        full_text: Читати повний текст
+        heading: Офіційні попередження
+        issued: Видано %{time}
+        last_checked: 'Остання успішна перевірка: %{time}.'
+        legend: Рівні попереджень на карті
+        map_label: Карта зон попереджень
+        official_link: Переглянути офіційні попередження
+        out_of_date: 'Попередження можуть бути застарілими: нам не вдалося нещодавно
+          перевірити офіційне джерело. Перевірте його напряму.'
+        unconfirmed: Ми не можемо підтвердити, які попередження стосуються цього місця.
+          Перевірте офіційне джерело напряму.
+        view_all: Усі попередження в регіоні
+      types:
+        advisory: Оголошення
+        statement: Спеціальне повідомлення
+        warning: Попередження
+        watch: Спостереження
     host_nav:
       label: Навігація хоста
       toggle: Навігація хоста
@@ -6233,6 +6262,47 @@ uk:
       type: Тип
     type_select_field: Оберіть тип для цього поля.
   host_dashboard:
+    hazard_alerts:
+      caption: Джерела попереджень
+      columns:
+        actions: Дії
+        last_error: Остання помилка
+        last_success: Остання успішна перевірка
+        settlements: Населені пункти
+        source: Джерело
+        status: Стан
+      confirm:
+        feature:
+          disable_effect: Джерела більше не перевірятимуться, і жодні попередження
+            не показуватимуться.
+          disable_heading: Вимкнути попередження про небезпеки?
+          enable_effect: Джерела знову перевірятимуться, а попередження з’являться
+            на сторінках населених пунктів.
+          enable_heading: Увімкнути попередження про небезпеки?
+        source:
+          disable_effect: Це джерело більше не перевірятиметься, а його попередження
+            буде приховано.
+          disable_heading: Вимкнути %{name}?
+          enable_effect: Це джерело знову перевірятиметься, а його попередження показуватимуться.
+          enable_heading: Увімкнути %{name}?
+      description: Офіційні попередження на сторінках населених пунктів.
+      empty: Жодного джерела попереджень ще не завантажено.
+      flash:
+        env_forced_off: Попередження про небезпеки примусово вимкнено сервером.
+        feature_disabled: Попередження вимкнено.
+        feature_enabled: Попередження увімкнено.
+        source_disabled: "%{name} вимкнено."
+        source_enabled: "%{name} увімкнено."
+        unchanged: Нічого не змінилося.
+      heading: Попередження про небезпеки
+      none: Немає
+      status:
+        forced_off: Примусово вимкнено сервером
+        'off': Вимкнено
+        'on': Увімкнено
+      turn_off: Вимкнути попередження
+      turn_on: Увімкнути попередження
+      unplaceable: Не вдається підтвердити попередження для %{names}
     index:
       better_together: Разом краще
       content: Контент
@@ -6418,6 +6488,8 @@ uk:
         heading: Історія змін
         kinds:
           feature: Погода на цьому хості
+          hazard_feature: Попередження про небезпеки
+          hazard_source: Джерело попереджень
           location: Місце
           source: Джерело
         unknown_actor: Невідома особа
