@@ -13,10 +13,16 @@ module BetterTogether
   module SafeOutboundHost
     class UnsafeHost < StandardError; end
 
+    # Exact host names an operator has chosen to trust although they are private, such as a staging issuer.
+    ALLOWLIST_ENV = 'BETTER_TOGETHER_OIDC_PRIVATE_ISSUER_HOSTS'
+    # Never allowed, listed or not: link-local addresses hold cloud metadata services.
+    LINK_LOCAL_RANGES = [IPAddr.new('169.254.0.0/16'), IPAddr.new('fe80::/10')].freeze
+
     module_function
 
     def assert_public!(host) # rubocop:disable Naming/PredicateMethod
       raise UnsafeHost, 'blank host' if host.blank?
+      return true if allowlisted?(host)
 
       addresses = literal_address(host) || Resolv.getaddresses(host.to_s)
       raise UnsafeHost, 'host does not resolve' if addresses.empty?
@@ -24,6 +30,29 @@ module BetterTogether
       addresses.each do |address|
         raise UnsafeHost, 'host resolves to a non-public address' if private_address?(address)
       end
+      true
+    end
+
+    def allowlisted?(host)
+      name = normalize(host)
+      return false unless ENV.fetch(ALLOWLIST_ENV, '').split(/[\s,]+/).any? { |entry| normalize(entry) == name }
+
+      addresses = literal_address(host) || Resolv.getaddresses(host.to_s)
+      return false if addresses.empty? || addresses.any? { |address| link_local?(address) }
+
+      Rails.logger.info("SafeOutboundHost: #{name} admitted by #{ALLOWLIST_ENV}")
+      true
+    end
+
+    def normalize(host)
+      host.to_s.downcase.delete_suffix('.')
+    end
+
+    def link_local?(address)
+      ip = IPAddr.new(address.to_s)
+      ip = ip.native if ip.ipv4_mapped?
+      LINK_LOCAL_RANGES.any? { |range| range.include?(ip) }
+    rescue IPAddr::InvalidAddressError
       true
     end
 

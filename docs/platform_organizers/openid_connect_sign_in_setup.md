@@ -20,6 +20,9 @@ Each configuration has an optional **Button label** (default: the issuer host). 
 - Which issuer a sign-in uses is chosen when the person clicks its button and remembered for that callback only. A request or callback that does not name an issuer the domain allows is refused when the domain has more than one issuer.
 - An existing account is linked only when the configuration ticks **Trust this issuer's verified emails** (off by default) and the provider asserts `email_verified` for the address. Only tick it for identity providers that verify email addresses: they decide which addresses count as verified. Otherwise no link is made and new accounts require email confirmation.
 - The issuer is validated at save time (https, no private or reserved addresses).
+- An operator can admit a private issuer, such as a staging one, by listing its exact host name in
+  `BETTER_TOGETHER_OIDC_PRIVATE_ISSUER_HOSTS` (comma or space separated; empty by default). Each use is logged, and
+  link-local addresses stay refused.
 
 ## Offering sign-in to another app
 
