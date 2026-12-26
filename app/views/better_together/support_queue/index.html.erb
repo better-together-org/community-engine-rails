@@ -24,7 +24,7 @@
       <% @support_requests.each do |support_request| %>
         <li class="list-group-item d-flex flex-wrap justify-content-between gap-2" id="<%= dom_id(support_request) %>">
           <div class="text-break">
-            <%= link_to support_request.subject, better_together.support_queue_item_path(support_request), class: 'support-queue-link' %>
+            <%= link_to support_request.subject, better_together.support_queue_item_path(support_request), class: 'support-queue-link', data: { turbo_prefetch: false } %>
             <div class="small text-body-secondary">
               <%= support_request.requester&.name || support_request.guest_name || t('better_together.support_requests.show.unknown_author') %> ·
               <%= t("better_together.support.categories.#{support_request.category}") %> ·

@@ -1,0 +1,29 @@
+---
+title: Upload show decision tree (generated from the access contract)
+---
+flowchart TD
+  start(["show upload"])
+  start --> r0
+  r0{"public_file: Is the file public?"}
+  r0 -- yes --> r0o(["allow"])
+  class r0o out_allow
+  r0 -- no --> r1
+  r1{"uploader: Is the actor the person who uploaded the file? A file with no recorded uploader has none."}
+  r1 -- yes --> r1o(["allow"])
+  class r1o out_allow
+  r1 -- no --> r2
+  r2{"platform_library: Is the file public, and does the actor hold manage_platform or manage_platform_settings on the platform?"}
+  r2 -- yes --> r2o(["allow"])
+  class r2o out_allow
+  r2 -- no --> r3
+  r3{"signed_in: Is the actor signed in?"}
+  r3 -- yes --> r3o(["allow"])
+  class r3o out_allow
+  r3 -- no --> r4
+  r4["default_deny: Nothing above matched"]
+  r4 --> r4o(["deny"])
+  class r4o out_deny
+  classDef out_allow fill:#cfe8cf,stroke:#2e6b2e,color:#111
+  classDef out_deny fill:#f3d0d0,stroke:#8a2a2a,color:#111
+  classDef out_conditional fill:#f6e7b4,stroke:#8a6d1a,color:#111
+  classDef unintended stroke:#b00020,stroke-width:3px,stroke-dasharray:6 3,fill:#fde8ea,color:#111

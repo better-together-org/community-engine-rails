@@ -8,10 +8,10 @@ An access contract records what access we decided each persona should have to ea
 
 | Measure | Count |
 | --- | --- |
-| subsystems | 9 |
-| resources | 19 |
+| subsystems | 10 |
+| resources | 20 |
 | personas | 12 |
-| cells | 2718 |
+| cells | 3042 |
 | known deviations | 1 |
 | undecided | 0 |
 
@@ -27,18 +27,18 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 
 | Persona | member_private public rows | member_private non-public rows | outbound_message non-public rows | personal public rows | personal non-public rows | platform_shared public rows | platform_shared non-public rows | support_correspondence non-public rows | system public rows | system non-public rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `anonymous` | allow | deny | deny | mixed | mixed | allow | deny | deny | mixed | deny |
-| `signed_in_non_member` | allow | deny | deny | mixed | mixed | allow | mixed | deny | mixed | deny |
-| `community_member` | allow | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
-| `community_contributor` | allow | mixed | deny | mixed | mixed | allow | mixed | deny | mixed | mixed |
-| `community_organizer` | allow | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
-| `platform_manager` | allow | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
-| `platform_steward` | allow | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
+| `anonymous` | mixed | deny | deny | mixed | mixed | allow | deny | deny | mixed | deny |
+| `signed_in_non_member` | mixed | deny | deny | mixed | mixed | allow | mixed | deny | mixed | deny |
+| `community_member` | mixed | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
+| `community_contributor` | mixed | mixed | deny | mixed | mixed | allow | mixed | deny | mixed | mixed |
+| `community_organizer` | mixed | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
+| `platform_manager` | mixed | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
+| `platform_steward` | mixed | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
 | `record_owner` | allow | mixed | n/a | mixed | mixed | allow | mixed | mixed | n/a | n/a |
-| `blocked_user` | allow | deny | deny | mixed | mixed | mixed | deny | deny | n/a | n/a |
+| `blocked_user` | mixed | deny | deny | mixed | mixed | mixed | deny | deny | n/a | n/a |
 
 ### Actual (the probe snapshot)
 
@@ -48,18 +48,18 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 
 | Persona | member_private public rows | member_private non-public rows | outbound_message non-public rows | personal public rows | personal non-public rows | platform_shared public rows | platform_shared non-public rows | support_correspondence non-public rows | system public rows | system non-public rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `anonymous` | allow | deny | deny | mixed | mixed | allow | deny | deny | mixed | deny |
-| `signed_in_non_member` | allow | deny | deny | mixed | mixed | allow | mixed | deny | mixed | deny |
-| `community_member` | allow | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
-| `community_contributor` | allow | mixed | deny | mixed | mixed | allow | mixed | deny | mixed | mixed |
-| `community_organizer` | allow | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
-| `platform_manager` | allow | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
-| `platform_steward` | allow | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
+| `anonymous` | mixed | deny | deny | mixed | mixed | allow | deny | deny | mixed | deny |
+| `signed_in_non_member` | mixed | deny | deny | mixed | mixed | allow | mixed | deny | mixed | deny |
+| `community_member` | mixed | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
+| `community_contributor` | mixed | mixed | deny | mixed | mixed | allow | mixed | deny | mixed | mixed |
+| `community_organizer` | mixed | mixed | mixed | mixed | mixed | allow | mixed | deny | mixed | mixed |
+| `platform_manager` | mixed | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
+| `platform_steward` | mixed | deny | mixed | mixed | mixed | allow | mixed | mixed | allow | allow |
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
 | `record_owner` | allow | mixed | n/a | mixed | mixed | allow | mixed | mixed | n/a | n/a |
-| `blocked_user` | allow | deny | deny | mixed | mixed | mixed | deny | deny | n/a | n/a |
+| `blocked_user` | mixed | deny | deny | mixed | mixed | mixed | deny | deny | n/a | n/a |
 
 ## Pages
 
