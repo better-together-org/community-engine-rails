@@ -5634,6 +5634,14 @@ fr:
             unfinished: 'Téléversement inachevé : %{filename}. Choisissez le même
               fichier pour reprendre là où il s’est arrêté.'
             uploading: Téléversement en cours
+        seed_import_files:
+          check_again: Vérifier à nouveau
+          clear: Tous les fichiers ont passé l’analyse de sécurité.
+          heading: Analyse de sécurité
+          held: Retenu pour examen
+          more: Et %{number} de plus.
+          pending: En attente d’analyse
+          waiting: 'Fichiers que personne ne peut encore ouvrir : %{number}'
         steward_account:
           buttons:
             submit: Créer le compte du responsable

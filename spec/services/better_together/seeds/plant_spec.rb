@@ -326,6 +326,20 @@ RSpec.describe BetterTogether::Seeds::Plant do
       expect(blob.service.exist?(blob.key)).to be(true)
       expect(blob.download).to eq(pdf)
     end
+
+    it 'records each file for scanning against the platform it was planted into' do # IMP-7
+      original = BetterTogether.content_security
+      scanning = ActiveSupport::OrderedOptions.new.merge!(enabled: true, engine: 'clamav', fail_mode: 'hold_until_clean',
+                                                          enabled_surfaces: %w[uploads attachments])
+      BetterTogether.content_security = ActiveSupport::OrderedOptions.new.merge!(malware_scanning: scanning)
+
+      Current.set(platform:) { plant }
+
+      import = BetterTogether::SeedImport.new(platform:)
+      expect(import.files_awaiting_scan.map(&:blob)).to eq([BetterTogether::Upload.where(platform:).last.file.blob])
+    ensure
+      BetterTogether.content_security = original
+    end
   end
 
   context 'with an invalid packet' do

@@ -5582,6 +5582,14 @@ es:
             unfinished: 'Carga sin terminar: %{filename}. Elija el mismo archivo para
               continuar donde se detuvo.'
             uploading: Cargando
+        seed_import_files:
+          check_again: Comprobar de nuevo
+          clear: Todos los archivos han superado el análisis de seguridad.
+          heading: Análisis de seguridad
+          held: Retenido para revisión
+          more: Y %{number} más.
+          pending: Esperando análisis
+          waiting: 'Archivos que todavía no se pueden abrir: %{number}'
         steward_account:
           buttons:
             submit: Crear cuenta de responsable

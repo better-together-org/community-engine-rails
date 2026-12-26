@@ -1,0 +1,48 @@
+{
+  "name": "new_platform_setup_seed_import_waiting_files",
+  "device": "desktop",
+  "url": "/en/w/new_platform_setup/tenant-platform-5916065c/seed_import",
+  "title": "Import a Seed Packet (Optional) | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "new_platform_setup",
+  "flow": "new_platform_setup_seed_import_waiting_files",
+  "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
+  "callouts": [
+    {
+      "selector": "#seed-import-files",
+      "title": "Files still held",
+      "bullets": [
+        "Each file stays closed until its scan passes."
+      ],
+      "target": {
+        "x": 402.0,
+        "y": 505.59375,
+        "width": 636.0,
+        "height": 213.0,
+        "right": 1038.0,
+        "bottom": 718.59375,
+        "center_x": 720.0,
+        "center_y": 612.09375
+      },
+      "avoid": {
+        "x": 402.0,
+        "y": 505.59375,
+        "width": 636.0,
+        "height": 213.0,
+        "right": 1038.0,
+        "bottom": 718.59375,
+        "center_x": 720.0,
+        "center_y": 612.09375
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 738.59,
+        "width": 380,
+        "height": 132,
+        "score": 738.40625
+      }
+    }
+  ]
+}

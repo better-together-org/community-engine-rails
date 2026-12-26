@@ -78,6 +78,17 @@ module BetterTogether
       end
     end
 
+    # The platform's files that nobody can open yet, newest first.
+    def files_awaiting_scan
+      content_files.where.not(lifecycle_state: %w[clean override_released]).order(created_at: :desc)
+    end
+
+    # The platform's scanned or waiting files, without the copy of each planted seed kept for the record.
+    def content_files
+      BetterTogether::ContentSecurity::Item.for_platform(platform)
+                                           .where.not(attachable_type: BetterTogether::Seed.polymorphic_name)
+    end
+
     def ready_to_plant?
       previewed? && report_data[:errors].blank?
     end

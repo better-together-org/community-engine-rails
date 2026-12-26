@@ -71,6 +71,29 @@ RSpec.describe 'New platform setup seed import step DOM contract', :as_platform_
     expect(parsed_response.at_css('#seed-import-unfinished').text).to include('later.tar.gz')
   end
 
+  it 'lists the files still waiting for a scan after an import, for this platform only', :aggregate_failures do
+    create(:better_together_seed_import, platform: draft, status: 'completed')
+    attach = lambda do |platform, name, state|
+      blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new(name), filename: name, content_type: 'text/plain')
+      BetterTogether::ContentSecurity::Item.create!(
+        platform:, blob:, attachable: platform, attachment_name: name, source_surface: 'attachments',
+        lifecycle_state: state, aggregate_verdict: state
+      )
+    end
+    attach.call(draft, 'waiting.pdf', 'pending_scan')
+    attach.call(draft, 'held.pdf', 'review_required')
+    attach.call(draft, 'clean.pdf', 'clean')
+    attach.call(create(:better_together_platform), 'elsewhere.pdf', 'pending_scan')
+
+    get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+
+    list = parsed_response.at_css('#seed-import-files #seed-import-files-list').text
+    expect(list).to include('waiting.pdf', 'held.pdf')
+    expect(list).not_to include('clean.pdf', 'elsewhere.pdf')
+    expect(parsed_response.at_css('#seed-import-files-waiting-count').text).to include('2')
+    expect(parsed_response.at_css('#seed-import-files-check-btn')).to be_present
+  end
+
   # parsed_response is memoized per example, so parse each response as it arrives.
   def page_now
     Nokogiri::HTML(response.body)
