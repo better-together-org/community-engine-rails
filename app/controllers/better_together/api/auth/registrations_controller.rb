@@ -8,7 +8,10 @@ module BetterTogether
         include InvitationSessionManagement
         include BetterTogether::Api::Auth::RegistrationHelpers
 
+        include BetterTogether::Api::TokenlessRequests
+
         respond_to :json
+        accepts_json_without_csrf :create
 
         skip_before_action :check_platform_privacy, raise: false
         before_action :configure_permitted_parameters

@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### API documentation
 
 - The API reference is generated from the code and served by the engine at `/api/docs`.
+- API clients can sign up, resend a confirmation, reset a password and manage their OAuth applications without a
+  CSRF token. Send a JSON body; browser form posts and cookie sessions still need the token.
+- Registering an OAuth application now returns the usable secret instead of its stored hash.
 - **Upgrade note:** CE no longer depends on `rswag`. A host app that mounts Rswag engines, keeps rswag initializers or
   requires `swagger_helper` must list `rswag` in its own Gemfile or remove those references.
 

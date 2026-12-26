@@ -5,7 +5,10 @@ module BetterTogether
     module Auth
       # JSONAPI resource for user passwords
       class PasswordsController < BetterTogether::Users::PasswordsController
+        include BetterTogether::Api::TokenlessRequests
+
         respond_to :json
+        accepts_json_without_csrf :create, :update
 
         skip_before_action :check_platform_privacy, raise: false
 
