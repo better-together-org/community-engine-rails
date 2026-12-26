@@ -29,6 +29,7 @@ module BetterTogether
       validates :status, presence: true, inclusion: { in: STATUS_VALUES.values }
       validate :offer_matches_request_target
       validate :no_block_between_parties, on: :create
+      validate :sides_unchanged, on: :update
 
       enum :status, STATUS_VALUES, prefix: :status
 
@@ -203,6 +204,13 @@ module BetterTogether
 
         errors.add(:base, 'Agreement must be accepted before it can be cancelled')
         raise ActiveRecord::RecordInvalid, self
+      end
+
+      # An agreement is about one offer and one request for as long as it exists.
+      def sides_unchanged
+        return unless will_save_change_to_offer_id? || will_save_change_to_request_id?
+
+        errors.add(:base, I18n.t('better_together.joatu.exchange_unavailable'))
       end
 
       def validate_status_transition # rubocop:todo Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Metrics/MethodLength

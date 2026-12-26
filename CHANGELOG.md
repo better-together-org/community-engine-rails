@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Access checks tightened in invitations, the API, OAuth applications and tokens, private member names, offers and
+  requests, profile listings, calendar exports, media caching and tenant storage endpoints.
+- **Behaviour changes:** an OAuth application saved with no scopes gets only `read`; introspection answers only the
+  application that owns the token; inviting by id is limited to people the inviter can pick; platform managers who
+  cannot manage community roles can offer only Community Member; a tenant platform whose storage endpoint is an
+  internal or bare hostname can no longer read its files.
+
+### API write scope
+
+- **Breaking:** OAuth tokens need the `write` (or `admin`) scope for any API request that is not a `GET`. A token
+  issued with only `read` now gets 403. Request `write` when issuing tokens for integrations that change data.
+  Sign-in (JWT) requests are not affected.
+
 ### Added
 - With `forum_views` on, the topics view marks new topics and unread replies (with a link to the first one), and a post page marks the replies that arrived since the reader last opened it. Adds `post_read_states` (personal, deleted with the account) and its API.
 - Replies can answer another reply (`comments.reply_to_id`, also in the `comments` API): the thread nests it under what it answers, with a connecting line and a control to hide or show each thread, and its author is told once. Behind the `rich_replies` feature gate (off by default) replies can hold formatting and images; `content` stays their plain words. Only uploaded files can be embedded in a reply, and a reported reply's files stay on its safety case when it is changed or removed. The `posts` API no longer accepts sorting by `reply_count` or `last_activity_at`.

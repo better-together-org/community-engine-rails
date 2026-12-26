@@ -22,7 +22,9 @@ RSpec.describe 'creating a platform invitation' do
     click_button I18n.t('better_together.platform_invitations.new_invitation')
     within '#newInvitationModal' do
       select 'Platform Invitation', from: 'platform_invitation[type]'
-      select 'Community Facilitator', from: 'platform_invitation[community_role_id]'
+      # A platform manager runs no community, so the member role is the only one on offer
+      expect(page).to have_no_css('option', text: 'Community Facilitator', visible: :all)
+      select 'Community Member', from: 'platform_invitation[community_role_id]'
       # Use option selection by role identifier to avoid ambiguity issues with multiple roles having same name
       platform_manager_role = BetterTogether::Role.find_by(identifier: 'platform_manager')
       select platform_manager_role.name, from: 'platform_invitation[platform_role_id]', match: :first
