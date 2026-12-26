@@ -1,0 +1,11 @@
+{
+  "name": "api_docs_mcp_tools_plain",
+  "device": "mobile",
+  "url": "/api/docs/mcp",
+  "title": "MCP tool reference",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "api_docs",
+  "flow": "api_docs_mcp_tools_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/api_docs_page_spec.rb"
+}

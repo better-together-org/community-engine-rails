@@ -1,0 +1,161 @@
+# Self-service data export and account deletion (not JSON:API resources).
+/api/v1/me/data_exports:
+  get:
+    tags:
+    - Your data
+    summary: List your data exports
+    operationId: index_my_data_exports
+    security: &id001
+    - bearer_auth: []
+    - oauth2: []
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                data:
+                  type: array
+                  items: &id002
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      id:
+                        type: string
+                      type:
+                        const: person_data_exports
+                      attributes:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          status:
+                            type: string
+                          format:
+                            type: string
+                          requested_at:
+                            type:
+                            - string
+                            - 'null'
+                            format: date-time
+                          started_at:
+                            type:
+                            - string
+                            - 'null'
+                            format: date-time
+                          completed_at:
+                            type:
+                            - string
+                            - 'null'
+                            format: date-time
+                          error_message:
+                            type:
+                            - string
+                            - 'null'
+                          download_url:
+                            type:
+                            - string
+                            - 'null'
+                    required:
+                    - id
+                    - type
+                    - attributes
+              required:
+              - data
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+/api/v1/me/data_exports/{id}:
+  get:
+    tags:
+    - Your data
+    summary: Get one of your data exports
+    operationId: show_my_data_export
+    security: *id001
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                data: *id002
+              required:
+              - data
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+/api/v1/me/deletion_requests:
+  get:
+    tags:
+    - Your data
+    summary: List your account deletion requests
+    operationId: index_my_deletion_requests
+    security: *id001
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      id:
+                        type: string
+                      type:
+                        const: person_deletion_requests
+                      attributes:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          status:
+                            type: string
+                          requested_reason:
+                            type:
+                            - string
+                            - 'null'
+                          requested_at:
+                            type:
+                            - string
+                            - 'null'
+                            format: date-time
+                          resolved_at:
+                            type:
+                            - string
+                            - 'null'
+                            format: date-time
+                          reviewer_notes:
+                            type:
+                            - string
+                            - 'null'
+                    required:
+                    - id
+                    - type
+                    - attributes
+              required:
+              - data
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'

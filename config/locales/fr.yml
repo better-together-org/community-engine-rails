@@ -912,6 +912,41 @@ fr:
         submit: Accepter les accords et continuer
         title: Examiner les accords requis
         view_agreement: Voir l'accord
+    api:
+      docs:
+        default_definition: API principale
+        definitions_label: Définitions de l'API
+        heading: Référence de l'API
+        intro: Tous les points d'accès de cette plateforme. Connectez-vous avec les
+          opérations d'authentification, puis utilisez Authorize pour essayer des
+          appels.
+        load_error: Le document de l'API n'a pas pu être chargé.
+        mcp:
+          back: Retour à la référence de l'API
+          columns:
+            argument: Argument
+            description: Description
+            required: Obligatoire
+            type: Type
+          heading: Référence des outils MCP
+          intro: Outils qu'un assistant IA peut appeler au moyen du Model Context
+            Protocol. Chaque appel respecte les permissions de la personne ou de l'agent
+            qui le fait.
+          link: Outils pour les assistants IA (MCP)
+          'no': Non
+          no_arguments: Cet outil ne prend aucun argument.
+          tiers:
+            admin: Administration seulement
+            authenticated: Connexion requise
+            public: Sans connexion
+          title: Référence des outils MCP
+          'yes': Oui
+        no_script: Cette page nécessite JavaScript. Le document de l'API est aussi
+          disponible au format YAML.
+        open_document: Ouvrir le document
+        servers_label: Serveurs
+        skip_to_content: Aller au contenu
+        title: Référence de l'API
     application:
       name: Better Together
     authorable_contributor_visibility:

@@ -916,6 +916,39 @@ en:
         submit: Accept Agreements and Continue
         title: Review Required Agreements
         view_agreement: View Agreement
+    api:
+      docs:
+        default_definition: Core API
+        definitions_label: API definitions
+        heading: API reference
+        intro: Every endpoint of this platform. Sign in through the Authentication
+          operations, then use Authorize to try calls.
+        load_error: The API document could not be loaded.
+        mcp:
+          back: Back to the API reference
+          columns:
+            argument: Argument
+            description: Description
+            required: Required
+            type: Type
+          heading: MCP tool reference
+          intro: Tools an AI assistant can call through the Model Context Protocol.
+            Each call follows the same permissions as the person or agent making it.
+          link: Tools for AI assistants (MCP)
+          'no': 'No'
+          no_arguments: This tool takes no arguments.
+          tiers:
+            admin: Administrators only
+            authenticated: Sign-in needed
+            public: No sign-in needed
+          title: MCP tool reference
+          'yes': 'Yes'
+        no_script: This page needs JavaScript. The API document is also available
+          as YAML.
+        open_document: Open the document
+        servers_label: Servers
+        skip_to_content: Skip to content
+        title: API reference
     application:
       name: Better Together
     authorable_contributor_visibility:

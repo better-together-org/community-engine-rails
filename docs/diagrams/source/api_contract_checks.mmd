@@ -1,0 +1,13 @@
+flowchart TD
+  change[API change] --> regen[Regenerate the document]
+  regen --> spec[Request spec for each operation]
+  spec --> pr[Pull request]
+  pr --> fresh{Committed file current?}
+  fresh -->|no| fail[CI fails]
+  fresh -->|yes| complete{Every route accounted for?}
+  complete -->|no| fail
+  complete -->|yes| truth{Responses match and every documented operation checked?}
+  truth -->|no| fail
+  truth -->|yes| compat{New gap or unexplained breaking change?}
+  compat -->|yes| fail
+  compat -->|no| merge[Ready for review]

@@ -12,7 +12,6 @@ AllCops:
     - 'vendor/**/*'
     - 'tmp/**/*'               # CI compat copies and build artifacts
     - 'worktrees/**/*'         # git worktrees — checked-out branches, not project source
-    - 'spec/integration/**/*'  # rswag specs - never run rubocop on these
     - 'rubocop/**/*'           # custom cop source — not subject to self-inspection
   NewCops: enable
   TargetRubyVersion: 3.4
@@ -57,10 +56,6 @@ RSpec/DescribeClass:
     - 'spec/system/**/*'
     - 'spec/views/**/*'
     - 'gems/*/spec/requests/**/*'
-RSpec/VariableName:
-  Exclude:
-    - 'spec/integration/**/*'  # rswag uses capitalized HTTP header names
-
 Style/StringLiterals:
   Exclude:
     - 'db/migrate/*'

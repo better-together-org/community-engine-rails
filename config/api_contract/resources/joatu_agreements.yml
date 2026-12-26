@@ -1,0 +1,10 @@
+# Hand-written parts of the joatu_agreements resource; the rest is read from its JSON:API resource class.
+tag: Exchange
+types:
+  agreement_family: string
+  agreement_type: string
+  participant_ids:
+    type: array
+    items:
+      type: string
+  decision_made_at: string

@@ -1,0 +1,13 @@
+---
+title: Tools for AI assistants
+audience:
+- developer
+journey_step: I see which tools an assistant can use and what each one needs.
+callouts:
+- :id: first_tool
+  :title: Access tier
+  :description: Says whether sign-in is needed.
+accessibility_notes: Each tool is a headed section; wide argument tables scroll by
+  keyboard.
+slug: api_docs_mcp_tools
+device: mobile

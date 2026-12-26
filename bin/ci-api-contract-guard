@@ -1,0 +1,68 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Fails a pull request that lets the API contract slip:
+#   - an entry added to config/api_contract/gaps.yml (the list may only shrink)
+#   - a breaking change to swagger/v1/swagger.yaml without a PR body line
+#       breaking API change: <reason of at least 10 characters>
+# See docs/developers/api_contract.md.
+#
+# Usage: bin/ci-api-contract-guard [--base-ref REF] [--head-ref REF] [--pr-body-file PATH]
+
+require 'open3'
+require 'optparse'
+require 'yaml'
+require_relative '../lib/better_together/api_contract/breaking_changes'
+
+module BetterTogether
+  module ApiContract
+    VERBS = %w[get post put patch delete].freeze
+
+    def self.key(verb, path)
+      "#{verb.to_s.downcase} #{path}"
+    end
+  end
+end
+
+options = { base: ENV.fetch('BASE_REF', 'origin/main'), head: ENV.fetch('HEAD_REF', 'HEAD'), body: ENV.fetch('PR_BODY_FILE', nil) }
+OptionParser.new do |parser|
+  parser.on('--base-ref REF') { |value| options[:base] = value }
+  parser.on('--head-ref REF') { |value| options[:head] = value }
+  parser.on('--pr-body-file PATH') { |value| options[:body] = value }
+end.parse!
+
+def load_at(ref, path)
+  content, _, status = Open3.capture3('git', 'show', "#{ref}:#{path}")
+  status.success? ? YAML.safe_load(content, aliases: true) : nil
+end
+
+base, status = Open3.capture2('git', 'merge-base', options[:base], options[:head])
+abort "api contract guard: cannot compare #{options[:base]} and #{options[:head]}" unless status.success?
+base = base.strip
+
+failures = []
+
+gaps_path = 'config/api_contract/gaps.yml'
+old_gaps = load_at(base, gaps_path)
+new_gaps = load_at(options[:head], gaps_path)
+if old_gaps && new_gaps
+  added = Array(new_gaps['operations']) - Array(old_gaps['operations'])
+  failures += added.map { |key| "#{key}: added to #{gaps_path}; document it instead" }
+end
+
+# A base without a generated document has no contract to break.
+old_document = load_at(base, 'swagger/v1/swagger.yaml')
+if old_gaps && old_document
+  changes = BetterTogether::ApiContract::BreakingChanges.new(old_document, load_at(options[:head], 'swagger/v1/swagger.yaml') || {}).list
+  body = options[:body] && File.exist?(options[:body]) ? File.read(options[:body]) : ''
+  failures += changes unless body.match?(/^\s*breaking API change:\s*\S.{9,}/i)
+end
+
+if failures.empty?
+  puts 'api contract guard: no new gaps and no unexplained breaking change.'
+else
+  warn "api contract guard: FAILED\n#{failures.map { |line| "  - #{line}" }.join("\n")}"
+  warn 'For an intended breaking change add this line to the PR body:'
+  warn '  breaking API change: <what breaks and what callers should do>'
+  exit 1
+end

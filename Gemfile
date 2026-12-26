@@ -39,8 +39,6 @@ gem 'ssrf_filter', '~> 1.1'
 # when Rails changes (bundle exec gem contents actioncable | grep adapter/redis.rb).
 gem 'redis', Gem::Version.new(ENV.fetch('RAILS_VERSION', '8.1.4')) >= Gem::Version.new('8.1') ? '~> 6.0' : '~> 5.4'
 
-gem 'rswag'
-
 # Sidekiq 8.1 requires Rack >= 3.2, which is incompatible with the 7.2 CI lane.
 gem 'sidekiq', ENV.fetch('RAILS_VERSION', '8.1.4').start_with?('7.2.') ? '~> 7.3.9' : '~> 8.1.1'
 # connection_pool 3.x for current Rails; Rails 7.2.4+ (activesupport) requires connection_pool < 3.
@@ -104,6 +102,9 @@ group :development do
   # Web-console for an interactive console on exception pages
   gem 'web-console', '>= 3.3.0'
 end
+
+# Validates API responses against the generated OpenAPI document (see docs/developers/api_contract.md).
+gem 'openapi_first', '~> 4.6', group: :test
 
 group :test do
   # axe-core for accessibility testing

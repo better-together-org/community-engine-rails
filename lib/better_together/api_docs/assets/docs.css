@@ -1,0 +1,36 @@
+body.api-docs { margin: 0; background: #fff; color: #212529; font-family: system-ui, sans-serif; }
+.api-docs-skip-link { position: absolute; left: -999em; }
+.api-docs-skip-link:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; padding: .5rem; }
+.api-docs-header, .api-docs-message { max-width: 1460px; margin: 0 auto; padding: 1rem 20px 0; }
+.api-docs-header nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+.api-docs-header nav a[aria-current="page"] { font-weight: 700; }
+.api-docs a:focus-visible, .api-docs button:focus-visible { outline: 3px solid #0b5ed7; outline-offset: 2px; }
+
+/* Swagger UI's default palette fails WCAG AA contrast; these keep its colour coding at 4.5:1 or better. */
+.swagger-ui .opblock.opblock-get .opblock-summary-method { background: #0b5ed7; }
+.swagger-ui .opblock.opblock-post .opblock-summary-method { background: #0f6b47; }
+.swagger-ui .opblock.opblock-put .opblock-summary-method { background: #9a4d00; }
+.swagger-ui .opblock.opblock-patch .opblock-summary-method { background: #0f766e; }
+.swagger-ui .opblock.opblock-delete .opblock-summary-method { background: #b42318; }
+.swagger-ui .info .title small { background: #5c6370; }
+.swagger-ui .info .title small.version-stamp { background: #4d6b00; }
+.swagger-ui .info a, .swagger-ui .info .link { color: #0b5ed7; }
+.swagger-ui .btn.authorize { border-color: #0f6b47; color: #0f6b47; }
+.swagger-ui .btn.authorize svg { fill: #0f6b47; }
+.swagger-ui .btn.execute { background: #0b5ed7; border-color: #0b5ed7; }
+
+/* The schema list's "Expand all" control is light grey on grey by default. */
+.swagger-ui .json-schema-2020-12-expand-deep-button {
+  color: #4a4a4a;
+}
+
+/* MCP tool reference */
+.api-docs-tools { max-width: 1460px; margin: 0 auto; padding: 0 20px 2rem; }
+.api-docs-tool { border-top: 1px solid #ced4da; padding: 1rem 0; }
+.api-docs-tool h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.api-docs-tier { display: inline-block; border: 1px solid #5c6370; border-radius: .25rem; padding: .1rem .5rem; }
+.api-docs-table { overflow-x: auto; }
+.api-docs-table table { border-collapse: collapse; width: 100%; }
+.api-docs-table th, .api-docs-table td { border: 1px solid #ced4da; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.api-docs-table td:last-child { overflow-wrap: anywhere; }
+.api-docs a { color: #0b5ed7; }

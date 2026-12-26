@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### API documentation
+
+- The API reference is generated from the code and served by the engine at `/api/docs`.
+- The reference describes JWT sign-in: the `Authorization` header, the response body, the one-hour lifetime and the
+  `ALLOWED_ORIGINS` setting for browser apps.
+- The OAuth consent screen (`/api/oauth/authorize`) no longer errors, so third-party apps can be authorized, and
+  the API reference can sign in with OAuth.
+- **Upgrade note:** with MCP enabled, `/api/docs/mcp` publicly lists every tool's name, description and arguments,
+  including admin and host app tools that the MCP server hides from guests. Keep anything private out of them.
+- **Upgrade note:** CE no longer depends on `rswag`. A host app that mounts Rswag engines, keeps rswag initializers or
+  requires `swagger_helper` must list `rswag` in its own Gemfile or remove those references.
+
 ### Added
 - Regions and settlements can record the name and boundary they had over a date range (`Geography::PlaceVersion`, `place.version_on(date)`, `place.current_version`). A host with its own version table renames it before this migration runs and keeps its rows.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.

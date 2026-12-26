@@ -1,0 +1,146 @@
+# Server-to-server endpoints between connected platforms.
+/{locale}/federation/oauth/token:
+  post:
+    tags:
+    - Federation
+    summary: Get a federation access token
+    operationId: create_federation_token
+    security: []
+    parameters:
+    - &id003
+      name: locale
+      in: path
+      required: true
+      schema: &id001
+        type: string
+    - name: Accept
+      in: header
+      required: true
+      schema:
+        const: application/json
+    description: Uses the client credentials of a platform connection.
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              grant_type:
+                const: client_credentials
+              client_id: *id001
+              client_secret: *id001
+              scope: *id001
+            required:
+            - grant_type
+            - client_id
+            - client_secret
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                access_token: *id001
+                token_type:
+                  const: Bearer
+                expires_in: &id004
+                  type: integer
+                scope: *id001
+              required:
+              - access_token
+              - token_type
+              - expires_in
+              - scope
+      '400':
+        description: Unsupported grant or scope
+        content:
+          application/json:
+            schema: &id002
+              type: object
+              additionalProperties: false
+              properties:
+                error: *id001
+                error_description: *id001
+              required:
+              - error
+      '401':
+        description: Invalid client
+        content:
+          application/json:
+            schema: *id002
+/{locale}/federation/content_feed:
+  get:
+    tags:
+    - Federation
+    summary: Read content shared with a connected platform
+    operationId: show_federation_content_feed
+    security: &id005
+    - bearer_auth: []
+    parameters:
+    - *id003
+    - &id006
+      name: cursor
+      in: query
+      required: false
+      schema: *id001
+    - &id007
+      name: limit
+      in: query
+      required: false
+      schema: *id004
+    description: Send a federation access token as the bearer token.
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema: &id008
+              type: object
+              additionalProperties: false
+              properties:
+                seeds:
+                  type: array
+                  items:
+                    type: object
+                next_cursor:
+                  type:
+                  - string
+                  - 'null'
+              required:
+              - seeds
+              - next_cursor
+      '401':
+        description: No valid federation token
+      '403':
+        description: The connection does not allow this
+/{locale}/federation/linked_seeds:
+  get:
+    tags:
+    - Federation
+    summary: Read a linked person's shared records
+    operationId: index_federation_linked_seeds
+    security: *id005
+    parameters:
+    - *id003
+    - *id006
+    - *id007
+    - name: recipient_identifier
+      in: query
+      required: true
+      schema: *id001
+    description: Send a federation access token with linked_content.read.
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema: *id008
+      '401':
+        description: No valid federation token
+      '403':
+        description: The connection does not allow this

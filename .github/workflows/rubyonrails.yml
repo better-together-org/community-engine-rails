@@ -115,6 +115,23 @@ jobs:
       - name: Check access contract was updated
         run: bin/ci-access-contract-guard --base-ref "origin/${GITHUB_BASE_REF}" --head-ref HEAD --pr-body-file tmp_pr_body.md
 
+  api_contract_guard:
+    # Blocking: the list of undocumented operations may only shrink, and a breaking change to the
+    # OpenAPI document needs a reason in the PR body. See docs/developers/api_contract.md.
+    if: github.event_name == 'pull_request'
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Write pull request body
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n' "${PR_BODY}" > tmp_pr_body.md
+      - name: Check the API contract did not slip
+        run: ruby bin/ci-api-contract-guard --base-ref "origin/${GITHUB_BASE_REF}" --head-ref HEAD --pr-body-file tmp_pr_body.md
+
   rspec_shard:
     name: rspec ${{ matrix.suite }} shard ${{ matrix.shard }}/${{ matrix.total }} (3.4.13, ${{ needs.prepare.outputs.rails_version }})
     needs: [prepare, pr_evidence]
@@ -313,6 +330,7 @@ jobs:
           path: |
             tmp/rspec_results*.json
             tmp/flaky/
+            tmp/api_contract/
           if-no-files-found: warn
 
       - name: Upload browser failure artifacts
@@ -373,6 +391,9 @@ jobs:
             exit 1
           fi
           python3 bin/ci-timing-summary >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Require every documented API operation to have been checked by a spec
+        run: ruby bin/ci-api-contract-exercised tmp/api_contract
 
       - name: Set up Ruby for coverage merge
         if: always()
@@ -481,13 +502,14 @@ jobs:
     # Stable-named required check for the compat/rails-* rulesets. The rspec
     # check name embeds the Rails version, so rulesets require this instead.
     name: ci-gate
-    needs: [prepare, rspec, rubocop, security, access_contract_guard]
+    needs: [prepare, rspec, rubocop, security, access_contract_guard, api_contract_guard]
     if: always() && needs.prepare.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Require rspec, rubocop, security and the access contract guard to pass
+      - name: Require rspec, rubocop, security and the contract guards to pass
         run: |
-          echo "rspec=${{ needs.rspec.result }} rubocop=${{ needs.rubocop.result }} security=${{ needs.security.result }} access_contract_guard=${{ needs.access_contract_guard.result }}"
+          echo "rspec=${{ needs.rspec.result }} rubocop=${{ needs.rubocop.result }} security=${{ needs.security.result }} access_contract_guard=${{ needs.access_contract_guard.result }} api_contract_guard=${{ needs.api_contract_guard.result }}"
           [[ "${{ needs.rspec.result }}" == "success" && "${{ needs.rubocop.result }}" == "success" && "${{ needs.security.result }}" == "success" ]]
           # The guard only runs on pull requests, so a skipped result is fine.
           [[ "${{ needs.access_contract_guard.result }}" == "success" || "${{ needs.access_contract_guard.result }}" == "skipped" ]]
+          [[ "${{ needs.api_contract_guard.result }}" == "success" || "${{ needs.api_contract_guard.result }}" == "skipped" ]]

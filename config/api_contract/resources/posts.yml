@@ -1,0 +1,17 @@
+# Hand-written parts of the posts resource; the rest is read from its JSON:API resource class.
+tag: Posts
+write_only:
+- attachment_block_ids
+- cover_image_data
+- cover_image_filename
+- video_block_id
+types:
+  category_identifiers: &id001
+    type: array
+    items:
+      type: string
+  attachment_block_ids: *id001
+  cover_image_data: string
+  cover_image_filename: string
+  video_block_id: string
+  cover_image_url: string

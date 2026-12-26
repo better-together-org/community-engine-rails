@@ -1,0 +1,9 @@
+flowchart LR
+  routes[Engine routes] --> generator[Contract generator]
+  resources[JSON:API resources] --> generator
+  columns[Model columns] --> generator
+  controllers[Controller scopes] --> generator
+  config[config/api_contract] --> generator
+  generator --> document[swagger/v1/swagger.yaml]
+  document --> page[/api/docs page/]
+  document --> specs[Request spec checks]

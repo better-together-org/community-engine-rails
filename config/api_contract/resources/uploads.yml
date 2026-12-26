@@ -1,0 +1,7 @@
+# Hand-written parts of the uploads resource; the rest is read from its JSON:API resource class.
+tag: Uploads
+types:
+  file_url: string
+  filename: string
+  content_type: string
+  byte_size: integer

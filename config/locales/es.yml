@@ -911,6 +911,40 @@ es:
         submit: Aceptar Acuerdos y Continuar
         title: Revisar Acuerdos Requeridos
         view_agreement: Ver Acuerdo
+    api:
+      docs:
+        default_definition: API principal
+        definitions_label: Definiciones de la API
+        heading: Referencia de la API
+        intro: Todos los puntos de acceso de esta plataforma. Inicia sesión con las
+          operaciones de autenticación y usa Authorize para probar llamadas.
+        load_error: No se pudo cargar el documento de la API.
+        mcp:
+          back: Volver a la referencia de la API
+          columns:
+            argument: Argumento
+            description: Descripción
+            required: Obligatorio
+            type: Tipo
+          heading: Referencia de herramientas MCP
+          intro: Herramientas que un asistente de IA puede usar mediante el Model
+            Context Protocol. Cada llamada respeta los permisos de la persona o el
+            agente que la hace.
+          link: Herramientas para asistentes de IA (MCP)
+          'no': 'No'
+          no_arguments: Esta herramienta no recibe argumentos.
+          tiers:
+            admin: Solo administradores
+            authenticated: Requiere iniciar sesión
+            public: No requiere iniciar sesión
+          title: Referencia de herramientas MCP
+          'yes': Sí
+        no_script: Esta página necesita JavaScript. El documento de la API también
+          está disponible en YAML.
+        open_document: Abrir el documento
+        servers_label: Servidores
+        skip_to_content: Saltar al contenido
+        title: Referencia de la API
     application:
       name: Mejores Juntos
     authorable_contributor_visibility:
