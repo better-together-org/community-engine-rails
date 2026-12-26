@@ -45,9 +45,27 @@ module BetterTogether
         # config typo. Needs its own root-cause fix before re-enabling.
         # has_many :conversations
 
-        # Filters
-        filter :privacy
-        filter :identifier
+        # Filters. On identity-only lists they match nothing, so hidden fields cannot be probed.
+        %i[privacy identifier].each do |field|
+          filter field, apply: lambda { |records, value, options|
+            options.dig(:context, :conversation_identity) ? records.none : records.where(field => value)
+          }
+        end
+
+        def self.sortable_fields(context = nil)
+          context&.dig(:conversation_identity) ? %i[id name] : super
+        end
+
+        # Conversation endpoints set :conversation_identity so participants and senders stay named.
+        def self.records(options = {})
+          visible = super
+          return visible unless options.dig(:context, :conversation_identity)
+
+          user = options.dig(:context, :current_user)
+          partners = ::BetterTogether::PersonPolicy::Scope.new(user, ::BetterTogether::Person).conversation_partners
+          _model_class.where(id: visible.reorder(nil).select(:id))
+                      .or(_model_class.where(id: partners.select(:id)))
+        end
 
         # Custom attribute methods
         def handle
@@ -90,9 +108,18 @@ module BetterTogether
           attachment_url(:cover_image)
         end
 
+        # People cannot change their own visibility through the API.
+        def privacy=(value)
+          if value.to_s != @model.privacy.to_s && context[:current_user]&.person == @model
+            raise JSONAPI::Exceptions::ParameterNotAllowed, 'privacy'
+          end
+
+          @model.privacy = value
+        end
+
         # Creatable and updatable fields
         def self.creatable_fields(context)
-          super - %i[slug handle] # These are derived/system-managed
+          super - %i[slug handle user] # derived, system-managed, or the account link
         end
 
         def self.updatable_fields(context)
@@ -108,12 +135,19 @@ module BetterTogether
         ].freeze
 
         def fetchable_fields
+          return %i[id name profile_image_url] if identity_only?
           return super if private_fields_visible?
 
           super - PRIVATE_FIELDS
         end
 
         private
+
+        # A conversation partner whose profile the viewer may not open.
+        def identity_only?
+          context[:conversation_identity] &&
+            !::BetterTogether::PersonPolicy.new(context[:current_user], @model).show?
+        end
 
         def private_fields_visible?
           user = context[:current_user]

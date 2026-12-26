@@ -38,6 +38,8 @@ types:
   view_more_url: {}
   community_scope_id: {}
   resource_ids: {}
+  people_filter: {}
+  people_order: {}
   event_scope: {}
   posts_scope: {}
   checklist_id: {}

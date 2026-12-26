@@ -321,12 +321,20 @@ module BetterTogether # :nodoc:
 
       it 'changes when a checklist item is added to a checklist block' do
         checklist = create(:better_together_checklist)
-        block = BetterTogether::Content::ChecklistBlock.new(checklist_id: checklist.id)
+        block = BetterTogether::Content::ChecklistBlock.new(checklist_id: checklist.id, platform: checklist.platform)
         before_stamp = helper.dynamic_block_cache_stamp(block)
 
         create(:better_together_checklist_item, checklist:)
 
         expect(helper.dynamic_block_cache_stamp(block)).not_to eq(before_stamp)
+      end
+
+      it "does not read another platform's checklist" do
+        checklist = create(:better_together_checklist)
+        block = BetterTogether::Content::ChecklistBlock.new(checklist_id: checklist.id,
+                                                            platform: create(:better_together_platform))
+
+        expect(block.checklist).to be_nil
       end
     end
   end
