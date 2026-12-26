@@ -128,6 +128,8 @@ module BetterTogether
       existing_invitation = find_existing_invitation
       return unless existing_invitation&.status_declined? && force_resend?
 
+      # The row being reopened is the one that will be sent, so it is the one to authorize.
+      authorize existing_invitation, :resend?
       handle_declined_invitation_resend(existing_invitation)
     end
 

@@ -71,7 +71,7 @@ module BetterTogether
     # The role for the new account's membership of the host community. A community invitation's role counts
     # only when it invites to that community; event invitations carry none.
     def determine_community_role_from_invitations
-      invited_role = @platform_invitation&.community_role || host_community_invitation&.granted_role
+      invited_role = @platform_invitation&.granted_role || host_community_invitation&.granted_role
       return invited_role if invited_role
 
       # Default role

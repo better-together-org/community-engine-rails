@@ -48,6 +48,22 @@ RSpec.describe 'Invitation role limits', :as_user do
     expect(community.person_community_memberships.where(member: person).map(&:role)).to eq([role('community_member')])
   end
 
+  it 'does not let platform member managers offer community roles they could not grant', :aggregate_failures do
+    record = BetterTogether::PlatformInvitation.new(invitable: community.platform, inviter:,
+                                                    community_role: organizer_role)
+
+    expect(record.role_within?(inviter)).to be(false)
+    expect(record.granted_role).to be_nil
+  end
+
+  it "keeps the role a trusted domain grants to the invitee's address" do
+    entry = instance_double(BetterTogether::PlatformTrustedDomain, role: organizer_role)
+    allow(BetterTogether::PlatformTrustedDomain).to receive(:lookup).and_return(entry)
+    allow(community).to receive(:primary_platform).and_return(community.platform)
+
+    expect(invitation(organizer_role).granted_role).to eq(organizer_role)
+  end
+
   describe 'the host community role at sign-up' do
     let(:setup) do
       host = BetterTogether::Community.find_by(host: true)

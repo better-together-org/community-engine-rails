@@ -3,6 +3,8 @@
 module BetterTogether
   # Invitation for Communities using the polymorphic invitations table
   class CommunityInvitation < Invitation
+    include InvitationRoleLimit
+
     validate :invitee_uniqueness_for_community
 
     # Convenience helpers (invitable is the community)
@@ -18,18 +20,8 @@ module BetterTogether
       ensure_community_membership!(person)
     end
 
-    # Only someone who manages the community's roles may hand out more than the default member role.
-    def role_within?(person)
-      return true if role.blank? || role == community&.default_member_role
-
-      community.present? && person.is_a?(BetterTogether::Person) &&
-        person.permitted_to?('manage_community_roles', community)
-    end
-
-    # The role acceptance grants: rechecked then, so an invitation cannot carry more than its inviter may give.
-    def granted_role
-      role if role_within?(inviter)
-    end
+    def offered_role = role
+    def offered_community = community
 
     def url_for_review
       BetterTogether::Engine.routes.url_helpers.community_url(
