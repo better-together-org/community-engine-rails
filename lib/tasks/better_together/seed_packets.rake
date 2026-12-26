@@ -22,12 +22,13 @@ namespace :better_together do # rubocop:disable Metrics/BlockLength
       run_packet.call(ENV['APPLY'] == '1')
     end
 
-    desc 'Export everything a platform owns as a seed packet (PLATFORM=identifier OUT=empty-dir [PEOPLE=0 to leave people out]).'
-    task export: :environment do
+    desc 'Full export, private content and personal data included (PLATFORM=identifier OUT=empty-dir [PEOPLE=0]).' # rubocop:disable Layout/LineLength
+    task export: :environment do # rubocop:disable Metrics/BlockLength
       identifier = ENV.fetch('PLATFORM') { abort 'PLATFORM=<platform identifier> is required' }
       out = ENV.fetch('OUT') { abort 'OUT=/path/to/empty-directory is required' }
       platform = BetterTogether::Platform.find_by(identifier:) || abort("No platform with identifier #{identifier}")
       result = BetterTogether::Seeds::PlatformExport.call(platform:, destination: out, include_people: ENV['PEOPLE'] != '0')
+      Rails.logger.info("[seeds] full export of #{platform.identifier} to #{result.path}: #{result.counts}")
       puts JSON.pretty_generate(path: result.path, counts: result.counts, warnings: result.warnings)
     end
   end

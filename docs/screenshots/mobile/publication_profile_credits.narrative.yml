@@ -1,0 +1,13 @@
+---
+title: Publications
+audience:
+- community_member
+- platform_organizer
+journey_step: Issues and articles the viewer may read, with the roles held.
+callouts:
+- :id: publication_profile_credits
+  :title: Publications
+  :description: Issues and articles the viewer may read, with the roles held.
+accessibility_notes: Lists and headings keep their order for screen readers.
+slug: publication_profile_credits
+device: mobile

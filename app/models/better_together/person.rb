@@ -393,11 +393,16 @@ module BetterTogether
     end
 
     def content_contribution_records
-      contribution_records.where(authorable_type: ['BetterTogether::Page', 'BetterTogether::Post'])
+      contribution_records.where(authorable_type: BetterTogether::Authorable.listable_models.map(&:name))
     end
 
     def handle
       identifier
+    end
+
+    # Label in the content pickers' search results.
+    def picker_label
+      select_option_title
     end
 
     def select_option_title

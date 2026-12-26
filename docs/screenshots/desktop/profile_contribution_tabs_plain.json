@@ -1,0 +1,11 @@
+{
+  "name": "profile_contribution_tabs_plain",
+  "device": "desktop",
+  "url": "/en/p/person-d11e951b2e3d40a2ee3c",
+  "title": "Ann Writer | People | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "profile_contribution_tabs",
+  "flow": "contribution_tabs",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_contribution_tabs_spec.rb"
+}

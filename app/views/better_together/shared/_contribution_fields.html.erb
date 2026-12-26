@@ -2,10 +2,12 @@
                                                                BetterTogether::ContributionsHelper::ROBOT_AUTHOR_TYPE]) ||
                           BetterTogether::ContributionsHelper::PERSON_AUTHOR_TYPE %>
 <% selected_author_id = form.object.author_id&.to_s %>
-<% contributor_options = selected_author_type == BetterTogether::ContributionsHelper::ROBOT_AUTHOR_TYPE ? robot_options : person_options %>
+<% robot_selected = selected_author_type == BetterTogether::ContributionsHelper::ROBOT_AUTHOR_TYPE %>
+<% selected_person = form.object.author unless robot_selected %>
+<% person_options = selected_person ? [[selected_person.select_option_title, selected_person.id.to_s]] : [] %>
 <% input_id_prefix = form.object_name.to_s.gsub(/[^a-zA-Z0-9]+/, '_').gsub(/_+\z/, '') %>
 
-<div class="col-12 col-lg-6 nested-fields"
+<div class="col-12 col-lg-6 nested-fields contribution-entry<%= ' d-none' if form.object.marked_for_destruction? %>"
      data-new-record="<%= form.object.new_record? %>"
      data-better_together--contribution-assignments-target="entry">
   <div class="card border-0 bg-body-tertiary shadow-sm h-100">
@@ -74,14 +76,36 @@
       </div>
 
       <div class="col-md-6">
-        <%= form.label :author_id, t('better_together.contributions.form.contributor', default: 'Contributor'), class: 'form-label' %>
-        <%= form.select :author_id,
-                        options_for_select(contributor_options, selected_author_id),
-                        { include_blank: t('better_together.contributions.form.select_contributor', default: 'Select contributor') },
-                        class: "form-select#{' is-invalid' if form.object.errors[:author_id].any?}",
-                        'data-better_together--contribution-assignments-target': 'contributorSelect' %>
+        <div class="<%= 'd-none' if robot_selected %>" data-better_together--contribution-assignments-target="personWrapper">
+          <%= form.label :author_id, t('better_together.contributions.form.contributor', default: 'Contributor'), class: 'form-label' %>
+          <%= form.select :author_id,
+                          options_for_select(person_options, selected_author_id),
+                          { include_blank: t('better_together.contributions.form.search_people') },
+                          class: "form-select#{' is-invalid' if form.object.errors[:author_id].any?}",
+                          disabled: robot_selected,
+                          'data-controller': 'better_together--slim-select',
+                          'data-better_together--contribution-assignments-target': 'personSelect',
+                          'data-better_together--slim-select-options-value': {
+                            keepSelection: true,
+                            settings: { allowDeselect: true, searchPlaceholder: t('better_together.contributions.form.search_people'),
+                                        searchHighlight: true, closeOnSelect: true, openPosition: 'down', addToBody: false },
+                            ajax: { url: resource_search_content_blocks_path(resource_class: 'BetterTogether::Person',
+                                                                            locale: I18n.locale) }
+                          }.to_json %>
+        </div>
+        <div class="<%= 'd-none' unless robot_selected %>" data-better_together--contribution-assignments-target="robotWrapper">
+          <%= form.label :author_id, t('better_together.contributions.form.contributor', default: 'Contributor'),
+                         class: 'form-label', for: "#{input_id_prefix}_robot_author_id" %>
+          <%= form.select :author_id,
+                          options_for_select(robot_options, (selected_author_id if robot_selected)),
+                          { include_blank: t('better_together.contributions.form.select_contributor', default: 'Select contributor') },
+                          id: "#{input_id_prefix}_robot_author_id",
+                          class: "form-select#{' is-invalid' if form.object.errors[:author_id].any?}",
+                          disabled: !robot_selected,
+                          'data-better_together--contribution-assignments-target': 'robotSelect' %>
+        </div>
         <% if form.object.errors[:author_id].any? %>
-          <div class="invalid-feedback d-block">
+          <div class="invalid-feedback d-block text-danger-emphasis">
             <%= form.object.errors[:author_id].join(', ') %>
           </div>
         <% end %>
@@ -94,8 +118,22 @@
                         {},
                         class: "form-select#{' is-invalid' if form.object.errors[:role].any?}" %>
         <% if form.object.errors[:role].any? %>
-          <div class="invalid-feedback d-block">
+          <div class="invalid-feedback d-block text-danger-emphasis">
             <%= form.object.errors[:role].join(', ') %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="col-md-6">
+        <%= form.label :pages, t('better_together.contributions.form.pages'), class: 'form-label' %>
+        <%= form.text_field :pages,
+                            maxlength: 50,
+                            aria: { describedby: "#{input_id_prefix}_pages_help" },
+                            class: "form-control#{' is-invalid' if form.object.errors[:pages].any?}" %>
+        <div class="form-text" id="<%= input_id_prefix %>_pages_help"><%= t('better_together.contributions.form.pages_help') %></div>
+        <% if form.object.errors[:pages].any? %>
+          <div class="invalid-feedback d-block text-danger-emphasis">
+            <%= form.object.errors[:pages].join(', ') %>
           </div>
         <% end %>
       </div>

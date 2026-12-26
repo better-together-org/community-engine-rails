@@ -1,0 +1,48 @@
+<% content_for :page_title, "#{volume_label(@volume)} | #{@publication.title}" %>
+<% content_for :meta_description, publication_summary(@volume.description) if @volume.description.present? %>
+
+<div class="container my-4" id="<%= dom_id(@volume) %>">
+  <%= render 'better_together/publications/breadcrumbs', publication: @publication,
+             current: t('better_together.publications.volume_number', number: @volume.number) %>
+
+  <header class="mb-4">
+    <h1><%= @volume.title.presence || volume_label(@volume) %></h1>
+    <div class="trix-content"><%= @volume.description %></div>
+    <% if @issues.any? %>
+      <% dates = @issues.filter_map(&:issue_date).minmax.compact.map { |date| publication_date(date) }.uniq %>
+      <p class="text-body-secondary mb-0 publication-volume-summary">
+        <%= [t('better_together.publications.issue_count', count: @issues.size),
+             dates.join(" \u2013 ").presence].compact.join(" \u00b7 ") %>
+      </p>
+    <% end %>
+  </header>
+
+  <% if current_person && policy(@volume).update? %>
+    <div class="d-flex flex-wrap gap-2 mb-3 publication-actions">
+      <%= link_to t('better_together.publications.form.edit_volume'),
+                  better_together.edit_publication_volume_path(@publication.identifier, @volume.number,
+                                                               locale: I18n.locale),
+                  class: 'btn btn-outline-primary', id: 'edit-publication-volume-btn' %>
+      <% if policy(BetterTogether::PublicationIssue.new(volume: @volume)).create? %>
+        <%= link_to t('better_together.publications.form.new_issue'),
+                    better_together.new_publication_issue_path(@publication.identifier, @volume.number,
+                                                               locale: I18n.locale),
+                    class: 'btn btn-outline-primary', id: 'new-publication-issue-btn' %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @issues.empty? %>
+    <p class="text-body-secondary"><%= t('better_together.publications.no_issues') %></p>
+  <% end %>
+  <% @issues.each do |issue| %>
+    <%= render 'better_together/publication_issues/summary', issue:, articles: @articles.fetch(issue.id, []) %>
+  <% end %>
+
+  <%= render 'better_together/publications/neighbours',
+             previous_link: @previous_volume && [volume_label(@previous_volume),
+                                                 volume_page_path(@previous_volume)],
+             next_link: @next_volume && [volume_label(@next_volume), volume_page_path(@next_volume)],
+             all_label: t('better_together.publications.all_volumes', name: @publication.title),
+             all_path: publication_page_path(@publication) %>
+</div>

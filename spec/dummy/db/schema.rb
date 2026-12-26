@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -391,7 +391,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.uuid "commentable_id", null: false
     t.string "permission", default: "inherit", null: false
     t.string "visibility", default: "inherit", null: false
+    t.uuid "platform_id"
     t.index ["commentable_type", "commentable_id"], name: "bt_comment_configs_on_commentable", unique: true
+    t.index ["platform_id"], name: "bt_comment_configs_on_platform"
   end
 
   create_table "better_together_comments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -1745,7 +1747,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.string "ended_reason"
     t.string "source", default: "direct", null: false
     t.index ["ends_at"], name: "index_better_together_person_community_memberships_on_ends_at"
-    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_community_membership_member_role_start", unique: true, nulls_not_distinct: true, where: "((status)::text <> 'ended'::text)"
+    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_community_membership_member_role_start", unique: true, where: "((status)::text <> 'ended'::text)", nulls_not_distinct: true
     t.index ["joinable_id"], name: "person_community_membership_by_joinable"
     t.index ["member_id"], name: "person_community_membership_by_member"
     t.index ["platform_id"], name: "idx_on_platform_id_5fd57e5d06"
@@ -1884,7 +1886,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.string "ended_reason"
     t.string "source", default: "direct", null: false
     t.index ["ends_at"], name: "index_better_together_person_platform_memberships_on_ends_at"
-    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_platform_membership_member_role_start", unique: true, nulls_not_distinct: true, where: "((status)::text <> 'ended'::text)"
+    t.index ["joinable_id", "member_id", "role_id", "starts_at"], name: "unique_person_platform_membership_member_role_start", unique: true, where: "((status)::text <> 'ended'::text)", nulls_not_distinct: true
     t.index ["joinable_id"], name: "person_platform_membership_by_joinable"
     t.index ["member_id"], name: "person_platform_membership_by_member"
     t.index ["role_id"], name: "person_platform_membership_by_role"
@@ -2211,6 +2213,80 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.index ["platform_id"], name: "index_better_together_posts_on_platform_id"
     t.index ["privacy"], name: "by_better_together_posts_privacy"
     t.index ["published_at"], name: "by_post_publication_date"
+  end
+
+  create_table "better_together_publication_articles", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "publication_issue_id", null: false
+    t.string "identifier", limit: 100, null: false
+    t.integer "start_page"
+    t.integer "position", default: 0, null: false
+    t.uuid "platform_id", null: false
+    t.index ["platform_id", "identifier"], name: "idx_bt_publication_articles_on_platform_identifier", unique: true
+    t.index ["platform_id"], name: "by_publication_articles_platform"
+    t.index ["publication_issue_id"], name: "by_publication_articles_publication_issue"
+  end
+
+  create_table "better_together_publication_issue_pages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "publication_issue_id", null: false
+    t.integer "number", null: false
+    t.uuid "platform_id", null: false
+    t.index ["platform_id"], name: "by_publication_issue_pages_platform"
+    t.index ["publication_issue_id", "number"], name: "idx_bt_publication_issue_pages_on_issue_number", unique: true
+  end
+
+  create_table "better_together_publication_issues", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "publication_volume_id", null: false
+    t.uuid "upload_id"
+    t.integer "number", null: false
+    t.date "issue_date"
+    t.integer "page_count"
+    t.datetime "published_at"
+    t.string "privacy", limit: 50, default: "private", null: false
+    t.uuid "platform_id", null: false
+    t.index ["platform_id"], name: "by_publication_issues_platform"
+    t.index ["privacy"], name: "by_better_together_publication_issues_privacy"
+    t.index ["publication_volume_id", "number"], name: "idx_bt_publication_issues_on_number", unique: true
+    t.index ["publication_volume_id"], name: "by_publication_issues_publication_volume"
+    t.index ["published_at"], name: "by_publication_issues_published_at"
+    t.index ["upload_id"], name: "by_publication_issues_upload"
+  end
+
+  create_table "better_together_publication_volumes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "publication_id", null: false
+    t.integer "number", null: false
+    t.integer "year"
+    t.uuid "platform_id", null: false
+    t.index ["platform_id"], name: "by_publication_volumes_platform"
+    t.index ["publication_id", "number"], name: "idx_bt_publication_volumes_on_number", unique: true
+    t.index ["publication_id"], name: "by_publication_volumes_publication"
+  end
+
+  create_table "better_together_publications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "identifier", limit: 100, null: false
+    t.uuid "community_id", null: false
+    t.datetime "published_at"
+    t.string "privacy", limit: 50, default: "private", null: false
+    t.uuid "platform_id", null: false
+    t.index ["community_id"], name: "by_publications_community"
+    t.index ["platform_id", "identifier"], name: "idx_bt_publications_on_platform_identifier", unique: true
+    t.index ["platform_id"], name: "by_publications_platform"
+    t.index ["privacy"], name: "by_better_together_publications_privacy"
+    t.index ["published_at"], name: "by_publications_published_at"
   end
 
   create_table "better_together_quota_balances", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3051,6 +3127,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_checklist_items", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_checklists", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_checklists", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_comment_configs", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_comments", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_comments", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_communities", "better_together_people", column: "creator_id"
@@ -3275,6 +3352,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_posts", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_posts", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_posts", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_publication_articles", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_publication_articles", "better_together_publication_issues", column: "publication_issue_id"
+  add_foreign_key "better_together_publication_issue_pages", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_publication_issue_pages", "better_together_publication_issues", column: "publication_issue_id"
+  add_foreign_key "better_together_publication_issues", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_publication_issues", "better_together_publication_volumes", column: "publication_volume_id"
+  add_foreign_key "better_together_publication_issues", "better_together_uploads", column: "upload_id", on_delete: :nullify
+  add_foreign_key "better_together_publication_volumes", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_publication_volumes", "better_together_publications", column: "publication_id"
+  add_foreign_key "better_together_publications", "better_together_communities", column: "community_id"
+  add_foreign_key "better_together_publications", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_quota_balances", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_quota_balances", "better_together_quotas", column: "quota_id"
   add_foreign_key "better_together_quota_grants", "better_together_platforms", column: "platform_id"

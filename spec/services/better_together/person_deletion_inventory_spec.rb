@@ -28,7 +28,7 @@ RSpec.describe BetterTogether::PersonDeletionInventory do
 
   it 'splits generic creatable creator entries by concrete model' do
     page = create(:better_together_page, creator: person)
-    BetterTogether::Authorship.create!(author: person, authorable: page, creator: person)
+    BetterTogether::Authorship.find_or_create_by!(author: person, authorable: page).update!(creator: person)
     create(:better_together_seed, :created_by_person, creator: person)
 
     inventory = described_class.call(person:)

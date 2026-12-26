@@ -14,7 +14,10 @@ RSpec.describe BetterTogether::Search::Registry do
           'BetterTogether::Joatu::Offer',
           'BetterTogether::Joatu::Request',
           'BetterTogether::Page',
-          'BetterTogether::Post'
+          'BetterTogether::Post',
+          'BetterTogether::Publication',
+          'BetterTogether::PublicationArticle',
+          'BetterTogether::PublicationIssue'
         ]
       )
     end

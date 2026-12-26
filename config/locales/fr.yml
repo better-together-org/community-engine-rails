@@ -686,6 +686,7 @@ fr:
       better_together/content/people_block: Personnes
       better_together/content/platform_block: Plateforme
       better_together/content/posts_block: Publications
+      better_together/content/publication_issues_block: Numéros de publication
       better_together/content/quote_block: Citation
       better_together/content/rich_text: Texte Enrichi
       better_together/content/statistics_block: Statistiques
@@ -732,6 +733,18 @@ fr:
       better_together/platform_domain: Domaine de plateforme
       better_together/platform_invitation: Invitation à la Plateforme
       better_together/post: Publication
+      better_together/publication:
+        one: Publication
+        other: Publications
+      better_together/publication_article:
+        one: Article de publication
+        other: Articles de publication
+      better_together/publication_issue:
+        one: Numéro de publication
+        other: Numéros de publication
+      better_together/publication_volume:
+        one: Volume de publication
+        other: Volumes de publication
       better_together/redirect: Redirection
       better_together/resource_permission: Autorisation des Ressources
       better_together/role: Rôle
@@ -991,7 +1004,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1032,6 +1045,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'
@@ -1358,7 +1387,8 @@ fr:
           select_prompt: "— Sélectionner une zone de navigation —"
         pdf_reader_block:
           close: Fermer le lecteur
-          download: Télécharger
+          current_file: Fichier actuel
+          download: Télécharger le PDF (%{size})
           empty: Ce fichier n’est pas disponible.
           frame_title: "%{name}, lecteur PDF"
           fullscreen: Plein écran
@@ -1380,6 +1410,10 @@ fr:
             newest: Plus récents d’abord
         posts_block:
           empty: Aucune publication à afficher.
+        publication_issues_block:
+          all_issues: Tous les numéros de %{name}
+          item_limit: Nombre de numéros à afficher
+          select_prompt: Choisissez une publication
         resource_block:
           all_communities: Toutes les communautés (à l'échelle de la plateforme)
           resource_ids_help: Si défini, seuls ces enregistrements seront affichés,
@@ -1469,6 +1503,8 @@ fr:
         entry_help: Choisissez un type de contributeur, un contributeur et un rôle.
         heading: Contributeurs
         new_entry: Nouveau contributeur
+        pages: Pages
+        pages_help: Numéros de page pour ce crédit, par exemple 12-15.
         person: Personne
         preview_heading: Aperçu de l'attribution des contributeurs
         preview_hint: Voici comment la mention des contributeurs apparaîtra lorsque
@@ -1477,7 +1513,27 @@ fr:
         remove: Retirer le contributeur
         robot: Robot
         role: Rôle
+        search_people: Rechercher une personne
         select_contributor: Sélectionner un contributeur
+      role_names:
+        artist: Artiste
+        author: Texte
+        cover_artist: Illustration de couverture
+        editor: Édition
+        photographer: Photographie
+        translator: Traduction
+      roles:
+        artist: Artistes
+        author: Auteurs
+        cover_artist: Artistes de couverture
+        editor: Éditeurs
+        exchange_initiator: Initiateurs de l’échange
+        exchange_participant: Participants à l’échange
+        idea_source: Sources d’idées
+        moderator: Modérateurs
+        photographer: Photographes
+        reviewer: Réviseurs
+        translator: Traducteurs
     conversation_mailer:
       new_message_notification:
         from_address: Nouveau message via %{from_address}
@@ -4320,6 +4376,96 @@ fr:
         platform: Cette plateforme n'est pas publique, donc ce contenu n'est visible
           que comme %{level} pour le moment. Il sera publié au niveau choisi dès que
           la plateforme deviendra publique.
+    publications:
+      all_issues_in: 'Tous les numéros : %{name}'
+      all_volumes: Tous les volumes de %{name}
+      article_by: "%{title}, par %{names}"
+      breadcrumb: Fil d’Ariane
+      contents: Sommaire
+      contributors_tab: Collaborateurs
+      download_pdf: Télécharger le PDF (%{size})
+      draft: Brouillon
+      edited_by: 'Édition : %{names}'
+      facts:
+        editor:
+          one: Rédacteur en chef
+          other: Rédacteurs en chef
+        length: Longueur
+        pdf: PDF
+        published: Publié
+      file: Lire ce numéro
+      form:
+        add_article: Ajouter un article
+        article_title: Titre de l’article
+        cancel: Annuler
+        delete_issue: Supprimer le numéro
+        delete_issue_warning: Supprimer ce numéro et son sommaire ?
+        delete_publication: Supprimer la publication
+        delete_publication_warning: Supprimer cette publication avec tous ses volumes,
+          numéros et articles ?
+        delete_volume: Supprimer le volume
+        delete_volume_warning: Supprimer ce volume avec tous ses numéros et articles
+          ?
+        edit: Modifier %{name}
+        edit_issue: Modifier le numéro
+        edit_publication: Modifier la publication
+        edit_volume: Modifier le volume
+        existing_file: Utiliser un fichier déjà ajouté
+        file: Fichier du numéro
+        file_not_available: n’est pas un fichier que vous pouvez utiliser
+        file_not_public: 'Les lecteurs ne peuvent pas encore ouvrir le fichier : il
+          n’est pas public.'
+        issue_date: Date du numéro
+        issue_number: Numéro de l’édition
+        make_file_public: Rendre ce fichier public pour que le lectorat puisse l’ouvrir
+        new_article: Nouvel article
+        new_issue: Nouveau numéro
+        new_publication: Nouvelle publication
+        new_volume: Nouveau volume
+        no_file: Aucun fichier
+        not_a_pdf: doit être un PDF
+        order: Ordre
+        page_count: Nombre de pages
+        page_image_name: 'Ces noms de fichier ne se terminent pas par un numéro de
+          page : %{name}'
+        page_image_repeated: 'Deux de ces fichiers ont le même numéro de page : %{name}'
+        page_images: Images des pages
+        page_images_count:
+          one: 1 image de page actuellement.
+          other: "%{count} images de pages actuellement."
+          zero: Aucune image de page pour le moment.
+        page_images_help: Images de pages, affichées avec les collaborateurs de la
+          page. Terminez chaque nom de fichier par son numéro de page, par exemple
+          page-3.jpg.
+        published_at: Publier le
+        remove_article: Retirer l’article
+        remove_page_images: Retirer les images de pages actuelles
+        save: Enregistrer
+        send_file: Ou ajouter un PDF
+        start_page: Page de début
+        volume_number: Numéro du volume
+        year: Année
+      issue_count:
+        one: "%{count} numéro"
+        other: "%{count} numéros"
+      issue_number: Numéro %{number}
+      issue_roles: 'Dans ce numéro : %{roles}'
+      month_format: "%B %Y"
+      neighbours: Précédent et suivant
+      no_issues: Aucun numéro n’a encore été publié.
+      none: Il n’y a pas encore de publications.
+      overview_tab: Aperçu
+      page_number: Page %{number}
+      page_total:
+        one: "%{count} page"
+        other: "%{count} pages"
+      page_unknown: Page non précisée
+      read_from_page: Lire %{title} à partir de la page %{number}
+      report: Signaler ce numéro
+      role_total: "%{role} : %{count}"
+      title: Publications
+      volume_number: Volume %{number}
+      whole_issue: Tout le numéro
     quota_grants:
       created: Dérogation de quota créée.
       edit:
@@ -6031,11 +6177,14 @@ fr:
     messages:
       accepted: doit être accepté(e)
       already_confirmed: a déjà été confirmé(e)
+      already_credited: est déjà crédité dans ce rôle
       blank: doit être rempli(e)
+      cannot_move: ne peut pas être déplacé vers une autre publication
       confirmation: ne concorde pas avec %{attribute}
       confirmation_period_expired: doit être confirmé(e) en %{period}, veuillez en
         demander un(e) autre
       denied_for_trusted_domain: ne peut pas être accordé par un domaine de courriel
+      duplicate_contribution: La même personne figure deux fois dans le même rôle
       empty: doit être rempli(e)
       equal_to: doit être égal à %{count}
       even: doit être pair
@@ -6062,6 +6211,9 @@ fr:
         one: 'une erreur a empêché ce (cet ou cette) %{resource} d’être enregistré(e) :'
         other: "%{count} erreurs ont empêché ce (cet ou cette) %{resource} d’être
           enregistré(e) :"
+      not_the_publication_platform: doit être sur la même plateforme que la publication
+      not_the_record_platform: doit être la même plateforme que celle de la fiche
+        créditée
       odd: doit être impair
       other_than: doit être différent de %{count}
       present: doit être vide
@@ -6737,11 +6889,12 @@ fr:
       host_dashboard: Tableau de Bord Hôte
     confirm_delete: Confirmer la suppression
     seed_export:
-      description: 'Téléchargez tout ce que possède cette plateforme sous forme de
-        paquet de semences : contenu, fichiers, navigation, redirections, rôles, ainsi
-        que ses personnes et adhésions. Les identifiants de connexion ne sont jamais
-        inclus. Vous pouvez importer le paquet lors de la mise en place d’une plateforme
-        sur un autre hôte.'
+      description: 'Téléchargez sous forme de paquet de semences ce que vous pouvez
+        consulter sur cette plateforme : contenu, fichiers, navigation, redirections,
+        rôles, personnes et adhésions. Le contenu privé que vous ne pouvez pas consulter
+        est omis ; l’opérateur du serveur peut faire une exportation complète. Les
+        identifiants de connexion ne sont jamais inclus. Vous pouvez importer le paquet
+        lors de la mise en place d’une plateforme sur un autre serveur.'
       download: Télécharger le paquet
       refresh: Actualiser
       start: Préparer l’exportation

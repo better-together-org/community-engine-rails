@@ -12,6 +12,9 @@ module BetterTogether
     TRANSLATOR_ROLE = 'translator'
     IDEA_SOURCE_ROLE = 'idea_source'
     MODERATOR_ROLE = 'moderator'
+    PHOTOGRAPHER_ROLE = 'photographer'
+    ARTIST_ROLE = 'artist'
+    COVER_ARTIST_ROLE = 'cover_artist'
     EXCHANGE_INITIATOR_ROLE = 'exchange_initiator'
     EXCHANGE_PARTICIPANT_ROLE = 'exchange_participant'
 
@@ -30,6 +33,10 @@ module BetterTogether
     # Per-request creator context for assigning creator_id during author adds
     thread_mattr_accessor :creator_context_id
 
+    PAGES_FORMAT = /\A[0-9ivxlcdm ,\-\u2013]*\z/i
+
+    # prepend: the record's platform wins over the request's platform that PlatformScoped would assign.
+    before_validation :assign_platform_from_authorable, on: :create, prepend: true
     before_validation :assign_creator_from_context, on: :create
     before_validation :normalize_role_and_contribution_type
 
@@ -53,6 +60,8 @@ module BetterTogether
                polymorphic: true
 
     validates :author_type, inclusion: { in: AUTHOR_TYPES }
+    # A form row with nobody picked must be a form error, not a database one.
+    validates :author_id, presence: true
     alias contributor author
     alias contributable authorable
 
@@ -67,15 +76,30 @@ module BetterTogether
         role
         contribution_type
         position
+        pages
       ]
     end
 
     validates :role, presence: true, format: { with: /\A[a-z0-9_]+\z/ }
     validates :contribution_type, presence: true, format: { with: /\A[a-z0-9_]+\z/ }
+    validate :credit_not_already_held, if: :credit_identity_changed?
+    validates :pages, length: { maximum: 50 }, format: { with: PAGES_FORMAT }, allow_blank: true,
+                      if: :details_changed?
+    validate :platform_matches_authorable,
+             if: -> { new_record? || platform_id_changed? || authorable_id_changed? || authorable_type_changed? }
 
     # Notify authors when they are added to or removed from a Page
     after_commit :notify_added_to_page, on: :create
     after_commit :notify_removed_from_page, on: :destroy
+
+    # Where in the work the credited contribution appears, such as "12-15".
+    def pages
+      details&.fetch('pages', nil)
+    end
+
+    def pages=(value)
+      self.details = (details || {}).except('pages').merge({ 'pages' => value.to_s.strip.presence }.compact)
+    end
 
     def author_role?
       role == AUTHOR_ROLE
@@ -98,7 +122,51 @@ module BetterTogether
       ]
     end
 
+    protected
+
+    def credit_identity_changed?
+      new_record? || %w[author_id author_type role contribution_type authorable_id authorable_type].any? do |name|
+        attribute_changed?(name)
+      end
+    end
+
     private
+
+    def credit_not_already_held
+      return if author_id.blank?
+
+      held = self.class.where(same_credit_conditions).where.not(id: [id, *replaced_credit_ids].compact)
+      errors.add(:author_id, :already_credited) if held.exists?
+    end
+
+    def same_credit_conditions
+      { author_id:, author_type:, authorable_type:, authorable_id:, role:, contribution_type: }
+    end
+
+    # Saved credits that the same form save removes or rewrites; their stored values no longer count.
+    # The record itself checks the submitted rows against each other.
+    def replaced_credit_ids
+      return [] unless association(:authorable).loaded? && authorable.respond_to?(:contributions)
+
+      authorable.association(:contributions).target
+                .select { |row| row.persisted? && (row.marked_for_destruction? || row.credit_identity_changed?) }
+                .map(&:id)
+    end
+
+    def authorable_platform_id
+      authorable.platform_id if authorable.respond_to?(:platform_id)
+    end
+
+    def assign_platform_from_authorable
+      self.platform_id ||= authorable_platform_id
+    end
+
+    def platform_matches_authorable
+      expected = authorable_platform_id
+      return if expected.blank? || platform_id.blank? || platform_id == expected
+
+      errors.add(:platform, :not_the_record_platform)
+    end
 
     def assign_creator_from_context
       self.creator_id ||= self.class.creator_context_id

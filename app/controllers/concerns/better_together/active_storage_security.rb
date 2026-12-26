@@ -151,6 +151,9 @@ module BetterTogether
       # policy (evaluated as an anonymous viewer) so markup and media agree.
       return BetterTogether::Content::BlockPolicy.new(nil, record).show? if record.is_a?(BetterTogether::Content::Block)
 
+      # Drafts and children of a hidden publication keep a public privacy value, so ask the policy.
+      return Pundit.policy(nil, record).show? if record.is_a?(BetterTogether::PublicationPlatformConsistency)
+
       record.respond_to?(:effective_privacy_public?) ? record.effective_privacy_public? : record.privacy_public?
     end
 

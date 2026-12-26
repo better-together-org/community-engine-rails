@@ -90,14 +90,32 @@ module BetterTogether
         resource_klass = resolve_resource_class(resource_class_name)
         return render json: [], status: :unprocessable_content if resource_klass.nil?
 
+        # Block visibility does not account for the pages a block sits on, so blocks stay with content managers.
+        authorize resource_class, :search_blocks? if resource_klass <= BetterTogether::Content::Block
+
         scope = policy_scope(resource_klass)
-        scope = search_scope(scope, search_term) if search_term.present?
-        options = scope.limit(50).map { |record| { value: record.id, text: record.try(:picker_label) || record.to_s } }
+        scope = search_term.present? ? search_scope(scope, search_term) : browse_order(resource_klass, scope)
+        records = scope.limit(50).to_a
+        # The search join loads only the matching translations, so labels need the records read again.
+        records = reload_in_order(resource_klass, records) if search_term.present?
+        options = records.map { |record| { value: record.id, text: record.try(:picker_label) || record.to_s } }
 
         render json: options
       end
 
       private
+
+      # The list shown before anything is typed. People read best by name.
+      def browse_order(resource_klass, scope)
+        return scope unless resource_klass == BetterTogether::Person
+
+        # The policy scope is SELECT DISTINCT, so the name order is applied around it.
+        BetterTogether::Person.where(id: scope.reorder(nil).select(:id)).i18n.order(name: :asc)
+      end
+
+      def reload_in_order(resource_klass, records)
+        resource_klass.where(id: records.map(&:id)).index_by(&:id).values_at(*records.map(&:id))
+      end
 
       def resolve_resource_class(class_name)
         return unless ALLOWED_RESOURCE_SEARCH_CLASSES.include?(class_name)

@@ -85,3 +85,17 @@ This keeps attribution readable in the browsing UI without forcing readers into 
 - add explicit contribution rendering for roles beyond author
 - expand contributable coverage to governance, moderation, surveys, and financial records
 - extend GitHub-native contribution import beyond pages and posts into broader governed records where that attribution is meaningful
+
+## Crediting from a form
+
+- Roles: each authorable model lists its roles with `contribution_roles`; `cover_artist` is not offered on pages or posts. Labels are under `better_together.contributions.roles`.
+- People are searched on demand through `content/blocks#resource_search`, limited by `PersonPolicy::Scope`. Platform content managers, people who may create pages or posts, and credited authors or editors may call it.
+- A credit may carry page numbers (`details['pages']`). Other `details` keys are kept.
+- One credit per contributor, role and contribution type on a record, and on the record's platform.
+- `Authorable.listable_models` names the records whose credits appear on profiles and contributor listings.
+
+![Crediting process](../../diagrams/exports/png/contribution_credit_process.png)
+![Contributor search flow](../../diagrams/exports/png/contributor_search_flow.png)
+![Credit model](../../diagrams/exports/png/contribution_credit_model.png)
+
+Screenshots: `docs/screenshots/{desktop,mobile}/contribution_fields_*.png`.

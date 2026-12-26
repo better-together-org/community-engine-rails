@@ -1,8 +1,8 @@
 {
   "name": "platform_seed_export",
   "device": "desktop",
-  "url": "/en/platforms/platform-020261a6fc3f50ab0b9e",
-  "title": "Zboncak Group 77fc2c | Platforms | Test Host Community",
+  "url": "/en/platforms/platform-53364a756f0ff94487d7",
+  "title": "Watsica-Yost e57e15 | Platforms | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "platform_seed_export",
@@ -17,28 +17,28 @@
       ],
       "target": {
         "x": 96.5,
-        "y": 1176.0,
+        "y": 1200.0,
         "width": 138.921875,
         "height": 31.0,
         "right": 235.421875,
-        "bottom": 1207.0,
+        "bottom": 1231.0,
         "center_x": 165.9609375,
-        "center_y": 1191.5
+        "center_y": 1215.5
       },
       "avoid": {
         "x": 96.5,
-        "y": 1176.0,
+        "y": 1200.0,
         "width": 138.921875,
         "height": 31.0,
         "right": 235.421875,
-        "bottom": 1207.0,
+        "bottom": 1231.0,
         "center_x": 165.9609375,
-        "center_y": 1191.5
+        "center_y": 1215.5
       },
       "placement": {
         "side": "right",
         "x": 255.42,
-        "y": 1112.5,
+        "y": 1136.5,
         "width": 380,
         "height": 158,
         "score": 1204.578125
@@ -52,23 +52,23 @@
       ],
       "target": {
         "x": 96.5,
-        "y": 1207.0,
+        "y": 1231.0,
         "width": 121.59375,
         "height": 31.0,
         "right": 218.09375,
-        "bottom": 1238.0,
+        "bottom": 1262.0,
         "center_x": 157.296875,
-        "center_y": 1222.5
+        "center_y": 1246.5
       },
       "avoid": {
         "x": 96.5,
-        "y": 1207.0,
+        "y": 1231.0,
         "width": 121.59375,
         "height": 31.0,
         "right": 218.09375,
-        "bottom": 1238.0,
+        "bottom": 1262.0,
         "center_x": 157.296875,
-        "center_y": 1222.5
+        "center_y": 1246.5
       },
       "placement": {
         "side": "right",

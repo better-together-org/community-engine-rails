@@ -26,3 +26,16 @@
 // Block picker tiles: a tile and glyph pair that inverts with the mode and keeps AA contrast.
 .bt-picker-tile { color: var(--bs-tertiary-bg); }
 .bt-picker-glyph { color: var(--bs-body-color); }
+
+// Primary-coloured outline text is unreadable on a dark background.
+[data-bs-theme='dark'] .pdf-reader-block .btn-outline-primary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-secondary-color);
+}
+
+// The reader's grey outline buttons are too faint on a dark background.
+[data-bs-theme='dark'] .pdf-reader-block .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-secondary-color);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+}

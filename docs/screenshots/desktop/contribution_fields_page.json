@@ -1,0 +1,48 @@
+{
+  "name": "contribution_fields_page",
+  "device": "desktop",
+  "url": "/en/pages/field-guide/edit",
+  "title": "Edit Field guide | Pages | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_credits",
+  "flow": "credit_contributor",
+  "source_spec": "./spec/docs_screenshots/better_together/contribution_fields_spec.rb",
+  "callouts": [
+    {
+      "selector": ".contribution-entry",
+      "title": "Contributor",
+      "bullets": [
+        "Search for a person, choose a role and, if useful, the pages."
+      ],
+      "target": {
+        "x": 4.0,
+        "y": 568.0,
+        "width": 708.5,
+        "height": 383.1875,
+        "right": 712.5,
+        "bottom": 951.1875,
+        "center_x": 358.25,
+        "center_y": 759.59375
+      },
+      "avoid": {
+        "x": 4.0,
+        "y": 568.0,
+        "width": 708.5,
+        "height": 383.1875,
+        "right": 712.5,
+        "bottom": 951.1875,
+        "center_x": 358.25,
+        "center_y": 759.59375
+      },
+      "placement": {
+        "side": "right",
+        "x": 732.5,
+        "y": 680.59,
+        "width": 380,
+        "height": 158,
+        "score": 727.5
+      }
+    }
+  ]
+}

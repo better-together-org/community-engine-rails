@@ -1,0 +1,15 @@
+<%# locals: (issue:, articles:, upload:, readable:) %>
+<ul class="publication-contents ps-3">
+  <% articles.each do |article| %>
+    <li class="mb-2" id="<%= dom_id(article) %>">
+      <% names = publication_credit_names(article, BetterTogether::Authorship::AUTHOR_ROLE) %>
+      <span class="publication-article-title"><%= names ? t('better_together.publications.article_by', title: article.title, names:) : article.title %></span>
+      <% if article.start_page %>
+        <span class="ms-2 small"><%= publication_page_link(issue, upload, readable, article.start_page, title: article.title) %></span>
+      <% end %>
+      <% if article.summary.present? %>
+        <div class="trix-content small"><%= article.summary %></div>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

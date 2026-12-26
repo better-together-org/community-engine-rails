@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant F as Contributor field
+  participant C as Content::BlocksController
+  participant B as BlockPolicy
+  participant P as PersonPolicy::Scope
+  F->>C: GET content/blocks/resource_search (Person, search)
+  C->>B: resource_search?
+  alt platform content manager, may create pages or posts, or is a credited author or editor
+    B-->>C: allowed
+    C->>P: people this viewer may see on this platform
+    P-->>C: matching people (at most 50)
+    C-->>F: value and label pairs
+  else signed in without a writing role
+    B-->>C: refused
+    C-->>F: no results
+  else signed out or robot
+    C-->>F: not found or refused
+  end

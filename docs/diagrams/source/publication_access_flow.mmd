@@ -1,0 +1,10 @@
+flowchart TD
+  A[Request for a publication record] --> B{On this platform?}
+  B -- No --> X[Refused]
+  B -- Yes --> C{Content manager of the publication's community?}
+  C -- Yes --> Y[Read and change]
+  C -- No --> D{Platform manager, and publication and record published and not private?}
+  D -- Yes --> Y
+  D -- No --> E{Reading, and published, and visible to this person, and the parent too?}
+  E -- Yes --> R[Read only]
+  E -- No --> X

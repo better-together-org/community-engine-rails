@@ -1,0 +1,11 @@
+{
+  "name": "publication_issue_plain",
+  "device": "desktop",
+  "url": "/en/publications/field-notes/volumes/4/issues/2",
+  "title": "Autumn issue | Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb"
+}

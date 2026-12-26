@@ -57,7 +57,13 @@ module BetterTogether
         user.present?
       end
 
+      # Pickers are used wherever content is written. Each result list is still limited by the
+      # searched model's own policy scope.
       def resource_search?
+        platform_content_manager? || content_writer?
+      end
+
+      def search_blocks?
         platform_content_manager?
       end
 
@@ -85,6 +91,31 @@ module BetterTogether
       end
 
       private
+
+      def content_writer?
+        return false unless agent.present?
+
+        # A blank record has no community, which would turn these checks into ones across every platform.
+        community = Current.platform&.community
+        BetterTogether::PostPolicy.new(user, BetterTogether::Post.new(community:)).create? ||
+          BetterTogether::PagePolicy.new(user, BetterTogether::Page.new(community:)).create? ||
+          community_content_manager_here? ||
+          credited_writer_here?
+      end
+
+      # Content managers of any community of this platform, not only its host community.
+      def community_content_manager_here?
+        agent.person_community_memberships.active.map(&:joinable).any? do |community|
+          community.platform_id == Current.platform&.id && permitted_to?('manage_community_content', community)
+        end
+      end
+
+      def credited_writer_here?
+        BetterTogether::Authorship.exists?(
+          author_type: agent.class.name, author_id: agent.id, platform_id: Current.platform&.id,
+          role: [BetterTogether::Authorship::AUTHOR_ROLE, BetterTogether::Authorship::EDITOR_ROLE]
+        )
+      end
 
       def editor_access?
         return true if platform_content_manager?

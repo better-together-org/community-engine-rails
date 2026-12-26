@@ -8,7 +8,7 @@ module BetterTogether
         model_name '::BetterTogether::Authorship'
 
         attributes :author_id, :author_type, :authorable_id, :authorable_type,
-                   :role, :contribution_type, :position
+                   :role, :contribution_type, :position, :pages
 
         has_one :creator, class_name: 'Person'
 
@@ -21,7 +21,7 @@ module BetterTogether
         def self.creatable_fields(_context)
           %i[
             author_id author_type authorable_id authorable_type
-            role contribution_type position
+            role contribution_type position pages
           ]
         end
 

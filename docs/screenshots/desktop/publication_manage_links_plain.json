@@ -1,0 +1,11 @@
+{
+  "name": "publication_manage_links_plain",
+  "device": "desktop",
+  "url": "/en/publications/field-notes",
+  "title": "Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "manage_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_forms_spec.rb"
+}

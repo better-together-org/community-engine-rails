@@ -7,6 +7,10 @@ module BetterTogether
   class Post < PlatformRecord # rubocop:todo Metrics/ClassLength
     include Attachments::Images
     include Authorable
+
+    def self.credits_listable?
+      true
+    end
     include BlockFilterable
     include FriendlySlug
     include Categorizable

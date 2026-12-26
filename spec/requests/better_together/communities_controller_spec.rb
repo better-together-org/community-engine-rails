@@ -508,6 +508,16 @@ RSpec.describe 'BetterTogether::CommunitiesController' do
       delete better_together.community_path(locale:, id: community.slug)
       expect(response).to redirect_to(better_together.communities_path(locale:))
     end
+
+    it 'says why a community that still publishes was not deleted' do
+      create(:better_together_publication, community:)
+
+      expect do
+        delete better_together.community_path(locale:, id: community.slug)
+      end.not_to change(BetterTogether::Community, :count)
+      expect(flash[:alert]).to be_present
+      expect(flash[:notice]).not_to eq(I18n.t('flash.generic.destroyed', resource: I18n.t('resources.community')))
+    end
   end
 
   describe 'GET /:locale/c/:slug (show) - member visibility' do

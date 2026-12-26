@@ -1,0 +1,5 @@
+<%# locals: (upload:, label:, frame_id:, start_page: nil) %>
+<%= tag.div(class: 'pdf-reader-block', **pdf_reader_attributes(label)) do %>
+  <%= render 'better_together/shared/pdf_reader_actions', upload:, label:, frame_id:, start_page: %>
+  <%= render 'better_together/shared/pdf_reader_frame', frame_id: %>
+<% end %>

@@ -673,6 +673,7 @@ uk:
       better_together/content/people_block: Люди
       better_together/content/platform_block: Платформа
       better_together/content/posts_block: Публікації
+      better_together/content/publication_issues_block: Випуски видання
       better_together/content/quote_block: Цитата
       better_together/content/rich_text: Багатий текст
       better_together/content/statistics_block: Статистика
@@ -721,6 +722,26 @@ uk:
       better_together/platform_domain: Домен платформи
       better_together/platform_invitation: Запрошення платформи
       better_together/post: Публікація
+      better_together/publication:
+        few: Видання
+        many: Видань
+        one: Видання
+        other: Видання
+      better_together/publication_article:
+        few: Статті видання
+        many: Статей видання
+        one: Стаття видання
+        other: Статті видання
+      better_together/publication_issue:
+        few: Випуски видання
+        many: Випусків видання
+        one: Випуск видання
+        other: Випуски видання
+      better_together/publication_volume:
+        few: Томи видання
+        many: Томів видання
+        one: Том видання
+        other: Томи видання
       better_together/redirect: Перенаправлення
       better_together/resource_permission: Дозвіл ресурсу
       better_together/role: Роль
@@ -974,7 +995,7 @@ uk:
         time-and-place: Час і місце
       view_call_for_interest: Переглянути заклик до зацікавленості
     categories:
-      back_to_categories: Назад до категорій
+      back_to_categories: Назад до категорій порожнім, щоб не використовувати колір.'
       index:
         new_btn_text: Нова категорія
       save_category: Зберегти категорію
@@ -1015,6 +1036,22 @@ uk:
         completed_message: Чек-лист завершено
         items_title: Елементи
         no_items: Немає елементів для відображення
+    color_field:
+      help: 'Шістнадцятковий код із шести знаків, наприклад #0072B2. Залиште порожнім,
+        щоб не використовувати колір.'
+      picker: Вибрати колір
+      preview: 'Попередній перегляд:'
+      preview_name: Назва категорії
+      swatches:
+        blue: Синій
+        green: Зелений
+        grey: Сірий
+        orange: Помаранчевий
+        purple: Фіолетовий
+        red: Червоний
+        sky: Блакитний
+        yellow: Жовтий
+      use_color: Використовувати колір
     color_mode:
       announce:
         dark: 'Режим кольорів: темний.'
@@ -1344,7 +1381,8 @@ uk:
           select_prompt: "— Виберіть область навігації —"
         pdf_reader_block:
           close: Закрити переглядач
-          download: Завантажити
+          current_file: Поточний файл
+          download: Завантажити PDF (%{size})
           empty: Цей файл недоступний.
           frame_title: "%{name}, переглядач PDF"
           fullscreen: На весь екран
@@ -1365,6 +1403,10 @@ uk:
             newest: Спочатку нові
         posts_block:
           empty: Немає публікацій для відображення.
+        publication_issues_block:
+          all_issues: Усі випуски «%{name}»
+          item_limit: Скільки випусків показувати
+          select_prompt: Виберіть видання
         resource_block:
           all_communities: Усі спільноти (на рівні платформи)
           resource_ids_help: Якщо встановлено, відображатимуться лише ці записи, ігноруючи
@@ -1455,6 +1497,8 @@ uk:
         entry_help: Виберіть тип учасника, самого учасника та роль.
         heading: Учасники внеску
         new_entry: Новий учасник
+        pages: Сторінки
+        pages_help: Номери сторінок для цієї згадки, наприклад 12-15.
         person: Людина
         preview_heading: Попередній перегляд атрибуції учасників
         preview_hint: Так виглядатиме позначення учасників, якщо його відображення
@@ -1463,7 +1507,27 @@ uk:
         remove: Видалити учасника
         robot: Робот
         role: Роль
+        search_people: Знайти особу
         select_contributor: Виберіть учасника
+      role_names:
+        artist: Художник
+        author: Автор
+        cover_artist: Художник обкладинки
+        editor: Редактор
+        photographer: Фотограф
+        translator: Перекладач
+      roles:
+        artist: Художники
+        author: Автори
+        cover_artist: Художники обкладинки
+        editor: Редактори
+        exchange_initiator: Ініціатори обміну
+        exchange_participant: Учасники обміну
+        idea_source: Джерела ідей
+        moderator: Модератори
+        photographer: Фотографи
+        reviewer: Рецензенти
+        translator: Перекладачі
     conversation_mailer:
       new_message_notification:
         from_address: Нове повідомлення через %{from_address}
@@ -4275,6 +4339,101 @@ uk:
         platform: Ця платформа не є публічною, тому цей вміст наразі видимий лише
           як %{level}. Він стане доступним із вибраним рівнем, щойно платформа стане
           публічною.
+    publications:
+      all_issues_in: 'Усі випуски: %{name}'
+      all_volumes: 'Усі томи: %{name}'
+      article_by: "%{title} — %{names}"
+      breadcrumb: Навігаційний ланцюжок
+      contents: Зміст
+      contributors_tab: Учасники
+      download_pdf: Завантажити PDF (%{size})
+      draft: Чернетка
+      edited_by: 'Редакція: %{names}'
+      facts:
+        editor:
+          few: Редактори
+          many: Редакторів
+          one: Редактор
+          other: Редактори
+        length: Обсяг
+        pdf: PDF
+        published: Опубліковано
+      file: Читати цей випуск
+      form:
+        add_article: Додати статтю
+        article_title: Назва статті
+        cancel: Скасувати
+        delete_issue: Видалити випуск
+        delete_issue_warning: Видалити цей випуск і його зміст?
+        delete_publication: Видалити видання
+        delete_publication_warning: Видалити це видання з усіма томами, випусками
+          та статтями?
+        delete_volume: Видалити том
+        delete_volume_warning: Видалити цей том з усіма випусками та статтями?
+        edit: Редагувати %{name}
+        edit_issue: Редагувати випуск
+        edit_publication: Редагувати видання
+        edit_volume: Редагувати том
+        existing_file: Використати вже доданий файл
+        file: Файл випуску
+        file_not_available: не є файлом, який ви можете використати
+        file_not_public: 'Читачі ще не можуть відкрити файл: він не публічний.'
+        issue_date: Дата випуску
+        issue_number: Номер випуску
+        make_file_public: Зробити файл загальнодоступним, щоб читачі могли його відкрити
+        new_article: Нова стаття
+        new_issue: Новий випуск
+        new_publication: Нове видання
+        new_volume: Новий том
+        no_file: Без файлу
+        not_a_pdf: має бути PDF
+        order: Порядок
+        page_count: Кількість сторінок
+        page_image_name: 'Ці назви файлів не закінчуються номером сторінки: %{name}'
+        page_image_repeated: 'Два з цих файлів мають однаковий номер сторінки: %{name}'
+        page_images: Зображення сторінок
+        page_images_count:
+          few: 'Зараз зображень сторінок: %{count}.'
+          many: 'Зараз зображень сторінок: %{count}.'
+          one: Зараз 1 зображення сторінки.
+          other: 'Зараз зображень сторінок: %{count}.'
+          zero: Зображень сторінок ще немає.
+        page_images_help: Зображення окремих сторінок, які показуються поруч з учасниками
+          цієї сторінки. Закінчуйте назву кожного файлу номером сторінки, наприклад
+          page-3.jpg.
+        published_at: Опублікувати
+        remove_article: Прибрати статтю
+        remove_page_images: Вилучити поточні зображення сторінок
+        save: Зберегти
+        send_file: Або додати PDF
+        start_page: Початкова сторінка
+        volume_number: Номер тому
+        year: Рік
+      issue_count:
+        few: "%{count} випуски"
+        many: "%{count} випусків"
+        one: "%{count} випуск"
+        other: "%{count} випусків"
+      issue_number: Випуск %{number}
+      issue_roles: 'У цьому випуску: %{roles}'
+      month_format: "%B %Y"
+      neighbours: Попередній і наступний
+      no_issues: Ще не опубліковано жодного випуску.
+      none: Видань ще немає.
+      overview_tab: Огляд
+      page_number: Сторінка %{number}
+      page_total:
+        few: "%{count} сторінки"
+        many: "%{count} сторінок"
+        one: "%{count} сторінка"
+        other: "%{count} сторінок"
+      page_unknown: Сторінку не визначено
+      read_from_page: Читати %{title} зі сторінки %{number}
+      report: Поскаржитися на цей випуск
+      role_total: "%{role}: %{count}"
+      title: Видання
+      volume_number: Том %{number}
+      whole_issue: Увесь випуск
     quota_grants:
       created: Грант квоти створено.
       edit:
@@ -5967,11 +6126,14 @@ uk:
     messages:
       accepted: має бути прийнято
       already_confirmed: вже підтверджено, будь ласка, спробуйте увійти
+      already_credited: уже вказано в цій ролі
       blank: не може бути пустим
+      cannot_move: не можна перемістити до іншого видання
       confirmation: не співпадає з %{attribute}
       confirmation_period_expired: потрібно підтвердити протягом %{period}, будь ласка
         запросіть новий
       denied_for_trusted_domain: не може надаватися поштовим доменом
+      duplicate_contribution: Того самого учасника вказано двічі в одній ролі
       empty: не може бути порожнім
       equal_to: має дорівнювати %{count}
       even: має бути парним
@@ -5999,6 +6161,8 @@ uk:
         many: "%{count} помилок заборонили збереження цього %{resource}:"
         one: '1 помилка заборонила збереження цього %{resource}:'
         other: "%{count} помилок заборонили збереження цього %{resource}:"
+      not_the_publication_platform: має бути на тій самій платформі, що й видання
+      not_the_record_platform: має бути тією самою платформою, що й у запису
       odd: має бути непарним
       other_than: має бути іншим ніж %{count}
       present: має бути порожнім
@@ -6691,10 +6855,11 @@ uk:
       host_dashboard: Панель Керування Хоста
     confirm_delete: Підтвердіть видалення
     seed_export:
-      description: 'Завантажте все, чим володіє ця платформа, як пакет насіння: вміст,
-        файли, навігацію, перенаправлення, ролі, а також людей і членство. Облікові
-        дані для входу ніколи не включаються. Пакет можна імпортувати під час створення
-        платформи на іншому хості.'
+      description: 'Завантажте як насіннєвий пакет те, що ви можете переглядати на
+        цій платформі: вміст, файли, навігацію, переспрямування, ролі, людей і членства.
+        Приватний вміст, який ви не можете переглядати, не включається; повний експорт
+        може зробити оператор сервера. Облікові дані для входу ніколи не включаються.
+        Пакет можна імпортувати під час розгортання платформи на іншому сервері.'
       download: Завантажити пакет
       refresh: Оновити
       start: Підготувати експорт
