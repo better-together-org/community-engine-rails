@@ -11,7 +11,7 @@
           id: "#{dom_id(model)}-#{locale_attribute}",
           class: "form-control#{' is-invalid' if model.errors[locale_attribute].any?}",
           data: {action: "input->better_together--translation#updateTranslationStatus" },
-          'data-better_together-translation-target' => "input"
+          'data-better_together--translation-target' => "input"
         }.merge(input_options) %>
 
 <% end %>
