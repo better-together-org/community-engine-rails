@@ -50,6 +50,19 @@ module BetterTogether
         BetterTogether::Support::RecipientResolver.operator_for(record.platform).present?
     end
 
+    # For the holder of the emailed link (the controller checks the token). Never staff rights.
+    def guest_show?
+      record.from_guest? && record.platform_id == current_platform&.id
+    end
+
+    def guest_confirm?
+      guest_show? && record.status_unconfirmed?
+    end
+
+    def guest_reply?
+      guest_show? && !record.status_unconfirmed? && !record.status_closed?
+    end
+
     # Closing is the end state. Nobody deletes a request.
     def destroy?
       false

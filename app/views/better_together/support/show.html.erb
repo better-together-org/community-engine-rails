@@ -10,7 +10,10 @@
     </div>
   <% else %>
     <p id="support-hub-sign-in"><%= t('.sign_in_to_ask') %></p>
-    <%= link_to t('.sign_in'), better_together.new_user_session_path, class: 'btn btn-primary mb-4' %>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <%= link_to t('.sign_in'), better_together.new_user_session_path, class: 'btn btn-primary' %>
+      <%= link_to t('.ask_without_account'), better_together.new_support_contact_path, id: 'public-support-btn', class: 'btn btn-outline-primary' %>
+    </div>
   <% end %>
 
   <section id="support-hub-safety">

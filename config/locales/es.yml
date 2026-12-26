@@ -5265,18 +5265,21 @@ es:
       notices:
         claimed: La solicitud está asignada a ti.
         closed: La solicitud está cerrada.
+        confirmed: Gracias. El equipo de soporte ya puede ver tu solicitud.
         created: Tu solicitud se ha enviado.
         open: La solicitud está abierta de nuevo.
         replied: Tu respuesta se ha enviado.
         updated: La solicitud se ha actualizado.
       notifications:
         body: Abre la solicitud para leerla.
+        confirm_subject: Confirma tu solicitud de ayuda
         request_opened: Nueva solicitud de ayuda
         request_reopened: Se reabrió una solicitud de ayuda
         requester_replied: Nueva respuesta en una solicitud de ayuda
         staff_replied: Soporte respondió a tu solicitud
       show:
         ask_for_help: Pedir ayuda
+        ask_without_account: Preguntar sin iniciar sesión
         heading: Ayuda y soporte
         intro: Pide ayuda a quienes cuidan esta plataforma.
         my_requests: Mis solicitudes (%{count} abiertas)
@@ -5293,11 +5296,44 @@ es:
         resolved: Resuelta
         unconfirmed: Pendiente de confirmación
         waiting_on_requester: Esperando tu respuesta
+      trouble_signing_in: "¿Problemas para iniciar sesión?"
+    support_guest_requests:
+      expired:
+        ask_again: Preguntar de nuevo
+        body: Los enlaces privados caducan. Puedes enviar una nueva solicitud.
+        heading: Este enlace ya no funciona
+      show:
+        close: Cerrar solicitud
+        confirm: Enviar al equipo de soporte
+        confirm_text: Tu solicitud todavía no se ha enviado al equipo de soporte.
     support_mailer:
+      confirmation:
+        explanation: Alguien, esperamos que tú, pidió ayuda con esta dirección. Si
+          no fuiste tú, ignora este correo.
+        signature_html: Soporte de %{platform}
+        view_link: Confirmar tu solicitud
+      guest_update:
+        explanation: Usa tu enlace privado para leer la respuesta y contestar.
+        signature_html: Soporte de %{platform}
+        view_link: Abrir tu solicitud
       update_notice:
         greeting: 'Hola, %{recipient_name}:'
         signature_html: "%{platform}"
         view_link: Abrir la solicitud
+    support_public_requests:
+      new:
+        breadcrumb: Ruta de navegación
+        choose_category: Elige una
+        email: Tu dirección de correo
+        heading: Pedir ayuda
+        intro: Pregunta al equipo de soporte de %{platform}. Te enviaremos un enlace
+          para confirmar.
+        name: Tu nombre
+        submit: Enviar solicitud
+      sent:
+        body: Si todo estaba en orden, te hemos enviado un enlace. Úsalo en un plazo
+          de 7 días para enviar tu solicitud al equipo de soporte.
+        heading: Revisa tu correo
     support_queue:
       index:
         all_categories: Todas las categorías

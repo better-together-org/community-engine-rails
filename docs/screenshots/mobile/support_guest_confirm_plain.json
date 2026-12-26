@@ -1,0 +1,9 @@
+{
+  "name": "support_guest_confirm_plain",
+  "device": "mobile",
+  "url": "/en/support/guest?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMGtpS1RrM05qSmpNV1EzTFdVd01qZ3ROR1l4T0MwNE1HTTJMVFEzTm1Rek1USmtPRGszWWdZNkJrVkdTU0pGTldGaE9HUm1PVFJoTkdReU5XWXhObVE0TVRReE56QXdaakl5TldObE4yUXpNamcwWTJVellUWXpZak5rWTJRelpHUTVPREUzTVRBNVlUZ3hNVFl4WkFZN0FFWT0iLCJleHAiOiIyMDI3LTAxLTI1VDAyOjIyOjE2LjAwNVoiLCJwdXIiOiJCZXR0ZXJUb2dldGhlcjo6U3VwcG9ydFJlcXVlc3Rcbmd1ZXN0X2FjY2Vzc1xuMjU5MjAwMCJ9fQ%3D%3D--9b2fbf273b84e0d9ff58aae0bfcb4562807291da",
+  "title": "Test Host Community",
+  "flow": "support_guest_confirm",
+  "role": "public",
+  "feature": "support"
+}

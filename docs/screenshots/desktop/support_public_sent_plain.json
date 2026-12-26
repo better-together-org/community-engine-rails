@@ -1,0 +1,9 @@
+{
+  "name": "support_public_sent_plain",
+  "device": "desktop",
+  "url": "/en/support/contact/sent",
+  "title": "Test Host Community",
+  "flow": "support_public_sent",
+  "role": "public",
+  "feature": "support"
+}

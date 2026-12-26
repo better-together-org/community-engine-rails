@@ -1,0 +1,134 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# Public stories SUP-P1 to P3.
+RSpec.describe 'Support without an account', :no_auth, :support_platforms do
+  include ActiveJob::TestHelper
+
+  let(:locale) { I18n.default_locale }
+  let(:form) do
+    { guest_name: 'Pat', guest_email: 'pat@example.test', category: 'sign_in_account',
+      subject: 'Locked out', body: 'I cannot get in.' }
+  end
+
+  # Read from the latest response: the shared helpers cache the first one in each example.
+  def dom = Nokogiri::HTML(response.body)
+
+  def submit(overrides = {})
+    get better_together.new_support_contact_path(locale:)
+    token = dom.at_css('input[name="bot_defense[token]"]')['value']
+    travel 5.seconds
+    perform_enqueued_jobs do
+      post better_together.support_contact_path(locale:),
+           params: { support_request: form.merge(overrides), bot_defense: { token: } }
+    end
+  end
+
+  def confirmation_token
+    mail = ActionMailer::Base.deliveries.reverse.find { |sent| sent.to.include?('pat@example.test') }
+    link = links_in(mail).find { |href| href.include?('/support/guest') }
+    Rack::Utils.parse_query(URI.parse(link).query).fetch('token')
+  end
+
+  def links_in(mail) = Nokogiri::HTML((mail.html_part || mail).body.decoded).css('a').filter_map { |a| a['href'] }
+
+  def support_notices(person)
+    person.notifications.reload.map { |notice| notice.event.type }.grep(/Support/)
+  end
+
+  def filed = BetterTogether::SupportRequest.where(source: 'public')
+
+  it 'SUP-P1 files without signing in and SUP-P2 keeps it from staff until confirmed' do
+    staff = host_staff.person
+
+    submit
+    expect(response).to redirect_to(better_together.support_contact_sent_path(locale:))
+    support_request = filed.sole
+    expect(support_request).to have_attributes(status: 'unconfirmed', recipient_platform_id: host.id)
+    expect(support_notices(staff)).to be_empty
+    expect(ActionMailer::Base.deliveries.last.body.encoded).not_to include('Locked out', 'I cannot get in')
+
+    token = confirmation_token
+    get better_together.support_guest_request_path(token:, locale:)
+    expect(dom.at_css('#confirm-support-request-btn')).to be_present
+    expect(support_request.reload).to be_status_unconfirmed
+
+    perform_enqueued_jobs { post better_together.confirm_support_guest_request_path(locale:), params: { token: } }
+    expect(support_request.reload).to be_status_open
+    expect(support_notices(staff)).to eq(['BetterTogether::SupportRequestOpenedNotifier'])
+  end
+
+  it 'SUP-P3 reads answers and replies through the private link, never seeing notes' do
+    submit
+    token = confirmation_token
+    support_request = filed.sole
+    post better_together.confirm_support_guest_request_path(locale:), params: { token: }
+    staff = host_staff.person
+    create(:better_together_support_message, support_request:, author: staff, body: 'Staff whisper',
+                                             kind: 'internal_note')
+
+    perform_enqueued_jobs do
+      BetterTogether::Support::ReplyCreator.new(
+        message: support_request.messages.new(body: 'Try a reset', author: staff)
+      ).call
+    end
+    expect(ActionMailer::Base.deliveries.last.to).to include('pat@example.test')
+
+    post better_together.reply_support_guest_request_path(locale:),
+         params: { token: confirmation_token, support_message: { body: 'That worked' } }
+    get better_together.support_guest_request_path(token:, locale:)
+
+    expect(dom.text).to include('Try a reset', 'That worked')
+    expect(dom.text).not_to include('Staff whisper')
+    expect(response.headers['Referrer-Policy']).to eq('no-referrer')
+
+    post better_together.close_support_guest_request_path(locale:), params: { token: }
+    expect(support_request.reload).to be_status_closed
+  end
+
+  it 'refuses an altered or expired link' do
+    submit
+    token = confirmation_token
+
+    get better_together.support_guest_request_path(token: "#{token}x", locale:)
+    expect(response).to have_http_status(:not_found)
+    expect(dom.at_css('#support-link-expired')).to be_present
+
+    travel 31.days
+    post better_together.confirm_support_guest_request_path(locale:), params: { token: }
+    expect(response).to have_http_status(:not_found)
+    expect(filed.sole).to be_status_unconfirmed
+  end
+
+  it 'SUP-P1 rejects a submission without the bot challenge' do
+    post better_together.support_contact_path(locale:), params: { support_request: form }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(filed).to be_empty
+  end
+
+  it 'caps confirmations per address while answering the same way' do
+    4.times { submit }
+
+    expect(response).to redirect_to(better_together.support_contact_sent_path(locale:))
+    expect(filed.count).to eq(3)
+  end
+
+  it 'removes requests left unconfirmed for a week' do
+    submit
+    travel 8.days
+
+    BetterTogether::Support::PurgeUnconfirmedJob.perform_now
+
+    expect(filed).to be_empty
+  end
+
+  it 'links to the form from help and sign-in pages' do
+    get better_together.support_path(locale:)
+    expect(dom.at_css('#public-support-btn')).to be_present
+
+    get better_together.new_user_session_path(locale:)
+    expect(dom.at_css('#trouble-signing-in-link')).to be_present
+  end
+end

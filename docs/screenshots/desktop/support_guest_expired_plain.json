@@ -1,0 +1,9 @@
+{
+  "name": "support_guest_expired_plain",
+  "device": "desktop",
+  "url": "/en/support/guest?token=x",
+  "title": "Test Host Community",
+  "flow": "support_guest_expired",
+  "role": "public",
+  "feature": "support"
+}

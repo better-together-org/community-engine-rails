@@ -5171,18 +5171,21 @@ en:
       notices:
         claimed: The request is assigned to you.
         closed: The request is closed.
+        confirmed: Thank you. The support team can now see your request.
         created: Your request has been sent.
         open: The request is open again.
         replied: Your reply has been sent.
         updated: The request has been updated.
       notifications:
         body: Open the request to read it.
+        confirm_subject: Confirm your help request
         request_opened: New support request
         request_reopened: A support request was reopened
         requester_replied: New reply on a support request
         staff_replied: Support replied to your request
       show:
         ask_for_help: Ask for help
+        ask_without_account: Ask without signing in
         heading: Help and support
         intro: Ask the people who look after this platform for help.
         my_requests: My requests (%{count} open)
@@ -5199,11 +5202,43 @@ en:
         resolved: Resolved
         unconfirmed: Waiting for confirmation
         waiting_on_requester: Waiting for your reply
+      trouble_signing_in: Trouble signing in?
+    support_guest_requests:
+      expired:
+        ask_again: Ask again
+        body: Private links expire. You can send a new request.
+        heading: This link no longer works
+      show:
+        close: Close request
+        confirm: Send to the support team
+        confirm_text: Your request has not been sent to the support team yet.
     support_mailer:
+      confirmation:
+        explanation: Someone, hopefully you, asked for help using this address. If
+          it was not you, ignore this email.
+        signature_html: "%{platform} support"
+        view_link: Confirm your request
+      guest_update:
+        explanation: Use your private link to read the answer and reply.
+        signature_html: "%{platform} support"
+        view_link: Open your request
       update_notice:
         greeting: Hello %{recipient_name},
         signature_html: "%{platform}"
         view_link: Open the request
+    support_public_requests:
+      new:
+        breadcrumb: Breadcrumb
+        choose_category: Choose one
+        email: Your email address
+        heading: Ask for help
+        intro: Ask the support team of %{platform}. We will email you a link to confirm.
+        name: Your name
+        submit: Send request
+      sent:
+        body: If everything was in order, we have sent you a link. Use it within 7
+          days to send your request to the support team.
+        heading: Check your email
     support_queue:
       index:
         all_categories: All categories

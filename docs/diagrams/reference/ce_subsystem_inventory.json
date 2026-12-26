@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T15:55:22Z",
+  "generated_at": "2026-12-26T02:20:57Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -35607,6 +35607,7 @@
             "InclusionValidator: source (in=[\"web\", \"public\", \"email\"])",
             "PresenceValidator: subject",
             "PresenceValidator: requester (if=dynamic, on=:create)",
+            "PresenceValidator: guest_name, guest_email (if=:source_public?, on=:create)",
             "FormatValidator: guest_email (allow_blank=true, with=/\\A[a-zA-Z0-9.!\\#$%&'*+\\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\\z/)"
           ],
           "belongs_to": [
@@ -38024,6 +38025,22 @@
           ]
         },
         {
+          "name": "BetterTogether::SupportGuestRequestsController",
+          "label": "SupportGuestRequestsController",
+          "source_path": "app/controllers/better_together/support_guest_requests_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::SupportFileDelivery",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::SupportMessagesController",
           "label": "SupportMessagesController",
           "source_path": "app/controllers/better_together/support_messages_controller.rb",
@@ -38038,6 +38055,23 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::SupportFileDelivery",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::SupportPublicRequestsController",
+          "label": "SupportPublicRequestsController",
+          "source_path": "app/controllers/better_together/support_public_requests_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::BotProtectedSubmissions",
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -38385,6 +38419,7 @@
           "capability": "Botprotectedsubmissions",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
+            "SupportPublicRequestsController",
             "Users::RegistrationsController",
             "Api::Auth::RegistrationsController",
             "Api::V1::MembershipRequestsController"
@@ -38438,7 +38473,9 @@
             "WeatherManagementController",
             "SupportRequestsController",
             "SupportQueueController",
+            "SupportPublicRequestsController",
             "SupportMessagesController",
+            "SupportGuestRequestsController",
             "SupportController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
@@ -38681,7 +38718,9 @@
             "WeatherManagementController",
             "SupportRequestsController",
             "SupportQueueController",
+            "SupportPublicRequestsController",
             "SupportMessagesController",
+            "SupportGuestRequestsController",
             "SupportController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
@@ -38765,7 +38804,9 @@
             "WeatherManagementController",
             "SupportRequestsController",
             "SupportQueueController",
+            "SupportPublicRequestsController",
             "SupportMessagesController",
+            "SupportGuestRequestsController",
             "SupportController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
@@ -38849,7 +38890,9 @@
             "WeatherManagementController",
             "SupportRequestsController",
             "SupportQueueController",
+            "SupportPublicRequestsController",
             "SupportMessagesController",
+            "SupportGuestRequestsController",
             "SupportController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
@@ -38956,7 +38999,9 @@
             "WeatherManagementController",
             "SupportRequestsController",
             "SupportQueueController",
+            "SupportPublicRequestsController",
             "SupportMessagesController",
+            "SupportGuestRequestsController",
             "SupportController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
@@ -39447,6 +39492,16 @@
           ]
         },
         {
+          "name": "BetterTogether::SupportFileDelivery",
+          "label": "SupportFileDelivery",
+          "capability": "Supportfiledelivery",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "SupportMessagesController",
+            "SupportGuestRequestsController"
+          ]
+        },
+        {
           "name": "BetterTogether::ThirdPartyTracking",
           "label": "ThirdPartyTracking",
           "capability": "Thirdpartytracking",
@@ -39475,7 +39530,9 @@
             "WeatherManagementController",
             "SupportRequestsController",
             "SupportQueueController",
+            "SupportPublicRequestsController",
             "SupportMessagesController",
+            "SupportGuestRequestsController",
             "SupportController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",

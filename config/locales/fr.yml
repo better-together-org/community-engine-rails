@@ -5307,18 +5307,21 @@ fr:
       notices:
         claimed: La demande vous est attribuée.
         closed: La demande est close.
+        confirmed: Merci. L’équipe d’assistance peut maintenant voir votre demande.
         created: Votre demande a été envoyée.
         open: La demande est rouverte.
         replied: Votre réponse a été envoyée.
         updated: La demande a été mise à jour.
       notifications:
         body: Ouvrez la demande pour la lire.
+        confirm_subject: Confirmez votre demande d’aide
         request_opened: Nouvelle demande d’aide
         request_reopened: Une demande d’aide a été rouverte
         requester_replied: Nouvelle réponse sur une demande d’aide
         staff_replied: L’assistance a répondu à votre demande
       show:
         ask_for_help: Demander de l’aide
+        ask_without_account: Demander sans se connecter
         heading: Aide et assistance
         intro: Demandez de l’aide aux personnes qui s’occupent de cette plateforme.
         my_requests: Mes demandes (%{count} ouvertes)
@@ -5335,11 +5338,44 @@ fr:
         resolved: Résolue
         unconfirmed: En attente de confirmation
         waiting_on_requester: En attente de votre réponse
+      trouble_signing_in: Un problème pour vous connecter ?
+    support_guest_requests:
+      expired:
+        ask_again: Redemander
+        body: Les liens privés expirent. Vous pouvez envoyer une nouvelle demande.
+        heading: Ce lien ne fonctionne plus
+      show:
+        close: Fermer la demande
+        confirm: Transmettre à l’équipe d’assistance
+        confirm_text: Votre demande n’a pas encore été transmise à l’équipe d’assistance.
     support_mailer:
+      confirmation:
+        explanation: Quelqu’un, vous espérons-nous, a demandé de l’aide avec cette
+          adresse. Si ce n’est pas vous, ignorez ce courriel.
+        signature_html: Assistance %{platform}
+        view_link: Confirmer votre demande
+      guest_update:
+        explanation: Utilisez votre lien privé pour lire la réponse et répondre.
+        signature_html: Assistance %{platform}
+        view_link: Ouvrir votre demande
       update_notice:
         greeting: Bonjour %{recipient_name},
         signature_html: "%{platform}"
         view_link: Ouvrir la demande
+    support_public_requests:
+      new:
+        breadcrumb: Fil d’Ariane
+        choose_category: Choisissez
+        email: Votre adresse courriel
+        heading: Demander de l’aide
+        intro: Adressez-vous à l’équipe d’assistance de %{platform}. Nous vous enverrons
+          un lien de confirmation.
+        name: Votre nom
+        submit: Envoyer la demande
+      sent:
+        body: Si tout était en ordre, nous vous avons envoyé un lien. Utilisez-le
+          dans les 7 jours pour transmettre votre demande à l’équipe d’assistance.
+        heading: Consultez votre courriel
     support_queue:
       index:
         all_categories: Toutes les catégories

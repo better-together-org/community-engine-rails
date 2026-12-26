@@ -458,10 +458,18 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__SupportGuestRequestsController["SupportGuestRequestsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
     class BetterTogether__SupportMessagesController["SupportMessagesController"] {
       <<Controller>>
       models: SupportMessage
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
+    }
+    class BetterTogether__SupportPublicRequestsController["SupportPublicRequestsController"] {
+      <<Controller>>
+      concerns: BotProtectedSubmissions, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +3
     }
     class BetterTogether__SupportQueueController["SupportQueueController"] {
       <<Controller>>
@@ -977,8 +985,10 @@ classDiagram
   BetterTogether__ShortLinksController ..> BetterTogether__ShortLink : manages
   BetterTogether__ShortLinksController --|> BetterTogether__ResourceController
   BetterTogether__SupportController --|> BetterTogether__ApplicationController
+  BetterTogether__SupportGuestRequestsController --|> BetterTogether__ApplicationController
   BetterTogether__SupportMessagesController ..> BetterTogether__SupportMessage : manages
   BetterTogether__SupportMessagesController --|> BetterTogether__ApplicationController
+  BetterTogether__SupportPublicRequestsController --|> BetterTogether__ApplicationController
   BetterTogether__SupportQueueController --|> BetterTogether__ApplicationController
   BetterTogether__SupportRequestsController ..> BetterTogether__SupportRequest : manages
   BetterTogether__SupportRequestsController --|> BetterTogether__ApplicationController

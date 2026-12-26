@@ -3,6 +3,8 @@
 module BetterTogether
   # Replies in a support thread, and the files sent with them.
   class SupportMessagesController < ApplicationController
+    include SupportFileDelivery
+
     include PerUserThrottling
 
     throttle_per_user :support_message_create, only: :create
@@ -22,10 +24,7 @@ module BetterTogether
 
     # Files are served only through here, so the thread's access rules apply to them.
     def download
-      file = readable_message.files.find(params[:file_id])
-      return head :not_found unless released?(file.blob)
-
-      send_data file.download, filename: file.filename.to_s, type: file.content_type, disposition: 'attachment'
+      send_support_file(readable_message, params[:file_id])
     end
 
     private
@@ -68,10 +67,6 @@ module BetterTogether
         files = Array(permitted[:files]).grep(ActionDispatch::Http::UploadedFile)
         message.files.attach(files) if files.any?
       end
-    end
-
-    def released?(blob)
-      BetterTogether::ContentSecurity::BlobAccessPolicy.catch_all_releasable?(blob)
     end
   end
 end

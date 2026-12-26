@@ -1,0 +1,46 @@
+{
+  "name": "support_guest_confirm",
+  "device": "mobile",
+  "url": "/en/support/guest?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMGtpS1RnM09XUXlObVZoTFRZNE1qUXRORFpoWlMxaU56Rm1MV0kxTkdGalkyTTNNVEV5WkFZNkJrVkdTU0pGTldGaE9HUm1PVFJoTkdReU5XWXhObVE0TVRReE56QXdaakl5TldObE4yUXpNamcwWTJVellUWXpZak5rWTJRelpHUTVPREUzTVRBNVlUZ3hNVFl4WkFZN0FFWT0iLCJleHAiOiIyMDI3LTAxLTI1VDAyOjIyOjE0Ljk3MloiLCJwdXIiOiJCZXR0ZXJUb2dldGhlcjo6U3VwcG9ydFJlcXVlc3Rcbmd1ZXN0X2FjY2Vzc1xuMjU5MjAwMCJ9fQ%3D%3D--29c3cd30131e2992f46e7eb8e2a3d9c90e1b1475",
+  "title": "Test Host Community",
+  "flow": "support_guest_confirm",
+  "role": "public",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#confirm-support-request-btn",
+      "title": "Support guest confirm",
+      "bullets": [
+        "Signed out"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 313.390625,
+        "width": 231.90625,
+        "height": 38.0,
+        "right": 243.90625,
+        "bottom": 351.390625,
+        "center_x": 127.953125,
+        "center_y": 332.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 313.390625,
+        "width": 231.90625,
+        "height": 38.0,
+        "right": 243.90625,
+        "bottom": 351.390625,
+        "center_x": 127.953125,
+        "center_y": 332.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 371.39,
+        "width": 270.0,
+        "height": 138,
+        "score": 905.609375
+      }
+    }
+  ]
+}

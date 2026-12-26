@@ -1,0 +1,38 @@
+<div class="container my-4" id="new-public-support-request">
+  <nav aria-label="<%= t('.breadcrumb') %>">
+    <%= link_to t('better_together.support.show.heading'), better_together.support_path, id: 'support-hub-link' %>
+  </nav>
+  <h1 class="my-3"><%= t('.heading') %></h1>
+  <p><%= t('.intro', platform: Current.platform.name) %></p>
+
+  <%= form_with model: @support_request, url: better_together.support_contact_path, scope: :support_request, id: 'public-support-form' do |form| %>
+    <% errors = @support_request.errors.reject { |error| error.attribute == :messages }.map(&:full_message) + @support_request.messages.flat_map { |message| message.errors.full_messages } %>
+    <% if errors.any? %>
+      <div class="alert alert-danger" id="support-request-errors" role="alert"><%= errors.uniq.to_sentence %></div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= form.label :guest_name, t('.name'), class: 'form-label' %>
+      <%= form.text_field :guest_name, class: 'form-control', maxlength: 100, required: true, autocomplete: 'name' %>
+    </div>
+    <div class="mb-3">
+      <%= form.label :guest_email, t('.email'), class: 'form-label' %>
+      <%= form.email_field :guest_email, class: 'form-control', required: true, autocomplete: 'email' %>
+    </div>
+    <div class="mb-3">
+      <%= form.label :category, t('better_together.support.fields.category'), class: 'form-label' %>
+      <%= form.select :category, BetterTogether::SupportRequest::CATEGORIES.keys.map { |key| [t("better_together.support.categories.#{key}"), key] }, { include_blank: t('.choose_category') }, class: 'form-select', required: true %>
+    </div>
+    <div class="mb-3">
+      <%= form.label :subject, t('better_together.support.fields.subject'), class: 'form-label' %>
+      <%= form.text_field :subject, class: 'form-control', maxlength: 200, required: true %>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="support_request_body"><%= t('better_together.support.fields.body') %></label>
+      <textarea class="form-control" id="support_request_body" name="support_request[body]" rows="6" maxlength="20000" required><%= params.dig(:support_request, :body) %></textarea>
+    </div>
+    <%= bot_defense_fields(:support_request) %>
+    <%= render 'captcha' %>
+    <%= form.submit t('.submit'), class: 'btn btn-primary', id: 'submit-public-support-btn' %>
+  <% end %>
+</div>

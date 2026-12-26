@@ -15,11 +15,17 @@ module BetterTogether
       def call
         return false unless save
 
-        BetterTogether::Support::Notifications.new(request).request_opened
+        announce
         true
       end
 
       private
+
+      def announce
+        return BetterTogether::Support::Notifications.new(request).request_opened unless request.status_unconfirmed?
+
+        BetterTogether::SupportMailer.with(support_request: request).confirmation.deliver_later
+      end
 
       def save
         BetterTogether::SupportRequest.transaction do

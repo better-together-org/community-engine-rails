@@ -5253,18 +5253,21 @@ uk:
       notices:
         claimed: Запит призначено вам.
         closed: Запит закрито.
+        confirmed: Дякуємо. Тепер команда підтримки бачить ваш запит.
         created: Ваш запит надіслано.
         open: Запит знову відкрито.
         replied: Вашу відповідь надіслано.
         updated: Запит оновлено.
       notifications:
         body: Відкрийте запит, щоб прочитати його.
+        confirm_subject: Підтвердьте свій запит про допомогу
         request_opened: Новий запит про допомогу
         request_reopened: Запит про допомогу відкрито знову
         requester_replied: Нова відповідь на запит про допомогу
         staff_replied: Служба підтримки відповіла на ваш запит
       show:
         ask_for_help: Попросити про допомогу
+        ask_without_account: Запитати без входу
         heading: Допомога та підтримка
         intro: Зверніться по допомогу до тих, хто опікується цією платформою.
         my_requests: 'Мої запити (відкритих: %{count})'
@@ -5281,11 +5284,45 @@ uk:
         resolved: Вирішений
         unconfirmed: Очікує підтвердження
         waiting_on_requester: Чекає на вашу відповідь
+      trouble_signing_in: Не вдається увійти?
+    support_guest_requests:
+      expired:
+        ask_again: Запитати знову
+        body: Приватні посилання мають строк дії. Ви можете надіслати новий запит.
+        heading: Це посилання більше не працює
+      show:
+        close: Закрити запит
+        confirm: Передати команді підтримки
+        confirm_text: Ваш запит ще не передано команді підтримки.
     support_mailer:
+      confirmation:
+        explanation: Хтось, сподіваємося ви, попросив про допомогу з цією адресою.
+          Якщо це були не ви, проігноруйте лист.
+        signature_html: Підтримка %{platform}
+        view_link: Підтвердити запит
+      guest_update:
+        explanation: Скористайтеся приватним посиланням, щоб прочитати відповідь і
+          відповісти.
+        signature_html: Підтримка %{platform}
+        view_link: Відкрити запит
       update_notice:
         greeting: Вітаємо, %{recipient_name}!
         signature_html: "%{platform}"
         view_link: Відкрити запит
+    support_public_requests:
+      new:
+        breadcrumb: Навігаційний ланцюжок
+        choose_category: Оберіть
+        email: Ваша електронна адреса
+        heading: Попросити про допомогу
+        intro: Зверніться до команди підтримки %{platform}. Ми надішлемо посилання
+          для підтвердження.
+        name: Ваше ім’я
+        submit: Надіслати запит
+      sent:
+        body: Якщо все гаразд, ми надіслали вам посилання. Скористайтеся ним протягом
+          7 днів, щоб передати запит команді підтримки.
+        heading: Перевірте пошту
     support_queue:
       index:
         all_categories: Усі категорії

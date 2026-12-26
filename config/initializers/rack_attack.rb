@@ -165,6 +165,15 @@ module Rack
       req.ip if req.path.include?('/api/v1/membership_requests') && req.post?
     end
 
+    # Public help requests send email to an address the sender types.
+    throttle('support_public/ip', limit: 5, period: 10.minutes) do |req|
+      req.ip if req.path.end_with?('/support/contact') && req.post?
+    end
+
+    throttle('support_guest/ip', limit: 10, period: 1.minute) do |req|
+      req.ip if req.path.include?('/support/guest') && req.post?
+    end
+
     # Throttle ActiveStorage direct-upload blob creation by IP (10 requests per minute).
     # This Rails-core endpoint has no auth of its own (ActiveStorage::DirectUploadsController
     # inherits from ActiveStorage::BaseController, not this app's ApplicationController) and

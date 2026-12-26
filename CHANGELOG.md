@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Support staff have a queue with filters, assignment, status, replies and internal notes, from the account menu.
+- People without an account can ask for help through a bot-protected, rate-limited form; the request reaches staff only after they confirm by email.
 - `/support` is now the help page. A CMS page with the slug `support` must be given another slug.
 - Members can ask their platform's support staff for help from **Help and support** in the account menu, follow their requests, reply with files, close and reopen them. Staff are notified; notices never repeat what was written.
 - Support requests, their messages and history (`BetterTogether::SupportRequest`), with a `manage_platform_support` permission for platform stewards, managers and tech support. No screens yet. Run the RBAC seed after upgrading.

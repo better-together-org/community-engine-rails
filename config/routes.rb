@@ -158,6 +158,18 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
       # These routes are only exposed for logged-in users
       get 'support', to: 'support#show', as: :support
+      scope 'support/contact', controller: 'support_public_requests' do
+        get '/', action: :new, as: :new_support_contact
+        post '/', action: :create, as: :support_contact
+        get 'sent', action: :sent, as: :support_contact_sent
+      end
+      scope 'support/guest', controller: 'support_guest_requests' do
+        get '/', action: :show, as: :support_guest_request
+        post 'confirm', action: :confirm, as: :confirm_support_guest_request
+        post 'messages', action: :reply, as: :reply_support_guest_request
+        post 'close', action: :close, as: :close_support_guest_request
+        get 'messages/:message_id/files/:file_id', action: :file, as: :file_support_guest_request
+      end
       scope 'support/queue', controller: 'support_queue' do
         get '/', action: :index, as: :support_queue
         get ':id', action: :show, as: :support_queue_item

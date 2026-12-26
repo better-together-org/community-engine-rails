@@ -17,7 +17,8 @@ module BetterTogether
         registration: { min_submit_seconds: 2, expires_in: 2.hours },
         membership_request: { min_submit_seconds: 2, expires_in: 2.hours },
         membership_request_api: { min_submit_seconds: 2, expires_in: 30.minutes },
-        safety_report: { min_submit_seconds: 2, expires_in: 2.hours }
+        safety_report: { min_submit_seconds: 2, expires_in: 2.hours },
+        support_request: { min_submit_seconds: 3, expires_in: 2.hours }
       }.freeze
 
       class << self
