@@ -124,13 +124,13 @@ module BetterTogether
           link_to "AI Translate from #{I18n.t("locales.#{available_locale}")}", '#ai-translate',
                   class: 'dropdown-item',
                   data: {
-                    'better_together--translation-target' => 'aiTranslate',
                     action: 'click->better_together--translation#aiTranslateAttribute',
                     'field-id' => "#{unique_locale_attribute}-field",
                     'source-locale' => available_locale,
                     'target-locale' => locale,
                     'base-url' => base_url # Pass the base URL
-                  }
+                  },
+                  'data-better_together--translation-target': 'aiTranslate'
         end
       end
 
