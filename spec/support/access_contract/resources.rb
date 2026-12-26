@@ -35,7 +35,11 @@ module AccessContractProbe
 
         actor = actor_for(persona, state)
         spec = actions.fetch(action)
-        spec == :scope ? scope_result(actor, state) : policy_result(actor, spec, state)
+        case spec
+        when :scope then scope_result(actor, state)
+        when :match then match_result(actor, state)
+        else policy_result(actor, spec, state)
+        end
       rescue StandardError => e
         "error:#{e.class.name.demodulize}"
       end
@@ -185,6 +189,7 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'download' => %i[download? subject],
+        'show_identity' => %i[show_identity? subject],
         'suspend' => %i[suspend? subject], 'restore' => %i[restore? subject], 'scope' => :scope
       }.freeze
 
@@ -271,6 +276,10 @@ module AccessContractProbe
 
       private
 
+      def match_result(actor, state)
+        BetterTogether::Joatu::Matchmaker.visible_to?(@records.fetch(state), actor) ? 'allow' : 'deny'
+      end
+
       def build_fixtures
         @owner = world.new_user
         BetterTogether::PersonBlock.create!(blocker: @owner.person, blocked: world.user_for('blocked_user').person,
@@ -290,7 +299,8 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
-        'respond_with_request' => %i[respond_with_request? subject], 'scope' => :scope
+        'respond_with_request' => %i[respond_with_request? subject], 'scope' => :scope,
+        'see_match' => :match
       }.freeze
     end
 
@@ -302,7 +312,7 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
-        'respond_with_offer' => %i[respond_with_offer? subject], 'scope' => :scope
+        'respond_with_offer' => %i[respond_with_offer? subject], 'scope' => :scope, 'see_match' => :match
       }.freeze
     end
 

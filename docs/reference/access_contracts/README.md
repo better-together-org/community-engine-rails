@@ -11,7 +11,7 @@ An access contract records what access we decided each persona should have to ea
 | subsystems | 9 |
 | resources | 19 |
 | personas | 12 |
-| cells | 3042 |
+| cells | 3132 |
 | known deviations | 1 |
 | undecided | 0 |
 
