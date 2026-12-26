@@ -73,6 +73,13 @@ RSpec.describe 'Invitation role limits', :as_user do
       expect(sent.granted_role).to eq(role('community_facilitator'))
     end
 
+    it 'withdraws it once the domain is removed' do
+      create(:better_together_joatu_membership_request, target: community, requestor_email: 'ann@trusted.example')
+      BetterTogether::PlatformTrustedDomain.where(domain: 'trusted.example').destroy_all
+
+      expect(BetterTogether::CommunityInvitation.find_by!(invitee_email: 'ann@trusted.example').granted_role).to be_nil
+    end
+
     it 'does not give it to someone who only types such an address', :aggregate_failures do
       hold('community_contributor')
       typed = BetterTogether::CommunityInvitation.new(invitable: community, inviter:,

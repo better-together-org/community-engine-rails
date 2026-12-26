@@ -23,9 +23,9 @@ module BetterTogether
       offered_role.identifier == 'community_member' || offered_role == offered_community&.default_member_role
     end
 
-    # Written by the server when it auto-approves a membership request from a trusted domain.
+    # The server recorded an auto-approval, and the domain still grants that role.
     def trusted_domain_approval_recorded?
-      return false unless offered_community && invitee_email.present?
+      return false unless offered_community && invitee_email.present? && domain_still_grants_role?
 
       requests = BetterTogether::Joatu::MembershipRequest.where(target: offered_community,
                                                                 requestor_email: invitee_email).ids
@@ -35,6 +35,12 @@ module BetterTogether
         .where(event_type: 'membership_request_approved', role_identifier: offered_role.identifier)
         .where(Arel.sql("details ->> 'membership_request_id'").in(requests)) # rubocop:disable BetterTogether/NoRawSqlInQueries
         .exists?
+    end
+
+    def domain_still_grants_role?
+      platform = offered_community.try(:primary_platform)
+      platform.present? &&
+        BetterTogether::PlatformTrustedDomain.lookup(platform:, email: invitee_email)&.role == offered_role
     end
   end
 end
