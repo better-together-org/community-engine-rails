@@ -1,0 +1,9 @@
+{
+  "name": "support_queue_plain",
+  "device": "desktop",
+  "url": "/en/support/queue",
+  "title": "Test Host Community",
+  "flow": "support_queue",
+  "role": "steward",
+  "feature": "support"
+}

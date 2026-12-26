@@ -463,6 +463,10 @@ classDiagram
       models: SupportMessage
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
+    class BetterTogether__SupportQueueController["SupportQueueController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__SupportRequestsController["SupportRequestsController"] {
       <<Controller>>
       models: SupportRequest
@@ -975,6 +979,7 @@ classDiagram
   BetterTogether__SupportController --|> BetterTogether__ApplicationController
   BetterTogether__SupportMessagesController ..> BetterTogether__SupportMessage : manages
   BetterTogether__SupportMessagesController --|> BetterTogether__ApplicationController
+  BetterTogether__SupportQueueController --|> BetterTogether__ApplicationController
   BetterTogether__SupportRequestsController ..> BetterTogether__SupportRequest : manages
   BetterTogether__SupportRequestsController --|> BetterTogether__ApplicationController
   BetterTogether__Users__OmniauthCallbacksController --|> BetterTogether__OmniauthCallbacksController

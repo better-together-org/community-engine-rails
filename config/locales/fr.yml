@@ -5338,12 +5338,17 @@ fr:
         category: Catégorie
         files: Fichiers (facultatif)
         files_hint: 'Jusqu’à %{count} fichiers de 10 Mo : images, PDF ou texte.'
+        status: État
         subject: Objet
       notices:
+        assignee_unavailable: Cette personne ne peut plus être désignée. L’attribution
+          n’a pas changé.
+        claimed: La demande vous est attribuée.
         closed: La demande est close.
         created: Votre demande a été envoyée.
         open: La demande est rouverte.
         replied: Votre réponse a été envoyée.
+        updated: La demande a été mise à jour.
       notifications:
         body: Ouvrez la demande pour la lire.
         request_opened: Nouvelle demande d’aide
@@ -5373,6 +5378,23 @@ fr:
         greeting: Bonjour %{recipient_name},
         signature_html: "%{platform}"
         view_link: Ouvrir la demande
+    support_queue:
+      index:
+        all_categories: Toutes les catégories
+        assigned_to: Attribuée à %{name}
+        empty: Rien en attente.
+        filter: Filtrer
+        heading: File d’assistance
+        mine: Qui me sont attribuées
+        unassigned: Non attribuée
+        waiting: En attente
+      show:
+        add_note: Ajouter la note
+        assignee: Attribuée à
+        claim: Prendre en charge
+        note_badge: Note interne
+        note_label: Note interne (la personne ne la voit jamais)
+        save: Enregistrer
     support_requests:
       index:
         breadcrumb: Fil d’Ariane
@@ -6888,6 +6910,7 @@ fr:
     settings: Paramètres
     sign_in: Se connecter
     skip_to_content: Aller au contenu principal
+    support_queue: File d’assistance (%{count})
     toggle_navigation: Basculer la navigation
     user_nav_tooltip: Menu du compte
   navigation:

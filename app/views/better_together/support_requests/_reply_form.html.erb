@@ -1,0 +1,11 @@
+<%= form_with url: better_together.support_request_messages_path(support_request), scope: :support_message, id: 'support-reply-form', html: { multipart: true } do %>
+  <div class="mb-3">
+    <label class="form-label" for="support_message_body"><%= t('better_together.support_requests.show.reply_label') %></label>
+    <textarea class="form-control" id="support_message_body" name="support_message[body]" rows="4" maxlength="20000" required><%= @reply_body %></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="support_message_files"><%= t('better_together.support.fields.files') %></label>
+    <input class="form-control" type="file" id="support_message_files" name="support_message[files][]" multiple accept="<%= BetterTogether::SupportMessage::FILE_TYPES.join(',') %>">
+  </div>
+  <button type="submit" class="btn btn-primary" id="send-support-reply-btn"><%= t('better_together.support_requests.show.send_reply') %></button>
+<% end %>

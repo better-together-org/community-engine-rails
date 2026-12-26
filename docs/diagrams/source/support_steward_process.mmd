@@ -1,0 +1,14 @@
+flowchart TD
+  A[Staff are notified, or open<br>Support queue from the account menu] --> B[Queue: filter by status,<br>category or assigned to me]
+  B --> C[Open a request]
+  C --> D{Who takes it?}
+  D -->|me| E[Take this request]
+  D -->|a colleague| F[Assign to support staff]
+  E --> G{Action}
+  F --> G
+  G -->|reply| H[Requester is notified]
+  G -->|internal note| I[Only staff see it]
+  G -->|change status| J[Recorded in the history;<br>resolved or closed is timed]
+  H --> G
+  I --> G
+  C -.->|not addressed to your platform| X[Not found]
