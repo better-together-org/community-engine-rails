@@ -24,7 +24,7 @@ module BetterTogether
       rescue PacketArchive::Rejected, ArgumentError => e
         import.fail!(e.message)
       rescue StandardError => e
-        import.fail!(e.message)
+        import.fail!(e.class.name) # the detail stays in the job's error report
         raise
       end
 
@@ -36,10 +36,10 @@ module BetterTogether
       end
 
       def record(import, report)
-        summary = report.slice(:created, :updated, :unchanged, :skipped_edited, :records, :errors)
+        summary = report.slice(:created, :updated, :unchanged, :skipped_edited, :errors)
         return import.fail!(nil, report: summary) if report[:errors].present?
 
-        import.update!(status: 'completed', report: summary.as_json)
+        import.update!(status: 'completed', report: SeedImport.storable_report(summary))
         import.discard_archive!
       end
     end
