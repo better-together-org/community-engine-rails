@@ -1,0 +1,11 @@
+<%# locals: (block:, scope: BetterTogether::Content::Block.block_name, temp_id: SecureRandom.uuid) -%>
+<div class="governance-offices-block-fields">
+<%- temp_id = temp_id_for(block, temp_id:) %>
+<% bodies = policy_scope(BetterTogether::Community).where(type: 'BetterTogether::GoverningBody').includes(:string_translations) %>
+<div class="mb-3">
+  <%= label_tag "#{scope}[body_id]", t('better_together.content.blocks.governance.body'), class: 'form-label' %>
+  <%= select_tag "#{scope}[body_id]",
+                 options_for_select(bodies.map { |body| [body.name, body.id] }.sort_by { |name, _| name.to_s.downcase }, block.body_id),
+                 include_blank: true, class: 'form-select' %>
+</div>
+</div>

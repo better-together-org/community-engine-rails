@@ -32,3 +32,15 @@ records, forms to record a term or end one. Only offices that carry no permissio
 entered with an end date in the past is stored as history and notifies nobody.
 
 ![Board tab](../screenshots/desktop/governance_board_roster.png)
+
+## Page blocks
+
+Two content blocks build a board page from the records, so nobody retypes it:
+
+- **Governance roster:** listed holders of one body, as cards or a list, optionally with past terms or as of a date.
+- **Governance offices:** each office, what it is responsible for, and who holds it.
+
+Both show listed holders only, to everyone, and only for a body the viewer may see. A photo and a profile link appear
+only when the viewer may open that profile.
+
+![Governance blocks](../screenshots/desktop/governance_blocks.png)

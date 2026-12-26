@@ -197,6 +197,8 @@ module BetterTogether
       CssResource                 = BlockResource
       EventsBlockResource         = BlockResource
       FileDownloadBlockResource   = BlockResource
+      GovernanceOfficesBlockResource = BlockResource
+      GovernanceRosterBlockResource  = BlockResource
       HeroResource                = BlockResource
       HtmlResource                = BlockResource
       ImageGalleryBlockResource   = BlockResource

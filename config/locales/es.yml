@@ -670,6 +670,8 @@ es:
       better_together/content/css: CSS personalizado
       better_together/content/events_block: Eventos
       better_together/content/file_download_block: Descarga de archivo
+      better_together/content/governance_offices_block: Cargos del órgano de gobierno
+      better_together/content/governance_roster_block: Lista del órgano de gobierno
       better_together/content/hero: Héroe
       better_together/content/html: HTML
       better_together/content/iframe_block: Iframe
@@ -1286,6 +1288,18 @@ es:
             Si está vacía, se usa la primera página de un PDF cuando el servidor puede
             generarla.
           select_prompt: Seleccionar un archivo
+        governance:
+          as_of: A fecha de (opcional)
+          body: Órgano de gobierno
+          display_style: Diseño
+          empty: Todavía no hay nadie publicado.
+          not_listed: No publicado
+          show_past: Mostrar mandatos anteriores
+          since: Desde %{date}
+          styles:
+            grid: Tarjetas
+            list: Lista
+          vacant: Vacante
         hero:
           editor:
             background: Fondo

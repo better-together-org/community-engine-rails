@@ -7,6 +7,7 @@ module BetterTogether
     # keys on #dynamic_block_cache_stamp so it follows the data instead of freezing at the last page edit.
     module RecordBlocksHelper
       include PeopleBlockListingHelper
+      include GovernanceBlocksHelper
 
       include BetterTogether::MediaCacheContextHelper
 
@@ -27,6 +28,8 @@ module BetterTogether
         when BetterTogether::Content::PostsBlock then post_block_collection(block)
         when BetterTogether::Content::PeopleBlock
           people_block_collection(block)
+        when BetterTogether::Content::GovernanceRosterBlock, BetterTogether::Content::GovernanceOfficesBlock
+          governance_block_collection(block)
         when BetterTogether::Content::CommunitiesBlock
           resource_block_collection(block, BetterTogether::Community,
                                     extra_scope: ->(s) { s.order(created_at: :desc) })
@@ -50,6 +53,7 @@ module BetterTogether
       def collection_parts(block, collection)
         parts = [collection_fingerprint(collection)]
         parts << post_card_fingerprint(collection) if block.is_a?(BetterTogether::Content::PostsBlock)
+        parts << governance_block_fingerprint(collection) if block.is_a?(BetterTogether::Content::GoverningBodyBlock)
         parts
       end
 
