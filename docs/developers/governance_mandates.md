@@ -4,6 +4,10 @@ A seat or an office on a governing body (a board, a committee) is an ordinary co
 status and history come from the membership lifecycle. A `BetterTogether::GovernanceMandate` adds how it is held:
 the kind of mandate, why it ended, how precisely the dates are known and whether the holder is listed publicly.
 
+The body itself is a `BetterTogether::GoverningBody`, a community subtype that can name the community it governs.
+Every platform gets default office roles for it (Director, President, Vice President, Secretary, Treasurer), which
+carry no permissions and can be renamed or added to like other roles.
+
 A mandate grants no permissions. A seat and an office are separate memberships, so an office can change while the
 seat continues.
 

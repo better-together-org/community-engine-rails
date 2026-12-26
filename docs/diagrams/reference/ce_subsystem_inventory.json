@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:12:58Z",
+  "generated_at": "2026-12-26T11:17:56Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -4218,6 +4218,12 @@
           "to": "BetterTogether::Person",
           "label": "granted_by_person (granted_by_person_id)",
           "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::GoverningBody",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "source_subsystem": "shared_supporting"
         }
       ]
     },
@@ -8305,6 +8311,18 @@
           "from": "BetterTogether::ContactDetail",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::GoverningBody",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::GoverningBody",
+          "to": "BetterTogether::Community",
+          "label": "governed_community (governed_community_id)",
           "source_subsystem": "shared_supporting"
         },
         {
@@ -29116,6 +29134,290 @@
           ]
         },
         {
+          "name": "BetterTogether::GoverningBody",
+          "label": "GoverningBody",
+          "source_path": "app/models/better_together/governing_body.rb",
+          "table_name": "better_together_communities",
+          "columns": [
+            [
+              "creator_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "identifier",
+              "string"
+            ],
+            [
+              "privacy",
+              "string"
+            ],
+            [
+              "type",
+              "string"
+            ],
+            [
+              "allow_membership_requests",
+              "boolean"
+            ],
+            [
+              "host",
+              "boolean"
+            ],
+            [
+              "protected",
+              "boolean"
+            ],
+            [
+              "requires_invitation",
+              "boolean"
+            ],
+            [
+              "settings",
+              "jsonb"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "ExclusionValidator: friendly_id (in=dynamic)",
+            "PresenceValidator: slug",
+            "UniquenessValidator: slug (if=dynamic, scope=:platform_id)",
+            "UniquenessValidator: slug (unless=dynamic)",
+            "PresenceValidator: identifier (unless=:skip_validate_identifier?)",
+            "InclusionValidator: protected (in=[true, false])",
+            "PresenceValidator: privacy"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "creator",
+              "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            },
+            {
+              "name": "governed_community",
+              "foreign_key": "governed_community_id",
+              "target": "BetterTogether::Community",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "contact_detail",
+              "as": "contactable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "contacts",
+              "as": "contactable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "event_hosts",
+              "as": "host",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "slugs",
+              "as": "sluggable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "map",
+              "as": "mappable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "building_connections",
+              "as": "connection",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "views",
+              "as": "pageable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "quotas",
+              "as": "owner",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "reports_received",
+              "as": "reportable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "short_link",
+              "as": "linkable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "invitations",
+              "as": "invitable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "string_translations",
+              "as": "translatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_many",
+              "name": "rich_text_translations",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_en",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_fr",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_es",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "rich_text_description_uk",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "location",
+              "as": "locatable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "profile_image_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "cover_image_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            },
+            {
+              "direction": "has_one",
+              "name": "logo_attachment",
+              "as": "record",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [
+            "description",
+            "name",
+            "slug"
+          ],
+          "concerns": [
+            "BetterTogether::Base64ImageInput",
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::CommunitySubtype",
+            "BetterTogether::ContactData",
+            "BetterTogether::Contactable",
+            "BetterTogether::FriendlySlug",
+            "BetterTogether::Geography::Locatable::AddressData",
+            "BetterTogether::Geography::Locatable::LocatedIn",
+            "BetterTogether::Geography::Locatable::LocationMapPoints",
+            "BetterTogether::Geography::Locatable::SettlementLocation",
+            "BetterTogether::Geography::Mappable",
+            "BetterTogether::HostsEvents",
+            "BetterTogether::Identifier",
+            "BetterTogether::Infrastructure::BuildingConnections",
+            "BetterTogether::Invitable",
+            "BetterTogether::Joinable",
+            "BetterTogether::Metrics::Shareable",
+            "BetterTogether::Metrics::Viewable",
+            "BetterTogether::Permissible",
+            "BetterTogether::PlatformHost",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Privacy",
+            "BetterTogether::PrivacyCeilingValidatable",
+            "BetterTogether::Protected",
+            "BetterTogether::Quotas::Owner",
+            "BetterTogether::RemoveableAttachment",
+            "BetterTogether::Reportable",
+            "BetterTogether::Searchable",
+            "BetterTogether::Seedable",
+            "BetterTogether::Shortlinkable",
+            "BetterTogether::SitemapRefreshable",
+            "BetterTogether::Translatable",
+            "BetterTogether::Viewable"
+          ],
+          "concern_notes": [
+            "Searchable: pg_search=true, scope=pg_search_query, global_search=true"
+          ],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "creator",
+              "foreign_key": "creator_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            },
+            {
+              "name": "governed_community",
+              "foreign_key": "governed_community_id",
+              "target": "BetterTogether::Community",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::HostedPlatform",
           "label": "HostedPlatform",
           "source_path": "app/models/better_together/hosted_platform.rb",
@@ -36843,6 +37145,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Base64ImageInput",
+          "label": "Base64ImageInput",
+          "capability": "Base64imageinput",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
+          ]
+        },
+        {
           "name": "BetterTogether::BetterTogetherId",
           "label": "BetterTogetherId",
           "capability": "Bettertogetherid",
@@ -36898,7 +37209,8 @@
             "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
-            "ContactDetail"
+            "ContactDetail",
+            "GoverningBody"
           ]
         },
         {
@@ -36929,6 +37241,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "EventOccurrence"
+          ]
+        },
+        {
+          "name": "BetterTogether::CommunitySubtype",
+          "label": "CommunitySubtype",
+          "capability": "Communitysubtype",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
           ]
         },
         {
@@ -37007,6 +37328,15 @@
           ]
         },
         {
+          "name": "BetterTogether::ContactData",
+          "label": "ContactData",
+          "capability": "Contactdata",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
+          ]
+        },
+        {
           "name": "BetterTogether::Contactable",
           "label": "Contactable",
           "capability": "Adds contact detail, website, phone, and social-link associations.",
@@ -37014,7 +37344,8 @@
           "included_by": [
             "Infrastructure::Room",
             "Infrastructure::Floor",
-            "Infrastructure::Building"
+            "Infrastructure::Building",
+            "GoverningBody"
           ]
         },
         {
@@ -37073,7 +37404,8 @@
             "FederatedPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
-            "Infrastructure::Building"
+            "Infrastructure::Building",
+            "GoverningBody"
           ]
         },
         {
@@ -37091,7 +37423,8 @@
           "capability": "Addressdata",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "EventOccurrence"
+            "EventOccurrence",
+            "GoverningBody"
           ]
         },
         {
@@ -37100,7 +37433,17 @@
           "capability": "Locatedin",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "EventOccurrence"
+            "EventOccurrence",
+            "GoverningBody"
+          ]
+        },
+        {
+          "name": "BetterTogether::Geography::Locatable::LocationMapPoints",
+          "label": "Geography::Locatable::LocationMapPoints",
+          "capability": "Locationmappoints",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
           ]
         },
         {
@@ -37127,7 +37470,8 @@
           "capability": "Settlementlocation",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "EventOccurrence"
+            "EventOccurrence",
+            "GoverningBody"
           ]
         },
         {
@@ -37136,7 +37480,8 @@
           "capability": "Mappable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "EventOccurrence"
+            "EventOccurrence",
+            "GoverningBody"
           ]
         },
         {
@@ -37151,6 +37496,15 @@
           ]
         },
         {
+          "name": "BetterTogether::HostsEvents",
+          "label": "HostsEvents",
+          "capability": "Hostsevents",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
+          ]
+        },
+        {
           "name": "BetterTogether::Identifier",
           "label": "Identifier",
           "capability": "Adds canonical identifiers and slug/lookup helpers used across APIs and UI.",
@@ -37162,7 +37516,26 @@
             "FederatedPlatform",
             "Infrastructure::Room",
             "Infrastructure::Floor",
-            "Infrastructure::Building"
+            "Infrastructure::Building",
+            "GoverningBody"
+          ]
+        },
+        {
+          "name": "BetterTogether::Infrastructure::BuildingConnections",
+          "label": "Infrastructure::BuildingConnections",
+          "capability": "Buildingconnections",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
+          ]
+        },
+        {
+          "name": "BetterTogether::Invitable",
+          "label": "Invitable",
+          "capability": "Adds invitation lifecycle associations and invitee/inviter workflow hooks.",
+          "risk": "Invitation authority is privacy-sensitive and should not piggyback on broad manager roles.",
+          "included_by": [
+            "GoverningBody"
           ]
         },
         {
@@ -37399,7 +37772,8 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
           ]
         },
         {
@@ -37516,6 +37890,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Metrics::Shareable",
+          "label": "Metrics::Shareable",
+          "capability": "Shareable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
+          ]
+        },
+        {
           "name": "BetterTogether::Metrics::Viewable",
           "label": "Metrics::Viewable",
           "capability": "Viewable",
@@ -37524,7 +37907,8 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
           ]
         },
         {
@@ -37555,7 +37939,8 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
           ]
         },
         {
@@ -37633,7 +38018,8 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
           ]
         },
         {
@@ -37691,6 +38077,7 @@
             "FeatureAccessGrant",
             "EmailAddress",
             "ContactDetail",
+            "GoverningBody",
             "Activity"
           ]
         },
@@ -37783,7 +38170,8 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "PhoneNumber",
-            "EmailAddress"
+            "EmailAddress",
+            "GoverningBody"
           ]
         },
         {
@@ -37802,7 +38190,8 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "PhoneNumber",
-            "EmailAddress"
+            "EmailAddress",
+            "GoverningBody"
           ]
         },
         {
@@ -37814,7 +38203,8 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
           ]
         },
         {
@@ -37826,7 +38216,8 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
           ]
         },
         {
@@ -37838,7 +38229,26 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
+          ]
+        },
+        {
+          "name": "BetterTogether::Reportable",
+          "label": "Reportable",
+          "capability": "Reportable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
+          ]
+        },
+        {
+          "name": "BetterTogether::Searchable",
+          "label": "Searchable",
+          "capability": "Registers backend-neutral search contracts, pg_search wiring, and Elasticsearch callbacks.",
+          "risk": "Search can become a visibility bypass if model scopes and indexed payloads drift.",
+          "included_by": [
+            "GoverningBody"
           ]
         },
         {
@@ -37897,7 +38307,26 @@
             "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
-            "ContactDetail"
+            "ContactDetail",
+            "GoverningBody"
+          ]
+        },
+        {
+          "name": "BetterTogether::Shortlinkable",
+          "label": "Shortlinkable",
+          "capability": "Shortlinkable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
+          ]
+        },
+        {
+          "name": "BetterTogether::SitemapRefreshable",
+          "label": "SitemapRefreshable",
+          "capability": "Sitemaprefreshable",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GoverningBody"
           ]
         },
         {
@@ -38000,7 +38429,8 @@
             "Infrastructure::Room",
             "Infrastructure::Floor",
             "Infrastructure::Building",
-            "ShortLink"
+            "ShortLink",
+            "GoverningBody"
           ]
         },
         {
@@ -38012,7 +38442,8 @@
             "OperatorPlatform",
             "OauthPlatform",
             "HostedPlatform",
-            "FederatedPlatform"
+            "FederatedPlatform",
+            "GoverningBody"
           ]
         },
         {
@@ -38214,6 +38645,24 @@
         },
         {
           "from": "BetterTogether::GovernanceMandate",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::GoverningBody",
+          "to": "BetterTogether::Community",
+          "label": "governed_community (governed_community_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::GoverningBody",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::GoverningBody",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

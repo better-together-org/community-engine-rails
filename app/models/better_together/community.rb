@@ -69,6 +69,8 @@ module BetterTogether
       host? && !BetterTogether::Platform.exists?(host: true)
     end
 
+    has_many :governing_bodies, class_name: 'BetterTogether::GoverningBody', foreign_key: :governed_community_id,
+                                inverse_of: :governed_community, dependent: :nullify
     has_many :calendars, class_name: 'BetterTogether::Calendar', dependent: :destroy
     has_one :default_calendar, -> { where(name: 'Default') }, class_name: 'BetterTogether::Calendar'
     has_many :pages, class_name: 'BetterTogether::Page', dependent: :nullify
