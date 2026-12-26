@@ -5,14 +5,14 @@ module BetterTogether
   module Oidc
     SIGNED_IN_AT = 'better_together_signed_in_at'
 
-    # A remember-me cookie restores a session without the person signing in again, so it does not count.
+    # Remember-me restores a session without the person signing in; token strategies (JWT) store no session.
     def self.record_sign_in(user, auth)
       return unless user.respond_to?(:current_sign_in_at) && user.persisted?
-      return if auth.winning_strategy.instance_of?(::Devise::Strategies::Rememberable)
 
-      now = Time.current
-      auth.raw_session[SIGNED_IN_AT] = now.to_i
-      user.update_column(:current_sign_in_at, now) # rubocop:disable Rails/SkipsModelValidations
+      strategy = auth.winning_strategy
+      return if strategy && (strategy.instance_of?(::Devise::Strategies::Rememberable) || !strategy.store?)
+
+      auth.raw_session[SIGNED_IN_AT] = Time.current.to_i
     end
   end
 end

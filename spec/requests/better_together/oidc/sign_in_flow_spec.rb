@@ -156,6 +156,69 @@ RSpec.describe 'Signing in to another app', :no_auth do
     end
   end
 
+  it 'reports when the approving session signed in, also after a refresh' do
+    signed_in = Time.current.to_i
+    travel 1.hour do
+      tokens = exchange(approve)
+      expect(decoded(tokens.fetch('id_token')).fetch('auth_time')).to be_within(60).of(signed_in)
+
+      post "#{api}/token", params: { grant_type: 'refresh_token', refresh_token: tokens.fetch('refresh_token'),
+                                     client_id: client.uid, client_secret: client.plaintext_secret || client.secret }
+      expect(BetterTogether::OauthAccessToken.by_token(response.parsed_body.fetch('access_token')).auth_time)
+        .to be_within(60).of(signed_in)
+    end
+  end
+
+  it 'ignores a sign-in time sent by the client' do
+    post "#{api}/authorize", params: authorize_params.merge(auth_time: 1)
+    code = Rack::Utils.parse_query(URI.parse(response.location).query)['code']
+
+    expect(decoded(exchange(code).fetch('id_token')).fetch('auth_time')).to be > 1
+  end
+
+  it 'allows the client origin, and only a registered one, to receive the consent form redirect' do
+    BetterTogether::PersonPlatformMembership.where(member: manager.person).destroy_all
+
+    get "#{api}/authorize", params: authorize_params
+
+    policy = response.headers['Content-Security-Policy'][/form-action[^;]*/]
+    expect(policy).to include('https://client.example.test')
+
+    unregistered = authorize_params.merge(redirect_uri: 'https://evil.example.test/cb')
+    expect(BetterTogether::Oidc::FormAction.origin_for("#{api}/authorize?#{unregistered.to_query}")).to be_nil
+  end
+
+  it 'keeps a refresh token through a temporary refusal' do
+    tokens = exchange(approve)
+    refresh = { grant_type: 'refresh_token', refresh_token: tokens.fetch('refresh_token'), client_id: client.uid,
+                client_secret: client.plaintext_secret || client.secret }
+    platform.update!(identity_provider_enabled: false)
+    post "#{api}/token", params: refresh
+    expect(response.parsed_body).to include('error' => 'invalid_grant')
+
+    platform.update!(identity_provider_enabled: true)
+    post "#{api}/token", params: refresh
+
+    expect(response.parsed_body).to include('access_token')
+  end
+
+  context 'when an ineligible person is sent with a prompt' do
+    let(:community_id) { create(:better_together_community).id }
+
+    it 'refuses instead of showing consent' do
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'consent')
+
+      expect(response.location).to include('reason=not_a_member')
+    end
+
+    it 'answers a silent request to the client' do
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'none')
+
+      expect(response.location).to start_with(redirect_uri)
+      expect(response.location).to include('error=interaction_required')
+    end
+  end
+
   it 'rejects a token on a platform other than the client’s' do
     token = exchange(approve).fetch('access_token')
     client.update_columns(platform_id: create(:better_together_platform).id) # rubocop:disable Rails/SkipsModelValidations

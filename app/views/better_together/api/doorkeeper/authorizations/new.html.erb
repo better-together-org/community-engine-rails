@@ -14,7 +14,7 @@
 
       <ul>
         <% @pre_auth.scopes.each do |scope| %>
-          <li><%= t scope, scope: [:doorkeeper, :scopes] %></li>
+          <li><%= t("better_together.oidc.authorize.scopes.#{scope}", default: t(scope, scope: [:doorkeeper, :scopes])) %></li>
         <% end %>
       </ul>
     </div>

@@ -102,3 +102,11 @@ Diagrams: [model](../../diagrams/source/oidc_identity_provider_model_diagram.mmd
   included in seed or data exports.
 - Keys belong to one platform; see the [identity access contract](../../reference/access_contracts/identity.md).
 - The metadata and key set are public and contain nothing about people.
+
+## Sign-in time and the browser policy
+
+- `auth_time` is the sign-in time of the session that approved the request. It is stored with the code and copied to
+  each token, including refreshed ones. API token sign-ins and remember-me restores do not count as a sign-in.
+- CE enforces `form-action 'self'`. Pages whose form leads to an authorize request also allow that client's
+  registered redirect origin (`Oidc::FormAction`). A host app that replaces CE's content security policy must keep
+  this source, or browsers will block the return to the other app.

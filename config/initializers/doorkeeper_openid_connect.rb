@@ -18,8 +18,9 @@ Doorkeeper::OpenidConnect.configure do # rubocop:disable Metrics/BlockLength
     BetterTogether.user_class.find_by(id: access_token.resource_owner_id)
   end
 
-  auth_time_from_resource_owner do |user|
-    user.try(:current_sign_in_at)
+  # The sign-in time of the session that approved the request, kept with its code and tokens.
+  auth_time_from_access_token do |access_token|
+    access_token.try(:auth_time)
   end
 
   # max_age is judged on this session's sign-in, not on the account's latest one elsewhere.

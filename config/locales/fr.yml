@@ -3280,6 +3280,10 @@ fr:
         allow: Autoriser
         deny: Refuser
         prompt_html: "%{client_name} souhaite utiliser votre compte."
+        scopes:
+          email: Voir votre adresse courriel
+          openid: Confirmer votre identité
+          profile: Voir votre nom et votre nom de profil
         title: Autoriser l’accès
       refusals:
         show:

@@ -21,12 +21,10 @@ module BetterTogether
           return false unless credential&.scopes.to_a.intersect?(BetterTogether::OauthApplication::IDENTITY_SCOPES)
 
           user = BetterTogether.user_class.find_by(id: credential.resource_owner_id)
-          return false unless BetterTogether::Oidc::Eligibility.refusal(
+          # Nothing is revoked here: the client is not authenticated yet and some refusals are temporary.
+          BetterTogether::Oidc::Eligibility.refusal(
             user:, application: credential.application, platform: ::Current.platform
-          )
-
-          credential.revoke
-          true
+          ).present?
         end
 
         def presented_credential

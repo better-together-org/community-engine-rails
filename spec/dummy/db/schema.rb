@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_25_020000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_26_060000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1576,6 +1576,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_020000) do
     t.string "scopes", default: "", null: false
     t.datetime "revoked_at"
     t.uuid "platform_id"
+    t.bigint "auth_time"
     t.index ["application_id"], name: "index_bt_oauth_grants_on_application_id"
     t.index ["platform_id"], name: "index_better_together_oauth_access_grants_on_platform_id"
     t.index ["resource_owner_id"], name: "index_bt_oauth_grants_on_resource_owner_id"
@@ -1595,6 +1596,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_020000) do
     t.datetime "revoked_at"
     t.string "previous_refresh_token", default: "", null: false
     t.uuid "platform_id"
+    t.bigint "auth_time"
     t.index ["application_id"], name: "index_bt_oauth_tokens_on_application_id"
     t.index ["platform_id"], name: "index_better_together_oauth_access_tokens_on_platform_id"
     t.index ["refresh_token"], name: "index_bt_oauth_tokens_on_refresh_token", unique: true

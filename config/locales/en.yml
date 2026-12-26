@@ -3223,6 +3223,10 @@ en:
         allow: Allow
         deny: Deny
         prompt_html: "%{client_name} wants to use your account."
+        scopes:
+          email: See your email address
+          openid: Confirm who you are
+          profile: See your name and profile name
         title: Allow access
       refusals:
         show:

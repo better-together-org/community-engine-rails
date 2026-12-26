@@ -3258,6 +3258,10 @@ es:
         allow: Permitir
         deny: Rechazar
         prompt_html: "%{client_name} quiere usar su cuenta."
+        scopes:
+          email: Ver su correo electrónico
+          openid: Confirmar quién es
+          profile: Ver su nombre y nombre de perfil
         title: Permitir acceso
       refusals:
         show:

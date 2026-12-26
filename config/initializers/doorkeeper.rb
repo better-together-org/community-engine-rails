@@ -21,6 +21,9 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
   access_grant_class 'BetterTogether::OauthAccessGrant'
   application_class 'BetterTogether::OauthApplication'
 
+  # Set by the server from the session (never from the client); see AuthorizationsController.
+  custom_access_token_attributes [:auth_time]
+
   # Resource owner authentication
   # For authorization_code flow: redirect unauthenticated users to sign in
   resource_owner_authenticator do

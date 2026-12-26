@@ -8,7 +8,11 @@ module BetterTogether
       # This enables the `authorization_code` grant flow at `/api/oauth/authorize`.
       class AuthorizationsController < ::Doorkeeper::AuthorizationsController
         # Runs after Doorkeeper has authenticated the person and before any code is issued.
+        prepend_before_action :stamp_auth_time, only: %i[new create]
         before_action :refuse_ineligible_identity_request, only: %i[new create]
+
+        AUTHORIZE_PARAMS = %i[client_id redirect_uri response_type response_mode scope state nonce code_challenge
+                              code_challenge_method prompt max_age].freeze
 
         private
 
@@ -17,13 +21,38 @@ module BetterTogether
           action_name == 'new' && pre_auth.authorizable?
         end
 
+        # Overwrites anything the client sent under this name.
+        def stamp_auth_time
+          params[:auth_time] = session[BetterTogether::Oidc::SIGNED_IN_AT]
+        end
+
+        # Doorkeeper asks every time once custom token attributes exist; keep skipping an approved app.
+        def can_authorize_response?
+          pre_auth.client.application.confidential? && matching_token?
+        end
+
         def refuse_ineligible_identity_request
           return if performed? || !identity_request?
 
-          reason = BetterTogether::Oidc::Eligibility.refusal(
-            user: current_resource_owner, application: pre_auth.client.application, platform: ::Current.platform
-          )
+          reason = identity_refusal(current_resource_owner)
           redirect_refused(reason) if reason
+        end
+
+        # prompt=consent renders inside authentication, so eligibility is decided before the prompt is.
+        def handle_oidc_prompt_param!(owner)
+          reason = owner && identity_request? && identity_refusal(owner)
+          return super unless reason
+
+          # A silent request must be answered to the client, never with a page.
+          raise ::Doorkeeper::OpenidConnect::Errors::InteractionRequired if params[:prompt].to_s == 'none'
+
+          redirect_refused(reason)
+        end
+
+        def identity_refusal(user)
+          BetterTogether::Oidc::Eligibility.refusal(
+            user:, application: pre_auth.client.application, platform: ::Current.platform
+          )
         end
 
         def identity_request?
@@ -35,7 +64,12 @@ module BetterTogether
           return redirect_to(routes.oidc_refusal_path(locale: I18n.locale, reason:)) unless reason == :agreements
 
           # Accepting the outstanding agreements brings the person back to this request.
-          redirect_to routes.agreements_status_path(locale: I18n.locale, return_to: request.fullpath)
+          redirect_to routes.agreements_status_path(locale: I18n.locale, return_to: authorize_return_path)
+        end
+
+        # A GET address of this request, also when the person had already pressed Allow.
+        def authorize_return_path
+          "#{request.path}?#{params.permit(*AUTHORIZE_PARAMS).to_h.to_query}"
         end
       end
     end
