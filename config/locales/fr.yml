@@ -3105,6 +3105,7 @@ fr:
           please_address_errors: Veuillez corriger les erreurs ci-dessous.
       seed_import_changed: Le paquet de cette page a été remplacé. Vérifiez de nouveau
         l’aperçu.
+      seed_import_running: Une importation est déjà en cours.
       storage_holds_files: 'Des fichiers sont déjà conservés dans ce compartiment
         : son type, son adresse, son nom et sa région ne peuvent pas changer. Ses
         clés peuvent être mises à jour.'
@@ -5625,6 +5626,13 @@ fr:
             queued: Importation en file d’attente.
             staged: En attente de la vérification du paquet.
             stalled: L'importation ne répond plus.
+            uploading: Téléversement en cours.
+          upload:
+            failed: Le téléversement s’est arrêté. Choisissez le même fichier et réessayez.
+            finishing: Finalisation du téléversement.
+            unfinished: 'Téléversement inachevé : %{filename}. Choisissez le même
+              fichier pour reprendre là où il s’est arrêté.'
+            uploading: 'Téléversement :'
         steward_account:
           buttons:
             submit: Créer le compte du responsable

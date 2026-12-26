@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_25_020426) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_26_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2551,6 +2551,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_020426) do
     t.text "failure_reason"
     t.uuid "confirmer_id"
     t.uuid "platform_id", null: false
+    t.string "upload_id"
     t.index ["confirmer_id"], name: "index_better_together_seed_imports_on_confirmer_id"
     t.index ["platform_id"], name: "index_better_together_seed_imports_on_platform_id"
   end

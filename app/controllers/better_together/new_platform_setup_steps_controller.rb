@@ -7,6 +7,8 @@ module BetterTogether
   # unimplemented stub, so each step is hand-written here, mirroring
   # SetupWizardStepsController.
   class NewPlatformSetupStepsController < WizardStepsController # rubocop:todo Metrics/ClassLength
+    include SeedUploadActions
+
     # Serialises uploads and confirms for a platform without blocking behind a running import, whose inserts hold
     # a key-share lock on the platform row.
     SEED_IMPORT_LOCK = 'FOR NO KEY UPDATE'
@@ -18,6 +20,7 @@ module BetterTogether
     skip_before_action :determine_wizard_outcome, only: %i[
       update_welcome create_platform_identity create_domain create_steward_account
       create_invite_members create_storage create_seed_import confirm_seed_import retry_seed_import launch_platform
+      start_seed_upload sign_seed_upload_part complete_seed_upload
     ]
     before_action :authorize_target_platform
     before_action :ensure_wizard_incomplete
@@ -469,6 +472,7 @@ module BetterTogether
     def load_seed_import_state
       @platform = target_platform
       @seed_import = current_seed_import
+      allow_upload_origin
     end
 
     def finish_seed_import_step

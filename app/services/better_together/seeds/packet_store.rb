@@ -17,7 +17,7 @@ module BetterTogether
       end
 
       def store!(platform, uploaded)
-        service_name = Storage::TenantService.service_name_for(platform) || ActiveStorage::Blob.service.name.to_s
+        service_name = DirectUpload.service_name_for(platform)
         import = SeedImport.create!(platform:, filename: uploaded.original_filename, byte_size: uploaded.size,
                                     service_name:, storage_key: "seed-import-#{SecureRandom.uuid}")
         File.open(uploaded.tempfile.path, 'rb') { |io| service(import).upload(import.storage_key, io) }
@@ -37,6 +37,7 @@ module BetterTogether
       end
 
       def delete(import)
+        DirectUpload.abort!(import) if import.upload_id.present?
         service(import).delete(import.storage_key)
       end
 

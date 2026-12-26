@@ -40,6 +40,27 @@ RSpec.describe 'New platform setup seed import step DOM contract', :as_platform_
     )
   end
 
+  it 'marks up the direct upload when the storage is S3', :aggregate_failures do
+    stub_s3_storage
+    create(:better_together_seed_import, platform: draft, status: 'uploading', filename: 'packet.tar.gz')
+
+    get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+
+    body = parsed_response
+    form = body.at_css('form#seed-import-upload-form[data-controller="better_together--seed-upload"]')
+    expect(form).to be_present
+    %w[start-url part-url complete-url].each { |name| expect(form["data-better_together--seed-upload-#{name}-value"]).to be_present }
+    %w[file submit progress bar status error].each do |name|
+      expect(form.at_css("[data-better_together--seed-upload-target='#{name}']")).to be_present
+    end
+    expect(form.at_css('#seed-upload-progress[role="progressbar"][hidden]')).to be_present
+    expect(form.at_css('#seed-upload-status[role="status"]')).to be_present
+    expect(form.at_css('#seed-upload-error[role="alert"][hidden]')).to be_present
+    expect(body.at_css('#seed-import-unfinished').text).to include('packet.tar.gz')
+    expect(body.at_css('meta[name="turbo-visit-control"][content="reload"]')).to be_present
+    expect(response.headers['Content-Security-Policy']).to match(%r{connect-src[^;]*https://objects\.example\.test})
+  end
+
   # parsed_response is memoized per example, so parse each response as it arrives.
   def page_now
     Nokogiri::HTML(response.body)

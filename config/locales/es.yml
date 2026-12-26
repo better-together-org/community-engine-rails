@@ -3084,6 +3084,7 @@ es:
           please_address_errors: Por favor, corrija los errores a continuación.
       seed_import_changed: El paquete de esta página fue reemplazado. Revisa la vista
         previa de nuevo.
+      seed_import_running: Ya hay una importación en curso.
       storage_holds_files: Ya hay archivos guardados en este bucket, así que su tipo,
         dirección, nombre y región no se pueden cambiar. Sus claves sí se pueden actualizar.
       storage_not_tested: El almacenamiento de la plataforma no ha superado la prueba
@@ -5573,6 +5574,13 @@ es:
             queued: Importación en cola.
             staged: Esperando para revisar el paquete.
             stalled: La importación dejó de responder.
+            uploading: Carga en curso.
+          upload:
+            failed: La carga se detuvo. Elija el mismo archivo e inténtelo de nuevo.
+            finishing: Finalizando la carga.
+            unfinished: 'Carga sin terminar: %{filename}. Elija el mismo archivo para
+              continuar donde se detuvo.'
+            uploading: 'Cargando:'
         steward_account:
           buttons:
             submit: Crear cuenta de responsable

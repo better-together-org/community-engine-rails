@@ -554,6 +554,21 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
   # ---------------------------------------------------------------------------
   # Step 8 — review_and_launch
   # ---------------------------------------------------------------------------
+  it 'captures the seed_import step with an unfinished direct upload' do
+    stub_s3_storage
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_seed_import_unfinished',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_seed_import_unfinished', role: 'platform_manager'),
+      callouts: [{ id: 'unfinished', selector: '#seed-import-unfinished', title: 'Resumable upload',
+                   bullets: ['Choosing the same file sends only the parts storage does not hold.'] }]
+    ) do
+      visit_seed_import_with(status: 'uploading', filename: 'packet.tar.gz')
+      expect(page).to have_css('#seed-import-unfinished', wait: 10)
+      page.execute_script("document.getElementById('seed-import-unfinished').scrollIntoView({block: 'center'})")
+    end
+  end
+
   it 'captures the review_and_launch step' do
     BetterTogether::CapybaraScreenshotEngine.capture(
       'new_platform_setup_review_and_launch',

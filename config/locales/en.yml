@@ -3050,6 +3050,7 @@ en:
           please_address_errors: Please address the errors below.
       seed_import_changed: The packet on this page was replaced. Check the preview
         again.
+      seed_import_running: An import is already running.
       storage_holds_files: Files are already stored in this bucket, so its type, address,
         name and region cannot change. Its keys can be updated.
       storage_not_tested: The platform's storage has not passed its connection test.
@@ -5465,6 +5466,13 @@ en:
             queued: Import queued.
             staged: Waiting to check the packet.
             stalled: The import stopped responding.
+            uploading: Upload in progress.
+          upload:
+            failed: The upload stopped. Choose the same file and try again.
+            finishing: Finishing the upload.
+            unfinished: 'Upload not finished: %{filename}. Choose the same file to
+              continue where it stopped.'
+            uploading: 'Uploading:'
         steward_account:
           buttons:
             submit: Create Steward Account

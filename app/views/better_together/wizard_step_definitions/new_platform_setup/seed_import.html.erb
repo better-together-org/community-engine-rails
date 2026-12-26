@@ -72,16 +72,45 @@
       <% end %>
 
       <% unless import&.completed? || (import&.live?) %>
+        <% if import&.uploading? %>
+          <div id="seed-import-unfinished" class="alert alert-warning" role="status">
+            <%= t('.upload.unfinished', filename: import.filename) %>
+          </div>
+        <% end %>
+        <%# Written as full attribute names: a data hash would turn the controller's underscore into a hyphen. %>
+        <% prefix = 'better_together--seed-upload' %>
+        <% target = ->(name) { @direct_upload ? { "data-#{prefix}-target": name } : {} } %>
+        <% upload_attributes = {} %>
+        <% if @direct_upload %>
+          <%# A fresh load, so the policy that lets the browser reach the bucket is in force. %>
+          <% content_for :head, tag.meta(name: 'turbo-visit-control', content: 'reload') %>
+          <% upload_attributes = {
+               'data-controller': prefix, 'data-turbo': 'false', 'data-action': "submit->#{prefix}#submit",
+               "data-#{prefix}-start-url-value": new_platform_setup_step_start_seed_upload_path(platform_id: @platform.to_param),
+               "data-#{prefix}-part-url-value": new_platform_setup_step_sign_seed_upload_part_path(platform_id: @platform.to_param),
+               "data-#{prefix}-complete-url-value": new_platform_setup_step_complete_seed_upload_path(platform_id: @platform.to_param),
+               "data-#{prefix}-uploading-value": t('.upload.uploading'), "data-#{prefix}-finishing-value": t('.upload.finishing'),
+               "data-#{prefix}-failed-value": t('.upload.failed') } %>
+        <% end %>
         <%= form_with url: new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
-                      method: :post, multipart: true, id: 'seed-import-upload-form' do |f| %>
+                      method: :post, multipart: true, id: 'seed-import-upload-form', html: upload_attributes do |f| %>
           <div class="mb-3">
             <%= f.label :packet, t('.fields.packet.label'), for: 'seed_import_packet', class: 'form-label' %>
             <%= f.file_field :packet, id: 'seed_import_packet', accept: '.tar.gz,.tgz,application/gzip', class: 'form-control', required: true,
-                             'aria-describedby': 'seed_import_packet_help' %>
+                             'aria-describedby': 'seed_import_packet_help', **target.call('file') %>
             <small id="seed_import_packet_help" class="form-text text-muted"><%= t('.fields.packet.help') %></small>
           </div>
+          <% if @direct_upload %>
+            <div id="seed-upload-progress" class="progress mb-1" role="progressbar" aria-label="<%= t('.upload.uploading') %>"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden data-better_together--seed-upload-target="progress">
+              <div class="progress-bar" style="width: 0" data-better_together--seed-upload-target="bar"></div>
+            </div>
+            <p id="seed-upload-status" class="small mb-1" role="status" data-better_together--seed-upload-target="status"></p>
+            <p id="seed-upload-error" class="alert alert-danger" role="alert" hidden data-better_together--seed-upload-target="error"></p>
+          <% end %>
           <div class="d-flex gap-2 mt-3">
-            <%= f.submit t('.buttons.upload'), id: 'new-platform-setup-seed-import-submit-btn', class: 'btn btn-outline-primary' %>
+            <%= f.submit t('.buttons.upload'), id: 'new-platform-setup-seed-import-submit-btn', class: 'btn btn-outline-primary',
+                         **target.call('submit') %>
           </div>
         <% end %>
       <% end %>

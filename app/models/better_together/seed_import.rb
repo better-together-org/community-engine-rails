@@ -13,7 +13,7 @@ module BetterTogether
     belongs_to :confirmer, class_name: 'BetterTogether::Person', optional: true
 
     enum :status, {
-      staged: 'staged', previewing: 'previewing', previewed: 'previewed', queued: 'queued',
+      uploading: 'uploading', staged: 'staged', previewing: 'previewing', previewed: 'previewed', queued: 'queued',
       planting: 'planting', completed: 'completed', failed: 'failed', cancelled: 'cancelled'
     }, default: :staged, validate: true
 

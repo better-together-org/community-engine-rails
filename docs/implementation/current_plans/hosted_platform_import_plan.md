@@ -48,6 +48,10 @@ Streams.
   Files already uploaded by a rolled back planting are purged.
 - A job that stops reporting for longer than its timeout is marked failed and can be retried.
 - The archive is deleted after success, on cancel, and after 7 days.
+- With S3 storage the browser uploads in signed parts straight to the bucket; other storage keeps the form upload.
+  The app adds a `PUT` rule for its own address to the bucket's CORS rules, keeping the others, and the wizard page
+  adds the bucket to `connect-src`. A key that may not manage CORS needs the rule added by the bucket's owner.
+- The bucket must be reachable from the operator's browser at its configured endpoint.
 
 ## Access
 

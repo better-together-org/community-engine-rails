@@ -39,6 +39,21 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
     expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all, wait: 10)
   end
 
+  it 'IMP-1 uploads in parts from the page when storage is S3', :aggregate_failures do
+    client = stub_s3_storage
+    client.stub_responses(:list_parts, parts: [], is_truncated: false)
+    draft = drive_to_seed_import
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+
+    attach_file 'seed_import_packet', archive
+    find('#new-platform-setup-seed-import-submit-btn').click
+
+    # The stubbed store takes no parts, so this stops after the upload has been opened and shown.
+    expect(page).to have_css('#seed-upload-progress:not([hidden])', wait: 10)
+    expect(page).to have_css('#seed-upload-status', text: '0%', wait: 10)
+    expect(BetterTogether::SeedImport.current_for(draft)).to be_uploading
+  end
+
   it 'IMP-2 checks in the background, previews, and imports after confirmation', :aggregate_failures do
     import = upload_packet
     BetterTogether::Seeds::PreviewJob.perform_now(import.id)
