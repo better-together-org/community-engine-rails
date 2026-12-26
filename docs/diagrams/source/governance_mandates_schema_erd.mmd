@@ -1,0 +1,20 @@
+erDiagram
+    COMMUNITY ||--o{ PERSON_COMMUNITY_MEMBERSHIP : "seats and offices"
+    PERSON ||--o{ PERSON_COMMUNITY_MEMBERSHIP : holds
+    ROLE ||--o{ PERSON_COMMUNITY_MEMBERSHIP : "office or seat title"
+    PERSON_COMMUNITY_MEMBERSHIP ||--o| GOVERNANCE_MANDATE : "rests on"
+
+    PERSON_COMMUNITY_MEMBERSHIP {
+        datetime starts_at
+        datetime ends_at
+        string status
+    }
+    GOVERNANCE_MANDATE {
+        string kind "elected, acclaimed, appointed, ex_officio, member"
+        string end_reason
+        string start_precision "day, month, year"
+        string end_precision "day, month, year"
+        boolean listed "shown on public rosters"
+        string seat_type "optional named seat"
+        string conferred_by_type "meeting or nomination"
+    }

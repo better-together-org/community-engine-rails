@@ -16,7 +16,8 @@ RSpec.describe BetterTogether::PersonHardDeletionExecutor do
     person.update!(community: owned_community)
     create(:better_together_person_data_export, person:)
     create(:better_together_calendar, creator: person, community: owned_community, protected: true)
-    create(:better_together_person_community_membership, member: person, joinable: owned_community)
+    seat = create(:better_together_person_community_membership, member: person, joinable: owned_community)
+    create(:better_together_governance_mandate, membership: seat)
     create(:better_together_person_platform_membership, member: person, joinable: platform)
 
     page = create(:better_together_page, creator: person, platform:)
