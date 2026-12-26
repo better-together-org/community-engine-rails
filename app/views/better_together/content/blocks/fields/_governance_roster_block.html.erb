@@ -2,10 +2,15 @@
 <div class="governance-roster-block-fields">
 <%- temp_id = temp_id_for(block, temp_id:) %>
 <% bodies = policy_scope(BetterTogether::Community).where(type: 'BetterTogether::GoverningBody').includes(:string_translations) %>
+<% choices = bodies.map { |body| [body.name, body.id] }.sort_by { |name, _| name.to_s.downcase } %>
+<%# Keep a chosen body this editor cannot see, without naming it, so saving does not clear it. %>
+<% if block.body_id.present? && choices.none? { |_, id| id == block.body_id } %>
+  <% choices << [t('better_together.content.blocks.governance.unavailable_body'), block.body_id] %>
+<% end %>
 <div class="mb-3">
   <%= label_tag "#{scope}[body_id]", t('better_together.content.blocks.governance.body'), class: 'form-label' %>
   <%= select_tag "#{scope}[body_id]",
-                 options_for_select(bodies.map { |body| [body.name, body.id] }.sort_by { |name, _| name.to_s.downcase }, block.body_id),
+                 options_for_select(choices, block.body_id),
                  include_blank: true, class: 'form-select' %>
 </div>
 <div class="row row-cols-1 row-cols-sm-3">

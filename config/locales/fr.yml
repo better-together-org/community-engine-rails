@@ -1305,6 +1305,7 @@ fr:
           styles:
             grid: Cartes
             list: Liste
+          unavailable_body: Choix actuel (non visible pour vous)
           vacant: Vacant
         hero:
           editor:

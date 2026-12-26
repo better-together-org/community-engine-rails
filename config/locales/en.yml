@@ -1301,6 +1301,7 @@ en:
           styles:
             grid: Cards
             list: List
+          unavailable_body: Current choice (not visible to you)
           vacant: Vacant
         hero:
           editor:

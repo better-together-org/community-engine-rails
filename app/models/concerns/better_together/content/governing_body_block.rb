@@ -20,7 +20,7 @@ module BetterTogether
 
       # Named by seed packets; nil when the id points at nothing that is a governing body.
       def body
-        BetterTogether::GoverningBody.find_by(id: body_id) if body_id.present?
+        platform_records(BetterTogether::GoverningBody).find_by(id: body_id) if body_id.present?
       end
 
       def body=(record)

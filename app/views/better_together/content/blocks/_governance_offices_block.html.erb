@@ -1,13 +1,12 @@
 <%# locals: (governance_offices_block:) -%>
 <%
   block = governance_offices_block
-  body = governance_block_body(block)
 %>
 <%= render layout: 'better_together/content/blocks/block', locals: { block: } do %>
   <%= cache [block, dynamic_block_cache_stamp(block), I18n.locale] do %>
-    <% if body %>
+    <% if (data = governance_block_data(block)) %>
       <dl class="governance-offices">
-        <% governance_block_offices(body).each do |role, holders, held| %>
+        <% data[:offices].each do |role, holders, held| %>
           <dt id="<%= dom_id(block, "office_#{role.id}") %>" class="governance-office-name"><%= role.name %></dt>
           <dd class="mb-3">
             <% if role.description.present? %>

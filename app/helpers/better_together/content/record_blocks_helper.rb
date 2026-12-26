@@ -28,8 +28,6 @@ module BetterTogether
         when BetterTogether::Content::PostsBlock then post_block_collection(block)
         when BetterTogether::Content::PeopleBlock
           people_block_collection(block)
-        when BetterTogether::Content::GovernanceRosterBlock, BetterTogether::Content::GovernanceOfficesBlock
-          governance_block_collection(block)
         when BetterTogether::Content::CommunitiesBlock
           resource_block_collection(block, BetterTogether::Community,
                                     extra_scope: ->(s) { s.order(created_at: :desc) })
@@ -40,7 +38,9 @@ module BetterTogether
       # records. It changes when a record is added, edited, removed, hidden from the viewer, or leaves a time
       # window such as "upcoming". Every cache that wraps such a block (the block's own, the page's) keys on it.
       def dynamic_block_cache_stamp(block)
-        parts = if (collection = record_block_collection(block))
+        parts = if block.is_a?(BetterTogether::Content::GoverningBodyBlock)
+                  governance_block_fingerprint(block)
+                elsif (collection = record_block_collection(block))
                   collection_parts(block, collection)
                 else
                   linked_record_fingerprint(block)
@@ -53,7 +53,6 @@ module BetterTogether
       def collection_parts(block, collection)
         parts = [collection_fingerprint(collection)]
         parts << post_card_fingerprint(collection) if block.is_a?(BetterTogether::Content::PostsBlock)
-        parts << governance_block_fingerprint(collection) if block.is_a?(BetterTogether::Content::GoverningBodyBlock)
         parts
       end
 

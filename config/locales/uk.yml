@@ -1292,6 +1292,7 @@ uk:
           styles:
             grid: Картки
             list: Список
+          unavailable_body: Поточний вибір (вам не видно)
           vacant: Вакантна
         hero:
           editor:

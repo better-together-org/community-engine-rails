@@ -12,32 +12,20 @@ module BetterTogether
         body if body.is_a?(BetterTogether::GoverningBody)
       end
 
-      def governance_block_collection(block)
+      # Everything the block shows this viewer, or nil when the body is not one they may see. The views render
+      # from this and the cache stamp digests it, so the two cannot disagree.
+      def governance_block_data(block)
         body = governance_block_body(block)
-        return BetterTogether::PersonCommunityMembership.none unless body
+        return unless body
 
-        governance_block_terms(block, body)
+        block.is_a?(BetterTogether::Content::GovernanceRosterBlock) ? roster_data(block, body) : offices_data(body)
       end
 
-      def governance_block_current(block, body)
-        date = block.try(:as_of_date)
-        return BetterTogether::Governance::Roster.held_on(body, date, listed_only: true) if date
+      # Changes whenever anything shown would: a term, an office, a name, or what this viewer may open.
+      def governance_block_fingerprint(block)
+        data = governance_block_data(block)
 
-        BetterTogether::Governance::Roster.current(body, listed_only: true)
-      end
-
-      def governance_block_former(body)
-        BetterTogether::Governance::Roster.former(body, listed_only: true).reorder(ends_at: :desc)
-      end
-
-      # Offices in the order the body lists them. Held offices with nobody listed are not called vacant.
-      def governance_block_offices(body)
-        holders = BetterTogether::Governance::Roster.current(body, listed_only: true).to_a.group_by(&:role_id)
-        held = BetterTogether::Governance::Roster.current(body).pluck(:role_id)
-
-        BetterTogether::Governance::Board.new(body, current_user).office_roles.map do |role|
-          [role, holders.fetch(role.id, []), held.include?(role.id)]
-        end
+        Digest::SHA1.hexdigest(data ? data.map { |key, rows| [key, rows.map { |row| row_stamp(row) }] }.to_s : '')
       end
 
       # A name is on the public record; a photo and a link need a profile this viewer may see.
@@ -45,20 +33,41 @@ module BetterTogether
         policy(person).show?
       end
 
-      # People and offices change without their memberships changing, so caches key on them too.
-      def governance_block_fingerprint(collection)
-        records = collection.except(:preload).to_a
-        stamps = records.flat_map { |term| [term.member, term.role, term.governance_mandate] }
-
-        Digest::SHA1.hexdigest(stamps.map { |record| "#{record.id}:#{record.updated_at.to_f}" }.join(','))
-      end
-
       private
 
-      def governance_block_terms(block, body)
-        return governance_block_current(block, body) unless block.try(:show_past?)
+      def roster_data(block, body)
+        date = block.as_of_date
+        current = if date
+                    BetterTogether::Governance::Roster.held_on(body, date, listed_only: true)
+                  else
+                    BetterTogether::Governance::Roster.current(body, listed_only: true)
+                  end
+        former = block.show_past? ? BetterTogether::Governance::Roster.former(body, listed_only: true) : nil
 
-        BetterTogether::Governance::Roster.holdings(body, listed_only: true).recorded
+        { current: current.to_a, former: former ? former.reorder(ends_at: :desc).to_a : [] }
+      end
+
+      # Offices in the order the body lists them. Held offices with nobody listed are not called vacant.
+      def offices_data(body)
+        holders = BetterTogether::Governance::Roster.current(body, listed_only: true).to_a.group_by(&:role_id)
+        held = BetterTogether::Governance::Roster.current(body).pluck(:role_id)
+        offices = BetterTogether::Governance::Board.new(body, current_user).office_roles
+
+        { offices: offices.map { |role| [role, holders.fetch(role.id, []), held.include?(role.id)] } }
+      end
+
+      def row_stamp(row)
+        return term_stamp(row) unless row.is_a?(Array)
+
+        role, holders, held = row
+        [role.id, role.name, role.description.to_s, held, holders.map { |term| term_stamp(term) }]
+      end
+
+      def term_stamp(term)
+        person = term.member
+
+        [term.id, term.updated_at.to_f, term.governance_mandate.updated_at.to_f, term.role.name, person.name,
+         person.updated_at.to_f, governance_profile_visible?(person)]
       end
     end
   end

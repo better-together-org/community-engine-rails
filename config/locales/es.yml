@@ -1299,6 +1299,7 @@ es:
           styles:
             grid: Tarjetas
             list: Lista
+          unavailable_body: Selección actual (no visible para usted)
           vacant: Vacante
         hero:
           editor:
