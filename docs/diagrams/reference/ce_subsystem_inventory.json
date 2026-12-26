@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:25:43Z",
+  "generated_at": "2026-12-26T05:35:15Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -36043,6 +36043,21 @@
           ]
         },
         {
+          "name": "BetterTogether::HazardAlertsController",
+          "label": "HazardAlertsController",
+          "source_path": "app/controllers/better_together/hazard_alerts_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::HazardAlertsManagementController",
           "label": "HazardAlertsManagementController",
           "source_path": "app/controllers/better_together/hazard_alerts_management_controller.rb",
@@ -37056,6 +37071,7 @@
             "LocationsController",
             "HostJobsController",
             "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37291,6 +37307,7 @@
             "LocationsController",
             "HostJobsController",
             "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37367,6 +37384,7 @@
             "LocationsController",
             "HostJobsController",
             "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37443,6 +37461,7 @@
             "LocationsController",
             "HostJobsController",
             "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37542,6 +37561,7 @@
             "LocationsController",
             "HostJobsController",
             "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -38028,6 +38048,7 @@
             "LocationsController",
             "HostJobsController",
             "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",

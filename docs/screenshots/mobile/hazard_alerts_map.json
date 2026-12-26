@@ -1,0 +1,46 @@
+{
+  "name": "hazard_alerts_map",
+  "device": "mobile",
+  "url": "/en/hazard-alerts",
+  "title": "Official alerts in this region | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "hazard_alerts",
+  "flow": "hazard_alerts_map",
+  "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#hazard-alerts-sources",
+      "title": "Alert areas in their level colours, with a legend and a list.",
+      "bullets": [],
+      "target": {
+        "x": 12.0,
+        "y": 1117.59375,
+        "width": 461.0,
+        "height": 42.0,
+        "right": 473.0,
+        "bottom": 1159.59375,
+        "center_x": 242.5,
+        "center_y": 1138.59375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 1117.59375,
+        "width": 461.0,
+        "height": 42.0,
+        "right": 473.0,
+        "bottom": 1159.59375,
+        "center_x": 242.5,
+        "center_y": 1138.59375
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 921.59,
+        "width": 270.0,
+        "height": 176,
+        "score": 1117.59375
+      }
+    }
+  ]
+}

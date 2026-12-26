@@ -260,6 +260,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__HazardAlertsController["HazardAlertsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__HazardAlertsManagementController["HazardAlertsManagementController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -827,6 +831,7 @@ classDiagram
   BetterTogether__Geography__RegionsController --|> BetterTogether__FriendlyResourceController
   BetterTogether__Geography__SettlementsController --|> BetterTogether__FriendlyResourceController
   BetterTogether__Geography__StatesController --|> BetterTogether__ApplicationController
+  BetterTogether__HazardAlertsController --|> BetterTogether__ApplicationController
   BetterTogether__HazardAlertsManagementController --|> BetterTogether__ApplicationController
   BetterTogether__HostJobsController --|> BetterTogether__ApplicationController
   BetterTogether__Joatu__CategoriesController --|> BetterTogether__CategoriesController

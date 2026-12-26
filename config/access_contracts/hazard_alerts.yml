@@ -10,6 +10,7 @@ deferred_policies:
   hazard_alerts: "Headless steward gate for the management page; the same rule as the source policy, covered by its policy spec."
 
 controllers:
+  - better_together/hazard_alerts
   - better_together/hazard_alerts_management
 controller_allowlist: {}
 
@@ -25,7 +26,7 @@ resources:
     title: Hazard alert
     states: [active, ended]
     permissions: []
-    controllers: []
+    controllers: [better_together/hazard_alerts]
     rules:
       - {id: public_warning, question: "Is this a current official warning?", on_yes: allow}
       - {id: default_deny, question: "Nothing above matched", on_yes: deny}

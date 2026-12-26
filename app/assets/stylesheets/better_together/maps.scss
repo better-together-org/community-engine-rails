@@ -55,3 +55,8 @@
   .leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-anim .leaflet-marker-shadow,
   .leaflet-cluster-spider-leg { transition: none; }
 }
+
+.map.hazard-alerts-map { min-height: 320px; }
+.hazard-alerts-swatch {
+  display: inline-block; width: 1em; height: 1em; vertical-align: text-bottom; border: 1px solid #212529;
+}

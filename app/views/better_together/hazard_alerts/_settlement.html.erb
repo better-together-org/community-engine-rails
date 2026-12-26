@@ -1,4 +1,4 @@
-<%# locals: (settlement:, id_prefix: '') -%>
+<%# locals: (settlement:, id_prefix: '', map: true) -%>
 <%# Official warnings for one settlement. Never says "no alerts" unless every source was checked recently. -%>
 <% summary = hazard_alerts_for(settlement) %>
 <% if summary %>
@@ -23,6 +23,12 @@
       </p>
     <% end %>
 
+    <% if map && summary.alerts.any? %>
+      <%= render 'better_together/hazard_alerts/map', alerts: summary.alerts, id_prefix: id_prefix,
+                 url: better_together.areas_hazard_alerts_path(settlement_id: settlement.id),
+                 center: hazard_alert_map_center(settlement) %>
+    <% end %>
+
     <% if summary.alerts.any? %>
       <ul id="<%= id_prefix %>hazard-alerts-list" class="list-unstyled mb-2">
         <% summary.alerts.each do |alert| %>
@@ -30,6 +36,11 @@
         <% end %>
       </ul>
     <% end %>
+
+    <p class="small mb-1">
+      <%= link_to t('better_together.hazard_alerts.page.view_all'), better_together.hazard_alerts_path,
+                  id: "#{id_prefix}hazard-alerts-view-all", data: { turbo_frame: '_top' } %>
+    </p>
 
     <%= render 'better_together/hazard_alerts/sources', sources: summary.coverages.map(&:source).uniq, id_prefix: id_prefix %>
   </section>

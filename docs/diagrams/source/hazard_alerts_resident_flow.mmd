@@ -1,11 +1,14 @@
 flowchart TD
     A[Resident opens a settlement page] --> B{Covered by an enabled source?}
     B -- no --> C[No alert section]
-    B -- yes --> D{Every source checked in the last 20 minutes and able to match?}
+    B -- yes --> D{Every source checked in the last 20 minutes?}
     D -- no --> E[Out of date notice and official link]
-    D -- yes --> F{Any current alert?}
+    D -- yes --> K{Can alerts be matched to this place?}
+    K -- no --> L[Cannot confirm notice and official link]
+    K -- yes --> F{Any current alert?}
     F -- no --> G[No alerts, with the time checked]
     F -- yes --> H[Alerts, most serious first]
     E --> I{Any stored alert?}
+    L --> I
     I -- yes --> H
     H --> J[Read the full text or follow the official link]

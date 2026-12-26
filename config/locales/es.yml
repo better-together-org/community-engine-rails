@@ -2251,16 +2251,20 @@ es:
         unknown: Alerta
         yellow: Amarillo
       page:
+        all_heading: Alertas oficiales en esta región
         clear: 'No hay alertas vigentes. Última consulta: %{time}.'
         full_text: Leer la alerta completa
         heading: Alertas oficiales
         issued: Emitida el %{time}
         last_checked: 'Última consulta correcta: %{time}.'
+        legend: Niveles de alerta en el mapa
+        map_label: Mapa de las zonas en alerta
         official_link: Ver las alertas oficiales
         out_of_date: 'Las alertas pueden estar desactualizadas: no pudimos consultar
           la fuente oficial recientemente. Consúltela directamente.'
         unconfirmed: No podemos confirmar qué alertas afectan a este lugar. Consulte
           directamente la fuente oficial.
+        view_all: Ver todas las alertas de la región
       types:
         advisory: Aviso
         statement: Boletín especial

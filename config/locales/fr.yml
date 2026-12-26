@@ -2268,16 +2268,20 @@ fr:
         unknown: Alerte
         yellow: Jaune
       page:
+        all_heading: Alertes officielles dans la région
         clear: 'Aucune alerte en vigueur. Dernière vérification : %{time}.'
         full_text: Lire l'alerte au complet
         heading: Alertes officielles
         issued: Émise le %{time}
         last_checked: 'Dernière vérification réussie : %{time}.'
+        legend: Niveaux d’alerte sur la carte
+        map_label: Carte des zones visées par les alertes
         official_link: Voir les alertes officielles
         out_of_date: 'Les alertes ne sont peut-être pas à jour : la source officielle
           n''a pas pu être consultée récemment. Consultez-la directement.'
         unconfirmed: Nous ne pouvons pas confirmer quelles alertes visent cet endroit.
           Consultez directement la source officielle.
+        view_all: Voir toutes les alertes de la région
       types:
         advisory: Avis
         statement: Bulletin spécial

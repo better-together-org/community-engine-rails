@@ -142,6 +142,9 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
         resources :requests, only: %i[index show]
       end
 
+      get 'hazard-alerts', to: 'hazard_alerts#index', as: 'hazard_alerts'
+      get 'hazard-alerts/areas', to: 'hazard_alerts#areas', as: 'areas_hazard_alerts'
+
       namespace :geography, path: :g do
         resources :settlements, only: %i[index show] do
           get :weather, on: :member

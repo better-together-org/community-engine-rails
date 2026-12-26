@@ -6,11 +6,11 @@
   <div class="card-body py-2">
     <p class="mb-1">
       <span class="badge hazard-alert-level" style="background-color: <%= level.colour %>; color: <%= level.text_colour %>;"><%= level.label %></span>
-      <span class="hazard-alert-type text-muted ms-1"<%= tag.attributes(lang:) %>><%= alert.text(:type_label) %></span>
+      <span class="hazard-alert-type text-muted ms-1" <%= tag.attributes(lang:) %>><%= alert.text(:type_label) %></span>
     </p>
-    <h3 class="h6 mb-1 hazard-alert-title"<%= tag.attributes(lang:) %>><%= alert.text(:title) %></h3>
+    <h3 class="h6 mb-1 hazard-alert-title" <%= tag.attributes(lang:) %>><%= alert.text(:title) %></h3>
     <p class="small mb-1">
-      <span class="hazard-alert-area"<%= tag.attributes(lang:) %>><%= alert.text(:area_name) %></span>
+      <span class="hazard-alert-area" <%= tag.attributes(lang:) %>><%= alert.text(:area_name) %></span>
       <% if alert.issued_at %>
         <span class="hazard-alert-issued">&middot; <%= t('better_together.hazard_alerts.page.issued', time: hazard_alert_time(alert.issued_at)) %></span>
       <% end %>
@@ -18,7 +18,7 @@
     <% if alert.text(:description).present? || alert.text(:instruction).present? %>
       <details class="hazard-alert-text">
         <summary><%= t('better_together.hazard_alerts.page.full_text') %></summary>
-        <div class="mt-2"<%= tag.attributes(lang:) %>>
+        <div class="mt-2" <%= tag.attributes(lang:) %>>
           <%= simple_format(alert.text(:description)) %>
           <%= simple_format(alert.text(:instruction)) if alert.text(:instruction).present? %>
         </div>

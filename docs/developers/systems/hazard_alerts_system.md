@@ -107,12 +107,15 @@ level scheme, so a new provider needs no view changes.
 flowchart TD
     A[Resident opens a settlement page] --> B{Covered by an enabled source?}
     B -- no --> C[No alert section]
-    B -- yes --> D{Every source checked in the last 20 minutes and able to match?}
+    B -- yes --> D{Every source checked in the last 20 minutes?}
     D -- no --> E[Out of date notice and official link]
-    D -- yes --> F{Any current alert?}
+    D -- yes --> K{Can alerts be matched to this place?}
+    K -- no --> L[Cannot confirm notice and official link]
+    K -- yes --> F{Any current alert?}
     F -- no --> G[No alerts, with the time checked]
     F -- yes --> H[Alerts, most serious first]
     E --> I{Any stored alert?}
+    L --> I
     I -- yes --> H
     H --> J[Read the full text or follow the official link]
 ```
@@ -134,3 +137,19 @@ flowchart TD
 ```
 
 [Source](../../diagrams/source/hazard_alerts_steward_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_steward_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_steward_flow.svg)
+
+## Alerts page and map
+
+`/hazard-alerts` lists every current alert from the enabled sources. It and settlement pages draw alert areas from
+`/hazard-alerts/areas`; a provider with no polygons gets the list without a map.
+
+```mermaid
+flowchart LR
+    DB[(current alerts with areas)] --> P[Alert policy scope]
+    P --> A[AreaCollection: simplified GeoJSON with level colour and name]
+    A -->|GET hazard-alerts/areas| M[Map controller layer]
+    M --> S[Polygons, most serious on top; select for name and level]
+    P --> L[List and legend rendered with the page]
+```
+
+[Source](../../diagrams/source/hazard_alerts_map_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_map_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_map_flow.svg)

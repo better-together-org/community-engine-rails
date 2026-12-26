@@ -1,8 +1,6 @@
 <%# locals: (sources:, id_prefix: '') -%>
 <ul id="<%= id_prefix %>hazard-alerts-sources" class="list-unstyled small text-muted mb-0">
-  <% sources.each do |source| %>
-    <% provider = hazard_alert_provider(source) %>
-    <% next unless provider %>
+  <% hazard_alert_providers(sources).each do |provider| %>
     <li class="hazard-alerts-source">
       <% if provider.official_url(I18n.locale) %>
         <%= link_to t('better_together.hazard_alerts.page.official_link'), provider.official_url(I18n.locale),
