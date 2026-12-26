@@ -1,0 +1,11 @@
+{
+  "name": "oidc_consent_plain",
+  "device": "desktop",
+  "url": "/api/oauth/authorize?client_id=2LntP9-OJD05aAYpVfw392BrGrO-6E7bE_bbW7m7G1E&code_challenge=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&code_challenge_method=S256&locale=en&nonce=n-1&redirect_uri=https%3A%2F%2Fclient.example.test%2Fcallback&response_type=code&scope=openid+email+profile&state=st",
+  "title": "OAuth authorization required",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "identity_provider",
+  "flow": "oidc_consent",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_consent_spec.rb"
+}

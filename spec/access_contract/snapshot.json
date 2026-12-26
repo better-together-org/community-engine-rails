@@ -1813,6 +1813,46 @@
         }
       }
     },
+    "oidc_sign_in": {
+      "sign_in": {
+        "anonymous": {
+          "community_client": "deny",
+          "open_client": "deny"
+        },
+        "blocked_user": {
+          "community_client": "na",
+          "open_client": "na"
+        },
+        "community_contributor": {
+          "community_client": "allow",
+          "open_client": "allow"
+        },
+        "community_member": {
+          "community_client": "allow",
+          "open_client": "allow"
+        },
+        "community_organizer": {
+          "community_client": "allow",
+          "open_client": "allow"
+        },
+        "platform_manager": {
+          "community_client": "deny",
+          "open_client": "allow"
+        },
+        "platform_steward": {
+          "community_client": "deny",
+          "open_client": "allow"
+        },
+        "record_owner": {
+          "community_client": "na",
+          "open_client": "na"
+        },
+        "signed_in_non_member": {
+          "community_client": "deny",
+          "open_client": "allow"
+        }
+      }
+    },
     "oidc_signing_key": {
       "index": {
         "anonymous": {

@@ -14,3 +14,11 @@ erDiagram
         datetime activated_at
         datetime superseded_at
     }
+    better_together_platforms ||--o{ better_together_oauth_applications : "registers"
+    better_together_oauth_applications ||--o{ better_together_oauth_access_grants : "issues codes"
+    better_together_oauth_access_grants ||--o| better_together_oauth_openid_requests : "keeps the nonce"
+    better_together_oauth_openid_requests {
+        uuid id PK
+        uuid access_grant_id FK
+        string nonce
+    }

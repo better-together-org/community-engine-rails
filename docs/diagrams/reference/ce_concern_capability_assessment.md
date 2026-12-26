@@ -126,6 +126,7 @@ This assessment is generated from the current live class set and the concern cap
 | `RemoveableAttachment` | Removeableattachment | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Reportable` | Reportable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Resourceful` | Resourceful | `Role`, `ResourcePermission` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `RevokesSignInTokens` | Revokessignintokens | `PersonPlatformMembership`, `PersonCommunityMembership` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Searchable` | Registers backend-neutral search contracts, pg_search wiring, and Elasticsearch callbacks. | `Community` | Search can become a visibility bypass if model scopes and indexed payloads drift. |
 | `Seedable` | Adds seed/import/export helper behavior for reusable content and onboarding flows. | `PersonPurgeAudit`, `PersonPlatformIntegration`, `PersonLinkedSeed`, `PersonLink`, `PersonAccessGrant`, `PersonPlatformMembership` | Seed portability can carry stale permissions or provenance unless metadata stays explicit. |
 | `Shortlinkable` | Shortlinkable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |

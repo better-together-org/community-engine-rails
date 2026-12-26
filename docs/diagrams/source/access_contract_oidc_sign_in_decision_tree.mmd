@@ -1,0 +1,25 @@
+---
+title: Signing in to another app show decision tree (generated from the access contract)
+---
+flowchart TD
+  start(["show signing in to another app"])
+  start --> r0
+  r0{"no_standing: Is there no confirmed, unlocked, unsuspended account with the required agreements accepted?"}
+  r0 -- yes --> r0o(["deny"])
+  class r0o out_deny
+  r0 -- no --> r1
+  r1{"open_client: Is the client open to every account in good standing?"}
+  r1 -- yes --> r1o(["allow"])
+  class r1o out_allow
+  r1 -- no --> r2
+  r2{"member: Is the actor an active member of the client's community?"}
+  r2 -- yes --> r2o(["allow"])
+  class r2o out_allow
+  r2 -- no --> r3
+  r3["default_deny: Nothing above matched"]
+  r3 --> r3o(["deny"])
+  class r3o out_deny
+  classDef out_allow fill:#cfe8cf,stroke:#2e6b2e,color:#111
+  classDef out_deny fill:#f3d0d0,stroke:#8a2a2a,color:#111
+  classDef out_conditional fill:#f6e7b4,stroke:#8a6d1a,color:#111
+  classDef unintended stroke:#b00020,stroke-width:3px,stroke-dasharray:6 3,fill:#fde8ea,color:#111

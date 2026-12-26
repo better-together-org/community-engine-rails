@@ -9,6 +9,7 @@ module BetterTogether
       include ActionController::RequestForgeryProtection
 
       protect_from_forgery with: :exception
+      CLAIMS = %w[sub iss aud exp iat nonce auth_time email email_verified name preferred_username].freeze
       before_action :require_identity_provider
 
       # GET /.well-known/openid-configuration
@@ -35,20 +36,25 @@ module BetterTogether
       end
 
       def provider_metadata
+        { issuer: platform.oidc_issuer, **endpoints, **protocol_support }
+      end
+
+      def endpoints
         {
-          issuer: platform.oidc_issuer,
           jwks_uri: issuer_url(better_together.oidc_jwks_path),
           authorization_endpoint: issuer_url(better_together.api_oauth_authorization_path),
           token_endpoint: issuer_url(better_together.api_oauth_token_path),
           revocation_endpoint: issuer_url(better_together.api_oauth_revoke_path),
-          **protocol_support
+          userinfo_endpoint: issuer_url(better_together.api_oidc_userinfo_path)
         }
       end
 
       def protocol_support
         {
+          scopes_supported: BetterTogether::OauthApplication::IDENTITY_SCOPES,
+          claims_supported: CLAIMS,
           response_types_supported: ['code'],
-          grant_types_supported: ['authorization_code'],
+          grant_types_supported: %w[authorization_code refresh_token],
           subject_types_supported: ['public'],
           id_token_signing_alg_values_supported: [OidcSigningKey::ALGORITHM],
           code_challenge_methods_supported: ['S256'],

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant App
+    participant Person
+    participant CE as CE platform
+    App->>CE: authorize (scope openid, PKCE, nonce)
+    CE->>Person: sign in, if needed
+    CE->>CE: may this person use this app?
+    alt no
+        CE->>Person: refusal page with the reason
+    else yes
+        CE->>Person: consent
+        CE->>App: authorization code
+        App->>CE: token (code, verifier)
+        CE->>CE: check again
+        CE->>App: access token and signed ID token
+        App->>CE: userinfo
+        CE->>App: claims
+    end

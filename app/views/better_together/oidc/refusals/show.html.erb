@@ -1,0 +1,10 @@
+<% content_for :page_title do %>
+  <%= t('.title') %>
+<% end %>
+
+<div class="container my-4" id="oidc-sign-in-refused">
+  <h1><%= t('.title') %></h1>
+  <div class="alert alert-warning oidc-refusal-reason" role="alert"><%= t(".reasons.#{@reason}") %></div>
+  <p><%= t('.next_step') %></p>
+  <%= link_to t('.home'), home_page_path, class: 'btn btn-primary', id: 'oidc-refusal-home-link' %>
+</div>

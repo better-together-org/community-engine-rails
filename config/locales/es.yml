@@ -591,6 +591,11 @@ es:
                 pública
             visibility_strategy:
               inclusion: debe ser autenticado o permiso
+        better_together/oauth_application:
+          attributes:
+            scopes:
+              identity_needs_manager: no puede incluir openid, email ni profile salvo
+                que un administrador de la plataforma registre el cliente
         better_together/person_deletion_request:
           attributes:
             base:
@@ -713,6 +718,9 @@ es:
       better_together/new_message_notifier: Notificador de mensajes nuevos
       better_together/new_message_notifier/notification: Notificación
       better_together/oauth_application: Aplicación OAuth
+      better_together/oauth_openid_request:
+        one: Solicitud de inicio de sesión
+        other: Solicitudes de inicio de sesión
       better_together/oidc_signing_key:
         one: Clave de firma
         other: Claves de firma
@@ -3244,6 +3252,49 @@ es:
       trusted_no: 'No'
       trusted_yes: Sí
       view: Ver aplicación
+    oidc:
+      authorize:
+        able_to: 'Podrá:'
+        allow: Permitir
+        deny: Rechazar
+        prompt_html: "%{client_name} quiere usar su cuenta."
+        scopes:
+          admin: Administrar la plataforma mediante la API
+          email: Ver su correo electrónico
+          mcp_access: Usar herramientas de asistente (MCP)
+          openid: Confirmar quién es
+          profile: Ver su nombre y nombre de perfil
+          read: Leer sus datos
+          read_communities: Leer comunidades
+          read_conversations: Leer conversaciones
+          read_events: Leer eventos
+          read_metrics: Leer cifras de uso
+          read_people: Leer perfiles
+          read_posts: Leer publicaciones
+          write: Modificar sus datos
+          write_communities: Modificar comunidades
+          write_conversations: Enviar mensajes
+          write_events: Modificar eventos
+          write_metrics: Registrar cifras de uso
+          write_posts: Escribir publicaciones
+        title: Permitir acceso
+      refusals:
+        show:
+          home: Ir a la página de inicio
+          next_step: Pregunte a quien administra esta plataforma si cree que debería
+            tener acceso.
+          reasons:
+            locked: Su cuenta está bloqueada.
+            no_account: Su cuenta todavía no tiene un perfil.
+            not_a_member: Esa aplicación es solo para miembros de una comunidad a
+              la que usted no se ha unido.
+            not_registered: Esa aplicación no está registrada para iniciar la sesión
+              de personas.
+            provider_off: Esta plataforma no inicia sesión en otras aplicaciones.
+            suspended: Su membresía en esta plataforma está suspendida.
+            unconfirmed: Confirme primero su dirección de correo y vuelva a intentarlo.
+            wrong_platform: Esa aplicación no está registrada en esta plataforma.
+          title: No es posible iniciar sesión
     oidc_signing_keys:
       index:
         back_to_platform: Volver a la plataforma

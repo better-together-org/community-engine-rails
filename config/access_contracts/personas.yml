@@ -82,6 +82,12 @@ states:
   someone_elses:
     label: Someone else's
     description: The record belongs to another person.
+  open_client:
+    label: Open sign-in client
+    description: An app registered with this platform that any account in good standing may sign in to.
+  community_client:
+    label: Community sign-in client
+    description: An app registered with this platform that admits only the members of one community.
   host_platform:
     label: Host platform
     description: The record belongs to the host platform, where the probe's standing roles hold their grants.
