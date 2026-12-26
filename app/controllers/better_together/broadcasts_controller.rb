@@ -3,7 +3,10 @@
 module BetterTogether
   # Compose, preview and send platform broadcasts and community announcements.
   class BroadcastsController < ApplicationController
+    include PerUserThrottling
+
     before_action :authenticate_user!
+    throttle_per_user :broadcast_send, only: %i[deliver schedule test_send]
     before_action :set_broadcast, only: %i[show edit update deliver schedule cancel test_send]
     after_action :verify_authorized
 
@@ -13,7 +16,7 @@ module BetterTogether
 
     def index
       authorize Broadcast
-      @broadcasts = policy_scope(Broadcast).newest_first.includes(:community)
+      @broadcasts = policy_scope(Broadcast).newest_first.includes(:community).page(params[:page]).per(25)
       @can_send_platform = policy(build_broadcast).create?
     end
 

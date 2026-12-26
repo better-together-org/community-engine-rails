@@ -2,7 +2,9 @@
 # See communities.yml for how rows are matched.
 subsystem: broadcasts
 title: Broadcasts
-summary: Messages a platform or community sends to its members, their audience and their delivery.
+summary: >-
+  Messages a platform or community sends to its members, their audience and their delivery. Agent
+  credentials may read through the API but not write or send, since a send reaches many people at once.
 
 policy_pattern: broadcast
 deferred_policies: {}
