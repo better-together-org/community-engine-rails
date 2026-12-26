@@ -49,6 +49,9 @@ Subclass `HazardAlerts::Providers::Base`, implement `fetch(scope)` and `level_sc
 - Return `complete: false` for a truncated or partly unreadable response.
 - Never guess a level: pass through what the service publishes. Unknown keys show first, neutrally styled.
 
+An entry a provider cannot read is counted in `Result#unreadable`: the others are stored, nothing is closed and
+the source counts as failed. A provider may also reject its settings through `config_error`.
+
 ## Environment Canada (`environment_canada`)
 
 Weather alerts from the `weather-alerts` collection on `api.weather.gc.ca`. Set `config: { province: 'NL' }` to read

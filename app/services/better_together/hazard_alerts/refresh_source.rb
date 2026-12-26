@@ -2,9 +2,9 @@
 
 module BetterTogether
   module HazardAlerts
-    # Makes the stored alerts match what one source reports now. A failed or
-    # incomplete fetch records the error and changes nothing, so an alert is never
-    # removed because we could not reach the service.
+    # Makes the stored alerts match what one source reports now. A failed or truncated
+    # fetch records the error and changes nothing, and an alert is never removed
+    # unless everything the service reported was read and stored.
     class RefreshSource
       EVENT_SUFFIX = 'hazard_alerts.better_together'
 
@@ -22,7 +22,7 @@ module BetterTogether
         result = fetch
         return unless result
 
-        stored = store(result.alerts)
+        stored = store(result)
         publish
         stored
       rescue StandardError => e
@@ -52,24 +52,30 @@ module BetterTogether
         Providers::Scope.new(points: coverages.filter_map(&:point), area_codes: coverages.flat_map(&:area_codes).uniq)
       end
 
-      def store(alerts)
+      def store(result)
         @source.with_lock do
           # A refresh that started later has already stored newer data than ours.
           next if @source.last_success_at && @source.last_success_at > @now
 
-          apply(alerts)
+          apply(result.alerts, result.unreadable)
         end
       end
 
-      # One unusable alert must not hold back the rest. When any fails, nothing is closed for
-      # being unlisted and the refresh counts as failed.
-      def apply(alerts)
+      # One unusable alert must not hold back the rest. When any is skipped or fails, nothing is
+      # closed for being unlisted and the refresh counts as failed.
+      def apply(alerts, unreadable)
         open_rows = @source.alerts.open.index_by(&:external_key)
         writer = AlertWriter.new(@source, now: @now, events: @events)
         failures = alerts.index_by(&:external_key).filter_map { |key, data| writer.call(open_rows.delete(key), data) }
-        return finish(open_rows.values) if failures.empty?
+        problems = problems_with(failures, unreadable)
+        return finish(open_rows.values) if problems.empty?
 
-        fail_with("#{failures.size} alert(s) could not be stored: #{failures.first}")
+        fail_with(problems.join('; '))
+      end
+
+      def problems_with(failures, unreadable)
+        [("#{unreadable} entries in the feed were unreadable" if unreadable.positive?),
+         ("#{failures.size} alert(s) could not be stored: #{failures.first}" if failures.any?)].compact
       end
 
       # What is left was reported ended or is no longer listed.

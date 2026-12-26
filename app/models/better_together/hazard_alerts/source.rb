@@ -18,6 +18,8 @@ module BetterTogether
       # Only on change, so a source whose provider was removed can still record errors and be switched off.
       validate :provider_key_registered, if: :will_save_change_to_provider_key?
 
+      validate :provider_accepts_config, if: -> { will_save_change_to_config? || will_save_change_to_provider_key? }
+
       scope :enabled, -> { where(enabled: true) }
 
       def self.extra_permitted_attributes
@@ -46,6 +48,13 @@ module BetterTogether
         return if provider_key.blank? || Registry.registered?(provider_key)
 
         errors.add(:provider_key, :inclusion)
+      end
+
+      def provider_accepts_config
+        return unless Registry.registered?(provider_key)
+
+        problem = provider.config_error
+        errors.add(:config, problem) if problem
       end
     end
   end

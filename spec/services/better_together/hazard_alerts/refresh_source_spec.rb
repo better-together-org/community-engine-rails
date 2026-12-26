@@ -105,6 +105,18 @@ RSpec.describe BetterTogether::HazardAlerts::RefreshSource do
     expect(events { refresh }).to be_empty
   end
 
+  it 'stores what was read but closes nothing when entries were unreadable' do
+    provider_returns(alert_data('a'))
+    refresh
+    FakeHazardAlertProvider.result =
+      BetterTogether::HazardAlerts::Providers::Result.new(alerts: [alert_data('b')], complete: true, unreadable: 1)
+
+    refresh
+
+    expect(source.alerts.open.pluck(:external_key)).to contain_exactly('a', 'b')
+    expect(source.reload.last_error).to include('unreadable')
+  end
+
   it 'accepts a numeric identity across refreshes' do
     provider_returns(alert_data(123))
     refresh

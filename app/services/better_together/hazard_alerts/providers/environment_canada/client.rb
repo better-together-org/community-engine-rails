@@ -14,8 +14,8 @@ module BetterTogether
             @http = http
           end
 
-          # Offset paging can skip a feature if the feed changes between pages, so the answer
-          # is complete only if the total held still and that many distinct features arrived.
+          # Offset paging can skip a feature if the feed changes between pages, so several pages
+          # are complete only if the total held still and that many distinct alerts arrived.
           #
           # @return [Array(Array<Hash>, Boolean)] the features and whether that is all of them
           def fetch(province: nil)
@@ -33,7 +33,15 @@ module BetterTogether
           private
 
           def complete?(features, totals)
-            totals.uniq.one? && features.map { |feature| feature['id'] || feature }.uniq.size >= totals.first
+            return features.size >= totals.first if totals.one?
+
+            totals.uniq.one? && features.map { |feature| identity(feature) }.uniq.size >= totals.first
+          end
+
+          # A republished alert has a new id, so it is counted by zone and code.
+          def identity(feature)
+            zone, code = (feature['properties'] || {}).values_at('feature_id', 'alert_code')
+            zone && code ? [zone, code] : feature
           end
 
           def page(province, offset)
