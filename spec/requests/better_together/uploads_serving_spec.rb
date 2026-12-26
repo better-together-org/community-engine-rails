@@ -70,6 +70,94 @@ RSpec.describe 'BetterTogether upload serving' do
     end
   end
 
+  describe 'byte ranges' do
+    let(:get_range) do
+      lambda do |range, headers = {}|
+        get better_together.inline_file_path(upload, locale:), headers: { 'Range' => range }.merge(headers)
+      end
+    end
+
+    it 'sends the part asked for', :aggregate_failures do
+      get_range.call('bytes=5-7')
+
+      expect(response).to have_http_status(:partial_content)
+      expect(response.body).to eq('1.4')
+      expect(response.headers['Content-Range']).to eq("bytes 5-7/#{body.bytesize}")
+      expect(response.headers['Content-Length']).to eq('3')
+    end
+
+    it 'sends the end of the file for a suffix range' do
+      get_range.call('bytes=-6')
+
+      expect(response.body).to eq('sample')
+    end
+
+    it 'says ranges are accepted on a whole file' do
+      get better_together.inline_file_path(upload, locale:)
+
+      expect(response.headers['Accept-Ranges']).to eq('bytes')
+    end
+
+    it 'tags a public file strongly, so browsers reuse the parts they already hold' do
+      get_range.call('bytes=0-3')
+
+      expect(response.headers['ETag']).to start_with('"')
+    end
+
+    it 'refuses a range past the end of the file', :aggregate_failures do
+      get_range.call('bytes=500-600')
+
+      expect(response).to have_http_status(:range_not_satisfiable)
+      expect(response.headers['Content-Range']).to eq("bytes */#{body.bytesize}")
+    end
+
+    it 'sends the whole file for several ranges at once' do
+      get_range.call('bytes=0-1,5-7')
+
+      expect(response.body).to eq(body)
+    end
+
+    it 'sends the whole file when it has changed since the reader started', :aggregate_failures do
+      get_range.call('bytes=5-7', 'If-Range' => '"an-older-version"')
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to eq(body)
+    end
+
+    it 'counts one download however many parts a reader asks for' do
+      upload
+      expect do
+        get_range.call('bytes=0-3')
+        get_range.call('bytes=4-7')
+      end.to have_enqueued_job(BetterTogether::Metrics::TrackDownloadJob).once
+    end
+
+    context 'when the file is a type that gets compressed on the way out' do
+      let(:content_type) { 'text/plain' }
+      let(:filename) { 'notes.txt' }
+      let(:body) { 'plain notes' }
+
+      it 'sends it whole', :aggregate_failures do
+        get_range.call('bytes=0-3')
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to eq(body)
+        expect(response.headers['Accept-Ranges']).to eq('none')
+        expect(response.headers['ETag']).to start_with('W/')
+      end
+    end
+
+    context 'when the upload is private' do
+      let(:privacy) { 'private' }
+
+      it 'gives a guest no part of it' do
+        get_range.call('bytes=0-3')
+
+        expect(response.body).not_to include('%PDF')
+      end
+    end
+  end
+
   describe 'GET download' do
     it 'serves a public file to a guest as an attachment with public cache headers', :aggregate_failures do
       get better_together.download_file_path(upload, locale:)

@@ -6,7 +6,7 @@ RSpec.describe 'better_together/conversations/_conversation_content' do
   let(:conversation) { create(:conversation) }
   let(:messages) { [conversation.messages.first] }
   let(:message) { BetterTogether::Message.new(conversation: conversation, sender: conversation.creator) }
-  let(:policy) { double('ConversationPolicy', update?: false, leave_conversation?: false) } # rubocop:todo RSpec/VerifiedDoubles
+  let(:policy) { double('ConversationPolicy', update?: false, leave_conversation?: false, show?: true) } # rubocop:todo RSpec/VerifiedDoubles
 
   before do
     assign(:conversation, conversation)

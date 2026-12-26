@@ -16,7 +16,7 @@
   </div>
   
   <% # Cache the specific notification content %>
-  <% cache ["notification_content", notification.cache_key_with_version, I18n.locale] do %>
+  <% cache ["notification_content", notification.cache_key_with_version, I18n.locale, local_assigns[:content_cache_key]] do %>
     <%= yield if block_given? %> <!-- This will render the specific content from the notification type partial -->
   <% end %>
   

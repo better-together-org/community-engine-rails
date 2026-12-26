@@ -77,8 +77,13 @@ module BetterTogether
 
     accepts_nested_attributes_for :page_blocks, allow_destroy: true
 
+    validate :sidebar_nav_belongs_to_platform, if: :sidebar_nav_id_changed?
+
     translates :title, type: :string
     alias name title
+
+    # Optional fuller title for the browser tab, search results and link previews.
+    translates :seo_title, type: :string
 
     translates :content, backend: :action_text
 
@@ -90,6 +95,7 @@ module BetterTogether
 
     # Validations
     validates :title, presence: true
+    validates :seo_title, length: { maximum: 255 }
     validates :layout, inclusion: { in: PAGE_LAYOUTS }, allow_blank: true
     validates :platform_id, presence: true
     validates :source_id, uniqueness: { scope: :platform_id }, allow_blank: true
@@ -261,6 +267,12 @@ module BetterTogether
     # to invalidate their navigation area cache. We only touch each distinct
     # navigation area once to avoid redundant writes when multiple items in
     # the same area link to this page.
+    def sidebar_nav_belongs_to_platform
+      return if sidebar_nav.nil? || [nil, platform_id].include?(sidebar_nav.platform_id)
+
+      errors.add(:sidebar_nav, :invalid)
+    end
+
     def touch_navigation_items
       return if BetterTogether.skip_navigation_touches
 
