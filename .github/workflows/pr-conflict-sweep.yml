@@ -5,8 +5,9 @@ name: PR Conflict Sweep
 # It only reports: it never changes a PR's branch. See bin/ci-pr-conflict-sweep.
 #
 # A push to a PR's own branch, a base change or a close checks that one PR, so its label does not wait
-# for the schedule (which GitHub often runs hours late). That uses pull_request_target for the token;
-# only the default branch is checked out, and the PR head is merged as data, never run.
+# for the schedule (which GitHub often runs hours late). It uses pull_request, because GitHub blocks
+# pull_request_target on public repositories by default. GitHub skips pull_request while a PR conflicts,
+# which is fine here: only clearing the label needs it. Fork PRs get no token, so they wait for a sweep.
 #
 # Writes use BTS_ROBOT_PUSH_TOKEN so the label and comment come from bts-robot. A merge made with the
 # default GITHUB_TOKEN does not fire a push-triggered workflow, so the schedule is the backstop.
@@ -18,7 +19,7 @@ on:
       - "feature/**"
       - "billing/**"
       - "release/**"
-  pull_request_target:
+  pull_request:
     types: [synchronize, reopened, edited, closed]
   schedule:
     - cron: "*/30 * * * *"
@@ -45,6 +46,7 @@ permissions:
 
 jobs:
   sweep:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -56,7 +58,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-          ref: ${{ github.event_name == 'pull_request_target' && github.event.repository.default_branch || '' }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.repository.default_branch || '' }}
 
       - name: Sweep open pull requests
         shell: bash
@@ -70,7 +72,7 @@ jobs:
           args=()
           if [[ "${EVENT}" == "push" ]]; then
             args+=(--base "${PUSHED_BRANCH}" --apply)
-          elif [[ "${EVENT}" == "pull_request_target" ]]; then
+          elif [[ "${EVENT}" == "pull_request" ]]; then
             args+=(--pr "${PR_NUMBER}" --apply)
           elif [[ "${EVENT}" == "schedule" ]]; then
             args+=(--apply)
