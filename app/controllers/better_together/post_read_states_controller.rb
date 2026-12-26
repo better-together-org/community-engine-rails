@@ -3,6 +3,8 @@
 module BetterTogether
   # Records that the signed-in person has read a discussion, when the post page reports it is on screen.
   class PostReadStatesController < ApplicationController
+    before_action :authenticate_user!
+
     def create
       return head :not_found unless BetterTogether::FeatureGate.enabled?('forum_views', actor: current_user)
 

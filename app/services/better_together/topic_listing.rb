@@ -23,8 +23,7 @@ module BetterTogether
 
     # `posters: false` skips loading people when only the figures are wanted.
     def summaries(posts, posters: true)
-      replies = visible_replies(posts.map(&:id)).reorder(:created_at).pluck(:commentable_id, :creator_id, :created_at)
-      by_post = replies.group_by(&:first)
+      by_post = reply_tallies(posts.map(&:id))
       people = posters ? posters_by_id(posts, by_post) : {}
 
       posts.to_h { |post| [post.id, summary(post, by_post.fetch(post.id, []), people)] }
@@ -34,7 +33,7 @@ module BetterTogether
     def replies_since(read_at, excluding:)
       return {} if read_at.empty?
 
-      rows = visible_replies(read_at.keys).reorder(:created_at).pluck(:commentable_id, :id, :created_at, :creator_id)
+      rows = replies_after_earliest(read_at)
       unread = rows.select { |post_id, _, at, writer| at > read_at[post_id] && writer != excluding.id }
       unread.group_by(&:first).transform_values { |group| group.map { |row| row[1] } }
     end
@@ -45,6 +44,11 @@ module BetterTogether
 
     def table
       BetterTogether::Post.arel_table
+    end
+
+    def replies_after_earliest(read_at)
+      visible_replies(read_at.keys).where(created_at: read_at.values.min..)
+                                   .reorder(:created_at).pluck(:commentable_id, :id, :created_at, :creator_id)
     end
 
     def published(ids)
@@ -64,17 +68,28 @@ module BetterTogether
       table.outer_join(activity).on(activity[:commentable_id].eq(table[:id])).join_sources
     end
 
-    def summary(post, replies, people)
+    # Per post, one [writer, replies, latest] row for each writer, most recent first.
+    def reply_tallies(post_ids)
+      scope = visible_replies(post_ids).reorder(nil).group(:commentable_id, :creator_id)
+      counts = scope.count
+      latest = scope.maximum(:created_at)
+
+      latest.sort_by { |_, at| at }.reverse
+            .group_by { |(post_id, _), _| post_id }
+            .transform_values { |rows| rows.map { |key, at| [key.last, counts[key], at] } }
+    end
+
+    def summary(post, tallies, people)
       Summary.new(
-        replies: replies.size,
-        last_activity_at: replies.last&.last || post.published_at || post.created_at,
-        posters: recent_poster_ids(replies, post).filter_map { |id| people[id] }
+        replies: tallies.sum { |tally| tally[1] },
+        last_activity_at: tallies.first&.last || post.published_at || post.created_at,
+        posters: people.empty? ? [] : recent_poster_ids(tallies, post).filter_map { |id| people[id] }
       )
     end
 
     # The post's authors are shown separately, so they do not take a replier's place.
-    def recent_poster_ids(replies, post)
-      (replies.reverse.filter_map { |reply| reply[1] }.uniq - post.agent_authors.map(&:id)).first(POSTERS_SHOWN)
+    def recent_poster_ids(tallies, post)
+      (tallies.filter_map(&:first) - post.agent_authors.map(&:id)).first(POSTERS_SHOWN)
     end
 
     def posters_by_id(posts, replies_by_post)

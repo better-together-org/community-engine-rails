@@ -13,7 +13,7 @@ module BetterTogether
 
         filters :commentable_type, :commentable_id
 
-        before_save :set_creator, :drop_formatting
+        before_save :set_creator
         after_save :announce_new_reply
 
         # A type that does not take replies is stored as nothing, which the policy refuses.
@@ -60,11 +60,6 @@ module BetterTogether
         private_class_method :narrowing
 
         private
-
-        # The API writes plain words; keeping old formatting would show something else on the site.
-        def drop_formatting
-          _model.discard_formatting if !_model.new_record? && _model.content_changed? && _model.rich_content.present?
-        end
 
         def set_creator
           return unless _model.new_record?
