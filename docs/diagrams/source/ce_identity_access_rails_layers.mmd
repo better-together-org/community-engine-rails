@@ -154,7 +154,7 @@ classDiagram
     class BetterTogether__PersonCommunityMembership["PersonCommunityMembership"] {
       <<Model>>
       table: better_together_person_community_memberships
-      concerns: BetterTogetherId, Membership, MembershipLifecycle, PlatformScoped +1
+      concerns: BetterTogetherId, Membership, MembershipLifecycle, PlatformScoped +2
       weak refs: owner: seeds, owner: membership_events
     }
     class BetterTogether__PersonDataExport["PersonDataExport"] {
@@ -190,7 +190,7 @@ classDiagram
     class BetterTogether__PersonPlatformMembership["PersonPlatformMembership"] {
       <<Model>>
       table: better_together_person_platform_memberships
-      concerns: BetterTogetherId, Membership, MembershipLifecycle, Seedable
+      concerns: BetterTogetherId, Membership, MembershipLifecycle, RevokesSignInTokens +1
       weak refs: owner: seeds, owner: membership_events
     }
     class BetterTogether__PersonPurgeAudit["PersonPurgeAudit"] {
@@ -224,7 +224,7 @@ classDiagram
       table: better_together_users
       variants: OauthUser
       translates: slug
-      concerns: BetterTogetherId, DeviseUser, FriendlySlug, PlatformScoped +2
+      concerns: BetterTogetherId, DeviseUser, FriendlySlug, PlatformScoped +3
       weak refs: owner: seeds, owner: slugs, owner: string_translations, owner: person_identification
     }
   }

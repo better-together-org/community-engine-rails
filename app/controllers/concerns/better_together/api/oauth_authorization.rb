@@ -13,6 +13,12 @@ module BetterTogether
 
       private
 
+      # A token that only says who someone is (openid, email, profile) opens userinfo, never the API.
+      def sign_in_only_token?
+        scopes = doorkeeper_token.scopes.to_a
+        scopes.any? && (scopes - BetterTogether::OauthApplication::IDENTITY_SCOPES).empty?
+      end
+
       def verify_oauth_scopes
         required_scopes = self.class.required_scopes_for_action(action_name)
         return if required_scopes.empty?

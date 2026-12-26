@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_26_132800) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1576,6 +1576,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.string "scopes", default: "", null: false
     t.datetime "revoked_at"
     t.uuid "platform_id"
+    t.bigint "auth_time"
     t.index ["application_id"], name: "index_bt_oauth_grants_on_application_id"
     t.index ["platform_id"], name: "index_better_together_oauth_access_grants_on_platform_id"
     t.index ["resource_owner_id"], name: "index_bt_oauth_grants_on_resource_owner_id"
@@ -1595,6 +1596,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.datetime "revoked_at"
     t.string "previous_refresh_token", default: "", null: false
     t.uuid "platform_id"
+    t.bigint "auth_time"
     t.index ["application_id"], name: "index_bt_oauth_tokens_on_application_id"
     t.index ["platform_id"], name: "index_better_together_oauth_access_tokens_on_platform_id"
     t.index ["refresh_token"], name: "index_bt_oauth_tokens_on_refresh_token", unique: true
@@ -1618,11 +1620,38 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.uuid "community_id"
     t.datetime "last_used_at"
     t.datetime "rotated_at"
+    t.text "post_logout_redirect_uris"
     t.index ["community_id"], name: "index_better_together_oauth_applications_on_community_id"
     t.index ["owner_id"], name: "index_bt_oauth_apps_on_owner_id"
     t.index ["platform_id"], name: "index_better_together_oauth_applications_on_platform_id"
     t.index ["robot_id"], name: "index_better_together_oauth_applications_on_robot_id"
     t.index ["uid"], name: "index_bt_oauth_apps_on_uid", unique: true
+  end
+
+  create_table "better_together_oauth_openid_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "access_grant_id", null: false
+    t.string "nonce", null: false
+    t.index ["access_grant_id"], name: "idx_bt_oauth_openid_requests_grant"
+  end
+
+  create_table "better_together_oidc_signing_keys", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "kid", null: false
+    t.string "algorithm", default: "RS256", null: false
+    t.text "private_key"
+    t.jsonb "public_key", default: {}, null: false
+    t.string "status", default: "active", null: false
+    t.datetime "activated_at"
+    t.datetime "superseded_at"
+    t.uuid "platform_id", null: false
+    t.index ["kid"], name: "idx_bt_oidc_signing_keys_kid", unique: true
+    t.index ["platform_id"], name: "idx_bt_oidc_signing_keys_one_active", unique: true, where: "((status)::text = 'active'::text)"
+    t.index ["platform_id"], name: "idx_bt_oidc_signing_keys_platform"
   end
 
   create_table "better_together_pages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -2734,6 +2763,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.datetime "locked_at"
     t.string "type"
     t.uuid "platform_id", null: false
+    t.string "otp_secret"
+    t.integer "consumed_timestep"
+    t.boolean "otp_required_for_login", default: false, null: false
+    t.datetime "otp_enabled_at"
+    t.string "otp_backup_codes", array: true
     t.index "platform_id, lower((email)::text)", name: "index_bt_users_on_platform_and_lower_email", unique: true
     t.index ["confirmation_token"], name: "index_better_together_users_on_confirmation_token", unique: true
     t.index ["platform_id"], name: "index_better_together_users_on_platform_id"
@@ -3191,6 +3225,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_oauth_applications", "better_together_people", column: "owner_id"
   add_foreign_key "better_together_oauth_applications", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_oauth_applications", "better_together_robots", column: "robot_id", on_delete: :cascade
+  add_foreign_key "better_together_oauth_openid_requests", "better_together_oauth_access_grants", column: "access_grant_id", on_delete: :cascade
+  add_foreign_key "better_together_oidc_signing_keys", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_pages", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_pages", "better_together_navigation_areas", column: "sidebar_nav_id"
   add_foreign_key "better_together_pages", "better_together_people", column: "creator_id"

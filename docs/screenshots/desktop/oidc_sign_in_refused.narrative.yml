@@ -1,0 +1,14 @@
+---
+title: Sign-in refused
+journey_step: As a member, I learn why an app did not let me in.
+audience:
+- end_user
+- platform_manager
+- developer
+callouts:
+- :id: reason
+  :title: Why
+  :description: A plain reason. No code is issued to the other app.
+accessibility_notes: The reason is announced as an alert.
+slug: oidc_sign_in_refused
+device: desktop

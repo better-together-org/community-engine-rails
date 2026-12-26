@@ -32,4 +32,42 @@ RSpec.describe 'OpenID Connect request phase', :no_auth do
     expect(query).to include('client_id' => 'oidc-client', 'code_challenge_method' => 'S256')
     expect(query['redirect_uri']).to end_with('/users/auth/openid_connect/callback')
   end
+
+  def allowed_form_targets
+    response.headers['Content-Security-Policy'][/form-action [^;]*/].split
+  end
+
+  # Any page can be the one the browser loaded in full before Turbo brought the button in.
+  it 'lets forms on every page of the domain follow on to the issuer', :aggregate_failures do
+    get better_together.new_user_session_path(locale: I18n.default_locale)
+    expect(allowed_form_targets).to include(issuer)
+
+    get "/#{I18n.default_locale}"
+    expect(allowed_form_targets).to include(issuer)
+  end
+
+  it 'stops allowing an issuer that has been switched off' do
+    BetterTogether::PlatformIdentityProvider.find_by!(client_id: 'oidc-client').update!(enabled: false)
+
+    get "/#{I18n.default_locale}"
+
+    expect(allowed_form_targets).not_to include(issuer)
+  end
+
+  it 'leaves out an address that would break the header', :aggregate_failures do
+    expect(BetterTogether::Oidc::FormAction.web_origin('https://a;b.example.org')).to be_nil
+    expect(BetterTogether::Oidc::FormAction.web_origin('https://a,b.example.org')).to be_nil
+    expect(BetterTogether::Oidc::FormAction.web_origin('https://id.example.org:8443/x')).to eq('https://id.example.org:8443')
+  end
+
+  it 'keeps the other sources when a provider record cannot be read' do
+    allow(BetterTogether::IdentityProviderCredentials).to receive(:choices).and_raise(ActiveRecord::Encryption::Errors::Decryption)
+    request = ActionDispatch::Request.new(Rack::MockRequest.env_for('http://www.example.com/'))
+    request.env[BetterTogether::Oidc::FormAction::LOGOUT_RETURN] = 'https://client.example.test/out'
+
+    sources = BetterTogether::Oidc::FormAction.sources(request)
+
+    expect(sources).to include('https://client.example.test')
+    expect(sources).not_to include(issuer)
+  end
 end

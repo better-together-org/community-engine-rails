@@ -26,9 +26,14 @@ module BetterTogether
 
     validates :name, presence: true
     validate :validate_scopes_for_owner
+    validate :community_must_exist
     validate :agent_credential_bound_to_platform
+    validate :identity_scopes_need_platform_manager
+    validate :sign_in_community_on_this_platform
 
     TRUSTED_ONLY_SCOPES = %w[admin mcp_access].freeze
+    # Scopes that let a client learn who a person is.
+    IDENTITY_SCOPES = %w[openid email profile].freeze
 
     # Trusted (skips the consent screen) only when the application belongs to the host
     # platform and is owned by a manager of it. Tenant owned apps always get consent.
@@ -43,6 +48,11 @@ module BetterTogether
       return false if request_platform.blank?
 
       (platform || BetterTogether::Platform.find_by(host: true))&.id == request_platform.id
+    end
+
+    # The platform whose issuer and keys answer for this client.
+    def issuing_platform
+      platform || BetterTogether::Platform.find_by(host: true)
     end
 
     # An agent credential authenticates as a Robot instead of its owner.
@@ -71,6 +81,52 @@ module BetterTogether
     end
 
     private
+
+    # A value that is not a community must be refused: the column would read it as "no limit".
+    def community_must_exist
+      return if [nil, ''].include?(community_id_before_type_cast)
+      return if community_id.present? && (!will_save_change_to_community_id? || BetterTogether::Community.exists?(community_id))
+
+      errors.add(:community, :invalid)
+    end
+
+    # Anything that changes who is signed in or where the code goes. Renaming must still work after the owner's role ends.
+    def approval_changing?
+      new_record? ||
+        changed.intersect?(%w[scopes owner_id owner_type platform_id robot_id confidential community_id]) ||
+        redirect_uri.to_s.split != redirect_uri_in_database.to_s.split ||
+        post_logout_redirect_uris != post_logout_redirect_uris_in_database.to_s.split
+    end
+
+    def sign_in_community_on_this_platform
+      return if community_id.blank? || !scopes.to_a.intersect?(IDENTITY_SCOPES) || community_here?
+
+      errors.add(:community, :not_on_this_platform)
+    end
+
+    def community_here?
+      here = issuing_platform
+      return false unless community && here
+
+      community.platform_id == here.id || community_id == here.community_id
+    end
+
+    # Only a platform manager registers a client that signs people in, and never for a robot.
+    def identity_scopes_need_platform_manager
+      return unless scopes.to_a.intersect?(IDENTITY_SCOPES) && approval_changing?
+      return if !agent? && manager_approved?
+
+      errors.add(:scopes, :identity_needs_manager)
+    end
+
+    # The owner registered it as a manager, or a manager is editing it now, whoever registered it.
+    def manager_approved?
+      owner&.platform_manager?(platform || ::Current.platform) || edited_by_manager?
+    end
+
+    def edited_by_manager?
+      !new_record? && ::Current.person&.platform_manager?(platform || ::Current.platform)
+    end
 
     def agent_credential_bound_to_platform
       return unless agent? && platform_id.blank?

@@ -1,0 +1,80 @@
+<% user = current_resource_owner %>
+<% client = @pre_auth.client.application %>
+<main class="container my-4" id="oidc-consent">
+  <div class="card mx-auto" style="max-width: 36rem;">
+  <div class="card-body">
+  <h1 class="h3 card-title"><%= t('better_together.oidc.authorize.title') %></h1>
+
+  <p class="h4" id="oidc-consent-prompt">
+    <%= t('better_together.oidc.authorize.prompt_html', client_name: content_tag(:strong) { @pre_auth.client.name }) %>
+  </p>
+
+  <p id="oidc-consent-account">
+    <%= t('better_together.oidc.authorize.signed_in_as', name: user.person.name, email: user.email) %>
+    <%# prompt=login is only honoured for OpenID Connect requests. %>
+    <% if @pre_auth.scopes.to_a.include?('openid') %>
+      <%= link_to t('better_together.oidc.authorize.switch_account'),
+                  "#{request.path}?#{request.query_parameters.merge('prompt' => 'login').to_query}",
+                  id: 'oidc-consent-switch-account', class: 'link-body-emphasis text-decoration-underline' %>
+    <% end %>
+  </p>
+
+  <% if @pre_auth.scopes.count > 0 %>
+    <div id="oauth-permissions">
+      <p><%= t('better_together.oidc.authorize.able_to') %></p>
+
+      <ul>
+        <% @pre_auth.scopes.each do |scope| %>
+          <li id="oidc-consent-scope-<%= scope %>">
+            <%= t("better_together.oidc.authorize.scopes.#{scope}") %>
+            <% if (value = { 'email' => user.email, 'profile' => "#{user.person.name} (#{user.person.identifier})" }[scope.to_s]) %>
+              <span class="d-block fw-semibold" id="oidc-consent-value-<%= scope %>"><%= value %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if client.community %>
+    <p id="oidc-consent-community">
+      <%= t('better_together.oidc.authorize.members_only', community: client.community.name) %>
+    </p>
+  <% end %>
+  <% destination = URI.parse(@pre_auth.redirect_uri) %>
+  <% if destination.scheme != 'urn' %>
+    <p class="text-body-secondary" id="oidc-consent-destination">
+      <%= t('better_together.oidc.authorize.returns_to',
+            address: BetterTogether::Oidc::FormAction.origin_of(destination) || destination.host) %>
+    </p>
+  <% end %>
+
+  <div class="actions d-flex flex-wrap gap-2">
+    <%= form_tag better_together.api_oauth_authorization_path, method: :post, id: 'oidc-consent-allow-form' do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= hidden_field_tag :nonce, @pre_auth.nonce, id: nil %>
+      <%= submit_tag t('better_together.oidc.authorize.allow'), id: 'oidc-consent-allow', class: 'btn btn-dark' %>
+    <% end %>
+    <%= form_tag better_together.api_oauth_authorization_path, method: :delete, id: 'oidc-consent-deny-form' do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= hidden_field_tag :nonce, @pre_auth.nonce, id: nil %>
+      <%= submit_tag t('better_together.oidc.authorize.deny'), id: 'oidc-consent-deny', class: 'btn btn-outline-secondary' %>
+    <% end %>
+  </div>
+  </div>
+  </div>
+</main>

@@ -105,7 +105,7 @@ classDiagram
     class BetterTogether__Page["Page"] {
       <<Model>>
       table: better_together_pages
-      translates: content, slug, title
+      translates: content, seo_title, slug, title
       concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +24
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +21
     }

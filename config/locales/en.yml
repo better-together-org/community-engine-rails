@@ -601,6 +601,27 @@ en:
               cannot_be_used_with_public_privacy: cannot be used with public privacy
             visibility_strategy:
               inclusion: must be either authenticated or permission
+        better_together/oauth_application:
+          attributes:
+            community:
+              not_on_this_platform: is not on this platform
+            post_logout_redirect_uris:
+              forbidden_uri: is not allowed
+              fragment_present: must not contain a fragment
+              invalid_uri: is not a valid address
+              relative_uri: must be a full address
+              secured_uri: must use https
+              unspecified_scheme: must include http:// or https://
+            redirect_uri:
+              forbidden_uri: is not allowed
+              fragment_present: must not contain a fragment
+              invalid_uri: is not a valid address
+              relative_uri: must be a full address
+              secured_uri: must use https
+              unspecified_scheme: must include http:// or https://
+            scopes:
+              identity_needs_manager: cannot include openid, email or profile unless
+                a platform manager registers the client
         better_together/person_deletion_request:
           attributes:
             base:
@@ -725,6 +746,12 @@ en:
       better_together/new_message_notifier: New Message Notifier
       better_together/new_message_notifier/notification: New Message Notifier Notification
       better_together/oauth_application: OAuth Application
+      better_together/oauth_openid_request:
+        one: Sign-in request
+        other: Sign-in requests
+      better_together/oidc_signing_key:
+        one: Signing key
+        other: Signing keys
       better_together/page: Page
       better_together/person: Person
       better_together/person_access_grant: Person Access Grant
@@ -3174,6 +3201,10 @@ en:
     oauth_applications:
       actions_aria: Application actions
       back_to_list: Back to Applications
+      community_anyone: Anyone with an account on this platform
+      community_help: Choose a community to let only its active members sign in through
+        this app.
+      community_label: Who can sign in
       confidential: Confidential
       confidential_help: Confidential clients can securely store their credentials
         (server-side apps). Public clients cannot (SPAs, mobile apps).
@@ -3181,6 +3212,7 @@ en:
       default_scopes: Default scopes
       delete_aria: Delete OAuth application
       details: Application Details
+      discovery_url: Discovery address
       edit_aria: Edit OAuth application
       field_client_id: Client ID
       field_created: Created
@@ -3202,22 +3234,113 @@ en:
         no_applications: No OAuth applications have been registered yet.
         table_aria: OAuth applications list
         title: OAuth Applications
+      issuer: Issuer
       name_help: A descriptive name for this OAuth application.
       name_placeholder: e.g., My Integration App
       no_redirect: Not configured
       no_scopes: Default
       no_secret_public: Not applicable (public client)
+      post_logout_help: One address per line. After signing out here, the app may
+        only send people to these.
+      post_logout_label: Addresses after sign-out
       public_type: Public
       redirect_help: One redirect URI per line. For machine-to-machine (client_credentials)
         flows, use urn:ietf:wg:oauth:2.0:oob
       save: Save Application
       scopes_help: Select the permissions this application should have.
       secret_aria: Client secret value
+      secret_hidden: Shown only once, when the application was created.
+      secret_shown_once: Copy this secret now. It is stored only as a hash and will
+        not be shown again.
+      sign_in_legend: Signing people in
       title: OAuth Applications
       toggle_secret: Toggle secret visibility
       trusted_no: 'No'
       trusted_yes: 'Yes'
       view: View Application
+    oidc:
+      authorize:
+        able_to: 'It will be able to:'
+        allow: Allow
+        deny: Deny
+        members_only: Only members of %{community} can sign in to this app.
+        prompt_html: "%{client_name} wants to use your account."
+        returns_to: You will be sent back to %{address}.
+        scopes:
+          admin: Administer the platform through the API
+          email: See your email address
+          mcp_access: Use assistant tools (MCP)
+          openid: Confirm who you are
+          profile: See your name and profile name
+          read: Read your data
+          read_communities: Read communities
+          read_conversations: Read conversations
+          read_events: Read events
+          read_metrics: Read usage figures
+          read_people: Read profiles
+          read_posts: Read posts
+          write: Change your data
+          write_communities: Change communities
+          write_conversations: Send messages
+          write_events: Change events
+          write_metrics: Record usage figures
+          write_posts: Write posts
+        signed_in_as: Signed in as %{name} (%{email}).
+        switch_account: Use a different account
+        title: Allow access
+      end_session:
+        cancel: Stay signed in
+        confirm: Sign out
+        home: Go to the home page
+        prompt: Do you want to sign out of %{platform}?
+        prompt_app_html: "%{client_name} is asking you to sign out of %{platform}."
+        signed_out_message: You are signed out of %{platform}.
+        signed_out_title: Signed out
+        title: Sign out
+      refusals:
+        show:
+          home: Go to the home page
+          next_step: Ask the person who runs this platform if you think you should
+            have access.
+          reasons:
+            locked: Your account is locked.
+            no_account: Your account has no profile yet.
+            not_a_member: That app is only for members of a community you have not
+              joined.
+            not_registered: That app is not registered to sign people in.
+            provider_off: This platform does not sign people in to other apps.
+            suspended: Your membership of this platform is suspended.
+            unconfirmed: Confirm your email address first, then try again.
+            wrong_platform: That app is not registered with this platform.
+          title: Sign-in not possible
+    oidc_signing_keys:
+      index:
+        back_to_platform: Back to platform
+        header_activated: Activated
+        header_key: Key ID
+        header_status: Status
+        header_superseded: Replaced
+        none: No signing key yet. One is created the first time an app asks for it.
+        revoke_btn: Replace a leaked key
+        revoke_confirm: Withdraw every earlier key now? Apps will reject tokens they
+          signed, so people may have to sign in again.
+        rotate_btn: Rotate key
+        rotate_confirm: Create a new signing key? Tokens signed with the current key
+          keep working.
+        status:
+          active: Active
+          retired: Retired
+          retiring: Retiring
+        subtitle: Keys that sign sign-in tokens for %{platform_name}. Private keys
+          are never shown.
+        table_aria: Signing keys
+        title: Signing keys
+        unavailable: Turn on sign-in for other apps to create and rotate keys.
+      rotate:
+        revoked: The earlier keys are withdrawn and a new signing key is active.
+        rotated: A new signing key is now active.
+        unavailable: Turn on sign-in for other apps to create and rotate keys.
+        withdrawn: The signing keys are withdrawn.
     page_authorship_notifier:
       added: You were added as an author on %{page_title}
       added_by: "%{actor_name} added you as an author on %{page_title}"
@@ -3671,9 +3794,9 @@ en:
         scopes_hint: Leave blank to use the provider default.
         scopes_label: Scopes
         strategy_label: Provider
-        trust_verified_email_hint: Off by default. When on, an email this issuer marks
-          as verified can sign people in to an existing account with that address.
-          Turn on only for issuers that verify email addresses.
+        trust_verified_email_hint: Off by default. When on, a person this issuer reports
+          as having a verified email address can sign in to the existing account with
+          that address. Turn on only for issuers your organization runs.
         trust_verified_email_label: Trust this issuer's verified emails
         update_btn: Update provider
       index:
@@ -3970,6 +4093,13 @@ en:
         host_url_hint: The canonical public URL of this platform (e.g. https://example.com).
           Used to identify the platform in federation and generate OAuth endpoint
           URLs. Must be HTTPS for production.
+        identity_provider_enabled: Let other apps sign people in with this platform
+        identity_provider_heading: Sign-in for other apps
+        identity_provider_hint: Off by default. When on, apps you add can use %{issuer}
+          as their sign-in provider (OpenID Connect).
+        identity_provider_keys: Signing keys
+        identity_provider_needs_encryption: Set the Active Record encryption keys
+          for this app before turning this on.
         integrations_empty: No integrations are installed.
         integrations_env_fallback: Using the %{variable} environment variable. A value
           saved here replaces it.
@@ -5035,6 +5165,8 @@ en:
         credentials_in_url: must not include credentials (user:password@)
         insecure_scheme: must use http or https
         invalid_url: is not a valid URL
+        listed_host_port: uses a listed private host, which is reached on port 443
+          only
         private_ip: must not point to a private or reserved IP address
     view_switcher:
       button_label: "%{view} view"

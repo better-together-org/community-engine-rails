@@ -4,6 +4,7 @@ module BetterTogether
   # Used to represent a person's connection to a community with a specific role
   class PersonCommunityMembership < PlatformRecord
     include Membership
+    include RevokesSignInTokens
 
     membership member_class: 'BetterTogether::Person',
                joinable_class: 'BetterTogether::Community'

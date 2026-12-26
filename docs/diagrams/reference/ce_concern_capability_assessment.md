@@ -91,6 +91,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Metrics::Viewable` | Viewable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NamespacedSlug` | Namespacedslug | `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NotificationReadable` | Notificationreadable | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Oidc::SignedOutPrompt` | Signedoutprompt | `Api::Doorkeeper::AuthorizationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PageBlockVisibility` | Pageblockvisibility | `PagesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PerUserThrottling` | Peruserthrottling | `PersonBlocksController`, `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Permissible` | Adds role/resource-permission linkage for policy checks and platform governance. | `Platform`, `Community` | Permission bundling can create god-mode reads unless capabilities are split carefully. |
@@ -107,6 +108,7 @@ This assessment is generated from the current live class set and the concern cap
 | `PlatformFederationStatus` | Platformfederationstatus | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformFromParent` | Platformfromparent | `WizardStepDefinition`, `WizardStep` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformHost` | Platformhost | `Platform`, `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `PlatformIdentityProvision` | Platformidentityprovision | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformMembershipDisplay` | Platformmembershipdisplay | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformRegistryDefaults` | Platformregistrydefaults | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformScoped` | Platformscoped | `RoleResourcePermission`, `Role`, `ResourcePermission`, `PersonDeletionRequest`, `PersonDataExport`, `PersonChecklistItem` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -126,7 +128,9 @@ This assessment is generated from the current live class set and the concern cap
 | `RemoveableAttachment` | Removeableattachment | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Reportable` | Reportable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Resourceful` | Resourceful | `Role`, `ResourcePermission` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `RevokesSignInTokens` | Revokessignintokens | `PersonPlatformMembership`, `PersonCommunityMembership` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Searchable` | Registers backend-neutral search contracts, pg_search wiring, and Elasticsearch callbacks. | `Community` | Search can become a visibility bypass if model scopes and indexed payloads drift. |
+| `SecondFactorAccount` | Secondfactoraccount | `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Seedable` | Adds seed/import/export helper behavior for reusable content and onboarding flows. | `PersonPurgeAudit`, `PersonPlatformIntegration`, `PersonLinkedSeed`, `PersonLink`, `PersonAccessGrant`, `PersonPlatformMembership` | Seed portability can carry stale permissions or provenance unless metadata stays explicit. |
 | `Shortlinkable` | Shortlinkable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `SitemapRefreshable` | Sitemaprefreshable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |

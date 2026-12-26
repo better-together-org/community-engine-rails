@@ -105,6 +105,7 @@ erDiagram
     scopes string
     token string
     redirect_uri text
+    auth_time integer
     expires_in integer
     revoked_at datetime
   }
@@ -117,6 +118,7 @@ erDiagram
     refresh_token string
     scopes string
     token string
+    auth_time integer
     expires_in integer
     revoked_at datetime
   }
@@ -130,8 +132,8 @@ erDiagram
     scopes string
     secret string
     uid string
+    post_logout_redirect_uris text
     redirect_uri text
-    confidential boolean
   }
 
   USERS {
@@ -141,10 +143,10 @@ erDiagram
     email string
     encrypted_password string
     last_sign_in_ip string
+    otp_backup_codes string
+    otp_secret string
     reset_password_token string
     type string
-    unconfirmed_email string
-    unlock_token string
   }
 
   PEOPLE {

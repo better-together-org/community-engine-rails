@@ -168,9 +168,14 @@ module BetterTogether
     # provider whose DNS has since gone bad must still be editable and disableable.
     def issuer_must_resolve_publicly
       return if errors.include?(:issuer) || !issuer_dns_check_needed?
-      return if BetterTogether::SafeOutboundHost.public_host?(URI.parse(issuer).host)
 
-      errors.add(:issuer, :private_ip, message: I18n.t('better_together.validators.safe_federation_url.private_ip'))
+      url = URI.parse(issuer)
+      reason = if !BetterTogether::SafeOutboundHost.public_host?(url.host) then :private_ip
+               elsif !BetterTogether::SafeOutboundHost.port_allowed?(url) then :listed_host_port
+               end
+      return unless reason
+
+      errors.add(:issuer, reason, message: I18n.t("better_together.validators.safe_federation_url.#{reason}"))
     end
 
     def issuer_dns_check_needed?

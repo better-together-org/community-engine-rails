@@ -292,6 +292,8 @@ flowchart TB
     BetterTogether__JwtDenylist_polymorphic_summary["JwtDenylist\nowner: seeds"]
     BetterTogether__MembershipEvent_polymorphic_summary["MembershipEvent\ntarget: membership, owner: seeds"]
     BetterTogether__MessageRequest_polymorphic_summary["MessageRequest\nowner: seeds"]
+    BetterTogether__OauthOpenidRequest_polymorphic_summary["OauthOpenidRequest\nowner: seeds"]
+    BetterTogether__OidcSigningKey_polymorphic_summary["OidcSigningKey\nowner: seeds"]
     BetterTogether__PersonMessagingGrant_polymorphic_summary["PersonMessagingGrant\nowner: seeds"]
     BetterTogether__PhoneNumber_polymorphic_summary["PhoneNumber\nowner: seeds"]
     BetterTogether__PlatformAssociation_polymorphic_summary["PlatformAssociation\nowner: seeds"]
@@ -342,7 +344,9 @@ flowchart TB
     BetterTogether__Infrastructure__Room_polymorphic_summary ~~~ BetterTogether__JwtDenylist_polymorphic_summary
     BetterTogether__JwtDenylist_polymorphic_summary ~~~ BetterTogether__MembershipEvent_polymorphic_summary
     BetterTogether__MembershipEvent_polymorphic_summary ~~~ BetterTogether__MessageRequest_polymorphic_summary
-    BetterTogether__MessageRequest_polymorphic_summary ~~~ BetterTogether__PersonMessagingGrant_polymorphic_summary
+    BetterTogether__MessageRequest_polymorphic_summary ~~~ BetterTogether__OauthOpenidRequest_polymorphic_summary
+    BetterTogether__OauthOpenidRequest_polymorphic_summary ~~~ BetterTogether__OidcSigningKey_polymorphic_summary
+    BetterTogether__OidcSigningKey_polymorphic_summary ~~~ BetterTogether__PersonMessagingGrant_polymorphic_summary
     BetterTogether__PersonMessagingGrant_polymorphic_summary ~~~ BetterTogether__PhoneNumber_polymorphic_summary
     BetterTogether__PhoneNumber_polymorphic_summary ~~~ BetterTogether__PlatformAssociation_polymorphic_summary
     BetterTogether__PlatformAssociation_polymorphic_summary ~~~ BetterTogether__PlatformDeletionRequest_polymorphic_summary

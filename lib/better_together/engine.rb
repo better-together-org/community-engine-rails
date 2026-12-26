@@ -33,8 +33,11 @@ require 'dartsass-sprockets'
 require 'devise'
 require 'devise-i18n'
 require 'devise/jwt'
+require 'devise-two-factor'
 require 'devise_zxcvbn'
 require 'doorkeeper'
+require 'doorkeeper/openid_connect'
+require 'better_together/oidc'
 require 'fast_mcp'
 require 'font-awesome-sass'
 require 'geocoder'
@@ -171,6 +174,13 @@ module BetterTogether
       end
     end
 
+    # When this session signed in, for the ID token's auth_time and a client's max_age.
+    initializer 'better_together.warden_sign_in_time' do
+      Warden::Manager.after_set_user except: :fetch do |user, auth, _opts|
+        BetterTogether::Oidc.record_sign_in(user, auth)
+      end
+    end
+
     initializer 'better_together.platform_context_middleware' do |app|
       require root.join('app/middleware/better_together/platform_context_middleware').to_s
       app.middleware.use BetterTogether::PlatformContextMiddleware
@@ -261,7 +271,7 @@ module BetterTogether
     # platform_connection_oauth_credentials.rb for the encrypted-storage side.
     initializer 'better_together.filter_sensitive_federation_params' do |app|
       app.config.filter_parameters += %i[
-        oauth_client_secret oauth_client_secret_digest client_secret authorization
+        oauth_client_secret oauth_client_secret_digest client_secret authorization otp_attempt otp_secret otp_backup_codes
       ]
     end
 
