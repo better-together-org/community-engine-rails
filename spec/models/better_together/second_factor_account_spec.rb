@@ -23,6 +23,15 @@ RSpec.describe BetterTogether::SecondFactorAccount do
     expect(user.reload.second_factor?).to be(false)
   end
 
+  it 'keeps a confirmed secret when an older copy of the account starts again', :aggregate_failures do
+    secret
+    older = user.class.find(user.id)
+    enrol
+
+    expect(older.start_second_factor_enrolment!).to be(false)
+    expect(user.reload.otp_secret).to eq(secret)
+  end
+
   it 'gives ten backup codes once, and stores only their digests', :aggregate_failures do
     codes = enrol
 

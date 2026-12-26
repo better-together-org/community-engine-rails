@@ -7,7 +7,6 @@ module BetterTogether
     extend ActiveSupport::Concern
 
     SECRET_ATTRIBUTES = %w[otp_secret consumed_timestep otp_backup_codes otp_required_for_login otp_enabled_at].freeze
-    BACKUP_CODE_FORMAT = /\A\h{16,}\z/
 
     included do
       include ::Devise::Models::TwoFactorAuthenticatable
@@ -25,10 +24,17 @@ module BetterTogether
 
     # A new secret to add to a code app. Nothing is asked for at sign-in until a code from it is confirmed.
     def start_second_factor_enrolment!
-      return false if second_factor? || !SecondFactorAccount.available?
+      return false unless SecondFactorAccount.available?
 
-      update_columns_with_lock(otp_secret: self.class.generate_otp_secret, consumed_timestep: nil)
-      otp_secret
+      with_lock do
+        # Checked after the lock reloads the row, so an older copy cannot replace a confirmed secret.
+        next false if second_factor?
+
+        self.otp_secret = self.class.generate_otp_secret
+        self.consumed_timestep = nil
+        save!(validate: false)
+        otp_secret
+      end
     end
 
     # Returns the backup codes, shown once, or nil when the code is wrong.
@@ -53,7 +59,7 @@ module BetterTogether
         next unless second_factor?
         next :totp if validate_and_consume_otp!(code)
 
-        :backup_code if code.match?(BACKUP_CODE_FORMAT) && invalidate_otp_backup_code!(code)
+        :backup_code if backup_code_shaped?(code) && invalidate_otp_backup_code!(code)
       end
     end
 
@@ -68,8 +74,11 @@ module BetterTogether
     end
 
     def remove_second_factor!
-      update_columns_with_lock(otp_secret: nil, consumed_timestep: nil, otp_backup_codes: nil,
-                               otp_required_for_login: false, otp_enabled_at: nil)
+      with_lock do
+        assign_attributes(otp_secret: nil, consumed_timestep: nil, otp_backup_codes: nil,
+                          otp_required_for_login: false, otp_enabled_at: nil)
+        save!(validate: false)
+      end
     end
 
     # Devise's list of attributes never to serialize does not know these.
@@ -81,11 +90,9 @@ module BetterTogether
 
     private
 
-    def update_columns_with_lock(attributes)
-      with_lock do
-        assign_attributes(attributes)
-        save!(validate: false)
-      end
+    # Spares the slow digest comparison for input that cannot be a code.
+    def backup_code_shaped?(code)
+      code.length == self.class.otp_backup_code_length * 2 && code.match?(/\A\h+\z/)
     end
   end
 end
