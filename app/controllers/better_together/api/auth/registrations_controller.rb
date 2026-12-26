@@ -14,6 +14,8 @@ module BetterTogether
         accepts_json_without_csrf :create
 
         skip_before_action :check_platform_privacy, raise: false
+        # The web check renders HTML; validate_invitation_requirement is the API's JSON equivalent.
+        skip_before_action :check_invitation_requirement, raise: false
         before_action :configure_permitted_parameters
         before_action :validate_invitation_requirement, only: %i[create]
         before_action :load_invitations_from_params, only: %i[create]

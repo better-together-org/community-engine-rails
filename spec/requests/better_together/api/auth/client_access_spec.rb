@@ -48,6 +48,27 @@ RSpec.describe 'API client access without a CSRF token', :no_auth do
     expect(BetterTogether.user_class.find_by(email: new_account[:email])).to be_present
   end
 
+  it 'refuses sign-up without an invitation on an invitation-only platform', :aggregate_failures do
+    BetterTogether::Platform.find_by(host: true).update!(requires_invitation: true)
+
+    send_json(:post, '/api/auth/sign-up', { user: new_account }.merge(agreements))
+    expect(response).to have_http_status(:forbidden), response.body
+    send_json(:post, '/api/auth/sign-up', { user: new_account.merge(invitation_code: 'nope') }.merge(agreements))
+    expect(response).to have_http_status(:forbidden), response.body
+    expect(BetterTogether.user_class.find_by(email: new_account[:email])).to be_nil
+  end
+
+  it 'registers with an invitation code sent inside user' do
+    platform = BetterTogether::Platform.find_by(host: true)
+    platform.update!(requires_invitation: true)
+    invitation = create(:better_together_community_invitation, invitable: platform.community,
+                                                               invitee: nil, invitee_email: new_account[:email])
+
+    send_json(:post, '/api/auth/sign-up', { user: new_account.merge(invitation_code: invitation.token) }.merge(agreements))
+
+    expect(response).to have_http_status(:created), response.body
+  end
+
   it 'resends a confirmation and requests and completes a password reset', :aggregate_failures do
     send_json(:post, '/api/auth/confirmation', { user: { email: user.email } })
     expect(response).to have_http_status(:ok), response.body

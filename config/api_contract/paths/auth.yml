@@ -122,6 +122,8 @@
     responses:
       '201':
         description: user registered successfully
+      '403':
+        description: this platform needs a community or event invitation code, sent as user[invitation_code]
       '422':
         description: invalid registration data
     requestBody:
