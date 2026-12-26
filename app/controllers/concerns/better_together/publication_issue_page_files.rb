@@ -11,11 +11,11 @@ module BetterTogether
     private
 
     def readable_page_images
-      policy_scope(BetterTogether::PublicationIssuePage)
-        .where(publication_issue_id: @issue.id)
-        .with_attached_image
-        .select { |page| policy(page).show? }
-        .index_by(&:number)
+      pages = policy_scope(BetterTogether::PublicationIssuePage)
+              .where(publication_issue_id: @issue.id).with_attached_image.to_a
+      share_parent(pages, :issue, @issue)
+      # Every page follows the same issue and file, so one answer covers them all.
+      pages.any? && policy(pages.first).show? ? pages.index_by(&:number) : {}
     end
 
     def sent_page_images

@@ -10,11 +10,8 @@ module BetterTogether
 
     def show
       @volume = visible_or_not_found(find_volume) || return
-      @issues = policy_scope(BetterTogether::PublicationIssue)
-                .where(publication_volume_id: @volume.id).reorder(number: :asc)
-                .includes(:string_translations, { contributions: :author }, { upload: { file_attachment: :blob } },
-                          { volume: { publication: :community } }, cover_image_attachment: :blob).to_a
-      @articles = listed_articles.group_by(&:publication_issue_id)
+      @issues = issues_of(policy_scope(BetterTogether::PublicationIssue))
+      load_articles
       @previous_volume, @next_volume = neighbouring_volumes(@volume)
     end
 
@@ -52,12 +49,26 @@ module BetterTogether
 
     private
 
+    def issues_of(scope)
+      issues = scope.where(publication_volume_id: @volume.id).reorder(number: :asc)
+                    .includes(:string_translations, :platform, { contributions: :author },
+                              { upload: { file_attachment: :blob } }, cover_image_attachment: :blob).to_a
+      share_parent(issues, :volume, @volume)
+      issues
+    end
+
+    def load_articles
+      articles = listed_articles.to_a
+      share_parent(articles, :issue, @issues)
+      preload_bylines(@issues + articles)
+      @articles = articles.group_by(&:publication_issue_id)
+    end
+
     def listed_articles
       policy_scope(BetterTogether::PublicationArticle)
         .where(publication_issue_id: @issues.map(&:id))
         .reorder(position: :asc, start_page: :asc)
-        .includes(:string_translations, { contributions: :author },
-                  issue: { volume: { publication: :community } })
+        .includes(:string_translations, :platform, contributions: :author)
     end
 
     def find_volume
