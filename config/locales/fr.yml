@@ -299,6 +299,7 @@ fr:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Traductions de texte enrichi
+        seo_title: Titre pour la recherche et le navigateur
         show_title: Afficher le Titre
         slug: Identifiant URL
         slugs: Identifiants URL
@@ -3361,6 +3362,7 @@ fr:
         time_zone:
           title: Fuseau Horaire
       show:
+        contributions_tab: Contributions
         memberships:
           showing_count: Affichage de %{shown} sur %{total}
       submit:
@@ -4985,6 +4987,9 @@ fr:
         description_html: Description enrichie (mise en forme possible); au moins
           une langue doit être remplie)
         name: Entrez un nom (au moins une langue doit être remplie)
+        seo_title: Facultatif. Affiché dans l’onglet du navigateur, les résultats
+          de recherche et les aperçus de liens à la place du titre de la page. Le
+          nom de la plateforme est ajouté à la suite.
         slug: Identifiant URL-friendly (unique entre les langues)
       unpublished: Non publié
     short_links:

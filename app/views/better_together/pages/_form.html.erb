@@ -116,6 +116,10 @@
       <% end %>
     </div>
 
+    <div class="col mb-3 pb-3 border-bottom" id="page-seo-title-field">
+      <%= render partial: 'better_together/shared/translated_string_field', locals: { model: page, form: form, attribute: 'seo_title' } %>
+    </div>
+
     <div class="col mb-3 pb-3 border-bottom">
       <%= form.label :meta_description %>
       <%= form.text_area :meta_description, class: "form-control#{' is-invalid' if page.errors[:meta_description].any?}" %>

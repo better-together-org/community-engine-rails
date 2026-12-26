@@ -299,6 +299,7 @@ es:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Traducciones de texto enriquecido
+        seo_title: Título para buscadores y navegador
         show_title: Mostrar Título
         slug: Identificador
         slugs: Identificadors
@@ -3338,6 +3339,7 @@ es:
         time_zone:
           title: Zona Horaria
       show:
+        contributions_tab: Contribuciones
         memberships:
           showing_count: Mostrando %{shown} de %{total}
       submit:
@@ -4943,6 +4945,9 @@ es:
         description_html: Descripción enriquecida (formatos admitidos; al menos un
           idioma debe completarse)
         name: Ingrese un nombre (al menos un idioma debe completarse)
+        seo_title: Opcional. Se muestra en la pestaña del navegador, los resultados
+          de búsqueda y las vistas previas de enlaces en lugar del título de la página.
+          Se añade después el nombre de la plataforma.
         slug: Identificador amigable para URL (único entre idiomas)
       unpublished: Unpublished
     short_links:
