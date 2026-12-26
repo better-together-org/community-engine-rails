@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ALLOWED_ORIGINS` setting for browser apps.
 - The OAuth consent screen (`/api/oauth/authorize`) no longer errors, so third-party apps can be authorized, and
   the API reference can sign in with OAuth.
+- **Upgrade note:** with MCP enabled, `/api/docs/mcp` publicly lists every tool's name, description and arguments,
+  including admin and host app tools that the MCP server hides from guests. Keep anything private out of them.
 - **Upgrade note:** CE no longer depends on `rswag`. A host app that mounts Rswag engines, keeps rswag initializers or
   requires `swagger_helper` must list `rswag` in its own Gemfile or remove those references.
 
