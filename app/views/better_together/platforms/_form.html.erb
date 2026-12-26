@@ -222,9 +222,8 @@
                               multiple: true,
                               class: "form-select#{' is-invalid' if platform.errors[:csp_frame_ancestors_text].any?}",
                               data: {
-                                controller: 'better_together--slim-select',
-                                'better_together--slim-select-options-value': csp_slim_select_options
-                              }
+                                controller: 'better_together--slim-select' },
+                              'data-better_together--slim-select-options-value': csp_slim_select_options
                             } %>
             <div class="form-text text-muted">
               <%= t(
@@ -250,9 +249,8 @@
                               multiple: true,
                               class: "form-select#{' is-invalid' if platform.errors[:csp_frame_src_text].any?}",
                               data: {
-                                controller: 'better_together--slim-select',
-                                'better_together--slim-select-options-value': csp_slim_select_options
-                              }
+                                controller: 'better_together--slim-select' },
+                              'data-better_together--slim-select-options-value': csp_slim_select_options
                             } %>
             <div class="form-text text-muted">
               <%= t(
@@ -278,9 +276,8 @@
                               multiple: true,
                               class: "form-select#{' is-invalid' if platform.errors[:csp_img_src_text].any?}",
                               data: {
-                                controller: 'better_together--slim-select',
-                                'better_together--slim-select-options-value': csp_slim_select_options
-                              }
+                                controller: 'better_together--slim-select' },
+                              'data-better_together--slim-select-options-value': csp_slim_select_options
                             } %>
             <div class="form-text text-muted">
               <%= t(
@@ -304,9 +301,8 @@
                               multiple: true,
                               class: "form-select#{' is-invalid' if platform.errors[:csp_script_src_text].any?}",
                               data: {
-                                controller: 'better_together--slim-select',
-                                'better_together--slim-select-options-value': csp_slim_select_options
-                              }
+                                controller: 'better_together--slim-select' },
+                              'data-better_together--slim-select-options-value': csp_slim_select_options
                             } %>
             <div class="form-text text-muted">
               Add trusted third-party script origins that this host app is allowed to load, such as analytics or error-monitoring CDNs.
@@ -327,9 +323,8 @@
                               multiple: true,
                               class: "form-select#{' is-invalid' if platform.errors[:csp_connect_src_text].any?}",
                               data: {
-                                controller: 'better_together--slim-select',
-                                'better_together--slim-select-options-value': csp_slim_select_options
-                              }
+                                controller: 'better_together--slim-select' },
+                              'data-better_together--slim-select-options-value': csp_slim_select_options
                             } %>
             <div class="form-text text-muted">
               Add trusted origins for browser connections initiated by approved third-party scripts, such as analytics collection or error-reporting APIs.
