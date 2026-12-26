@@ -11,6 +11,8 @@ module BetterTogether
         'swagger-ui-bundle.js' => 'text/javascript',
         'swagger-ui.css' => 'text/css',
         'docs.js' => 'text/javascript',
+        'oauth2-redirect.html' => 'text/html',
+        'oauth2-redirect.js' => 'text/javascript',
         'docs.css' => 'text/css'
       }.freeze
 
@@ -41,6 +43,7 @@ module BetterTogether
       def openapi
         document = YAML.safe_load_file(document_path)
         document['servers'] = [{ 'url' => server_url }]
+        prefix_oauth_urls(document)
         render plain: document.to_yaml, content_type: 'application/yaml'
       end
 
@@ -68,6 +71,17 @@ module BetterTogether
       def server_url
         # script_name is the prefix the host app mounts the engine under.
         [request.script_name.chomp('/'), BetterTogether.route_scope_path.to_s.delete_prefix('/')].join('/').chomp('/').presence || '/'
+      end
+
+      # Swagger UI resolves a root-relative OAuth URL against the host, not against `servers`.
+      def prefix_oauth_urls(document)
+        prefix = server_url.chomp('/')
+        flows = document.dig('components', 'securitySchemes', 'oauth2', 'flows').to_h
+        flows.each_value do |flow|
+          %w[authorizationUrl tokenUrl].each do |key|
+            flow[key] = "#{prefix}#{flow[key]}" if flow[key].to_s.match?(%r{\A/(?!/)})
+          end
+        end
       end
 
       def use_requested_locale(&)

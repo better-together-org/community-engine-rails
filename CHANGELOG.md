@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### API documentation
 
 - The API reference is generated from the code and served by the engine at `/api/docs`.
+- The OAuth consent screen (`/api/oauth/authorize`) no longer errors, so third-party apps can be authorized, and
+  the API reference can sign in with OAuth.
 - **Upgrade note:** CE no longer depends on `rswag`. A host app that mounts Rswag engines, keeps rswag initializers or
   requires `swagger_helper` must list `rswag` in its own Gemfile or remove those references.
 

@@ -75,11 +75,27 @@ RSpec.describe 'API documentation page', :no_auth do
 
       get document_path
 
-      expect(YAML.safe_load(response.body)['servers']).to eq([{ 'url' => '/bt' }])
+      document = YAML.safe_load(response.body)
+      expect(document['servers']).to eq([{ 'url' => '/bt' }])
+      flow = document.dig('components', 'securitySchemes', 'oauth2', 'flows', 'authorizationCode')
+      expect(flow).to include('authorizationUrl' => '/bt/api/oauth/authorize', 'tokenUrl' => '/bt/api/oauth/token')
     end
   end
 
   describe 'addresses a host app can produce' do
+    it 'leaves the absolute OAuth addresses of a host document alone under a prefix' do
+      url = 'https://auth.example.org/token'
+      flows = { 'authorizationCode' => { 'tokenUrl' => url } }
+      own = Pathname.new(Dir.mktmpdir).join('swagger.yaml')
+      own.write({ 'components' => { 'securitySchemes' => { 'oauth2' => { 'flows' => flows } } } }.to_yaml)
+      allow(BetterTogether::ApiContract).to receive(:document_path).and_return(own)
+
+      get document_path, env: { 'SCRIPT_NAME' => '/community' }
+
+      document = YAML.safe_load(response.body)
+      expect(document.dig('components', 'securitySchemes', 'oauth2', 'flows', 'authorizationCode', 'tokenUrl')).to eq(url)
+    end
+
     it 'does not offer a suffixed page whose assets would not resolve' do
       get '/api/docs.html'
 
