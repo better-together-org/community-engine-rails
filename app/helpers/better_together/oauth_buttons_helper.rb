@@ -57,8 +57,7 @@ module BetterTogether
     def configured_sign_in_choices(resource_class)
       domain = BetterTogether::OmniauthFullHost.domain_for(request.env)
       choices = resource_class.omniauth_providers.flat_map { |key| sign_in_choices_for(key, domain) }
-      # Each button posts here and is redirected on to the provider, which the form-action policy must allow.
-      request.env[BetterTogether::Oidc::FormAction::SIGN_IN_ADDRESSES] = choices.filter_map(&:address)
+      allow_sign_in_addresses(choices.filter_map(&:address))
       choices
     end
 
@@ -74,6 +73,18 @@ module BetterTogether
     end
 
     private
+
+    # Each button posts here and is redirected on to the provider, which the form-action policy must allow.
+    # The browser keeps the policy of the last full page load, so Turbo must load such a page in full.
+    def allow_sign_in_addresses(addresses)
+      return if addresses.empty?
+
+      request.env[BetterTogether::Oidc::FormAction::SIGN_IN_ADDRESSES] = addresses
+      return if @sign_in_reload_requested
+
+      @sign_in_reload_requested = true
+      content_for(:head, tag.meta(name: 'turbo-visit-control', content: 'reload'))
+    end
 
     def sign_in_choices_for(key, domain)
       provider = BetterTogether::IdentityProviders.find(key)

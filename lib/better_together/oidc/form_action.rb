@@ -45,10 +45,15 @@ module BetterTogether
 
       # Set while the page draws its sign-in buttons: the providers offered on this domain.
       def self.provider_origins(request)
-        Array(request.env[SIGN_IN_ADDRESSES]).filter_map do |address|
-          uri = URI.parse(address.to_s)
-          origin_of(uri) if uri.is_a?(URI::HTTP) && uri.host
-        end
+        Array(request.env[SIGN_IN_ADDRESSES]).filter_map { |address| web_origin(address) }
+      end
+
+      # One unreadable address is skipped, so it cannot take the others with it.
+      def self.web_origin(address)
+        uri = URI.parse(address.to_s)
+        origin_of(uri) if uri.is_a?(URI::HTTP) && uri.host
+      rescue URI::InvalidURIError
+        nil
       end
 
       def self.registered?(redirect_uri, client)

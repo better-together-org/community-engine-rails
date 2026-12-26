@@ -40,4 +40,18 @@ RSpec.describe 'OpenID Connect request phase', :no_auth do
     get "/#{I18n.default_locale}"
     expect(response.headers['Content-Security-Policy']).not_to include(issuer)
   end
+
+  it 'has Turbo load a page with provider buttons in full', :aggregate_failures do
+    get better_together.new_user_session_path(locale: I18n.default_locale)
+
+    expect(parsed_response.at_css('head meta[name="turbo-visit-control"][content="reload"]')).to be_present
+  end
+
+  it 'allows the providers on the settings page, which loads the connect buttons into a frame', :aggregate_failures do
+    user = find_or_create_test_user('member@example.test', 'SecureTest123!@#')
+    login(user.email, 'SecureTest123!@#')
+    get better_together.settings_path(locale: I18n.default_locale)
+
+    expect(response.headers['Content-Security-Policy'][/form-action [^;]*/].split).to include(issuer)
+  end
 end
