@@ -63,7 +63,8 @@ module BetterTogether
       response.headers['X-Content-Type-Options'] = 'nosniff'
       return unless public_file?
 
-      expires_in 1.day, public: true, stale_while_revalidate: 1.week
+      # Short, then revalidated: a file made private or quarantined must stop being served from caches.
+      expires_in 5.minutes, public: true, must_revalidate: true
       head :not_modified if validators_fresh?(blob)
     end
 

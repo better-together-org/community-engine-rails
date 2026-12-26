@@ -1813,6 +1813,236 @@
         }
       }
     },
+    "oauth_application": {
+      "create": {
+        "anonymous": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "blocked_user": {
+          "settings_off": "na",
+          "settings_on": "na"
+        },
+        "community_contributor": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "community_member": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "community_organizer": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_manager": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_steward": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "record_owner": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "signed_in_non_member": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        }
+      },
+      "destroy": {
+        "anonymous": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "blocked_user": {
+          "settings_off": "na",
+          "settings_on": "na"
+        },
+        "community_contributor": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_organizer": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "platform_manager": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_steward": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "record_owner": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "signed_in_non_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        }
+      },
+      "index": {
+        "anonymous": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "blocked_user": {
+          "settings_off": "na",
+          "settings_on": "na"
+        },
+        "community_contributor": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "community_member": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "community_organizer": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_manager": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_steward": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "record_owner": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "signed_in_non_member": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        }
+      },
+      "scope": {
+        "anonymous": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "blocked_user": {
+          "settings_off": "na",
+          "settings_on": "na"
+        },
+        "community_contributor": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_organizer": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "platform_manager": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_steward": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "record_owner": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "signed_in_non_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        }
+      },
+      "show": {
+        "anonymous": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "blocked_user": {
+          "settings_off": "na",
+          "settings_on": "na"
+        },
+        "community_contributor": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_organizer": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "platform_manager": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_steward": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "record_owner": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "signed_in_non_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        }
+      },
+      "update": {
+        "anonymous": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "blocked_user": {
+          "settings_off": "na",
+          "settings_on": "na"
+        },
+        "community_contributor": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "community_organizer": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        },
+        "platform_manager": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "platform_steward": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "record_owner": {
+          "settings_off": "deny",
+          "settings_on": "allow"
+        },
+        "signed_in_non_member": {
+          "settings_off": "deny",
+          "settings_on": "deny"
+        }
+      }
+    },
     "oidc_sign_in": {
       "sign_in": {
         "anonymous": {
