@@ -20,6 +20,15 @@ generated_only() {
   done
 }
 
+# True when at least one of the files is generated, so the resolver has something to do.
+any_generated() {
+  local file
+  for file in "$@"; do
+    generated_only "$file" && return 0
+  done
+  return 1
+}
+
 # Names of the files a merge of the PR head into its base cannot resolve, one per line.
 conflicted_files() {
   local number="$1" base="$2" scratch

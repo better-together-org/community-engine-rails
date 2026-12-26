@@ -23,7 +23,7 @@ REMOTE="${REMOTE:-origin}"
 # shellcheck disable=SC2034 # read by the sourced lib
 ALLOWLIST="${ALLOWLIST:-.github/generated-conflict-paths}"
 PR=""; PHASE=""; APPLY=0
-REGENERATED_PATHS=(db/community-engine-db.dbml docs/diagrams)
+REGENERATED_PATHS=(db/community-engine-db.dbml docs/diagrams docs/reference/access_contracts)
 NOTE_MARKER="<!-- pr-conflict-resolver -->"
 
 while [ $# -gt 0 ]; do

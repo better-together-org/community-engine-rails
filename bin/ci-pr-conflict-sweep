@@ -18,7 +18,7 @@ LABEL="merge-conflict"
 MARKER="<!-- pr-conflict-sweep -->"
 # shellcheck disable=SC2034 # read by the sourced lib
 ALLOWLIST=".github/generated-conflict-paths"
-RESOLVER_MODE="${CONFLICT_RESOLVER_MODE:-off}" # off | dry-run | apply: whether to start the resolver for generated-only conflicts
+RESOLVER_MODE="${CONFLICT_RESOLVER_MODE:-off}" # off | dry-run | apply: whether to start the resolver for generated-file conflicts
 BASE=""
 PR=""
 APPLY=0
@@ -96,10 +96,11 @@ report_conflict() { # report_conflict <number> <base> <files...>
   act "label and comment on #${number}" add_label "$number"
   if [ "$APPLY" = 1 ]; then post_comment "$number" "$body"; fi
   rm -f "$body"
-  if generated_only "$@" && [ "$RESOLVER_MODE" != "off" ]; then start_resolver "$number"; fi
+  # With code conflicts too, the resolver fixes the generated files and leaves the rest for a person.
+  if any_generated "$@" && [ "$RESOLVER_MODE" != "off" ]; then start_resolver "$number"; fi
 }
 
-start_resolver() { # start_resolver <number>: hand a generated-only conflict to the resolver workflow
+start_resolver() { # start_resolver <number>: hand the generated-file conflicts to the resolver workflow
   local apply=false
   [ "$RESOLVER_MODE" = "apply" ] && apply=true
   act "start the resolver for #${1} (apply=${apply})" "$GH" workflow run diagram-conflict-resolver.yml -f "pr=${1}" -f "apply=${apply}"
