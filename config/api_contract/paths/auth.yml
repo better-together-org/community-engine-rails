@@ -184,12 +184,90 @@
     summary: Sign in to get JWT token
     tags:
     - Authentication
-    description: Authenticate with email and password to receive a JWT token in the Authorization header
+    description: |-
+      Sign in with email and password, sent as a JSON body. No CSRF token is needed.
+
+      The token is returned in the `Authorization` response header as `Bearer <token>`, and without the prefix in
+      `data.attributes.token`. Send that header back unchanged on later requests.
+
+      A token lasts one hour and only works on the platform that issued it. There is no refresh operation: sign in
+      again when a request answers 401. Sign-out revokes the token.
+
+      A browser app on another origin must be listed in the deployment's `ALLOWED_ORIGINS` environment variable,
+      which covers every platform it serves and lets the app read the `Authorization` response header.
     responses:
       '200':
-        description: user signed in successfully
+        description: signed in
+        headers:
+          Authorization:
+            description: '`Bearer <token>`'
+            schema:
+              type: string
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [data, included]
+              properties:
+                data:
+                  type: object
+                  additionalProperties: false
+                  required: [type, id, attributes, relationships]
+                  properties:
+                    type:
+                      const: sessions
+                    id:
+                      type: string
+                    attributes:
+                      type: object
+                      additionalProperties: false
+                      required: [email, token, confirmed]
+                      properties:
+                        email:
+                          type: string
+                        token:
+                          type: string
+                        confirmed:
+                          type: boolean
+                    relationships:
+                      type: object
+                      additionalProperties: false
+                      required: [person]
+                      properties:
+                        person:
+                          $ref: '#/components/schemas/Relationship'
+                included:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [type, id, attributes]
+                    properties:
+                      type:
+                        const: people
+                      id:
+                        type: string
+                      attributes:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          name:
+                            type: [string, 'null']
+                          identifier:
+                            type: [string, 'null']
+                          privacy:
+                            type: [string, 'null']
+                          locale:
+                            type: [string, 'null']
+                          time_zone:
+                            type: [string, 'null']
       '401':
-        description: invalid credentials
+        description: wrong email or password, or the account is not confirmed
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
     requestBody:
       content:
         application/json:
