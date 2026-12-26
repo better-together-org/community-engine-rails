@@ -11,11 +11,15 @@ module BetterTogether
 
     def confirm_feature
       authorize :hazard_alerts, :update?, policy_class: HazardAlertsPolicy
+      return redirect_env_forced_off unless BetterTogether.hazard_alerts_enabled
+
       render_confirm('confirm_feature')
     end
 
     def update_feature
       authorize :hazard_alerts, :update?, policy_class: HazardAlertsPolicy
+      return redirect_env_forced_off unless BetterTogether.hazard_alerts_enabled
+
       toggle(Current.host_platform, 'feature')
     end
 
@@ -30,6 +34,11 @@ module BetterTogether
     end
 
     private
+
+    def redirect_env_forced_off
+      redirect_to host_dashboard_weather_path, status: :see_other,
+                                               alert: t('host_dashboard.hazard_alerts.flash.env_forced_off')
+    end
 
     def set_source
       @source = HazardAlerts::Source.find(params[:id])

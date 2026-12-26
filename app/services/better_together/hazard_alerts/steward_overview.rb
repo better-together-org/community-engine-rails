@@ -24,7 +24,18 @@ module BetterTogether
       end
 
       def settlement_names(source)
-        source.coverages.filter_map { |coverage| coverage.settlement&.name }.sort_by(&:downcase)
+        names(source.coverages)
+      end
+
+      # Settlements whose pages cannot confirm "no alerts" although the source may be healthy.
+      def unplaceable_names(source)
+        names(source.coverages.reject { |coverage| coverage.placeable?(now:) })
+      end
+
+      private
+
+      def names(coverages)
+        coverages.filter_map { |coverage| coverage.settlement&.name }.sort_by(&:downcase)
       end
     end
   end

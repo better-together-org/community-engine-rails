@@ -2244,6 +2244,8 @@ en:
         official_link: See the official alerts
         out_of_date: 'Alerts may be out of date: we could not check the official source
           recently. Check it directly.'
+        unconfirmed: We cannot confirm which alerts apply to this place. Check the
+          official source directly.
       types:
         advisory: Advisory
         statement: Special statement
@@ -6162,6 +6164,7 @@ en:
       description: Official warnings shown on settlement pages.
       empty: No alert source is loaded yet.
       flash:
+        env_forced_off: Hazard alerts are forced off by the server.
         feature_disabled: Hazard alerts are off.
         feature_enabled: Hazard alerts are on.
         source_disabled: "%{name} is off."
@@ -6175,6 +6178,7 @@ en:
         'on': 'On'
       turn_off: Turn alerts off
       turn_on: Turn alerts on
+      unplaceable: Cannot confirm alerts for %{names}
     index:
       better_together: Better together
       content: Content

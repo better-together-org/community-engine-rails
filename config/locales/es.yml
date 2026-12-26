@@ -2259,6 +2259,8 @@ es:
         official_link: Ver las alertas oficiales
         out_of_date: 'Las alertas pueden estar desactualizadas: no pudimos consultar
           la fuente oficial recientemente. Consúltela directamente.'
+        unconfirmed: No podemos confirmar qué alertas afectan a este lugar. Consulte
+          directamente la fuente oficial.
       types:
         advisory: Aviso
         statement: Boletín especial
@@ -6283,6 +6285,7 @@ es:
       description: Advertencias oficiales que se muestran en las páginas de las localidades.
       empty: Todavía no hay ninguna fuente de alertas.
       flash:
+        env_forced_off: El servidor ha desactivado las alertas de peligros.
         feature_disabled: Las alertas de peligros están desactivadas.
         feature_enabled: Las alertas de peligros están activadas.
         source_disabled: "%{name} está desactivada."
@@ -6296,6 +6299,7 @@ es:
         'on': Activadas
       turn_off: Desactivar las alertas
       turn_on: Activar las alertas
+      unplaceable: No se pueden confirmar las alertas de %{names}
     index:
       better_together: Mejor juntos
       content: Contenido

@@ -6,7 +6,11 @@
            aria-labelledby="<%= id_prefix %>hazard-alerts-heading">
     <h2 id="<%= id_prefix %>hazard-alerts-heading" class="h5"><%= t('better_together.hazard_alerts.page.heading') %></h2>
 
-    <% if !summary.reliable? %>
+    <% if summary.status == :unconfirmed %>
+      <div id="<%= id_prefix %>hazard-alerts-unconfirmed" class="alert alert-warning">
+        <%= t('better_together.hazard_alerts.page.unconfirmed') %>
+      </div>
+    <% elsif !summary.reliable? %>
       <div id="<%= id_prefix %>hazard-alerts-out-of-date" class="alert alert-warning">
         <%= t('better_together.hazard_alerts.page.out_of_date') %>
         <% if summary.checked_at %>
