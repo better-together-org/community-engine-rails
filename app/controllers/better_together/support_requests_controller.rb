@@ -21,9 +21,12 @@ module BetterTogether
 
     def show
       authorize @support_request
+      # Staff have their own view, with notes and controls; notification links land here.
+      return redirect_to support_queue_item_path(@support_request) if policy(@support_request).private_record?
+
       @messages = policy_scope(BetterTogether::SupportMessage)
                   .where(support_request_id: @support_request.id)
-                  .includes(:author).with_attached_files.order(:created_at)
+                  .includes(author: :string_translations).with_attached_files.order(:created_at)
     end
 
     def new

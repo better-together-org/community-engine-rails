@@ -1,0 +1,46 @@
+{
+  "name": "support_queue",
+  "device": "mobile",
+  "url": "/en/support/queue",
+  "title": "Test Host Community",
+  "flow": "support_queue",
+  "role": "steward",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-queue-list",
+      "title": "Support queue",
+      "bullets": [
+        "Support staff view"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 417.390625,
+        "width": 476.0,
+        "height": 95.0,
+        "right": 488.0,
+        "bottom": 512.390625,
+        "center_x": 250.0,
+        "center_y": 464.890625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 417.390625,
+        "width": 476.0,
+        "height": 95.0,
+        "right": 488.0,
+        "bottom": 512.390625,
+        "center_x": 250.0,
+        "center_y": 464.890625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 532.39,
+        "width": 270.0,
+        "height": 106,
+        "score": 744.609375
+      }
+    }
+  ]
+}

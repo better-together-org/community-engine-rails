@@ -158,6 +158,12 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
       # These routes are only exposed for logged-in users
       get 'support', to: 'support#show', as: :support
+      scope 'support/queue', controller: 'support_queue' do
+        get '/', action: :index, as: :support_queue
+        get ':id', action: :show, as: :support_queue_item
+        post ':id/claim', action: :claim, as: :claim_support_queue_item
+        patch ':id', action: :update, as: :update_support_queue_item
+      end
       # Outside the signed-in block so an email link leads to sign-in, not a missing page.
       resources :support_requests, path: 'support/requests', only: %i[index show new create] do
         member do

@@ -1,0 +1,43 @@
+<div class="container my-4" id="support-queue">
+  <h1><%= t('.heading') %></h1>
+
+  <%= form_with url: better_together.support_queue_path, method: :get, id: 'support-queue-filters', class: 'row g-2 align-items-end mb-3' do %>
+    <div class="col-12 col-md-auto">
+      <label class="form-label" for="status"><%= t('better_together.support.fields.status') %></label>
+      <%= select_tag :status, options_for_select([[t('.waiting'), '']] + BetterTogether::SupportQueueController::STAFF_STATUSES.map { |key| [t("better_together.support.statuses.#{key}"), key] }, @filters[:status]), class: 'form-select' %>
+    </div>
+    <div class="col-12 col-md-auto">
+      <label class="form-label" for="category"><%= t('better_together.support.fields.category') %></label>
+      <%= select_tag :category, options_for_select([[t('.all_categories'), '']] + BetterTogether::SupportRequest::CATEGORIES.keys.map { |key| [t("better_together.support.categories.#{key}"), key] }, @filters[:category]), class: 'form-select' %>
+    </div>
+    <div class="col-12 col-md-auto form-check ms-2">
+      <%= check_box_tag :mine, '1', @filters[:mine] == '1', class: 'form-check-input' %>
+      <label class="form-check-label" for="mine"><%= t('.mine') %></label>
+    </div>
+    <div class="col-12 col-md-auto"><button type="submit" class="btn btn-outline-primary" id="filter-support-queue-btn"><%= t('.filter') %></button></div>
+  <% end %>
+
+  <% if @support_requests.empty? %>
+    <p id="support-queue-empty"><%= t('.empty') %></p>
+  <% else %>
+    <ul class="list-group" id="support-queue-list">
+      <% @support_requests.each do |support_request| %>
+        <li class="list-group-item d-flex flex-wrap justify-content-between gap-2" id="<%= dom_id(support_request) %>">
+          <div class="text-break">
+            <%= link_to support_request.subject, better_together.support_queue_item_path(support_request), class: 'support-queue-link', data: { turbo_prefetch: false } %>
+            <div class="small text-body-secondary">
+              <%= support_request.requester&.name || support_request.guest_name || t('better_together.support_requests.show.unknown_author') %> ·
+              <%= t("better_together.support.categories.#{support_request.category}") %> ·
+              <%= support_request.assignee ? t('.assigned_to', name: support_request.assignee.name) : t('.unassigned') %>
+            </div>
+          </div>
+          <span>
+            <%= render 'better_together/support_requests/status_badge', support_request: support_request %>
+            <time class="text-body-secondary small ms-2" datetime="<%= support_request.updated_at.iso8601 %>"><%= l(support_request.updated_at, format: :short) %></time>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+    <%= paginate @support_requests %>
+  <% end %>
+</div>

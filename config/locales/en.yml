@@ -5199,12 +5199,17 @@ en:
         category: Category
         files: Files (optional)
         files_hint: 'Up to %{count} files of 10 MB each: images, PDF or plain text.'
+        status: Status
         subject: Subject
       notices:
+        assignee_unavailable: That person can no longer be assigned. Nothing about
+          the assignment changed.
+        claimed: The request is assigned to you.
         closed: The request is closed.
         created: Your request has been sent.
         open: The request is open again.
         replied: Your reply has been sent.
+        updated: The request has been updated.
       notifications:
         body: Open the request to read it.
         request_opened: New support request
@@ -5234,6 +5239,23 @@ en:
         greeting: Hello %{recipient_name},
         signature_html: "%{platform}"
         view_link: Open the request
+    support_queue:
+      index:
+        all_categories: All categories
+        assigned_to: Assigned to %{name}
+        empty: Nothing waiting.
+        filter: Filter
+        heading: Support queue
+        mine: Assigned to me
+        unassigned: Unassigned
+        waiting: Waiting on us or them
+      show:
+        add_note: Add note
+        assignee: Assigned to
+        claim: Take this request
+        note_badge: Internal note
+        note_label: Internal note (the person who asked never sees it)
+        save: Save
     support_requests:
       index:
         breadcrumb: Breadcrumb
@@ -6694,6 +6716,7 @@ en:
     settings: Settings
     sign_in: Sign In
     skip_to_content: Skip to main content
+    support_queue: Support queue (%{count})
     toggle_navigation: Toggle navigation
     user_nav_tooltip: Account Menu
   navigation:

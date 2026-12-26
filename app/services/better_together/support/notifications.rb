@@ -29,10 +29,14 @@ module BetterTogether
       # Holders of manage_platform_support on the recipient platform; the assignee alone while
       # they are still one of them.
       def staff
-        holders = members(permission: 'manage_platform_support')
         return [request.assignee] if holders.include?(request.assignee)
 
         holders.presence || members(roles: FALLBACK_ROLES)
+      end
+
+      # Who may be given this request.
+      def holders
+        members(permission: 'manage_platform_support')
       end
 
       private
@@ -48,7 +52,7 @@ module BetterTogether
       end
 
       def members(roles: nil, permission: nil)
-        memberships = BetterTogether::PersonPlatformMembership.active.where(joinable: platform).includes(:member)
+        memberships = BetterTogether::PersonPlatformMembership.active.where(joinable: platform).includes(member: :string_translations)
         memberships = memberships.joins(:role).where(better_together_roles: { identifier: roles }) if roles
         memberships = with_permission(memberships, permission) if permission
         memberships.map(&:member).uniq - [request.requester]

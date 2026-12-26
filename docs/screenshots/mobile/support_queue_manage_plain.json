@@ -1,0 +1,9 @@
+{
+  "name": "support_queue_manage_plain",
+  "device": "mobile",
+  "url": "/en/support/queue/e0c6c2d4-4b0d-4f4a-bddf-7b676e9a7a32",
+  "title": "Test Host Community",
+  "flow": "support_queue_manage",
+  "role": "steward",
+  "feature": "support"
+}
