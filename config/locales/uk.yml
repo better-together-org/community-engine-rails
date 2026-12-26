@@ -299,6 +299,7 @@ uk:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Переклади багатого тексту
+        seo_title: Заголовок для пошуку та браузера
         show_title: Показати Заголовок
         slug: Слаг
         slugs: Слаги
@@ -1342,6 +1343,14 @@ uk:
           select_prompt: "— Виберіть область навігації —"
         people_block:
           empty: Немає людей для відображення.
+          people_filter:
+            all: Усіх
+            contributors: Лише учасників
+            label: Кого показувати
+          people_order:
+            label: Порядок
+            name: За іменем
+            newest: Спочатку нові
         posts_block:
           empty: Немає публікацій для відображення.
         resource_block:
@@ -1475,6 +1484,7 @@ uk:
         edit_conversation: Редагувати розмову
         leave_conversation: Покинути розмову
         options_tooltip: Параметри розмови
+        report_participant: Поскаржитися на %{name}
       empty:
         no_messages: Повідомлень поки що немає. Чому б не почати розмову?
       errors:
@@ -2462,6 +2472,14 @@ uk:
         matches_offer: 'Matches offer:'
         matches_request: 'Matches request:'
         none: No matches found right now.
+        notification:
+          not_visible: У вас є збіг, але інший допис вам недоступний.
+          title: Знайдено новий збіг
+          your_offer_html: Ваша пропозиція %{offer} збігається із запитом %{request}.
+          your_request_html: Ваш запит %{request} збігається з пропозицією %{offer}.
+        privacy_hint: Приватний допис також бере участь у пошуку збігів. Ви отримуєте
+          сповіщення про збіги з дописами, які можете відкрити. Тих, хто не може відкрити
+          ваш допис, про нього не сповіщають.
         title: Potential Matches
       nav:
         agreements: Agreements
@@ -3339,6 +3357,7 @@ uk:
         time_zone:
           title: Часовий пояс
       show:
+        contributions_tab: Внески
         memberships:
           showing_count: Показано %{shown} із %{total}
       submit:
@@ -4922,6 +4941,9 @@ uk:
         description_html: Опис у форматі з багатим текстом (підтримує форматування;
           має бути заповнена щонайменше одна локаль)
         name: Введіть ім'я (потрібно заповнити принаймні одну локаль)
+        seo_title: Необов’язково. Відображається у вкладці браузера, результатах пошуку
+          та попередньому перегляді посилань замість назви сторінки. Після нього додається
+          назва платформи.
         slug: URL‑friendly identifier (unique across locales)
       unpublished: Неопублікований
     short_links:

@@ -1,0 +1,60 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# Identity (name and picture) is wider than the profile page and the directory listing.
+RSpec.describe BetterTogether::PersonPolicy do # rubocop:disable RSpec/SpecFilePathFormat
+  let(:viewer) { create(:better_together_user, :confirmed) }
+  let(:partner) { create(:better_together_person, privacy: 'private') }
+  let(:resolved) { described_class::Scope.new(viewer, BetterTogether::Person).resolve }
+
+  before { configure_host_platform }
+
+  def converse(*people)
+    create(:better_together_conversation, creator: people.first, participants: people)
+  end
+
+  context 'with a private person who shares a conversation (AC-V10)' do
+    before { converse(viewer.person, partner) }
+
+    it 'gives name and picture, but no profile page and no listing' do
+      policy = described_class.new(viewer, partner)
+
+      expect([policy.show_identity?, policy.show?, resolved.include?(partner)]).to eq([true, false, false])
+    end
+
+    it 'serves the profile picture only, not other attachments' do
+      policy = described_class.new(viewer, partner)
+
+      expect([policy.download_attachment?('profile_image'), policy.download_attachment?('cover_image')])
+        .to eq([true, false])
+    end
+
+    it 'gives nothing once either person blocks the other' do
+      BetterTogether::PersonBlock.create!(blocker: partner, blocked: viewer.person,
+                                          platform: BetterTogether::Platform.find_by(host: true))
+
+      expect(described_class.new(viewer, partner).show_identity?).to be(false)
+    end
+  end
+
+  it 'gives a stranger and a signed-out visitor no identity for a private person' do
+    expect([described_class.new(viewer, partner).show_identity?, described_class.new(nil, partner).show_identity?])
+      .to eq([false, false])
+  end
+
+  context 'when the platform ceiling closes a public profile' do
+    let!(:person) { create(:better_together_person, privacy: 'public') }
+
+    before do
+      host = BetterTogether::Platform.find_by(host: true)
+      host.update!(privacy: 'private')
+    end
+
+    it 'does not list the person to signed-out visitors or to members who share no community' do
+      anonymous = described_class::Scope.new(nil, BetterTogether::Person).resolve
+
+      expect([anonymous.include?(person), resolved.include?(person)]).to eq([false, false])
+    end
+  end
+end
