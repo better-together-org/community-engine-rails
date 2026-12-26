@@ -22,6 +22,7 @@ module BetterTogether
       before_action :authenticate_api_user!, unless: :oauth2_authenticated?
       prepend_before_action :enforce_agent_credential, if: :oauth2_authenticated?
       around_action :with_current_agent_context
+      include BetterTogether::Api::ToManyWriteGuard
 
       # Override JSONAPI's handle_exceptions to convert Pundit errors to 404
       def handle_exceptions(exception)

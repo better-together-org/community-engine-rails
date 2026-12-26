@@ -5,8 +5,11 @@ module BetterTogether
     # Public OpenID Connect metadata and key set of the platform serving the request.
     # Answers 404 unless that platform has turned the provider on.
     class DiscoveryController < ActionController::API
-      CLAIMS = %w[sub iss aud exp iat nonce auth_time email email_verified name preferred_username].freeze
+      # Read-only public documents; declared so any write action added here is protected.
+      include ActionController::RequestForgeryProtection
 
+      protect_from_forgery with: :exception
+      CLAIMS = %w[sub iss aud exp iat nonce auth_time email email_verified name preferred_username].freeze
       before_action :require_identity_provider
 
       # GET /.well-known/openid-configuration

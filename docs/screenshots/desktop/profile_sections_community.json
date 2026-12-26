@@ -1,0 +1,48 @@
+{
+  "name": "profile_sections_community",
+  "device": "desktop",
+  "url": "/en/c/community-641829bb7c5436438c54",
+  "title": "Harbour Arts Collective | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "profile_sections",
+  "flow": "profile_sections_community",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_section_tabs_spec.rb",
+  "callouts": [
+    {
+      "selector": "#community-tabbed-section",
+      "title": "Community page tabs",
+      "bullets": [
+        "One tab per section this viewer may see."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 819.796875,
+        "width": 1296.0,
+        "height": 258.390625,
+        "right": 1368.0,
+        "bottom": 1078.1875,
+        "center_x": 720.0,
+        "center_y": 948.9921875
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 819.796875,
+        "width": 1296.0,
+        "height": 258.390625,
+        "right": 1368.0,
+        "bottom": 1078.1875,
+        "center_x": 720.0,
+        "center_y": 948.9921875
+      },
+      "placement": {
+        "side": "above",
+        "x": 530.0,
+        "y": 667.8,
+        "width": 380,
+        "height": 132,
+        "score": 819.796875
+      }
+    }
+  ]
+}
