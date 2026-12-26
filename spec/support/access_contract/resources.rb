@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, UploadProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe, GovernanceMandateProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -460,6 +460,35 @@ module AccessContractProbe
         @details = @owners.transform_values { |user| user.person.contact_detail }
         unclaimed = make_privacy(create(:better_together_person), 'public')
         @details['unclaimed'] = unclaimed.contact_detail.reload
+      end
+    end
+
+    # A listed seat on a governing body in each privacy state; "record_owner" is the holder.
+    class GovernanceMandateProbe < Base
+      KEY = 'governance_mandate'
+      POLICY = 'BetterTogether::GovernanceMandatePolicy'
+      MODEL = 'BetterTogether::GovernanceMandate'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? subject],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(_target, state) = @mandates.fetch(state)
+      def owner_for(_state) = @holder
+
+      private
+
+      def build_fixtures
+        @holder = world.new_user
+        @mandates = %w[public community private].to_h do |privacy|
+          body = create(:better_together_community, creator: world.new_user.person, privacy: 'private')
+                 .becomes!(BetterTogether::GoverningBody)
+          body.save!
+          make_privacy(body, privacy)
+          world.join_personas(body)
+          seat = world.join(body, @holder.person, 'governing_body_director')
+          [privacy, create(:better_together_governance_mandate, membership: seat, listed: true)]
+        end
       end
     end
   end

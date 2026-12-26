@@ -1,0 +1,63 @@
+# Access contract: governance subsystem (boards, committees, their seats and offices).
+subsystem: governance
+title: Governance
+summary: Records of how seats and offices on a governing body are held.
+
+policy_pattern: governance
+
+# No routes yet; the board screens add theirs.
+controllers: []
+controller_allowlist: {}
+
+decisions: {}
+
+resources:
+  governance_mandate:
+    model: BetterTogether::GovernanceMandate
+    policy: BetterTogether::GovernanceMandatePolicy
+    classification: member_private
+    title: Governance mandate
+    states: [public, community, private]
+    permissions: [manage_governance]
+    controllers: []
+    rules:
+      - {id: own_record, question: "Is it the actor's own seat or office?", on_yes: allow, applies_to: [show, scope]}
+      - {id: keeper, question: "Does the actor hold manage_governance on the body, or manage the platform and the body is public?", on_yes: allow}
+      - {id: listed_visible, question: "Is the holder listed and may the actor see the body?", on_yes: allow, applies_to: [show, scope]}
+      - {id: open_index, question: "Is this the index, which the scope filters?", on_yes: allow, applies_to: [index]}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        states: [any]
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: allow, rule: open_index, reason: "Everyone may ask; the scope filters the rows."}
+      show:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_record, reason: "Holders read their own record."}
+          - {states: [public], outcome: allow, rule: listed_visible, reason: "A listed holder of a public body is on the public roster."}
+          - {personas: [community_member, community_contributor, community_organizer], outcome: allow, rule: listed_visible,
+             reason: "Members see the listed roster of their own body."}
+          - {outcome: deny, rule: default_deny, reason: "A non-public body's records are not disclosed by a standing role."}
+      scope:
+        rows:
+          - {personas: [record_owner], outcome: allow, rule: own_record, reason: "Holders see their own record."}
+          - {states: [public], outcome: allow, rule: listed_visible, reason: "Listed holders of public bodies."}
+          - {personas: [community_member, community_contributor, community_organizer], outcome: allow, rule: listed_visible,
+             reason: "Members see the listed roster of their own body."}
+          - {outcome: deny, rule: default_deny, reason: "Filtered out."}
+      create:
+        rows:
+          - {states: [public], personas: [platform_manager, platform_steward], outcome: allow, rule: keeper,
+             reason: "Stewards keep the records of public bodies."}
+          - {outcome: deny, rule: default_deny, reason: "Changing terms needs the records keeper role."}
+      update:
+        rows:
+          - {states: [public], personas: [platform_manager, platform_steward], outcome: allow, rule: keeper,
+             reason: "Stewards keep the records of public bodies."}
+          - {outcome: deny, rule: default_deny, reason: "Changing terms needs the records keeper role."}
+      destroy:
+        rows:
+          - {states: [public], personas: [platform_manager, platform_steward], outcome: allow, rule: keeper,
+             reason: "Stewards keep the records of public bodies."}
+          - {outcome: deny, rule: default_deny, reason: "Changing terms needs the records keeper role."}
