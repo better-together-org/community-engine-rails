@@ -1,0 +1,13 @@
+---
+title: Person page tabs
+audience:
+- community_member
+- developer
+journey_step: Person page tabs
+callouts:
+- :id: tabs
+  :title: Person page tabs
+  :description: One tab per section this viewer may see.
+accessibility_notes: Tabs use the tablist pattern with named panes.
+slug: profile_sections_person
+device: desktop

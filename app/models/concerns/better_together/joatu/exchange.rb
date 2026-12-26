@@ -85,22 +85,23 @@ module BetterTogether
         )
       end
 
-      def notify_matches # rubocop:todo Metrics/MethodLength
+      def notify_matches
         find_matches.find_each do |other|
-          offer_rec, request_rec =
-            if is_a?(BetterTogether::Joatu::Offer)
-              [self, other]
-            else
-              [other, self]
-            end
+          next if creator&.block_between?(other.creator)
 
-          next if creator&.block_between?(other&.creator)
-
-          recipients = [creator, other&.creator].compact
+          offer_rec, request_rec = is_a?(BetterTogether::Joatu::Offer) ? [self, other] : [other, self]
+          recipients = match_recipients(offer_rec, request_rec)
           next if recipients.empty?
 
-          notifier = BetterTogether::Joatu::MatchNotifier.with(offer: offer_rec, request: request_rec, record: offer_rec)
-          notifier.deliver_later(recipients)
+          BetterTogether::Joatu::MatchNotifier.with(offer: offer_rec, request: request_rec, record: offer_rec)
+                                              .deliver_later(recipients)
+        end
+      end
+
+      # A creator is told about a match only if they could open the other record.
+      def match_recipients(offer_rec, request_rec)
+        [[offer_rec.creator, request_rec], [request_rec.creator, offer_rec]].filter_map do |person, counterpart|
+          person if person && BetterTogether::Joatu::Matchmaker.visible_to?(counterpart, person.user)
         end
       end
     end
