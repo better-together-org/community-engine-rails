@@ -119,6 +119,8 @@ graph TB
 - 🖼️ [PNG Export](../../diagrams/exports/png/community_social_system_flow.png) - High-resolution image
 - 🎯 [SVG Export](../../diagrams/exports/svg/community_social_system_flow.svg) - Vector graphics
 
+**Who can see a profile:** [diagram source](../../diagrams/source/person_profile_visibility_flow.mmd), [PNG](../../diagrams/exports/png/person_profile_visibility_flow.png), [SVG](../../diagrams/exports/svg/person_profile_visibility_flow.svg). Sharing a conversation shows name and picture only.
+
 ## What's Implemented
 
 ### Core Social Infrastructure
