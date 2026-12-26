@@ -38,6 +38,38 @@ module BetterTogether
 
         valid_source_types.find { |klass| klass.to_s == param_type }
       end
+
+      # The offer or request named by type and id, only when this person may see it. Copying from or
+      # linking to a record discloses it, so being allowed to create is not enough.
+      def visible_exchange(type, id)
+        record = joatu_source_class(type)&.find_by(id:)
+        record if record && policy(record).show?
+      end
+
+      # For create and update: refuses a request that names a record to link which this person cannot see.
+      def require_visible_link_targets
+        return if named_link_targets.all? { |type, id| visible_exchange(type, id) }
+
+        render_not_found
+      end
+
+      def named_link_targets
+        form = params[resource_name]
+        form = {} unless form.respond_to?(:dig)
+        top = [params[:source_type] || form[:source_type], params[:source_id] || form[:source_id]]
+
+        [top, *nested_link_targets(form)].reject { |_type, id| id.blank? }
+      end
+
+      def nested_link_targets(form)
+        %i[response_links_as_response_attributes response_links_as_source_attributes].flat_map do |key|
+          rows = form[key]
+          rows = rows.values if rows.respond_to?(:values) && !rows.key?(:source_id) && !rows.key?(:response_id)
+          Array.wrap(rows).flat_map do |row|
+            [[row[:source_type], row[:source_id]], [row[:response_type], row[:response_id]]]
+          end
+        end
+      end
     end
   end
 end
