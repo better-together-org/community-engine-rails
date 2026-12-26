@@ -3871,10 +3871,10 @@ fr:
         scopes_hint: Laisser vide pour utiliser la valeur par défaut du fournisseur.
         scopes_label: Portées
         strategy_label: Fournisseur
-        trust_verified_email_hint: Désactivé par défaut. Si activé, un courriel que
-          cet émetteur marque comme vérifié peut connecter à un compte existant avec
-          cette adresse. À activer seulement pour les émetteurs qui vérifient les
-          adresses courriel.
+        trust_verified_email_hint: Désactivé par défaut. Si activé, une personne que
+          cet émetteur déclare avoir un courriel vérifié peut se connecter au compte
+          existant avec cette adresse. À activer seulement pour les émetteurs gérés
+          par votre organisation.
         trust_verified_email_label: Faire confiance aux courriels vérifiés de cet
           émetteur
         update_btn: Mettre à jour le fournisseur
@@ -5295,6 +5295,8 @@ fr:
         credentials_in_url: ne doit pas contenir d'identifiants (utilisateur:motdepasse@)
         insecure_scheme: doit utiliser http ou https
         invalid_url: n'est pas une URL valide
+        listed_host_port: utilise un hôte privé de la liste, joignable uniquement
+          sur le port 443
         private_ip: ne doit pas pointer vers une adresse IP privée ou réservée
     view_switcher:
       button_label: Vue %{view}

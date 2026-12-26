@@ -26,6 +26,7 @@ module BetterTogether
 
     validates :name, presence: true
     validate :validate_scopes_for_owner
+    validate :community_must_exist
     validate :agent_credential_bound_to_platform
     validate :identity_scopes_need_platform_manager
     validate :sign_in_community_on_this_platform
@@ -80,6 +81,14 @@ module BetterTogether
     end
 
     private
+
+    # A value that is not a community must be refused: the column would read it as "no limit".
+    def community_must_exist
+      return if [nil, ''].include?(community_id_before_type_cast)
+      return if community_id.present? && (!will_save_change_to_community_id? || BetterTogether::Community.exists?(community_id))
+
+      errors.add(:community, :invalid)
+    end
 
     # Anything that changes who is signed in or where the code goes. Renaming must still work after the owner's role ends.
     def approval_changing?

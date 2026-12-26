@@ -39,4 +39,47 @@ RSpec.describe 'Registering a sign-in app', :as_platform_manager do
 
     expect(application.reload.scopes.to_a).to eq(Doorkeeper.config.default_scopes.to_a)
   end
+
+  def api_register(email)
+    token = api_sign_in_and_get_token(BetterTogether::User.find_by(email:))
+    post "#{BetterTogether.route_scope_path}/api/oauth_applications",
+         params: { oauth_application: { name: 'API app', redirect_uri: 'https://client.example.test/callback',
+                                        scopes: 'read', community_id: BetterTogether::Platform.find_by(host: true).community.id,
+                                        post_logout_redirect_uris: ['https://client.example.test/signed-out'] } },
+         headers: { 'Authorization' => "Bearer #{token}" }, as: :json
+    JSON.parse(response.body)['application']
+  end
+
+  describe 'through the API' do
+    let(:community) { BetterTogether::Platform.find_by(host: true).community }
+    let(:address) { 'https://client.example.test/signed-out' }
+
+    it 'keeps the community limit and sign-out addresses a manager sends' do
+      body = api_register('manager@example.test')
+
+      expect(body).to include('community_id' => community.id, 'post_logout_redirect_uris' => [address])
+    end
+
+    it 'refuses a community limit that names no community, leaving the old one in place' do
+      id = api_register('manager@example.test')['id']
+      token = api_sign_in_and_get_token(BetterTogether::User.find_by(email: 'manager@example.test'))
+
+      ['family-circle', SecureRandom.uuid, false].each do |value|
+        patch "#{BetterTogether.route_scope_path}/api/oauth_applications/#{id}",
+              params: { oauth_application: { community_id: value } },
+              headers: { 'Authorization' => "Bearer #{token}" }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content), value
+      end
+      expect(BetterTogether::OauthApplication.find(id).community_id).to be_present
+    end
+
+    it 'ignores them from anyone else' do
+      create(:better_together_user, :confirmed, email: 'member@example.test', password: 'SecureTest123!@#')
+
+      body = api_register('member@example.test')
+
+      expect(body).to include('community_id' => nil, 'post_logout_redirect_uris' => [])
+    end
+  end
 end

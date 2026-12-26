@@ -89,9 +89,17 @@ module BetterTogether
         end
 
         def application_params
-          params.require(:oauth_application).permit(
-            *BetterTogether::OauthApplication.permitted_attributes
-          )
+          permitted = BetterTogether::OauthApplication.permitted_attributes
+          # The same rule as the web screen: only platform managers decide who may sign in through an app.
+          permitted += [:community_id, :post_logout_redirect_uris, { post_logout_redirect_uris: [] }] if platform_manager?
+          attributes = params.require(:oauth_application).permit(*permitted)
+          addresses = attributes[:post_logout_redirect_uris]
+          attributes[:post_logout_redirect_uris] = addresses.join("\n") if addresses.is_a?(Array)
+          attributes
+        end
+
+        def platform_manager?
+          current_user.person.platform_manager?(::Current.platform)
         end
 
         def serialize_application(app, include_secret: false)
@@ -102,6 +110,8 @@ module BetterTogether
             redirect_uri: app.redirect_uri,
             scopes: app.scopes.to_s,
             confidential: app.confidential,
+            community_id: app.community_id,
+            post_logout_redirect_uris: app.post_logout_redirect_uris,
             created_at: app.created_at
           }
           data[:secret] = app.plaintext_secret if include_secret
