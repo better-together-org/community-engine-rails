@@ -1,4 +1,7 @@
 # Access contract: Joatu subsystem (offers and requests; agreements, response links, categories and membership requests next).
+# Responding copies from and links to another record, so every path that names one (the prefilled form, response
+# links, and linked rows on create and update) requires show? on it, not only create?. Proven in
+# spec/requests/better_together/joatu/response_source_access_spec.rb.
 # Rows are matched top to bottom; the first row covering a persona and state wins.
 subsystem: joatu
 title: Joatu

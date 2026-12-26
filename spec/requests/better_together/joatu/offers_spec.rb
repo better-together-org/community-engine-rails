@@ -44,6 +44,8 @@ RSpec.describe 'BetterTogether::Joatu::Offers', :as_user do
     end
 
     it 'preserves a platform target when responding to a connection request' do
+      # Only those who manage network connections can see a connection request, so only they respond to one.
+      sign_in create(:better_together_user, :confirmed, :network_admin)
       target_platform = create(:better_together_platform, :community_engine_peer)
       connection_request = create(:better_together_joatu_connection_request, target: target_platform)
 

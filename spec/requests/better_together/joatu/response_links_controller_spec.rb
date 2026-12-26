@@ -5,8 +5,8 @@ require 'rails_helper'
 RSpec.describe BetterTogether::Joatu::ResponseLinksController, :as_user do
   let(:user) { create(:user, :confirmed, password: 'SecureTest123!@#') }
   let(:person) { user.person }
-  let(:offer) { create(:better_together_joatu_offer, creator: person) }
-  let(:request_resource) { create(:better_together_joatu_request) }
+  let(:offer) { create(:better_together_joatu_offer, creator: person, privacy: 'public') }
+  let(:request_resource) { create(:better_together_joatu_request, privacy: 'public') }
 
   # rubocop:todo RSpec/MultipleExpectations
   it 'prevents creating a response when source is closed' do # rubocop:todo RSpec/MultipleExpectations
