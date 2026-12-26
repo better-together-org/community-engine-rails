@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
+# rubocop:disable Metrics/ClassLength, Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
 
 module BetterTogether
   module Seeds
@@ -136,10 +136,32 @@ module BetterTogether
 
       def find_by_refs(scope, parent_refs, attributes)
         conditions = by_refs.to_h { |ref| [model.reflect_on_association(ref).foreign_key, parent_refs.fetch(ref).id] }
-        matching_attributes.each do |column|
-          conditions[column.to_s] = attributes&.dig(column.to_s) || model.column_defaults[column.to_s]
-        end
-        scope.find_by(conditions)
+        times, plain = matching_attributes.partition { |column| model.type_for_attribute(column).type == :datetime }
+        plain.each { |column| conditions[column.to_s] = attributes&.dig(column.to_s) || model.column_defaults[column.to_s] }
+        times.reduce(scope.where(conditions)) { |rows, column| same_term(rows, column.to_s, attributes) }.first
+      end
+
+      # The row for this term: the one starting at the same millisecond (packets carry no finer time), else one
+      # whose period overlaps, since a second row could not be saved beside it. A start the packet leaves out,
+      # or sets to "now", does not narrow the match.
+      def same_term(rows, column, attributes)
+        value = attributes&.dig(column)
+        return rows if value.nil? || Sentinel.now?(value)
+
+        start = model.type_for_attribute(column).cast(value).floor(3)
+        exact = rows.where(column => start...(start + 0.001))
+        exact.exists? ? exact : overlapping_term(rows, column, start, attributes['ends_at'])
+      end
+
+      def overlapping_term(rows, column, start, finish)
+        return rows.none unless model.column_names.include?('ends_at')
+
+        table = model.arel_table
+        rows = rows.where(table[:ends_at].eq(nil).or(table[:ends_at].gt(start)))
+        return rows if finish.nil? || Sentinel.now?(finish)
+
+        finish = model.type_for_attribute('ends_at').cast(finish)
+        rows.where(table[column].eq(nil).or(table[column].lt(finish)))
       end
 
       # Collects the DSL calls; kept separate so a definition is read-only after registration.
@@ -208,4 +230,4 @@ module BetterTogether
     end
   end
 end
-# rubocop:enable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
+# rubocop:enable Metrics/ClassLength, Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
