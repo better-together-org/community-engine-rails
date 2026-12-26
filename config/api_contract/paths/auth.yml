@@ -193,8 +193,8 @@
       A token lasts one hour and only works on the platform that issued it. There is no refresh operation: sign in
       again when a request answers 401. Sign-out revokes the token.
 
-      A browser app on another origin must be listed in the platform's `ALLOWED_ORIGINS` setting, which also lets
-      it read the `Authorization` response header.
+      A browser app on another origin must be listed in the deployment's `ALLOWED_ORIGINS` environment variable,
+      which covers every platform it serves and lets the app read the `Authorization` response header.
     responses:
       '200':
         description: signed in
