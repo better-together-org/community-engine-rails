@@ -16,6 +16,11 @@ module BetterTogether
         safety_reviewer?
       end
 
+      # Releasing or upholding a hold is never the writer's own decision.
+      def decide?
+        update? && !record.report.reportable.try(:written_by?, agent)
+      end
+
       # Limits case visibility to platform managers.
       class Scope < PlatformRecordPolicy::Scope
         def resolve

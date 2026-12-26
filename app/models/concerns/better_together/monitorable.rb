@@ -56,7 +56,21 @@ module BetterTogether
     end
 
     def check_monitored_text
-      BetterTogether::ContentMonitoring.check(self)
+      BetterTogether::ContentMonitoring.check(self) if monitored_save?
+    end
+
+    # A pin, a preference or another unrelated change neither loads every language nor holds what is already on view.
+    def monitored_save?
+      previously_new_record? ||
+        saved_changes.keys.intersect?(monitored_attributes.map(&:to_s) + %w[privacy published_at]) ||
+        monitored_rows_changed?
+    end
+
+    # Translated and formatted text is kept in associated rows.
+    def monitored_rows_changed?
+      self.class.reflect_on_all_associations.map(&:name).grep(/translations\z|\Arich_text_/).any? do |name|
+        Array(association(name).target).any? { |row| row.changed? || row.saved_changes? }
+      end
     end
   end
 end
