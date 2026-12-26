@@ -37,3 +37,8 @@ Each configuration has an optional **Button label** (default: the issuer host). 
 
 The first time someone signs in they are shown what will be shared and can refuse.
 
+## Sign-in pages and the content security policy
+
+Pages with sign-in buttons allow forms to follow on to each offered provider's address (the issuer, for OpenID
+Connect). A provider whose authorization screen is on a different address from its issuer is blocked by the browser.
+

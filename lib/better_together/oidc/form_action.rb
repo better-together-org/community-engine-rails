@@ -6,13 +6,15 @@ module BetterTogether
     # authorize request therefore has to allow that client's registered redirect origin.
     module FormAction
       LOGOUT_RETURN = 'better_together.oidc_logout_return'
+      SIGN_IN_ADDRESSES = 'better_together.sign_in_addresses'
 
       def self.sources(controller)
         # A response with no controller hands the request itself to the policy.
         request = controller.respond_to?(:request) ? controller.request : controller
         return [] unless request.get? || request.post?
 
-        authorize_urls(request).filter_map { |url| origin_for(url) }.push(logout_origin(request)).compact.uniq
+        authorize_urls(request).filter_map { |url| origin_for(url) }
+                               .push(logout_origin(request), *provider_origins(request)).compact.uniq
       rescue StandardError => e
         Rails.logger.warn("OIDC form-action source skipped: #{e.class}")
         []
@@ -39,6 +41,14 @@ module BetterTogether
       def self.logout_origin(request)
         address = request.env[LOGOUT_RETURN]
         origin_of(URI.parse(address)) if address
+      end
+
+      # Set while the page draws its sign-in buttons: the providers offered on this domain.
+      def self.provider_origins(request)
+        Array(request.env[SIGN_IN_ADDRESSES]).filter_map do |address|
+          uri = URI.parse(address.to_s)
+          origin_of(uri) if uri.is_a?(URI::HTTP) && uri.host
+        end
       end
 
       def self.registered?(redirect_uri, client)

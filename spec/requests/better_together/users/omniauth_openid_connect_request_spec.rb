@@ -32,4 +32,12 @@ RSpec.describe 'OpenID Connect request phase', :no_auth do
     expect(query).to include('client_id' => 'oidc-client', 'code_challenge_method' => 'S256')
     expect(query['redirect_uri']).to end_with('/users/auth/openid_connect/callback')
   end
+
+  it 'lets the sign-in page send its button on to the issuer, and no other page', :aggregate_failures do
+    get better_together.new_user_session_path(locale: I18n.default_locale)
+    expect(response.headers['Content-Security-Policy'][/form-action [^;]*/].split).to include(issuer)
+
+    get "/#{I18n.default_locale}"
+    expect(response.headers['Content-Security-Policy']).not_to include(issuer)
+  end
 end
