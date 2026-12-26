@@ -693,6 +693,7 @@ fr:
       better_together/content/mermaid_diagram: Diagramme Mermaid
       better_together/content/navigation_area_block: Zone de navigation
       better_together/content/page_block: Blocage de Pages
+      better_together/content/pdf_reader_block: Lecteur PDF
       better_together/content/people_block: Personnes
       better_together/content/platform_block: Plateforme
       better_together/content/posts_block: Publications
@@ -1467,6 +1468,18 @@ fr:
         navigation_area_block:
           not_found: Zone de navigation introuvable.
           select_prompt: "— Sélectionner une zone de navigation —"
+        pdf_reader_block:
+          close: Fermer le lecteur
+          download: Télécharger
+          empty: Ce fichier n’est pas disponible.
+          frame_title: "%{name}, lecteur PDF"
+          fullscreen: Plein écran
+          label_help: Nom affiché avec le lecteur (facultatif, le nom du fichier par
+            défaut)
+          not_a_pdf: n’est pas un PDF
+          read: Lire en ligne
+          select_prompt: Choisir un PDF
+          start_page: Ouvrir à la page (facultatif)
         people_block:
           empty: Aucune personne à afficher.
           people_filter:

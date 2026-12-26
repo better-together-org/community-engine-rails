@@ -19,13 +19,23 @@ on:
     branches:
       - "**"
 
+# Cancel a superseded run when a pull request gets new commits. Other events never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   prepare:
     # Skip legacy compat sync PRs whose head_ref == 'main'. Current sync PRs use
     # sync/main-to-compat-* branches and run on the PR event.
     # All downstream jobs (rspec, rubocop, security) cascade-skip via needs: prepare.
     if: github.head_ref != 'main'
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     outputs:
       rails_version: ${{ steps.branch-target.outputs.rails_version }}
       update_coverage_badge: ${{ steps.branch-target.outputs.update_coverage_badge }}
@@ -77,7 +87,12 @@ jobs:
     # policy yet. Report the result but don't gate rspec/rubocop/security.
     continue-on-error: true
     needs: prepare
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Fetch base branch
@@ -98,7 +113,12 @@ jobs:
     # (config/access_contracts, spec/access_contract) or state why it is unchanged in the PR body.
     if: github.event_name == 'pull_request'
     needs: prepare
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -135,7 +155,13 @@ jobs:
     # rubocop/security below) on every direct push to main/dev/compat/*,
     # regardless of the explicit "or skipped" clause below.
     if: always() && needs.prepare.result == 'success' && (needs.pr_evidence.result == 'success' || needs.pr_evidence.result == 'skipped')
-    runs-on: ubuntu-latest
+    # Overflow to our own runner: the variable is set only while GitHub's runners are full, one shard per suite,
+    # and only for our own branches by our accounts. The runner enforces the same rule itself.
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != '' && matrix.shard == 1
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     environment: test
     env:
       RAILS_ENV: test
@@ -417,7 +443,12 @@ jobs:
   rubocop:
     needs: [prepare, pr_evidence]
     if: always() && needs.prepare.result == 'success' && (needs.pr_evidence.result == 'success' || needs.pr_evidence.result == 'skipped')
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     env:
       RAILS_VERSION: ${{ needs.prepare.outputs.rails_version }}
     steps:
@@ -436,7 +467,12 @@ jobs:
   security:
     needs: [prepare, pr_evidence]
     if: always() && needs.prepare.result == 'success' && (needs.pr_evidence.result == 'success' || needs.pr_evidence.result == 'skipped')
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     env:
       RAILS_VERSION: ${{ needs.prepare.outputs.rails_version }}
     steps:

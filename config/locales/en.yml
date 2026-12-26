@@ -702,6 +702,7 @@ en:
       better_together/content/mermaid_diagram: Mermaid Diagram
       better_together/content/navigation_area_block: Navigation Area
       better_together/content/page_block: Page Block
+      better_together/content/pdf_reader_block: PDF Reader
       better_together/content/people_block: People
       better_together/content/platform_block: Platform
       better_together/content/posts_block: Posts
@@ -1455,6 +1456,17 @@ en:
         navigation_area_block:
           not_found: Navigation area not found.
           select_prompt: "— Select a navigation area —"
+        pdf_reader_block:
+          close: Close reader
+          download: Download
+          empty: This file is not available.
+          frame_title: "%{name}, PDF reader"
+          fullscreen: Full screen
+          label_help: Name shown with the reader (optional, defaults to the file name)
+          not_a_pdf: is not a PDF
+          read: Read online
+          select_prompt: Choose a PDF
+          start_page: Open at page (optional)
         people_block:
           empty: No people to display.
           people_filter:
