@@ -70,8 +70,8 @@ and follow its link. Nothing closes on a skipped or pending spec.
 | AC-N17 | `features/notices/following_spec.rb` | - |
 | AC-S1 | `features/forum/rich_replies_spec.rb`<br>`features/notices/broadcasts_spec.rb` | - |
 | AC-X1 | `features/categories/category_colors_spec.rb`<br>`features/forum/topics_spec.rb`<br>`features/notices/broadcasts_spec.rb`<br>`features/notices/narrow_screens_spec.rb` | - |
-| AC-X2 | `features/notices/following_spec.rb` | `policies/better_together/follow_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb` |
-| AC-X3 | `features/notices/broadcast_safeguards_spec.rb`<br>`features/notices/broadcasts_spec.rb` | `models/better_together/follow_spec.rb`<br>`policies/better_together/broadcast_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb`<br>`services/better_together/seeds/platform_export_broadcasts_spec.rb` |
+| AC-X2 | `features/forum/boundaries_spec.rb`<br>`features/notices/following_spec.rb` | `policies/better_together/follow_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb` |
+| AC-X3 | `features/forum/boundaries_spec.rb`<br>`features/notices/broadcast_safeguards_spec.rb`<br>`features/notices/broadcasts_spec.rb` | `models/better_together/follow_spec.rb`<br>`policies/better_together/broadcast_policy_spec.rb`<br>`requests/better_together/api/v1/broadcasts_api_spec.rb`<br>`services/better_together/seeds/platform_export_broadcasts_spec.rb` |
 | AC-X4 | `features/portability_and_api_parity_spec.rb` | `services/better_together/seeds/platform_export_broadcasts_spec.rb` |
 | AC-X5 | `features/portability_and_api_parity_spec.rb` | `requests/better_together/api/v1/broadcasts_api_spec.rb`<br>`requests/better_together/api/v1/categories_api_spec.rb`<br>`requests/better_together/api/v1/comments_api_spec.rb`<br>`requests/better_together/api/v1/follows_api_spec.rb`<br>`requests/better_together/api/v1/post_read_states_api_spec.rb` |
 
