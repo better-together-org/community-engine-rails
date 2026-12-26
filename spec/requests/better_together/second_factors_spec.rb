@@ -41,6 +41,32 @@ RSpec.describe 'Setting up a second factor', :no_auth do
     expect(response).to redirect_to(show_path)
   end
 
+  it 'does not let an abandoned setup be finished later without the password', :aggregate_failures do
+    post better_together.setup_second_factor_path(locale:)
+    travel 1.hour
+
+    get better_together.setup_second_factor_path(locale:)
+    expect(response).to redirect_to(show_path)
+
+    post better_together.second_factor_path(locale:), params: { otp_attempt: code_now }
+    expect(user.reload.second_factor?).to be(false)
+  end
+
+  it 'lets a password given at the start cover the rest of the setup' do
+    travel 1.hour
+    post better_together.setup_second_factor_path(locale:), params: { current_password: password }
+    post better_together.second_factor_path(locale:), params: { otp_attempt: code_now }
+
+    expect(user.reload.second_factor?).to be(true)
+  end
+
+  it 'sends a second press of Turn on to the settings, not back to the key' do
+    enrol
+    post better_together.second_factor_path(locale:), params: { otp_attempt: 'again' }
+
+    expect(response).to redirect_to(show_path)
+  end
+
   context 'when the sign-in is no longer recent' do
     before do
       enrol

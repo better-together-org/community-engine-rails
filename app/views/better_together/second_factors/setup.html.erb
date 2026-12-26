@@ -9,12 +9,12 @@
     <li><%= t('.step_code') %></li>
   </ol>
 
-  <div class="bg-white p-2 d-inline-block border" id="second-factor-qr" role="img" aria-label="<%= t('.qr_label') %>" style="width: 14rem;">
+  <div class="bg-white p-2 d-inline-block border" id="second-factor-qr" data-turbo-temporary role="img" aria-label="<%= t('.qr_label') %>" style="width: 14rem;">
     <%= RQRCode::QRCode.new(@uri).as_svg(module_size: 4, use_path: true, viewbox: true, standalone: true).html_safe %>
   </div>
 
   <p class="mt-2"><%= t('.secret_help') %></p>
-  <p><code class="user-select-all text-break" id="second-factor-secret"><%= @secret.scan(/.{1,4}/).join(' ') %></code></p>
+  <p data-turbo-temporary><code class="user-select-all text-break" id="second-factor-secret"><%= @secret.scan(/.{1,4}/).join(' ') %></code></p>
 
   <%= form_tag better_together.second_factor_path(locale: I18n.locale), id: 'second-factor-confirm-form', data: { turbo: false } do %>
     <div class="mb-3" style="max-width: 20rem;">

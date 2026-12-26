@@ -5,7 +5,7 @@
   <div class="alert alert-warning" role="status"><%= t('.shown_once') %></div>
   <p><%= t('.use') %></p>
 
-  <ul class="list-unstyled font-monospace user-select-all" id="second-factor-code-list">
+  <ul class="list-unstyled font-monospace user-select-all" id="second-factor-code-list" data-turbo-temporary>
     <% @codes.each do |code| %>
       <li class="second-factor-code"><%= code.scan(/.{1,4}/).join('-') %></li>
     <% end %>

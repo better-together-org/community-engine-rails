@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Capture command (run from repo root):
-#   bin/dc-run env RUN_DOCS_SCREENSHOTS=1 bundle exec rspec spec/docs_screenshots/better_together/second_factor_spec.rb
+#   bin/dc-run bash -c 'RUN_DOCS_SCREENSHOTS=1 bundle exec prspec spec/docs_screenshots/better_together/second_factor_spec.rb'
 
 require 'rails_helper'
 
