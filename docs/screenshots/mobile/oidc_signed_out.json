@@ -1,0 +1,48 @@
+{
+  "name": "oidc_signed_out",
+  "device": "mobile",
+  "url": "/api/oauth/end_session?locale=en",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_signed_out",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_out_and_clients_spec.rb",
+  "callouts": [
+    {
+      "selector": "#oidc-signed-out-message",
+      "title": "Signed out",
+      "bullets": [
+        "Shown when the app gave no registered address to return to."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 177.546875,
+        "width": 442.0,
+        "height": 24.0,
+        "right": 471.0,
+        "bottom": 201.546875,
+        "center_x": 250.0,
+        "center_y": 189.546875
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 177.546875,
+        "width": 442.0,
+        "height": 24.0,
+        "right": 471.0,
+        "bottom": 201.546875,
+        "center_x": 250.0,
+        "center_y": 189.546875
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 221.55,
+        "width": 270.0,
+        "height": 184,
+        "score": 1055.453125
+      }
+    }
+  ]
+}

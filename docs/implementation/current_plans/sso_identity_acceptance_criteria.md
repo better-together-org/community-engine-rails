@@ -5,13 +5,13 @@ The coverage column is filled in by the pull request that delivers the criterion
 
 | Id | As a | Criterion | Coverage |
 |---|---|---|---|
-| ID-1 | member | I sign in to a second CE app through my home app, with a consent page naming what is shared | |
-| ID-2 | member | I am refused with a plain reason when I am not allowed | |
-| ID-3 | member | Signing out at the provider ends that session | |
+| ID-1 | member | I sign in to a second CE app through my home app, with a consent page naming what is shared | `sign_in_flow_spec`, `consent_spec` (every locale and the redirect), `oidc_consent_spec`; CE-to-CE end to end follows in P5 |
+| ID-2 | member | I am refused with a plain reason when I am not allowed | `sign_in_flow_spec`, `eligibility_spec`, `oidc_sign_in_refused_spec` |
+| ID-3 | member | Signing out at the provider ends that session | `oidc/end_session_spec`, `sso/end_session_spec` |
 | ID-4 | member | An existing account is never taken over by an unverified or untrusted email | |
-| ST-1 | steward | I turn the provider on and add a client | Partly (provider switch): `identity_provider_switch_spec`, `discovery_spec`; clients follow |
-| ST-2 | steward | I limit a client to a community | |
-| ST-3 | steward | Removing someone stops new sign-ins at once and revokes their tokens | |
+| ST-1 | steward | I turn the provider on and add a client | `identity_provider_switch_spec`, `discovery_spec`, `oidc_end_session_spec` (app form) |
+| ST-2 | steward | I limit a client to a community | `sign_in_flow_spec`, `eligibility_spec`, `oidc_end_session_spec` (app form) |
+| ST-3 | steward | Removing someone stops new sign-ins at once and revokes their tokens | `sign_in_flow_spec`, membership model specs |
 | ST-4 | steward | I rotate keys without signing anyone out | `oidc_signing_key_spec`, `signing_keys_spec`, `signing_key_maintenance_job_spec`, `identity_provider_switch_spec` |
 | ST-5 | steward | I connect a service with guided steps | |
 | MF-1 | member | I enrol with a code app using keyboard and screen reader | |

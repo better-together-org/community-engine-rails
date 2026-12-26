@@ -1,0 +1,11 @@
+{
+  "name": "oidc_client_form_plain",
+  "device": "desktop",
+  "url": "/en/settings/applications/6e815e87-2297-4736-8afc-26cc9e7b6471/edit",
+  "title": "Edit Partner app | OAuth Application | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_client_form",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_out_and_clients_spec.rb"
+}

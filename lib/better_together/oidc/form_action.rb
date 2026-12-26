@@ -5,16 +5,21 @@ module BetterTogether
     # Chrome applies form-action to the redirects after a form post. A page whose form leads to an
     # authorize request therefore has to allow that client's registered redirect origin.
     module FormAction
+      LOGOUT_RETURN = 'better_together.oidc_logout_return'
+
       def self.sources(controller)
         # A response with no controller hands the request itself to the policy.
         request = controller.respond_to?(:request) ? controller.request : controller
         return [] unless request.get? || request.post?
 
-        [request.fullpath, request.params['return_to'], request.session['user_return_to']]
-          .filter_map { |url| origin_for(url) }.uniq
+        authorize_urls(request).filter_map { |url| origin_for(url) }.push(logout_origin(request)).compact.uniq
       rescue StandardError => e
         Rails.logger.warn("OIDC form-action source skipped: #{e.class}")
         []
+      end
+
+      def self.authorize_urls(request)
+        [request.fullpath, request.params['return_to'], request.session['user_return_to']]
       end
 
       # Only a redirect URI the named client has registered is ever allowed.
@@ -28,6 +33,12 @@ module BetterTogether
         return unless client && registered?(redirect_uri, client)
 
         origin_of(URI.parse(redirect_uri))
+      end
+
+      # Set by the sign-out page, which has already matched it against the app's registered addresses.
+      def self.logout_origin(request)
+        address = request.env[LOGOUT_RETURN]
+        origin_of(URI.parse(address)) if address
       end
 
       def self.registered?(redirect_uri, client)

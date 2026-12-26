@@ -585,6 +585,22 @@ uk:
               must_be_person: повинна бути особою
         better_together/oauth_application:
           attributes:
+            community:
+              not_on_this_platform: не належить до цієї платформи
+            post_logout_redirect_uris:
+              forbidden_uri: не дозволена
+              fragment_present: не повинна містити фрагмент
+              invalid_uri: не є дійсною адресою
+              relative_uri: має бути повною адресою
+              secured_uri: має використовувати https
+              unspecified_scheme: має містити http:// або https://
+            redirect_uri:
+              forbidden_uri: не дозволена
+              fragment_present: не повинна містити фрагмент
+              invalid_uri: не є дійсною адресою
+              relative_uri: має бути повною адресою
+              secured_uri: має використовувати https
+              unspecified_scheme: має містити http:// або https://
             scopes:
               identity_needs_manager: не може містити openid, email або profile, якщо
                 клієнта реєструє не керівник платформи
@@ -3222,6 +3238,10 @@ uk:
     oauth_applications:
       actions_aria: Дії додатка
       back_to_list: Назад до додатків
+      community_anyone: Будь-хто з обліковим записом на цій платформі
+      community_help: Виберіть спільноту, щоб через цей застосунок могли входити лише
+        її активні учасники.
+      community_label: Хто може увійти
       confidential: Конфіденційний
       confidential_help: Конфіденційні клієнти можуть безпечно зберігати свої облікові
         дані (серверні додатки). Публічні клієнти не можуть (SPA, мобільні додатки).
@@ -3229,6 +3249,7 @@ uk:
       default_scopes: Області доступу за замовчуванням
       delete_aria: Видалити додаток OAuth
       details: Деталі додатка
+      discovery_url: Адреса виявлення
       edit_aria: Редагувати додаток OAuth
       field_client_id: ID клієнта
       field_created: Створено
@@ -3250,17 +3271,22 @@ uk:
         no_applications: Жодного додатка OAuth ще не зареєстровано.
         table_aria: Список додатків OAuth
         title: Додатки OAuth
+      issuer: Видавець
       name_help: Описова назва для цього додатка OAuth.
       name_placeholder: напр., Мій додаток інтеграції
       no_redirect: Не налаштовано
       no_scopes: За замовчуванням
       no_secret_public: Не застосовується (публічний клієнт)
+      post_logout_help: Одна адреса в рядку. Після виходу тут застосунок може спрямовувати
+        людей лише на ці адреси.
+      post_logout_label: Адреси після виходу
       public_type: Публічний
       redirect_help: Один URI перенаправлення на рядок. Для потоків машина-до-машини
         (client_credentials) використовуйте urn:ietf:wg:oauth:2.0:oob
       save: Зберегти додаток
       scopes_help: Виберіть дозволи, які повинен мати цей додаток.
       secret_aria: Значення секрету клієнта
+      sign_in_legend: Вхід користувачів
       title: Додатки OAuth
       toggle_secret: Перемкнути видимість секрету
       trusted_no: Ні
@@ -3271,7 +3297,9 @@ uk:
         able_to: 'Застосунок зможе:'
         allow: Дозволити
         deny: Відхилити
+        members_only: Увійти в цей застосунок можуть лише учасники спільноти %{community}.
         prompt_html: "%{client_name} хоче використати ваш обліковий запис."
+        returns_to: Вас буде повернуто на %{address}.
         scopes:
           admin: Керувати платформою через API
           email: Бачити вашу електронну адресу
@@ -3291,7 +3319,18 @@ uk:
           write_events: Змінювати події
           write_metrics: Записувати статистику використання
           write_posts: Писати дописи
+        signed_in_as: Ви увійшли як %{name} (%{email}).
+        switch_account: Використати інший обліковий запис
         title: Дозволити доступ
+      end_session:
+        cancel: Залишитися в системі
+        confirm: Вийти
+        home: Перейти на головну сторінку
+        prompt: Бажаєте вийти з %{platform}?
+        prompt_app_html: "%{client_name} просить вас вийти з %{platform}."
+        signed_out_message: Ви вийшли з %{platform}.
+        signed_out_title: Ви вийшли
+        title: Вихід
       refusals:
         show:
           home: На головну сторінку

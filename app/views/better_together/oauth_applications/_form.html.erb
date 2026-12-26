@@ -78,6 +78,31 @@
     </div>
   </fieldset>
 
+  <% if platform_manager? %>
+    <fieldset class="mb-3" id="oauth-application-sign-in">
+      <legend class="h6"><%= t('better_together.oauth_applications.sign_in_legend') %></legend>
+      <div class="mb-3">
+        <%= form.label :community_id, t('better_together.oauth_applications.community_label'), class: 'form-label',
+                                                                                           for: 'oauth_application_community_id' %>
+        <%= form.select :community_id,
+                        sign_in_communities.map { |community| [community.name, community.id] },
+                        { include_blank: t('better_together.oauth_applications.community_anyone') },
+                        class: 'form-select', id: 'oauth_application_community_id',
+                        'aria-describedby': 'app-community-help' %>
+        <div id="app-community-help" class="form-text"><%= t('better_together.oauth_applications.community_help') %></div>
+      </div>
+      <div>
+        <%= form.label :post_logout_redirect_uris, t('better_together.oauth_applications.post_logout_label'),
+                       class: 'form-label', for: 'oauth_application_post_logout_redirect_uris' %>
+        <%= form.text_area :post_logout_redirect_uris, value: oauth_application.post_logout_redirect_uris.join("\n"),
+                                                       class: 'form-control font-monospace', rows: 2,
+                                                       id: 'oauth_application_post_logout_redirect_uris',
+                                                       'aria-describedby': 'app-post-logout-help' %>
+        <div id="app-post-logout-help" class="form-text"><%= t('better_together.oauth_applications.post_logout_help') %></div>
+      </div>
+    </fieldset>
+  <% end %>
+
   <div class="form-check form-switch mb-3">
     <%= form.check_box :confidential,
                        class: 'form-check-input',

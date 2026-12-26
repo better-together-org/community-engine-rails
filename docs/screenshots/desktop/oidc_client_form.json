@@ -1,0 +1,48 @@
+{
+  "name": "oidc_client_form",
+  "device": "desktop",
+  "url": "/en/settings/applications/e3d3cbfa-a9a6-460f-bb2c-063167b21c34/edit",
+  "title": "Edit Partner app | OAuth Application | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_client_form",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_out_and_clients_spec.rb",
+  "callouts": [
+    {
+      "selector": "#oauth-application-sign-in",
+      "title": "Who can sign in",
+      "bullets": [
+        "A manager limits an app to a community and lists sign-out addresses."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 705.0,
+        "width": 1296.0,
+        "height": 257.1875,
+        "right": 1360.5,
+        "bottom": 962.1875,
+        "center_x": 712.5,
+        "center_y": 833.59375
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 705.0,
+        "width": 1296.0,
+        "height": 257.1875,
+        "right": 1360.5,
+        "bottom": 962.1875,
+        "center_x": 712.5,
+        "center_y": 833.59375
+      },
+      "placement": {
+        "side": "above",
+        "x": 522.5,
+        "y": 527.0,
+        "width": 380,
+        "height": 158,
+        "score": 705.0
+      }
+    }
+  ]
+}

@@ -20,3 +20,15 @@ Each configuration has an optional **Button label** (default: the issuer host). 
 - Which issuer a sign-in uses is chosen when the person clicks its button and remembered for that callback only. A request or callback that does not name an issuer the domain allows is refused when the domain has more than one issuer.
 - An existing account is linked only when the configuration ticks **Trust this issuer's verified emails** (off by default) and the provider asserts `email_verified` for the address. Only tick it for identity providers that verify email addresses: they decide which addresses count as verified. Otherwise no link is made and new accounts require email confirmation.
 - The issuer is validated at save time (https, no private or reserved addresses).
+
+## Offering sign-in to another app
+
+1. Turn the identity provider on for the platform.
+2. As a platform manager, register an application (Settings, Applications) with the scopes `openid email profile` and the
+   other app's redirect address.
+3. Under **Signing people in**, choose **Who can sign in**. Limit any service run by others to a community, so that only
+   its active members can sign in. Add the addresses the app may send people to after sign-out.
+4. Copy the issuer, client ID and client secret from the application's page into the other app.
+
+The first time someone signs in they are shown what will be shared and can refuse.
+

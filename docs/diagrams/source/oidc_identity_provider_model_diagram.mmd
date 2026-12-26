@@ -16,6 +16,14 @@ erDiagram
     }
     better_together_platforms ||--o{ better_together_oauth_applications : "registers"
     better_together_oauth_applications ||--o{ better_together_oauth_access_grants : "issues codes"
+    better_together_communities |o--o{ better_together_oauth_applications : "limits who signs in"
+    better_together_oauth_applications {
+        uuid id PK
+        uuid platform_id FK
+        uuid community_id FK "optional limit"
+        text redirect_uri
+        text post_logout_redirect_uris "addresses after sign-out"
+    }
     better_together_oauth_access_grants ||--o| better_together_oauth_openid_requests : "keeps the nonce"
     better_together_oauth_openid_requests {
         uuid id PK

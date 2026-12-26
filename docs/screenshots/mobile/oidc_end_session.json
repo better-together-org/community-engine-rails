@@ -1,0 +1,48 @@
+{
+  "name": "oidc_end_session",
+  "device": "mobile",
+  "url": "/api/oauth/end_session?client_id=3bG1hqADu1kSkM-RDN2dIQ5abjTOZrYf9swYYV45SvI&locale=en&post_logout_redirect_uri=https%3A%2F%2Fclient.example.test%2Foidc-signed-out",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_end_session",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_out_and_clients_spec.rb",
+  "callouts": [
+    {
+      "selector": "#oidc-end-session-actions",
+      "title": "Sign-out confirmation",
+      "bullets": [
+        "An app asked to sign the person out; nothing happens until they agree."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 247.546875,
+        "width": 442.0,
+        "height": 38.0,
+        "right": 471.0,
+        "bottom": 285.546875,
+        "center_x": 250.0,
+        "center_y": 266.546875
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 247.546875,
+        "width": 442.0,
+        "height": 38.0,
+        "right": 471.0,
+        "bottom": 285.546875,
+        "center_x": 250.0,
+        "center_y": 266.546875
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 305.55,
+        "width": 270.0,
+        "height": 216,
+        "score": 971.453125
+      }
+    }
+  ]
+}

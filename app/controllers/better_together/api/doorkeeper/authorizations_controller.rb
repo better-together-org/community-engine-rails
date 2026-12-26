@@ -11,6 +11,9 @@ module BetterTogether
         prepend_before_action :stamp_auth_time, only: %i[new create]
         include BetterTogether::Oidc::SignedOutPrompt
 
+        layout 'better_together/consent'
+        helper_method :current_resource_owner
+
         # Doorkeeper's controller does not run CE's locale handling.
         prepend_around_action :with_request_locale
         before_action :refuse_ineligible_identity_request, only: %i[new create]
