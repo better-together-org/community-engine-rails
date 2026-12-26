@@ -1,0 +1,48 @@
+{
+  "name": "follow_community",
+  "device": "mobile",
+  "url": "/en/c/community-7ab0609db05419e6e0b0",
+  "title": "Harbour Neighbours | Communities | Test Host Community",
+  "locale": "en",
+  "role": "community_member",
+  "feature_set": "notices",
+  "flow": "follow_community",
+  "source_spec": "./spec/docs_screenshots/better_together/follows_spec.rb",
+  "callouts": [
+    {
+      "selector": "#community-follows",
+      "title": "Follow categories and mute announcements",
+      "bullets": [
+        "Announcements arrive unless muted. Categories are quiet until followed."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 562.765625,
+        "width": 461.0,
+        "height": 131.1875,
+        "right": 473.0,
+        "bottom": 693.953125,
+        "center_x": 242.5,
+        "center_y": 628.359375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 562.765625,
+        "width": 461.0,
+        "height": 131.1875,
+        "right": 473.0,
+        "bottom": 693.953125,
+        "center_x": 242.5,
+        "center_y": 628.359375
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 713.95,
+        "width": 270.0,
+        "height": 248,
+        "score": 563.046875
+      }
+    }
+  ]
+}

@@ -38,6 +38,9 @@ module BetterTogether
       has_many :notes, class_name: 'BetterTogether::Safety::Note', dependent: :destroy, inverse_of: :safety_case
       has_many :agreements, class_name: 'BetterTogether::Safety::Agreement', dependent: :destroy, inverse_of: :safety_case
 
+      # Files of reported content, kept after their author changes or removes it. No screen lists them publicly.
+      has_many_attached :evidence_files
+
       validates :status, presence: true
       validates :lane, presence: true
       validates :category, presence: true
@@ -50,6 +53,11 @@ module BetterTogether
       delegate :reporter, :reportable, to: :report
 
       before_validation :set_default_lane, on: :create
+
+      def keep_evidence!(text, record: nil, blobs: [])
+        update!(evidence: evidence + [{ 'captured_at' => Time.current.iso8601, 'text' => text }])
+        blobs.each { |blob| keep_file!(record, blob) }
+      end
 
       def urgent?
         harm_level == 'urgent'
@@ -65,6 +73,14 @@ module BetterTogether
       end
 
       private
+
+      # The scan record moves with the file, so a held file stays held.
+      def keep_file!(record, blob)
+        evidence_files.attach(blob) unless evidence_files.blobs.include?(blob)
+        BetterTogether::ContentSecurity::Subject.where(subject: record, active_storage_blob_id: blob.id)
+                                                .update_all(subject_type: self.class.name, subject_id: id, # rubocop:disable Rails/SkipsModelValidations
+                                                            attachment_name: "evidence_files:embed:#{blob.id}")
+      end
 
       def set_default_lane
         self.lane = if %w[malware_detected scan_failure].include?(category)

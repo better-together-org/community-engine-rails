@@ -35,8 +35,8 @@
   </div>
 
   <div class="mb-3">
-    <%= form.label :identifier %>
-    <%= form.text_field :identifier, class: 'form-control' %>
+    <%= form.label :identifier, class: 'form-label', for: 'category_identifier' %>
+    <%= form.text_field :identifier, id: 'category_identifier', class: 'form-control' %>
   </div>
 
   <div class="mb-3">
@@ -48,18 +48,18 @@
   </div>
 
   <div class="mb-3">
-    <%= form.label :icon %>
-    <%= form.text_field :icon, class: 'form-control' %>
+    <%= form.label :icon, class: 'form-label', for: 'category_icon' %>
+    <%= form.text_field :icon, id: 'category_icon', class: 'form-control' %>
   </div>
 
-  <div class="mb-3">
-    <%= form.label :color %>
-    <%= form.text_field :color, id: 'category_color', class: 'form-control', placeholder: '#0072B2', maxlength: 7, pattern: '#[0-9A-Fa-f]{6}', inputmode: 'text', autocomplete: 'off' %>
-  </div>
+  <%= render 'better_together/content/blocks/fields/shared/color_field',
+             scope: 'category', attribute: :color, value: category.color, label: category.class.human_attribute_name(:color),
+             hex_entry: true, swatches: BetterTogether::Category::SWATCHES,
+             preview: category.name.presence || t('better_together.color_field.preview_name') %>
 
   <div class="mb-3">
-    <%= form.label :position %>
-    <%= form.number_field :position, class: 'form-control' %>
+    <%= form.label :position, class: 'form-label', for: 'category_position' %>
+    <%= form.number_field :position, id: 'category_position', class: 'form-control' %>
   </div>
 
   <div class="mb-3">

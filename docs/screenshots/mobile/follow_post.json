@@ -1,0 +1,48 @@
+{
+  "name": "follow_post",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-2",
+  "title": "Garden plans | Posts | Test Host Community",
+  "locale": "en",
+  "role": "community_member",
+  "feature_set": "notices",
+  "flow": "follow_post",
+  "source_spec": "./spec/docs_screenshots/better_together/follows_spec.rb",
+  "callouts": [
+    {
+      "selector": ".post-follow",
+      "title": "Watch a discussion",
+      "bullets": [
+        "Get told about new replies. Replying starts watching too."
+      ],
+      "target": {
+        "x": 37.0,
+        "y": 691.203125,
+        "width": 133.703125,
+        "height": 31.0,
+        "right": 170.703125,
+        "bottom": 722.203125,
+        "center_x": 103.8515625,
+        "center_y": 706.703125
+      },
+      "avoid": {
+        "x": 37.0,
+        "y": 691.203125,
+        "width": 133.703125,
+        "height": 31.0,
+        "right": 170.703125,
+        "bottom": 722.203125,
+        "center_x": 103.8515625,
+        "center_y": 706.703125
+      },
+      "placement": {
+        "side": "above",
+        "x": 24,
+        "y": 513.2,
+        "width": 270.0,
+        "height": 158,
+        "score": 691.203125
+      }
+    }
+  ]
+}

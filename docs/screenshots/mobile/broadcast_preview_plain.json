@@ -1,0 +1,11 @@
+{
+  "name": "broadcast_preview_plain",
+  "device": "mobile",
+  "url": "/en/broadcasts/f30bb916-d3ae-40ad-98bf-559b89955acd",
+  "title": "Spring clean-up on Saturday | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_preview",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb"
+}

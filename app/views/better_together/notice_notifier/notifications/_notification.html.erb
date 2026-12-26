@@ -1,0 +1,5 @@
+<% event = notification.event %>
+<%= render layout: 'better_together/notifications/notification',
+           locals: { notification:, notification_title: event.title(I18n.locale), notification_url: event.url } do %>
+  <div class="mb-1 notice-notification-body"><%= simple_format(h(event.body(I18n.locale))) %></div>
+<% end %>

@@ -3,7 +3,7 @@
 module BetterTogether
   # Persists view-type preferences in the session
   class ViewPreferencesController < ApplicationController
-    VIEW_TYPES = %w[card table list calendar map].freeze
+    VIEW_TYPES = %w[card table list calendar map topics].freeze
     ALLOWED_KEYS = %w[index_view].freeze
     MAX_PREFERENCES = 10
 
