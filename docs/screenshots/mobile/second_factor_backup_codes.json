@@ -1,0 +1,11 @@
+{
+  "name": "second_factor_backup_codes",
+  "device": "mobile",
+  "url": "/en/settings/second-factor",
+  "title": "Your backup codes | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb"
+}

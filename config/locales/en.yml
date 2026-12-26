@@ -4773,6 +4773,48 @@ en:
     search:
       all: All
       page_title: Search Results for "%{query}"
+    second_factors:
+      backup_codes:
+        done: I have saved them
+        shown_once: These codes are shown only now. Save them somewhere safe.
+        title: Your backup codes
+        use: Each code signs you in once if you cannot use your code app.
+      confirm_it_is_you: Enter your password, or sign in again, to make this change.
+      current_password: Your password
+      destroy:
+        removed: Two-step sign-in is off.
+      password_help: Needed because you signed in a while ago. If you have no password
+        here, sign out and sign in again.
+      settings_link: Two-step sign-in
+      setup:
+        cancel: Cancel
+        code: Six-digit code
+        code_refused: That code did not match. Wait for the next one and try again.
+        confirm: Turn on
+        qr_label: QR code to scan with your code app. The same key is written below.
+        secret_help: 'Key to type if you cannot scan:'
+        step_app: Open a code app such as Aegis, FreeOTP or your password manager.
+        step_code: Enter the six-digit code the app shows.
+        step_scan: Add an account by scanning this picture, or type the key below
+          it.
+        title: Set up two-step sign-in
+      show:
+        back: Back to settings
+        codes_left: 'Backup codes left: %{count}'
+        introduction: Add a code from an app on your phone or computer as a second
+          step. No phone number is needed.
+        new_codes: Make new backup codes
+        new_codes_help: Make a new set if you have used or lost them. The old ones
+          stop working.
+        new_codes_title: Backup codes
+        start: Set up
+        status_off: Two-step sign-in is off.
+        status_on: Two-step sign-in has been on since %{date}.
+        title: Two-step sign-in
+        turn_off: Turn off two-step sign-in
+        turn_off_help: Your account will need only one step to sign in.
+        turn_off_title: Turn off
+        unavailable: Two-step sign-in is not available on this platform yet.
     select: Select
     settings:
       index:

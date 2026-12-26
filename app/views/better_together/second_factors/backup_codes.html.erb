@@ -1,0 +1,15 @@
+<% content_for :page_title, t('.title') %>
+
+<div class="container my-4" id="second-factor-backup-codes">
+  <h1><%= t('.title') %></h1>
+  <div class="alert alert-warning" role="status"><%= t('.shown_once') %></div>
+  <p><%= t('.use') %></p>
+
+  <ul class="list-unstyled font-monospace user-select-all" id="second-factor-code-list" data-turbo-temporary>
+    <% @codes.each do |code| %>
+      <li class="second-factor-code"><%= code.scan(/.{1,4}/).join('-') %></li>
+    <% end %>
+  </ul>
+
+  <%= link_to t('.done'), better_together.second_factor_path(locale: I18n.locale), class: 'btn btn-dark', id: 'second-factor-codes-done' %>
+</div>

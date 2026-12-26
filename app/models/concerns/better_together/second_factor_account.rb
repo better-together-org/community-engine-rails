@@ -39,10 +39,11 @@ module BetterTogether
 
     # Returns the backup codes, shown once, or nil when the code is wrong.
     def confirm_second_factor!(code)
+      codes, digests = new_backup_codes
       with_lock do
         next if second_factor? || !validate_and_consume_otp!(code.to_s)
 
-        codes = generate_otp_backup_codes!
+        self.otp_backup_codes = digests
         self.otp_required_for_login = true
         self.otp_enabled_at = Time.current
         save!(validate: false)
@@ -64,10 +65,11 @@ module BetterTogether
     end
 
     def replace_backup_codes!
+      codes, digests = new_backup_codes
       with_lock do
         next unless second_factor?
 
-        codes = generate_otp_backup_codes!
+        self.otp_backup_codes = digests
         save!(validate: false)
         codes
       end
@@ -89,6 +91,14 @@ module BetterTogether
     end
 
     private
+
+    # Ten slow hashes, made before the row is locked. The lock needs an unchanged record.
+    def new_backup_codes
+      codes = generate_otp_backup_codes!
+      digests = otp_backup_codes
+      restore_attributes(['otp_backup_codes'])
+      [codes, digests]
+    end
 
     # Spares the slow digest comparison for input that cannot be a code.
     def backup_code_shaped?(code)
