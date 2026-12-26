@@ -168,7 +168,14 @@ module BetterTogether
       @resource
     end
 
+    # People cannot change their own visibility through the generic profile form or a crafted request.
     def person_params
+      permitted = permitted_person_params
+      own_profile = @person&.persisted? && @person == helpers.current_person
+      own_profile ? permitted.except(:privacy) : permitted
+    end
+
+    def permitted_person_params
       params.require(:person).permit(
         :name, :description, :profile_image, :slug, :locale, :notify_by_email,
         :show_conversation_details, :notify_on_comments, *BetterTogether::NoticePreferences::ATTRIBUTES, :profile_image, :cover_image,

@@ -49,7 +49,7 @@ module BetterTogether
         ids = parsed_image_ids
         return [] if ids.empty?
 
-        found = BetterTogether::Content::Image.where(id: ids).includes(media_attachment: :blob).index_by(&:id)
+        found = platform_records(BetterTogether::Content::Image).where(id: ids).includes(media_attachment: :blob).index_by(&:id)
         ids.filter_map { |id| found[id] }
       end
     end

@@ -47,7 +47,7 @@ module BetterTogether
           # Platform stewards see everything except other people's private offers
           if user.present? && (permitted_to?('manage_platform_settings', current_platform) ||
                                 permitted_to?('manage_platform', current_platform))
-            return platform_scoped.where.not(privacy: 'private').or(platform_scoped.where(creator_id: agent.id))
+            return manager_visible
           end
 
           # Standalone offers: not a response to another resource (no inbound ResponseLink)
@@ -67,6 +67,27 @@ module BetterTogether
           # Offers owned by the agent (any privacy, including private)
           owned = platform_scoped.where(creator_id: agent_id)
 
+          response_to_my_request = responses_to_my_requests
+
+          # rubocop:todo-next Layout/LineLength
+          result = platform_scoped.where(id: community_visible.select(:id))
+                                  .or(platform_scoped.where(id: owned.select(:id)))
+                                  .or(platform_scoped.where(id: response_to_my_request.select(:id)))
+
+          exclude_blocked_creators(result)
+        end
+
+        private
+
+        # Everything except other people's private offers, keeping what any member has:
+        # their own, and answers to their own requests.
+        def manager_visible
+          platform_scoped.where.not(privacy: 'private')
+                         .or(platform_scoped.where(creator_id: agent.id))
+                         .or(platform_scoped.where(id: responses_to_my_requests.select(:id)))
+        end
+
+        def responses_to_my_requests # rubocop:todo Metrics/AbcSize
           # Offers that are responses to a Request where that Request's creator is the agent
           rl       = BetterTogether::Joatu::ResponseLink.arel_table
           offers   = BetterTogether::Joatu::Offer.arel_table
@@ -82,17 +103,8 @@ module BetterTogether
                                    .join(requests, Arel::Nodes::InnerJoin).on(join_on_requests)
                                    .join_sources
 
-          response_to_my_request = platform_scoped.joins(join_sources).where(requests[:creator_id].eq(agent_id))
-
-          # rubocop:todo-next Layout/LineLength
-          result = platform_scoped.where(id: community_visible.select(:id))
-                                  .or(platform_scoped.where(id: owned.select(:id)))
-                                  .or(platform_scoped.where(id: response_to_my_request.select(:id)))
-
-          exclude_blocked_creators(result)
+          platform_scoped.joins(join_sources).where(requests[:creator_id].eq(agent.id))
         end
-
-        private
 
         # Filter out offers created by people the agent has blocked or been blocked by.
         def exclude_blocked_creators(relation)

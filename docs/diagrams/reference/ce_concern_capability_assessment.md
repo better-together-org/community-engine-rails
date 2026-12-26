@@ -15,6 +15,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Api::Auth::RegistrationHelpers` | Registrationhelpers | `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::LocaleScoping` | Localescoping | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::OauthAuthorization` | Oauthauthorization | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Api::ToManyWriteGuard` | Tomanywriteguard | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `AppearancePreferenceParams` | Appearancepreferenceparams | `PeopleController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Attachments::Images` | Images | `Post`, `Page`, `Category` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Author` | Author | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -141,6 +142,7 @@ This assessment is generated from the current live class set and the concern cap
 | `TimezoneAttributeAliasing` | Adds consistent timezone aliases and coercion for scheduler-facing models. | `Person` | Hidden timezone aliasing can obscure which timestamps are canonical. |
 | `TrackedActivity` | Adds PublicActivity hooks and activity-feed integration. | `Post`, `Page` | Activity streams can reveal private operations if trackable scoping is too broad. |
 | `Translatable` | Translatable | `Role`, `ResourcePermission`, `Person`, `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `UploadStreaming` | Uploadstreaming | `UploadsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Viewable` | Adds view-tracking hooks and reader-facing display helpers. | `Person` | View analytics and cache helpers can become privacy-sensitive telemetry surfaces. |
 | `Visible` | Visible | `NavigationArea` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `WizardMethods` | Wizardmethods | `WizardsController`, `WizardStepsController`, `SetupWizardController`, `SetupWizardStepsController` | Review the concern source for configuration-specific coupling or visibility implications. |

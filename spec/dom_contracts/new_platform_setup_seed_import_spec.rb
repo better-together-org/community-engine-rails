@@ -17,6 +17,7 @@ RSpec.describe 'New platform setup seed import step DOM contract', :as_platform_
     post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
          params: { platform: { name: "Tenant #{suffix}", description: 'A place.', host_url: "https://tenant-#{suffix}.example.com",
                                time_zone: 'UTC', privacy: 'private' } }
+    draft.reload # the wizard now addresses the platform by its chosen name
     post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:), params: { skip_step: '1' }
     post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
          params: { user: { email: "steward-#{suffix}@example.com", password: '!StrongPass12345?', password_confirmation: '!StrongPass12345?',

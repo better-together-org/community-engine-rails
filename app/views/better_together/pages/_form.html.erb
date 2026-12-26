@@ -116,6 +116,10 @@
       <% end %>
     </div>
 
+    <div class="col mb-3 pb-3 border-bottom" id="page-seo-title-field">
+      <%= render partial: 'better_together/shared/translated_string_field', locals: { model: page, form: form, attribute: 'seo_title' } %>
+    </div>
+
     <div class="col mb-3 pb-3 border-bottom">
       <%= form.label :meta_description %>
       <%= form.text_area :meta_description, class: "form-control#{' is-invalid' if page.errors[:meta_description].any?}" %>
@@ -138,7 +142,7 @@
 
     <div class="col mb-3 pb-3 border-bottom">
       <%= form.label :sidebar_nav_id, 'Sidebar Navigation' %>
-      <%= form.collection_select :sidebar_nav_id, BetterTogether::NavigationArea.all, :id, :name, { include_blank: true }, { class: ('form-select' + (page.errors[:sidebar_nav_id].any? ? ' is-invalid' : '')), data: { controller: "better_together--slim-select" } } %>
+      <%= form.collection_select :sidebar_nav_id, BetterTogether::NavigationArea.in_current_platform(page.platform), :id, :name, { include_blank: true }, { class: ('form-select' + (page.errors[:sidebar_nav_id].any? ? ' is-invalid' : '')), data: { controller: "better_together--slim-select" } } %>
       <% if page.errors[:sidebar_nav_id].any? %>
         <div class="invalid-feedback">
           <%= page.errors[:sidebar_nav_id].join(", ") %>

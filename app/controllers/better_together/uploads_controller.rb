@@ -4,6 +4,7 @@ module BetterTogether
   # CRUD for Uploads
   class UploadsController < FriendlyResourceController
     include Metrics::PlatformContext
+    include UploadStreaming
 
     SERVING_ACTIONS = %i[download inline].freeze
     # Types a browser can render without executing active content. Anything else
@@ -54,8 +55,7 @@ module BetterTogether
       apply_serving_headers(blob)
       return if performed?
 
-      track_download
-      stream_blob(blob, disposition)
+      send_file_bytes(blob, disposition)
     end
 
     # Sets cache headers; a public file also answers conditional requests with 304.
@@ -69,7 +69,7 @@ module BetterTogether
 
     # Not fresh_when: its etag also mixes in per-request controller etaggers, so it never matches.
     def validators_fresh?(blob)
-      response.etag = blob.checksum
+      tag_entity(blob)
       response.last_modified = blob.created_at
       request.fresh?(response)
     end
@@ -77,14 +77,6 @@ module BetterTogether
     def content_disposition(blob, disposition)
       disposition = 'attachment' unless disposition == 'inline' && INLINE_CONTENT_TYPES.include?(blob.content_type)
       ActionDispatch::Http::ContentDisposition.format(disposition:, filename: blob.filename.sanitized)
-    end
-
-    def stream_blob(blob, disposition)
-      response.headers.merge!(
-        'Content-Disposition' => content_disposition(blob, disposition), 'Content-Type' => blob.content_type,
-        'Content-Length' => blob.byte_size.to_s, 'Accept-Ranges' => 'none'
-      )
-      self.response_body = Enumerator.new { |yielder| blob.download { |chunk| yielder << chunk } }
     end
 
     def track_download
@@ -107,10 +99,12 @@ module BetterTogether
     end
 
     def public_file?
+      return @public_file if defined?(@public_file)
+
       policy = BetterTogether::MediaCachePolicy.for_upload(resource_instance)
       response.set_header('X-BTS-Cache-Scope', policy.cache_scope)
       response.headers['Cache-Control'] = BetterTogether::MediaCachePolicy::PRIVATE_CACHE_CONTROL unless policy.public?
-      policy.public?
+      @public_file = policy.public?
     end
   end
 end
