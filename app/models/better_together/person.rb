@@ -239,9 +239,9 @@ module BetterTogether
     enum :identity_disclosure, { anonymous: 'anonymous', named: 'named' }, prefix: true, validate: true
     validate :naming_opened_by_owner, if: :opening_name?
     # Touches from related records skip save callbacks, so they leave cached names alone.
-    before_save :note_identity_change
-    # One declaration: naming the same method twice would keep only the last.
-    after_commit :expire_identity_fragments, on: %i[update destroy], if: -> { destroyed? || @identity_changed }
+    # Decided on the instance being saved: commit callbacks can run on another copy of the record.
+    after_save :expire_identity_fragments_after_commit, unless: :previously_new_record?
+    after_destroy_commit :expire_identity_fragments
     store_attributes :preferences do
       locale String, default: I18n.default_locale.to_s
       time_zone String, default: ENV.fetch('APP_TIME_ZONE', 'America/St_Johns')
@@ -422,14 +422,14 @@ module BetterTogether
 
     # A remote or mirrored profile: its origin decides how it is shown.
     # A translated name or a new picture changes no column here, so an empty change set counts.
-    def note_identity_change
-      changed = changes_to_save.keys
-      @identity_changed = persisted? &&
-                          (changed.empty? || (changed - %w[preferences notification_preferences updated_at]).any?)
+    def expire_identity_fragments_after_commit
+      changed = saved_changes.keys
+      return if changed.any? && (changed - %w[preferences notification_preferences updated_at lock_version]).empty?
+
+      ActiveRecord.after_all_transactions_commit { expire_identity_fragments }
     end
 
     def expire_identity_fragments
-      @identity_changed = false
       BetterTogether::PersonIdentity.expire_cache_stamp
     end
 

@@ -47,8 +47,14 @@ RSpec.describe 'What naming people costs while names are protected', :no_auth do
     person.update!(theme: nil, color_mode: 'dark')
     expect(stamps).to be_empty
 
-    person.update!(name: 'A New Name')
+    BetterTogether::Person.transaction do
+      person.update!(anonymous_credits: true)
+      BetterTogether::Person.find(person.id).touch
+    end
+    expect(stamps.size).to eq(1)
+
+    person.reload.update!(name: 'A New Name')
     person.update!(privacy: 'community')
-    expect(stamps.size).to be >= 2
+    expect(stamps.size).to be >= 3
   end
 end
