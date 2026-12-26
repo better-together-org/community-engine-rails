@@ -1,0 +1,15 @@
+erDiagram
+  PLATFORM ||--o{ SEED_IMPORT : "imports into"
+  PERSON |o--o{ SEED_IMPORT : "confirms"
+  SEED_IMPORT {
+    string status
+    string filename
+    string storage_key
+    string service_name
+    string upload_id
+    bigint byte_size
+    jsonb report
+    text failure_reason
+    uuid platform_id
+    uuid confirmer_id
+  }

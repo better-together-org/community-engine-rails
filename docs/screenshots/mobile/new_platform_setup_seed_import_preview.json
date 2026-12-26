@@ -1,0 +1,48 @@
+{
+  "name": "new_platform_setup_seed_import_preview",
+  "device": "mobile",
+  "url": "/en/w/new_platform_setup/tenant-platform-7db9e83d/seed_import",
+  "title": "Import a Seed Packet (Optional) | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "new_platform_setup",
+  "flow": "new_platform_setup_seed_import_preview",
+  "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
+  "callouts": [
+    {
+      "selector": "#seed-import-plan",
+      "title": "Preview",
+      "bullets": [
+        "Nothing is written until the import is confirmed."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 448.546875,
+        "width": 461.0,
+        "height": 223.0,
+        "right": 473.0,
+        "bottom": 671.546875,
+        "center_x": 242.5,
+        "center_y": 560.046875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 448.546875,
+        "width": 461.0,
+        "height": 223.0,
+        "right": 473.0,
+        "bottom": 671.546875,
+        "center_x": 242.5,
+        "center_y": 560.046875
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 691.55,
+        "width": 270.0,
+        "height": 158,
+        "score": 585.453125
+      }
+    }
+  ]
+}

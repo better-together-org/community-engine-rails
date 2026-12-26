@@ -3103,6 +3103,14 @@ fr:
       create_steward_account:
         flash:
           please_address_errors: Veuillez corriger les erreurs ci-dessous.
+      seed_import_changed: Le paquet de cette page a été remplacé. Vérifiez de nouveau
+        l’aperçu.
+      seed_import_running: Une importation est déjà en cours.
+      storage_holds_files: 'Des fichiers sont déjà conservés dans ce compartiment
+        : son type, son adresse, son nom et sa région ne peuvent pas changer. Ses
+        clés peuvent être mises à jour.'
+      storage_not_tested: Le stockage de la plateforme n’a pas réussi son test de
+        connexion. Corrigez-le d’abord à l’étape du stockage.
       success_message: Votre nouvelle plateforme a été provisionnée avec succès.
     not_found:
       description: The page you are looking for might have been removed, had its name
@@ -5585,6 +5593,7 @@ fr:
             continue: Continuer
             import: Importer ce paquet
             refresh: Actualiser
+            retry: Réessayer
             upload: Téléverser et prévisualiser
           counts: "%{created} créés, %{unchanged} déjà présents, %{skipped} laissés
             intacts car modifiés."
@@ -5612,8 +5621,28 @@ fr:
           status:
             completed: Importation terminée.
             failed: L’importation n’a pas abouti. Rien n’a été écrit.
+            planting: Importation en cours. Cela peut prendre quelques minutes.
+            previewing: Vérification du paquet en cours.
             queued: Importation en file d’attente.
-            running: Importation en cours. Cela peut prendre quelques minutes.
+            staged: En attente de la vérification du paquet.
+            stalled: L'importation ne répond plus.
+            uploading: Téléversement en cours.
+          upload:
+            failed: Le téléversement s’est arrêté. Choisissez le même fichier et réessayez.
+            finishing: Finalisation du téléversement.
+            through_server: Téléverser par le serveur
+            unfinished: 'Téléversement inachevé : %{filename}. Choisissez le même
+              fichier pour reprendre là où il s’est arrêté.'
+            uploading: Téléversement en cours
+        seed_import_files:
+          blocked: Bloqué
+          check_again: Vérifier à nouveau
+          clear: Aucun fichier n’attend l’analyse de sécurité.
+          heading: Analyse de sécurité
+          held: Retenu pour examen
+          more: Et %{number} de plus.
+          pending: En attente d’analyse
+          waiting: 'Fichiers que personne ne peut encore ouvrir : %{number}'
         steward_account:
           buttons:
             submit: Créer le compte du responsable
@@ -5655,6 +5684,21 @@ fr:
             title: Profil du responsable
           progress:
             step_name: Compte du responsable
+        storage:
+          buttons:
+            keep_default: Conserver le stockage de l’hôte
+            test_and_use: Tester et utiliser ce compartiment
+          failed: 'Le test de connexion a échoué : %{message}'
+          hero:
+            subtitle: Choisissez le stockage avant d’importer du contenu.
+            title: Où cette plateforme conserve ses fichiers
+          intro: Conservez le stockage de l’hôte ou connectez un compartiment réservé
+            à cette plateforme. Il n’est connecté qu’après l’écriture, la lecture
+            et la suppression d’un fichier d’essai.
+          own:
+            heading: Utiliser un compartiment propre à la plateforme
+          progress:
+            step_name: Stockage
         welcome:
           buttons:
             next: Étape suivante

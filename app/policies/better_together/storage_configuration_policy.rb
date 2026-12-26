@@ -3,6 +3,8 @@
 module BetterTogether
   # Policy for StorageConfiguration — only platform managers may manage storage configs.
   class StorageConfigurationPolicy < ApplicationPolicy
+    include ProvisioningOperator
+
     def index?
       platform_manager?
     end
@@ -37,6 +39,20 @@ module BetterTogether
 
     def test_connection?
       platform_manager?
+    end
+
+    # Choosing a platform's storage in the setup wizard. Once setup is finished only that platform's managers may.
+    def provision?
+      return false unless user.present? && target_platform.present?
+
+      platform_manager? || provisioning_operator?(target_platform)
+    end
+
+    # Stored credentials are never listed across platforms; screens read one platform's own configurations.
+    class Scope < ApplicationPolicy::Scope
+      def resolve
+        scope.none
+      end
     end
 
     private

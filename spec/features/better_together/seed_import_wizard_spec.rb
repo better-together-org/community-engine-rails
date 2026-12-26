@@ -1,0 +1,127 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# The operator's seed import journey in the new platform wizard (acceptance criteria IMP-2 to IMP-5).
+RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibility, :js, retry: 0 do
+  include BetterTogether::CapybaraFeatureHelpers
+  include NewPlatformSetupDriving
+
+  let(:locale) { I18n.default_locale }
+  let(:work_dir) { Dir.mktmpdir('seed-import-feature') }
+  let(:archive) do
+    File.join(work_dir, 'packet.tar.gz').tap do |path|
+      build_packet(File.join(work_dir, 'src'), id: "feature-#{SecureRandom.hex(4)}", records: nav_records)
+      entries = Dir.glob('**/*', base: File.join(work_dir, 'src')).select { |f| File.file?(File.join(work_dir, 'src', f)) }
+                   .map { |f| [f, File.binread(File.join(work_dir, 'src', f))] }
+      tar_gz(path, entries)
+    end
+  end
+
+  before do
+    configure_host_platform
+    find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager)
+    capybara_login_as_platform_manager
+  end
+
+  after { FileUtils.remove_entry(work_dir) }
+
+  def upload_packet
+    draft = drive_to_seed_import
+    attach_file 'seed_import_packet', archive
+    find('#new-platform-setup-seed-import-submit-btn').click
+    expect(page).to have_css('#seed-import-progress', wait: 10)
+    wait_for_subscription
+    BetterTogether::SeedImport.current_for(draft)
+  end
+
+  def wait_for_subscription
+    expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all, wait: 10)
+  end
+
+  it 'IMP-1 uploads in parts from the page when storage is S3', :aggregate_failures do
+    client = stub_s3_storage
+    client.stub_responses(:list_parts, parts: [], is_truncated: false)
+    draft = drive_to_seed_import
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+
+    attach_file 'seed_import_packet', archive
+    find('#new-platform-setup-seed-import-submit-btn').click
+
+    # The stubbed store takes no parts, so this stops after the upload has been opened and shown.
+    expect(page).to have_css('#seed-upload-progress:not([hidden])', wait: 10)
+    expect(page).to have_css('#seed-upload-progress[aria-valuenow="0"]', wait: 10)
+    expect(page).to have_css('#seed-upload-through-server-btn', wait: 30)
+    expect(BetterTogether::SeedImport.current_for(draft)).to be_uploading
+
+    find('#seed-upload-through-server-btn').click
+    expect(page).to have_css('#seed-import-progress', wait: 10)
+  end
+
+  it 'IMP-2 checks in the background, previews, and imports after confirmation', :aggregate_failures do
+    import = upload_packet
+    BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+
+    expect(page).to have_css('#seed-import-plan-created', wait: 10)
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+
+    find('#new-platform-setup-seed-import-confirm-btn').click
+    expect(page).to have_css('#seed-import-progress', wait: 10)
+    wait_for_subscription
+    BetterTogether::Seeds::PlantJob.perform_now(import.id)
+
+    expect(page).to have_css('#seed-import-result.alert-success', wait: 10)
+    expect(BetterTogether::NavigationItem.where(platform: import.platform, identifier: 'nav-home')).to exist
+  end
+
+  it 'IMP-3 shows the phase and counts live, and the same state after a reload', :aggregate_failures do
+    import = upload_packet
+    import.update!(status: 'planting')
+    planting = I18n.t('better_together.wizard_step_definitions.new_platform_setup.seed_import.status.planting')
+    expect(page).to have_css('#seed-import-progress', text: planting, wait: 10)
+
+    wait_for_subscription
+    BetterTogether::Seeds::ImportProgress.new(import).call(3, 7)
+    expect(page).to have_css('#seed-import-progress-count', text: '3 / 7', wait: 10)
+
+    import.with_run_lock do
+      page.refresh
+      expect(page).to have_css('#seed-import-progress', wait: 10)
+    end
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+  end
+
+  it 'IMP-3 reloads itself when a signal was missed, and only then', :aggregate_failures do
+    import = upload_packet
+    page.execute_script("document.querySelector('turbo-cable-stream-source').remove()")
+    page.execute_script("document.getElementById('seed-import-progress')" \
+                        ".setAttribute('data-better_together--auto-refresh-interval-value', '500')")
+    page.execute_script("const el = document.getElementById('seed-import-progress'); el.replaceWith(el.cloneNode(true))")
+    page.execute_script('window.btMarker = true')
+    sleep 1.5
+    expect(page.evaluate_script('window.btMarker')).to be(true)
+    expect(page).to have_css('#seed-import-progress')
+
+    import.update_columns(status: 'previewed', report: { 'errors' => [] })
+
+    expect(page).to have_css('#seed-import-plan', wait: 10)
+  end
+
+  it 'IMP-4 states why a check failed and lets the operator retry', :aggregate_failures do
+    import = upload_packet
+    BetterTogether::Seeds::PacketStore.delete(import)
+    BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+
+    expect(page).to have_css('#seed-import-failure-reason', wait: 10)
+    expect(page).to have_css('#new-platform-setup-seed-import-retry-btn')
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+  end
+
+  it 'IMP-5 offers a retry when an interrupted import stops reporting' do
+    import = upload_packet
+    import.update_columns(status: 'planting', updated_at: 2.hours.ago)
+    visit better_together.new_platform_setup_step_seed_import_path(platform_id: import.platform.to_param, locale:)
+
+    expect(page).to have_css('#new-platform-setup-seed-import-retry-btn', wait: 10)
+  end
+end

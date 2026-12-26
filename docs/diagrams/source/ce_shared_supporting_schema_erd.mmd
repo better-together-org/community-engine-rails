@@ -89,6 +89,8 @@ erDiagram
   EXT_PLATFORM o|--o{ QUOTA_USAGES : "platform / platform_id"
   QUOTAS ||--o{ QUOTA_USAGES : "quota / quota_id"
   EXT_PLATFORM ||--o{ REDIRECTS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ SEED_IMPORTS : "platform / platform_id"
+  EXT_PERSON o|--o{ SEED_IMPORTS : "confirmer / confirmer_id"
   EXT_PLATFORM ||--o{ SEED_PROVENANCES : "platform / platform_id"
   EXT_SEED o|--o{ SEED_PROVENANCES : "seed / seed_id"
   EXT_SEED_PLANTING o|--o{ SEED_PROVENANCES : "seed_planting / seed_planting_id"
@@ -526,6 +528,19 @@ erDiagram
     hit_count integer
     status integer
     last_hit_at datetime
+  }
+
+  SEED_IMPORTS {
+    upload_id string
+    confirmer_id uuid
+    platform_id uuid
+    filename string
+    service_name string
+    status string
+    storage_key string
+    failure_reason text
+    byte_size integer
+    report jsonb
   }
 
   SEED_PROVENANCES {

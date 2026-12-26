@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:37:46Z",
+  "generated_at": "2026-12-26T01:55:57Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -4172,6 +4172,12 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::SeedImport",
+          "to": "BetterTogether::Person",
+          "label": "confirmer (confirmer_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::PersonMessagingGrant",
           "to": "BetterTogether::Person",
           "label": "grantor (grantor_id)",
@@ -8207,6 +8213,12 @@
         },
         {
           "from": "BetterTogether::ShortLink",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::SeedImport",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -34022,6 +34034,99 @@
           "shared_table_group_size": 22
         },
         {
+          "name": "BetterTogether::SeedImport",
+          "label": "SeedImport",
+          "source_path": "app/models/better_together/seed_import.rb",
+          "table_name": "better_together_seed_imports",
+          "columns": [
+            [
+              "confirmer_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "filename",
+              "string"
+            ],
+            [
+              "service_name",
+              "string"
+            ],
+            [
+              "status",
+              "string"
+            ],
+            [
+              "storage_key",
+              "string"
+            ],
+            [
+              "failure_reason",
+              "text"
+            ],
+            [
+              "byte_size",
+              "integer"
+            ],
+            [
+              "report",
+              "jsonb"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "InclusionValidator: status (in=[\"staged\", \"previewing\", \"previewed\", \"queued\", \"planting\", \"completed\", \"failed\", \"cancelled\"])"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "confirmer",
+              "foreign_key": "confirmer_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "confirmer",
+              "foreign_key": "confirmer_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::SeedProvenance",
           "label": "SeedProvenance",
           "source_path": "app/models/better_together/seed_provenance.rb",
@@ -36657,6 +36762,7 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "ShortLink",
+            "SeedImport",
             "QuotaReservation",
             "QuotaBalance",
             "Quota",
@@ -37448,6 +37554,7 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "ShortLink",
+            "SeedImport",
             "QuotaReservation",
             "QuotaBalance",
             "Quota",
@@ -37654,6 +37761,7 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "ShortLink",
+            "SeedImport",
             "QuotaReservation",
             "QuotaBalance",
             "Quota",
@@ -38398,6 +38506,18 @@
         },
         {
           "from": "BetterTogether::SafetyReportSubmittedNotifier::Notification",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::SeedImport",
+          "to": "BetterTogether::Person",
+          "label": "confirmer (confirmer_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::SeedImport",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

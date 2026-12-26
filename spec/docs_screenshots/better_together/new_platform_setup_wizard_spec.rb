@@ -20,6 +20,8 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
                retry: 0,
                type: :feature do
   include BetterTogether::CapybaraFeatureHelpers
+  include NewPlatformSetupDriving
+  include ContentSecurityScanningHelpers
 
   let(:manager) { find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager) }
   let(:host_platform) do
@@ -85,6 +87,11 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
 
   def skip_invite_members_step
     find('#new-platform-setup-invite-members-skip-btn').click
+    expect(page).to have_current_path(%r{/storage\z}, wait: 10)
+  end
+
+  def keep_default_storage_step
+    find('#new-platform-setup-storage-default-btn').click
     expect(page).to have_current_path(%r{/seed_import\z}, wait: 10)
   end
 
@@ -419,7 +426,35 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
   end
 
   # ---------------------------------------------------------------------------
-  # Step 6 — seed_import (optional)
+  # Step 6 — storage (optional)
+  # ---------------------------------------------------------------------------
+  it 'captures the storage step' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_storage',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_storage', role: 'platform_manager'),
+      callouts: [
+        { id: 'default', selector: '#new-platform-setup-storage-default-btn', title: "Host's storage",
+          bullets: ['The default: files are kept with the host.'] },
+        { id: 'bucket', selector: '#new-platform-setup-storage-submit-btn', title: 'Own bucket',
+          bullets: ['Used only after a test file can be written, read and deleted.'] }
+      ]
+    ) do
+      suffix = SecureRandom.hex(4)
+
+      capybara_login_as_platform_manager
+      visit better_together.new_platform_setup_path(locale: I18n.default_locale)
+      advance_past_welcome
+      fill_in_platform_identity_and_submit(suffix:)
+      skip_domain_step
+      fill_in_steward_account_and_submit(suffix:)
+      skip_invite_members_step
+      expect(page).to have_css('#new-platform-setup-storage-form', wait: 10)
+    end
+  end
+
+  # ---------------------------------------------------------------------------
+  # Step 7 — seed_import (optional)
   # ---------------------------------------------------------------------------
   it 'captures the seed_import step' do
     BetterTogether::CapybaraScreenshotEngine.capture(
@@ -468,13 +503,92 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       skip_domain_step
       fill_in_steward_account_and_submit(suffix:)
       skip_invite_members_step
+      keep_default_storage_step
       expect(page).to have_css('#seed_import_packet', wait: 10)
     end
   end
 
+  # A draft platform on the seed import step with an import already in the given state.
+  def visit_seed_import_with(**attributes)
+    capybara_login_as_platform_manager
+    draft = drive_to_seed_import
+    create(:better_together_seed_import, platform: draft, **attributes)
+    visit better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale: I18n.default_locale)
+  end
+
+  it 'captures the seed_import step while importing, with counts' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_seed_import_importing',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_seed_import_importing', role: 'platform_manager'),
+      callouts: [{ id: 'progress', selector: '#seed-import-progress', title: 'Live progress',
+                   bullets: ['The phase and the number of records done update without reloading.'] }]
+    ) do
+      visit_seed_import_with(status: 'planting')
+      expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all, wait: 10)
+      BetterTogether::Seeds::ImportProgress.new(BetterTogether::SeedImport.latest_first.first).call(1200, 7000)
+      expect(page).to have_css('#seed-import-progress-count', text: '1200 / 7000', wait: 10)
+    end
+  end
+
+  {
+    'checking' => [{ status: 'previewing' }, '#seed-import-progress', 'Checking', 'The packet is checked in the background.'],
+    'preview' => [{ status: 'previewed',
+                    report: { packet: 'site-content', mode: 'merge', created: 12, updated: 0, unchanged: 3, skipped_edited: 0, errors: [] } },
+                  '#seed-import-plan', 'Preview', 'Nothing is written until the import is confirmed.'],
+    'failed' => [{ status: 'failed', failure_reason: 'The stored packet could not be read.' },
+                 '#seed-import-result', 'Why it failed', 'The reason is shown and the check can be run again.']
+  }.each do |state, (attributes, selector, title, bullet)|
+    it "captures the seed_import step while #{state}" do
+      BetterTogether::CapybaraScreenshotEngine.capture(
+        "new_platform_setup_seed_import_#{state}",
+        device: :both,
+        metadata: screenshot_metadata(flow: "new_platform_setup_seed_import_#{state}", role: 'platform_manager'),
+        callouts: [{ id: state, selector:, title:, bullets: [bullet] }]
+      ) do
+        visit_seed_import_with(**attributes)
+        expect(page).to have_css(selector, wait: 10)
+      end
+    end
+  end
+
   # ---------------------------------------------------------------------------
-  # Step 7 — review_and_launch
+  # Step 8 — review_and_launch
   # ---------------------------------------------------------------------------
+  it 'captures the seed_import step with an unfinished direct upload' do
+    stub_s3_storage
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_seed_import_unfinished',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_seed_import_unfinished', role: 'platform_manager'),
+      callouts: [{ id: 'unfinished', selector: '#seed-import-unfinished', title: 'Resumable upload',
+                   bullets: ['Choosing the same file sends only the parts storage does not hold.'] }]
+    ) do
+      visit_seed_import_with(status: 'uploading', filename: 'packet.tar.gz')
+      expect(page).to have_css('#seed-import-unfinished', wait: 10)
+      page.execute_script("document.getElementById('seed-import-unfinished').scrollIntoView({block: 'center'})")
+    end
+  end
+
+  it 'captures the seed_import step with files still waiting for a scan' do
+    allow(BetterTogether::ContentSecurity::Configuration).to receive(:enabled?).and_return(true)
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_seed_import_waiting_files',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_seed_import_waiting_files', role: 'platform_manager'),
+      callouts: [{ id: 'waiting', selector: '#seed-import-files', title: 'Files still held',
+                   bullets: ['Each file stays closed until its scan passes.'] }]
+    ) do
+      visit_seed_import_with(status: 'completed', report: { created: 12 })
+      platform = BetterTogether::SeedImport.order(:created_at).last.platform
+      scanned_file(platform, 'annual-report.pdf', 'pending_scan')
+      scanned_file(platform, 'poster.pdf', 'review_required')
+      visit better_together.new_platform_setup_step_seed_import_path(platform_id: platform.to_param, locale: I18n.default_locale)
+      expect(page).to have_css('#seed-import-files-list', wait: 10)
+      page.execute_script("document.getElementById('seed-import-files').scrollIntoView({block: 'center'})")
+    end
+  end
+
   it 'captures the review_and_launch step' do
     BetterTogether::CapybaraScreenshotEngine.capture(
       'new_platform_setup_review_and_launch',
@@ -524,6 +638,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       skip_domain_step
       fill_in_steward_account_and_submit(suffix:)
       skip_invite_members_step
+      keep_default_storage_step
       skip_seed_import_step
       expect(page).to have_css('#new-platform-setup-launch-btn', wait: 10)
     end

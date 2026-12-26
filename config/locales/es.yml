@@ -3082,6 +3082,13 @@ es:
       create_steward_account:
         flash:
           please_address_errors: Por favor, corrija los errores a continuación.
+      seed_import_changed: El paquete de esta página fue reemplazado. Revisa la vista
+        previa de nuevo.
+      seed_import_running: Ya hay una importación en curso.
+      storage_holds_files: Ya hay archivos guardados en este bucket, así que su tipo,
+        dirección, nombre y región no se pueden cambiar. Sus claves sí se pueden actualizar.
+      storage_not_tested: El almacenamiento de la plataforma no ha superado la prueba
+        de conexión. Corrígelo primero en el paso de almacenamiento.
       success_message: Tu nueva plataforma se ha aprovisionado correctamente.
     not_found:
       description: La página que buscas pudo haber sido eliminada, cambiada o está
@@ -5534,6 +5541,7 @@ es:
             continue: Continuar
             import: Importar este paquete
             refresh: Actualizar
+            retry: Intentar de nuevo
             upload: Subir y previsualizar
           counts: "%{created} creados, %{unchanged} ya presentes, %{skipped} sin tocar
             por haber sido editados."
@@ -5561,8 +5569,28 @@ es:
           status:
             completed: Importación terminada.
             failed: La importación no se completó. No se escribió nada.
+            planting: Importando. Esto puede tardar unos minutos.
+            previewing: Revisando el paquete.
             queued: Importación en cola.
-            running: Importando. Esto puede tardar unos minutos.
+            staged: Esperando para revisar el paquete.
+            stalled: La importación dejó de responder.
+            uploading: Carga en curso.
+          upload:
+            failed: La carga se detuvo. Elija el mismo archivo e inténtelo de nuevo.
+            finishing: Finalizando la carga.
+            through_server: Cargar a través del servidor
+            unfinished: 'Carga sin terminar: %{filename}. Elija el mismo archivo para
+              continuar donde se detuvo.'
+            uploading: Cargando
+        seed_import_files:
+          blocked: Bloqueado
+          check_again: Comprobar de nuevo
+          clear: Ningún archivo espera el análisis de seguridad.
+          heading: Análisis de seguridad
+          held: Retenido para revisión
+          more: Y %{number} más.
+          pending: Esperando análisis
+          waiting: 'Archivos que todavía no se pueden abrir: %{number}'
         steward_account:
           buttons:
             submit: Crear cuenta de responsable
@@ -5603,6 +5631,21 @@ es:
             title: Perfil del responsable
           progress:
             step_name: Cuenta de responsable
+        storage:
+          buttons:
+            keep_default: Mantener el almacenamiento del anfitrión
+            test_and_use: Probar y usar este bucket
+          failed: 'La prueba de conexión falló: %{message}'
+          hero:
+            subtitle: Elige el almacenamiento antes de importar contenido.
+            title: Dónde guarda sus archivos esta plataforma
+          intro: Mantén el almacenamiento del anfitrión o conecta un bucket exclusivo
+            de esta plataforma. El bucket se conecta solo después de escribir, leer
+            y eliminar un archivo de prueba.
+          own:
+            heading: Usar un bucket propio de la plataforma
+          progress:
+            step_name: Almacenamiento
         welcome:
           buttons:
             next: Siguiente paso

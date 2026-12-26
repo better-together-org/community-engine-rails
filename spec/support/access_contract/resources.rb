@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, UploadProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe, SeedImportProbe, StorageConfigurationProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -422,6 +422,82 @@ module AccessContractProbe
         upload.save!
         BetterTogether::Upload.where(id: upload.id).update_all(privacy:)
         upload.reload
+      end
+    end
+
+    # A hosted platform's seed import, while the platform is still being set up and once setup is finished.
+    class SeedImportProbe < Base
+      KEY = 'seed_import'
+      POLICY = 'BetterTogether::SeedImportPolicy'
+      MODEL = 'BetterTogether::SeedImport'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? new], 'update' => %i[update? subject],
+        'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::SeedImport.new(platform: @platforms.fetch('setting_up')) if target == :new
+
+        @imports.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        @platforms = %w[setting_up set_up].to_h { |state| [state, tenant(finished: state == 'set_up')] }
+        @imports = @platforms.transform_values { |platform| create(:better_together_seed_import, platform:) }
+      end
+
+      def tenant(finished:)
+        platform = create(:better_together_platform)
+        BetterTogether::NewPlatformSetupWizardBuilder.build(platform:, success_path: '/', success_message: 'Done.')
+        return platform unless finished
+
+        BetterTogether::Wizard.for_platform(platform)
+                              .find_by(identifier: BetterTogether::NewPlatformSetupWizardBuilder::IDENTIFIER)
+                              .update!(current_completions: 1, last_completed_at: Time.current)
+        platform
+      end
+
+      def applicable?(persona, state)
+        return false if %w[record_owner blocked_user].include?(persona)
+
+        state != 'new' || persona.present?
+      end
+    end
+
+    # A hosted platform's storage settings, during and after setup.
+    class StorageConfigurationProbe < SeedImportProbe
+      KEY = 'storage_configuration'
+      POLICY = 'BetterTogether::StorageConfigurationPolicy'
+      MODEL = 'BetterTogether::StorageConfiguration'
+      ACTIONS = {
+        'provision' => %i[provision? subject],
+        'index' => %i[index? subject],
+        'show' => %i[show? subject],
+        'new' => %i[new? new],
+        'create' => %i[create? new],
+        'edit' => %i[edit? subject],
+        'update' => %i[update? subject],
+        'destroy' => %i[destroy? subject],
+        'activate' => %i[activate? subject],
+        'test_connection' => %i[test_connection? subject],
+        'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::StorageConfiguration.new(platform: @platforms.fetch('setting_up')) if target == :new
+
+        @configurations.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        @platforms = %w[setting_up set_up].to_h { |state| [state, tenant(finished: state == 'set_up')] }
+        @configurations = @platforms.transform_values do |platform|
+          platform.storage_configurations.create!(name: 'Probe storage', service_type: 'local')
+        end
       end
     end
 

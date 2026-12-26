@@ -15,66 +15,116 @@
         <div id="seed-import-error" class="alert alert-danger" role="alert"><%= @seed_import_error %></div>
       <% end %>
 
-      <% status = @import_state&.dig(:status) %>
-      <% if %w[queued running].include?(status) %>
-        <div id="seed-import-progress" class="alert alert-info" role="status">
-          <%= t(".status.#{status}") %>
+      <% import = @seed_import %>
+      <% report = import&.report_data || {} %>
+      <% if import&.live? %>
+        <% progress = BetterTogether::Seeds::ImportProgress.read(import) if import.planting? %>
+        <% turbo_refreshes_with method: :morph, scroll: :preserve %>
+        <%= turbo_stream_from @platform, :seed_import, channel: BetterTogether::SeedImportChannel,
+                                                       id: "seed-import-stream-#{@platform.id}", data: { turbo_permanent: true } %>
+        <%# The count sits outside the live region, so only a change of phase is announced. %>
+        <div id="seed-import-progress" class="alert alert-info" data-controller="better_together--auto-refresh"
+             data-better_together--auto-refresh-state-value="<%= import.status %>">
+          <span id="seed-import-phase" role="status"><%= t(".status.#{import.status}") %></span>
+          <span id="seed-import-progress-count" class="ms-1" data-better_together--auto-refresh-target="count"><%= "#{progress[:done]} / #{progress[:total]}" if progress %></span>
           <%= link_to t('.buttons.refresh'), new_platform_setup_step_seed_import_path(platform_id: @platform.to_param), id: 'seed-import-refresh-btn', class: 'alert-link ms-2' %>
         </div>
-      <% elsif status == 'completed' || status == 'failed' %>
-        <% report = @import_state[:report] || {} %>
-        <div id="seed-import-result" class="alert <%= status == 'completed' ? 'alert-success' : 'alert-danger' %>" role="status">
-          <p class="mb-1 fw-bold"><%= t(".status.#{status}") %></p>
-          <% if status == 'completed' %>
+      <% elsif import&.completed? || import&.failed? || import&.stalled? %>
+        <div id="seed-import-result" class="alert <%= import.completed? ? 'alert-success' : 'alert-danger' %>" role="status">
+          <p class="mb-1 fw-bold"><%= t(".status.#{import.stalled? ? 'stalled' : import.status}") %></p>
+          <% if import.completed? %>
             <p class="mb-0"><%= t('.counts', created: report[:created].to_i, unchanged: report[:unchanged].to_i, skipped: report[:skipped_edited].to_i) %></p>
+          <% end %>
+          <% if import.failure_reason.present? %>
+            <p id="seed-import-failure-reason" class="mb-0 small"><%= import.failure_reason %></p>
           <% end %>
           <% Array(report[:errors]).first(10).each do |error| %>
             <p class="mb-0 small"><%= [error[:record], error[:message]].compact.join(': ') %></p>
           <% end %>
         </div>
-      <% elsif @staged_plan %>
+        <% if import.completed? && BetterTogether::ContentSecurity::Configuration.enabled? %>
+          <%= render 'better_together/wizard_step_definitions/new_platform_setup/seed_import_files', import: import %>
+        <% end %>
+        <% if import.retryable? %>
+          <%= button_to t('.buttons.retry'), new_platform_setup_step_retry_seed_import_path(platform_id: @platform.to_param),
+                        method: :post, params: { import_id: import.id }, id: 'new-platform-setup-seed-import-retry-btn', class: 'btn btn-primary mb-3' %>
+        <% end %>
+      <% elsif import&.previewed? %>
         <div id="seed-import-plan" class="card mb-3">
           <div class="card-body">
             <h2 class="h5"><%= t('.plan.heading') %></h2>
-            <p class="small text-muted mb-2"><%= t('.plan.packet', packet: @staged_plan[:packet], mode: @staged_plan[:mode]) %></p>
+            <p class="small text-muted mb-2"><%= t('.plan.packet', packet: report[:packet], mode: report[:mode]) %></p>
             <dl class="row mb-0">
               <% %i[created updated unchanged skipped_edited].each do |key| %>
                 <dt class="col-8"><%= t(".plan.#{key}") %></dt>
-                <dd id="seed-import-plan-<%= key.to_s.dasherize %>" class="col-4"><%= @staged_plan[key].to_i %></dd>
+                <dd id="seed-import-plan-<%= key.to_s.dasherize %>" class="col-4"><%= report[key].to_i %></dd>
               <% end %>
             </dl>
-            <% Array(@staged_plan[:errors]).first(10).each do |error| %>
+            <% Array(report[:errors]).first(10).each do |error| %>
               <p class="text-danger small mb-0"><%= [error[:record], error[:message]].compact.join(': ') %></p>
             <% end %>
-            <% Array(@staged_plan[:warnings]).first(5).each do |warning| %>
+            <% Array(report[:warnings]).first(5).each do |warning| %>
               <p class="text-warning small mb-0"><%= warning.is_a?(Hash) ? [warning[:record], warning[:message]].compact.join(': ') : warning %></p>
             <% end %>
           </div>
         </div>
-        <% if @staged_plan[:errors].blank? %>
+        <% if import.ready_to_plant? %>
           <%= button_to t('.buttons.import'), new_platform_setup_step_confirm_seed_import_path(platform_id: @platform.to_param),
-                        method: :post, id: 'new-platform-setup-seed-import-confirm-btn', class: 'btn btn-primary mb-3' %>
+                        method: :post, params: { import_id: import.id }, id: 'new-platform-setup-seed-import-confirm-btn', class: 'btn btn-primary mb-3' %>
         <% end %>
       <% end %>
 
-      <% unless %w[queued running completed].include?(status) %>
+      <% unless import&.completed? || (import&.live?) %>
+        <% if @open_upload %>
+          <div id="seed-import-unfinished" class="alert alert-warning" role="status">
+            <%= t('.upload.unfinished', filename: @open_upload.filename) %>
+          </div>
+        <% end %>
+        <%# Written as full attribute names: a data hash would turn the controller's underscore into a hyphen. %>
+        <% prefix = 'better_together--seed-upload' %>
+        <% target = ->(name) { @direct_upload ? { "data-#{prefix}-target": name } : {} } %>
+        <% upload_attributes = {} %>
+        <% if @direct_upload %>
+          <%# A fresh load, so the policy that lets the browser reach the bucket is in force. %>
+          <% content_for :head, tag.meta(name: 'turbo-visit-control', content: 'reload') %>
+          <% upload_attributes = {
+               'data-controller': prefix, 'data-turbo': 'false', 'data-action': "submit->#{prefix}#submit",
+               "data-#{prefix}-start-url-value": new_platform_setup_step_start_seed_upload_path(platform_id: @platform.to_param),
+               "data-#{prefix}-part-url-value": new_platform_setup_step_sign_seed_upload_part_path(platform_id: @platform.to_param),
+               "data-#{prefix}-complete-url-value": new_platform_setup_step_complete_seed_upload_path(platform_id: @platform.to_param),
+               "data-#{prefix}-uploading-value": t('.upload.uploading'), "data-#{prefix}-finishing-value": t('.upload.finishing'),
+               "data-#{prefix}-failed-value": t('.upload.failed') } %>
+        <% end %>
         <%= form_with url: new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
-                      method: :post, multipart: true, id: 'seed-import-upload-form' do |f| %>
+                      method: :post, multipart: true, id: 'seed-import-upload-form', html: upload_attributes do |f| %>
           <div class="mb-3">
             <%= f.label :packet, t('.fields.packet.label'), for: 'seed_import_packet', class: 'form-label' %>
-            <%= f.file_field :packet, id: 'seed_import_packet', accept: '.tar.gz,.tgz,application/gzip', class: 'form-control',
-                             'aria-describedby': 'seed_import_packet_help' %>
+            <%= f.file_field :packet, id: 'seed_import_packet', accept: '.tar.gz,.tgz,application/gzip', class: 'form-control', required: true,
+                             'aria-describedby': 'seed_import_packet_help', **target.call('file') %>
             <small id="seed_import_packet_help" class="form-text text-muted"><%= t('.fields.packet.help') %></small>
           </div>
+          <% if @direct_upload %>
+            <div id="seed-upload-progress" class="progress mb-1" role="progressbar" aria-label="<%= t('.upload.uploading') %>"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden data-better_together--seed-upload-target="progress">
+              <div class="progress-bar" style="width: 0" data-better_together--seed-upload-target="bar">0%</div>
+            </div>
+            <p id="seed-upload-status" class="small mb-1" role="status" data-better_together--seed-upload-target="status"></p>
+            <p id="seed-upload-error" class="alert alert-danger" role="alert" hidden data-better_together--seed-upload-target="error"></p>
+            <button type="button" id="seed-upload-through-server-btn" class="btn btn-link px-0" hidden
+                    data-better_together--seed-upload-target="fallback" data-action="better_together--seed-upload#throughServer">
+              <%= t('.upload.through_server') %>
+            </button>
+          <% end %>
           <div class="d-flex gap-2 mt-3">
-            <%= f.submit t('.buttons.upload'), id: 'new-platform-setup-seed-import-submit-btn', class: 'btn btn-outline-primary' %>
+            <%= f.submit t('.buttons.upload'), id: 'new-platform-setup-seed-import-submit-btn', class: 'btn btn-outline-primary',
+                         **target.call('submit') %>
           </div>
         <% end %>
       <% end %>
 
       <%= button_to t('.buttons.continue'), new_platform_setup_step_create_seed_import_path(platform_id: @platform.to_param),
                     method: :post, params: { skip_step: '1' }, id: 'new-platform-setup-seed-import-skip-btn',
-                    class: 'btn btn-outline-secondary mt-3', disabled: %w[queued running].include?(status) %>
+                    class: 'btn btn-outline-secondary mt-3', disabled: import&.live? %>
     </div>
   </div>
 </div>

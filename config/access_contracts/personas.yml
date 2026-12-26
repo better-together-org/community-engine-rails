@@ -88,6 +88,12 @@ states:
   any:
     label: Any record
     description: Used for class-level checks (index) that do not depend on a record.
+  setting_up:
+    label: Setting up
+    description: The record belongs to a platform whose setup wizard is not finished.
+  set_up:
+    label: Set up
+    description: The record belongs to a platform whose setup is finished.
 
 outcomes:
   allow: The actor may do this.

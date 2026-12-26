@@ -2,45 +2,45 @@
 
 module BetterTogether
   module Seeds
-    # Plants the packet a steward staged in the new-platform wizard, in the background, and records the
-    # outcome on the platform so the wizard can show progress. The staged archive is removed afterwards.
+    # Plants a confirmed packet in the background. Planting is one transaction, so a run cut short by a restart
+    # leaves nothing behind and the requeued job starts again. The archive is removed once it has been planted.
     class PlantJob < ApplicationJob
       queue_as :default
 
-      def self.state(platform)
-        (platform.settings || {})['seed_import']&.deep_symbolize_keys
-      end
-
-      def perform(platform_id, planted_by_id = nil)
-        @platform = Platform.find(platform_id)
-        @staged = StagedImport.new(@platform)
-        return unless @staged.staged?
-
-        record('running')
-        report = plant(planted_by_id)
-        record(report[:errors].blank? ? 'completed' : 'failed', report)
-      rescue PacketArchive::Rejected, ArgumentError => e
-        record('failed', { errors: [{ record: 'packet', message: e.message }] })
-      rescue StandardError => e
-        record('failed', { errors: [{ record: 'packet', message: e.message }] })
-        raise
-      ensure
-        @staged&.discard!
+      def perform(import_id)
+        import = SeedImport.find_by(id: import_id)
+        import&.with_run_lock { run(import.reload) }
       end
 
       private
 
-      def plant(planted_by_id)
-        planter = planted_by_id && Person.find_by(id: planted_by_id)
-        Plant.call(path: @staged.archive_path, platform: @platform, apply: true, planted_by: planter)
+      def run(import)
+        return import.discard_archive! if import.completed?
+        return unless import.queued? || import.planting?
+
+        ImportProgress.clear(import) # a rerun must not show the last run's count
+        import.update!(status: 'planting', failure_reason: nil)
+        record(import, Current.set(platform: import.platform) { plant(import) })
+      rescue PacketArchive::Rejected, ArgumentError => e
+        import.fail!(e.message)
+      rescue StandardError => e
+        import.fail!(e.message)
+        raise
       end
 
-      def record(status, report = nil)
-        return unless @platform
+      def plant(import)
+        PacketStore.with_local_copy(import) do |path|
+          Plant.call(path:, platform: import.platform, apply: true, planted_by: import.confirmer,
+                     on_progress: ImportProgress.new(import))
+        end
+      end
 
-        summary = report&.slice(:created, :updated, :unchanged, :skipped_edited, :records, :errors)
-        value = { 'status' => status, 'report' => summary }.compact
-        @platform.update_column(:settings, (@platform.settings || {}).merge('seed_import' => value)) # rubocop:disable Rails/SkipsModelValidations
+      def record(import, report)
+        summary = report.slice(:created, :updated, :unchanged, :skipped_edited, :records, :errors)
+        return import.fail!(nil, report: summary) if report[:errors].present?
+
+        import.update!(status: 'completed', report: summary.as_json)
+        import.discard_archive!
       end
     end
   end
