@@ -1,0 +1,11 @@
+{
+  "name": "page_seo_title_field_plain",
+  "device": "desktop",
+  "url": "/en/pages/seo-title-docs-c4257d/edit",
+  "title": "Edit Mission | Pages | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "page_seo_title",
+  "flow": "page_seo_title_field_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/page_seo_title_spec.rb"
+}

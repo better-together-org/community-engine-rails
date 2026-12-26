@@ -1,0 +1,20 @@
+<% permissions_shown = @person.role_resource_permissions.first(50) %>
+<div id="permissions" class="nav-tab-pane tab-pane fade" role="tabpanel" aria-labelledby="permissions-tab">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+    <% permissions_shown.each do |role_resource_permission| %>
+      <div class="col mb-3 role-resource-permission-column">
+        <div class="card shadow-sm border-0 my-3 h-100">
+          <div class="card-body">
+            <h6 class="card-title"><%= role_resource_permission.resource_permission.identifier %></h6>
+            <p class="card-text">Role: <%= role_resource_permission.role.name %></p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <% if @person.role_resource_permissions.size > 50 %>
+    <p class="text-muted mt-2 small">
+      <%= t('better_together.people.show.memberships.showing_count', shown: permissions_shown.size, total: @person.role_resource_permissions.size) %>
+    </p>
+  <% end %>
+</div>

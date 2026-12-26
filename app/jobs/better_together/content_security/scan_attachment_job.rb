@@ -3,7 +3,7 @@
 module BetterTogether
   module ContentSecurity
     # Background job that scans an attachment blob and updates the Item lifecycle accordingly.
-    class ScanAttachmentJob < BetterTogether::ApplicationJob
+    class ScanAttachmentJob < BetterTogether::ApplicationJob # rubocop:disable Metrics/ClassLength
       queue_as :default
 
       discard_on ActiveJob::DeserializationError
@@ -13,6 +13,10 @@ module BetterTogether
       # After exhaustion the item stays pending_scan; a monitoring alert should surface stale items.
       retry_on BetterTogether::ContentSecurity::ClamAvClient::ConnectionError,
                wait: :polynomially_longer, attempts: 3
+
+      # The job can run before the file has finished uploading (it is queued from after_commit), so try again.
+      MISSING_FILE_ATTEMPTS = 6
+      retry_on ::ActiveStorage::FileNotFoundError, wait: :polynomially_longer, attempts: MISSING_FILE_ATTEMPTS
 
       def perform(item_id)
         item = BetterTogether::ContentSecurity::Item.find(item_id)
@@ -25,12 +29,18 @@ module BetterTogether
 
         # Re-raise so retry_on can handle transient connection failures without creating a safety case.
         raise BetterTogether::ContentSecurity::ClamAvClient::ConnectionError, result.error_summary if clamav_connection_error?(result)
+        raise ::ActiveStorage::FileNotFoundError, result.error_summary if retry_missing_file?(result)
 
         scan_event = create_scan_event!(item, result, started_at:, finished_at:)
         apply_result!(item, result, scan_event)
       end
 
       private
+
+      # The last attempt falls through, so a file that never arrives is recorded for review.
+      def retry_missing_file?(result)
+        result.error_class == 'ActiveStorage::FileNotFoundError' && executions < MISSING_FILE_ATTEMPTS
+      end
 
       def item_already_assessed?(item)
         item.lifecycle_state_clean? || item.lifecycle_state_quarantined? || item.lifecycle_state_blocked?
