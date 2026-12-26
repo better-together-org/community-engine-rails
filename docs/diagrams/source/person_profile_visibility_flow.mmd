@@ -1,0 +1,16 @@
+flowchart TD
+  A[Someone asks about a person] --> B{Asking for name and picture only?}
+  B -->|yes| C{May open the profile?}
+  C -->|yes| SHOW[Name and picture]
+  C -->|no| D{Shares a conversation, no block?}
+  D -->|yes| SHOW
+  D -->|no| NO[Refused]
+  B -->|no, profile page or listing| E{Is it their own profile?}
+  E -->|yes| ALLOW[Allowed]
+  E -->|no| F{Block either way?}
+  F -->|yes| NO
+  F -->|no| G{Public and platform open?}
+  G -->|yes| ALLOW
+  G -->|no| H{Signed in, shares a community, community or public?}
+  H -->|yes| ALLOW
+  H -->|no| NO

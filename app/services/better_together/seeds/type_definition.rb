@@ -14,7 +14,7 @@ module BetterTogether
       end
       Attachment = Data.define(:name, :many)
 
-      attr_reader :name, :model_name, :natural_key_columns, :natural_key_via_attribute, :within, :by_refs, :platform_column,
+      attr_reader :name, :model_name, :natural_key_columns, :natural_key_via_attribute, :within, :by_refs, :matching_attributes, :platform_column,
                   :writable_attributes, :translated_attributes, :references, :attachments,
                   :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile
 
@@ -24,6 +24,7 @@ module BetterTogether
         @natural_key_via_attribute = false
         @within = nil
         @by_refs = []
+        @matching_attributes = []
         @platform_column = :platform_id
         @writable_attributes = []
         @translated_attributes = []
@@ -43,7 +44,7 @@ module BetterTogether
       # because their value (a URL path) cannot be a protocol key.
       def find(platform:, key:, parent_refs: {}, attributes: nil)
         scope = platform_column && model.column_names.include?(platform_column.to_s) ? model.where(platform_column => platform.id) : model.all
-        return find_by_refs(scope, parent_refs) if by_refs.any?
+        return find_by_refs(scope, parent_refs, attributes) if by_refs.any?
 
         scope = scope.where(within_column => parent_refs.fetch(within).id) if within
         column = natural_key_columns.first.to_s
@@ -105,7 +106,7 @@ module BetterTogether
       end
 
       def freeze
-        [writable_attributes, translated_attributes, references, attachments, depends_on, hooks].each(&:freeze)
+        [writable_attributes, translated_attributes, references, attachments, depends_on, hooks, matching_attributes].each(&:freeze)
         super
       end
 
@@ -119,6 +120,9 @@ module BetterTogether
       # Some models normalize a key in its writer (identifier parameterizes, for example), so a lookup
       # must use the form the writer would store, or a rerun never finds what it planted.
       def stored_form(column, value)
+        # A model that normalizes a key while validating, not in its writer, says so itself.
+        return model.stored_natural_key(column, value) if model.respond_to?(:stored_natural_key)
+
         probe = model.new
         probe.public_send("#{column}=", value)
         probe.public_send(column)
@@ -130,8 +134,11 @@ module BetterTogether
         model.reflect_on_association(within).foreign_key
       end
 
-      def find_by_refs(scope, parent_refs)
+      def find_by_refs(scope, parent_refs, attributes)
         conditions = by_refs.to_h { |ref| [model.reflect_on_association(ref).foreign_key, parent_refs.fetch(ref).id] }
+        matching_attributes.each do |column|
+          conditions[column.to_s] = attributes&.dig(column.to_s) || model.column_defaults[column.to_s]
+        end
         scope.find_by(conditions)
       end
 
@@ -145,11 +152,13 @@ module BetterTogether
           @definition.instance_variable_set(:@model_name, class_name)
         end
 
-        def natural_key(*columns, within: nil, by_refs: [], via_attribute: false)
+        def natural_key(*columns, within: nil, by_refs: [], matching: [], via_attribute: false)
           @definition.instance_variable_set(:@natural_key_columns, columns)
           @definition.instance_variable_set(:@natural_key_via_attribute, via_attribute)
           @definition.instance_variable_set(:@within, within)
           @definition.instance_variable_set(:@by_refs, Array(by_refs))
+          # Plain columns that, with the referenced records, tell two join rows apart (an authorship's role).
+          @definition.instance_variable_set(:@matching_attributes, Array(matching))
         end
 
         def platform_column(column)

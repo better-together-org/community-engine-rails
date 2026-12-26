@@ -49,12 +49,18 @@ classDiagram
       concerns: BetterTogetherId, Creatable, FriendlySlug, Identifier +7
       weak refs: target: mappable, owner: seeds, owner: slugs, owner: views +7
     }
+    class BetterTogether__Geography__PlaceVersion["Geography::PlaceVersion"] {
+      <<Model>>
+      table: better_together_geography_place_versions
+      concerns: BetterTogetherId, Seedable
+      weak refs: target: place, owner: seeds
+    }
     class BetterTogether__Geography__Region["Geography::Region"] {
       <<Model>>
       table: better_together_geography_regions
       translates: description, name, slug
-      concerns: BetterTogetherId, FriendlySlug, Geography::Geospatial::One, Geography::Placeable +7
-      weak refs: owner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations +6
+      concerns: BetterTogetherId, FriendlySlug, Geography::Geospatial::One, Geography::Placeable +8
+      weak refs: owner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations +7
     }
     class BetterTogether__Geography__RegionSettlement["Geography::RegionSettlement"] {
       <<Model>>
@@ -66,8 +72,8 @@ classDiagram
       <<Model>>
       table: better_together_geography_settlements
       translates: description, name, slug
-      concerns: Attachments::Images, BetterTogetherId, FriendlySlug, Geography::Geospatial::One +10
-      weak refs: owner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations +7
+      concerns: Attachments::Images, BetterTogetherId, FriendlySlug, Geography::Geospatial::One +11
+      weak refs: owner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations +8
     }
     class BetterTogether__Geography__SettlementIdentifier["Geography::SettlementIdentifier"] {
       <<Model>>

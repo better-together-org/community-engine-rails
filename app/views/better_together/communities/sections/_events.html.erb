@@ -1,0 +1,5 @@
+<div id="events" class="tab-pane fade" role="tabpanel" aria-labelledby="events-tab">
+  <%= turbo_frame_tag 'community-events', src: events_path(community_id: @community.slug, locale: I18n.locale), loading: :lazy, target: '_top' do %>
+    <p class="text-muted"><%= t('better_together.communities.show.events.loading') %></p>
+  <% end %>
+</div>
