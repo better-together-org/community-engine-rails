@@ -271,7 +271,8 @@ module BetterTogether
       respond_to do |format|
         format.html { redirect_to @invitable_resource, notice: success_message(invitation), status: :see_other }
         format.turbo_stream { render_success_turbo_stream(status) }
-        format.json { render json: invitation, status: }
+        # The token accepts the invitation, so it goes only to the invitee.
+        format.json { render json: invitation.as_json(except: 'token'), status: }
       end
     end
 

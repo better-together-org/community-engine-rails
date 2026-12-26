@@ -56,12 +56,32 @@ RSpec.describe 'Invitation role limits', :as_user do
     expect(record.granted_role).to be_nil
   end
 
-  it "keeps the role a trusted domain grants to the invitee's address" do
-    entry = instance_double(BetterTogether::PlatformTrustedDomain, role: organizer_role)
-    allow(BetterTogether::PlatformTrustedDomain).to receive(:lookup).and_return(entry)
-    allow(community).to receive(:primary_platform).and_return(community.platform)
+  describe 'a trusted domain with a role above member' do
+    let(:community) { BetterTogether::Platform.find_by(host: true).community }
 
-    expect(invitation(organizer_role).granted_role).to eq(organizer_role)
+    before do
+      community.platform.person_platform_memberships.create!(member: create(:better_together_person), status: 'active',
+                                                             role: role('platform_manager'))
+      create(:platform_trusted_domain, platform: community.platform, domain: 'trusted.example',
+                                       role: role('community_facilitator'), role_ceiling_confirmed: true)
+    end
+
+    it 'keeps that role on the invitation an approved request sends' do
+      create(:better_together_joatu_membership_request, target: community, requestor_email: 'ann@trusted.example')
+      sent = BetterTogether::CommunityInvitation.find_by!(invitee_email: 'ann@trusted.example')
+
+      expect(sent.granted_role).to eq(role('community_facilitator'))
+    end
+
+    it 'does not give it to someone who only types such an address', :aggregate_failures do
+      hold('community_contributor')
+      typed = BetterTogether::CommunityInvitation.new(invitable: community, inviter:,
+                                                      invitee_email: 'any@trusted.example',
+                                                      role: role('community_facilitator'))
+
+      expect(typed.role_within?(inviter)).to be(false)
+      expect(typed.granted_role).to be_nil
+    end
   end
 
   describe 'the host community role at sign-up' do
