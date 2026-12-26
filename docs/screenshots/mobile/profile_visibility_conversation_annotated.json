@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_conversation_annotated",
+  "device": "mobile",
+  "url": "/en/conversations/de18b248-a4aa-48ac-a68e-07022b2f1c2e",
+  "title": "Planning the garden | Conversations | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_conversation_spec.rb",
+  "callouts": [
+    {
+      "selector": ".conversation-details .conversation-participants",
+      "title": "Private conversation partner",
+      "bullets": [
+        "Name and picture are shown. There is no link to the private profile."
+      ],
+      "target": {
+        "x": 9.0,
+        "y": 216.0,
+        "width": 482.0,
+        "height": 76.0,
+        "right": 491.0,
+        "bottom": 292.0,
+        "center_x": 250.0,
+        "center_y": 254.0
+      },
+      "avoid": {
+        "x": 9.0,
+        "y": 216.0,
+        "width": 482.0,
+        "height": 76.0,
+        "right": 491.0,
+        "bottom": 292.0,
+        "center_x": 250.0,
+        "center_y": 254.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 312.0,
+        "width": 270.0,
+        "height": 248,
+        "score": 965.0
+      }
+    }
+  ]
+}

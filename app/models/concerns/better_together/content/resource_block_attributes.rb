@@ -25,7 +25,7 @@ module BetterTogether
                   allow_blank: false
 
         validates :item_limit,
-                  numericality: { greater_than: 0, less_than_or_equal_to: 50 },
+                  numericality: { greater_than: 0, less_than_or_equal_to: ->(block) { block.class.max_item_limit } },
                   allow_nil: false
       end
 
@@ -57,6 +57,10 @@ module BetterTogether
       end
 
       module ClassMethods # rubocop:disable Style/Documentation
+        def max_item_limit
+          50
+        end
+
         def extra_permitted_attributes
           super + ResourceBlockAttributes.extra_permitted_attributes
         end
