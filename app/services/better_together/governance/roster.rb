@@ -6,7 +6,8 @@ module BetterTogether
     # counts only when it has a mandate, so ordinary community members never appear. Viewer privacy is the
     # caller's job; pass listed_only for anything public.
     module Roster
-      PRELOAD = [:governance_mandate, :role, { member: [:string_translations] }].freeze
+      PRELOAD = [:governance_mandate, { role: :string_translations },
+                 { member: [:string_translations, { profile_image_attachment: :blob }] }].freeze
 
       module_function
 

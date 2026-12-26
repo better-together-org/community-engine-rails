@@ -7,7 +7,7 @@
     <% if (data = governance_block_data(block)) %>
       <% if data[:current].any? %>
         <%= render 'better_together/content/blocks/governance/people', terms: data[:current], style: block.display_style,
-                                                                      list_class: 'governance-roster' %>
+                                                                      list_class: 'governance-roster', visible_ids: data[:visible] %>
       <% else %>
         <p class="governance-roster-empty"><%= t('better_together.content.blocks.governance.empty') %></p>
       <% end %>
@@ -15,7 +15,7 @@
       <% if data[:former].any? %>
         <h3 class="h5 mt-4"><%= t('better_together.governance.board.former') %></h3>
         <%= render 'better_together/content/blocks/governance/people', terms: data[:former], style: 'list',
-                                                                      list_class: 'governance-former' %>
+                                                                      list_class: 'governance-former', visible_ids: data[:visible] %>
       <% end %>
     <% end %>
   <% end %>

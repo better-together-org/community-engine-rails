@@ -74,32 +74,33 @@ RSpec.describe 'Governance blocks on a page', :skip_host_setup do
     expect(response.body).not_to include('Ada Penney')
   end
 
-  it 'changes its cache stamp whenever what it shows would change', :aggregate_failures do
+  # A new one each time, as each request has.
+  def stamp(block)
     helper = Class.new(ActionView::Base) do
       include BetterTogether::Content::GovernanceBlocksHelper
 
-      attr_accessor :viewer_sees
-
       def current_user = nil
       def policy_scope(model) = model.where(privacy: 'public')
-      def policy(_person) = Struct.new(:show?).new(viewer_sees)
     end.new(ActionView::LookupContext.new([]), {}, nil)
-    helper.viewer_sees = true
+
+    helper.governance_block_fingerprint(block)
+  end
+
+  it 'changes its cache stamp whenever what it shows would change', :aggregate_failures do
     block = BetterTogether::Content::GovernanceOfficesBlock.create!(privacy: 'public', body_id: board.id)
-    stamp = -> { helper.governance_block_fingerprint(block) }
-    seat('Ada Penney', 'governing_body_president')
-    before = stamp.call
+    president = seat('Ada Penney', 'governing_body_president')
+    before = stamp(block)
 
     seat('Hidden Person', 'governing_body_treasurer', listed: false)
-    expect(stamp.call).not_to eq(before)
+    expect(stamp(block)).not_to eq(before)
 
-    listed = stamp.call
-    helper.viewer_sees = false
-    expect(stamp.call).not_to eq(listed)
+    listed = stamp(block)
+    president.membership.member.update_columns(privacy: 'private')
+    expect(stamp(block)).not_to eq(listed)
 
-    seen = stamp.call
+    seen = stamp(block)
     board.update_columns(privacy: 'private')
-    expect(stamp.call).not_to eq(seen)
+    expect(stamp(block)).not_to eq(seen)
   end
 
   it "names only a body on the block's own platform" do

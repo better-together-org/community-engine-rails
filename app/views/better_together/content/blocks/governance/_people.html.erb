@@ -1,8 +1,8 @@
-<%# locals: (terms:, style:, list_class:) -%>
+<%# locals: (terms:, style:, list_class:, visible_ids:) -%>
 <ul class="list-unstyled <%= list_class %> <%= style == 'grid' ? 'row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4' : 'vstack gap-2' %>">
   <% terms.each do |term| %>
     <% person = term.member %>
-    <% visible = governance_profile_visible?(person) %>
+    <% visible = visible_ids.include?(person.id) %>
     <li class="governance-holder <%= 'col' if style == 'grid' %>" id="<%= dom_id(term, :holder) %>">
       <div class="<%= 'card h-100 text-center p-3' if style == 'grid' %>">
         <% if style == 'grid' && visible %>
