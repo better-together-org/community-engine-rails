@@ -106,4 +106,47 @@ RSpec.describe 'Support queue', :as_platform_manager, :support_platforms do
     expect(response).to have_http_status(:not_found)
     expect(response.body).not_to include('Please help')
   end
+
+  it 'keeps a rejected note out of the reply box' do
+    post better_together.support_request_messages_path(support_request, locale:),
+         params: { support_message: { body: "secret #{'x' * 20_000}", kind: 'internal_note' } }
+
+    dom = Nokogiri::HTML(response.body)
+    expect(dom.at_css('#support_message_body').text).not_to include('secret')
+    expect(dom.at_css('#support_note_body').text).to include('secret')
+  end
+
+  it 'does not put back a status that changed while the page was open' do
+    colleague = host_staff.person
+    support_request.update!(status: 'open')
+
+    patch better_together.update_support_queue_item_path(support_request, locale:),
+          params: { support_request: { status: 'waiting_on_requester', seen_status: 'waiting_on_requester',
+                                       assignee_id: colleague.id, seen_assignee_id: '' } }
+
+    expect(support_request.reload).to have_attributes(status: 'open', assignee_id: colleague.id)
+  end
+
+  it 'does not move the requester’s list when a note is added' do
+    support_request.update_columns(updated_at: 1.month.ago)
+
+    post better_together.support_request_messages_path(support_request, locale:),
+         params: { support_message: { body: 'Quiet note', kind: 'internal_note' } }
+
+    expect(support_request.reload.updated_at).to be < 1.week.ago
+  end
+
+  it 'says so when the chosen person can no longer be assigned' do
+    patch better_together.update_support_queue_item_path(support_request, locale:),
+          params: { support_request: { assignee_id: create(:better_together_user).person.id } }
+
+    expect(support_request.reload.assignee_id).to be_nil
+    expect(flash[:alert]).to eq(I18n.t('better_together.support.notices.assignee_unavailable'))
+  end
+
+  it 'answers an empty update with a bad request' do
+    patch better_together.update_support_queue_item_path(support_request, locale:)
+
+    expect(response).to have_http_status(:bad_request)
+  end
 end

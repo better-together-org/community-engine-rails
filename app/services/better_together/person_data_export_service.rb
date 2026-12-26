@@ -112,7 +112,8 @@ module BetterTogether
 
     # What the person asked and what was said to them. Staff internal notes are not included.
     def support_requests
-      BetterTogether::SupportRequest.where(requester_id: person.id).includes(:messages).map do |request|
+      BetterTogether::SupportRequest.where(requester_id: person.id)
+                                    .includes(messages: { files_attachments: :blob }).map do |request|
         serialize_support_request(request)
       end
     end

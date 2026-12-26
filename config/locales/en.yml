@@ -299,6 +299,7 @@ en:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Rich text translations
+        seo_title: Search and browser title
         show_title: Show Title
         slug: Slug
         slugs: Slugs
@@ -1456,6 +1457,14 @@ en:
           select_prompt: "— Select a navigation area —"
         people_block:
           empty: No people to display.
+          people_filter:
+            all: Everyone
+            contributors: Contributors only
+            label: People to show
+          people_order:
+            label: Order
+            name: By name
+            newest: Newest first
         posts_block:
           empty: No posts to display.
         resource_block:
@@ -1585,6 +1594,7 @@ en:
         edit_conversation: Edit Conversation
         leave_conversation: Leave Conversation
         options_tooltip: Conversation Options
+        report_participant: Report %{name}
       empty:
         no_messages: No messages yet. Why not start the conversation?
       errors:
@@ -2532,6 +2542,14 @@ en:
         matches_offer: 'Matches offer:'
         matches_request: 'Matches request:'
         none: No matches found right now.
+        notification:
+          not_visible: You have a match, but the other post is not visible to you.
+          title: New match found
+          your_offer_html: Your offer %{offer} matches the request %{request}.
+          your_request_html: Your request %{request} matches the offer %{offer}.
+        privacy_hint: A private post is still matched. You are told about matches
+          with posts you can open. People who cannot open your post are not told about
+          it.
         title: Potential Matches
       nav:
         agreements: Agreements
@@ -3433,6 +3451,7 @@ en:
         time_zone:
           title: Time Zone
       show:
+        contributions_tab: Contributions
         memberships:
           showing_count: Showing %{shown} of %{total}
       submit:
@@ -5017,6 +5036,8 @@ en:
         description_html: Rich-text description (supports formatting; at least one
           locale must be filled)
         name: Enter a name (at least one locale must be filled)
+        seo_title: Optional. Shown in the browser tab, search results and link previews
+          instead of the page title. The platform name is added after it.
         slug: URL‑friendly identifier (unique across locales)
         subject: A short, clear subject (at least one language must be filled)
       unpublished: Unpublished
@@ -5170,6 +5191,8 @@ en:
         status: Status
         subject: Subject
       notices:
+        assignee_unavailable: That person can no longer be assigned. Nothing about
+          the assignment changed.
         claimed: The request is assigned to you.
         closed: The request is closed.
         confirmed: Thank you. The support team can now see your request.

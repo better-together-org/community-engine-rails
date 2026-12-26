@@ -1,0 +1,11 @@
+flowchart TD
+  A[Offer or request is created] --> B{Membership request?}
+  B -->|yes| N1[Never matched]
+  B -->|no| C[Matchmaker pairs open posts on the same platform<br>by category and target, without blocked people]
+  C --> D{For each creator:<br>could they open the other post?}
+  D -->|yes| E[Notification and email to that creator]
+  D -->|no| N2[That creator is told nothing]
+
+  V[Match list, suggestions or<br>stored match notification] --> W{Could the viewer open<br>the other post?}
+  W -->|yes| X[Show it]
+  W -->|no| Y[Leave it out; a stored notification<br>shows no names]

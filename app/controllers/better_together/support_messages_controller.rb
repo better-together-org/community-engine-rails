@@ -44,12 +44,17 @@ module BetterTogether
 
     # Shows the thread again with what was typed, so nothing is lost.
     def render_rejected(message)
-      @reply_body = message.body
+      keep_typed(message)
       @messages = policy_scope(BetterTogether::SupportMessage)
                   .where(support_request_id: @support_request.id)
-                  .includes(:author).with_attached_files.order(:created_at)
+                  .includes(author: :string_translations).with_attached_files.order(:created_at)
       flash.now[:alert] = message.errors.full_messages.uniq.to_sentence
       render thread_template, status: :unprocessable_entity
+    end
+
+    # Kept apart: a rejected note must never land in the box that sends to the requester.
+    def keep_typed(message)
+      message.kind_internal_note? ? (@note_body = message.body) : (@reply_body = message.body)
     end
 
     def readable_message

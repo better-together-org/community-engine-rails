@@ -52,7 +52,7 @@ module BetterTogether
       end
 
       def members(roles: nil, permission: nil)
-        memberships = BetterTogether::PersonPlatformMembership.active.where(joinable: platform).includes(:member)
+        memberships = BetterTogether::PersonPlatformMembership.active.where(joinable: platform).includes(member: :string_translations)
         memberships = memberships.joins(:role).where(better_together_roles: { identifier: roles }) if roles
         memberships = with_permission(memberships, permission) if permission
         memberships.map(&:member).uniq - [request.requester]
