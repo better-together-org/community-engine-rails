@@ -34,6 +34,9 @@ erDiagram
   EXT_PLATFORM_CONNECTION ||--o{ FEDERATION_CONTENT_GRANTS : "platform_connection / platform_connection_id"
   EXT_PLATFORM o|--o{ GOVERNANCE_MANDATES : "platform / platform_id"
   EXT_PERSON_COMMUNITY_MEMBERSHIP ||--o{ GOVERNANCE_MANDATES : "membership / membership_id"
+  EXT_PLATFORM o|--o{ COMMUNITIES : "platform / platform_id"
+  EXT_PERSON o|--o{ COMMUNITIES : "creator / creator_id"
+  EXT_COMMUNITY o|--o{ COMMUNITIES : "governed_community / governed_community_id"
   EXT_ACTION_MAILBOX_INBOUND_EMAIL o|--o{ INBOUND_EMAIL_MESSAGES : "inbound_email / inbound_email_id"
   EXT_PLATFORM o|--o{ INBOUND_EMAIL_MESSAGES : "platform / platform_id"
   EXT_PERSON ||--o{ INBOUND_EMAIL_REPLY_TOKENS : "recipient / recipient_id"
@@ -285,6 +288,19 @@ erDiagram
     kind string
     seat_type string
     start_precision string
+  }
+
+  COMMUNITIES {
+    creator_id uuid
+    governed_community_id uuid
+    platform_id uuid
+    identifier string
+    privacy string
+    type string
+    allow_membership_requests boolean
+    host boolean
+    protected boolean
+    requires_invitation boolean
   }
 
   INBOUND_EMAIL_MESSAGES {

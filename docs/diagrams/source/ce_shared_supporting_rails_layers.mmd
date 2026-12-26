@@ -546,6 +546,13 @@ classDiagram
       concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: target: seat, target: conferred_by, owner: seeds
     }
+    class BetterTogether__GoverningBody["GoverningBody"] {
+      <<Model>>
+      table: better_together_communities
+      translates: description, name, slug
+      concerns: Base64ImageInput, BetterTogetherId, CommunitySubtype, ContactData +29
+      weak refs: owner: seeds, owner: contact_detail, owner: contacts, owner: event_hosts +19
+    }
     class BetterTogether__InboundEmailMessage["InboundEmailMessage"] {
       <<Model>>
       table: better_together_inbound_email_messages
@@ -907,6 +914,9 @@ classDiagram
   BetterTogether__FederationContentGrant --> BetterTogether__PlatformConnection : platform_connection
   BetterTogether__GovernanceMandate --> BetterTogether__Platform : platform
   BetterTogether__GovernanceMandate --> BetterTogether__PersonCommunityMembership : membership
+  BetterTogether__GoverningBody --> BetterTogether__Platform : platform
+  BetterTogether__GoverningBody --> BetterTogether__Person : creator
+  BetterTogether__GoverningBody --> BetterTogether__Community : governed_community
   BetterTogether__InboundEmailMessage --> ActionMailbox__InboundEmail : inbound_email
   BetterTogether__InboundEmailMessage --> BetterTogether__Platform : platform
   BetterTogether__InboundEmailReplyToken --> BetterTogether__Person : recipient

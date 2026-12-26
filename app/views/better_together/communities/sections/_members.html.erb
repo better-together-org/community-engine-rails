@@ -51,7 +51,7 @@
 
               <div class="mb-3">
                 <%= form.label :role_id, t('better_together.communities.show.members.add_member_modal.select_role'), class: "form-label" %>
-                <%= form.collection_select :role_id, ::BetterTogether::Role.includes(:string_translations).where(resource_type: @resource.class.to_s).order(:position), :id, :name, {}, { class: "form-select", required: true, data: { controller: 'better_together--slim-select' } } %>
+                <%= form.collection_select :role_id, @resource.assignable_roles.includes(:string_translations).positioned, :id, :name, {}, { class: "form-select", required: true, data: { controller: 'better_together--slim-select' } } %>
               </div>
               <div class="mb-3">
                 <%= form.submit t('better_together.communities.show.members.add_member_modal.submit'), class: "btn btn-primary" %>

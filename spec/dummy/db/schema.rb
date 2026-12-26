@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_26_100315) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_26_105421) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -422,7 +422,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_100315) do
     t.boolean "requires_invitation", default: true, null: false
     t.jsonb "settings", default: {}, null: false
     t.uuid "platform_id"
+    t.uuid "governed_community_id"
     t.index ["creator_id"], name: "by_creator"
+    t.index ["governed_community_id"], name: "index_bt_communities_on_governed_community_id"
     t.index ["host"], name: "index_better_together_communities_on_host", unique: true, where: "(host IS TRUE)"
     t.index ["identifier", "platform_id"], name: "idx_bt_communities_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_communities_on_platform_id"
@@ -3075,6 +3077,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_100315) do
   add_foreign_key "better_together_checklists", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_comments", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_comments", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_communities", "better_together_communities", column: "governed_community_id", on_delete: :nullify
   add_foreign_key "better_together_communities", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_communities", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_contact_details", "better_together_platforms", column: "platform_id"
