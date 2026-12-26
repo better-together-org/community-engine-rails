@@ -36,6 +36,7 @@ require 'devise/jwt'
 require 'devise_zxcvbn'
 require 'doorkeeper'
 require 'doorkeeper/openid_connect'
+require 'better_together/oidc'
 require 'fast_mcp'
 require 'font-awesome-sass'
 require 'geocoder'
@@ -169,6 +170,13 @@ module BetterTogether
           auth.logout(scope)
           throw :warden, scope:, message: :invalid
         end
+      end
+    end
+
+    # When this session signed in, for the ID token's auth_time and a client's max_age.
+    initializer 'better_together.warden_sign_in_time' do
+      Warden::Manager.after_set_user except: :fetch do |user, auth, _opts|
+        BetterTogether::Oidc.record_sign_in(user, auth)
       end
     end
 

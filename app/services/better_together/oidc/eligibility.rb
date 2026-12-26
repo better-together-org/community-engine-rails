@@ -25,8 +25,14 @@ module BetterTogether
 
       def client_refusal
         return :provider_off unless platform&.identity_provider_available?
+        return :wrong_platform unless application&.usable_on?(platform)
 
-        :wrong_platform unless application&.usable_on?(platform)
+        :not_registered unless registered_for_sign_in?
+      end
+
+      # Sign-in needs the client to have registered the identity scopes, not merely asked for them.
+      def registered_for_sign_in?
+        application.scopes.to_a.intersect?(BetterTogether::OauthApplication::IDENTITY_SCOPES)
       end
 
       def account_refusal
@@ -45,7 +51,7 @@ module BetterTogether
 
       def suspended_on_platform?
         memberships = BetterTogether::PersonPlatformMembership.where(joinable_id: platform.id, member: user.person)
-        memberships.where(status: 'suspended').exists? && !memberships.where(status: 'active').exists?
+        memberships.where(status: 'suspended').exists? && !memberships.current.exists?
       end
 
       def agreements_outstanding?
@@ -56,8 +62,9 @@ module BetterTogether
       def community_member?
         return true if application.community_id.blank?
 
-        BetterTogether::PersonCommunityMembership.where(joinable_id: application.community_id, member: user.person,
-                                                        status: 'active').exists?
+        BetterTogether::PersonCommunityMembership.current
+                                                 .where(joinable_id: application.community_id, member: user.person)
+                                                 .exists?
       end
     end
   end

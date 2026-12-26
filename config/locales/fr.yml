@@ -3256,6 +3256,12 @@ fr:
       trusted_yes: Oui
       view: Voir l'application
     oidc:
+      authorize:
+        able_to: 'Elle pourra :'
+        allow: Autoriser
+        deny: Refuser
+        prompt_html: "%{client_name} souhaite utiliser votre compte."
+        title: Autoriser l’accès
       refusals:
         show:
           home: Aller à la page d’accueil
@@ -3266,6 +3272,8 @@ fr:
             no_account: Votre compte n’a pas encore de profil.
             not_a_member: Cette application est réservée aux membres d’une communauté
               que vous n’avez pas rejointe.
+            not_registered: Cette application n’est pas enregistrée pour connecter
+              des personnes.
             provider_off: Cette plateforme ne connecte pas les personnes à d’autres
               applications.
             suspended: Votre adhésion à cette plateforme est suspendue.

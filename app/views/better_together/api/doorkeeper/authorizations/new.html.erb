@@ -1,0 +1,49 @@
+<%# Doorkeeper's consent screen plus the OpenID Connect nonce. The CE consent page replaces it next. %>
+<header class="page-header" role="banner">
+  <h1><%= t('better_together.oidc.authorize.title') %></h1>
+</header>
+
+<main role="main" id="oidc-consent">
+  <p class="h4" id="oidc-consent-prompt">
+    <%= t('better_together.oidc.authorize.prompt_html', client_name: content_tag(:strong) { @pre_auth.client.name }) %>
+  </p>
+
+  <% if @pre_auth.scopes.count > 0 %>
+    <div id="oauth-permissions">
+      <p><%= t('better_together.oidc.authorize.able_to') %></p>
+
+      <ul>
+        <% @pre_auth.scopes.each do |scope| %>
+          <li><%= t scope, scope: [:doorkeeper, :scopes] %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= form_tag better_together.api_oauth_authorization_path, method: :post do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= hidden_field_tag :nonce, @pre_auth.nonce, id: nil %>
+      <%= submit_tag t('better_together.oidc.authorize.allow'), id: 'oidc-consent-allow', class: 'btn btn-dark btn-lg' %>
+    <% end %>
+    <%= form_tag better_together.api_oauth_authorization_path, method: :delete do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= hidden_field_tag :nonce, @pre_auth.nonce, id: nil %>
+      <%= submit_tag t('better_together.oidc.authorize.deny'), id: 'oidc-consent-deny', class: 'btn btn-danger btn-lg' %>
+    <% end %>
+  </div>
+</main>

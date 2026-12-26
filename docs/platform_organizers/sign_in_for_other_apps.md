@@ -20,8 +20,8 @@ minutes.
 
 ## Who can sign in
 
-Someone signing in to another app needs a confirmed account here with the required agreements accepted. An app can be
-limited to one community; then only its active members get in. People who are refused see the reason.
+Someone signing in to another app needs a confirmed account here with the required agreements accepted. An app tied to
+one community admits only its active members; choosing that community on screen comes with the app form. People who are refused see the reason.
 
 Removing a membership or suspending it cancels the access that app was given. To keep someone out of an app that is
 open to everyone here, suspend their platform membership.

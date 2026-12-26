@@ -22,6 +22,11 @@ Doorkeeper::OpenidConnect.configure do # rubocop:disable Metrics/BlockLength
     user.try(:current_sign_in_at)
   end
 
+  # max_age is judged on this session's sign-in, not on the account's latest one elsewhere.
+  auth_time_from_session do |session, _request|
+    session[BetterTogether::Oidc::SIGNED_IN_AT]
+  end
+
   subject do |user, _application|
     user.id
   end
@@ -33,9 +38,14 @@ Doorkeeper::OpenidConnect.configure do # rubocop:disable Metrics/BlockLength
   end
 
   claims do
-    claim :email, scope: :email, &:email
+    # Blocks, not &:method: generators are called with the user, the scopes and the token.
+    claim :email, scope: :email do |user| # rubocop:disable Style/SymbolProc
+      user.email
+    end
 
-    claim :email_verified, scope: :email, &:confirmed?
+    claim :email_verified, scope: :email do |user| # rubocop:disable Style/SymbolProc
+      user.confirmed?
+    end
 
     claim :name, scope: :profile do |user|
       user.person&.name

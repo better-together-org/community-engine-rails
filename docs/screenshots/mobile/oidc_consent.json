@@ -1,0 +1,48 @@
+{
+  "name": "oidc_consent",
+  "device": "mobile",
+  "url": "/api/oauth/authorize?client_id=yXYY9hBg1uenPWPa1SkpEM4kTZqBPpXuII9CtYnBU3w&code_challenge=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&code_challenge_method=S256&locale=en&nonce=n-1&redirect_uri=https%3A%2F%2Fclient.example.test%2Fcallback&response_type=code&scope=openid+email+profile&state=st",
+  "title": "OAuth authorization required",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "identity_provider",
+  "flow": "oidc_consent",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_consent_spec.rb",
+  "callouts": [
+    {
+      "selector": "#oidc-consent #oauth-permissions",
+      "title": "What is shared",
+      "bullets": [
+        "The person sees what the other app will get before agreeing."
+      ],
+      "target": {
+        "x": 65.0,
+        "y": 184.59375,
+        "width": 260.0,
+        "height": 100.0,
+        "right": 325.0,
+        "bottom": 284.59375,
+        "center_x": 195.0,
+        "center_y": 234.59375
+      },
+      "avoid": {
+        "x": 65.0,
+        "y": 184.59375,
+        "width": 260.0,
+        "height": 100.0,
+        "right": 325.0,
+        "bottom": 284.59375,
+        "center_x": 195.0,
+        "center_y": 234.59375
+      },
+      "placement": {
+        "side": "below",
+        "x": 60.0,
+        "y": 304.59,
+        "width": 270.0,
+        "height": 184,
+        "score": 972.40625
+      }
+    }
+  ]
+}

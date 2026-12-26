@@ -12,6 +12,11 @@ module BetterTogether
 
         private
 
+        # The OpenID Connect gem honours prompt and max_age only on Doorkeeper's default controller path.
+        def authorization_request_on_authorize_endpoint?
+          action_name == 'new' && pre_auth.authorizable?
+        end
+
         def refuse_ineligible_identity_request
           return if performed? || !identity_request?
 
@@ -30,8 +35,7 @@ module BetterTogether
           return redirect_to(routes.oidc_refusal_path(locale: I18n.locale, reason:)) unless reason == :agreements
 
           # Accepting the outstanding agreements brings the person back to this request.
-          session[:user_return_to] = request.fullpath
-          redirect_to routes.agreements_status_path(locale: I18n.locale)
+          redirect_to routes.agreements_status_path(locale: I18n.locale, return_to: request.fullpath)
         end
       end
     end

@@ -109,6 +109,53 @@ RSpec.describe 'Signing in to another app', :no_auth do
     expect(response).to have_http_status(:unauthorized)
   end
 
+  it 'withdraws tokens when the membership is suspended' do
+    membership
+    token = exchange(approve).fetch('access_token')
+    membership.update!(status: 'suspended')
+
+    expect(BetterTogether::OauthAccessToken.by_token(token)).to be_revoked
+  end
+
+  it 'does not let a sign-in token use the API' do
+    token = exchange(approve).fetch('access_token')
+    reset!
+
+    get "#{BetterTogether.route_scope_path}/api/v1/people/me",
+        headers: { 'Authorization' => "Bearer #{token}", 'Accept' => 'application/vnd.api+json' }
+
+    expect(response).to have_http_status(:unauthorized)
+  end
+
+  it 'refuses a client that did not register for sign-in' do
+    client.update_columns(scopes: '') # rubocop:disable Rails/SkipsModelValidations
+
+    get "#{api}/authorize", params: authorize_params
+
+    expect(response.location).to include('reason=not_registered')
+  end
+
+  it 'keeps the nonce through the consent screen' do
+    BetterTogether::PersonPlatformMembership.where(member: manager.person).destroy_all # no longer trusted
+    get "#{api}/authorize", params: authorize_params
+    form = parsed_response.css('form').find { |f| f.at_css('input[name=_method][value=delete]').nil? }
+    fields = form.css('input[type=hidden]').to_h { |input| [input['name'], input['value']] }
+
+    post form['action'], params: fields.except('authenticity_token', '_method')
+    code = Rack::Utils.parse_query(URI.parse(response.location).query)['code']
+
+    expect(decoded(exchange(code).fetch('id_token'))).to include('nonce' => 'n-1', 'auth_time' => be_present)
+  end
+
+  it 'asks for a fresh sign-in when the client requires one' do
+    travel 1.hour do
+      get "#{api}/authorize", params: authorize_params.merge(max_age: 60)
+
+      expect(response.location).to include('sign-in')
+      expect(response.location).not_to include('code=')
+    end
+  end
+
   it 'rejects a token on a platform other than the client’s' do
     token = exchange(approve).fetch('access_token')
     client.update_columns(platform_id: create(:better_together_platform).id) # rubocop:disable Rails/SkipsModelValidations

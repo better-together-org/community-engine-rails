@@ -3200,6 +3200,12 @@ en:
       trusted_yes: 'Yes'
       view: View Application
     oidc:
+      authorize:
+        able_to: 'It will be able to:'
+        allow: Allow
+        deny: Deny
+        prompt_html: "%{client_name} wants to use your account."
+        title: Allow access
       refusals:
         show:
           home: Go to the home page
@@ -3210,6 +3216,7 @@ en:
             no_account: Your account has no profile yet.
             not_a_member: That app is only for members of a community you have not
               joined.
+            not_registered: That app is not registered to sign people in.
             provider_off: This platform does not sign people in to other apps.
             suspended: Your membership of this platform is suspended.
             unconfirmed: Confirm your email address first, then try again.

@@ -3235,6 +3235,12 @@ es:
       trusted_yes: Sí
       view: Ver aplicación
     oidc:
+      authorize:
+        able_to: 'Podrá:'
+        allow: Permitir
+        deny: Rechazar
+        prompt_html: "%{client_name} quiere usar su cuenta."
+        title: Permitir acceso
       refusals:
         show:
           home: Ir a la página de inicio
@@ -3245,6 +3251,8 @@ es:
             no_account: Su cuenta todavía no tiene un perfil.
             not_a_member: Esa aplicación es solo para miembros de una comunidad a
               la que usted no se ha unido.
+            not_registered: Esa aplicación no está registrada para iniciar la sesión
+              de personas.
             provider_off: Esta plataforma no inicia sesión en otras aplicaciones.
             suspended: Su membresía en esta plataforma está suspendida.
             unconfirmed: Confirme primero su dirección de correo y vuelva a intentarlo.

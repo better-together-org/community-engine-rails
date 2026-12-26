@@ -459,7 +459,7 @@ module AccessContractProbe
         community = create(:better_together_community, creator: world.new_user.person, privacy: 'private')
         world.join_personas(community)
         @clients = { 'open_client' => nil, 'community_client' => community.id }.transform_values do |community_id|
-          BetterTogether::OauthApplication.new(platform: world.host, community_id:)
+          BetterTogether::OauthApplication.new(platform: world.host, community_id:, scopes: 'openid')
         end
       end
     end

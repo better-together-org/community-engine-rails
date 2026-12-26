@@ -6,11 +6,16 @@ module BetterTogether
     extend ActiveSupport::Concern
 
     included do
-      after_update_commit :revoke_sign_in_tokens, if: -> { saved_change_to_status? && status != 'active' }
+      # Two method names: registering one name twice would replace the first callback.
+      after_update_commit :revoke_sign_in_tokens_on_lapse, if: -> { saved_change_to_status? && status != 'active' }
       after_destroy_commit :revoke_sign_in_tokens
     end
 
     private
+
+    def revoke_sign_in_tokens_on_lapse
+      revoke_sign_in_tokens
+    end
 
     def revoke_sign_in_tokens
       BetterTogether::Oidc::Revocation.revoke_for_membership!(self)
