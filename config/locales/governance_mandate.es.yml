@@ -1,0 +1,6 @@
+es:
+  activerecord:
+    models:
+      better_together/governance_mandate:
+        one: Mandato de gobernanza
+        other: Mandatos de gobernanza

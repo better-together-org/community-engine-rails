@@ -2225,6 +2225,56 @@ en:
         details: Details
         images: Images
     governance:
+      board:
+        actions: Actions
+        choose_office: Choose an office
+        choose_person: Choose a person
+        current: Current board
+        empty: Nobody is recorded on the board yet.
+        end_precision: How exact is the end
+        end_reason: Why it ended
+        end_term: End term
+        ended: The term was ended.
+        ends_on: Last day
+        ends_on_optional: Ended (past terms only)
+        former: Past terms
+        how_held: How held
+        invalid_date: That is not a date. Nothing was changed.
+        listed: Show on public lists
+        listed_hint: Only listed people appear to visitors. Check that the person
+          agrees.
+        name: Name
+        office: Office
+        person: Person
+        record: Record term
+        record_term: Record a term
+        recorded: The term was recorded.
+        start_precision: How exact is the start
+        starts_on: Started
+        tab: Board
+        term: Term
+        unknown_date: Date unknown
+        unlisted: Not listed
+        vacancies: Vacant offices
+      end_reasons:
+        defeated: Defeated
+        died: Died
+        dissolved: Dissolved
+        removed: Removed
+        replaced: Replaced
+        resigned: Resigned
+        retired: Retired
+        term_ended: Term ended
+      kinds:
+        acclaimed: Acclaimed
+        appointed: Appointed
+        elected: Elected
+        ex_officio: Ex officio
+        member: Member
+      precisions:
+        day: Day
+        month: Month
+        year: Year
       robot_author: Robot author
     host_nav:
       label: Host navigation

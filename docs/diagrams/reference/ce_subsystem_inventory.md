@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-24T15:37:46Z`.
+Generated from live Rails reflections at `2026-12-26T13:31:33Z`.
 
 ## Identity, access, and memberships
 
@@ -104,7 +104,7 @@ Platforms, communities, domains, platform connections, storage, robots, routing,
 
 | Model | Table | Key attributes | Validations | Concerns | Cross-subsystem references |
 | --- | --- | --- | --- | --- | --- |
-| Community | `better_together_communities` | `creator_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`identifier` (string)<br>`privacy` (string)<br>`type` (string)<br>`allow_membership_requests` (boolean) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>ExclusionValidator: friendly_id (in=dynamic)<br>PresenceValidator: slug<br>UniquenessValidator: slug (if=dynamic, scope=:platform_id)<br>UniquenessValidator: slug (unless=dynamic)<br>PresenceValidator: identifier (unless=:skip_validate_identifier?) | `Base64ImageInput`<br>`BetterTogetherId`<br>`ContactData`<br>`Contactable`<br>`FriendlySlug`<br>`Geography::Locatable::AddressData` | `creator` -> `Person` (identity_access) |
+| Community | `better_together_communities` | `creator_id` (uuid FK)<br>`governed_community_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`identifier` (string)<br>`privacy` (string)<br>`type` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>ExclusionValidator: friendly_id (in=dynamic)<br>PresenceValidator: slug<br>UniquenessValidator: slug (if=dynamic, scope=:platform_id)<br>UniquenessValidator: slug (unless=dynamic)<br>PresenceValidator: identifier (unless=:skip_validate_identifier?) | `Base64ImageInput`<br>`BetterTogetherId`<br>`ContactData`<br>`Contactable`<br>`FriendlySlug`<br>`Geography::Locatable::AddressData` | `creator` -> `Person` (identity_access) |
 | CommunityInvitation | `better_together_invitations` | `creator_id` (uuid FK)<br>`invitable_id` (uuid FK)<br>`invitee_id` (uuid FK)<br>`inviter_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`role_id` (uuid FK) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: invitable (message=:required)<br>PresenceValidator: inviter (message=:required)<br>PresenceValidator: token<br>UniquenessValidator: token<br>InclusionValidator: status (in=["pending", "accepted", "declined"]) | `BetterTogetherId`<br>`BlockAwareInvitation`<br>`Creatable`<br>`PlatformScoped`<br>`Seedable` | `creator` -> `Person` (identity_access)<br>`role` -> `Role` (identity_access) |
 | FederationAccessToken | `better_together_federation_access_tokens` | `platform_connection_id` (uuid FK)<br>`token_digest` (string)<br>`scopes` (text)<br>`expires_at` (datetime)<br>`last_used_at` (datetime)<br>`revoked_at` (datetime) | PresenceValidator: token_digest<br>UniquenessValidator: token_digest<br>PresenceValidator: expires_at | `BetterTogetherId`<br>`Seedable` | — |
 | NavigationArea | `better_together_navigation_areas` | `navigable_id` (integer FK)<br>`platform_id` (uuid FK)<br>`identifier` (string)<br>`name` (string)<br>`navigable_type` (string)<br>`style` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>ExclusionValidator: friendly_id (in=dynamic)<br>PresenceValidator: slug<br>UniquenessValidator: slug (if=dynamic, scope=:platform_id)<br>UniquenessValidator: slug (unless=dynamic)<br>PresenceValidator: identifier (unless=:skip_validate_identifier?) | `BetterTogetherId`<br>`FriendlySlug`<br>`Identifier`<br>`PlatformScoped`<br>`Protected`<br>`Seedable` | — |
@@ -607,8 +607,8 @@ Webhook endpoints, deliveries, API/controller concern surfaces, and automation e
 
 | Controller | Inherits from | Inferred models | Controller concerns |
 | --- | --- | --- | --- |
-| Api::V1::PostsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::WebhooksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::V1::PostsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::WebhooksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
 | WebhookEndpointsController | `BetterTogether::ResourceController` | `WebhookEndpoint` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 
 ### Polymorphic / weak-reference surfaces
@@ -657,6 +657,8 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | FederationContentGrant | `better_together_federation_content_grants` | `federatable_id` (uuid FK)<br>`platform_connection_id` (uuid FK)<br>`federatable_type` (string)<br>`status` (string) | PresenceValidator: status<br>InclusionValidator: status (in=["allowed", "denied"])<br>UniquenessValidator: platform_connection_id (scope=[:federatable_type, :federatable_id]) | `BetterTogetherId`<br>`Seedable` | `platform_connection` -> `PlatformConnection` (platform_network) |
 | FederationVisibilityStatusNotifier | `noticed_events` | Shares `noticed_events` columns with `CommentAddedNotifier` | Shares validation surface with `CommentAddedNotifier` | — | — |
 | FederationVisibilityStatusNotifier::Notification | `noticed_notifications` | Shares `noticed_notifications` columns with `CommentAddedNotifier::Notification` | Shares validation surface with `CommentAddedNotifier::Notification` | — | `platform` -> `Platform` (platform_network) |
+| GovernanceMandate | `better_together_governance_mandates` | `conferred_by_id` (uuid FK)<br>`membership_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`seat_id` (uuid FK)<br>`conferred_by_type` (string)<br>`end_precision` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>InclusionValidator: kind (in=["elected", "acclaimed", "appointed", "ex_officio", "member"])<br>InclusionValidator: end_reason (allow_blank=true, in=["term_ended", "resigned", "removed", "retired", "defeated", "died", "replaced", "dissolved"])<br>InclusionValidator: start_precision, end_precision (in=["day", "month", "year"])<br>UniquenessValidator: membership_id | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network)<br>`membership` -> `PersonCommunityMembership` (identity_access) |
+| GoverningBody | `better_together_communities` | `creator_id` (uuid FK)<br>`governed_community_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`identifier` (string)<br>`privacy` (string)<br>`type` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>ExclusionValidator: friendly_id (in=dynamic)<br>PresenceValidator: slug<br>UniquenessValidator: slug (if=dynamic, scope=:platform_id)<br>UniquenessValidator: slug (unless=dynamic)<br>PresenceValidator: identifier (unless=:skip_validate_identifier?) | `Base64ImageInput`<br>`BetterTogetherId`<br>`CommunitySubtype`<br>`ContactData`<br>`Contactable`<br>`FriendlySlug` | `platform` -> `Platform` (platform_network)<br>`creator` -> `Person` (identity_access)<br>`governed_community` -> `Community` (platform_network) |
 | HostedPlatform | `better_together_platforms` | Shares `better_together_platforms` columns with `FederatedPlatform` | Shares validation surface with `FederatedPlatform` | `BetterTogetherId`<br>`Creatable`<br>`FriendlySlug`<br>`Identifier`<br>`Joinable`<br>`Metrics::Viewable` | `creator` -> `Person` (identity_access)<br>`community` -> `Community` (platform_network)<br>`active_storage_configuration` -> `StorageConfiguration` (platform_network) |
 | InboundEmailMessage | `better_together_inbound_email_messages` | `message_id` (string FK)<br>`inbound_email_id` (uuid FK)<br>`platform_id` (uuid FK)<br>`routed_record_id` (uuid FK)<br>`target_id` (uuid FK)<br>`recipient_address` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>InclusionValidator: route_kind (in=["community", "agent", "membership_request", "reply", "unresolved"])<br>InclusionValidator: status (in=["received", "routed", "rejected", "failed"])<br>InclusionValidator: screening_state (in=["pending", "passed", "held", "error"])<br>PresenceValidator: sender_email<br>PresenceValidator: recipient_address | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `platform` -> `Platform` (platform_network) |
 | InboundEmailReplyToken | `better_together_inbound_email_reply_tokens` | `platform_id` (uuid FK)<br>`recipient_id` (uuid FK)<br>`repliable_id` (uuid FK)<br>`notification_type` (string)<br>`repliable_type` (string)<br>`token` (string) | PresenceValidator: platform (unless=:platform_presence_optional?)<br>PresenceValidator: notification_type | `BetterTogetherId`<br>`PlatformScoped`<br>`Seedable` | `recipient` -> `Person` (identity_access)<br>`platform` -> `Platform` (platform_network) |
@@ -749,48 +751,48 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 
 | Controller | Inherits from | Inferred models | Controller concerns |
 | --- | --- | --- | --- |
-| Api::ApplicationController | `JSONAPI::ResourceController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::ApplicationController | `JSONAPI::ResourceController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
 | Api::Auth::ConfirmationsController | `BetterTogether::Users::ConfirmationsController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Api::Auth::PasswordsController | `BetterTogether::Users::PasswordsController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Api::Auth::RegistrationsController | `BetterTogether::Users::RegistrationsController` | — | `Api::Auth::RegistrationHelpers`<br>`BotProtectedSubmissions`<br>`ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession` |
 | Api::Auth::SessionsController | `BetterTogether::Users::SessionsController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Api::Doorkeeper::AuthorizationsController | `Doorkeeper::AuthorizationsController` | — | — |
 | Api::Oauth::ApplicationsController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
-| Api::V1::AuthorshipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::BlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::CommunitiesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::ConversationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::EventsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyContinentsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyCountriesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyRegionsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographySettlementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyStatesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::InvitationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::JoatuAgreementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::JoatuOffersController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::JoatuRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::MembershipRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`BotProtectedSubmissions` |
-| Api::V1::MessagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::MetricsSummaryController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Metrics::PlatformContext` |
-| Api::V1::NavigationAreasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::NavigationItemsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::NotificationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PageBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PeopleController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonCommunityMembershipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonDataExportsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonDeletionRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::QuotaBalancesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::QuotaUsagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::QuotasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::RobotsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::RolesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::ShortLinksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::UploadsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::WebhookEndpointsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::V1::AuthorshipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::BlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::CommunitiesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::ConversationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::EventsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyContinentsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyCountriesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyRegionsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographySettlementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyStatesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::InvitationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::JoatuAgreementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::JoatuOffersController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::JoatuRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::MembershipRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard`<br>`BotProtectedSubmissions` |
+| Api::V1::MessagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::MetricsSummaryController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard`<br>`Metrics::PlatformContext` |
+| Api::V1::NavigationAreasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::NavigationItemsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::NotificationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PageBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PeopleController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonCommunityMembershipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonDataExportsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonDeletionRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::QuotaBalancesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::QuotaUsagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::QuotasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::RobotsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::RolesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::ShortLinksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::UploadsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::WebhookEndpointsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
 | ApplicationController | `ActionController::Base` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | BotDefense::ChallengesController | `BetterTogether::ApplicationController` | `BotDefense::Challenge` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | CommentsController | `BetterTogether::ApplicationController` | `Comment` | `ChecksRequiredAgreements`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
@@ -813,6 +815,7 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 | Geography::RegionsController | `BetterTogether::FriendlyResourceController` | `Geography::Region` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | Geography::SettlementsController | `BetterTogether::FriendlyResourceController` | `Geography::Settlement` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | Geography::StatesController | `BetterTogether::ApplicationController` | `Geography::State` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
+| GovernanceMandatesController | `BetterTogether::ApplicationController` | `GovernanceMandate` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | HostJobsController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | InboundEmailsController | `ActionMailbox::BaseController` | — | — |
 | Joatu::CategoriesController | `BetterTogether::CategoriesController` | `Joatu::Category` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
@@ -885,6 +888,8 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 - `FederationContentGrant`: `federatable` (belongs_to), `seeds` (has_many)
 - `FederationVisibilityStatusNotifier`: `record` (belongs_to)
 - `FederationVisibilityStatusNotifier::Notification`: `recipient` (belongs_to)
+- `GovernanceMandate`: `seat` (belongs_to), `conferred_by` (belongs_to), `seeds` (has_many)
+- `GoverningBody`: `seeds` (has_many), `contact_detail` (has_one), `contacts` (has_many), `event_hosts` (has_many), `slugs` (has_many), `map` (has_one), `building_connections` (has_many), `views` (has_many), `quotas` (has_many), `reports_received` (has_many), `short_link` (has_one), `invitations` (has_many), `string_translations` (has_many), `rich_text_translations` (has_many), `rich_text_description` (has_one), `rich_text_description_en` (has_one), `rich_text_description_fr` (has_one), `rich_text_description_es` (has_one), `rich_text_description_uk` (has_one), `location` (has_one), `profile_image_attachment` (has_one), `cover_image_attachment` (has_one), `logo_attachment` (has_one)
 - `HostedPlatform`: `seeds` (has_many), `slugs` (has_many), `views` (has_many), `rich_text_translations` (has_many), `rich_text_description` (has_one), `rich_text_description_en` (has_one), `rich_text_description_fr` (has_one), `rich_text_description_es` (has_one), `rich_text_description_uk` (has_one), `quotas` (has_many), `string_translations` (has_many), `profile_image_attachment` (has_one), `cover_image_attachment` (has_one), `header_banner_attachment` (has_one), `favicon_attachment` (has_one), `dark_logo_attachment` (has_one)
 - `InboundEmailMessage`: `target` (belongs_to), `routed_record` (belongs_to), `seeds` (has_many)
 - `InboundEmailReplyToken`: `repliable` (belongs_to), `seeds` (has_many)
@@ -957,4 +962,4 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 
 ### Concern notes
 
-- No additional live concern configuration notes were extracted for this subsystem.
+- Searchable: pg_search=true, scope=pg_search_query, global_search=true

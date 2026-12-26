@@ -13,6 +13,9 @@ module BetterTogether
       'BetterTogether::Metrics::Report'
     ].freeze
 
+    # Community subtypes that ship with the engine: allowed before their class is loaded, so role seeding works.
+    CORE_SUBTYPE_CLASSES = ['BetterTogether::GoverningBody'].freeze
+
     @registered = {}
 
     class << self
@@ -23,7 +26,7 @@ module BetterTogether
       end
 
       def allowed_resource_classes
-        RESOURCE_CLASSES + @registered.keys
+        RESOURCE_CLASSES | CORE_SUBTYPE_CLASSES | @registered.keys
       end
 
       def label_for(resource_type)

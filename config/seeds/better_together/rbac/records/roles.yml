@@ -191,3 +191,111 @@ records:
       name: Platform Member
       description: Basic platform role for signed-in members who can access platform information without platform management authority.
   position: 11
+- key: governing_body_director
+  attributes:
+    resource_type: BetterTogether::GoverningBody
+    protected: true
+  translations:
+    en:
+      name: "Director"
+      description: "Sits on the governing body and shares responsibility for its decisions."
+    es:
+      name: "Miembro de la junta"
+      description: "Forma parte del órgano de gobierno y comparte la responsabilidad de sus decisiones."
+    fr:
+      name: "Membre du conseil"
+      description: "Siège à l'instance dirigeante et partage la responsabilité de ses décisions."
+    uk:
+      name: "Член правління"
+      description: "Входить до керівного органу та поділяє відповідальність за його рішення."
+  position: 0
+- key: governing_body_president
+  attributes:
+    resource_type: BetterTogether::GoverningBody
+    protected: true
+  translations:
+    en:
+      name: "President"
+      description: "Chairs the governing body and speaks for it."
+    es:
+      name: "Presidencia"
+      description: "Preside el órgano de gobierno y habla en su nombre."
+    fr:
+      name: "Présidence"
+      description: "Préside l'instance dirigeante et parle en son nom."
+    uk:
+      name: "Президент"
+      description: "Очолює керівний орган і говорить від його імені."
+  position: 1
+- key: governing_body_vice_president
+  attributes:
+    resource_type: BetterTogether::GoverningBody
+    protected: true
+  translations:
+    en:
+      name: "Vice President"
+      description: "Supports the President and acts in their absence."
+    es:
+      name: "Vicepresidencia"
+      description: "Apoya a la presidencia y la sustituye en su ausencia."
+    fr:
+      name: "Vice-présidence"
+      description: "Appuie la présidence et la remplace en son absence."
+    uk:
+      name: "Віцепрезидент"
+      description: "Допомагає президенту та заміщує його за відсутності."
+  position: 2
+- key: governing_body_secretary
+  attributes:
+    resource_type: BetterTogether::GoverningBody
+    protected: true
+  translations:
+    en:
+      name: "Secretary"
+      description: "Keeps the records, notices and minutes of the governing body."
+    es:
+      name: "Secretaría"
+      description: "Mantiene los registros, las convocatorias y las actas del órgano de gobierno."
+    fr:
+      name: "Secrétariat"
+      description: "Tient les registres, les avis et les procès-verbaux de l'instance."
+    uk:
+      name: "Секретар"
+      description: "Веде записи, повідомлення та протоколи керівного органу."
+  position: 3
+- key: governing_body_treasurer
+  attributes:
+    resource_type: BetterTogether::GoverningBody
+    protected: true
+  translations:
+    en:
+      name: "Treasurer"
+      description: "Looks after the finances and financial reports."
+    es:
+      name: "Tesorería"
+      description: "Se ocupa de las finanzas y los informes financieros."
+    fr:
+      name: "Trésorerie"
+      description: "Veille aux finances et aux rapports financiers."
+    uk:
+      name: "Скарбник"
+      description: "Відповідає за фінанси та фінансову звітність."
+  position: 4
+- key: governing_body_records_keeper
+  attributes:
+    resource_type: BetterTogether::GoverningBody
+    protected: true
+  translations:
+    en:
+      name: "Records Keeper"
+      description: "Keeps the governing body's record of seats, offices, meetings and elections."
+    es:
+      name: "Responsable de registros"
+      description: "Mantiene el registro de cargos, reuniones y elecciones del órgano de gobierno."
+    fr:
+      name: "Responsable des registres"
+      description: "Tient le registre des sièges, des réunions et des élections de l'instance."
+    uk:
+      name: "Хранитель записів"
+      description: "Веде облік місць, посад, засідань і виборів керівного органу."
+  position: 5

@@ -1,0 +1,34 @@
+# Governance mandates
+
+A seat or an office on a governing body (a board, a committee) is an ordinary community membership. Its dates,
+status and history come from the membership lifecycle. A `BetterTogether::GovernanceMandate` adds how it is held:
+the kind of mandate, why it ended, how precisely the dates are known and whether the holder is listed publicly.
+
+The body itself is a `BetterTogether::GoverningBody`, a community subtype that can name the community it governs.
+Every platform gets default office roles for it (Director, President, Vice President, Secretary, Treasurer), which
+carry no permissions and can be renamed or added to like other roles.
+
+A mandate grants no permissions. A seat and an office are separate memberships, so an office can change while the
+seat continues.
+
+`BetterTogether::Governance::Roster` is the read path: `current`, `held_on`, `former` and `history`. Only memberships
+with a mandate appear. Pass `listed_only: true` for anything public, and still apply the viewer's access to each
+person's profile.
+
+```mermaid
+erDiagram
+    COMMUNITY ||--o{ PERSON_COMMUNITY_MEMBERSHIP : "seats and offices"
+    PERSON_COMMUNITY_MEMBERSHIP ||--o| GOVERNANCE_MANDATE : "rests on"
+```
+
+Diagram: [source](../diagrams/source/governance_mandates_schema_erd.mmd),
+[PNG](../diagrams/exports/png/governance_mandates_schema_erd.png),
+[SVG](../diagrams/exports/svg/governance_mandates_schema_erd.svg).
+
+## Board tab
+
+A governing body's page has a **Board** tab: current and past terms, vacant offices, and, for whoever keeps the
+records, forms to record a term or end one. Only offices that carry no permissions can be recorded there. A term
+entered with an end date in the past is stored as history and notifies nobody.
+
+![Board tab](../screenshots/desktop/governance_board_roster.png)

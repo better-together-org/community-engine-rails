@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_26_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -422,7 +422,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.boolean "requires_invitation", default: true, null: false
     t.jsonb "settings", default: {}, null: false
     t.uuid "platform_id"
+    t.uuid "governed_community_id"
     t.index ["creator_id"], name: "by_creator"
+    t.index ["governed_community_id"], name: "index_bt_communities_on_governed_community_id"
     t.index ["host"], name: "index_better_together_communities_on_host", unique: true, where: "(host IS TRUE)"
     t.index ["identifier", "platform_id"], name: "idx_bt_communities_on_identifier_platform_id", unique: true, where: "(platform_id IS NOT NULL)"
     t.index ["platform_id"], name: "index_better_together_communities_on_platform_id"
@@ -1013,6 +1015,28 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
     t.index ["identifier"], name: "index_better_together_geography_states_on_identifier", unique: true
     t.index ["iso_code"], name: "index_better_together_geography_states_on_iso_code", unique: true
     t.index ["privacy"], name: "by_better_together_geography_states_privacy"
+  end
+
+  create_table "better_together_governance_mandates", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "membership_id", null: false
+    t.string "seat_type"
+    t.uuid "seat_id"
+    t.string "conferred_by_type"
+    t.uuid "conferred_by_id"
+    t.string "kind", null: false
+    t.string "title"
+    t.string "end_reason"
+    t.string "start_precision", default: "day", null: false
+    t.string "end_precision", default: "day", null: false
+    t.boolean "listed", default: false, null: false
+    t.uuid "platform_id"
+    t.index ["conferred_by_type", "conferred_by_id"], name: "index_bt_governance_mandates_on_conferred_by"
+    t.index ["membership_id"], name: "index_bt_governance_mandates_on_membership", unique: true
+    t.index ["platform_id"], name: "index_bt_governance_mandates_on_platform_id"
+    t.index ["seat_type", "seat_id"], name: "index_bt_governance_mandates_on_seat"
   end
 
   create_table "better_together_identifications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3053,6 +3077,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_checklists", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_comments", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_comments", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_communities", "better_together_communities", column: "governed_community_id", on_delete: :nullify
   add_foreign_key "better_together_communities", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_communities", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_contact_details", "better_together_platforms", column: "platform_id"
@@ -3117,6 +3142,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_24_145658) do
   add_foreign_key "better_together_geography_spaces", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_geography_states", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_geography_states", "better_together_geography_countries", column: "country_id"
+  add_foreign_key "better_together_governance_mandates", "better_together_person_community_memberships", column: "membership_id", on_delete: :cascade
+  add_foreign_key "better_together_governance_mandates", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_identifications", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_inbound_email_messages", "action_mailbox_inbound_emails", column: "inbound_email_id", on_delete: :nullify
   add_foreign_key "better_together_inbound_email_messages", "better_together_platforms", column: "platform_id"

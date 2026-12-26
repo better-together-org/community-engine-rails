@@ -331,3 +331,10 @@ records:
     resource_type: BetterTogether::Community
     protected: true
   position: 14
+- key: manage_governance
+  attributes:
+    action: manage
+    target: governance
+    resource_type: BetterTogether::Community
+    protected: true
+  position: 15
