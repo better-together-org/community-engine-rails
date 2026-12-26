@@ -1,0 +1,38 @@
+<%# locals: (pdf_reader_block:) -%>
+<% upload = pdf_reader_block.upload %>
+<%= render layout: 'better_together/content/blocks/block', locals: { block: pdf_reader_block } do %>
+  <% if upload.nil? || !upload.attached? || !policy(upload).download? %>
+    <p class="pdf-reader-block__empty text-muted">
+      <%= t('better_together.content.blocks.pdf_reader_block.empty') %>
+    </p>
+  <% else %>
+    <% viewer = "#{BetterTogether::PdfjsAssets::VIEWER_PATH}?#{{ file: better_together.short_file_path(upload) }.to_query}" %>
+    <% viewer = "#{viewer}#page=#{pdf_reader_block.start_page.to_i}" if pdf_reader_block.start_page.present? %>
+    <% frame_id = dom_id(pdf_reader_block, :reader) %>
+    <div class="pdf-reader-block"
+         data-controller="better_together--pdf-reader"
+         data-better_together--pdf-reader-title-value="<%= t('better_together.content.blocks.pdf_reader_block.frame_title', name: pdf_reader_block.display_label) %>"
+         data-better_together--pdf-reader-close-label-value="<%= t('better_together.content.blocks.pdf_reader_block.close') %>">
+      <div class="pdf-reader-block__actions d-flex flex-wrap gap-2 align-items-center">
+        <%= link_to t('better_together.content.blocks.pdf_reader_block.read'), viewer,
+                    class: 'btn btn-primary pdf-reader-block__open',
+                    aria: { controls: frame_id, expanded: false },
+                    'data-better_together--pdf-reader-target': 'open',
+                    'data-action': 'better_together--pdf-reader#toggle' %>
+        <%= link_to t('better_together.content.blocks.pdf_reader_block.download'),
+                    better_together.short_file_download_path(upload),
+                    class: 'btn btn-outline-secondary pdf-reader-block__download' %>
+        <button type="button" class="btn btn-outline-secondary pdf-reader-block__fullscreen" hidden
+                data-better_together--pdf-reader-target="fullscreen"
+                data-action="better_together--pdf-reader#fullscreen">
+          <%= t('better_together.content.blocks.pdf_reader_block.fullscreen') %>
+        </button>
+        <span class="pdf-reader-block__meta small text-muted">
+          <%= pdf_reader_block.display_label %>, PDF, <%= number_to_human_size(upload.byte_size) %>
+        </span>
+      </div>
+      <div id="<%= frame_id %>" class="pdf-reader-block__frame mt-3" hidden
+           data-better_together--pdf-reader-target="frame"></div>
+    </div>
+  <% end %>
+<% end %>
