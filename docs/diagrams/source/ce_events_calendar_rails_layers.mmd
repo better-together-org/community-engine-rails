@@ -6,7 +6,7 @@ classDiagram
     class BetterTogether__CalendarsController["CalendarsController"] {
       <<Controller>>
       models: Calendar
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: CalendarFeedCaching, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +3
     }
     class BetterTogether__EventsController["EventsController"] {
       <<Controller>>

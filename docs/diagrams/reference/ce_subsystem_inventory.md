@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-25T13:37:58Z`.
+Generated from live Rails reflections at `2026-12-26T20:12:03Z`.
 
 ## Identity, access, and memberships
 
@@ -360,7 +360,7 @@ Event scheduling, recurrence, calendars, attendance, organizer flows, and invita
 
 | Controller | Inherits from | Inferred models | Controller concerns |
 | --- | --- | --- | --- |
-| CalendarsController | `BetterTogether::FriendlyResourceController` | `Calendar` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
+| CalendarsController | `BetterTogether::FriendlyResourceController` | `Calendar` | `CalendarFeedCaching`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | EventsController | `BetterTogether::FriendlyResourceController` | `Event` | `ChecksRequiredAgreements`<br>`ConsentCookieSync`<br>`EventSeriesActions`<br>`FramedIndex`<br>`InvitationSessionManagement`<br>`InvitationTokenAuthorization` |
 
 ### Polymorphic / weak-reference surfaces
@@ -611,8 +611,8 @@ Webhook endpoints, deliveries, API/controller concern surfaces, and automation e
 
 | Controller | Inherits from | Inferred models | Controller concerns |
 | --- | --- | --- | --- |
-| Api::V1::PostsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::WebhooksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::V1::PostsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::WebhooksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
 | WebhookEndpointsController | `BetterTogether::ResourceController` | `WebhookEndpoint` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 
 ### Polymorphic / weak-reference surfaces
@@ -758,60 +758,60 @@ Live runtime classes that do not yet fit the primary subsystem taxonomy and shou
 
 | Controller | Inherits from | Inferred models | Controller concerns |
 | --- | --- | --- | --- |
-| Api::ApplicationController | `JSONAPI::ResourceController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::ApplicationController | `JSONAPI::ResourceController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
 | Api::Auth::ConfirmationsController | `BetterTogether::Users::ConfirmationsController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Api::Auth::PasswordsController | `BetterTogether::Users::PasswordsController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Api::Auth::RegistrationsController | `BetterTogether::Users::RegistrationsController` | — | `Api::Auth::RegistrationHelpers`<br>`BotProtectedSubmissions`<br>`ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession` |
 | Api::Auth::SessionsController | `BetterTogether::Users::SessionsController` | — | `ConsentCookieSync`<br>`DeviseLocales`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Api::Doorkeeper::AuthorizationsController | `Doorkeeper::AuthorizationsController` | — | — |
 | Api::Oauth::ApplicationsController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
-| Api::V1::AuthorshipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::BlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::CategoriesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::CommentsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`PerUserThrottling` |
-| Api::V1::CommunitiesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::ConversationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::EventsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyContinentsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyCountriesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyRegionsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographySettlementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::GeographyStatesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::InvitationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::JoatuAgreementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::JoatuOffersController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::JoatuRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::MembershipRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`BotProtectedSubmissions` |
-| Api::V1::MessagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::MetricsSummaryController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Metrics::PlatformContext` |
-| Api::V1::NavigationAreasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::NavigationItemsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::NotificationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PageBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PeopleController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonCommunityMembershipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonDataExportsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PersonDeletionRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::PublicationArticlesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit` |
-| Api::V1::PublicationIssuesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit` |
-| Api::V1::PublicationVolumesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit` |
-| Api::V1::PublicationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::QuotaBalancesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::QuotaUsagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::QuotasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::RobotsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::RolesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::ShortLinksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::UploadsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
-| Api::V1::WebhookEndpointsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization` |
+| Api::V1::AuthorshipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::BlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::CategoriesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::CommentsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard`<br>`PerUserThrottling` |
+| Api::V1::CommunitiesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::ConversationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::EventsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyContinentsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyCountriesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyRegionsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographySettlementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::GeographyStatesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::InvitationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::JoatuAgreementsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::JoatuOffersController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::JoatuRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::MembershipRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard`<br>`BotProtectedSubmissions` |
+| Api::V1::MessagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::MetricsSummaryController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard`<br>`Metrics::PlatformContext` |
+| Api::V1::NavigationAreasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::NavigationItemsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::NotificationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PageBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PeopleController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonBlocksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonCommunityMembershipsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonDataExportsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PersonDeletionRequestsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PublicationArticlesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PublicationIssuesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PublicationVolumesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::PublicationCredentialLimit`<br>`Api::ToManyWriteGuard` |
+| Api::V1::PublicationsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::QuotaBalancesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::QuotaUsagesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::QuotasController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::RobotsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::RolesController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::ShortLinksController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::UploadsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
+| Api::V1::WebhookEndpointsController | `BetterTogether::Api::ApplicationController` | — | `Api::LocaleScoping`<br>`Api::OauthAuthorization`<br>`Api::ToManyWriteGuard` |
 | ApplicationController | `ActionController::Base` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | BotDefense::ChallengesController | `BetterTogether::ApplicationController` | `BotDefense::Challenge` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | CommentsController | `BetterTogether::ApplicationController` | `Comment` | `ChecksRequiredAgreements`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | Content::PageBlocksController | `BetterTogether::ApplicationController` | `Content::PageBlock` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
-| ContentSecurity::ActiveStorage::Blobs::ProxyController | `ActiveStorage::Blobs::ProxyController` | — | `ActiveStorageSecurity`<br>`ActiveStorageVariantErrorHandling`<br>`ContentSecurity::ActiveStorageGate` |
-| ContentSecurity::ActiveStorage::Representations::ProxyController | `ActiveStorage::Representations::ProxyController` | — | `ActiveStorageSecurity`<br>`ActiveStorageVariantErrorHandling`<br>`ContentSecurity::ActiveStorageGate` |
+| ContentSecurity::ActiveStorage::Blobs::ProxyController | `ActiveStorage::Blobs::ProxyController` | — | `ActiveStorageSecurity`<br>`ActiveStorageVariantErrorHandling`<br>`ContentSecurity::ActiveStorageGate`<br>`PersonMediaRules` |
+| ContentSecurity::ActiveStorage::Representations::ProxyController | `ActiveStorage::Representations::ProxyController` | — | `ActiveStorageSecurity`<br>`ActiveStorageVariantErrorHandling`<br>`ContentSecurity::ActiveStorageGate`<br>`PersonMediaRules` |
 | CookieConsentsController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | EventOccurrencesController | `BetterTogether::ApplicationController` | `EventOccurrence` | `ChecksRequiredAgreements`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch` |
 | FeatureAccessGrantsController | `BetterTogether::ApplicationController` | `FeatureAccessGrant` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
