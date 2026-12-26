@@ -5,9 +5,15 @@ module BetterTogether
     module V1
       # JSON:API for broadcasts. Writes go through the same policy, picker and sender as the screens.
       class BroadcastsController < BetterTogether::Api::ApplicationController
+        include BetterTogether::PerUserThrottling
+        include BroadcastRendering
+
         require_oauth_scopes :admin, :read, only: %i[index show]
         require_oauth_scopes :admin, only: %i[create update deliver schedule cancel]
 
+        # A message to many people is a person's to write and send, so agent credentials only read.
+        before_action :refuse_agent_broadcasts, only: %i[create update deliver schedule cancel]
+        throttle_per_user :broadcast_send, only: %i[deliver schedule]
         before_action :set_broadcast, only: %i[update deliver schedule cancel]
 
         # Hide what may not be seen or done, as the JSON:API actions do.
@@ -56,6 +62,10 @@ module BetterTogether
         end
 
         private
+
+        def refuse_agent_broadcasts
+          render_agent_forbidden if agent_credential?
+        end
 
         def set_broadcast
           @broadcast = BetterTogether::CredentialCommunityBound.apply(
@@ -121,20 +131,6 @@ module BetterTogether
 
         def refusal_text(reason)
           t("better_together.broadcasts.refused.#{reason}")
-        end
-
-        # The same attributes and key format a JSON:API read returns.
-        def render_broadcast(status)
-          resource = BetterTogether::Api::V1::BroadcastResource.new(@broadcast, context)
-          attributes = (resource.fetchable_fields - [:id]).to_h do |field|
-            [JSONAPI.configuration.key_formatter.format(field.to_s), resource.public_send(field)]
-          end
-          render json: { data: { id: @broadcast.id, type: 'broadcasts', attributes: } }, status:
-        end
-
-        def render_errors(messages)
-          errors = messages.map { |detail| { status: '422', title: 'Unprocessable', detail: } }
-          render json: { errors: }, status: :unprocessable_content
         end
       end
     end

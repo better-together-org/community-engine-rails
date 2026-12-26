@@ -17,7 +17,8 @@ module BetterTogether
       report_create: { limit: 10, period: 1.hour },
       block_create: { limit: 20, period: 1.hour },
       invitation_create: { limit: 30, period: 1.hour },
-      comment_create: { limit: 20, period: 1.minute }
+      comment_create: { limit: 20, period: 1.minute },
+      broadcast_send: { limit: 10, period: 1.hour }
     }.freeze
 
     class_methods do

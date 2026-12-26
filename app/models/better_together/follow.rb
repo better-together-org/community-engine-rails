@@ -33,8 +33,9 @@ module BetterTogether
       return unless person.is_a?(BetterTogether::Person)
 
       scope = where(platform_id: post.platform_id, person_id: person.id).of(post)
-      scope.first || create!(platform_id: post.platform_id, person:, followable: post)
-    rescue ActiveRecord::RecordNotUnique
+      # A savepoint, so losing a race does not abort the transaction the reply was saved in.
+      scope.first || transaction(requires_new: true) { create!(platform_id: post.platform_id, person:, followable: post) }
+    rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
       scope.first
     end
 
