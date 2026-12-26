@@ -83,6 +83,22 @@ RSpec.describe 'Signing in to another app', :no_auth do
     end
   end
 
+  it "asks for consent even when a manager's own app wants to know who the person is", :aggregate_failures do
+    expect(client).to be_trusted
+    expect { get "#{api}/authorize", params: authorize_params }
+      .not_to change(BetterTogether::OauthAccessGrant, :count)
+
+    expect(response).to have_http_status(:ok)
+  end
+
+  it "does not ask a manager's own app for consent when it wants no identity scope", :aggregate_failures do
+    client.update!(scopes: 'read')
+
+    get "#{api}/authorize", params: authorize_params.merge(scope: 'read')
+
+    expect(response.location).to start_with(redirect_uri)
+  end
+
   it 'refuses when the platform has not turned the provider on' do
     platform.update!(identity_provider_enabled: false)
 
