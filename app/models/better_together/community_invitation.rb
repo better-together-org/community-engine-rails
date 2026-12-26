@@ -18,6 +18,19 @@ module BetterTogether
       ensure_community_membership!(person)
     end
 
+    # Only someone who manages the community's roles may hand out more than the default member role.
+    def role_within?(person)
+      return true if role.blank? || role == community&.default_member_role
+
+      community.present? && person.is_a?(BetterTogether::Person) &&
+        person.permitted_to?('manage_community_roles', community)
+    end
+
+    # The role acceptance grants: rechecked then, so an invitation cannot carry more than its inviter may give.
+    def granted_role
+      role if role_within?(inviter)
+    end
+
     def url_for_review
       BetterTogether::Engine.routes.url_helpers.community_url(
         invitable.slug,
@@ -39,7 +52,7 @@ module BetterTogether
       return unless community
 
       # Use the role specified in the invitation, or default to community_member
-      target_role = role || BetterTogether::Role.find_default('community_member', platform: community.platform)
+      target_role = granted_role || BetterTogether::Role.find_default('community_member', platform: community.platform)
 
       membership = community.person_community_memberships.find_or_initialize_by(
         member: person,

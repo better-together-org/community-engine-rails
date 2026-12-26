@@ -68,13 +68,18 @@ module BetterTogether
     end
 
     # Determine community role from any available invitation
+    # The role for the new account's membership of the host community. A community invitation's role counts
+    # only when it invites to that community; event invitations carry none.
     def determine_community_role_from_invitations
-      invited_role = [@platform_invitation&.community_role, @community_invitation&.role,
-                      @event_invitation&.role].find(&:present?)
+      invited_role = @platform_invitation&.community_role || host_community_invitation&.granted_role
       return invited_role if invited_role
 
       # Default role
       ::BetterTogether::Role.find_default('community_member', platform: @platform_invitation&.invitable)
+    end
+
+    def host_community_invitation
+      @community_invitation if @community_invitation&.invitable == helpers.host_community
     end
 
     # Get redirect path after sign up based on available invitations
