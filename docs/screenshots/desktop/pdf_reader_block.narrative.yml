@@ -1,0 +1,14 @@
+---
+title: PDF reader block
+audience:
+- community_member
+- platform_organizer
+journey_step: Read a PDF
+callouts:
+- :id: actions
+  :title: PDF reader
+  :description: Read on the page, download, or go full screen.
+accessibility_notes: The button reports whether the reader is open and the frame is
+  titled.
+slug: pdf_reader_block
+device: desktop
