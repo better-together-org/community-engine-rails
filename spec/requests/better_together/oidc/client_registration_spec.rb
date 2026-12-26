@@ -32,22 +32,11 @@ RSpec.describe 'Registering a sign-in app', :as_platform_manager do
     expect(response.body).to include('oauth-application-secret-hidden')
   end
 
-  it 'gives an app with every scope unticked the default scope, not all of them' do
+  it 'gives an app with every scope unticked the default scope' do
     application = register
     patch routes.personal_oauth_application_path(application, locale: I18n.default_locale),
           params: { oauth_application: { scopes: [''] } }
 
     expect(application.reload.scopes.to_a).to eq(Doorkeeper.config.default_scopes.to_a)
-  end
-
-  it 'keeps the community limit sent by a manager through the API' do
-    community = BetterTogether::Platform.find_by(host: true).community
-    token = api_sign_in_and_get_token(BetterTogether::User.find_by(email: 'manager@example.test'))
-    post "#{BetterTogether.route_scope_path}/api/oauth_applications",
-         params: { oauth_application: { name: 'API app', redirect_uri: 'https://client.example.test/callback',
-                                        scopes: 'openid', community_id: community.id } },
-         headers: { 'Authorization' => "Bearer #{token}" }, as: :json
-
-    expect(BetterTogether::OauthApplication.find_by(name: 'API app').community).to eq(community)
   end
 end
