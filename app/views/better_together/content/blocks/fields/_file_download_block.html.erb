@@ -1,8 +1,8 @@
 <%# locals: (block:, scope: BetterTogether::Content::Block.block_name, temp_id: SecureRandom.uuid) -%>
 <%- temp_id = temp_id_for(block, temp_id:) %>
-<%- available_uploads = policy_scope(BetterTogether::Upload).includes(file_attachment: :blob) %>
+<%- available_uploads = selectable_uploads(block) %>
 <div class="file-download-block-fields">
-  <div class="mb-3">
+  <div class="mb-3 file-download-block-upload-field">
     <%= label_tag "#{scope}[upload_id]", BetterTogether::Upload.model_name.human, class: 'form-label' %>
     <%= select_tag "#{scope}[upload_id]",
                    options_for_select(

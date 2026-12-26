@@ -376,4 +376,34 @@ RSpec.describe BetterTogether::NavigationItemsHelper do
       expect(helper.platform_host_nav_children).to eq(children)
     end
   end
+
+  describe '#cached_nav_with_current_links' do
+    let(:menu) do
+      '<ul><li class="nav-item"><a class="nav-link active" href="/en">Home</a></li>' \
+        '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#about">About</a>' \
+        '<ul><li><a class="dropdown-item" href="/en/about/mission">Mission</a></li></ul></li></ul>'
+    end
+
+    let(:current_links) do
+      lambda do |path|
+        allow(helper).to receive(:current_request_path).and_return(path)
+        html = helper.send(:cached_nav_with_current_links, "nav-spec-#{path}") { menu.html_safe }
+        Nokogiri::HTML5.fragment(html).css('a.active').map(&:text)
+      end
+    end
+
+    it 'marks the home link only on the home page' do
+      expect(current_links.call('/en')).to eq(['Home'])
+    end
+
+    it 'marks the current link and its dropdown, not the home link' do
+      expect(current_links.call('/en/about/mission')).to eq(%w[About Mission])
+    end
+
+    it 'sets aria-current on the exact page only, not on the section above it' do
+      allow(helper).to receive(:current_request_path).and_return('/en/about/mission')
+      html = helper.send(:cached_nav_with_current_links, 'nav-spec-aria') { menu.html_safe }
+      expect(Nokogiri::HTML5.fragment(html).css('[aria-current="page"]').map(&:text)).to eq(['Mission'])
+    end
+  end
 end

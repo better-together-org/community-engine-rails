@@ -3,6 +3,7 @@
 subsystem: joatu
 title: Joatu
 summary: Offers and requests members post to match what the community can give with what it needs.
+# A private answer to someone's own post is readable by that person, managers included (policy specs; not probed here).
 
 policy_pattern: ^joatu/
 deferred_policies:
@@ -105,6 +106,21 @@ resources:
             rule: default_deny
             reason: "No standing role reads private offers."
           - {outcome: deny, rule: default_deny, reason: "Private offers are for their creator."}
+      # Being told of, or shown, this record as a match (notifications, emails and match lists).
+      see_match:
+        rows:
+          - {personas: [blocked_user], outcome: deny, rule: block, reason: "The creator blocked this person."}
+          - {states: [public], outcome: allow, rule: privacy_gate, reason: "Public offers are readable by anyone."}
+          - {states: [community], personas: [anonymous], outcome: deny, rule: default_deny,
+             reason: "Community-level offers are for signed-in members of the platform."}
+          - {states: [community], outcome: allow, rule: privacy_gate, reason: "Any signed-in member reads community-level offers."}
+          - {states: [private], personas: [record_owner], outcome: allow, rule: own_record, reason: "Creators read their own offers."}
+          - states: [private]
+            personas: [platform_manager, platform_steward]
+            outcome: deny
+            rule: default_deny
+            reason: "No standing role reads private offers."
+          - {outcome: deny, rule: default_deny, reason: "Private offers are for their creator."}
 
   joatu_request:
     model: BetterTogether::Joatu::Request
@@ -178,6 +194,21 @@ resources:
             rule: default_deny
             reason: "Nobody else can read a private post, so nobody else responds to it."
       scope:
+        rows:
+          - {personas: [blocked_user], outcome: deny, rule: block, reason: "The creator blocked this person."}
+          - {states: [public], outcome: allow, rule: privacy_gate, reason: "Public requests are readable by anyone."}
+          - {states: [community], personas: [anonymous], outcome: deny, rule: default_deny,
+             reason: "Community-level requests are for signed-in members of the platform."}
+          - {states: [community], outcome: allow, rule: privacy_gate, reason: "Any signed-in member reads community-level requests."}
+          - {states: [private], personas: [record_owner], outcome: allow, rule: own_record, reason: "Creators read their own requests."}
+          - states: [private]
+            personas: [platform_manager, platform_steward]
+            outcome: deny
+            rule: default_deny
+            reason: "No standing role reads private requests."
+          - {outcome: deny, rule: default_deny, reason: "Private requests are for their creator."}
+      # Being told of, or shown, this record as a match (notifications, emails and match lists).
+      see_match:
         rows:
           - {personas: [blocked_user], outcome: deny, rule: block, reason: "The creator blocked this person."}
           - {states: [public], outcome: allow, rule: privacy_gate, reason: "Public requests are readable by anyone."}
