@@ -33,25 +33,24 @@ RSpec.describe 'OpenID Connect request phase', :no_auth do
     expect(query['redirect_uri']).to end_with('/users/auth/openid_connect/callback')
   end
 
-  it 'lets the sign-in page send its button on to the issuer, and no other page', :aggregate_failures do
+  def allowed_form_targets
+    response.headers['Content-Security-Policy'][/form-action [^;]*/].split
+  end
+
+  # Any page can be the one the browser loaded in full before Turbo brought the button in.
+  it 'lets forms on every page of the domain follow on to the issuer', :aggregate_failures do
     get better_together.new_user_session_path(locale: I18n.default_locale)
-    expect(response.headers['Content-Security-Policy'][/form-action [^;]*/].split).to include(issuer)
+    expect(allowed_form_targets).to include(issuer)
 
     get "/#{I18n.default_locale}"
-    expect(response.headers['Content-Security-Policy']).not_to include(issuer)
+    expect(allowed_form_targets).to include(issuer)
   end
 
-  it 'has Turbo load a page with provider buttons in full', :aggregate_failures do
-    get better_together.new_user_session_path(locale: I18n.default_locale)
+  it 'stops allowing an issuer that has been switched off' do
+    BetterTogether::PlatformIdentityProvider.find_by!(client_id: 'oidc-client').update!(enabled: false)
 
-    expect(parsed_response.at_css('head meta[name="turbo-visit-control"][content="reload"]')).to be_present
-  end
+    get "/#{I18n.default_locale}"
 
-  it 'allows the providers on the settings page, which loads the connect buttons into a frame', :aggregate_failures do
-    user = find_or_create_test_user('member@example.test', 'SecureTest123!@#')
-    login(user.email, 'SecureTest123!@#')
-    get better_together.settings_path(locale: I18n.default_locale)
-
-    expect(response.headers['Content-Security-Policy'][/form-action [^;]*/].split).to include(issuer)
+    expect(allowed_form_targets).not_to include(issuer)
   end
 end

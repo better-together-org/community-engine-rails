@@ -51,14 +51,12 @@ module BetterTogether
 
     # One sign-in button: `provider_id` is set for issuer-based providers (OpenID Connect), where each
     # configured issuer gets its own button; `provider_platform_id` identifies the issuer's identities.
-    SignInChoice = Struct.new(:key, :label, :provider_id, :provider_platform_id, :address, keyword_init: true)
+    SignInChoice = Struct.new(:key, :label, :provider_id, :provider_platform_id, keyword_init: true)
 
     # The buttons to offer on this domain: one per configured provider, and one per configured issuer.
     def configured_sign_in_choices(resource_class)
       domain = BetterTogether::OmniauthFullHost.domain_for(request.env)
-      choices = resource_class.omniauth_providers.flat_map { |key| sign_in_choices_for(key, domain) }
-      allow_sign_in_addresses(choices.filter_map(&:address))
-      choices
+      resource_class.omniauth_providers.flat_map { |key| sign_in_choices_for(key, domain) }
     end
 
     # The label a signed-in person sees for a connected identity (the issuer name for OpenID Connect).
@@ -74,29 +72,16 @@ module BetterTogether
 
     private
 
-    # Each button posts here and is redirected on to the provider, which the form-action policy must allow.
-    # The browser keeps the policy of the last full page load, so Turbo must load such a page in full.
-    def allow_sign_in_addresses(addresses)
-      return if addresses.empty?
-
-      request.env[BetterTogether::Oidc::FormAction::SIGN_IN_ADDRESSES] = addresses
-      return if @sign_in_reload_requested
-
-      @sign_in_reload_requested = true
-      content_for(:head, tag.meta(name: 'turbo-visit-control', content: 'reload'))
-    end
-
     def sign_in_choices_for(key, domain)
       provider = BetterTogether::IdentityProviders.find(key)
       return [] unless provider
 
       if provider.requires_issuer
         BetterTogether::IdentityProviderCredentials.choices(key, domain:).map do |row|
-          SignInChoice.new(key:, label: row.display_name, provider_id: row.id,
-                           provider_platform_id: row.provider_platform_id, address: row.issuer)
+          SignInChoice.new(key:, label: row.display_name, provider_id: row.id, provider_platform_id: row.provider_platform_id)
         end
       elsif oauth_provider_credentials_present?(key)
-        [SignInChoice.new(key:, label: OmniAuth::Utils.camelize(key), address: provider.platform_url)]
+        [SignInChoice.new(key:, label: OmniAuth::Utils.camelize(key))]
       else
         []
       end

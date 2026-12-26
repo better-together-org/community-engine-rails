@@ -16,7 +16,6 @@
     <%= third_party_tracking_meta_tag %>
     <%= structured_data_tag([platform_structured_data(host_platform), community_structured_data(host_community)]) %>
     <%= yield(:structured_data) if content_for?(:structured_data) %>
-    <%= yield(:head) if content_for?(:head) %>
     <%= color_scheme_meta_tag %>
     <%= color_mode_head_script_tag %>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

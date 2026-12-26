@@ -2,11 +2,10 @@
 
 module BetterTogether
   module Oidc
-    # Chrome applies form-action to the redirects after a form post. A page whose form leads to an
-    # authorize request therefore has to allow that client's registered redirect origin.
+    # Chrome applies form-action to the redirects after a form post, so the policy has to allow where our
+    # forms end up: a client's registered redirect origin, and the providers our sign-in buttons lead to.
     module FormAction
       LOGOUT_RETURN = 'better_together.oidc_logout_return'
-      SIGN_IN_ADDRESSES = 'better_together.sign_in_addresses'
 
       def self.sources(controller)
         # A response with no controller hands the request itself to the policy.
@@ -43,9 +42,27 @@ module BetterTogether
         origin_of(URI.parse(address)) if address
       end
 
-      # Set while the page draws its sign-in buttons: the providers offered on this domain.
+      # On every page: the browser keeps the policy of the page it first loaded, and Turbo and frames
+      # bring the buttons in later. Cached briefly, as this runs for each response.
       def self.provider_origins(request)
-        Array(request.env[SIGN_IN_ADDRESSES]).filter_map { |address| web_origin(address) }
+        domain = BetterTogether::OmniauthFullHost.domain_for(request.env)
+        return [] unless domain
+
+        Rails.cache.fetch(['better_together/sign_in_origins', domain.id], expires_in: 1.minute) do
+          provider_addresses(domain).filter_map { |address| web_origin(address) }
+        end
+      end
+
+      def self.provider_addresses(domain)
+        BetterTogether::User.omniauth_providers.flat_map do |key|
+          provider = BetterTogether::IdentityProviders.find(key)
+          next [] unless provider
+
+          credentials = BetterTogether::IdentityProviderCredentials
+          next credentials.choices(key, domain:).map(&:issuer) if provider.requires_issuer
+
+          credentials.configured?(key, domain:) ? [provider.platform_url] : []
+        end
       end
 
       # One unreadable address is skipped, so it cannot take the others with it.

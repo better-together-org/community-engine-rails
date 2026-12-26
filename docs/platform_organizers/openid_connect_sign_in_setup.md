@@ -39,6 +39,6 @@ The first time someone signs in they are shown what will be shared and can refus
 
 ## Sign-in pages and the content security policy
 
-Pages with sign-in buttons allow forms to follow on to each offered provider's address (the issuer, for OpenID
-Connect). A provider whose authorization screen is on a different address from its issuer is blocked by the browser.
-
+Pages on a domain allow forms to follow on to each provider offered there (the issuer, for OpenID Connect). A newly
+added provider can take up to a minute to be allowed. A provider whose authorization screen is on a different address
+from its issuer is blocked by the browser.
