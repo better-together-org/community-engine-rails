@@ -10,7 +10,8 @@ module BetterTogether
 
     def show
       @issue = visible_or_not_found(find_issue) || return
-      @articles = listed_articles
+      @articles = listed_articles.to_a
+      share_parent(@articles, :issue, @issue)
       load_contributors
       @previous_issue, @next_issue = neighbouring_issues(@issue)
       @shareable = BetterTogether::PublicationIssuePolicy.new(nil, @issue).show?
@@ -70,12 +71,13 @@ module BetterTogether
       policy_scope(BetterTogether::PublicationArticle)
         .where(publication_issue_id: @issue.id)
         .reorder(position: :asc, start_page: :asc)
-        .includes(:string_translations, contributions: :author)
+        .includes(:string_translations, :rich_text_translations, :platform, contributions: :author)
     end
 
     def load_contributors
       @page_images = readable_page_images
       ActiveRecord::Associations::Preloader.new(records: [@issue], associations: { contributions: :author }).call
+      preload_bylines([@issue, *@articles])
       @contributors = BetterTogether::PublicationIssueContributors.new(@issue, @articles) do |record|
         helpers.contributor_display_visible_for?(record)
       end

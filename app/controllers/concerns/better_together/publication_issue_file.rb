@@ -13,8 +13,9 @@ module BetterTogether
 
     def selectable_issue_files
       files = BetterTogether::UploadPolicy::SelectableScope.new(pundit_user, BetterTogether::Upload)
-                                                           .resolve.includes(file_attachment: :blob).to_a
-      files.select! { |file| file.attached? && file.content_type == 'application/pdf' }
+                                                           .resolve.joins(file_attachment: :blob)
+                                                           .where(active_storage_blobs: { content_type: 'application/pdf' })
+                                                           .includes(file_attachment: :blob).to_a
       # The file the issue already has stays listed, whoever added it.
       current = BetterTogether::Upload.find_by(id: @issue&.upload_id_in_database)
       current && files.exclude?(current) ? [current, *files] : files

@@ -15,6 +15,12 @@ module BetterTogether
           super.select { |field| field == :id || _model_class.column_names.include?(field.to_s) }
         end
 
+        # A page of records reads its titles and rich text in one query each.
+        def self.records(options = {})
+          rich = _model_class.reflect_on_association(:rich_text_translations) ? [:rich_text_translations] : []
+          super.preload(:string_translations, *rich)
+        end
+
         def self.rich_text(name)
           attribute name
           define_method(name) { @model.public_send(name)&.body&.to_html }

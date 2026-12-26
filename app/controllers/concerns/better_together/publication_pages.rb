@@ -18,6 +18,20 @@ module BetterTogether
       BetterTogether::Publication.find_by(platform_id: Current.platform&.id, identifier:)
     end
 
+    # Looks up every credited person's name and profile link at once, not one by one.
+    def preload_bylines(records)
+      people = records.flat_map { |record| record.contributions.map(&:author) }.grep(BetterTogether::Person).uniq
+      ActiveRecord::Associations::Preloader.new(records: people, associations: :string_translations).call
+      prefetch_mention_visibility(people)
+    end
+
+    # Points listed records at a parent already in memory, so none of them reloads its chain.
+    def share_parent(records, name, parents)
+      by_id = Array(parents).index_by(&:id)
+      reflection = records.first&.class&.reflect_on_association(name)
+      records.each { |record| record.association(name).target = by_id[record[reflection.foreign_key]] }
+    end
+
     # Authorizes a record the visitor may see; otherwise renders the not-found page and returns nil.
     def visible_or_not_found(record)
       unless record && policy(record).show?
