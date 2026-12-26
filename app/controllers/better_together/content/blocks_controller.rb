@@ -96,8 +96,8 @@ module BetterTogether
         scope = policy_scope(resource_klass)
         scope = search_term.present? ? search_scope(scope, search_term) : browse_order(resource_klass, scope)
         records = scope.limit(50).to_a
-        # The search join loads only the matching translations, so labels need the records read again.
-        records = reload_in_order(resource_klass, records) if search_term.present?
+        # Read again: the search join loads only matching translations, and labels need them all at once.
+        records = reload_in_order(resource_klass, records)
         options = records.map { |record| { value: record.id, text: record.try(:picker_label) || record.to_s } }
 
         render json: options
@@ -114,7 +114,9 @@ module BetterTogether
       end
 
       def reload_in_order(resource_klass, records)
-        resource_klass.where(id: records.map(&:id)).index_by(&:id).values_at(*records.map(&:id))
+        found = resource_klass.where(id: records.map(&:id))
+        found = found.preload(:string_translations) if resource_klass.reflect_on_association(:string_translations)
+        found.index_by(&:id).values_at(*records.map(&:id))
       end
 
       def resolve_resource_class(class_name)

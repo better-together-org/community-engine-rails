@@ -22,12 +22,13 @@
           <p class="mb-1 profile-issue-roles"><%= t('better_together.publications.issue_roles',
                                                   roles: roles.map { |role| publication_role_name(role) }.to_sentence) %></p>
         <% end %>
-        <% if (articles = credits.articles(issue)).any? %>
+        <% articles = credits.articles(issue).select { |article, _| contributor_display_visible_for?(article) } %>
+        <% if articles.any? %>
           <ul class="mb-0 profile-article-credits">
             <% articles.each do |article, roles| %>
               <li>
                 <%= link_to article.title, issue_page_path(issue, start_page: article.start_page) %>
-                <% if roles.any? && contributor_display_visible_for?(article) %>
+                <% if roles.any? %>
                   <span class="text-body-secondary">(<%= roles.map { |role| publication_role_name(role) }.to_sentence %>)</span>
                 <% end %>
               </li>

@@ -10,6 +10,7 @@ module BetterTogether
     include Publishable
     include Translatable
     include PublicationPlatformConsistency
+    include PublicationFileRetraction
     include SitemapRefreshable
     include Searchable
 
@@ -52,6 +53,11 @@ module BetterTogether
     end
 
     private
+
+    def open_issues
+      BetterTogether::PublicationIssue.open_to_everyone
+                                      .where(publication_volume_id: volumes.unscope(:order).select(:id))
+    end
 
     def platform_parent_name = :community
     def moved_to_another_publisher? = community_id_changed?
