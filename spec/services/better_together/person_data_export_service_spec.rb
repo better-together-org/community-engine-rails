@@ -10,6 +10,9 @@ RSpec.describe BetterTogether::PersonDataExportService do
       create(:better_together_person_platform_membership, member: person)
       create(:person_block, blocker: person)
       create(:better_together_seed, :personal_export, person: person)
+      create(:better_together_governance_mandate, title: 'Treasurer',
+                                                  membership: create(:better_together_person_community_membership,
+                                                                     member: person))
     end
 
     it 'returns a seed-backed personal export package and persists the export seed' do
@@ -25,6 +28,8 @@ RSpec.describe BetterTogether::PersonDataExportService do
         privacy: person.privacy
       )
       expect(payload[:memberships][:platforms]).not_to be_empty
+      expect(payload[:memberships][:communities].pluck(:governance_mandate).compact.pluck('title'))
+        .to eq(['Treasurer'])
       expect(payload[:blocks][:blocked_people]).not_to be_empty
       expect(payload[:seeds]).not_to be_empty
       expect(root[:seed][:origin][:profile]).to eq('personal_export')

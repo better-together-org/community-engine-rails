@@ -9,7 +9,9 @@ class CreateBetterTogetherGovernanceMandates < ActiveRecord::Migration[7.2]
     create_bt_table :governance_mandates do |t|
       t.references :membership, type: :uuid, null: false,
                                 index: { unique: true, name: 'index_bt_governance_mandates_on_membership' },
-                                foreign_key: { to_table: :better_together_person_community_memberships }
+                                # Cascades because account and community purges delete memberships without callbacks.
+                                foreign_key: { to_table: :better_together_person_community_memberships,
+                                               on_delete: :cascade }
       t.references :seat, type: :uuid, polymorphic: true,
                           index: { name: 'index_bt_governance_mandates_on_seat' }
       t.references :conferred_by, type: :uuid, polymorphic: true,

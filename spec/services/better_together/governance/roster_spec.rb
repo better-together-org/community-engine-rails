@@ -30,6 +30,23 @@ RSpec.describe BetterTogether::Governance::Roster do
     expect(described_class.held_on(board, 3.years.ago.to_date)).to contain_exactly(past)
   end
 
+  it 'lists the state at the close of a handover day' do
+    day = 3.days.ago.to_date
+    outgoing = seat(starts_at: 2.years.ago, ends_at: day.in_time_zone.change(hour: 19), status: 'ended')
+    elected = seat(starts_at: day.in_time_zone.change(hour: 19))
+
+    expect(described_class.held_on(board, day)).to include(elected)
+    expect(described_class.held_on(board, day)).not_to include(outgoing)
+  end
+
+  it 'does not claim an undated term for a past date' do
+    undated = seat(starts_at: nil)
+
+    expect(described_class.held_on(board, 3.years.ago.to_date)).not_to include(undated)
+    expect(described_class.current(board)).to include(undated)
+    expect(described_class.history(board, undated.member).to_a).to eq([undated])
+  end
+
   it 'keeps ended terms as former holders' do
     expect(described_class.former(board)).to contain_exactly(past)
   end

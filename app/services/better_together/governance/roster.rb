@@ -14,8 +14,12 @@ module BetterTogether
         holdings(community, listed_only:).current
       end
 
+      # A date means the close of that day, so a handover day lists only the incoming holder. A term with no
+      # known start is not claimed for any day before today.
       def held_on(community, date, listed_only: false)
-        holdings(community, listed_only:).held_on(date.is_a?(Date) ? date.in_time_zone : date)
+        time = date.instance_of?(Date) ? date.in_time_zone.end_of_day : date
+        scope = holdings(community, listed_only:).held_on(time)
+        time < Time.current.beginning_of_day ? scope.where.not(starts_at: nil) : scope
       end
 
       def former(community, listed_only: false)
@@ -24,7 +28,9 @@ module BetterTogether
 
       # Every recorded term of one person on the body, latest first.
       def history(community, person, listed_only: false)
-        holdings(community, listed_only:).recorded.where(member_id: person.id).reorder(starts_at: :desc)
+        latest_first = BetterTogether::PersonCommunityMembership.arel_table[:starts_at].desc.nulls_last
+
+        holdings(community, listed_only:).recorded.where(member_id: person.id).reorder(latest_first)
       end
 
       def holdings(community, listed_only: false)

@@ -3139,7 +3139,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_100315) do
   add_foreign_key "better_together_geography_spaces", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_geography_states", "better_together_communities", column: "community_id"
   add_foreign_key "better_together_geography_states", "better_together_geography_countries", column: "country_id"
-  add_foreign_key "better_together_governance_mandates", "better_together_person_community_memberships", column: "membership_id"
+  add_foreign_key "better_together_governance_mandates", "better_together_person_community_memberships", column: "membership_id", on_delete: :cascade
   add_foreign_key "better_together_governance_mandates", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_identifications", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_inbound_email_messages", "action_mailbox_inbound_emails", column: "inbound_email_id", on_delete: :nullify
