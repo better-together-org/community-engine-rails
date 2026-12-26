@@ -45,7 +45,7 @@ RSpec.describe BetterTogether::SafeOutboundHost, :skip_host_setup do
     end
 
     it 'still refuses a listed host that resolves to a metadata address' do
-      %w[169.254.169.254 fd00:ec2::254 100.100.100.200].each do |address|
+      %w[169.254.169.254 fd00:ec2::254 fd20:ce::254 100.100.100.200 192.0.0.192].each do |address|
         allow(Resolv).to receive(:getaddresses).and_return([address])
 
         expect(described_class.public_host?('issuer.internal.test')).to be(false), address

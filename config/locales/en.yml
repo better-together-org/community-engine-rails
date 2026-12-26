@@ -5153,6 +5153,8 @@ en:
         credentials_in_url: must not include credentials (user:password@)
         insecure_scheme: must use http or https
         invalid_url: is not a valid URL
+        listed_host_port: uses a listed private host, which is reached on port 443
+          only
         private_ip: must not point to a private or reserved IP address
     view_switcher:
       button_label: "%{view} view"

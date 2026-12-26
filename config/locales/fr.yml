@@ -5295,6 +5295,8 @@ fr:
         credentials_in_url: ne doit pas contenir d'identifiants (utilisateur:motdepasse@)
         insecure_scheme: doit utiliser http ou https
         invalid_url: n'est pas une URL valide
+        listed_host_port: utilise un hôte privé de la liste, joignable uniquement
+          sur le port 443
         private_ip: ne doit pas pointer vers une adresse IP privée ou réservée
     view_switcher:
       button_label: Vue %{view}

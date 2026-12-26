@@ -84,7 +84,7 @@ module BetterTogether
 
     # A value that is not a community must be refused: the column would read it as "no limit".
     def community_must_exist
-      return if community_id_before_type_cast.blank?
+      return if [nil, ''].include?(community_id_before_type_cast)
       return if community_id.present? && (!will_save_change_to_community_id? || BetterTogether::Community.exists?(community_id))
 
       errors.add(:community, :invalid)

@@ -16,7 +16,9 @@ module BetterTogether
     # Exact host names an operator has chosen to trust although they are private, such as a staging issuer.
     ALLOWLIST_ENV = 'BETTER_TOGETHER_OIDC_PRIVATE_ISSUER_HOSTS'
     # Never allowed, listed or not: link-local space and the other cloud metadata addresses.
-    FORBIDDEN_RANGES = %w[169.254.0.0/16 fe80::/10 fd00:ec2::254 100.100.100.200].map { |range| IPAddr.new(range) }.freeze
+    FORBIDDEN_RANGES = %w[
+      169.254.0.0/16 fe80::/10 fd00:ec2::254 fd00:ec2::23 fd20:ce::254 100.100.100.200 192.0.0.192
+    ].map { |range| IPAddr.new(range) }.freeze
 
     module_function
 
@@ -36,6 +38,11 @@ module BetterTogether
     def listed?(host)
       name = normalize(host)
       ENV.fetch(ALLOWLIST_ENV, '').split(/[\s,]+/).any? { |entry| normalize(entry) == name }
+    end
+
+    # A listed host is trusted as a web issuer only, not for whatever else it serves.
+    def port_allowed?(url)
+      !listed?(url.host) || (url.scheme == 'https' && url.port == 443)
     end
 
     def allowlisted?(host)
@@ -85,18 +92,9 @@ module BetterTogether
     class Guard < Faraday::Middleware
       def call(env)
         SafeOutboundHost.assert_public!(env.url.host)
-        refuse_unusual_port!(env.url)
+        raise UnsafeHost, 'a listed host is reached over https on port 443 only' unless SafeOutboundHost.port_allowed?(env.url)
+
         @app.call(env)
-      end
-
-      private
-
-      # A listed host is trusted as a web issuer only, not for whatever else it serves.
-      def refuse_unusual_port!(url)
-        return unless SafeOutboundHost.listed?(url.host)
-        return if url.scheme == 'https' && url.port == 443
-
-        raise UnsafeHost, 'a listed host is reached over https on port 443 only'
       end
     end
   end

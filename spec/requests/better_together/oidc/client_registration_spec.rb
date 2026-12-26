@@ -64,7 +64,7 @@ RSpec.describe 'Registering a sign-in app', :as_platform_manager do
       id = api_register('manager@example.test')['id']
       token = api_sign_in_and_get_token(BetterTogether::User.find_by(email: 'manager@example.test'))
 
-      ['family-circle', SecureRandom.uuid].each do |value|
+      ['family-circle', SecureRandom.uuid, false].each do |value|
         patch "#{BetterTogether.route_scope_path}/api/oauth_applications/#{id}",
               params: { oauth_application: { community_id: value } },
               headers: { 'Authorization' => "Bearer #{token}" }, as: :json
