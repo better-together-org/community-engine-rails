@@ -2270,6 +2270,7 @@ fr:
         ends_on_optional: Fin (mandats passés seulement)
         former: Mandats passés
         how_held: Mode d'accès
+        invalid_date: Ce n'est pas une date. Rien n'a été modifié.
         listed: Afficher dans les listes publiques
         listed_hint: Seules les personnes publiées sont visibles aux visiteurs. Vérifiez
           leur accord.

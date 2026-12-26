@@ -1,3 +1,4 @@
+<% endable_ids = local_assigns.fetch(:endable_ids, []) %>
 <div class="table-responsive">
   <table class="table align-middle" id="<%= table_id %>">
     <thead>
@@ -36,6 +37,7 @@
           </td>
           <% if may_record %>
             <td>
+              <% if endable_ids.include?(term.role_id) %>
               <details>
                 <summary class="btn btn-sm btn-outline-danger"><%= t('better_together.governance.board.end_term') %><span class="visually-hidden">: <%= term.member.name %>, <%= term.role.name %></span></summary>
                 <%= form_with scope: :governance_mandate, url: finish_community_governance_mandate_path(body, mandate),
@@ -48,6 +50,7 @@
                   <%= form.submit t('better_together.governance.board.end_term'), class: 'btn btn-danger btn-sm' %>
                 <% end %>
               </details>
+              <% end %>
             </td>
           <% end %>
         </tr>

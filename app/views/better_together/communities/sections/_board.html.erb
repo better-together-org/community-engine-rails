@@ -5,7 +5,8 @@
   <h2 class="h5"><%= t('better_together.governance.board.current') %></h2>
   <% if board.current.any? %>
     <%= render 'better_together/governance_mandates/terms', body: community, terms: board.current,
-                                                            table_id: 'board-current-table', may_record: %>
+                                                            table_id: 'board-current-table', may_record:,
+                                                            endable_ids: (may_record ? board.office_roles.map(&:id) : []) %>
   <% else %>
     <p class="text-body-secondary" id="board-empty"><%= t('better_together.governance.board.empty') %></p>
   <% end %>

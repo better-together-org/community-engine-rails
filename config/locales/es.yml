@@ -2254,6 +2254,7 @@ es:
         ends_on_optional: Fin (solo mandatos pasados)
         former: Mandatos anteriores
         how_held: Forma de acceso
+        invalid_date: Esa no es una fecha. No se cambió nada.
         listed: Mostrar en listas públicas
         listed_hint: Los visitantes solo ven a las personas publicadas. Confirme que
           la persona está de acuerdo.

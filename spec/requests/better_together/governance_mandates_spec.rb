@@ -73,6 +73,49 @@ RSpec.describe 'Board tab and terms', :skip_host_setup do
     expect(mandate.reload.end_reason).to eq('resigned')
   end
 
+  def finish(mandate, **attributes)
+    patch better_together.finish_community_governance_mandate_path(board, mandate, locale:),
+          params: { governance_mandate: { end_reason: 'resigned' }.merge(attributes) }
+  end
+
+  it 'keeps a holder until an end date still to come', :aggregate_failures do
+    as_keeper
+    record
+    finish(terms.first.governance_mandate, ends_on: 1.month.from_now.to_date.iso8601)
+
+    expect(terms.current.map(&:member)).to eq([person])
+  end
+
+  it 'records a term that starts and ends on one day', :aggregate_failures do
+    as_keeper
+    record(starts_on: '2025-03-01', ends_on: '2025-03-01')
+    record(member_id: create(:better_together_person, privacy: 'public').id, starts_on: Date.current.iso8601)
+    finish(terms.current.first.governance_mandate, ends_on: Date.current.iso8601)
+
+    expect(terms.former.size).to eq(2)
+    expect(terms.current).to be_empty
+  end
+
+  it 'changes nothing when a date cannot be read', :aggregate_failures do
+    as_keeper
+    record
+    finish(terms.first.governance_mandate, ends_on: 'soon')
+
+    expect(terms.current.size).to eq(1)
+    expect(response).to have_http_status(:see_other)
+  end
+
+  it 'leaves a role that grants something to the members screen', :aggregate_failures do
+    organizer = create(:better_together_person_community_membership, joinable: board, member: person,
+                                                                     role: role('community_organizer'))
+    mandate = create(:better_together_governance_mandate, membership: organizer)
+    as_keeper
+    finish(mandate, ends_on: Date.current.iso8601)
+
+    expect(response).to have_http_status(:not_found)
+    expect(organizer.reload).to be_active
+  end
+
   it 'does not record a role that grants something' do
     as_keeper
 

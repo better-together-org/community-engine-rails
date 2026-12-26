@@ -5,6 +5,7 @@ module BetterTogether
   class GovernanceMandatesController < ApplicationController
     before_action :set_body
     after_action :verify_authorized
+    rescue_from Date::Error, with: :refuse_date
 
     def create
       membership = build_term
@@ -18,8 +19,7 @@ module BetterTogether
     end
 
     def finish
-      membership = @body.person_community_memberships.joins(:governance_mandate)
-                        .find_by!(better_together_governance_mandates: { id: params[:id] })
+      membership = office_term
       authorize membership.governance_mandate, :update?
 
       if finish_term(membership)
@@ -40,8 +40,8 @@ module BetterTogether
     end
 
     def term_params
-      params.require(:governance_mandate).permit(:member_id, :role_id, :kind, :starts_on, :ends_on, :start_precision,
-                                                 :end_precision, :end_reason, :listed)
+      params.fetch(:governance_mandate, {}).permit(:member_id, :role_id, :kind, :starts_on, :ends_on, :start_precision,
+                                                   :end_precision, :end_reason, :listed)
     end
 
     def board
@@ -62,9 +62,22 @@ module BetterTogether
     end
 
     def term_dates
-      ends_at = date(term_params[:ends_on])
+      days = BetterTogether::Governance::TermDays.new(starts_on: term_params[:starts_on],
+                                                      ends_on: term_params[:ends_on])
 
-      { starts_at: date(term_params[:starts_on]), ends_at:, status: ends_at&.past? ? 'ended' : 'active' }
+      { starts_at: days.starts_at, ends_at: days.ends_at, status: status_until(days.ends_at) }
+    end
+
+    # A term with an end date still to come is running until then.
+    def status_until(ends_at)
+      ends_at && !ends_at.future? ? 'ended' : 'active'
+    end
+
+    # Only terms in an office without permissions are ended here; anything else is managed with the members.
+    def office_term
+      @body.person_community_memberships.joins(:governance_mandate)
+           .where(role_id: board.office_roles.map(&:id))
+           .find_by!(better_together_governance_mandates: { id: params[:id] })
     end
 
     def mandate_attributes
@@ -73,23 +86,21 @@ module BetterTogether
     end
 
     def finish_term(membership)
-      membership.assign_attributes(status: 'ended', ends_at: date(term_params[:ends_on]) || Time.current,
-                                   ended_reason: term_params[:end_reason])
-      membership.governance_mandate.assign_attributes(
-        term_params.slice(:end_reason, :end_precision).to_h.compact_blank
-      )
+      ends_at = finish_time(membership)
+      membership.assign_attributes(status: status_until(ends_at), ends_at:, ended_reason: term_params[:end_reason])
+      membership.governance_mandate.assign_attributes(term_params.slice(:end_reason, :end_precision).to_h.compact_blank)
       membership.save
     end
 
-    # Terms are calendar days: noon UTC reads as the same day everywhere, and today never lands in the future.
-    def date(value)
-      return if value.blank?
+    def finish_time(membership)
+      days = BetterTogether::Governance::TermDays.new(ends_on: term_params[:ends_on], starts_at: membership.starts_at)
 
-      day = Date.iso8601(value)
-      noon = Time.utc(day.year, day.month, day.day, 12)
-      day <= Time.current.utc.to_date ? [noon, Time.current].min : noon
-    rescue Date::Error
-      nil
+      days.ends_at || Time.current
+    end
+
+    def refuse_date
+      skip_authorization
+      redirect_to board_path, alert: t('better_together.governance.board.invalid_date'), status: :see_other
     end
 
     def errors_of(membership)

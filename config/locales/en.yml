@@ -2239,6 +2239,7 @@ en:
         ends_on_optional: Ended (past terms only)
         former: Past terms
         how_held: How held
+        invalid_date: That is not a date. Nothing was changed.
         listed: Show on public lists
         listed_hint: Only listed people appear to visitors. Check that the person
           agrees.
