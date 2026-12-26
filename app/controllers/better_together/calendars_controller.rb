@@ -3,6 +3,8 @@
 module BetterTogether
   # CRUD for calendars
   class CalendarsController < FriendlyResourceController
+    include CalendarFeedCaching
+
     # GET /better_together/calendars
     def show
       @calendar = set_resource_instance
@@ -55,19 +57,7 @@ module BetterTogether
 
       events = @calendar.events.includes(:creator, :recurrence).order(:starts_at)
 
-      # HTTP caching for improved performance
-      # Calendar apps typically poll feeds every 15-60 minutes
-      expires_in 1.hour, public: false # Private caching only (token-based auth)
-
-      # Set ETag and Last-Modified headers for conditional GET support
-      # Include locale and format in ETag to prevent serving wrong language/format
-      last_modified_time = [@calendar.updated_at, events.maximum(:updated_at)].compact.max
-      response.last_modified = last_modified_time if last_modified_time
-
-      # Use SHA-256 for ETag generation (security best practice)
-      # Include calendar ID, last modified time, locale, and format to ensure cache correctness
-      cache_key = "#{@calendar.id}-#{last_modified_time}-#{I18n.locale}-#{request.format.symbol}"
-      response.etag = Digest::SHA256.hexdigest(cache_key)
+      cache_feed(events)
 
       # Return 304 Not Modified if content hasn't changed
       if request.fresh?(response)
@@ -84,7 +74,7 @@ module BetterTogether
         end
 
         format.json do
-          json_content = BetterTogether::CalendarExport::GoogleCalendarJson.new(events).generate
+          json_content = BetterTogether::CalendarExport::GoogleCalendarJson.new(events, viewer: helpers.current_person).generate
           send_data json_content,
                     type: 'application/json; charset=utf-8',
                     disposition: "inline; filename=\"#{@calendar.slug}.json\""
@@ -129,6 +119,15 @@ module BetterTogether
     end
 
     private
+
+    def cache_feed(events)
+      # HTTP caching for improved performance
+      # Calendar apps typically poll feeds every 15-60 minutes; while names are protected they revalidate.
+      apply_feed_lifetime
+
+      # Set ETag and Last-Modified headers for conditional GET support
+      apply_feed_validators([@calendar.updated_at, events.maximum(:updated_at)].compact.max)
+    end
 
     # simple_calendar's month/week/day grids all read the same params[:start_date]
     # on this one page — a ±6 week window around it safely covers a full month

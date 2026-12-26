@@ -80,7 +80,7 @@ module BetterTogether
           ends_at: event.ends_at&.iso8601,
           local_starts_at: event.local_starts_at&.iso8601,
           local_ends_at: event.local_ends_at&.iso8601,
-          creator_name: event.creator&.name,
+          creator_name: person_name(event.creator),
           url: BetterTogether::Engine.routes.url_helpers.event_path(event, locale: I18n.locale)
         }
       end

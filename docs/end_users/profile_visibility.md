@@ -21,6 +21,8 @@ Where your platform offers public profiles, people who are **not signed in** see
 - **Show my name**: your name appears to everyone on the things you post. This needs your agreement. Your profile keeps the visibility you chose.
 - **Do not name me in credits**: authorship and contributor credits normally name you; this shows your pseudonym there too.
 
+The same names are used by the platform's connected apps and calendar downloads. While public profiles are offered, a calendar download gives an email address only to the person it belongs to. Copies already downloaded or shared elsewhere do not change.
+
 Signed-in members of the platform always see your name. If your profile is public, your name is shown to everyone.
 
 ## Opening your profile
