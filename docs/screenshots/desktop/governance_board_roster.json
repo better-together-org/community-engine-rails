@@ -1,0 +1,48 @@
+{
+  "name": "governance_board_roster",
+  "device": "desktop",
+  "url": "/en/c/community-f56875a91e62080137c5",
+  "title": "Board of Directors | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "governance_board",
+  "flow": "roster",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb",
+  "callouts": [
+    {
+      "selector": "#board-current-table",
+      "title": "Current board",
+      "bullets": [
+        "Who holds each seat and office, and since when."
+      ],
+      "target": {
+        "x": 81.5,
+        "y": 918.796875,
+        "width": 1262.0,
+        "height": 185.0,
+        "right": 1343.5,
+        "bottom": 1103.796875,
+        "center_x": 712.5,
+        "center_y": 1011.296875
+      },
+      "avoid": {
+        "x": 81.5,
+        "y": 918.796875,
+        "width": 1262.0,
+        "height": 185.0,
+        "right": 1343.5,
+        "bottom": 1103.796875,
+        "center_x": 712.5,
+        "center_y": 1011.296875
+      },
+      "placement": {
+        "side": "above",
+        "x": 522.5,
+        "y": 766.8,
+        "width": 380,
+        "height": 132,
+        "score": 918.796875
+      }
+    }
+  ]
+}

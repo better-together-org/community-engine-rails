@@ -2261,6 +2261,56 @@ uk:
         details: Деталі
         images: Зображення
     governance:
+      board:
+        actions: Дії
+        choose_office: Виберіть посаду
+        choose_person: Виберіть особу
+        current: Чинне правління
+        empty: До правління ще нікого не внесено.
+        end_precision: Точність дати кінця
+        end_reason: Причина завершення
+        end_term: Завершити строк
+        ended: Строк завершено.
+        ends_on: Останній день
+        ends_on_optional: Кінець (лише для минулих строків)
+        former: Попередні строки
+        how_held: Спосіб обрання
+        invalid_date: Це не дата. Нічого не змінено.
+        listed: Показувати в публічних списках
+        listed_hint: Відвідувачі бачать лише опублікованих осіб. Переконайтеся, що
+          особа згодна.
+        name: Ім’я
+        office: Посада
+        person: Особа
+        record: Внести строк
+        record_term: Внести строк
+        recorded: Строк внесено.
+        start_precision: Точність дати початку
+        starts_on: Початок
+        tab: Правління
+        term: Строк
+        unknown_date: Дата невідома
+        unlisted: Не публікується
+        vacancies: Вакантні посади
+      end_reasons:
+        defeated: Не переобрано
+        died: Смерть
+        dissolved: Розпуск
+        removed: Відкликання
+        replaced: Заміна
+        resigned: Відставка
+        retired: Вихід на пенсію
+        term_ended: Строк минув
+      kinds:
+        acclaimed: Обрано без голосування
+        appointed: Призначено
+        elected: Обрано
+        ex_officio: За посадою
+        member: Член
+      precisions:
+        day: День
+        month: Місяць
+        year: Рік
       robot_author: Автор-робот
     host_nav:
       label: Навігація хоста

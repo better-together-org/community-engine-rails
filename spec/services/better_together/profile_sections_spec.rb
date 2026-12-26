@@ -15,7 +15,7 @@ RSpec.describe BetterTogether::ProfileSections do
   end
 
   it 'lists the community sections in page order' do
-    expect(keys).to eq(%w[about contact members roles-and-permissions usage pages posts events])
+    expect(keys).to eq(%w[about contact members board roles-and-permissions usage pages posts events])
   end
 
   it 'lists the person sections in page order' do

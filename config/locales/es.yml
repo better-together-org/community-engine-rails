@@ -2240,6 +2240,56 @@ es:
         details: Detalles
         images: Imágenes
     governance:
+      board:
+        actions: Acciones
+        choose_office: Elija un cargo
+        choose_person: Elija una persona
+        current: Junta actual
+        empty: Todavía no hay nadie registrado en la junta.
+        end_precision: Precisión del fin
+        end_reason: Motivo del fin
+        end_term: Terminar mandato
+        ended: Se terminó el mandato.
+        ends_on: Último día
+        ends_on_optional: Fin (solo mandatos pasados)
+        former: Mandatos anteriores
+        how_held: Forma de acceso
+        invalid_date: Esa no es una fecha. No se cambió nada.
+        listed: Mostrar en listas públicas
+        listed_hint: Los visitantes solo ven a las personas publicadas. Confirme que
+          la persona está de acuerdo.
+        name: Nombre
+        office: Cargo
+        person: Persona
+        record: Registrar mandato
+        record_term: Registrar un mandato
+        recorded: Se registró el mandato.
+        start_precision: Precisión del inicio
+        starts_on: Inicio
+        tab: Junta
+        term: Mandato
+        unknown_date: Fecha desconocida
+        unlisted: No publicado
+        vacancies: Cargos vacantes
+      end_reasons:
+        defeated: No reelegido
+        died: Fallecimiento
+        dissolved: Disolución
+        removed: Destitución
+        replaced: Reemplazo
+        resigned: Renuncia
+        retired: Retiro
+        term_ended: Mandato cumplido
+      kinds:
+        acclaimed: Por aclamación
+        appointed: Designado
+        elected: Elegido
+        ex_officio: Por razón del cargo
+        member: Miembro
+      precisions:
+        day: Día
+        month: Mes
+        year: Año
       robot_author: Autor robótico
     host_nav:
       label: Navegación del anfitrión

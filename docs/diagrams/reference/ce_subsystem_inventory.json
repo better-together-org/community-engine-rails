@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:49:17Z",
+  "generated_at": "2026-12-26T13:31:33Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -36278,6 +36278,23 @@
           ]
         },
         {
+          "name": "BetterTogether::GovernanceMandatesController",
+          "label": "GovernanceMandatesController",
+          "source_path": "app/controllers/better_together/governance_mandates_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [
+            "BetterTogether::GovernanceMandate"
+          ],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::HostJobsController",
           "label": "HostJobsController",
           "source_path": "app/controllers/better_together/host_jobs_controller.rb",
@@ -37295,6 +37312,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37581,6 +37599,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37656,6 +37675,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37731,6 +37751,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37830,6 +37851,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -38372,6 +38394,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",

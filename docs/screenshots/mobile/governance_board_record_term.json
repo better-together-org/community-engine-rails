@@ -1,0 +1,48 @@
+{
+  "name": "governance_board_record_term",
+  "device": "mobile",
+  "url": "/en/c/community-27dc7df889a2116561d9",
+  "title": "Board of Directors | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "governance_board",
+  "flow": "record_term",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb",
+  "callouts": [
+    {
+      "selector": "#new-board-term-form",
+      "title": "Record a term",
+      "bullets": [
+        "An office, how it is held and how exact the dates are."
+      ],
+      "target": {
+        "x": 21.0,
+        "y": 206.4375,
+        "width": 443.0,
+        "height": 844.0,
+        "right": 464.0,
+        "bottom": 1050.4375,
+        "center_x": 242.5,
+        "center_y": 628.4375
+      },
+      "avoid": {
+        "x": 21.0,
+        "y": 206.4375,
+        "width": 443.0,
+        "height": 844.0,
+        "right": 464.0,
+        "bottom": 1050.4375,
+        "center_x": 242.5,
+        "center_y": 628.4375
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 1070.44,
+        "width": 270.0,
+        "height": 158,
+        "score": 206.5625
+      }
+    }
+  ]
+}

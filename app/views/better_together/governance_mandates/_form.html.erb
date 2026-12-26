@@ -1,0 +1,50 @@
+<section class="mt-4" id="board-record-term" aria-labelledby="board-record-term-title">
+  <h2 class="h5" id="board-record-term-title"><%= t('better_together.governance.board.record_term') %></h2>
+  <%= form_with scope: :governance_mandate, url: community_governance_mandates_path(body), data: { turbo: false },
+                id: 'new-board-term-form', class: 'row g-3' do |form| %>
+    <div class="col-md-6">
+      <%= form.label :member_id, t('better_together.governance.board.person'), class: 'form-label' %>
+      <%= form.collection_select :member_id, policy_scope(BetterTogether::Person).includes(:string_translations), :id, :select_option_title,
+                                 { prompt: t('better_together.governance.board.choose_person') }, { class: 'form-select', required: true } %>
+    </div>
+    <div class="col-md-6">
+      <%= form.label :role_id, t('better_together.governance.board.office'), class: 'form-label' %>
+      <%= form.collection_select :role_id, board.office_roles, :id, :name, { prompt: t('better_together.governance.board.choose_office') }, { class: 'form-select', required: true } %>
+    </div>
+    <div class="col-md-4">
+      <%= form.label :kind, t('better_together.governance.board.how_held'), class: 'form-label' %>
+      <%= form.select :kind, governance_options(:kinds, BetterTogether::GovernanceMandate::KINDS), {}, class: 'form-select' %>
+    </div>
+    <div class="col-md-4">
+      <%= form.label :starts_on, t('better_together.governance.board.starts_on'), class: 'form-label' %>
+      <%= form.date_field :starts_on, class: 'form-control' %>
+    </div>
+    <div class="col-md-4">
+      <%= form.label :start_precision, t('better_together.governance.board.start_precision'), class: 'form-label' %>
+      <%= form.select :start_precision, governance_options(:precisions, BetterTogether::GovernanceMandate::DATE_PRECISIONS), {}, class: 'form-select' %>
+    </div>
+    <div class="col-md-4">
+      <%= form.label :ends_on, t('better_together.governance.board.ends_on_optional'), class: 'form-label' %>
+      <%= form.date_field :ends_on, class: 'form-control' %>
+    </div>
+    <div class="col-md-4">
+      <%= form.label :end_precision, t('better_together.governance.board.end_precision'), class: 'form-label' %>
+      <%= form.select :end_precision, governance_options(:precisions, BetterTogether::GovernanceMandate::DATE_PRECISIONS), {}, class: 'form-select' %>
+    </div>
+    <div class="col-md-4">
+      <%= form.label :end_reason, t('better_together.governance.board.end_reason'), class: 'form-label' %>
+      <%= form.select :end_reason, governance_options(:end_reasons, BetterTogether::GovernanceMandate::END_REASONS),
+                      { include_blank: true }, class: 'form-select' %>
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <%= form.check_box :listed, { class: 'form-check-input' }, 'true', 'false' %>
+        <%= form.label :listed, t('better_together.governance.board.listed'), class: 'form-check-label' %>
+      </div>
+      <p class="form-text"><%= t('better_together.governance.board.listed_hint') %></p>
+    </div>
+    <div class="col-12">
+      <%= form.submit t('better_together.governance.board.record'), class: 'btn btn-primary', id: 'record-board-term-btn' %>
+    </div>
+  <% end %>
+</section>

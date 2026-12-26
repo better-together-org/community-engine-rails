@@ -1,0 +1,13 @@
+---
+title: Board tab, recording a term
+audience:
+- community_organizer
+- developer
+journey_step: As a records keeper, I add a director or a past term.
+callouts:
+- :id: form
+  :title: Record a term
+  :description: Past terms email nobody.
+accessibility_notes: Every control has a visible label.
+slug: governance_board_record_term
+device: desktop

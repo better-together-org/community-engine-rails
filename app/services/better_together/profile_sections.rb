@@ -58,6 +58,8 @@ module BetterTogether
         community_section :about, -> { t('globals.tabs.about') }
         community_section :contact, -> { t('globals.tabs.contact') }, ->(c) { c.has_contact_details? }
         community_section :members, -> { t('globals.tabs.members') }, ->(c) { policy(c).view_members? }
+        community_section :board, -> { t('better_together.governance.board.tab') },
+                          ->(c) { c.is_a?(BetterTogether::GoverningBody) && policy(c).show? }
         community_section :roles_and_permissions, -> { t('globals.tabs.roles_and_permissions') },
                           ->(c) { policy(c).manage_roles? }
         community_section :usage, -> { t('globals.tabs.usage') }, ->(c) { policy(c).view_quota_usage? }
