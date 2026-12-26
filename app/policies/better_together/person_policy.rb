@@ -31,7 +31,9 @@ module BetterTogether
     end
 
     def download_attachment?(name)
-      name.to_s == 'profile_image' ? show_identity? : download?
+      return download? unless name.to_s == 'profile_image'
+
+      show_identity? || record.credit_photo_public?
     end
 
     def create?

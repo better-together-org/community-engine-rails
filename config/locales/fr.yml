@@ -5109,6 +5109,8 @@ fr:
             du profil. Rien n’a changé.
           invalid: Votre choix n’a pas pu être enregistré. Rien n’a changé.
           unknown_level: Choisissez l’un des réglages proposés. Rien n’a changé.
+        federation_note: Les copies sur les plateformes connectées changent à leur
+          prochaine mise à jour, pas immédiatement.
         legend: Qui peut voir votre profil
         levels:
           community:

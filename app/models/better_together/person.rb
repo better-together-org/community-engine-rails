@@ -422,6 +422,12 @@ module BetterTogether
       BetterTogether::PersonIdentity.expire_cache_stamp
     end
 
+    # Chose to be named and did not opt out of credits, so the picture shown in a credit is public.
+    def credit_photo_public?
+      BetterTogether::PersonIdentity.protection_on? && claimed? && !governed_elsewhere? &&
+        identity_disclosure_named? && !anonymous_credits?
+    end
+
     def governed_elsewhere?
       externally_governed_privacy?
     end

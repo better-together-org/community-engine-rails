@@ -4974,6 +4974,8 @@ en:
             Agreement. Nothing has changed.
           invalid: Your choice could not be saved. Nothing has changed.
           unknown_level: Choose one of the listed settings. Nothing has changed.
+        federation_note: Copies on connected platforms change at their next update,
+          not at once.
         legend: Who can see your profile
         levels:
           community:

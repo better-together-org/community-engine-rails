@@ -2,7 +2,7 @@
 # See communities.yml for how rows are matched.
 subsystem: people
 title: People
-summary: Person profiles, the blocks people place on each other, and the contact details attached to them. Who is shown a name or a pseudonym is decided by PersonIdentity and covered by its own specs, not by these policy rows. The same rule masks people reached through the API, named by MCP tools or written to calendar files.
+summary: Person profiles, the blocks people place on each other, and the contact details attached to them. Who is shown a name or a pseudonym is decided by PersonIdentity and covered by its own specs, not by these policy rows. The profile picture of someone who chose to be named and did not opt out of credits is also downloadable where their name is shown. The same rule masks people reached through the API, named by MCP tools or written to calendar files.
 
 policy_pattern: person|contact_detail|email_address|phone_number|address|social_media
 deferred_policies:
