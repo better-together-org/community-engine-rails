@@ -12,7 +12,7 @@ module BetterTogether
       def to_h
         @to_h ||= begin
           @schemas = {}
-          paths = resource_paths.merge(@config.paths) { |_, a, b| a.merge(b) }
+          paths = add_relationship_reads(resource_paths).merge(@config.paths) { |_, a, b| a.merge(b) }
           assemble(paths)
         end
       end
@@ -69,6 +69,26 @@ module BetterTogether
           resource = ResourceOperations.new(ResourceSchema.new(name, settings))
           @schemas.merge!(resource.components)
           operations_for(name).each { |op| (paths[op.path] ||= {})[op.verb] = resource.operation(op.action, op.path) }
+        end
+      end
+
+      def add_relationship_reads(paths)
+        schemas = @config.resources.to_h { |name, settings| [name, ResourceSchema.new(name, settings)] }
+        types = schemas.values.to_h { |schema| [schema.type, schema.type.camelize.singularize] }
+        relationship_reads.each { |route| add_relationship_read(paths, route, schemas, types) }
+        paths
+      end
+
+      def add_relationship_read(paths, route, schemas, types)
+        schema = schemas[(route.source || route.controller).delete_prefix('better_together/api/v1/')]
+        return unless schema
+
+        (paths[route.path] ||= {})[route.verb] = RelationshipOperations.new(schema, types).operation(route)
+      end
+
+      def relationship_reads
+        @inventory.operations.select do |op|
+          op.verb == 'get' && RelationshipOperations::ACTIONS.include?(op.action) && @config.gaps.exclude?(op.key)
         end
       end
 

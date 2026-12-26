@@ -5789,6 +5789,99 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
+  "/api/v1/authorships/{authorship_id}/creator":
+    get:
+      tags:
+      - Authorships
+      summary: Get the creator of one of the authorships
+      operationId: related_authorships_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: authorship_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/authorships/{authorship_id}/relationships/creator":
+    get:
+      tags:
+      - Authorships
+      summary: Get the identifiers for the creator of one of the authorships
+      operationId: linkage_authorships_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: authorship_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/authorships/{id}":
     get:
       tags:
@@ -5916,6 +6009,205 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
+  "/api/v1/blocks/{block_id}/creator":
+    get:
+      tags:
+      - Content blocks
+      summary: Get the creator of one of the blocks
+      operationId: related_blocks_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/blocks/{block_id}/pages":
+    get:
+      tags:
+      - Content blocks
+      summary: Get the pages of one of the blocks
+      operationId: related_blocks_pages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/blocks/{block_id}/relationships/creator":
+    get:
+      tags:
+      - Content blocks
+      summary: Get the identifiers for the creator of one of the blocks
+      operationId: linkage_blocks_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/blocks/{block_id}/relationships/pages":
+    get:
+      tags:
+      - Content blocks
+      summary: Get the identifiers for the pages of one of the blocks
+      operationId: linkage_blocks_pages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/blocks/{id}":
     get:
       tags:
@@ -6094,6 +6386,311 @@ paths:
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
+  "/api/v1/communities/{community_id}/creator":
+    get:
+      tags:
+      - Communities
+      summary: Get the creator of one of the communities
+      operationId: related_communities_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: community_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/communities/{community_id}/members":
+    get:
+      tags:
+      - Communities
+      summary: Get the members of one of the communities
+      operationId: related_communities_members
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: community_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PersonResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/communities/{community_id}/person_community_memberships":
+    get:
+      tags:
+      - Communities
+      summary: Get the person community memberships of one of the communities
+      operationId: related_communities_person_community_memberships
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: community_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PersonCommunityMembershipResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/communities/{community_id}/relationships/creator":
+    get:
+      tags:
+      - Communities
+      summary: Get the identifiers for the creator of one of the communities
+      operationId: linkage_communities_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: community_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/communities/{community_id}/relationships/members":
+    get:
+      tags:
+      - Communities
+      summary: Get the identifiers for the members of one of the communities
+      operationId: linkage_communities_members
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: community_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/communities/{community_id}/relationships/person_community_memberships":
+    get:
+      tags:
+      - Communities
+      summary: Get the identifiers for the person community memberships of one of the communities
+      operationId: linkage_communities_person_community_memberships
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: community_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/communities/{id}":
     delete:
       tags:
@@ -6277,6 +6874,311 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
+  "/api/v1/conversations/{conversation_id}/creator":
+    get:
+      tags:
+      - Conversations
+      summary: Get the creator of one of the conversations
+      operationId: related_conversations_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/conversations/{conversation_id}/messages":
+    get:
+      tags:
+      - Conversations
+      summary: Get the messages of one of the conversations
+      operationId: related_conversations_messages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/MessageResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/conversations/{conversation_id}/participants":
+    get:
+      tags:
+      - Conversations
+      summary: Get the participants of one of the conversations
+      operationId: related_conversations_participants
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PersonResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/conversations/{conversation_id}/relationships/creator":
+    get:
+      tags:
+      - Conversations
+      summary: Get the identifiers for the creator of one of the conversations
+      operationId: linkage_conversations_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/conversations/{conversation_id}/relationships/messages":
+    get:
+      tags:
+      - Conversations
+      summary: Get the identifiers for the messages of one of the conversations
+      operationId: linkage_conversations_messages
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/conversations/{conversation_id}/relationships/participants":
+    get:
+      tags:
+      - Conversations
+      summary: Get the identifiers for the participants of one of the conversations
+      operationId: linkage_conversations_participants
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/conversations/{id}":
     get:
       tags:
@@ -6404,6 +7306,205 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
+  "/api/v1/events/{event_id}/attendees":
+    get:
+      tags:
+      - Events
+      summary: Get the attendees of one of the events
+      operationId: related_events_attendees
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PersonResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/events/{event_id}/creator":
+    get:
+      tags:
+      - Events
+      summary: Get the creator of one of the events
+      operationId: related_events_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/events/{event_id}/relationships/attendees":
+    get:
+      tags:
+      - Events
+      summary: Get the identifiers for the attendees of one of the events
+      operationId: linkage_events_attendees
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/events/{event_id}/relationships/creator":
+    get:
+      tags:
+      - Events
+      summary: Get the identifiers for the creator of one of the events
+      operationId: linkage_events_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/events/{id}":
     get:
       tags:
@@ -7230,6 +8331,192 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/joatu_agreements/{joatu_agreement_id}/offer":
+    get:
+      tags:
+      - Exchange
+      summary: Get the offer of one of the joatu agreements
+      operationId: related_joatu_agreements_offer
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_agreement_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/JoatuOfferResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_agreements/{joatu_agreement_id}/relationships/offer":
+    get:
+      tags:
+      - Exchange
+      summary: Get the identifiers for the offer of one of the joatu agreements
+      operationId: linkage_joatu_agreements_offer
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_agreement_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_agreements/{joatu_agreement_id}/relationships/request":
+    get:
+      tags:
+      - Exchange
+      summary: Get the identifiers for the request of one of the joatu agreements
+      operationId: linkage_joatu_agreements_request
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_agreement_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_agreements/{joatu_agreement_id}/request":
+    get:
+      tags:
+      - Exchange
+      summary: Get the request of one of the joatu agreements
+      operationId: related_joatu_agreements_request
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_agreement_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/JoatuRequestResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/joatu_offers":
     get:
       tags:
@@ -7352,6 +8639,205 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/joatu_offers/{joatu_offer_id}/agreements":
+    get:
+      tags:
+      - Exchange
+      summary: Get the agreements of one of the joatu offers
+      operationId: related_joatu_offers_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_offer_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/JoatuAgreementResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_offers/{joatu_offer_id}/creator":
+    get:
+      tags:
+      - Exchange
+      summary: Get the creator of one of the joatu offers
+      operationId: related_joatu_offers_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_offer_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_offers/{joatu_offer_id}/relationships/agreements":
+    get:
+      tags:
+      - Exchange
+      summary: Get the identifiers for the agreements of one of the joatu offers
+      operationId: linkage_joatu_offers_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_offer_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_offers/{joatu_offer_id}/relationships/creator":
+    get:
+      tags:
+      - Exchange
+      summary: Get the identifiers for the creator of one of the joatu offers
+      operationId: linkage_joatu_offers_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_offer_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/joatu_requests":
     get:
       tags:
@@ -7474,6 +8960,205 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/joatu_requests/{joatu_request_id}/agreements":
+    get:
+      tags:
+      - Exchange
+      summary: Get the agreements of one of the joatu requests
+      operationId: related_joatu_requests_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/JoatuAgreementResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_requests/{joatu_request_id}/creator":
+    get:
+      tags:
+      - Exchange
+      summary: Get the creator of one of the joatu requests
+      operationId: related_joatu_requests_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_requests/{joatu_request_id}/relationships/agreements":
+    get:
+      tags:
+      - Exchange
+      summary: Get the identifiers for the agreements of one of the joatu requests
+      operationId: linkage_joatu_requests_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/joatu_requests/{joatu_request_id}/relationships/creator":
+    get:
+      tags:
+      - Exchange
+      summary: Get the identifiers for the creator of one of the joatu requests
+      operationId: linkage_joatu_requests_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: joatu_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/me/data_exports":
     get:
       tags:
@@ -7850,6 +9535,205 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/membership_requests/{membership_request_id}/agreements":
+    get:
+      tags:
+      - Membership requests
+      summary: Get the agreements of one of the membership requests
+      operationId: related_membership_requests_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: membership_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/JoatuAgreementResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/membership_requests/{membership_request_id}/creator":
+    get:
+      tags:
+      - Membership requests
+      summary: Get the creator of one of the membership requests
+      operationId: related_membership_requests_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: membership_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/membership_requests/{membership_request_id}/relationships/agreements":
+    get:
+      tags:
+      - Membership requests
+      summary: Get the identifiers for the agreements of one of the membership requests
+      operationId: linkage_membership_requests_agreements
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: membership_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/membership_requests/{membership_request_id}/relationships/creator":
+    get:
+      tags:
+      - Membership requests
+      summary: Get the identifiers for the creator of one of the membership requests
+      operationId: linkage_membership_requests_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: membership_request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/messages":
     get:
       tags:
@@ -7957,6 +9841,192 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/messages/{message_id}/conversation":
+    get:
+      tags:
+      - Conversations
+      summary: Get the conversation of one of the messages
+      operationId: related_messages_conversation
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: message_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/ConversationResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/messages/{message_id}/relationships/conversation":
+    get:
+      tags:
+      - Conversations
+      summary: Get the identifiers for the conversation of one of the messages
+      operationId: linkage_messages_conversation
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: message_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/messages/{message_id}/relationships/sender":
+    get:
+      tags:
+      - Conversations
+      summary: Get the identifiers for the sender of one of the messages
+      operationId: linkage_messages_sender
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: message_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/messages/{message_id}/sender":
+    get:
+      tags:
+      - Conversations
+      summary: Get the sender of one of the messages
+      operationId: related_messages_sender
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: message_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/metrics/summary":
     get:
       tags:
@@ -8398,6 +10468,510 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/pages/{page_id}/blocks":
+    get:
+      tags:
+      - Pages
+      summary: Get the blocks of one of the pages
+      operationId: related_pages_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/BlockResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/contributions":
+    get:
+      tags:
+      - Pages
+      summary: Get the contributions of one of the pages
+      operationId: related_pages_contributions
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/AuthorshipResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/creator":
+    get:
+      tags:
+      - Pages
+      summary: Get the creator of one of the pages
+      operationId: related_pages_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/page_blocks":
+    get:
+      tags:
+      - Pages
+      summary: Get the page blocks of one of the pages
+      operationId: related_pages_page_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PageBlockResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/relationships/blocks":
+    get:
+      tags:
+      - Pages
+      summary: Get the identifiers for the blocks of one of the pages
+      operationId: linkage_pages_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/relationships/contributions":
+    get:
+      tags:
+      - Pages
+      summary: Get the identifiers for the contributions of one of the pages
+      operationId: linkage_pages_contributions
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/relationships/creator":
+    get:
+      tags:
+      - Pages
+      summary: Get the identifiers for the creator of one of the pages
+      operationId: linkage_pages_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/relationships/page_blocks":
+    get:
+      tags:
+      - Pages
+      summary: Get the identifiers for the page blocks of one of the pages
+      operationId: linkage_pages_page_blocks
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/relationships/sidebar_nav":
+    get:
+      tags:
+      - Pages
+      summary: Get the identifiers for the sidebar nav of one of the pages
+      operationId: linkage_pages_sidebar_nav
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/pages/{page_id}/sidebar_nav":
+    get:
+      tags:
+      - Pages
+      summary: Get the sidebar nav of one of the pages
+      operationId: related_pages_sidebar_nav
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: page_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/people":
     get:
       tags:
@@ -8642,6 +11216,267 @@ paths:
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
+  "/api/v1/people/{person_id}/communities":
+    get:
+      tags:
+      - People
+      summary: Get the communities of one of the people
+      operationId: related_people_communities
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/CommunityResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/people/{person_id}/person_community_memberships":
+    get:
+      tags:
+      - People
+      summary: Get the person community memberships of one of the people
+      operationId: related_people_person_community_memberships
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page[size]
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/PersonCommunityMembershipResource"
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/people/{person_id}/relationships/communities":
+    get:
+      tags:
+      - People
+      summary: Get the identifiers for the communities of one of the people
+      operationId: linkage_people_communities
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/people/{person_id}/relationships/person_community_memberships":
+    get:
+      tags:
+      - People
+      summary: Get the identifiers for the person community memberships of one of the people
+      operationId: linkage_people_person_community_memberships
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/people/{person_id}/relationships/user":
+    get:
+      tags:
+      - People
+      summary: Get the identifiers for the user of one of the people
+      operationId: linkage_people_user
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/person_blocks":
     get:
       tags:
@@ -8759,6 +11594,192 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/person_blocks/{person_block_id}/blocked":
+    get:
+      tags:
+      - Blocks
+      summary: Get the blocked of one of the person blocks
+      operationId: related_person_blocks_blocked
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/person_blocks/{person_block_id}/blocker":
+    get:
+      tags:
+      - Blocks
+      summary: Get the blocker of one of the person blocks
+      operationId: related_person_blocks_blocker
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/person_blocks/{person_block_id}/relationships/blocked":
+    get:
+      tags:
+      - Blocks
+      summary: Get the identifiers for the blocked of one of the person blocks
+      operationId: linkage_person_blocks_blocked
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/person_blocks/{person_block_id}/relationships/blocker":
+    get:
+      tags:
+      - Blocks
+      summary: Get the identifiers for the blocker of one of the person blocks
+      operationId: linkage_person_blocks_blocker
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_block_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/person_community_memberships":
     get:
       tags:
@@ -8881,6 +11902,99 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/person_community_memberships/{person_community_membership_id}/member":
+    get:
+      tags:
+      - Memberships
+      summary: Get the member of one of the person community memberships
+      operationId: related_person_community_memberships_member
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_community_membership_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/person_community_memberships/{person_community_membership_id}/relationships/member":
+    get:
+      tags:
+      - Memberships
+      summary: Get the identifiers for the member of one of the person community memberships
+      operationId: linkage_person_community_memberships_member
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: person_community_membership_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/posts":
     get:
       tags:
@@ -8998,6 +12112,99 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/posts/{post_id}/creator":
+    get:
+      tags:
+      - Posts
+      summary: Get the creator of one of the posts
+      operationId: related_posts_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: post_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/posts/{post_id}/relationships/creator":
+    get:
+      tags:
+      - Posts
+      summary: Get the identifiers for the creator of one of the posts
+      operationId: linkage_posts_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: post_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/quota_balances":
     get:
       tags:
@@ -9110,6 +12317,99 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/quota_balances/{quota_balance_id}/quota":
+    get:
+      tags:
+      - Quotas
+      summary: Get the quota of one of the quota balances
+      operationId: related_quota_balances_quota
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: quota_balance_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/QuotaResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/quota_balances/{quota_balance_id}/relationships/quota":
+    get:
+      tags:
+      - Quotas
+      summary: Get the identifiers for the quota of one of the quota balances
+      operationId: linkage_quota_balances_quota
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: quota_balance_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/quota_usages":
     get:
       tags:
@@ -9237,6 +12537,99 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/quota_usages/{quota_usage_id}/quota":
+    get:
+      tags:
+      - Quotas
+      summary: Get the quota of one of the quota usages
+      operationId: related_quota_usages_quota
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: quota_usage_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/QuotaResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/quota_usages/{quota_usage_id}/relationships/quota":
+    get:
+      tags:
+      - Quotas
+      summary: Get the identifiers for the quota of one of the quota usages
+      operationId: linkage_quota_usages_quota
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: quota_usage_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/quotas":
     get:
       tags:
@@ -9710,6 +13103,99 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/short_links/{short_link_id}/creator":
+    get:
+      tags:
+      - Short links
+      summary: Get the creator of one of the short links
+      operationId: related_short_links_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: short_link_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/short_links/{short_link_id}/relationships/creator":
+    get:
+      tags:
+      - Short links
+      summary: Get the identifiers for the creator of one of the short links
+      operationId: linkage_short_links_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: short_link_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/uploads":
     get:
       tags:
@@ -9822,6 +13308,99 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/uploads/{upload_id}/creator":
+    get:
+      tags:
+      - Uploads
+      summary: Get the creator of one of the uploads
+      operationId: related_uploads_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: upload_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/uploads/{upload_id}/relationships/creator":
+    get:
+      tags:
+      - Uploads
+      summary: Get the identifiers for the creator of one of the uploads
+      operationId: linkage_uploads_creator
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: upload_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/api/v1/webhook_endpoints":
     get:
       tags:
@@ -9938,6 +13517,99 @@ paths:
           "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
+  "/api/v1/webhook_endpoints/{webhook_endpoint_id}/person":
+    get:
+      tags:
+      - Webhooks
+      summary: Get the person of one of the webhook endpoints
+      operationId: related_webhook_endpoints_person
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: webhook_endpoint_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/PersonResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
+  "/api/v1/webhook_endpoints/{webhook_endpoint_id}/relationships/person":
+    get:
+      tags:
+      - Webhooks
+      summary: Get the identifiers for the person of one of the webhook endpoints
+      operationId: linkage_webhook_endpoints_person
+      security:
+      - bearer_auth: []
+      - oauth2: []
+      parameters:
+      - name: webhook_endpoint_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        type:
+                          type: string
+                        id:
+                          type: string
+                      required:
+                      - type
+                      - id
+                    - type: 'null'
+                  links:
+                    type: object
+                required:
+                - links
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          description: Not found, or not visible to you
   "/inbound-email/relay":
     post:
       tags:
