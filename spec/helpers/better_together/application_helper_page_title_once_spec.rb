@@ -19,4 +19,10 @@ RSpec.describe BetterTogether::ApplicationHelper, '#page_title' do
   it 'ignores whitespace around the title when comparing' do
     expect(helper.page_title("  Foray NL\n ").squish).to eq('Foray NL')
   end
+
+  it 'says the name once when the captured title arrives already escaped' do
+    allow(helper).to receive(:host_platform).and_return(instance_double(BetterTogether::Platform, name: "Fisher's Cove"))
+
+    expect(helper.page_title(ERB::Util.html_escape("Fisher's Cove"))).to eq("Fisher's Cove")
+  end
 end
