@@ -2,6 +2,8 @@
 # Rows are matched top to bottom; the first row covering a persona and state wins.
 # Publication records have no owner: crediting someone gives them no access.
 # Volumes follow their publication and articles follow their issue.
+# An issue that closes to readers makes its public file private, unless another open issue uses it.
+# Profiles list a person's publication credits only where the record shows its contributors.
 subsystem: publications
 title: Publications
 summary: Periodicals with volumes, issues and articles, and who may read or manage them.

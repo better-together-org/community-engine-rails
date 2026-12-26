@@ -218,9 +218,7 @@ module BetterTogether
       @authored_pages         = load_authored_pages
       @contributed_pages      = load_contributed_pages
       @contributed_posts      = load_contributed_posts
-      @contributed_issues     = load_contributed_issues
-      @issue_credits          = BetterTogether::PublicationCredits.new(@person, @contributed_issues, pundit_user)
-      @credit_totals          = publication_credit_totals
+      load_publication_credits
       @agreement_participants = load_agreement_participants
     end
 
@@ -242,27 +240,35 @@ module BetterTogether
       )
     end
 
-    # Issues the viewer may read in which the person is credited, on the issue or on one of its articles.
-    # Counts every visible credit, not only those on this page of the list.
-    def publication_credit_totals
-      volume = [:platform, { publication: %i[community platform] }]
-      records = {
-        BetterTogether::PublicationIssue => [:platform, { volume: }],
-        BetterTogether::PublicationArticle => [:platform, { issue: [:platform, { volume: }] }]
-      }.flat_map { |model, preload| policy_scope(model).where(id: credited_ids(model)).includes(preload).to_a }
-      BetterTogether::PublicationCredits.totals(records, @person) { |record| helpers.contributor_display_visible_for?(record) }
+    def load_publication_credits
+      records = shown_credit_records
+      @contributed_issues = load_contributed_issues(records)
+      @issue_credits = BetterTogether::PublicationCredits.new(@person, @contributed_issues, pundit_user)
+      # Counts every visible credit, not only those on this page of the list.
+      @credit_totals = BetterTogether::PublicationCredits.totals(records, @person) { true }
     end
 
-    def load_contributed_issues
-      issues = policy_scope(BetterTogether::PublicationIssue)
-      articles = policy_scope(BetterTogether::PublicationArticle).where(id: credited_ids(BetterTogether::PublicationArticle))
+    # Credited issues and articles the viewer may read and whose contributors may be shown.
+    def shown_credit_records
+      volume = [:platform, { publication: %i[community platform] }]
+      preloads = {
+        BetterTogether::PublicationIssue => [:platform, { volume: }],
+        BetterTogether::PublicationArticle => [:platform, { issue: [:platform, { volume: }] }]
+      }
+      records = preloads.flat_map { |model, preload| policy_scope(model).where(id: credited_ids(model)).includes(preload).to_a }
+      records.select { |record| helpers.contributor_display_visible_for?(record) }
+    end
 
-      issues.where(id: credited_ids(BetterTogether::PublicationIssue))
-            .or(issues.where(id: articles.select(:publication_issue_id)))
-            .includes(:string_translations, :platform,
-                      volume: [:platform, { publication: %i[community platform string_translations] }])
-            .newest_first
-            .page(params[:contributed_issues_page]).per(PROFILE_TAB_PER_PAGE)
+    # Issues with a shown credit, on the issue or on one of its articles.
+    def load_contributed_issues(records)
+      ids = records.map { |record| record.try(:publication_issue_id) || record.id }.uniq
+
+      policy_scope(BetterTogether::PublicationIssue)
+        .where(id: ids)
+        .includes(:string_translations, :platform,
+                  volume: [:platform, { publication: %i[community platform string_translations] }])
+        .newest_first
+        .page(params[:contributed_issues_page]).per(PROFILE_TAB_PER_PAGE)
     end
 
     def credited_ids(model)

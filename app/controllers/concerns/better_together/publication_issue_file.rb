@@ -12,19 +12,22 @@ module BetterTogether
     private
 
     def selectable_issue_files
-      files = BetterTogether::UploadPolicy::SelectableScope.new(pundit_user, BetterTogether::Upload)
-                                                           .resolve.joins(file_attachment: :blob)
-                                                           .where(active_storage_blobs: { content_type: 'application/pdf' })
-                                                           .includes(file_attachment: :blob).to_a
+      files = selectable_pdfs.includes(file_attachment: :blob).to_a
       # The file the issue already has stays listed, whoever added it.
       current = BetterTogether::Upload.find_by(id: @issue&.upload_id_in_database)
       current && files.exclude?(current) ? [current, *files] : files
     end
 
+    def selectable_pdfs
+      BetterTogether::UploadPolicy::SelectableScope.new(pundit_user, BetterTogether::Upload)
+                                                   .resolve.joins(file_attachment: :blob)
+                                                   .where(active_storage_blobs: { content_type: 'application/pdf' })
+    end
+
     # A file kept from before needs no check; a newly chosen one must be on the person's list.
     def check_chosen_file
       return unless @issue.upload_id_changed? && @issue.upload_id
-      return if selectable_issue_files.any? { |file| file.id == @issue.upload_id }
+      return if selectable_pdfs.exists?(id: @issue.upload_id)
 
       @issue.upload_id = @issue.upload_id_was
       @file_error = t('better_together.publications.form.file_not_available')
