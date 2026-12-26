@@ -22,9 +22,11 @@ module BetterTogether
       end
     end
 
+    # One list per type rather than a query per record: the query cache answers the rest of a page or job,
+    # and any write clears it.
     def held?
-      persisted? && BetterTogether::Report.holding.exists?(reportable_type: self.class.polymorphic_name,
-                                                           reportable_id: id)
+      persisted? &&
+        BetterTogether::Report.holding.where(reportable_type: self.class.polymorphic_name).pluck(:reportable_id).include?(id)
     end
 
     def written_by?(person)

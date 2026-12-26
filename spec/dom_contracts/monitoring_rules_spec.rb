@@ -40,7 +40,8 @@ RSpec.describe 'Monitoring rules DOM contract', :skip_host_setup, type: :request
 
   it 'exposes the flagged text card, the reveal page and the held notice', :aggregate_failures do
     rule.update!(severity: 'high')
-    held = create(:better_together_post, :published, platform:, creator: user.person, title: rule.value)
+    held = create(:better_together_post, :published, platform:, title: rule.value)
+    own = create(:better_together_post, :published, platform:, creator: user.person, title: rule.value)
     safety_case = BetterTogether::Report.holding.find_by!(reportable: held).safety_case
 
     get better_together.safety_case_path(safety_case, locale:)
@@ -50,7 +51,8 @@ RSpec.describe 'Monitoring rules DOM contract', :skip_host_setup, type: :request
     %w[#flagged-content-text #flagged-content-state #release-flagged-content #uphold-flagged-content
        #back-to-case].each { |selector| expect(page_html.at_css(selector)).to be_present }
 
-    get better_together.post_path(held, locale:)
+    # Only the writer is shown a held record, with the notice.
+    get better_together.post_path(own, locale:)
     expect(page_html.at_css('.held-notice')).to be_present
   end
 end

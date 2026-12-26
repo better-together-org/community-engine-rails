@@ -15,13 +15,13 @@ module BetterTogether
       end
 
       def release
-        authorize @safety_case, :update?
+        authorize @safety_case, :decide?
         review.release
         redirect_to_case('released')
       end
 
       def uphold
-        authorize @safety_case, :update?
+        authorize @safety_case, :decide?
         review.uphold
         redirect_to_case('upheld')
       end
