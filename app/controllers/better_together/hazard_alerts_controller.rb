@@ -15,8 +15,9 @@ module BetterTogether
     # GeoJSON for every current alert, or for one settlement's.
     def areas
       authorize HazardAlerts::Alert, :index?
-      expires_in 1.minute # the browser may reuse the shapes; feeds refresh every five
-      render json: HazardAlerts::AreaCollection.new(area_alerts), content_type: 'application/geo+json'
+      shapes = HazardAlerts::AreaCollection.new(area_alerts)
+      expires_in 1.minute # only once found and allowed; feeds refresh every five
+      render json: shapes, content_type: 'application/geo+json'
     end
 
     private

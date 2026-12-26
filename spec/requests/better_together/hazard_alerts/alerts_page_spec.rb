@@ -104,6 +104,7 @@ RSpec.describe 'Hazard alerts page and areas', :hazard_pages do
     get better_together.areas_hazard_alerts_path(locale:, settlement_id: %w[a b])
 
     expect(response).to have_http_status(:not_found)
+    expect(response.headers['Cache-Control'].to_s).not_to include('max-age=60')
   end
 
   it 'is not there when no source is switched on' do
