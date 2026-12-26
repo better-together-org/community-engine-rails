@@ -22,6 +22,17 @@ module BetterTogether
       Rails.cache.delete(CACHE_STAMP_KEY)
     end
 
+    # Loads the accounts behind a list's people in one go, since naming each one asks whether it is
+    # claimed. +person+ is the association on each record that holds the person. Returns the records.
+    def self.preload(records, person: nil)
+      return records unless protection_on?
+
+      loaded = records.to_a
+      ActiveRecord::Associations::Preloader.new(records: loaded.compact,
+                                                associations: person ? { person => :user } : :user).call
+      records
+    end
+
     # For callers without view helpers: works out whether the viewer is a member here.
     def self.for(person, viewer: nil, context: :content)
       new(person, viewer:, member: member?(viewer), context:)
