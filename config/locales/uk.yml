@@ -1382,7 +1382,7 @@ uk:
         pdf_reader_block:
           close: Закрити переглядач
           current_file: Поточний файл
-          download: Завантажити
+          download: Завантажити PDF (%{size})
           empty: Цей файл недоступний.
           frame_title: "%{name}, переглядач PDF"
           fullscreen: На весь екран
