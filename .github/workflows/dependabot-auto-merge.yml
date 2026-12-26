@@ -11,6 +11,11 @@ permissions:
   contents: write
   pull-requests: write
 
+# Cancel a superseded run when a pull request gets new commits. Other events never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   auto-merge:
     name: Auto-merge patch updates on compat branches
