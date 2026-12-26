@@ -669,6 +669,7 @@ uk:
       better_together/content/mermaid_diagram: Діаграма Mermaid
       better_together/content/navigation_area_block: Область навігації
       better_together/content/page_block: Блок сторінки
+      better_together/content/pdf_reader_block: Переглядач PDF
       better_together/content/people_block: Люди
       better_together/content/platform_block: Платформа
       better_together/content/posts_block: Публікації
@@ -1381,6 +1382,17 @@ uk:
         navigation_area_block:
           not_found: Область навігації не знайдено.
           select_prompt: "— Виберіть область навігації —"
+        pdf_reader_block:
+          close: Закрити переглядач
+          download: Завантажити
+          empty: Цей файл недоступний.
+          frame_title: "%{name}, переглядач PDF"
+          fullscreen: На весь екран
+          label_help: Назва біля переглядача (необов'язково, типово назва файлу)
+          not_a_pdf: не є файлом PDF
+          read: Читати онлайн
+          select_prompt: Виберіть PDF
+          start_page: Відкрити на сторінці (необов'язково)
         people_block:
           empty: Немає людей для відображення.
           people_filter:
