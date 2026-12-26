@@ -47,13 +47,21 @@ module BetterTogether
     end
 
     def credited_articles
-      @credited_articles ||= begin
-        ids = credits.keys.filter_map { |type, id| id if type == 'BetterTogether::PublicationArticle' }
-        Pundit.policy_scope!(viewer, BetterTogether::PublicationArticle)
-              .where(id: ids, publication_issue_id: issues.map(&:id))
-              .order(:position, :start_page)
-              .group_by(&:publication_issue_id)
-      end
+      @credited_articles ||= listed_articles.group_by(&:publication_issue_id)
+    end
+
+    def credited_article_ids
+      credits.keys.filter_map { |type, id| id if type == 'BetterTogether::PublicationArticle' }
+    end
+
+    # The viewer's credited articles on these issues, each pointing at the issue already loaded.
+    def listed_articles
+      by_id = issues.index_by(&:id)
+      Pundit.policy_scope!(viewer, BetterTogether::PublicationArticle)
+            .where(id: credited_article_ids, publication_issue_id: by_id.keys)
+            .includes(:string_translations, :platform)
+            .order(:position, :start_page)
+            .each { |article| article.association(:issue).target = by_id[article.publication_issue_id] }
     end
   end
 end

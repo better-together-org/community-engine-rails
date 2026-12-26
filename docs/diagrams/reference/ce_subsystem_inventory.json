@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T20:12:03Z",
+  "generated_at": "2026-12-26T20:20:58Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -34013,6 +34013,7 @@
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
+            "BetterTogether::PublicationFileRetraction",
             "BetterTogether::PublicationPlatformConsistency",
             "BetterTogether::Publishable",
             "BetterTogether::RemoveableAttachment",
@@ -34459,6 +34460,7 @@
             "BetterTogether::PlatformScoped",
             "BetterTogether::Privacy",
             "BetterTogether::PrivacyCeilingValidatable",
+            "BetterTogether::PublicationFileRetraction",
             "BetterTogether::PublicationPlatformConsistency",
             "BetterTogether::Publishable",
             "BetterTogether::RemoveableAttachment",
@@ -39402,6 +39404,16 @@
             "OauthPlatform",
             "HostedPlatform",
             "FederatedPlatform"
+          ]
+        },
+        {
+          "name": "BetterTogether::PublicationFileRetraction",
+          "label": "PublicationFileRetraction",
+          "capability": "Publicationfileretraction",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PublicationIssue",
+            "Publication"
           ]
         },
         {

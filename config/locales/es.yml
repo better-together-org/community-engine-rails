@@ -1389,7 +1389,7 @@ es:
         pdf_reader_block:
           close: Cerrar el lector
           current_file: Archivo actual
-          download: Descargar
+          download: Descargar PDF (%{size})
           empty: Este archivo no está disponible.
           frame_title: "%{name}, lector de PDF"
           fullscreen: Pantalla completa
@@ -4361,6 +4361,13 @@ es:
       download_pdf: Descargar PDF (%{size})
       draft: Borrador
       edited_by: 'Edición: %{names}'
+      facts:
+        editor:
+          one: Editor
+          other: Editores
+        length: Extensión
+        pdf: PDF
+        published: Publicado
       file: Leer este número
       form:
         add_article: Añadir artículo

@@ -8,19 +8,14 @@ module BetterTogether
     def index
       authorize BetterTogether::Publication
       @publications = policy_scope(BetterTogether::Publication)
-                      .includes(:string_translations, cover_image_attachment: :blob)
+                      .includes(:string_translations, :rich_text_translations, :platform, cover_image_attachment: :blob)
                       .to_a.sort_by { |publication| publication.title.to_s.downcase }
     end
 
     def show
       @publication = visible_or_not_found(publication_by(params[:id])) || return
-      @volumes = policy_scope(BetterTogether::PublicationVolume)
-                 .where(publication_id: @publication.id).reorder(number: :desc)
-                 .includes(cover_image_attachment: :blob).to_a
-      @issues = policy_scope(BetterTogether::PublicationIssue)
-                .where(publication_volume_id: @volumes.map(&:id)).reorder(number: :asc)
-                .includes(cover_image_attachment: :blob)
-                .group_by(&:publication_volume_id)
+      @volumes = volumes_of(policy_scope(BetterTogether::PublicationVolume))
+      @issues = issues_of(policy_scope(BetterTogether::PublicationIssue))
     end
 
     def new
@@ -56,6 +51,20 @@ module BetterTogether
     end
 
     private
+
+    def volumes_of(scope)
+      volumes = scope.where(publication_id: @publication.id).reorder(number: :desc)
+                     .includes(:platform, cover_image_attachment: :blob).to_a
+      share_parent(volumes, :publication, @publication)
+      volumes
+    end
+
+    # Grouped by volume.
+    def issues_of(scope)
+      scope.where(publication_volume_id: @volumes.map(&:id)).reorder(number: :asc)
+           .includes(:platform, cover_image_attachment: :blob)
+           .group_by(&:publication_volume_id)
+    end
 
     # Communities on this platform whose publications the person may create.
     def publishing_communities

@@ -1396,7 +1396,7 @@ fr:
         pdf_reader_block:
           close: Fermer le lecteur
           current_file: Fichier actuel
-          download: Télécharger
+          download: Télécharger le PDF (%{size})
           empty: Ce fichier n’est pas disponible.
           frame_title: "%{name}, lecteur PDF"
           fullscreen: Plein écran
@@ -4397,6 +4397,13 @@ fr:
       download_pdf: Télécharger le PDF (%{size})
       draft: Brouillon
       edited_by: 'Édition : %{names}'
+      facts:
+        editor:
+          one: Rédacteur en chef
+          other: Rédacteurs en chef
+        length: Longueur
+        pdf: PDF
+        published: Publié
       file: Lire ce numéro
       form:
         add_article: Ajouter un article

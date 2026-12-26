@@ -1389,7 +1389,7 @@ uk:
         pdf_reader_block:
           close: Закрити переглядач
           current_file: Поточний файл
-          download: Завантажити
+          download: Завантажити PDF (%{size})
           empty: Цей файл недоступний.
           frame_title: "%{name}, переглядач PDF"
           fullscreen: На весь екран
@@ -4359,6 +4359,15 @@ uk:
       download_pdf: Завантажити PDF (%{size})
       draft: Чернетка
       edited_by: 'Редакція: %{names}'
+      facts:
+        editor:
+          few: Редактори
+          many: Редакторів
+          one: Редактор
+          other: Редактори
+        length: Обсяг
+        pdf: PDF
+        published: Опубліковано
       file: Читати цей випуск
       form:
         add_article: Додати статтю

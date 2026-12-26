@@ -46,6 +46,8 @@ module BetterTogether
       using: { tsearch: { prefix: true, dictionary: 'simple' } }
     }
 
+    def self.search_relation = all.preload(:string_translations, :rich_text_translations)
+
     def as_indexed_json
       { title: title, summary: summary&.to_plain_text }
     end

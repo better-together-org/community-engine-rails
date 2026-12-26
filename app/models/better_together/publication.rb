@@ -10,6 +10,7 @@ module BetterTogether
     include Publishable
     include Translatable
     include PublicationPlatformConsistency
+    include PublicationFileRetraction
     include SitemapRefreshable
     include Searchable
 
@@ -45,11 +46,18 @@ module BetterTogether
       using: { tsearch: { prefix: true, dictionary: 'simple' } }
     }
 
+    def self.search_relation = all.preload(:string_translations, :rich_text_translations)
+
     def as_indexed_json
       { title: title, description: description&.to_plain_text }
     end
 
     private
+
+    def open_issues
+      BetterTogether::PublicationIssue.open_to_everyone
+                                      .where(publication_volume_id: volumes.unscope(:order).select(:id))
+    end
 
     def platform_parent_name = :community
     def moved_to_another_publisher? = community_id_changed?

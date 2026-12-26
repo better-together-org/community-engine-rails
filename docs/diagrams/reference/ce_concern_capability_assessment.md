@@ -124,6 +124,7 @@ This assessment is generated from the current live class set and the concern cap
 | `PrivacyCeilingValidatable` | Privacyceilingvalidatable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `ProfileVisibilitySettings` | Profilevisibilitysettings | `SettingsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Protected` | Adds protected-record safeguards for records that should resist accidental mutation/deletion. | `Role`, `ResourcePermission` | Protected status can be mistaken for an authorization model when it is only a lifecycle safeguard. |
+| `PublicationFileRetraction` | Publicationfileretraction | `PublicationIssue`, `Publication` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PublicationIssueFile` | Publicationissuefile | `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PublicationIssuePageFiles` | Publicationissuepagefiles | `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PublicationNeighbours` | Publicationneighbours | `PublicationVolumesController`, `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |

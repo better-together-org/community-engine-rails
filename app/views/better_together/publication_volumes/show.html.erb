@@ -2,7 +2,8 @@
 <% content_for :meta_description, publication_summary(@volume.description) if @volume.description.present? %>
 
 <div class="container my-4" id="<%= dom_id(@volume) %>">
-  <%= render 'better_together/publications/breadcrumbs', publication: @publication, current: volume_label(@volume) %>
+  <%= render 'better_together/publications/breadcrumbs', publication: @publication,
+             current: t('better_together.publications.volume_number', number: @volume.number) %>
 
   <header class="mb-4">
     <h1><%= @volume.title.presence || volume_label(@volume) %></h1>

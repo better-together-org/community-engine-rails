@@ -9,6 +9,7 @@ module BetterTogether
     include Publishable
     include Translatable
     include PublicationPlatformConsistency
+    include PublicationFileRetraction
     include SitemapRefreshable
     include Reportable
     include Metrics::Shareable
@@ -42,6 +43,13 @@ module BetterTogether
     validate :upload_must_be_a_pdf
 
     validates :page_count, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+
+    # Published and public, in a publication that is too.
+    def self.open_to_everyone
+      publications = BetterTogether::Publication.published.privacy_public
+      volumes = BetterTogether::PublicationVolume.where(publication_id: publications.select(:id))
+      published.privacy_public.where(publication_volume_id: volumes.select(:id))
+    end
 
     # By issue date, undated issues last; publication time separates volumes that share a number.
     def self.newest_first
@@ -79,6 +87,8 @@ module BetterTogether
       using: { tsearch: { prefix: true, dictionary: 'simple' } }
     }
 
+    def self.search_relation = all.preload(:string_translations, :rich_text_translations)
+
     def as_indexed_json
       { title: to_s, overview: overview&.to_plain_text }
     end
@@ -95,6 +105,8 @@ module BetterTogether
 
       errors.add(:upload_id, I18n.t('better_together.publications.form.not_a_pdf'))
     end
+
+    def open_issues = self.class.open_to_everyone.where(id:)
 
     def platform_parent_name = :volume
     def platform_linked_names = %i[volume upload]

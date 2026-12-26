@@ -1387,7 +1387,7 @@ en:
         pdf_reader_block:
           close: Close reader
           current_file: Current file
-          download: Download
+          download: Download PDF (%{size})
           empty: This file is not available.
           frame_title: "%{name}, PDF reader"
           fullscreen: Full screen
@@ -4285,6 +4285,13 @@ en:
       download_pdf: Download PDF (%{size})
       draft: Draft
       edited_by: Edited by %{names}
+      facts:
+        editor:
+          one: Editor
+          other: Editors
+        length: Length
+        pdf: PDF
+        published: Published
       file: Read this issue
       form:
         add_article: Add article
