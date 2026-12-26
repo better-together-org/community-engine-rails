@@ -22,6 +22,13 @@ module BetterTogether
       Rails.cache.delete(CACHE_STAMP_KEY)
     end
 
+    # For callers without view helpers: works out whether the viewer is a member here.
+    def self.for(person, viewer: nil, context: :content)
+      member = viewer.present? && protection_on? && BetterTogether::PlatformMembers.new(::Current.platform).include?(viewer)
+
+      new(person, viewer:, member:, context:)
+    end
+
     def initialize(person, viewer: nil, member: false, context: :content)
       @person = person
       @own = viewer.present? && viewer.id == person.id

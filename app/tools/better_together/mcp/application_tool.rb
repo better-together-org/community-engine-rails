@@ -29,6 +29,13 @@ module BetterTogether
 
       protected
 
+      # What the person behind this session may be told someone is called.
+      def person_name(actor, context: :content)
+        return actor&.name unless actor.is_a?(BetterTogether::Person)
+
+        BetterTogether::PersonIdentity.for(actor, viewer: current_user&.person, context:).name
+      end
+
       def with_current_agent(actor = current_user&.person)
         previous_person = Current.person
         previous_agent = Current.agent

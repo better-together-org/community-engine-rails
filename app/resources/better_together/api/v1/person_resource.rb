@@ -6,6 +6,7 @@ module BetterTogether
       # Serializes the Person class
       class PersonResource < ::BetterTogether::Api::ApplicationResource
         model_name '::BetterTogether::Person'
+        include ::BetterTogether::Api::V1::PersonIdentityMasking
 
         # Basic attributes
         attributes :name, :slug, :identifier, :privacy
@@ -68,9 +69,6 @@ module BetterTogether
         end
 
         # Custom attribute methods
-        def handle
-          @model.identifier
-        end
 
         def email
           @model.email
@@ -98,14 +96,6 @@ module BetterTogether
 
         def show_conversation_details
           @model.show_conversation_details
-        end
-
-        def profile_image_url
-          attachment_url(:profile_image)
-        end
-
-        def cover_image_url
-          attachment_url(:cover_image)
         end
 
         # People cannot change their own visibility through the API.
@@ -145,8 +135,7 @@ module BetterTogether
 
         # A conversation partner whose profile the viewer may not open.
         def identity_only?
-          context[:conversation_identity] &&
-            !::BetterTogether::PersonPolicy.new(context[:current_user], @model).show?
+          context[:conversation_identity] && !profile_open?
         end
 
         def private_fields_visible?
