@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:37:46Z",
+  "generated_at": "2026-12-26T10:12:58Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -4202,6 +4202,12 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::GovernanceMandate",
+          "to": "BetterTogether::PersonCommunityMembership",
+          "label": "membership (membership_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::FeatureAccessGrant",
           "to": "BetterTogether::Person",
           "label": "person (person_id)",
@@ -8255,6 +8261,12 @@
         },
         {
           "from": "BetterTogether::InboundEmailMessage",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::GovernanceMandate",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -12785,6 +12797,7 @@
           ],
           "translated_attributes": [
             "content",
+            "seo_title",
             "slug",
             "title"
           ],
@@ -13452,7 +13465,8 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
-            "BetterTogether::ThirdPartyTracking"
+            "BetterTogether::ThirdPartyTracking",
+            "BetterTogether::UploadStreaming"
           ]
         }
       ],
@@ -14299,6 +14313,15 @@
             "Content::CallToActionBlock",
             "Content::AlertBlock",
             "Content::AccordionBlock"
+          ]
+        },
+        {
+          "name": "BetterTogether::UploadStreaming",
+          "label": "UploadStreaming",
+          "capability": "Uploadstreaming",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "UploadsController"
           ]
         },
         {
@@ -26574,7 +26597,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -26585,7 +26609,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -26621,6 +26646,16 @@
           "name": "BetterTogether::Api::OauthAuthorization",
           "label": "Api::OauthAuthorization",
           "capability": "Oauthauthorization",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Api::V1::WebhooksController",
+            "Api::V1::PostsController"
+          ]
+        },
+        {
+          "name": "BetterTogether::Api::ToManyWriteGuard",
+          "label": "Api::ToManyWriteGuard",
+          "capability": "Tomanywriteguard",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Api::V1::WebhooksController",
@@ -28967,6 +29002,118 @@
           "shared_table_reference": "CommentAddedNotifier::Notification",
           "shared_table_reference_name": "BetterTogether::CommentAddedNotifier::Notification",
           "shared_table_group_size": 22
+        },
+        {
+          "name": "BetterTogether::GovernanceMandate",
+          "label": "GovernanceMandate",
+          "source_path": "app/models/better_together/governance_mandate.rb",
+          "table_name": "better_together_governance_mandates",
+          "columns": [
+            [
+              "conferred_by_id",
+              "uuid FK"
+            ],
+            [
+              "membership_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "seat_id",
+              "uuid FK"
+            ],
+            [
+              "conferred_by_type",
+              "string"
+            ],
+            [
+              "end_precision",
+              "string"
+            ],
+            [
+              "end_reason",
+              "string"
+            ],
+            [
+              "kind",
+              "string"
+            ],
+            [
+              "seat_type",
+              "string"
+            ],
+            [
+              "start_precision",
+              "string"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "InclusionValidator: kind (in=[\"elected\", \"acclaimed\", \"appointed\", \"ex_officio\", \"member\"])",
+            "InclusionValidator: end_reason (allow_blank=true, in=[\"term_ended\", \"resigned\", \"removed\", \"retired\", \"defeated\", \"died\", \"replaced\", \"dissolved\"])",
+            "InclusionValidator: start_precision, end_precision (in=[\"day\", \"month\", \"year\"])",
+            "UniquenessValidator: membership_id"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "membership",
+              "foreign_key": "membership_id",
+              "target": "BetterTogether::PersonCommunityMembership",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "belongs_to",
+              "name": "seat",
+              "foreign_key": "seat_id",
+              "note": "Polymorphic target set at runtime; foreign-key integrity is not enforced by the database."
+            },
+            {
+              "direction": "belongs_to",
+              "name": "conferred_by",
+              "foreign_key": "conferred_by_id",
+              "note": "Polymorphic target set at runtime; foreign-key integrity is not enforced by the database."
+            },
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "membership",
+              "foreign_key": "membership_id",
+              "target": "BetterTogether::PersonCommunityMembership",
+              "optional": false,
+              "target_subsystem": "identity_access"
+            }
+          ]
         },
         {
           "name": "BetterTogether::HostedPlatform",
@@ -34960,7 +35107,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35060,7 +35208,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35071,7 +35220,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35082,7 +35232,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35093,7 +35244,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35104,7 +35256,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35115,7 +35268,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35126,7 +35280,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35137,7 +35292,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35148,7 +35304,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35159,7 +35316,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35170,7 +35328,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35181,7 +35340,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35192,7 +35352,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35203,7 +35364,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35215,6 +35377,7 @@
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
             "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard",
             "BetterTogether::BotProtectedSubmissions"
           ]
         },
@@ -35226,7 +35389,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35238,6 +35402,7 @@
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
             "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard",
             "BetterTogether::Metrics::PlatformContext"
           ]
         },
@@ -35249,7 +35414,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35260,7 +35426,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35271,7 +35438,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35282,7 +35450,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35293,7 +35462,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35304,7 +35474,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35315,7 +35486,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35326,7 +35498,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35337,7 +35510,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35348,7 +35522,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35359,7 +35534,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35370,7 +35546,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35381,7 +35558,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35392,7 +35570,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35403,7 +35582,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35414,7 +35594,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35425,7 +35606,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -35436,7 +35618,8 @@
           "inferred_models": [],
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
-            "BetterTogether::Api::OauthAuthorization"
+            "BetterTogether::Api::OauthAuthorization",
+            "BetterTogether::Api::ToManyWriteGuard"
           ]
         },
         {
@@ -36616,6 +36799,50 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::ToManyWriteGuard",
+          "label": "Api::ToManyWriteGuard",
+          "capability": "Tomanywriteguard",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Api::ApplicationController",
+            "Api::V1::WebhookEndpointsController",
+            "Api::V1::UploadsController",
+            "Api::V1::ShortLinksController",
+            "Api::V1::RolesController",
+            "Api::V1::RobotsController",
+            "Api::V1::QuotasController",
+            "Api::V1::QuotaUsagesController",
+            "Api::V1::QuotaBalancesController",
+            "Api::V1::PersonDeletionRequestsController",
+            "Api::V1::PersonDataExportsController",
+            "Api::V1::PersonCommunityMembershipsController",
+            "Api::V1::PersonBlocksController",
+            "Api::V1::PeopleController",
+            "Api::V1::PagesController",
+            "Api::V1::PageBlocksController",
+            "Api::V1::NotificationsController",
+            "Api::V1::NavigationItemsController",
+            "Api::V1::NavigationAreasController",
+            "Api::V1::MetricsSummaryController",
+            "Api::V1::MessagesController",
+            "Api::V1::MembershipRequestsController",
+            "Api::V1::JoatuRequestsController",
+            "Api::V1::JoatuOffersController",
+            "Api::V1::JoatuAgreementsController",
+            "Api::V1::InvitationsController",
+            "Api::V1::GeographyStatesController",
+            "Api::V1::GeographySettlementsController",
+            "Api::V1::GeographyRegionsController",
+            "Api::V1::GeographyCountriesController",
+            "Api::V1::GeographyContinentsController",
+            "Api::V1::EventsController",
+            "Api::V1::ConversationsController",
+            "Api::V1::CommunitiesController",
+            "Api::V1::BlocksController",
+            "Api::V1::AuthorshipsController"
+          ]
+        },
+        {
           "name": "BetterTogether::BetterTogetherId",
           "label": "BetterTogetherId",
           "capability": "Bettertogetherid",
@@ -36665,6 +36892,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "GovernanceMandate",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37456,6 +37684,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "GovernanceMandate",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37662,6 +37891,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "GovernanceMandate",
             "JwtDenylist",
             "QuotaUsage",
             "QuotaGrant",
@@ -37972,6 +38202,18 @@
         },
         {
           "from": "BetterTogether::FederationVisibilityStatusNotifier::Notification",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::GovernanceMandate",
+          "to": "BetterTogether::PersonCommunityMembership",
+          "label": "membership (membership_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::GovernanceMandate",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

@@ -283,6 +283,7 @@ flowchart TB
     BetterTogether__FeatureAccessGrant_polymorphic_summary["FeatureAccessGrant\nowner: seeds"]
     BetterTogether__FederatedPlatform_polymorphic_summary["FederatedPlatform\nfamily: 4 models\nowner: seeds, owner: slugs, owner: views, owner: rich_text_translations, owner: rich_text_description +11"]
     BetterTogether__FederationContentGrant_polymorphic_summary["FederationContentGrant\ntarget: federatable, owner: seeds"]
+    BetterTogether__GovernanceMandate_polymorphic_summary["GovernanceMandate\ntarget: seat, target: conferred_by, owner: seeds"]
     BetterTogether__InboundEmailMessage_polymorphic_summary["InboundEmailMessage\ntarget: target, target: routed_record, owner: seeds"]
     BetterTogether__InboundEmailReplyToken_polymorphic_summary["InboundEmailReplyToken\ntarget: repliable, owner: seeds"]
     BetterTogether__Infrastructure__Building_polymorphic_summary["Infrastructure::Building\nowner: seeds, owner: contact_detail, owner: contacts, owner: slugs, owner: geospatial_space +8"]
@@ -333,7 +334,8 @@ flowchart TB
     BetterTogether__EventSeriesSession_polymorphic_summary ~~~ BetterTogether__FeatureAccessGrant_polymorphic_summary
     BetterTogether__FeatureAccessGrant_polymorphic_summary ~~~ BetterTogether__FederatedPlatform_polymorphic_summary
     BetterTogether__FederatedPlatform_polymorphic_summary ~~~ BetterTogether__FederationContentGrant_polymorphic_summary
-    BetterTogether__FederationContentGrant_polymorphic_summary ~~~ BetterTogether__InboundEmailMessage_polymorphic_summary
+    BetterTogether__FederationContentGrant_polymorphic_summary ~~~ BetterTogether__GovernanceMandate_polymorphic_summary
+    BetterTogether__GovernanceMandate_polymorphic_summary ~~~ BetterTogether__InboundEmailMessage_polymorphic_summary
     BetterTogether__InboundEmailMessage_polymorphic_summary ~~~ BetterTogether__InboundEmailReplyToken_polymorphic_summary
     BetterTogether__InboundEmailReplyToken_polymorphic_summary ~~~ BetterTogether__Infrastructure__Building_polymorphic_summary
     BetterTogether__Infrastructure__Building_polymorphic_summary ~~~ BetterTogether__Infrastructure__BuildingConnection_polymorphic_summary
