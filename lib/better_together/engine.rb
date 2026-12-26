@@ -33,6 +33,7 @@ require 'dartsass-sprockets'
 require 'devise'
 require 'devise-i18n'
 require 'devise/jwt'
+require 'devise-two-factor'
 require 'devise_zxcvbn'
 require 'doorkeeper'
 require 'doorkeeper/openid_connect'
@@ -265,7 +266,7 @@ module BetterTogether
     # platform_connection_oauth_credentials.rb for the encrypted-storage side.
     initializer 'better_together.filter_sensitive_federation_params' do |app|
       app.config.filter_parameters += %i[
-        oauth_client_secret oauth_client_secret_digest client_secret authorization
+        oauth_client_secret oauth_client_secret_digest client_secret authorization otp_attempt otp_secret otp_backup_codes
       ]
     end
 
