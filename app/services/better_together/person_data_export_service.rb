@@ -125,7 +125,14 @@ module BetterTogether
     end
 
     def serialize_support_message(message)
-      { body: message.body, sent_by_you: message.author_id == person.id, created_at: message.created_at&.iso8601 }
+      {
+        body: message.body,
+        sent_by_you: message.author_id == person.id,
+        created_at: message.created_at&.iso8601,
+        files: message.files.map do |file|
+          { filename: file.filename.to_s, content_type: file.content_type, byte_size: file.byte_size }
+        end
+      }
     end
 
     def integrations

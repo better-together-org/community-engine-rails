@@ -654,6 +654,12 @@ es:
             target_url:
               invalid: no es una URL válida
               invalid_scheme: debe usar http o https
+        better_together/support_message:
+          attributes:
+            files:
+              too_large: deben pesar 10 MB o menos
+              too_many: admite como máximo %{count} archivos
+              type_not_allowed: deben ser imágenes, PDF o texto
     models:
       action_text/encrypted_rich_text: Texto Enriquecido Cifrado
       action_text/rich_text: Texto Enriquecido
@@ -5240,6 +5246,75 @@ es:
       secret_key_hint: Leave blank to keep the existing value when editing.
       secret_key_placeholder: "••••••••"
       updated: Storage configuration was successfully updated.
+    support:
+      categories:
+        billing: Facturación
+        content: Contenido
+        membership: Membresía
+        other: Otra cosa
+        privacy: Privacidad
+        sign_in_account: Acceso y cuenta
+        technical: Problema técnico
+      fields:
+        body: "¿Con qué necesitas ayuda?"
+        category: Categoría
+        files: Archivos (opcional)
+        files_hint: 'Hasta %{count} archivos de 10 MB: imágenes, PDF o texto.'
+        subject: Asunto
+      notices:
+        closed: La solicitud está cerrada.
+        created: Tu solicitud se ha enviado.
+        open: La solicitud está abierta de nuevo.
+        replied: Tu respuesta se ha enviado.
+      notifications:
+        body: Abre la solicitud para leerla.
+        request_opened: Nueva solicitud de ayuda
+        request_reopened: Se reabrió una solicitud de ayuda
+        requester_replied: Nueva respuesta en una solicitud de ayuda
+        staff_replied: Soporte respondió a tu solicitud
+      show:
+        ask_for_help: Pedir ayuda
+        heading: Ayuda y soporte
+        intro: Pide ayuda a quienes cuidan esta plataforma.
+        my_requests: Mis solicitudes (%{count} abiertas)
+        safety_heading: "¿Alguien corre peligro o incumple las normas?"
+        safety_link: Mis denuncias de seguridad
+        safety_text: Usa la opción de denunciar en la persona o el contenido. Las
+          denuncias de seguridad se tratan aparte de las solicitudes de ayuda.
+        sign_in: Iniciar sesión
+        sign_in_to_ask: Inicia sesión para pedir ayuda y seguir tus solicitudes.
+      statuses:
+        closed: Cerrada
+        in_progress: En curso
+        open: Abierta
+        resolved: Resuelta
+        unconfirmed: Pendiente de confirmación
+        waiting_on_requester: Esperando tu respuesta
+    support_mailer:
+      update_notice:
+        greeting: 'Hola, %{recipient_name}:'
+        signature_html: "%{platform}"
+        view_link: Abrir la solicitud
+    support_requests:
+      index:
+        breadcrumb: Ruta de navegación
+        empty: Aún no has pedido ayuda.
+        heading: Mis solicitudes
+      new:
+        breadcrumb: Ruta de navegación
+        choose_category: Elige una categoría
+        heading: Pedir ayuda
+        recipient: El equipo de soporte de %{platform} leerá esto.
+        submit: Enviar solicitud
+      show:
+        breadcrumb: Ruta de navegación
+        close: Cerrar solicitud
+        close_confirm: "¿Cerrar esta solicitud?"
+        file_unavailable: "%{name} (aún no disponible: en revisión)"
+        reopen: Reabrir solicitud
+        reply_label: Tu respuesta
+        send_reply: Enviar respuesta
+        unknown_author: Un antiguo miembro
     translations:
       errors:
         content_blank: El contenido no puede estar en blanco
@@ -6714,6 +6789,7 @@ es:
     conversations: Conversaciones
     footer_legal_navigation: Información del sitio
     footer_navigation: Enlaces del pie de página
+    help_and_support: Ayuda y soporte
     host_mgmt_tooltip: Gestión del anfitrión
     locale_switcher_tooltip: Cambiar idioma
     log_out: Cerrar sesión

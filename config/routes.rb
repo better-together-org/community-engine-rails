@@ -157,6 +157,18 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
       end
 
       # These routes are only exposed for logged-in users
+      get 'support', to: 'support#show', as: :support
+      # Outside the signed-in block so an email link leads to sign-in, not a missing page.
+      resources :support_requests, path: 'support/requests', only: %i[index show new create] do
+        member do
+          post :close
+          post :reopen
+        end
+        resources :messages, only: :create, controller: 'support_messages' do
+          get 'files/:file_id', action: :download, on: :member, as: :file
+        end
+      end
+
       authenticated :user do # rubocop:todo Metrics/BlockLength
         resources :short_links
 

@@ -454,6 +454,20 @@ classDiagram
       models: ShortLink
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__SupportController["SupportController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__SupportMessagesController["SupportMessagesController"] {
+      <<Controller>>
+      models: SupportMessage
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
+    class BetterTogether__SupportRequestsController["SupportRequestsController"] {
+      <<Controller>>
+      models: SupportRequest
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
     class BetterTogether__Users__ConfirmationsController["Users::ConfirmationsController"] {
       <<Controller>>
       concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
@@ -507,13 +521,13 @@ classDiagram
     class BetterTogether__CommentAddedNotifier["CommentAddedNotifier\n(shared table family)"] {
       <<Model>>
       table: noticed_events
-      variants: CommunityInvitationNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier, FederationVisibilityStatusNotifier +17
+      variants: CommunityInvitationNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier, FederationVisibilityStatusNotifier +20
       weak refs: target: record
     }
     class BetterTogether__CommentAddedNotifier__Notification["CommentAddedNotifier::Notification\n(shared table family)"] {
       <<Model>>
       table: noticed_notifications
-      variants: CommunityInvitationNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification, FederationVisibilityStatusNotifier::Notification +17
+      variants: CommunityInvitationNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification, FederationVisibilityStatusNotifier::Notification +20
       weak refs: target: recipient
     }
     class BetterTogether__CommentConfig["CommentConfig"] {
@@ -778,7 +792,7 @@ classDiagram
       <<Model>>
       table: better_together_support_messages
       concerns: BetterTogetherId, PlatformScoped, Seedable
-      weak refs: owner: seeds
+      weak refs: owner: seeds, owner: files_attachments
     }
     class BetterTogether__SupportRequest["SupportRequest"] {
       <<Model>>
@@ -958,6 +972,11 @@ classDiagram
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinksController ..> BetterTogether__ShortLink : manages
   BetterTogether__ShortLinksController --|> BetterTogether__ResourceController
+  BetterTogether__SupportController --|> BetterTogether__ApplicationController
+  BetterTogether__SupportMessagesController ..> BetterTogether__SupportMessage : manages
+  BetterTogether__SupportMessagesController --|> BetterTogether__ApplicationController
+  BetterTogether__SupportRequestsController ..> BetterTogether__SupportRequest : manages
+  BetterTogether__SupportRequestsController --|> BetterTogether__ApplicationController
   BetterTogether__Users__OmniauthCallbacksController --|> BetterTogether__OmniauthCallbacksController
   BetterTogether__WeatherManagementController --|> BetterTogether__ApplicationController
   BetterTogether__Activity --> BetterTogether__Platform : platform

@@ -643,6 +643,12 @@ uk:
             target_url:
               invalid: не є дійсною URL-адресою
               invalid_scheme: повинна використовувати http або https
+        better_together/support_message:
+          attributes:
+            files:
+              too_large: кожен має бути не більше 10 МБ
+              too_many: не більше %{count}
+              type_not_allowed: мають бути зображеннями, PDF або текстом
     models:
       action_text/encrypted_rich_text: зашифрований багатий текст
       action_text/rich_text: багатий текст
@@ -5228,6 +5234,75 @@ uk:
       secret_key_hint: Leave blank to keep the existing value when editing.
       secret_key_placeholder: "••••••••"
       updated: Storage configuration was successfully updated.
+    support:
+      categories:
+        billing: Оплата
+        content: Матеріали
+        membership: Членство
+        other: Інше
+        privacy: Приватність
+        sign_in_account: Вхід та обліковий запис
+        technical: Технічна проблема
+      fields:
+        body: З чим вам потрібна допомога?
+        category: Категорія
+        files: Файли (необов’язково)
+        files_hint: 'До %{count} файлів по 10 МБ: зображення, PDF або текст.'
+        subject: Тема
+      notices:
+        closed: Запит закрито.
+        created: Ваш запит надіслано.
+        open: Запит знову відкрито.
+        replied: Вашу відповідь надіслано.
+      notifications:
+        body: Відкрийте запит, щоб прочитати його.
+        request_opened: Новий запит про допомогу
+        request_reopened: Запит про допомогу відкрито знову
+        requester_replied: Нова відповідь на запит про допомогу
+        staff_replied: Служба підтримки відповіла на ваш запит
+      show:
+        ask_for_help: Попросити про допомогу
+        heading: Допомога та підтримка
+        intro: Зверніться по допомогу до тих, хто опікується цією платформою.
+        my_requests: 'Мої запити (відкритих: %{count})'
+        safety_heading: Хтось у небезпеці або порушує правила?
+        safety_link: Мої скарги
+        safety_text: Скористайтеся опцією скарги біля людини або матеріалу. Скарги
+          щодо безпеки розглядаються окремо від запитів про допомогу.
+        sign_in: Увійти
+        sign_in_to_ask: Увійдіть, щоб попросити про допомогу та стежити за запитами.
+      statuses:
+        closed: Закритий
+        in_progress: В роботі
+        open: Відкритий
+        resolved: Вирішений
+        unconfirmed: Очікує підтвердження
+        waiting_on_requester: Чекає на вашу відповідь
+    support_mailer:
+      update_notice:
+        greeting: Вітаємо, %{recipient_name}!
+        signature_html: "%{platform}"
+        view_link: Відкрити запит
+    support_requests:
+      index:
+        breadcrumb: Навігаційний ланцюжок
+        empty: Ви ще не просили про допомогу.
+        heading: Мої запити
+      new:
+        breadcrumb: Навігаційний ланцюжок
+        choose_category: Виберіть категорію
+        heading: Попросити про допомогу
+        recipient: Це прочитає служба підтримки %{platform}.
+        submit: Надіслати запит
+      show:
+        breadcrumb: Навігаційний ланцюжок
+        close: Закрити запит
+        close_confirm: Закрити цей запит?
+        file_unavailable: "%{name} (ще недоступний: триває перевірка)"
+        reopen: Відкрити запит знову
+        reply_label: Ваша відповідь
+        send_reply: Надіслати відповідь
+        unknown_author: Колишній учасник
     translations:
       errors:
         content_blank: Вміст не може бути порожнім
@@ -6723,6 +6798,7 @@ uk:
     conversations: Conversations
     footer_legal_navigation: Інформація про сайт
     footer_navigation: Посилання внизу сторінки
+    help_and_support: Допомога та підтримка
     host_mgmt_tooltip: Host Management
     locale_switcher_tooltip: Change Language
     log_out: Log Out

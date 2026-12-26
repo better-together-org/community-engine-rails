@@ -17,6 +17,8 @@ module BetterTogether
       report_create: { limit: 10, period: 1.hour },
       block_create: { limit: 20, period: 1.hour },
       invitation_create: { limit: 30, period: 1.hour },
+      support_request_create: { limit: 5, period: 10.minutes },
+      support_message_create: { limit: 20, period: 1.minute },
       comment_create: { limit: 20, period: 1.minute }
     }.freeze
 

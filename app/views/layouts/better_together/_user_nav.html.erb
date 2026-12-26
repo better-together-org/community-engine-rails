@@ -22,6 +22,7 @@
         <%= link_to t('navbar.my_profile'), current_person_profile_path, class: "my-profile dropdown-item ", data: { identifier: 'my-profile' } %>
       </li>
       <li><%= link_to t('navbar.conversations'), conversations_path, class: "dropdown-item", data: { identifier: 'conversations' } %></li>
+      <li><%= link_to t('navbar.help_and_support'), better_together.support_path, id: 'nav-help-and-support', class: "dropdown-item", data: { identifier: 'support' } %></li>
       <li>
         <%= link_to settings_path, class: "dropdown-item", data: { identifier: 'settings' } do %>
           <i class="fa-solid fa-cog me-2" aria-hidden="true"></i>

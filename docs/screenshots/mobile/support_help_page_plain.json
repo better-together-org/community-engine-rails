@@ -1,0 +1,9 @@
+{
+  "name": "support_help_page_plain",
+  "device": "mobile",
+  "url": "/en/support",
+  "title": "Test Host Community",
+  "flow": "support_help_page",
+  "role": "member",
+  "feature": "support"
+}
