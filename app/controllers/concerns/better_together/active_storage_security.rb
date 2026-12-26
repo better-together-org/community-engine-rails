@@ -31,6 +31,7 @@ module BetterTogether
   # this filter runs because before_actions added via `include` append to the chain.
   module ActiveStorageSecurity
     extend ActiveSupport::Concern
+    include BetterTogether::PersonMediaRules
 
     # Bytes needed for Marcel to reliably sniff a magic-byte signature. Every format this
     # app accepts (images, PDFs, common documents) resolves from well under this window --
@@ -143,7 +144,7 @@ module BetterTogether
 
     def publicly_accessible?(record)
       return sitemap_publicly_accessible?(record) if record.is_a?(BetterTogether::Sitemap)
-      return true if host_brand_asset?(record)
+      return true if always_shown?(record)
       return false unless record.respond_to?(:privacy_public?)
 
       # A content block is bounded by its page: a public block whose page is
@@ -179,7 +180,7 @@ module BetterTogether
       return unless @blob.present?
 
       policy = media_cache_policy_for_blob
-      response.set_header('X-BTS-Cache-Scope', policy.cache_scope)
+      response.set_header('X-BTS-Cache-Scope', revalidate_person_media? ? 'private' : policy.cache_scope)
 
       return if policy.public?
 

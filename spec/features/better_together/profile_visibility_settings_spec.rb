@@ -64,7 +64,7 @@ RSpec.describe 'Choosing profile visibility', :accessibility, :js, :no_auth do
     expect(page).to have_css('#privacy.show.active', wait: 15)
   end
 
-  it 'opens a public profile to a signed-out visitor, and closes it again (AC-V13, AC-V4)' do
+  it 'opens a public profile to a signed-out visitor, and closes it again (AC-V13, AC-V4, AC-V19)' do
     open_privacy_settings
     choose 'profile-visibility-choice-public'
     check 'accept_agreement'

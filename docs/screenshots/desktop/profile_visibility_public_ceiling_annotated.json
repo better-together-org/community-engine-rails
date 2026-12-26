@@ -16,28 +16,28 @@
         "Says when the platform would hide a public profile."
       ],
       "target": {
-        "x": 388.0,
+        "x": 384.25,
         "y": 532.578125,
-        "width": 1024.0,
+        "width": 1012.75,
         "height": 60.0,
-        "right": 1412.0,
+        "right": 1397.0,
         "bottom": 592.578125,
-        "center_x": 900.0,
+        "center_x": 890.625,
         "center_y": 562.578125
       },
       "avoid": {
-        "x": 388.0,
+        "x": 384.25,
         "y": 532.578125,
-        "width": 1024.0,
+        "width": 1012.75,
         "height": 60.0,
-        "right": 1412.0,
+        "right": 1397.0,
         "bottom": 592.578125,
-        "center_x": 900.0,
+        "center_x": 890.625,
         "center_y": 562.578125
       },
       "placement": {
         "side": "below",
-        "x": 710.0,
+        "x": 700.63,
         "y": 612.58,
         "width": 380,
         "height": 132,

@@ -31,7 +31,18 @@ module BetterTogether
     end
 
     def download_attachment?(name)
-      name.to_s == 'profile_image' ? show_identity? : download?
+      return download? unless name.to_s == 'profile_image'
+
+      show_identity? || credit_photo_here?
+    end
+
+    # A named credit's picture, only on a platform the person belongs to. A private platform
+    # shows it to its own members.
+    def credit_photo_here?
+      return false unless current_platform && record.credit_photo_public?
+
+      members = BetterTogether::PlatformMembers.new(current_platform)
+      members.include?(record) && (current_platform.privacy_public? || members.include?(agent))
     end
 
     def create?

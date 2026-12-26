@@ -31,7 +31,7 @@ RSpec.describe 'Documentation screenshots for profile visibility settings', # ru
 
   # Both devices run in one example, so each starts from a private profile with no agreement on record.
   def start_private
-    member.person.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
+    member.person.reload.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
     BetterTogether::AgreementParticipant.where(participant: member.person,
                                                agreement: BetterTogether::ProfileVisibility.agreement).delete_all
   end

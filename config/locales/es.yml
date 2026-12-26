@@ -5077,6 +5077,8 @@ es:
           invalid: No se pudo guardar tu elección. No se ha cambiado nada.
           unknown_level: Elige una de las opciones de la lista. No se ha cambiado
             nada.
+        federation_note: Las copias en las plataformas conectadas cambian en su próxima
+          actualización, no de inmediato.
         legend: Quién puede ver tu perfil
         levels:
           community:
