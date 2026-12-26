@@ -1,0 +1,49 @@
+{
+  "name": "unread_topics",
+  "device": "mobile",
+  "url": "/en/posts",
+  "title": "Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "forum_unread",
+  "flow": "unread_topics",
+  "source_spec": "./spec/docs_screenshots/better_together/unread_spec.rb",
+  "callouts": [
+    {
+      "selector": ".topic-unread",
+      "title": "What changed",
+      "bullets": [
+        "Unread replies are counted and linked",
+        "A topic never opened is marked new"
+      ],
+      "target": {
+        "x": 179.46875,
+        "y": 339.203125,
+        "width": 126.296875,
+        "height": 20.375,
+        "right": 305.765625,
+        "bottom": 359.578125,
+        "center_x": 242.6171875,
+        "center_y": 349.390625
+      },
+      "avoid": {
+        "x": 179.46875,
+        "y": 339.203125,
+        "width": 126.296875,
+        "height": 20.375,
+        "right": 305.765625,
+        "bottom": 359.578125,
+        "center_x": 242.6171875,
+        "center_y": 349.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.62,
+        "y": 379.58,
+        "width": 270.0,
+        "height": 184,
+        "score": 897.421875
+      }
+    }
+  ]
+}

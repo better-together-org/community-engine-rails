@@ -1,0 +1,23 @@
+<%# Help landing page %>
+<div class="container my-4" id="support-hub">
+  <h1><%= t('.heading') %></h1>
+  <p class="lead"><%= t('.intro') %></p>
+
+  <% if current_person %>
+    <div class="d-flex flex-wrap gap-2 mb-4" id="support-hub-actions">
+      <%= link_to t('.ask_for_help'), better_together.new_support_request_path, id: 'new-support-request-btn', class: 'btn btn-primary' %>
+      <%= link_to t('.my_requests', count: @open_count), better_together.support_requests_path, id: 'my-support-requests-link', class: 'btn btn-outline-primary' %>
+    </div>
+  <% else %>
+    <p id="support-hub-sign-in"><%= t('.sign_in_to_ask') %></p>
+    <%= link_to t('.sign_in'), better_together.new_user_session_path, class: 'btn btn-primary mb-4' %>
+  <% end %>
+
+  <section id="support-hub-safety">
+    <h2 class="h5"><%= t('.safety_heading') %></h2>
+    <p><%= t('.safety_text') %></p>
+    <% if current_person %>
+      <%= link_to t('.safety_link'), better_together.reports_path, id: 'support-safety-reports-link' %>
+    <% end %>
+  </section>
+</div>

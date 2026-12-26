@@ -337,6 +337,11 @@ fr:
         notifications: Notifications
         notify_by_email: Recevoir des notifications par e-mail
         notify_on_comments: Me notifier des commentaires
+        notify_on_community_announcements: Annonces de la communauté
+        notify_on_followed: Mes abonnements
+        notify_on_outages: Avis d’interruption planifiée
+        notify_on_platform_updates: Nouvelles de la plateforme
+        notify_on_security: Mises à jour de sécurité
         person_community_memberships: Adhésions communautaires de personnes
         person_platform_memberships: Adhésions aux plateformes de personnes
         platform_roles: Rôles de plateforme
@@ -652,6 +657,12 @@ fr:
             target_url:
               invalid: n'est pas une URL valide
               invalid_scheme: doit utiliser http ou https
+        better_together/support_message:
+          attributes:
+            files:
+              too_large: doivent faire 10 Mo au maximum
+              too_many: peuvent être au plus %{count}
+              type_not_allowed: doivent être des images, des PDF ou du texte
     models:
       action_text/encrypted_rich_text: texte enrichi crypté
       action_text/rich_text: texte enrichi
@@ -962,6 +973,69 @@ fr:
           le formulaire puis réessayez.
         submitted_too_quickly: Prenez un moment pour relire votre envoi avant de l'envoyer.
       trap_label: Laissez ce champ vide
+    broadcasts:
+      edit:
+        title: Modifier la diffusion
+      form:
+        audience: Destinataires
+        communities: Seulement ces communautés
+        community_audience_hint: Laissez vide pour joindre tous les membres de cette
+          communauté.
+        kind: Type d’avis
+        new_announcement: Nouvelle annonce
+        outage_hint: Réservez les avis de panne aux travaux planifiés.
+        people: Seulement ces personnes
+        people_hint: Seules les personnes dont vous pouvez voir le profil sont listées.
+        platform_audience_hint: Laissez les deux listes vides pour joindre tous les
+          membres de la plateforme.
+        save: Enregistrer le brouillon
+        unavailable_pick: Sélectionné auparavant, n’est plus disponible (désélectionnez
+          pour retirer)
+      index:
+        empty: Aucune diffusion à afficher.
+        new: Nouvelle diffusion
+        title: Diffusions
+      manage:
+        cancel: Annuler l’envoi programmé
+        confirm: J’ai vérifié le message et le nombre de destinataires
+        edit: Modifier la diffusion
+        footer_address: 'Les courriels indiqueront cette adresse postale : %{address}'
+        preview: Aperçu
+        recipients: Personnes dans le public visé
+        recipients_hint: Comprend les personnes qui ont désactivé ce type d’avis ;
+          elles ne reçoivent rien.
+        schedule: Programmer
+        schedule_heading: Envoyer plus tard
+        scheduled_at: Envoyer le
+        send_heading: Envoyer maintenant
+        send_now: Envoyer maintenant
+        status: État
+        test: M’envoyer une copie d’essai
+        time_zone: 'Fuseau horaire : %{zone}'
+      nav: Diffusions
+      new:
+        title: Nouvelle diffusion
+      notices:
+        canceled: L’envoi programmé a été annulé.
+        saved: Le brouillon a été enregistré.
+        scheduled: La diffusion est programmée.
+        sending: La diffusion est en cours d’envoi.
+        test_sent: Une copie d’essai a été envoyée à votre adresse courriel.
+      refused:
+        already_sent: Cette diffusion a déjà été envoyée ou annulée.
+        audience: Certaines personnes ou communautés choisies ne peuvent pas recevoir
+          ce message.
+        confirm: Confirmez d’abord que vous avez vérifié le message.
+        mailing_address: Ajoutez une adresse postale publique à la communauté avant
+          d’envoyer.
+        not_scheduled: Cette diffusion n’est pas programmée.
+        schedule_time: Choisissez une heure future.
+      statuses:
+        canceled: Annulée
+        draft: Brouillon
+        scheduled: Programmée
+        sending: Envoi en cours
+        sent: Envoyée
     buildings:
       add: Ajouter
       title: Bâtiments
@@ -991,7 +1065,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1032,6 +1106,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'
@@ -1058,6 +1148,8 @@ fr:
         inherit: Tous ceux qui peuvent voir ceci
     comment_mailer:
       added:
+        answered_intro: 'Quelqu’un a répondu à votre commentaire :'
+        answered_subject: Quelqu’un a répondu à votre commentaire
         greeting: Bonjour %{recipient_name},
         intro: 'Vous avez un nouveau commentaire sur votre contenu :'
         signature_html: "— L'équipe %{platform}"
@@ -1065,21 +1157,41 @@ fr:
         view_link: Voir le commentaire
     comments:
       accept_agreement_link: accepter l'accord de publication de contenu
+      answer: Répondre
+      answer_cancel: Annuler la réponse
+      answering: Réponse à %{name}
       delete: Supprimer le commentaire
       deleted_author: Ancien membre
       denial_reasons:
         community_required: Seuls les membres de la communauté peuvent commenter cette
           publication.
         disabled: Les commentaires sont désactivés pour cette publication.
+        locked: Cette discussion est verrouillée. Aucune nouvelle réponse.
+      edit: Modifier la réponse
+      edited: Modifié
       form:
+        edit_label: Modifiez votre réponse
         error_summary: Ce commentaire n'a pas pu être publié
         label: Ajouter un commentaire
         placeholder: Écrivez un commentaire…
+        save: Enregistrer la réponse
         submit: Publier le commentaire
+      hidden: Cette réponse est masquée.
+      hide: Masquer la réponse
+      hide_replies: Masquer les réponses
+      in_reply_to: En réponse à %{name}
+      in_reply_to_earlier: En réponse à un commentaire précédent
+      jump_to_unread:
+        one: Aller à la réponse non lue
+        other: Aller à la première des %{count} réponses non lues
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
+      removed: Cette réponse a été retirée.
       report: Signaler le commentaire
+      restore: Rétablir la réponse
       section_heading: Commentaires
+      show_replies: Afficher les réponses
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
+      unread: Nouvelle
     communities:
       form:
         allow_membership_requests: Autoriser les demandes d'adhésion
@@ -2221,6 +2333,29 @@ fr:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Activer les annonces
+        stop: Couper les annonces
+      category:
+        start: Suivre les nouvelles publications dans %{name}
+        stop: Ne plus suivre %{name}
+      community_panel:
+        heading: Suivi
+      flash:
+        failed: Votre choix n’a pas pu être enregistré.
+        saved: Votre choix a été enregistré.
+      notices:
+        new_post:
+          body: 'Une publication est parue dans une catégorie que vous suivez : %{title}'
+          subject: 'Nouvelle publication : %{title}'
+        new_reply:
+          body: 'Il y a une nouvelle réponse dans une discussion que vous suivez :
+            %{title}'
+          subject: Nouvelle réponse dans %{title}
+      post:
+        start: Suivre les réponses
+        stop: Ne plus suivre les réponses
     geography:
       boundary_credit:
         openstreetmap: 'Limite : OpenStreetMap'
@@ -3121,8 +3256,37 @@ fr:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
       title: 404 - Page Not Found
+    notice_kinds:
+      community_announcement: annonces de la communauté
+      followed: nouvelles de vos abonnements
+      outage: avis d’interruption planifiée
+      platform_update: nouvelles de la plateforme
+      security: mises à jour de sécurité
+    notice_mailer:
+      notice:
+        greeting: Bonjour %{recipient_name},
+        sent_by: "%{sender_name} a envoyé ce message au titre des %{kind}."
+        unsubscribe: 'Me désabonner : %{kind}'
+        view_link: En savoir plus
+    notice_unsubscribes:
+      create:
+        done: Vous ne recevrez plus les %{kind}.
+        manage: Gérer tous vos avis
+        title: Vous êtes désabonné·e
+      invalid:
+        explanation: Le lien a peut-être expiré ou été copié en partie. Connectez-vous
+          pour modifier vos avis.
+        manage: Se connecter et gérer les avis
+        title: Ce lien ne fonctionne pas
+      show:
+        confirm: Me désabonner
+        effect: Ils cesseront par courriel et dans l’application. Les autres avis
+          ne changent pas.
+        question: Ne plus recevoir les %{kind} de %{platform} ?
+        title: Se désabonner
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} a répondu à votre commentaire"
         body: "%{content}"
         title: "%{commenter_name} a commenté votre contenu"
       event_invitation:
@@ -3355,6 +3519,10 @@ fr:
           title: Messagerie
         no_form_context: Les préférences ne peuvent pas être affichées sans contexte
           de formulaire.
+        notices:
+          description: Choisissez les avis que vous recevez. En désactiver un l’arrête
+            dans l’application et par courriel.
+          title: Avis
         notifications:
           description: Gérez comment vous recevez les notifications concernant les
             conversations et les messages.
@@ -4276,11 +4444,13 @@ fr:
         result_count:
           one: "%{count} publication"
           other: "%{count} publications"
+        start_topic_btn_text: Lancer un sujet
         table_headers:
           authors: Auteurs
           categories: Catégories
           community: Communauté
           published: Publié
+          replies: Réponses
           title: Titre
         toggle_filters: Filtres
       labels:
@@ -4303,12 +4473,35 @@ fr:
         search_button: Rechercher
         search_label: Recherche
         search_placeholder: Rechercher par titre ou contenu...
+      moderation:
+        actions:
+          lock: Verrouiller
+          pin: Épingler
+          unlock: Déverrouiller
+          unpin: Désépingler
+        lock: Discussion verrouillée.
+        locked: Verrouillé
+        pin: Publication épinglée.
+        unlock: Discussion déverrouillée.
+        unpin: Publication désépinglée.
       new_post: Nouvelle publication
       none_body: Il n'y a pas de publications à afficher pour le moment.
       none_title: Pas encore de publications
       published_on: Publié %{date}
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
+      topic:
+        jump_to_unread: Aller à la première réponse non lue
+        last_activity: Dernière activité
+        new: Nouveau
+        pinned: Épinglé
+        posters: Participants à cette discussion
+        replies:
+          one: "%{count} réponse"
+          other: "%{count} réponses"
+        unread:
+          one: "%{count} réponse non lue"
+          other: "%{count} réponses non lues"
       updated_on_short: Mis à jour
       view_post: Voir la publication
     primary: Principal
@@ -4755,6 +4948,10 @@ fr:
         add_note: Ajouter une note
         agreements: Accords restauratifs
         back: Retour à la file
+        completed_at: Terminé le
+        evidence: Versions antérieures
+        evidence_hint: Conservées lorsqu’un contenu signalé est modifié ou retiré.
+          Visibles uniquement par les responsables de la sécurité.
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes
@@ -4983,6 +5180,7 @@ fr:
       recurring_badge_aria_label: 'Se répète : %{summary}'
       recurring_badge_label: Se répète
       translated_field_hints:
+        body: Rédigez le message (au moins une langue doit être remplie)
         description: Description courte (au moins une langue doit être remplie)
         description_html: Description enrichie (mise en forme possible); au moins
           une langue doit être remplie)
@@ -4991,6 +5189,7 @@ fr:
           de recherche et les aperçus de liens à la place du titre de la page. Le
           nom de la plateforme est ajouté à la suite.
         slug: Identifiant URL-friendly (unique entre les langues)
+        subject: Un objet court et clair (au moins une langue doit être remplie)
       unpublished: Non publié
     short_links:
       edit:
@@ -5125,6 +5324,75 @@ fr:
       secret_key_hint: Leave blank to keep the existing value when editing.
       secret_key_placeholder: "••••••••"
       updated: Storage configuration was successfully updated.
+    support:
+      categories:
+        billing: Facturation
+        content: Contenu
+        membership: Adhésion
+        other: Autre chose
+        privacy: Confidentialité
+        sign_in_account: Connexion et compte
+        technical: Problème technique
+      fields:
+        body: Pour quoi avez-vous besoin d’aide ?
+        category: Catégorie
+        files: Fichiers (facultatif)
+        files_hint: 'Jusqu’à %{count} fichiers de 10 Mo : images, PDF ou texte.'
+        subject: Objet
+      notices:
+        closed: La demande est close.
+        created: Votre demande a été envoyée.
+        open: La demande est rouverte.
+        replied: Votre réponse a été envoyée.
+      notifications:
+        body: Ouvrez la demande pour la lire.
+        request_opened: Nouvelle demande d’aide
+        request_reopened: Une demande d’aide a été rouverte
+        requester_replied: Nouvelle réponse sur une demande d’aide
+        staff_replied: L’assistance a répondu à votre demande
+      show:
+        ask_for_help: Demander de l’aide
+        heading: Aide et assistance
+        intro: Demandez de l’aide aux personnes qui s’occupent de cette plateforme.
+        my_requests: Mes demandes (%{count} ouvertes)
+        safety_heading: Quelqu’un est en danger ou enfreint les règles ?
+        safety_link: Mes signalements
+        safety_text: Utilisez l’option de signalement sur la personne ou le contenu.
+          Les signalements de sécurité sont traités séparément des demandes d’aide.
+        sign_in: Se connecter
+        sign_in_to_ask: Connectez-vous pour demander de l’aide et suivre vos demandes.
+      statuses:
+        closed: Close
+        in_progress: En cours
+        open: Ouverte
+        resolved: Résolue
+        unconfirmed: En attente de confirmation
+        waiting_on_requester: En attente de votre réponse
+    support_mailer:
+      update_notice:
+        greeting: Bonjour %{recipient_name},
+        signature_html: "%{platform}"
+        view_link: Ouvrir la demande
+    support_requests:
+      index:
+        breadcrumb: Fil d’Ariane
+        empty: Vous n’avez pas encore demandé d’aide.
+        heading: Mes demandes
+      new:
+        breadcrumb: Fil d’Ariane
+        choose_category: Choisissez une catégorie
+        heading: Demander de l’aide
+        recipient: L’équipe d’assistance de %{platform} lira ceci.
+        submit: Envoyer la demande
+      show:
+        breadcrumb: Fil d’Ariane
+        close: Clore la demande
+        close_confirm: Clore cette demande ?
+        file_unavailable: "%{name} (pas encore disponible : en cours de vérification)"
+        reopen: Rouvrir la demande
+        reply_label: Votre réponse
+        send_reply: Envoyer la réponse
+        unknown_author: Un ancien membre
     translations:
       errors:
         content_blank: Le contenu ne peut pas être vide
@@ -5183,6 +5451,7 @@ fr:
         list: Liste
         map: Carte
         table: Tableau
+        topics: Sujets
     weather:
       panel:
         current:
@@ -6263,6 +6532,16 @@ fr:
         notify_by_email: Envoyer un e-mail lorsqu'une conversation contient un message
           non lu.
         notify_on_comments: Envoyer un e-mail lorsque quelqu'un commente votre contenu.
+        notify_on_community_announcements: Annonces des responsables des communautés
+          dont je fais partie.
+        notify_on_followed: Nouvelles publications et réponses dans les sujets et
+          catégories que je suis.
+        notify_on_outages: Me prévenir avant une mise hors ligne pour des travaux
+          planifiés.
+        notify_on_platform_updates: M’informer du développement et des changements
+          de la plateforme.
+        notify_on_security: M’informer des questions de sécurité pouvant toucher mon
+          compte.
         profile_image: Téléchargez une image de profil pour la personne.
         show_conversation_details: Afficher le titre de la conversation et le nom
           de l'expediteur dans les notifications.
@@ -6598,6 +6877,7 @@ fr:
     conversations: Conversations
     footer_legal_navigation: Informations sur le site
     footer_navigation: Liens de pied de page
+    help_and_support: Aide et assistance
     host_mgmt_tooltip: Gestion de l'hôte
     locale_switcher_tooltip: Changer de langue
     log_out: Se déconnecter
@@ -6737,11 +7017,12 @@ fr:
       host_dashboard: Tableau de Bord Hôte
     confirm_delete: Confirmer la suppression
     seed_export:
-      description: 'Téléchargez tout ce que possède cette plateforme sous forme de
-        paquet de semences : contenu, fichiers, navigation, redirections, rôles, ainsi
-        que ses personnes et adhésions. Les identifiants de connexion ne sont jamais
-        inclus. Vous pouvez importer le paquet lors de la mise en place d’une plateforme
-        sur un autre hôte.'
+      description: 'Téléchargez sous forme de paquet de semences ce que vous pouvez
+        consulter sur cette plateforme : contenu, fichiers, navigation, redirections,
+        rôles, personnes et adhésions. Le contenu privé que vous ne pouvez pas consulter
+        est omis ; l’opérateur du serveur peut faire une exportation complète. Les
+        identifiants de connexion ne sont jamais inclus. Vous pouvez importer le paquet
+        lors de la mise en place d’une plateforme sur un autre serveur.'
       download: Télécharger le paquet
       refresh: Actualiser
       start: Préparer l’exportation

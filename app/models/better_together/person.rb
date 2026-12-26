@@ -79,6 +79,13 @@ module BetterTogether
       other.present? && block_related_person_ids.include?(other.id)
     end
 
+    has_many :sent_broadcasts, foreign_key: :sender_id, class_name: 'BetterTogether::Broadcast',
+                               inverse_of: :sender, dependent: :destroy
+    # No dependent option: the database clears sent_by, and the broadcast stays with its writer.
+    has_many :released_broadcasts, foreign_key: :sent_by_id, class_name: 'BetterTogether::Broadcast', # rubocop:disable Rails/HasManyOrHasOneDependent
+                                   inverse_of: :sent_by
+    has_many :follows, class_name: 'BetterTogether::Follow', dependent: :destroy
+    has_many :post_read_states, class_name: 'BetterTogether::PostReadState', dependent: :destroy, inverse_of: false
     has_many :reports_made, foreign_key: :reporter_id, class_name: 'BetterTogether::Report', dependent: :destroy
     # Overrides Reportable's default (no dependent:) to preserve this model's pre-existing
     # cascade-delete behavior for reports filed against a person.
@@ -251,6 +258,8 @@ module BetterTogether
       show_conversation_details Boolean, default: false
       notify_on_comments Boolean, default: true
     end
+
+    include BetterTogether::NoticePreferences
 
     # Ensure proper coercion and persistence for preferences store attributes
     def locale=(value)

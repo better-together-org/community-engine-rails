@@ -834,3 +834,27 @@ records:
   refs:
     role: role:platform_member
     resource_permission: resource_permission:read_platform
+- key: platform_steward-send_platform_broadcasts
+  refs:
+    role: role:platform_steward
+    resource_permission: resource_permission:send_platform_broadcasts
+- key: platform_manager-send_platform_broadcasts
+  refs:
+    role: role:platform_manager
+    resource_permission: resource_permission:send_platform_broadcasts
+- key: community_organizer-send_community_broadcasts
+  refs:
+    role: role:community_organizer
+    resource_permission: resource_permission:send_community_broadcasts
+- key: platform_steward-manage_platform_support
+  refs:
+    role: role:platform_steward
+    resource_permission: resource_permission:manage_platform_support
+- key: platform_manager-manage_platform_support
+  refs:
+    role: role:platform_manager
+    resource_permission: resource_permission:manage_platform_support
+- key: platform_tech_support-manage_platform_support
+  refs:
+    role: role:platform_tech_support
+    resource_permission: resource_permission:manage_platform_support

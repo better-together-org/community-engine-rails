@@ -1,0 +1,26 @@
+<div class="container my-4" id="support-requests">
+  <nav aria-label="<%= t('.breadcrumb') %>">
+    <%= link_to t('better_together.support.show.heading'), better_together.support_path, id: 'support-hub-link' %>
+  </nav>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 my-3">
+    <h1 class="mb-0"><%= t('.heading') %></h1>
+    <%= link_to t('better_together.support.show.ask_for_help'), better_together.new_support_request_path, id: 'new-support-request-btn', class: 'btn btn-primary' %>
+  </div>
+
+  <% if @support_requests.empty? %>
+    <p id="support-requests-empty"><%= t('.empty') %></p>
+  <% else %>
+    <ul class="list-group" id="support-requests-list">
+      <% @support_requests.each do |support_request| %>
+        <li class="list-group-item d-flex flex-wrap justify-content-between gap-2" id="<%= dom_id(support_request) %>">
+          <%= link_to support_request.subject, better_together.support_request_path(support_request), class: 'support-request-link text-break' %>
+          <span>
+            <%= render 'status_badge', support_request: support_request %>
+            <time class="text-body-secondary small ms-2" datetime="<%= support_request.updated_at.iso8601 %>"><%= l(support_request.updated_at, format: :short) %></time>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+    <%= paginate @support_requests %>
+  <% end %>
+</div>

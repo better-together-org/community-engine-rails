@@ -48,6 +48,12 @@ RSpec.describe BetterTogether::PersonDeletionAnonymizer, type: :service do
       expect(prefs['notify_on_comments']).to be false
     end
 
+    it 'switches every notice kind off' do
+      described_class.call(person: person)
+      prefs = person.reload.notification_preferences
+      expect(prefs.values_at(*BetterTogether::NoticePreferences::ATTRIBUTES.map(&:to_s))).to all(be false)
+    end
+
     it 'sets default preferences disabling federation' do
       described_class.call(person: person)
       prefs = person.reload.preferences

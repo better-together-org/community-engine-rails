@@ -1,0 +1,9 @@
+{
+  "name": "support_my_requests_plain",
+  "device": "desktop",
+  "url": "/en/support/requests",
+  "title": "Test Host Community",
+  "flow": "support_my_requests",
+  "role": "member",
+  "feature": "support"
+}

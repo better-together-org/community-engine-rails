@@ -14,10 +14,16 @@ module BetterTogether
 
       set_reply_to_header
 
-      mail(to: @recipient.email, subject: t('better_together.comment_mailer.added.subject'))
+      mail(to: @recipient.email, subject: added_subject)
     end
 
     private
+
+    # The author of an answered reply is told their comment was answered, not their post.
+    def added_subject
+      @answered = params[:answered]
+      t("better_together.comment_mailer.added.#{@answered ? 'answered_subject' : 'subject'}")
+    end
 
     def set_reply_to_header
       headers['Reply-To'] = reply_to_address if reply_by_email_available?

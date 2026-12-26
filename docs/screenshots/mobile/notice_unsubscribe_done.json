@@ -1,0 +1,48 @@
+{
+  "name": "notice_unsubscribe_done",
+  "device": "mobile",
+  "url": "/en/notices/unsubscribe/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ild5SmxOMlExTUdSbU5TMDJOREl5TFRSaFlURXRPRGMxWXkxak0ySTJNak5qTW1RMk9EY2lMQ0p2ZFhSaFoyVWlMQ0ptWmprd1pqRmpaaTFsTldKbUxUUTBORFl0WVRBek1TMDVPV014WkdGaU5EUm1NRFFpWFE9PSIsImV4cCI6IjIwMjctMTItMjRUMTE6MDU6MjQuNTg2WiIsInB1ciI6ImJldHRlcl90b2dldGhlci9ub3RpY2VfdW5zdWJzY3JpYmUifX0--95303cdba1d3b75c995a04d7d3052fd6040d193d",
+  "title": "You are unsubscribed | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "notices",
+  "flow": "notice_unsubscribe_done",
+  "source_spec": "./spec/docs_screenshots/better_together/notice_preferences_spec.rb",
+  "callouts": [
+    {
+      "selector": "#notice-unsubscribed",
+      "title": "Unsubscribed",
+      "bullets": [
+        "Only that kind of notice is switched off."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 148.0,
+        "width": 500.0,
+        "height": 100.546875,
+        "right": 500.0,
+        "bottom": 248.546875,
+        "center_x": 250.0,
+        "center_y": 198.2734375
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 148.0,
+        "width": 500.0,
+        "height": 100.546875,
+        "right": 500.0,
+        "bottom": 248.546875,
+        "center_x": 250.0,
+        "center_y": 198.2734375
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 268.55,
+        "width": 270.0,
+        "height": 158,
+        "score": 1008.453125
+      }
+    }
+  ]
+}

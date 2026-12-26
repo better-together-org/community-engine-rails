@@ -41,11 +41,32 @@ RSpec.describe 'Documentation screenshots for the category colour field',
     metadata = { locale: I18n.default_locale, role: 'platform_manager', feature_set: 'category_color',
                  flow: 'category_color', source_spec: self.class.metadata[:file_path] }
 
-    BetterTogether::CapybaraScreenshotEngine.capture('category_color', device: :both, metadata:, narrative:, callouts:) do
-      capybara_login_as_platform_manager
-      visit "/#{I18n.default_locale}/host/categories/#{category.slug}/edit"
-      expect(page).to have_css('#category_color')
-      page.execute_script("document.querySelector('#category_color').scrollIntoView({block: 'center'})")
+    { 'category_color' => callouts, 'category_color_plain' => [] }.each do |name, marks|
+      BetterTogether::CapybaraScreenshotEngine.capture(name, device: :both, metadata:, narrative:, callouts: marks) do
+        capybara_login_as_platform_manager
+        visit "/#{I18n.default_locale}/host/categories/#{category.slug}/edit"
+        expect(page).to have_css('#category_color_color_field[data-ready]')
+        page.execute_script("document.querySelector('#category_color').scrollIntoView({block: 'center', behavior: 'instant'})")
+      end
+    end
+  end
+
+  it 'captures the category chip on a post' do
+    category = create(:category, platform: host_platform, name: 'Announcements', color: '#F0E442')
+    post = create(:better_together_post, platform: host_platform, privacy: 'public', published_at: 1.day.ago)
+    post.categories << category
+    callouts = [{ id: 'chip', selector: '.category-chip', title: 'Category',
+                  bullets: ['The name sits on the category colour, in readable text.'] }]
+    metadata = { locale: I18n.default_locale, role: 'platform_manager', feature_set: 'category_color',
+                 flow: 'category_chip', source_spec: self.class.metadata[:file_path] }
+
+    { 'category_chip_post' => callouts, 'category_chip_post_plain' => [] }.each do |name, marks|
+      BetterTogether::CapybaraScreenshotEngine.capture(name, device: :both, metadata:, callouts: marks) do
+        capybara_login_as_platform_manager
+        visit "/#{I18n.default_locale}/posts/#{post.slug}"
+        expect(page).to have_css('.category-chip', text: 'Announcements')
+        page.execute_script("document.querySelector('.category-chip').scrollIntoView({block: 'center', behavior: 'instant'})")
+      end
     end
   end
 end

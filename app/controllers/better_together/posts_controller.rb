@@ -18,10 +18,17 @@ module BetterTogether
 
     def index
       @available_view_types = %w[card list table calendar map]
+      @available_view_types << 'topics' if forum_views?
       @view_type = view_preference('index_view', default: 'card', allowed: @available_view_types)
       load_posts
+      list_as_topics if @view_type == 'topics'
       load_categories
       load_authors
+    end
+
+    def show
+      prepare_unread_marks
+      super
     end
 
     def create
@@ -54,6 +61,7 @@ module BetterTogether
       @resource ||= resource_class.new
       @resource.assign_attributes(attrs) if attrs.present?
       @resource.community_id ||= community_context&.id
+      prefill_topic if starting_topic?
 
       instance_variable_set("@#{resource_name}", @resource)
       @resource
@@ -76,8 +84,82 @@ module BetterTogether
                                 .includes(post_index_includes)
     end
 
+    def starting_topic?
+      action_name == 'new' && params[:topic].present? && forum_views?
+    end
+
+    # A topic started from the topics view arrives ready to publish to the community it was started in.
+    def prefill_topic
+      @resource.privacy = 'community'
+      @resource.published_at ||= Time.current.change(sec: 0)
+      category = policy_scope(BetterTogether::Category).find_by(id: params[:category_id].presence)
+      @resource.category_ids = [category.id] if category
+    end
+
+    def forum_views?
+      current_user.present? && BetterTogether::FeatureGate.enabled?('forum_views', actor: current_user)
+    end
+
+    # Shows what arrived since the last visit. The page itself reports the new visit once it is on screen, because
+    # a preload on hover is not reading it.
+    def prepare_unread_marks
+      return unless forum_views? && @post.published_at&.past?
+
+      @read_mark_url = read_post_path(@post.id)
+      @unread_reply_ids = unread_since(read_before)
+    end
+
+    # Choosing Reply reloads the page, so that visit keeps the time the reader arrived with.
+    def read_before
+      return arrived_after if replying_here?
+
+      at = BetterTogether::PostReadState.last_read_at(current_user.person, @post)
+      session[:read_before] = { 'post' => @post.id, 'at' => at&.iso8601(6) }
+      at
+    end
+
+    def replying_here?
+      params[:reply_to].present? && session[:read_before].to_h['post'] == @post.id
+    end
+
+    def arrived_after
+      kept = session[:read_before]['at']
+      kept && Time.zone.parse(kept)
+    end
+
+    def unread_since(earlier)
+      return [] unless earlier
+
+      BetterTogether::TopicListing.new(user: current_user)
+                                  .replies_since({ @post.id => earlier }, excluding: current_user.person)
+                                  .fetch(@post.id, [])
+    end
+
+    def list_as_topics
+      listing = BetterTogether::TopicListing.new(user: current_user)
+      ordered = listing.order(@posts, pins_first: params[:community_id].present?)
+      @posts = ordered.page(params[:page]).per(@posts.limit_value).includes(post_index_includes)
+      summarise_topics(listing)
+      prepare_start_a_topic
+    end
+
+    def summarise_topics(listing)
+      @topic_summaries = listing.summaries(@posts.to_a)
+      @unread_marks = BetterTogether::UnreadMarks.new(user: current_user).for(@posts.to_a)
+    end
+
+    # The button follows the same rule as the form, so it is checked on what it would create.
+    def prepare_start_a_topic
+      @new_topic = resource_class.new(community: community_context, platform: Current.platform)
+      @topic_member = current_user.person.person_community_memberships.active
+                                  .exists?(joinable_id: community_context&.id || Current.platform&.community_id)
+    end
+
+    # Inside one community, only the categories its posts use are offered.
     def load_categories
-      @categories = ::BetterTogether::Category.used_by(policy_scoped_resources)
+      used_by = policy_scoped_resources
+      used_by = used_by.where(community_id: scoped_community_ids) if params[:community_id].present?
+      @categories = ::BetterTogether::Category.used_by(used_by)
     end
 
     # Memoized so load_categories reuses load_posts' policy_scope(resource_class)

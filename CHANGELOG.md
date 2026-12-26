@@ -9,13 +9,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Following and muting
+
+- Members can follow a category in a community, watch a post, and mute a community's announcements. Posting or replying
+  watches the post; stopping stays stopped.
+- Followers are told once, with a title and link only, about posts and replies they can read. The `followed` notice switch
+  turns these off.
+- `GET/POST /api/v1/follows` for a person's own choices. Follows travel only in the operator's full seed export.
+- Migration adds `better_together_follows` and `posts.followers_notified_at` (already published posts count as announced).
+
+### Broadcasts
+
+- Platform managers can send platform broadcasts (planned outages, security, platform updates) and community organizers announcements to their community, on screen and through `api/v1/broadcasts`, with preview, test send, scheduling and cancel.
+- New permissions `send_platform_broadcasts` (platform manager and steward) and `send_community_broadcasts` (community organizer), seeded by migration.
+- Recipients can read and report what was sent to them.
+
 ### Added
+- `/support` is now the help page. A CMS page with the slug `support` must be given another slug.
+- Members can ask their platform's support staff for help from **Help and support** in the account menu, follow their requests, reply with files, close and reopen them. Staff are notified; notices never repeat what was written.
+- Support requests, their messages and history (`BetterTogether::SupportRequest`), with a `manage_platform_support` permission for platform stewards, managers and tech support. No screens yet. Run the RBAC seed after upgrading.
+- With `forum_views` on, the topics view marks new topics and unread replies (with a link to the first one), and a post page marks the replies that arrived since the reader last opened it. Adds `post_read_states` (personal, deleted with the account) and its API.
+- Replies can answer another reply (`comments.reply_to_id`, also in the `comments` API): the thread nests it under what it answers, with a connecting line and a control to hide or show each thread, and its author is told once. Behind the `rich_replies` feature gate (off by default) replies can hold formatting and images; `content` stays their plain words. Only uploaded files can be embedded in a reply, and a reported reply's files stay on its safety case when it is changed or removed. The `posts` API no longer accepts sorting by `reply_count` or `last_activity_at`.
 - Regions and settlements can record the name and boundary they had over a date range (`Geography::PlaceVersion`, `place.version_on(date)`, `place.current_version`). A host with its own version table renames it before this migration runs and keeps its rows.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
+- Replies can be edited by their author and hidden or restored by moderators; removing a reply now leaves a placeholder instead of deleting the row. Posts can be locked and pinned. Earlier words of reported content are kept on the safety case. The `comments` API gains update; the `posts` API gains `pinned_at`, `locked_at`, `reply_count` and `last_activity_at`.
+- Topics view on the posts index and community Posts tab, behind the `forum_views` feature gate (off by default): pinned posts first, then latest reply, with categories, posters and reply counts limited to replies the viewer may read, and a "Start a topic" button. Adds `posts.pinned_at`.
 - `Geography::BoundaryCredit.for_space` gives the translated OpenStreetMap (ODbL) credit for an imported boundary, ready for the map's `boundary_attribution`. A forced boundary re-import that finds no polygon now keeps the recorded source of the boundary it already has.
 - Settlements can record dated municipal statuses (`Geography::SettlementStatus`) and external identifiers (`Geography::SettlementIdentifier`). Hosts extend the vocabularies with `BetterTogether.settlement_municipal_statuses`, `settlement_incorporated_statuses` and `settlement_identifier_schemes`. The migration keeps tables a host already created.
 
 ### Fixed
+- Images inside rich text now have alternative text (their caption, or else the file name).
+- Creating a reply through the `comments` API returns the created reply instead of `data: null`.
 - Offer and request matching now respects privacy: a person is told about, or shown, a match only if they could open the other post themselves, and membership requests are never matched.
 - Cached permissions are rebuilt when a membership starts or ends by date (`ExpireMemberPermissionCacheJob`); before, a member could keep or lack access for up to 12 hours. On community memberships, `skip_notifications` now also covers the activation and role change notices.
 - A community membership can hold a role scoped to the community's own subtype (`CommunitySubtype`); before, the role was not found when looked up by id or read back. A subtype's roles are refused on other kinds of community.

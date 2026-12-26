@@ -47,6 +47,7 @@ module BetterTogether
         reports: reports,
         conversations: conversations,
         events: events,
+        support_requests: support_requests,
         integrations: integrations,
         seeds: seeds
       }
@@ -106,6 +107,31 @@ module BetterTogether
       {
         attendances: serialize_event_attendances,
         invitations: serialize_event_invitations
+      }
+    end
+
+    # What the person asked and what was said to them. Staff internal notes are not included.
+    def support_requests
+      BetterTogether::SupportRequest.where(requester_id: person.id).includes(:messages).map do |request|
+        serialize_support_request(request)
+      end
+    end
+
+    def serialize_support_request(request)
+      request.slice(:id, :platform_id, :category, :subject, :status).merge(
+        created_at: request.created_at&.iso8601,
+        messages: request.messages.reject(&:kind_internal_note?).map { |message| serialize_support_message(message) }
+      )
+    end
+
+    def serialize_support_message(message)
+      {
+        body: message.body,
+        sent_by_you: message.author_id == person.id,
+        created_at: message.created_at&.iso8601,
+        files: message.files.map do |file|
+          { filename: file.filename.to_s, content_type: file.content_type, byte_size: file.byte_size }
+        end
       }
     end
 

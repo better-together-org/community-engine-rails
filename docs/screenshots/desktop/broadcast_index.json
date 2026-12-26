@@ -1,0 +1,48 @@
+{
+  "name": "broadcast_index",
+  "device": "desktop",
+  "url": "/en/broadcasts",
+  "title": "Broadcasts | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_index",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#broadcasts-list",
+      "title": "Your broadcasts",
+      "bullets": [
+        "Drafts, scheduled and sent messages."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 177.59375,
+        "width": 1296.0,
+        "height": 63.0,
+        "right": 1368.0,
+        "bottom": 240.59375,
+        "center_x": 720.0,
+        "center_y": 209.09375
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 177.59375,
+        "width": 1296.0,
+        "height": 63.0,
+        "right": 1368.0,
+        "bottom": 240.59375,
+        "center_x": 720.0,
+        "center_y": 209.09375
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 260.59,
+        "width": 380,
+        "height": 132,
+        "score": 1216.40625
+      }
+    }
+  ]
+}

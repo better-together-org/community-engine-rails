@@ -31,6 +31,8 @@ module BetterTogether
 
     def title
       I18n.with_locale(locale) do
+        next I18n.t('better_together.notifications.comment_added.answered_title', commenter_name:) if params[:answered]
+
         I18n.t(
           'better_together.notifications.comment_added.title',
           commenter_name:,
@@ -43,7 +45,7 @@ module BetterTogether
       I18n.with_locale(locale) do
         I18n.t(
           'better_together.notifications.comment_added.body',
-          content: comment.content.to_s.truncate(140),
+          content: comment.shareable_content.to_s.truncate(140),
           default: '%<content>s'
         )
       end
@@ -56,7 +58,7 @@ module BetterTogether
     end
 
     def email_params(notification)
-      { comment:, recipient: notification.recipient }
+      { comment:, recipient: notification.recipient, answered: params[:answered] }
     end
 
     notification_methods do

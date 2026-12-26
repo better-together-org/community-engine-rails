@@ -52,6 +52,24 @@ personas:
 
 # `na` marks a persona and state pair that cannot exist (a record owner viewing someone else's record).
 states:
+  unconfirmed:
+    label: Unconfirmed
+    description: A support request not yet confirmed by email.
+  open:
+    label: Open
+    description: A support request, or a reply on one, that is not closed.
+  closed:
+    label: Closed
+    description: A closed support request.
+  internal_note:
+    label: Internal note
+    description: A support message for staff only.
+  following:
+    label: Following
+    description: A follow that is on.
+  muted:
+    label: Muted
+    description: A follow the person stopped or muted.
   public:
     label: Public
     description: Privacy is public.
@@ -76,6 +94,12 @@ states:
   draft:
     label: Draft
     description: Unpublished. No pilot resource has this state yet.
+  scheduled:
+    label: Scheduled
+    description: Set to be sent at a later time.
+  sent:
+    label: Sent
+    description: Delivered. The community_member persona is among the recipients.
   own:
     label: Own
     description: The record belongs to the actor (their own membership, block or invitation).

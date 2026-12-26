@@ -1,0 +1,14 @@
+<%= t('.greeting', recipient_name: @recipient.name) %>
+
+<%= @title %>
+
+<%= @body %>
+<% if @url %>
+
+<%= t('.view_link') %>: <%= @url %>
+<% end %>
+
+--
+<%= t('.sent_by', sender_name: @sender_name, kind: t("better_together.notice_kinds.#{@kind}")) %>
+<%= @mailing_address %>
+<%= t('.unsubscribe', kind: t("better_together.notice_kinds.#{@kind}")) %>: <%= @unsubscribe_url %>

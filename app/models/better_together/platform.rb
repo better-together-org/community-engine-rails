@@ -136,6 +136,10 @@ module BetterTogether
     include PlatformThemeSettings
 
     # One Sitemap row per locale plus one 'index' row (see BetterTogether::Sitemap).
+    # Another platform's requests addressed here block deletion; this platform's own go with it.
+    has_many :support_requests_from_others, ->(platform) { where.not(platform_id: platform.id) },
+             class_name: 'BetterTogether::SupportRequest', foreign_key: :recipient_platform_id,
+             dependent: :restrict_with_error, inverse_of: :recipient_platform
     has_many :sitemaps, class_name: '::BetterTogether::Sitemap', dependent: :destroy
 
     has_many :platform_blocks, dependent: :destroy, class_name: 'BetterTogether::Content::PlatformBlock'
