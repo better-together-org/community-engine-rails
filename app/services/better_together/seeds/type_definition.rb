@@ -137,7 +137,11 @@ module BetterTogether
       def find_by_refs(scope, parent_refs, attributes)
         conditions = by_refs.to_h { |ref| [model.reflect_on_association(ref).foreign_key, parent_refs.fetch(ref).id] }
         matching_attributes.each do |column|
-          conditions[column.to_s] = attributes&.dig(column.to_s) || model.column_defaults[column.to_s]
+          value = attributes&.dig(column.to_s)
+          # A time the packet leaves out, or sets to "now", does not narrow the match.
+          next if model.type_for_attribute(column).type == :datetime && (value.nil? || Sentinel.now?(value))
+
+          conditions[column.to_s] = value || model.column_defaults[column.to_s]
         end
         scope.find_by(conditions)
       end
