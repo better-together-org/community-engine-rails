@@ -102,9 +102,10 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
     token&.application.present?
   end
 
-  # Skip authorization screen for trusted applications
+  # Skip authorization screen for trusted applications, unless the app asks who the person is.
+  # Runs inside the authorize controller, so the requested scopes are at hand.
   skip_authorization do |_resource_owner, client|
-    client.application.trusted?
+    client.application.trusted? && !pre_auth.scopes.to_a.intersect?(BetterTogether::OauthApplication::IDENTITY_SCOPES)
   end
 
   # Enforce configured scopes (reject tokens with unknown scopes)
