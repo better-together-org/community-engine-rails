@@ -21,12 +21,17 @@ module BetterTogether
     def consent_redirect_source
       return "'self'" unless pre_auth.authorizable?
 
-      uri = URI.parse(pre_auth.redirect_uri)
-      return "#{uri.scheme}:" unless %w[http https].include?(uri.scheme)
-
-      uri.host.to_s.match?(/\A[a-z0-9.\-\[\]:]+\z/i) ? "#{uri.scheme}://#{uri.host}:#{uri.port}" : "'self'"
+      form_action_source(URI.parse(pre_auth.redirect_uri))
     rescue URI::InvalidURIError
       "'self'"
+    end
+
+    # CSP host sources cannot name an IPv6 address, so those (and app schemes) are allowed by scheme.
+    def form_action_source(uri)
+      host = uri.host.to_s
+      return "#{uri.scheme}:" if %w[http https].exclude?(uri.scheme) || host.start_with?('[')
+
+      host.match?(/\A[a-z0-9.-]+\z/i) ? "#{uri.scheme}://#{host}:#{uri.port}" : "'self'"
     end
   end
 end

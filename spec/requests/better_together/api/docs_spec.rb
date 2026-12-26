@@ -75,7 +75,10 @@ RSpec.describe 'API documentation page', :no_auth do
 
       get document_path
 
-      expect(YAML.safe_load(response.body)['servers']).to eq([{ 'url' => '/bt' }])
+      document = YAML.safe_load(response.body)
+      expect(document['servers']).to eq([{ 'url' => '/bt' }])
+      flow = document.dig('components', 'securitySchemes', 'oauth2', 'flows', 'authorizationCode')
+      expect(flow).to include('authorizationUrl' => '/bt/api/oauth/authorize', 'tokenUrl' => '/bt/api/oauth/token')
     end
   end
 

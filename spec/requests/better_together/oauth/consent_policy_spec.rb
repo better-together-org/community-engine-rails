@@ -19,6 +19,12 @@ RSpec.describe 'OAuth consent page content security policy', :as_user do
     expect(consent(application.redirect_uri)).to eq("form-action 'self' https://app.example.com:443")
   end
 
+  it 'allows an IPv6 loopback callback by scheme, the only form a browser accepts' do
+    application.update!(redirect_uri: 'https://[::1]:5000/callback')
+
+    expect(consent(application.redirect_uri)).to eq("form-action 'self' https:")
+  end
+
   it 'renders no consent page for a redirect URI that is not registered' do
     expect { consent('https://evil.example.net/callback') }.to raise_error(Doorkeeper::Errors::InvalidRedirectUri)
   end
