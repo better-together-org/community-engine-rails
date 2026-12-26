@@ -3,11 +3,13 @@
 module BetterTogether
   # Helpers for Badges
   module BadgesHelper
+    include CategoryChipsHelper
+
     def categories_badge(entity, rounded: true, style: 'info')
       return unless entity.respond_to?(:categories) && entity.categories.any?
 
       safe_join(
-        entity.categories.map { |category| create_badge(category.name, rounded: rounded, style: style) },
+        entity.categories.map { |category| category_chip(category, rounded:, style:) },
         ' '
       )
     end

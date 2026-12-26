@@ -991,7 +991,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1032,6 +1032,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'
@@ -1058,6 +1074,8 @@ fr:
         inherit: Tous ceux qui peuvent voir ceci
     comment_mailer:
       added:
+        answered_intro: 'Quelqu’un a répondu à votre commentaire :'
+        answered_subject: Quelqu’un a répondu à votre commentaire
         greeting: Bonjour %{recipient_name},
         intro: 'Vous avez un nouveau commentaire sur votre contenu :'
         signature_html: "— L'équipe %{platform}"
@@ -1065,21 +1083,41 @@ fr:
         view_link: Voir le commentaire
     comments:
       accept_agreement_link: accepter l'accord de publication de contenu
+      answer: Répondre
+      answer_cancel: Annuler la réponse
+      answering: Réponse à %{name}
       delete: Supprimer le commentaire
       deleted_author: Ancien membre
       denial_reasons:
         community_required: Seuls les membres de la communauté peuvent commenter cette
           publication.
         disabled: Les commentaires sont désactivés pour cette publication.
+        locked: Cette discussion est verrouillée. Aucune nouvelle réponse.
+      edit: Modifier la réponse
+      edited: Modifié
       form:
+        edit_label: Modifiez votre réponse
         error_summary: Ce commentaire n'a pas pu être publié
         label: Ajouter un commentaire
         placeholder: Écrivez un commentaire…
+        save: Enregistrer la réponse
         submit: Publier le commentaire
+      hidden: Cette réponse est masquée.
+      hide: Masquer la réponse
+      hide_replies: Masquer les réponses
+      in_reply_to: En réponse à %{name}
+      in_reply_to_earlier: En réponse à un commentaire précédent
+      jump_to_unread:
+        one: Aller à la réponse non lue
+        other: Aller à la première des %{count} réponses non lues
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
+      removed: Cette réponse a été retirée.
       report: Signaler le commentaire
+      restore: Rétablir la réponse
       section_heading: Commentaires
+      show_replies: Afficher les réponses
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
+      unread: Nouvelle
     communities:
       form:
         allow_membership_requests: Autoriser les demandes d'adhésion
@@ -3123,6 +3161,7 @@ fr:
       title: 404 - Page Not Found
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} a répondu à votre commentaire"
         body: "%{content}"
         title: "%{commenter_name} a commenté votre contenu"
       event_invitation:
@@ -4276,11 +4315,13 @@ fr:
         result_count:
           one: "%{count} publication"
           other: "%{count} publications"
+        start_topic_btn_text: Lancer un sujet
         table_headers:
           authors: Auteurs
           categories: Catégories
           community: Communauté
           published: Publié
+          replies: Réponses
           title: Titre
         toggle_filters: Filtres
       labels:
@@ -4303,12 +4344,35 @@ fr:
         search_button: Rechercher
         search_label: Recherche
         search_placeholder: Rechercher par titre ou contenu...
+      moderation:
+        actions:
+          lock: Verrouiller
+          pin: Épingler
+          unlock: Déverrouiller
+          unpin: Désépingler
+        lock: Discussion verrouillée.
+        locked: Verrouillé
+        pin: Publication épinglée.
+        unlock: Discussion déverrouillée.
+        unpin: Publication désépinglée.
       new_post: Nouvelle publication
       none_body: Il n'y a pas de publications à afficher pour le moment.
       none_title: Pas encore de publications
       published_on: Publié %{date}
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
+      topic:
+        jump_to_unread: Aller à la première réponse non lue
+        last_activity: Dernière activité
+        new: Nouveau
+        pinned: Épinglé
+        posters: Participants à cette discussion
+        replies:
+          one: "%{count} réponse"
+          other: "%{count} réponses"
+        unread:
+          one: "%{count} réponse non lue"
+          other: "%{count} réponses non lues"
       updated_on_short: Mis à jour
       view_post: Voir la publication
     primary: Principal
@@ -4755,6 +4819,10 @@ fr:
         add_note: Ajouter une note
         agreements: Accords restauratifs
         back: Retour à la file
+        completed_at: Terminé le
+        evidence: Versions antérieures
+        evidence_hint: Conservées lorsqu’un contenu signalé est modifié ou retiré.
+          Visibles uniquement par les responsables de la sécurité.
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes
@@ -5183,6 +5251,7 @@ fr:
         list: Liste
         map: Carte
         table: Tableau
+        topics: Sujets
     weather:
       panel:
         current:
@@ -6737,11 +6806,12 @@ fr:
       host_dashboard: Tableau de Bord Hôte
     confirm_delete: Confirmer la suppression
     seed_export:
-      description: 'Téléchargez tout ce que possède cette plateforme sous forme de
-        paquet de semences : contenu, fichiers, navigation, redirections, rôles, ainsi
-        que ses personnes et adhésions. Les identifiants de connexion ne sont jamais
-        inclus. Vous pouvez importer le paquet lors de la mise en place d’une plateforme
-        sur un autre hôte.'
+      description: 'Téléchargez sous forme de paquet de semences ce que vous pouvez
+        consulter sur cette plateforme : contenu, fichiers, navigation, redirections,
+        rôles, personnes et adhésions. Le contenu privé que vous ne pouvez pas consulter
+        est omis ; l’opérateur du serveur peut faire une exportation complète. Les
+        identifiants de connexion ne sont jamais inclus. Vous pouvez importer le paquet
+        lors de la mise en place d’une plateforme sur un autre serveur.'
       download: Télécharger le paquet
       refresh: Actualiser
       start: Préparer l’exportation

@@ -12,7 +12,7 @@
       </div>
     <% elsif status == 'failed' %>
       <div id="seed-export-failed" class="alert alert-danger" role="status"><%= t('platforms.seed_export.status.failed') %></div>
-    <% elsif status == 'completed' %>
+    <% elsif BetterTogether::Seeds::ExportJob.downloadable_by?(state, current_user) %>
       <div id="seed-export-ready" class="alert alert-success" role="status">
         <p class="mb-1"><%= t('platforms.seed_export.status.completed', time: l(Time.zone.parse(state[:at]), format: :short)) %></p>
         <% (state[:counts] || {}).first(12).each do |type, count| %>

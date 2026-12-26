@@ -1,0 +1,11 @@
+{
+  "name": "unread_topics_plain",
+  "device": "mobile",
+  "url": "/en/posts",
+  "title": "Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "forum_unread",
+  "flow": "unread_topics_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/unread_spec.rb"
+}

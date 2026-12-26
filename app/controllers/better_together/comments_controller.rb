@@ -12,43 +12,65 @@ module BetterTogether
     before_action :authenticate_user!
     before_action :disallow_robots
     before_action :check_content_publishing_agreement, only: :create
-    before_action :set_comment, only: :destroy
+    before_action :set_comment, only: %i[edit update destroy hide restore]
 
     def create
       @commentable = resolve_commentable
       return render_invalid_commentable unless @commentable
 
-      @comment = @commentable.comments.new(comment_params)
-      @comment.creator = helpers.current_person
-      authorize @comment
-
-      save_comment_and_notify
+      save_reply
 
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to polymorphic_path(@commentable) }
       end
+    end
+
+    def edit
+      authorize @comment
+    end
+
+    def update
+      authorize @comment
+      return render :edit, status: :unprocessable_entity unless @comment.update(words_params)
+
+      respond_with_comment
     end
 
     def destroy
       authorize @comment
-      @commentable = @comment.commentable
-      @comment.destroy
+      @comment.remove!
+      respond_with_comment
+    end
 
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to polymorphic_path(@commentable) }
-      end
+    def hide
+      authorize @comment
+      @comment.hide!(current_user.person)
+      respond_with_comment
+    end
+
+    def restore
+      authorize @comment
+      @comment.restore!
+      respond_with_comment
     end
 
     private
 
-    def save_comment_and_notify
-      if @comment.save
-        notify_commentable_owners(@comment)
-      else
-        flash[:alert] = @comment.errors.full_messages.to_sentence
+    def respond_with_comment
+      respond_to do |format|
+        format.turbo_stream { render :replace }
+        format.html { redirect_to polymorphic_path(@comment.commentable, anchor: @comment.anchor_id) }
       end
+    end
+
+    def save_reply
+      reply = ReplyCreator.new(commentable: @commentable, user: current_user,
+                               reply_to_id: comment_params[:reply_to_id].presence, **words_params)
+      @comment = reply.comment
+      authorize @comment
+      reply.call
+      flash[:alert] = @comment.errors.full_messages.to_sentence if @comment.errors.any?
     end
 
     # Plain find, not policy_scope(Comment).find: the Scope's excluding_blocked_for(agent)
@@ -75,20 +97,18 @@ module BetterTogether
     end
 
     def comment_params
-      params.require(:comment).permit(:content)
+      params.require(:comment).permit(:content, :rich_content, :reply_to_id)
     end
 
-    # Notifies the commentable's credited authors (not just its DB-row creator) — a Post's
-    # creator and its Authorable authors can diverge (staff-assisted or co-authored posts),
-    # and the author(s) are who this feature is meant to reach.
-    def notify_commentable_owners(comment)
-      commentable = comment.commentable
-      recipients = commentable.respond_to?(:agent_authors) ? commentable.agent_authors : [commentable.try(:creator)]
-      recipients = recipients.compact.uniq - [comment.creator]
-      recipients.reject! { |recipient| comment.creator&.block_between?(recipient) }
-      return if recipients.empty?
+    # Formatting is accepted only where the gate allows it, or on a reply that already has some.
+    def words_params
+      return { rich_content: comment_params[:rich_content] } if comment_params.key?(:rich_content) && rich_allowed?
 
-      BetterTogether::CommentAddedNotifier.with(record: comment, comment: comment).deliver_later(recipients)
+      { content: comment_params[:content] }
+    end
+
+    def rich_allowed?
+      @comment&.rich_content.present? || helpers.rich_replies?
     end
   end
 end

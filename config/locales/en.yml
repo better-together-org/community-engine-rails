@@ -1033,6 +1033,21 @@ en:
         completed_message: Checklist complete
         items_title: Items
         no_items: No items to display
+    color_field:
+      help: 'Six-digit hex code such as #0072B2. Leave empty for no colour.'
+      picker: Pick a colour
+      preview: 'Preview:'
+      preview_name: Category name
+      swatches:
+        blue: Blue
+        green: Green
+        grey: Grey
+        orange: Orange
+        purple: Purple
+        red: Red
+        sky: Sky
+        yellow: Yellow
+      use_color: Use a colour
     color_mode:
       announce:
         dark: 'Colour mode: dark.'
@@ -1059,6 +1074,8 @@ en:
         inherit: Anyone who can view this
     comment_mailer:
       added:
+        answered_intro: 'Someone replied to your comment:'
+        answered_subject: Someone replied to your comment
         greeting: Hello %{recipient_name},
         intro: 'You have a new comment on your content:'
         signature_html: "— The %{platform} team"
@@ -1066,20 +1083,40 @@ en:
         view_link: View comment
     comments:
       accept_agreement_link: accept the content publishing agreement
+      answer: Reply
+      answer_cancel: Cancel reply
+      answering: Replying to %{name}
       delete: Delete comment
       deleted_author: Former member
       denial_reasons:
         community_required: Only community members can comment on this post.
         disabled: Comments are disabled for this post.
+        locked: This discussion is locked. No new replies.
+      edit: Edit reply
+      edited: Edited
       form:
+        edit_label: Edit your reply
         error_summary: This comment could not be posted
         label: Add a comment
         placeholder: Write a comment…
+        save: Save reply
         submit: Post comment
+      hidden: This reply is hidden.
+      hide: Hide reply
+      hide_replies: Hide replies
+      in_reply_to: In reply to %{name}
+      in_reply_to_earlier: In reply to an earlier comment
+      jump_to_unread:
+        one: Jump to the unread reply
+        other: Jump to the first of %{count} unread replies
       publishing_agreement_required_html: You must %{link} before you can comment.
+      removed: This reply was removed.
       report: Report comment
+      restore: Restore reply
       section_heading: Comments
+      show_replies: Show replies
       sign_in_to_comment: Sign in to join the conversation.
+      unread: New
     communities:
       form:
         allow_membership_requests: Allow membership requests
@@ -3067,6 +3104,7 @@ en:
       title: 404 - Page Not Found
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} replied to your comment"
         body: "%{content}"
         title: "%{commenter_name} commented on your content"
       event_invitation:
@@ -4166,11 +4204,13 @@ en:
         result_count:
           one: "%{count} post"
           other: "%{count} posts"
+        start_topic_btn_text: Start a topic
         table_headers:
           authors: Authors
           categories: Categories
           community: Community
           published: Published
+          replies: Replies
           title: Title
         toggle_filters: Filters
       labels:
@@ -4193,12 +4233,35 @@ en:
         search_button: Search
         search_label: Search
         search_placeholder: Search by title or content...
+      moderation:
+        actions:
+          lock: Lock
+          pin: Pin
+          unlock: Unlock
+          unpin: Unpin
+        lock: Discussion locked.
+        locked: Locked
+        pin: Post pinned.
+        unlock: Discussion unlocked.
+        unpin: Post unpinned.
       new_post: New Post
       none_body: There are no posts to show right now.
       none_title: No posts yet
       published_on: Published %{date}
       robot_authors: Robot Authors
       save_post: Save Post
+      topic:
+        jump_to_unread: Go to the first unread reply
+        last_activity: Last activity
+        new: New
+        pinned: Pinned
+        posters: People in this discussion
+        replies:
+          one: "%{count} reply"
+          other: "%{count} replies"
+        unread:
+          one: "%{count} unread reply"
+          other: "%{count} unread replies"
       updated_on_short: Updated
       view_post: View Post
     primary: Primary
@@ -4629,6 +4692,10 @@ en:
         add_note: Add note
         agreements: Restorative agreements
         back: Back to queue
+        completed_at: Completed at
+        evidence: Earlier versions
+        evidence_hint: Kept when reported content is edited or removed. Visible to
+          safety reviewers only.
         intake: Report intake
         manage: Case management
         notes: Internal notes
@@ -5049,6 +5116,7 @@ en:
         list: List
         map: Map
         table: Table
+        topics: Topics
     weather:
       panel:
         current:
@@ -6551,10 +6619,11 @@ en:
       host_dashboard: Host Dashboard
     confirm_delete: Confirm delete
     seed_export:
-      description: 'Download everything this platform owns as a seed packet: content,
-        files, navigation, redirects, roles, and its people and memberships. Sign-in
-        credentials are never included. You can import the packet when provisioning
-        a platform on another host.'
+      description: 'Download the parts of this platform that you can view as a seed
+        packet: content, files, navigation, redirects, roles, people and memberships.
+        Private content you cannot view is left out; the server operator can make
+        a full export. Sign-in credentials are never included. You can import the
+        packet when provisioning a platform on another host.'
       download: Download packet
       refresh: Refresh
       start: Prepare export

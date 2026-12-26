@@ -10,6 +10,12 @@ module BetterTogether
     include Protected
     include Translatable
 
+    # Offered on the form. Any #RRGGBB value is accepted; chips pick a readable text colour for it.
+    SWATCHES = {
+      blue: '#0072B2', sky: '#56B4E9', green: '#009E73', yellow: '#F0E442',
+      orange: '#E69F00', red: '#D55E00', purple: '#CC79A7', grey: '#555555'
+    }.freeze
+
     attachable_cover_image
 
     has_many :categorizations, dependent: :destroy
@@ -28,6 +34,9 @@ module BetterTogether
     validates :name, presence: true
     validates :type, presence: true
     validates :color, format: { with: /\A#\h{6}\z/ }, allow_blank: true
+
+    # Cached cards draw the colour, so records in this category are touched when it changes.
+    after_update_commit :touch_categorized, if: :saved_change_to_color?
 
     def self.permitted_attributes(id: false, destroy: false)
       super + %i[
@@ -81,5 +90,14 @@ module BetterTogether
     end
 
     configure_attachment_cleanup
+
+    private
+
+    def touch_categorized
+      rows = BetterTogether::Categorization.where(category_id: id).pluck(:categorizable_type, :categorizable_id)
+      rows.group_by(&:first).each do |type, pairs|
+        ActiveRecord::Base.polymorphic_class_for(type).where(id: pairs.map(&:last)).touch_all
+      end
+    end
   end
 end

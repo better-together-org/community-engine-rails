@@ -8,7 +8,8 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, UploadProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe, PostProbe, CommentProbe, CategoryProbe,
+       PostReadStateProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -366,6 +367,33 @@ module AccessContractProbe
       end
     end
 
+    # One category of the platform under test.
+    class CategoryProbe < Base
+      KEY = 'category'
+      POLICY = 'BetterTogether::CategoryPolicy'
+      MODEL = 'BetterTogether::Category'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, _state)
+        return BetterTogether::Category.new if target == :new
+
+        @category
+      end
+
+      def owner_for(_state) = nil
+
+      def applicable?(persona, _state) = %w[record_owner blocked_user].exclude?(persona)
+
+      private
+
+      def build_fixtures
+        @category = create(:category, platform: BetterTogether::Platform.find_by!(host: true))
+      end
+    end
+
     # One file in each privacy state from the same uploader, and one private file with no uploader.
     class UploadProbe < Base
       KEY = 'upload'
@@ -460,6 +488,137 @@ module AccessContractProbe
         @details = @owners.transform_values { |user| user.person.contact_detail }
         unclaimed = make_privacy(create(:better_together_person), 'public')
         @details['unclaimed'] = unclaimed.contact_detail.reload
+      end
+    end
+
+    # Posts and replies need actors who have accepted the content publishing agreement, so these probes keep
+    # their own persona users instead of changing the shared ones. The record owner blocks blocked_user.
+    class PublishingProbe < Base
+      POST_PRIVACIES = %w[public community private].freeze
+
+      def owner_for(_state) = @owner
+
+      private
+
+      def actor_for(persona, state)
+        return owner_for(state) if persona == 'record_owner'
+
+        @actors.fetch(persona) { world.user_for(persona) }
+      end
+
+      def build_actors
+        @community = create(:better_together_community, creator: world.new_user.person, privacy: 'private')
+        make_privacy(@community, 'public')
+        @owner = publisher('community_contributor')
+        @actors = %w[signed_in_non_member blocked_user].to_h { |persona| [persona, publisher] }
+        World::COMMUNITY_ROLES.each { |persona, role| @actors[persona] = publisher(role) }
+        %w[platform_manager platform_steward].each { |role| @actors[role] = platform_publisher(role) }
+        BetterTogether::PersonBlock.create!(blocker: @owner.person, blocked: @actors.fetch('blocked_user').person)
+      end
+
+      def publisher(community_role = nil)
+        user = world.new_user
+        world.join(@community, user.person, community_role) if community_role
+        accept_publishing_agreement(user.person)
+        user
+      end
+
+      def platform_publisher(role_identifier)
+        user = publisher
+        role = BetterTogether::Role.find_default(role_identifier, platform: world.host)
+        world.host.person_platform_memberships.create!(member: user.person, role:, status: 'active')
+        user
+      end
+
+      def accept_publishing_agreement(person)
+        agreement = BetterTogether::Agreement.find_or_create_by!(
+          identifier: BetterTogether::PublicVisibilityGate::AGREEMENT_IDENTIFIER
+        )
+        BetterTogether::AgreementParticipant.find_or_create_by!(agreement:, participant: person) { |p| p.accepted_at = Time.current }
+      end
+
+      def build_post(privacy, published: true)
+        post = create(:better_together_post, author: @owner.person, creator_id: @owner.person.id, community: @community,
+                                             published_at: published ? 1.day.ago : nil)
+        make_privacy(post, privacy)
+      end
+    end
+
+    # Posts in a public community, one per privacy level plus an unpublished draft.
+    class PostProbe < PublishingProbe
+      KEY = 'post'
+      POLICY = 'BetterTogether::PostPolicy'
+      MODEL = 'BetterTogether::Post'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope,
+        'lock' => %i[lock? subject], 'pin' => %i[pin? subject]
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::Post.new(community: @community, platform: world.host) if target == :new
+
+        @posts.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        build_actors
+        @posts = POST_PRIVACIES.to_h { |privacy| [privacy, build_post(privacy)] }
+        @posts['draft'] = build_post('public', published: false)
+      end
+    end
+
+    # The owner's replies on published posts at each privacy level. The state is the post's privacy.
+    class PostReadStateProbe < PublishingProbe
+      KEY = 'post_read_state'
+      POLICY = 'BetterTogether::PostReadStatePolicy'
+      MODEL = 'BetterTogether::PostReadState'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(_target, state)
+        @marks.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        build_actors
+        @marks = POST_PRIVACIES.to_h do |privacy|
+          post = build_post(privacy)
+          [privacy, BetterTogether::PostReadState.create!(person: @owner.person, post:, platform: world.host)]
+        end
+      end
+    end
+
+    class CommentProbe < PublishingProbe
+      KEY = 'comment'
+      POLICY = 'BetterTogether::CommentPolicy'
+      MODEL = 'BetterTogether::Comment'
+      ACTIONS = {
+        'show' => %i[show? subject], 'create' => %i[create? new], 'update' => %i[update? subject],
+        'hide' => %i[hide? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        comment = @comments.fetch(state)
+        return comment unless target == :new
+
+        BetterTogether::Comment.new(commentable: comment.commentable, platform: world.host, content: 'A reply')
+      end
+
+      private
+
+      def build_fixtures
+        build_actors
+        @comments = POST_PRIVACIES.to_h do |privacy|
+          post = build_post(privacy)
+          [privacy, BetterTogether::Comment.create!(commentable: post, creator: @owner.person, content: 'First reply',
+                                                    platform: world.host)]
+        end
       end
     end
   end

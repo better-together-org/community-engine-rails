@@ -37,6 +37,17 @@ module BetterTogether
       creator_or_platform_steward? || community_content_manager?
     end
 
+    # Locking stops new replies; the author cannot lift it.
+    def lock?
+      community_content_manager? || (platform_manager? && show?)
+    end
+    alias unlock? lock?
+
+    def pin?
+      community_content_manager?
+    end
+    alias unpin? pin?
+
     # Scope for resolving visible posts
     class Scope < PlatformRecordPolicy::Scope
       include PlatformEditorialContent

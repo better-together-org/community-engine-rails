@@ -1,0 +1,48 @@
+{
+  "name": "category_chip_post",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-1",
+  "title": "Sample Post 1 | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "category_color",
+  "flow": "category_chip",
+  "source_spec": "./spec/docs_screenshots/better_together/category_color_spec.rb",
+  "callouts": [
+    {
+      "selector": ".category-chip",
+      "title": "Category",
+      "bullets": [
+        "The name sits on the category colour, in readable text."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 618.5,
+        "width": 111.03125,
+        "height": 19.84375,
+        "right": 140.03125,
+        "bottom": 638.34375,
+        "center_x": 84.515625,
+        "center_y": 628.421875
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 618.5,
+        "width": 111.03125,
+        "height": 19.84375,
+        "right": 140.03125,
+        "bottom": 638.34375,
+        "center_x": 84.515625,
+        "center_y": 628.421875
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 658.34,
+        "width": 270.0,
+        "height": 158,
+        "score": 618.65625
+      }
+    }
+  ]
+}
