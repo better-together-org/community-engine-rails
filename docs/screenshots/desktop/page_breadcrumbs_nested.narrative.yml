@@ -8,7 +8,7 @@ journey_step: As a visitor on a nested page, I see where it sits in the site and
 callouts:
 - :id: breadcrumb_trail
   :title: Breadcrumb trail
-  :description: Built from the navigation hierarchy; also emitted as BreadcrumbList
+  :description: Follows the page slug, or the menu; also emitted as BreadcrumbList
     JSON-LD.
 accessibility_notes: nav with aria-label, ordered list, aria-current on the last item.
 slug: page_breadcrumbs_nested
