@@ -337,6 +337,11 @@ fr:
         notifications: Notifications
         notify_by_email: Recevoir des notifications par e-mail
         notify_on_comments: Me notifier des commentaires
+        notify_on_community_announcements: Annonces de la communauté
+        notify_on_followed: Mes abonnements
+        notify_on_outages: Avis d’interruption planifiée
+        notify_on_platform_updates: Nouvelles de la plateforme
+        notify_on_security: Mises à jour de sécurité
         person_community_memberships: Adhésions communautaires de personnes
         person_platform_memberships: Adhésions aux plateformes de personnes
         platform_roles: Rôles de plateforme
@@ -962,6 +967,69 @@ fr:
           le formulaire puis réessayez.
         submitted_too_quickly: Prenez un moment pour relire votre envoi avant de l'envoyer.
       trap_label: Laissez ce champ vide
+    broadcasts:
+      edit:
+        title: Modifier la diffusion
+      form:
+        audience: Destinataires
+        communities: Seulement ces communautés
+        community_audience_hint: Laissez vide pour joindre tous les membres de cette
+          communauté.
+        kind: Type d’avis
+        new_announcement: Nouvelle annonce
+        outage_hint: Réservez les avis de panne aux travaux planifiés.
+        people: Seulement ces personnes
+        people_hint: Seules les personnes dont vous pouvez voir le profil sont listées.
+        platform_audience_hint: Laissez les deux listes vides pour joindre tous les
+          membres de la plateforme.
+        save: Enregistrer le brouillon
+        unavailable_pick: Sélectionné auparavant, n’est plus disponible (désélectionnez
+          pour retirer)
+      index:
+        empty: Aucune diffusion à afficher.
+        new: Nouvelle diffusion
+        title: Diffusions
+      manage:
+        cancel: Annuler l’envoi programmé
+        confirm: J’ai vérifié le message et le nombre de destinataires
+        edit: Modifier la diffusion
+        footer_address: 'Les courriels indiqueront cette adresse postale : %{address}'
+        preview: Aperçu
+        recipients: Personnes dans le public visé
+        recipients_hint: Comprend les personnes qui ont désactivé ce type d’avis ;
+          elles ne reçoivent rien.
+        schedule: Programmer
+        schedule_heading: Envoyer plus tard
+        scheduled_at: Envoyer le
+        send_heading: Envoyer maintenant
+        send_now: Envoyer maintenant
+        status: État
+        test: M’envoyer une copie d’essai
+        time_zone: 'Fuseau horaire : %{zone}'
+      nav: Diffusions
+      new:
+        title: Nouvelle diffusion
+      notices:
+        canceled: L’envoi programmé a été annulé.
+        saved: Le brouillon a été enregistré.
+        scheduled: La diffusion est programmée.
+        sending: La diffusion est en cours d’envoi.
+        test_sent: Une copie d’essai a été envoyée à votre adresse courriel.
+      refused:
+        already_sent: Cette diffusion a déjà été envoyée ou annulée.
+        audience: Certaines personnes ou communautés choisies ne peuvent pas recevoir
+          ce message.
+        confirm: Confirmez d’abord que vous avez vérifié le message.
+        mailing_address: Ajoutez une adresse postale publique à la communauté avant
+          d’envoyer.
+        not_scheduled: Cette diffusion n’est pas programmée.
+        schedule_time: Choisissez une heure future.
+      statuses:
+        canceled: Annulée
+        draft: Brouillon
+        scheduled: Programmée
+        sending: Envoi en cours
+        sent: Envoyée
     buildings:
       add: Ajouter
       title: Bâtiments
@@ -991,7 +1059,7 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories
+      back_to_categories: Retour aux catégories aucune couleur.'
       index:
         new_btn_text: Nouvelle catégorie
       save_category: Enregistrer la catégorie
@@ -1032,6 +1100,22 @@ fr:
         completed_message: Liste de contrôle complète
         items_title: Éléments
         no_items: Aucun élément à afficher
+    color_field:
+      help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
+        couleur.'
+      picker: Choisir une couleur
+      preview: 'Aperçu :'
+      preview_name: Nom de la catégorie
+      swatches:
+        blue: Bleu
+        green: Vert
+        grey: Gris
+        orange: Orange
+        purple: Violet
+        red: Rouge
+        sky: Ciel
+        yellow: Jaune
+      use_color: Utiliser une couleur
     color_mode:
       announce:
         dark: 'Mode de couleur : sombre.'
@@ -1058,6 +1142,8 @@ fr:
         inherit: Tous ceux qui peuvent voir ceci
     comment_mailer:
       added:
+        answered_intro: 'Quelqu’un a répondu à votre commentaire :'
+        answered_subject: Quelqu’un a répondu à votre commentaire
         greeting: Bonjour %{recipient_name},
         intro: 'Vous avez un nouveau commentaire sur votre contenu :'
         signature_html: "— L'équipe %{platform}"
@@ -1065,21 +1151,41 @@ fr:
         view_link: Voir le commentaire
     comments:
       accept_agreement_link: accepter l'accord de publication de contenu
+      answer: Répondre
+      answer_cancel: Annuler la réponse
+      answering: Réponse à %{name}
       delete: Supprimer le commentaire
       deleted_author: Ancien membre
       denial_reasons:
         community_required: Seuls les membres de la communauté peuvent commenter cette
           publication.
         disabled: Les commentaires sont désactivés pour cette publication.
+        locked: Cette discussion est verrouillée. Aucune nouvelle réponse.
+      edit: Modifier la réponse
+      edited: Modifié
       form:
+        edit_label: Modifiez votre réponse
         error_summary: Ce commentaire n'a pas pu être publié
         label: Ajouter un commentaire
         placeholder: Écrivez un commentaire…
+        save: Enregistrer la réponse
         submit: Publier le commentaire
+      hidden: Cette réponse est masquée.
+      hide: Masquer la réponse
+      hide_replies: Masquer les réponses
+      in_reply_to: En réponse à %{name}
+      in_reply_to_earlier: En réponse à un commentaire précédent
+      jump_to_unread:
+        one: Aller à la réponse non lue
+        other: Aller à la première des %{count} réponses non lues
       publishing_agreement_required_html: Vous devez %{link} avant de pouvoir commenter.
+      removed: Cette réponse a été retirée.
       report: Signaler le commentaire
+      restore: Rétablir la réponse
       section_heading: Commentaires
+      show_replies: Afficher les réponses
       sign_in_to_comment: Connectez-vous pour participer à la conversation.
+      unread: Nouvelle
     communities:
       form:
         allow_membership_requests: Autoriser les demandes d'adhésion
@@ -1449,6 +1555,36 @@ fr:
         label: Signaler un problème de sécurité
       trigger_label: Plus d'actions pour %{resource}
       trigger_text: Actions
+    content_checks:
+      agree: Autoriser %{name} à vérifier ce que je partage
+      agreement:
+        description: Permet à un service d’une autre organisation de vérifier les
+          publications, réponses, offres et demandes que vous partagez. Jamais les
+          messages directs, les publications privées ni le contenu d’une communauté
+          privée.
+        title: Vérification des contenus par un tiers
+      given: Consentement enregistré.
+      notice:
+        no_service: Aucun autre service ne reçoit vos textes.
+        reviewers: Les responsables de la sécurité voient le texte signalé, et chaque
+          consultation est consignée.
+        self_hosted: Un service d’analyse hébergé sur les serveurs de la plateforme,
+          %{name}, vérifie aussi ce qu’écrivent les membres. Il reçoit les mots et
+          une référence aléatoire, sans nom ni information de compte.
+        third_party: "%{name}, géré par une autre organisation, vérifie les publications,
+          réponses, offres et demandes publiées et partagées, seulement pour les membres
+          qui l’acceptent. Jamais les messages directs, les publications privées ni
+          le contenu d’une communauté privée. Il reçoit les mots et une référence
+          aléatoire, sans nom ni information de compte."
+        watch_list: Si la plateforme a une liste de surveillance, ce qu’écrivent les
+          membres, messages directs et publications privées compris, y est comparé
+          à l’intérieur de la plateforme.
+      state_off: Vous n’avez pas autorisé %{name}. Rien de ce que vous écrivez ne
+        lui est envoyé.
+      state_on: Vous avez autorisé %{name}.
+      title: Vérification des contenus
+      withdraw: Ne plus envoyer mes textes à ce service
+      withdrawn: Consentement retiré. Plus rien de vous n’est envoyé.
     content_security:
       attachments:
         held:
@@ -2221,6 +2357,29 @@ fr:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Activer les annonces
+        stop: Couper les annonces
+      category:
+        start: Suivre les nouvelles publications dans %{name}
+        stop: Ne plus suivre %{name}
+      community_panel:
+        heading: Suivi
+      flash:
+        failed: Votre choix n’a pas pu être enregistré.
+        saved: Votre choix a été enregistré.
+      notices:
+        new_post:
+          body: 'Une publication est parue dans une catégorie que vous suivez : %{title}'
+          subject: 'Nouvelle publication : %{title}'
+        new_reply:
+          body: 'Il y a une nouvelle réponse dans une discussion que vous suivez :
+            %{title}'
+          subject: Nouvelle réponse dans %{title}
+      post:
+        start: Suivre les réponses
+        stop: Ne plus suivre les réponses
     geography:
       boundary_credit:
         openstreetmap: 'Limite : OpenStreetMap'
@@ -3025,6 +3184,81 @@ fr:
       ends_at_before_starts_at: debe ser después de la hora de inicio
       host_single: solo se puede establecer para un registro
       protected_destroy: Este registro está protegido y no se puede eliminar.
+    monitoring_rules:
+      add: Ajouter une règle
+      attributes:
+        actions: Actions
+        active: Active
+        kind: Type
+        severity: Gravité
+        value: À surveiller
+      back: Dossiers de sécurité
+      created: Règle ajoutée.
+      delete: Supprimer
+      delete_named: Supprimer la règle pour %{value}
+      destroyed: Règle supprimée.
+      edit: Modifier
+      edit_named: Modifier la règle pour %{value}
+      edit_title: Modifier la règle de surveillance
+      explanation: Mots, expressions et domaines de liens que la plateforme surveille
+        dans ce qu’écrivent ses membres. Une correspondance ouvre un dossier de sécurité,
+        et une correspondance grave retient aussi la publication, la réponse ou le
+        message jusqu’à décision. Ces règles sont vérifiées dans la plateforme. Sans
+        règle active ni service d’analyse, rien n’est vérifié.
+      held: Retenu pour examen. Vous seul pouvez le voir jusqu’à la décision d’une
+        personne responsable.
+      held_notice:
+        body: Une personne responsable va l’examiner. D’ici là, vous seul pouvez la
+          voir.
+        title: Une de vos publications est retenue
+      kinds:
+        link_domain: Domaine de lien
+        phrase: Expression
+        term: Mot
+      matched: 'La vérification automatique a trouvé : %{matches}'
+      matches:
+        link_domain: un lien vers %{value}
+        many_links: beaucoup de liens
+        phrase: l’expression « %{value} »
+        posting_rate: un rythme de publication très élevé
+        provider: signalé par le service d’analyse
+        repetition: du texte répété
+        term: le mot « %{value} »
+      none: Il n’y a pas encore de règles.
+      provider:
+        hint: Un service d’analyse hébergé sur vos propres serveurs peut aussi vérifier
+          le texte. Il reçoit les mots et une référence aléatoire, sans nom ni information
+          de compte.
+        label: Service d’analyse
+        none: Aucun
+        save: Enregistrer le service d’analyse
+        saved: Service d’analyse enregistré.
+        third_party: "%{name} (autre organisation)"
+        title: Analyse complémentaire
+      review:
+        back: Retour au dossier
+        dismiss: Écarter le signalement
+        gone: L’élément n’existe plus.
+        hint: Voici uniquement le texte signalé, sans la conversation qui l’entoure.
+        is_held: 'Il est retenu : seule la personne qui l’a écrit le voit.'
+        is_visible: Il est visible comme d’habitude.
+        logged: Sa lecture est consignée au dossier.
+        notes:
+          released: A libéré le contenu signalé.
+          revealed: A lu le texte signalé.
+          upheld: A maintenu le signalement.
+        release: Le libérer
+        released: Libéré. Le dossier est clos sans suite.
+        reveal: Afficher le texte signalé
+        title: Texte signalé
+        upheld: Maintenu. Le dossier est résolu.
+        uphold: Maintenir le signalement
+      save: Enregistrer la règle
+      severities:
+        high: Élevée
+        low: Faible
+      title: Règles de surveillance
+      updated: Règle enregistrée.
     navigation_areas:
       edit:
         title: Modifier la zone de navigation
@@ -3121,8 +3355,37 @@ fr:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
       title: 404 - Page Not Found
+    notice_kinds:
+      community_announcement: annonces de la communauté
+      followed: nouvelles de vos abonnements
+      outage: avis d’interruption planifiée
+      platform_update: nouvelles de la plateforme
+      security: mises à jour de sécurité
+    notice_mailer:
+      notice:
+        greeting: Bonjour %{recipient_name},
+        sent_by: "%{sender_name} a envoyé ce message au titre des %{kind}."
+        unsubscribe: 'Me désabonner : %{kind}'
+        view_link: En savoir plus
+    notice_unsubscribes:
+      create:
+        done: Vous ne recevrez plus les %{kind}.
+        manage: Gérer tous vos avis
+        title: Vous êtes désabonné·e
+      invalid:
+        explanation: Le lien a peut-être expiré ou été copié en partie. Connectez-vous
+          pour modifier vos avis.
+        manage: Se connecter et gérer les avis
+        title: Ce lien ne fonctionne pas
+      show:
+        confirm: Me désabonner
+        effect: Ils cesseront par courriel et dans l’application. Les autres avis
+          ne changent pas.
+        question: Ne plus recevoir les %{kind} de %{platform} ?
+        title: Se désabonner
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} a répondu à votre commentaire"
         body: "%{content}"
         title: "%{commenter_name} a commenté votre contenu"
       event_invitation:
@@ -3355,6 +3618,10 @@ fr:
           title: Messagerie
         no_form_context: Les préférences ne peuvent pas être affichées sans contexte
           de formulaire.
+        notices:
+          description: Choisissez les avis que vous recevez. En désactiver un l’arrête
+            dans l’application et par courriel.
+          title: Avis
         notifications:
           description: Gérez comment vous recevez les notifications concernant les
             conversations et les messages.
@@ -4276,11 +4543,13 @@ fr:
         result_count:
           one: "%{count} publication"
           other: "%{count} publications"
+        start_topic_btn_text: Lancer un sujet
         table_headers:
           authors: Auteurs
           categories: Catégories
           community: Communauté
           published: Publié
+          replies: Réponses
           title: Titre
         toggle_filters: Filtres
       labels:
@@ -4303,12 +4572,35 @@ fr:
         search_button: Rechercher
         search_label: Recherche
         search_placeholder: Rechercher par titre ou contenu...
+      moderation:
+        actions:
+          lock: Verrouiller
+          pin: Épingler
+          unlock: Déverrouiller
+          unpin: Désépingler
+        lock: Discussion verrouillée.
+        locked: Verrouillé
+        pin: Publication épinglée.
+        unlock: Discussion déverrouillée.
+        unpin: Publication désépinglée.
       new_post: Nouvelle publication
       none_body: Il n'y a pas de publications à afficher pour le moment.
       none_title: Pas encore de publications
       published_on: Publié %{date}
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
+      topic:
+        jump_to_unread: Aller à la première réponse non lue
+        last_activity: Dernière activité
+        new: Nouveau
+        pinned: Épinglé
+        posters: Participants à cette discussion
+        replies:
+          one: "%{count} réponse"
+          other: "%{count} réponses"
+        unread:
+          one: "%{count} réponse non lue"
+          other: "%{count} réponses non lues"
       updated_on_short: Mis à jour
       view_post: Voir la publication
     primary: Principal
@@ -4754,7 +5046,13 @@ fr:
         add_agreement: Créer un accord
         add_note: Ajouter une note
         agreements: Accords restauratifs
+        automated_reporter: Vérification automatique
         back: Retour à la file
+        completed_at: Terminé le
+        evidence: Versions antérieures
+        evidence_hint: Conservées lorsqu’un contenu signalé est modifié ou retiré.
+          Visibles uniquement par les responsables de la sécurité.
+        flagged_item: Élément signalé
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes
@@ -4983,6 +5281,7 @@ fr:
       recurring_badge_aria_label: 'Se répète : %{summary}'
       recurring_badge_label: Se répète
       translated_field_hints:
+        body: Rédigez le message (au moins une langue doit être remplie)
         description: Description courte (au moins une langue doit être remplie)
         description_html: Description enrichie (mise en forme possible); au moins
           une langue doit être remplie)
@@ -4991,6 +5290,7 @@ fr:
           de recherche et les aperçus de liens à la place du titre de la page. Le
           nom de la plateforme est ajouté à la suite.
         slug: Identifiant URL-friendly (unique entre les langues)
+        subject: Un objet court et clair (au moins une langue doit être remplie)
       unpublished: Non publié
     short_links:
       edit:
@@ -5183,6 +5483,7 @@ fr:
         list: Liste
         map: Carte
         table: Tableau
+        topics: Sujets
     weather:
       panel:
         current:
@@ -6263,6 +6564,16 @@ fr:
         notify_by_email: Envoyer un e-mail lorsqu'une conversation contient un message
           non lu.
         notify_on_comments: Envoyer un e-mail lorsque quelqu'un commente votre contenu.
+        notify_on_community_announcements: Annonces des responsables des communautés
+          dont je fais partie.
+        notify_on_followed: Nouvelles publications et réponses dans les sujets et
+          catégories que je suis.
+        notify_on_outages: Me prévenir avant une mise hors ligne pour des travaux
+          planifiés.
+        notify_on_platform_updates: M’informer du développement et des changements
+          de la plateforme.
+        notify_on_security: M’informer des questions de sécurité pouvant toucher mon
+          compte.
         profile_image: Téléchargez une image de profil pour la personne.
         show_conversation_details: Afficher le titre de la conversation et le nom
           de l'expediteur dans les notifications.
@@ -6737,11 +7048,12 @@ fr:
       host_dashboard: Tableau de Bord Hôte
     confirm_delete: Confirmer la suppression
     seed_export:
-      description: 'Téléchargez tout ce que possède cette plateforme sous forme de
-        paquet de semences : contenu, fichiers, navigation, redirections, rôles, ainsi
-        que ses personnes et adhésions. Les identifiants de connexion ne sont jamais
-        inclus. Vous pouvez importer le paquet lors de la mise en place d’une plateforme
-        sur un autre hôte.'
+      description: 'Téléchargez sous forme de paquet de semences ce que vous pouvez
+        consulter sur cette plateforme : contenu, fichiers, navigation, redirections,
+        rôles, personnes et adhésions. Le contenu privé que vous ne pouvez pas consulter
+        est omis ; l’opérateur du serveur peut faire une exportation complète. Les
+        identifiants de connexion ne sont jamais inclus. Vous pouvez importer le paquet
+        lors de la mise en place d’une plateforme sur un autre serveur.'
       download: Télécharger le paquet
       refresh: Actualiser
       start: Préparer l’exportation

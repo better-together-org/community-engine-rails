@@ -1,0 +1,49 @@
+{
+  "name": "monitoring_flagged",
+  "device": "desktop",
+  "url": "/en/host/safety/cases/98ee7df9-f183-42ed-8a95-e0c6a431a168",
+  "title": "Safety case | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_flagged",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb",
+  "callouts": [
+    {
+      "selector": "#safety-case-flagged-content",
+      "title": "Read only when asked",
+      "bullets": [
+        "The flagged text is not on the page",
+        "Each reading is noted on the case"
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 486.0,
+        "width": 746.0,
+        "height": 135.0,
+        "right": 810.5,
+        "bottom": 621.0,
+        "center_x": 437.5,
+        "center_y": 553.5
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 486.0,
+        "width": 746.0,
+        "height": 135.0,
+        "right": 810.5,
+        "bottom": 621.0,
+        "center_x": 437.5,
+        "center_y": 553.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 247.5,
+        "y": 641.0,
+        "width": 380,
+        "height": 184,
+        "score": 836.0
+      }
+    }
+  ]
+}

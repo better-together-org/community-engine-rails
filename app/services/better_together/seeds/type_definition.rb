@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
+# rubocop:disable Metrics/AbcSize, Metrics/ClassLength, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
 
 module BetterTogether
   module Seeds
@@ -14,9 +14,11 @@ module BetterTogether
       end
       Attachment = Data.define(:name, :many)
 
+      include KeyMatching
+
       attr_reader :name, :model_name, :natural_key_columns, :natural_key_via_attribute, :within, :by_refs, :matching_attributes, :platform_column,
                   :writable_attributes, :translated_attributes, :references, :attachments,
-                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile
+                  :position_column, :depends_on, :hooks, :sti_column, :sti_allowed, :sti_profile, :viewer_scoped
 
       def initialize(name)
         @name = name.to_sym
@@ -32,6 +34,7 @@ module BetterTogether
         @attachments = {}
         @depends_on = []
         @hooks = {}
+        @viewer_scoped = false
       end
 
       def model
@@ -47,10 +50,12 @@ module BetterTogether
         return find_by_refs(scope, parent_refs, attributes) if by_refs.any?
 
         scope = scope.where(within_column => parent_refs.fetch(within).id) if within
+        # Subclasses may share a natural-key value (a category identifier is unique per type).
+        scope = scope.where(sti_column => attributes['type']) if natural_key_via_attribute && sti_column && attributes&.dig('type')
         column = natural_key_columns.first.to_s
         # An attribute with the key's own name overrides the key when written, so it is also what is stored.
         value = natural_key_via_attribute ? attributes&.dig(column) : (attributes&.dig(column) || key)
-        value.nil? ? nil : scope.find_by(natural_key_columns.first => stored_form(natural_key_columns.first, value))
+        value.nil? ? nil : scope.find_by(natural_key_columns.first => match_value(value))
       end
 
       def writable?(attribute)
@@ -110,36 +115,14 @@ module BetterTogether
         super
       end
 
+      # Whether a lookup needs this parent: a required one, or one the entry says it has.
+      def requires_parent?(slot, entry)
+        !references.fetch(slot).optional || entry.refs.key?(slot.to_s)
+      end
+
       # The form a natural-key value takes once the model has stored it.
       def stored_key(value)
         stored_form(natural_key_columns.first, value)
-      end
-
-      private
-
-      # Some models normalize a key in its writer (identifier parameterizes, for example), so a lookup
-      # must use the form the writer would store, or a rerun never finds what it planted.
-      def stored_form(column, value)
-        # A model that normalizes a key while validating, not in its writer, says so itself.
-        return model.stored_natural_key(column, value) if model.respond_to?(:stored_natural_key)
-
-        probe = model.new
-        probe.public_send("#{column}=", value)
-        probe.public_send(column)
-      rescue StandardError
-        value
-      end
-
-      def within_column
-        model.reflect_on_association(within).foreign_key
-      end
-
-      def find_by_refs(scope, parent_refs, attributes)
-        conditions = by_refs.to_h { |ref| [model.reflect_on_association(ref).foreign_key, parent_refs.fetch(ref).id] }
-        matching_attributes.each do |column|
-          conditions[column.to_s] = attributes&.dig(column.to_s) || model.column_defaults[column.to_s]
-        end
-        scope.find_by(conditions)
       end
 
       # Collects the DSL calls; kept separate so a definition is read-only after registration.
@@ -186,6 +169,13 @@ module BetterTogether
           @definition.attachments[name.to_sym] = Attachment.new(name.to_sym, many)
         end
 
+        # Records members can see only some of. An export made for a viewer carries just what their policy
+        # scope returns; the operator's full export ignores this.
+        # A block replaces the policy scope with its own rule: |rows, viewer, platform|.
+        def viewer_scoped(&rule)
+          @definition.instance_variable_set(:@viewer_scoped, rule || true)
+        end
+
         def position(column)
           @definition.instance_variable_set(:@position_column, column)
         end
@@ -208,4 +198,4 @@ module BetterTogether
     end
   end
 end
-# rubocop:enable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength
+# rubocop:enable Metrics/AbcSize, Metrics/ClassLength, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Layout/LineLength

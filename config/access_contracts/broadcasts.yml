@@ -1,0 +1,113 @@
+# Access contract: broadcasts subsystem.
+# See communities.yml for how rows are matched.
+subsystem: broadcasts
+title: Broadcasts
+summary: Messages a platform or community sends to its members, their audience and their delivery.
+
+policy_pattern: broadcast
+deferred_policies: {}
+
+controllers:
+  - better_together/broadcasts
+  - better_together/api/v1/broadcasts
+
+decisions: {}
+
+resources:
+  platform_broadcast:
+    model: BetterTogether::Broadcast
+    policy: BetterTogether::BroadcastPolicy
+    classification: outbound_message
+    title: Platform broadcast
+    states: [draft, scheduled, sent]
+    permissions: [send_platform_broadcasts]
+    controllers: [better_together/broadcasts, better_together/api/v1/broadcasts]
+    rules:
+      - {id: sender, question: "Does the actor hold send_platform_broadcasts on this platform?", on_yes: allow}
+      - {id: recipient, question: "Was the sent broadcast delivered to the actor?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: sender, reason: "Platform managers prepare and review platform broadcasts."}
+          - {personas: [community_member], states: [sent], outcome: allow, rule: recipient, reason: "A recipient reads what was sent to them."}
+          - {outcome: deny, rule: default_deny, reason: "Drafts and broadcasts sent to others are not readable."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: sender, reason: "Platform managers compose platform broadcasts."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else addresses the whole platform."}
+      update:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [platform_manager, platform_steward], states: [draft], outcome: allow, rule: sender, reason: "Drafts can still be changed."}
+          - {outcome: deny, rule: default_deny, reason: "Scheduled and sent broadcasts are fixed."}
+      deliver:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [platform_manager, platform_steward], states: [draft, scheduled], outcome: allow, rule: sender, reason: "Platform managers send or reschedule."}
+          - {outcome: deny, rule: default_deny, reason: "A sent broadcast is never sent again, and nobody else sends."}
+      cancel:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [platform_manager, platform_steward], states: [scheduled], outcome: allow, rule: sender, reason: "A scheduled send can be withdrawn."}
+          - {outcome: deny, rule: default_deny, reason: "Only a scheduled send can be cancelled, by those who may send."}
+      scope:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: sender, reason: "Listing follows reading."}
+          - {personas: [community_member], states: [sent], outcome: allow, rule: recipient, reason: "Listing follows reading."}
+          - {outcome: deny, rule: default_deny, reason: "Listing follows reading."}
+
+  community_broadcast:
+    model: BetterTogether::Broadcast
+    policy: BetterTogether::BroadcastPolicy
+    classification: outbound_message
+    title: Community announcement
+    states: [draft, scheduled, sent]
+    permissions: [send_community_broadcasts]
+    controllers: [better_together/broadcasts, better_together/api/v1/broadcasts]
+    rules:
+      - {id: sender, question: "Does the actor hold send_community_broadcasts in this community?", on_yes: allow}
+      - {id: recipient, question: "Was the sent announcement delivered to the actor?", on_yes: allow}
+      - {id: platform_reader, question: "Is it sent, the community public in effect, and the actor a platform manager?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      show:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [community_organizer], outcome: allow, rule: sender, reason: "Organizers prepare and review their community's announcements."}
+          - {personas: [community_member], states: [sent], outcome: allow, rule: recipient, reason: "A recipient reads what was sent to them."}
+          - {personas: [platform_manager, platform_steward], states: [sent], outcome: allow, rule: platform_reader,
+             reason: "Platform managers read it as they read other content of a public community."}
+          - {outcome: deny, rule: default_deny, reason: "Drafts and announcements sent to others are not readable."}
+      create:
+        states: [new]
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [community_organizer], outcome: allow, rule: sender, reason: "Organizers compose announcements to their community."}
+          - {outcome: deny, rule: default_deny, reason: "Platform roles do not speak for a community without its organizer role."}
+      update:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [community_organizer], states: [draft], outcome: allow, rule: sender, reason: "Drafts can still be changed."}
+          - {outcome: deny, rule: default_deny, reason: "Scheduled and sent announcements are fixed."}
+      deliver:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [community_organizer], states: [draft, scheduled], outcome: allow, rule: sender, reason: "Organizers send or reschedule."}
+          - {outcome: deny, rule: default_deny, reason: "A sent announcement is never sent again, and nobody else sends."}
+      cancel:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [community_organizer], states: [scheduled], outcome: allow, rule: sender, reason: "A scheduled send can be withdrawn."}
+          - {outcome: deny, rule: default_deny, reason: "Only a scheduled send can be cancelled, by those who may send."}
+      scope:
+        rows:
+          - {personas: [record_owner], outcome: na}
+          - {personas: [community_organizer], outcome: allow, rule: sender, reason: "Listing follows reading."}
+          - {personas: [community_member], states: [sent], outcome: allow, rule: recipient, reason: "Listing follows reading."}
+          - {personas: [platform_manager, platform_steward], states: [sent], outcome: allow, rule: platform_reader, reason: "Listing follows reading."}
+          - {outcome: deny, rule: default_deny, reason: "Listing follows reading."}

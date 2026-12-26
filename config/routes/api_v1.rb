@@ -30,6 +30,23 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
   # Posts
   jsonapi_resources :posts
 
+  # Categories (read and write for category editors)
+  jsonapi_resources :categories, only: %i[index show create update]
+
+  # Replies
+  jsonapi_resources :comments, only: %i[index show create update destroy]
+
+  # A person's own follows and mutes
+  jsonapi_resources :follows, only: %i[index show]
+  post 'follows', to: 'follows#create'
+
+  # Read marks (a person's own)
+  jsonapi_resources :post_read_states, only: %i[index show]
+  post 'post_read_states', to: 'post_read_states#create'
+
+  # Monitoring watch list (safety reviewers)
+  jsonapi_resources :monitoring_rules, only: %i[index show create update destroy]
+
   # Conversations
   jsonapi_resources :conversations, only: %i[index show create update]
 
@@ -48,6 +65,14 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
 
   # Invitations
   jsonapi_resources :invitations, only: %i[index show create update]
+
+  # Broadcasts: read through JSON:API, writes and sending through the shared services
+  jsonapi_resources :broadcasts, only: %i[index show]
+  post 'broadcasts', to: 'broadcasts#create'
+  patch 'broadcasts/:id', to: 'broadcasts#update'
+  post 'broadcasts/:id/send', to: 'broadcasts#deliver'
+  post 'broadcasts/:id/schedule', to: 'broadcasts#schedule'
+  post 'broadcasts/:id/cancel', to: 'broadcasts#cancel'
 
   # Metrics (custom summary endpoint, read-only)
   get 'metrics/summary', to: 'metrics_summary#show'

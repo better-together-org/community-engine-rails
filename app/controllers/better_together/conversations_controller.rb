@@ -124,14 +124,14 @@ module BetterTogether
               # Ensure sidebar has data when rendering the show template
               set_conversations
               # Ensure messages variables are set for the show template
-              @messages = @conversation.messages.with_all_rich_text
+              @messages = @conversation.messages.readable_by(helpers.current_person).with_all_rich_text
                                        .includes(sender: [:string_translations]).order(:created_at)
               @message = @conversation.messages.build
               render :show, status: :unprocessable_entity
             end
           end
         elsif @conversation.update(filtered_params)
-          @messages = @conversation.messages.with_all_rich_text.includes(sender: [:string_translations])
+          @messages = @conversation.messages.readable_by(helpers.current_person).with_all_rich_text.includes(sender: [:string_translations])
                                    .order(:created_at)
           @message = @conversation.messages.build
 
@@ -180,7 +180,8 @@ module BetterTogether
       authorize @conversation
       prefetch_mention_visibility(@conversation.participants)
 
-      @messages = @conversation.messages.with_all_rich_text.includes(sender: [:string_translations]).order(:created_at)
+      @messages = @conversation.messages.readable_by(helpers.current_person)
+                               .with_all_rich_text.includes(sender: [:string_translations]).order(:created_at)
       @message = @conversation.messages.build
 
       if @messages.any?

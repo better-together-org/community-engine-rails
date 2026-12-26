@@ -33,7 +33,7 @@ classDiagram
       <<Model>>
       table: better_together_events
       translates: description, name, slug
-      concerns: Attachments::Images, Base64ImageInput, BetterTogetherId, BlockAttachments +31
+      concerns: Attachments::Images, Base64ImageInput, BetterTogetherId, BlockAttachments +33
       weak refs: owner: seeds, owner: federation_content_grants, owner: slugs, owner: geospatial_space +16
     }
     class BetterTogether__EventAttendance["EventAttendance"] {
@@ -46,8 +46,8 @@ classDiagram
       <<Model>>
       table: better_together_categories
       translates: description, name, slug
-      concerns: Attachments::Images, BetterTogetherId, FriendlySlug, Identifier +10
-      weak refs: owner: seeds, owner: slugs, owner: views, owner: cover_image_attachment +7
+      concerns: Attachments::Images, BetterTogetherId, Followable, FriendlySlug +11
+      weak refs: owner: seeds, owner: follows, owner: slugs, owner: views +8
     }
     class BetterTogether__EventHost["EventHost"] {
       <<Model>>

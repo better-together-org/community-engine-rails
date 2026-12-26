@@ -1,0 +1,66 @@
+# Access contract: content monitoring (watch list and automated reports).
+# See communities.yml for how rows are matched.
+# An automated report has no reporter: only safety reviewers see it (spec/policies/better_together/report_policy_monitoring_spec.rb).
+# The watch list is checked inside the application. Member text leaves it only when a reviewer has chosen a
+# provider, which gets the words and a random reference. A third party gets only published posts, replies,
+# offers and requests shared with others, from a member who consented to that service. A member gives and
+# withdraws consent for themselves only; no one can do it for them, and it has no API.
+# Provider choice: whoever may add a rule (MonitoringRulePolicy#create?). Providers, endpoints and whether each is
+# self-hosted are the server operator's, in code. The callback is open to the network and accepts only a fresh
+# signature from the named provider (spec/requests/better_together/content_monitoring_callbacks_spec.rb).
+# Held content: only its writer reads a held record, whatever roles the viewer has. Safety reviewers read the
+# flagged text alone through the case (each read noted on it), then release or uphold (CasePolicy#show? and
+# #update?). Proven in spec/policies/better_together/held_content_policy_spec.rb.
+subsystem: content_monitoring
+title: Content monitoring
+summary: The words and link domains a platform watches for, and who may see and change that list.
+
+policy_pattern: monitoring_rule
+deferred_policies: {}
+
+controllers:
+  - better_together/safety/monitoring_rules
+  - better_together/api/v1/monitoring_rules
+  - better_together/safety/flagged_contents
+  - better_together/safety/monitoring_providers
+  - better_together/scanning_consents
+
+decisions: {}
+
+resources:
+  monitoring_rule:
+    model: BetterTogether::MonitoringRule
+    policy: BetterTogether::MonitoringRulePolicy
+    classification: platform_shared
+    title: Monitoring rule
+    states: [public]
+    permissions: [manage_platform_safety]
+    controllers: [better_together/safety/monitoring_rules, better_together/api/v1/monitoring_rules]
+    rules:
+      - {id: safety_reviewer, question: "Does the actor review safety on this platform?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers read the list."}
+          - {outcome: deny, rule: default_deny, reason: "Members are not told what is watched."}
+      show:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers read a rule."}
+          - {outcome: deny, rule: default_deny, reason: "Members are not told what is watched."}
+      create:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers add rules."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else adds rules."}
+      update:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers change rules."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else changes rules."}
+      destroy:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Safety reviewers remove rules."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else removes rules."}
+      scope:
+        rows:
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: safety_reviewer, reason: "Lists hold this platform's rules."}
+          - {outcome: deny, rule: default_deny, reason: "Members list nothing."}

@@ -2,6 +2,7 @@
 <%# locals: (category:) %>
 
 <%= render 'better_together/shared/card', entity: category do %>
+  <p class="mb-1"><%= category_chip(category) %></p>
   <%= category_class(category.type).model_name.human %>
 <% end %>
 

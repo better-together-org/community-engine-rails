@@ -1,0 +1,9 @@
+flowchart TD
+  R[Request topics view] --> G{forum_views gate on?}
+  G -- no --> L[Ordinary posts view]
+  G -- yes --> U{Signed in?}
+  U -- no --> L
+  U -- yes --> S[PostPolicy scope on this platform]
+  S --> F[Filter by community and category]
+  F --> C[Counts from replies the viewer may see]
+  C --> O[Pinned first, then latest activity]

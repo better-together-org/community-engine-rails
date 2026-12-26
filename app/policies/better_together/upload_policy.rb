@@ -3,6 +3,8 @@
 module BetterTogether
   # Access control for files
   class UploadPolicy < PlatformRecordPolicy
+    prepend BetterTogether::HeldContentPolicy
+
     def index?
       user.present?
     end
@@ -20,7 +22,7 @@ module BetterTogether
     end
 
     def download?
-      (privacy_public?(record) || uploader?) && record.attached?
+      !withheld? && (privacy_public?(record) || uploader?) && record.attached?
     end
 
     def inline?
@@ -36,6 +38,8 @@ module BetterTogether
 
     # Filtering and sorting for files according to permissions and context
     class Scope < PlatformRecordPolicy::Scope
+      prepend BetterTogether::HeldContentScope
+
       def resolve
         return scope.none unless agent
 

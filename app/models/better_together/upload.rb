@@ -8,6 +8,10 @@ module BetterTogether
     include Identifier
     include Privacy
     include Reportable
+    include Monitorable
+    include Holdable
+
+    monitors :name, :description
     include Translatable
 
     has_one_attached :file

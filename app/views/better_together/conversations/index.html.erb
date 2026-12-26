@@ -16,7 +16,7 @@
   <div class="container mt-4">
     <div id="conversations_list" class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
       <% if @conversations.any? %>
-        <%= render partial: 'better_together/conversations/conversation_with_last_message', collection: @conversations, as: :conversation, cache: true %>
+        <%= render partial: 'better_together/conversations/conversation_with_last_message', collection: @conversations, as: :conversation %>
       <% else %>
         <div class="col">
           <%= render partial: 'better_together/conversations/empty' %>

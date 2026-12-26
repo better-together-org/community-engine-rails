@@ -203,7 +203,7 @@ module BetterTogether
       def locate_by_parents(definition, entry)
         slots = definition.by_refs.presence || [definition.within]
         parents = slots.to_h { |slot| [slot, entry.refs[slot.to_s] && resolve_parent(entry.refs[slot.to_s], [entry.id])] }
-        return nil if parents.values.any?(&:nil?)
+        return nil if parents.any? { |slot, parent| parent.nil? && definition.requires_parent?(slot, entry) }
 
         definition.find(platform:, key: entry.key, parent_refs: parents, attributes: entry.attributes)
       end

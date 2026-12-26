@@ -8,6 +8,11 @@ module BetterTogether
       include Exchange
       include Metrics::Viewable
       include Reportable
+      include Monitorable
+      include Holdable
+
+      monitors :name, :description, :requestor_name
+      monitoring_exempt requestor_email: 'an address to reply to, not something others read'
       include ResponseLinkable
       include Searchable
 

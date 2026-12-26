@@ -119,7 +119,8 @@ module BetterTogether
 
       # Local-origin public records, held back while their platform or community is not public.
       def local_public_records(klass)
-        klass.with_translations
+        klass.without_held
+             .with_translations
              .where(platform: connection.local_platform, privacy: 'public')
              .within_privacy_ceiling
              .where(source_id: nil)

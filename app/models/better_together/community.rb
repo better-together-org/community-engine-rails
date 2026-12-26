@@ -6,6 +6,7 @@ module BetterTogether
   # A gathering
   class Community < PlatformRecord # rubocop:todo Metrics/ClassLength
     include Base64ImageInput
+    include Followable
     include Contactable
     include ContactData
     include Geography::Locatable::AddressData
@@ -22,6 +23,9 @@ module BetterTogether
     include Metrics::Viewable
     include Quotas::Owner
     include Reportable
+    include Monitorable
+
+    monitors :name, :description
     include Searchable
     include Shortlinkable
     include SitemapRefreshable
@@ -73,6 +77,7 @@ module BetterTogether
     has_one :default_calendar, -> { where(name: 'Default') }, class_name: 'BetterTogether::Calendar'
     has_many :pages, class_name: 'BetterTogether::Page', dependent: :nullify
     has_many :posts, class_name: 'BetterTogether::Post', dependent: :nullify
+    has_many :broadcasts, class_name: 'BetterTogether::Broadcast', dependent: :destroy
 
     store_attributes :settings do
       contributors_display_visibility String, default: 'inherit'
@@ -249,6 +254,12 @@ module BetterTogether
         # Otherwise, use the optimized JPG variant
         profile_image.variant(:optimized_jpeg)
       end
+    end
+
+    # Public postal address shown in the footer of notice emails sent for this community.
+    def notice_mailing_address
+      scope = postal_addresses.privacy_public
+      (scope.find_by(primary_flag: true) || scope.first)&.to_formatted_s(excluded: %i[display_label]).presence
     end
 
     def to_s

@@ -46,7 +46,7 @@ classDiagram
     class BetterTogether__Message["Message"] {
       <<Model>>
       table: better_together_messages
-      concerns: BetterTogetherId, Broadcastable, PlatformScoped, Reportable +1
+      concerns: BetterTogetherId, Broadcastable, Holdable, Monitorable +3
       weak refs: owner: seeds, owner: reports_received, owner: rich_text_content
     }
     class BetterTogether__Report["Report"] {
@@ -71,7 +71,7 @@ classDiagram
       <<Model>>
       table: better_together_safety_cases
       concerns: BetterTogetherId, PlatformScoped, Seedable
-      weak refs: owner: seeds
+      weak refs: owner: seeds, owner: evidence_files_attachments
     }
     class BetterTogether__Safety__Note["Safety::Note"] {
       <<Model>>

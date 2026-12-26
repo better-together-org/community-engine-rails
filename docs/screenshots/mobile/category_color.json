@@ -1,7 +1,7 @@
 {
   "name": "category_color",
   "device": "mobile",
-  "url": "/en/host/categories/event-category-1-632e11da/edit",
+  "url": "/en/host/categories/event-category-1-c7ea29df/edit",
   "title": "Edit Regular Council Meeting | Category | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,32 +17,32 @@
         "Text on the colour is chosen for readable contrast."
       ],
       "target": {
-        "x": 12.0,
-        "y": 1155.78125,
-        "width": 461.0,
+        "x": 264.5,
+        "y": 609.78125,
+        "width": 208.5,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 1193.78125,
-        "center_x": 242.5,
-        "center_y": 1174.78125
+        "bottom": 647.78125,
+        "center_x": 368.75,
+        "center_y": 628.78125
       },
       "avoid": {
-        "x": 12.0,
-        "y": 1155.78125,
-        "width": 461.0,
+        "x": 264.5,
+        "y": 609.78125,
+        "width": 208.5,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 1193.78125,
-        "center_x": 242.5,
-        "center_y": 1174.78125
+        "bottom": 647.78125,
+        "center_x": 368.75,
+        "center_y": 628.78125
       },
       "placement": {
         "side": "above",
-        "x": 107.5,
-        "y": 873.78,
+        "x": 206.0,
+        "y": 327.78,
         "width": 270.0,
         "height": 262,
-        "score": 1155.78125
+        "score": 609.78125
       }
     }
   ]

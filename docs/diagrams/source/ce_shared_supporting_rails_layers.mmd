@@ -38,6 +38,18 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
+    class BetterTogether__Api__V1__BroadcastsController["Api::V1::BroadcastsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+    }
+    class BetterTogether__Api__V1__CategoriesController["Api::V1::CategoriesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+    }
+    class BetterTogether__Api__V1__CommentsController["Api::V1::CommentsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard, PerUserThrottling
+    }
     class BetterTogether__Api__V1__CommunitiesController["Api::V1::CommunitiesController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
@@ -47,6 +59,10 @@ classDiagram
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
     class BetterTogether__Api__V1__EventsController["Api::V1::EventsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+    }
+    class BetterTogether__Api__V1__FollowsController["Api::V1::FollowsController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
@@ -98,6 +114,10 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard, Metrics::PlatformContext
     }
+    class BetterTogether__Api__V1__MonitoringRulesController["Api::V1::MonitoringRulesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+    }
     class BetterTogether__Api__V1__NavigationAreasController["Api::V1::NavigationAreasController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
@@ -135,6 +155,10 @@ classDiagram
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
     class BetterTogether__Api__V1__PersonDeletionRequestsController["Api::V1::PersonDeletionRequestsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+    }
+    class BetterTogether__Api__V1__PostReadStatesController["Api::V1::PostReadStatesController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
@@ -176,6 +200,11 @@ classDiagram
     }
     class BetterTogether__BotDefense__ChallengesController["BotDefense::ChallengesController"] {
       <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__BroadcastsController["BroadcastsController"] {
+      <<Controller>>
+      models: Broadcast
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__CommentsController["CommentsController"] {
@@ -226,6 +255,11 @@ classDiagram
     }
     class BetterTogether__FederationHubController["FederationHubController"] {
       <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__FollowsController["FollowsController"] {
+      <<Controller>>
+      models: Follow
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__FriendlyResourceController["FriendlyResourceController"] {
@@ -336,6 +370,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
+    class BetterTogether__NoticeUnsubscribesController["NoticeUnsubscribesController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__OmniauthCallbacksController["OmniauthCallbacksController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -362,6 +400,15 @@ classDiagram
     class BetterTogether__PlatformTrustedDomainsController["PlatformTrustedDomainsController"] {
       <<Controller>>
       models: PlatformTrustedDomain
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__PostModerationController["PostModerationController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__PostReadStatesController["PostReadStatesController"] {
+      <<Controller>>
+      models: PostReadState
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__QuotaGrantsController["QuotaGrantsController"] {
@@ -395,6 +442,22 @@ classDiagram
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
     class BetterTogether__Safety__AgreementsController["Safety::AgreementsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__Safety__FlaggedContentsController["Safety::FlaggedContentsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__Safety__MonitoringProvidersController["Safety::MonitoringProvidersController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__Safety__MonitoringRulesController["Safety::MonitoringRulesController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__ScanningConsentsController["ScanningConsentsController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
@@ -454,22 +517,29 @@ classDiagram
       concerns: BetterTogetherId, Seedable
       weak refs: owner: seeds
     }
+    class BetterTogether__Broadcast["Broadcast"] {
+      <<Model>>
+      table: better_together_broadcasts
+      translates: body, subject
+      concerns: BetterTogetherId, Holdable, Monitorable, PlatformScoped +3
+      weak refs: owner: seeds, owner: reports_received, owner: string_translations, owner: text_translations +1
+    }
     class BetterTogether__CommentAddedNotifier["CommentAddedNotifier\n(shared table family)"] {
       <<Model>>
       table: noticed_events
-      variants: CommunityInvitationNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier, FederationVisibilityStatusNotifier +16
+      variants: CommunityInvitationNotifier, ContentHeldNotifier, EventInvitationNotifier, EventReminderNotifier, EventUpdateNotifier +18
       weak refs: target: record
     }
     class BetterTogether__CommentAddedNotifier__Notification["CommentAddedNotifier::Notification\n(shared table family)"] {
       <<Model>>
       table: noticed_notifications
-      variants: CommunityInvitationNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification, FederationVisibilityStatusNotifier::Notification +16
+      variants: CommunityInvitationNotifier::Notification, ContentHeldNotifier::Notification, EventInvitationNotifier::Notification, EventReminderNotifier::Notification, EventUpdateNotifier::Notification +18
       weak refs: target: recipient
     }
     class BetterTogether__CommentConfig["CommentConfig"] {
       <<Model>>
       table: better_together_comment_configs
-      concerns: BetterTogetherId, Seedable
+      concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: target: commentable, owner: seeds
     }
     class BetterTogether__ContactDetail["ContactDetail"] {
@@ -540,6 +610,12 @@ classDiagram
       concerns: BetterTogetherId, Seedable
       weak refs: target: federatable, owner: seeds
     }
+    class BetterTogether__Follow["Follow"] {
+      <<Model>>
+      table: better_together_follows
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: target: followable, owner: seeds
+    }
     class BetterTogether__InboundEmailMessage["InboundEmailMessage"] {
       <<Model>>
       table: better_together_inbound_email_messages
@@ -597,6 +673,18 @@ classDiagram
       concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: owner: seeds
     }
+    class BetterTogether__MonitoringRule["MonitoringRule"] {
+      <<Model>>
+      table: better_together_monitoring_rules
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__MonitoringScan["MonitoringScan"] {
+      <<Model>>
+      table: better_together_monitoring_scans
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: target: scannable, owner: seeds
+    }
     class BetterTogether__PersonMessagingGrant["PersonMessagingGrant"] {
       <<Model>>
       table: better_together_person_messaging_grants
@@ -649,6 +737,12 @@ classDiagram
       <<Model>>
       table: better_together_platform_trusted_domains
       concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__PostReadState["PostReadState"] {
+      <<Model>>
+      table: better_together_post_read_states
+      concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: owner: seeds
     }
     class BetterTogether__Quota["Quota"] {
@@ -769,9 +863,13 @@ classDiagram
   BetterTogether__Api__Oauth__ApplicationsController --|> BetterTogether__ApplicationController
   BetterTogether__Api__V1__AuthorshipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__BlocksController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__BroadcastsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CategoriesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CommentsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__CommunitiesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__ConversationsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__EventsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__FollowsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__GeographyContinentsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__GeographyCountriesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__GeographyRegionsController --|> BetterTogether__Api__ApplicationController
@@ -784,6 +882,7 @@ classDiagram
   BetterTogether__Api__V1__MembershipRequestsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__MessagesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__MetricsSummaryController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__MonitoringRulesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__NavigationAreasController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__NavigationItemsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__NotificationsController --|> BetterTogether__Api__ApplicationController
@@ -794,6 +893,7 @@ classDiagram
   BetterTogether__Api__V1__PersonCommunityMembershipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDataExportsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDeletionRequestsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PostReadStatesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaBalancesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaUsagesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotasController --|> BetterTogether__Api__ApplicationController
@@ -803,6 +903,8 @@ classDiagram
   BetterTogether__Api__V1__UploadsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__WebhookEndpointsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__BotDefense__ChallengesController --|> BetterTogether__ApplicationController
+  BetterTogether__BroadcastsController ..> BetterTogether__Broadcast : manages
+  BetterTogether__BroadcastsController --|> BetterTogether__ApplicationController
   BetterTogether__CommentsController --|> BetterTogether__ApplicationController
   BetterTogether__Content__PageBlocksController --|> BetterTogether__ApplicationController
   BetterTogether__CookieConsentsController --|> BetterTogether__ApplicationController
@@ -815,6 +917,8 @@ classDiagram
   BetterTogether__Federation__LinkedSeedsController --|> BetterTogether__Federation__ApiController
   BetterTogether__Federation__OauthTokensController --|> BetterTogether__Federation__ApiController
   BetterTogether__FederationHubController --|> BetterTogether__ApplicationController
+  BetterTogether__FollowsController ..> BetterTogether__Follow : manages
+  BetterTogether__FollowsController --|> BetterTogether__ApplicationController
   BetterTogether__FriendlyResourceController --|> BetterTogether__ResourceController
   BetterTogether__Geography__ContinentsController --|> BetterTogether__ApplicationController
   BetterTogether__Geography__CountriesController --|> BetterTogether__FriendlyResourceController
@@ -842,6 +946,7 @@ classDiagram
   BetterTogether__Metrics__UserAccountReportsController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupStepsController --|> BetterTogether__WizardStepsController
+  BetterTogether__NoticeUnsubscribesController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformDeletionRequestsController ..> BetterTogether__PlatformDeletionRequest : manages
   BetterTogether__PlatformDeletionRequestsController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformDomainsController --|> BetterTogether__ApplicationController
@@ -851,6 +956,9 @@ classDiagram
   BetterTogether__PlatformSnippetsController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformTrustedDomainsController ..> BetterTogether__PlatformTrustedDomain : manages
   BetterTogether__PlatformTrustedDomainsController --|> BetterTogether__ApplicationController
+  BetterTogether__PostModerationController --|> BetterTogether__ApplicationController
+  BetterTogether__PostReadStatesController ..> BetterTogether__PostReadState : manages
+  BetterTogether__PostReadStatesController --|> BetterTogether__ApplicationController
   BetterTogether__QuotaGrantsController ..> BetterTogether__QuotaGrant : manages
   BetterTogether__QuotaGrantsController --|> BetterTogether__ApplicationController
   BetterTogether__RedirectsController ..> BetterTogether__Redirect : manages
@@ -861,6 +969,10 @@ classDiagram
   BetterTogether__RobotsTxtController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__ActionsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__AgreementsController --|> BetterTogether__ApplicationController
+  BetterTogether__Safety__FlaggedContentsController --|> BetterTogether__ApplicationController
+  BetterTogether__Safety__MonitoringProvidersController --|> BetterTogether__ApplicationController
+  BetterTogether__Safety__MonitoringRulesController --|> BetterTogether__ApplicationController
+  BetterTogether__ScanningConsentsController --|> BetterTogether__ApplicationController
   BetterTogether__SeedCatalogController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinksController ..> BetterTogether__ShortLink : manages
@@ -873,8 +985,13 @@ classDiagram
   BetterTogether__AgentGrant --> BetterTogether__Person : operator
   BetterTogether__AgentGrant --> BetterTogether__Community : community
   BetterTogether__AgentGrant --> BetterTogether__Person : granted_by
+  BetterTogether__Broadcast --> BetterTogether__Platform : platform
+  BetterTogether__Broadcast --> BetterTogether__Community : community
+  BetterTogether__Broadcast --> BetterTogether__Person : sender
+  BetterTogether__Broadcast --> BetterTogether__Person : sent_by
   BetterTogether__CommentAddedNotifier__Notification --> Noticed__Event : event
   BetterTogether__CommentAddedNotifier__Notification --> BetterTogether__Platform : platform
+  BetterTogether__CommentConfig --> BetterTogether__Platform : platform
   BetterTogether__ContactDetail --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__ContentSecurity__Item : item
@@ -899,6 +1016,9 @@ classDiagram
   BetterTogether__FederatedPlatform --> BetterTogether__Community : community
   BetterTogether__FederatedPlatform --> BetterTogether__StorageConfiguration : active_storage_configuration
   BetterTogether__FederationContentGrant --> BetterTogether__PlatformConnection : platform_connection
+  BetterTogether__Follow --> BetterTogether__Platform : platform
+  BetterTogether__Follow --> BetterTogether__Person : person
+  BetterTogether__Follow --> BetterTogether__Community : community
   BetterTogether__InboundEmailMessage --> ActionMailbox__InboundEmail : inbound_email
   BetterTogether__InboundEmailMessage --> BetterTogether__Platform : platform
   BetterTogether__InboundEmailReplyToken --> BetterTogether__Person : recipient
@@ -923,6 +1043,8 @@ classDiagram
   BetterTogether__MessageRequest --> BetterTogether__Person : sender
   BetterTogether__MessageRequest --> BetterTogether__Person : recipient
   BetterTogether__MessageRequest --> BetterTogether__Platform : platform
+  BetterTogether__MonitoringRule --> BetterTogether__Platform : platform
+  BetterTogether__MonitoringScan --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Person : grantor
   BetterTogether__PersonMessagingGrant --> BetterTogether__Person : grantee
@@ -947,6 +1069,9 @@ classDiagram
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Platform : platform
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Role : role
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Person : created_by
+  BetterTogether__PostReadState --> BetterTogether__Platform : platform
+  BetterTogether__PostReadState --> BetterTogether__Person : person
+  BetterTogether__PostReadState --> BetterTogether__Post : post
   BetterTogether__Quota --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Quota : quota

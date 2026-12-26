@@ -1,0 +1,14 @@
+---
+title: Your broadcasts
+audience:
+- community_organizer
+- platform_organizer
+- end_user
+journey_step: Your broadcasts
+callouts:
+- :id: main
+  :title: Your broadcasts
+  :description: Drafts, scheduled and sent messages.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: broadcast_index
+device: desktop

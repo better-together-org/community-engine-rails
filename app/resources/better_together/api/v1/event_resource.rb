@@ -84,9 +84,10 @@ module BetterTogether
 
           policy_scope = ::BetterTogether::EventPolicy::Scope.new(context&.dig(:current_user), ::BetterTogether::Event)
 
-          BetterTogether::Event.includes(:string_translations, :creator)
-                               .where(policy_scope.permitted_query)
-                               .order(starts_at: :desc, created_at: :desc)
+          listed = BetterTogether::Event.includes(:string_translations, :creator)
+                                        .where(policy_scope.permitted_query)
+                                        .order(starts_at: :desc, created_at: :desc)
+          BetterTogether::Event.without_held(listed, except_author: context&.dig(:current_person))
         end
 
         # Custom attribute methods

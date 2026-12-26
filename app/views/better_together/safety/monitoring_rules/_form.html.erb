@@ -1,0 +1,34 @@
+<%# locals: (rule:) %>
+<%= form_with model: rule, scope: :monitoring_rule,
+              url: rule.persisted? ? safety_monitoring_rule_path(rule, locale: I18n.locale) : safety_monitoring_rules_path(locale: I18n.locale),
+              method: rule.persisted? ? :patch : :post, class: 'row g-3', id: 'monitoring-rule-form' do |form| %>
+  <% if rule.errors.any? %>
+    <div class="col-12"><div class="alert alert-danger mb-0" role="alert"><%= rule.errors.full_messages.to_sentence %></div></div>
+  <% end %>
+  <div class="col-sm-6 col-lg-3">
+    <%= form.label :kind, t('better_together.monitoring_rules.attributes.kind'), for: 'monitoring-rule-kind', class: 'form-label' %>
+    <%= form.select :kind, BetterTogether::MonitoringRule::KINDS.map { |kind| [t("better_together.monitoring_rules.kinds.#{kind}"), kind] },
+                    {}, id: 'monitoring-rule-kind', class: 'form-select' %>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <%= form.label :value, t('better_together.monitoring_rules.attributes.value'), for: 'monitoring-rule-value', class: 'form-label' %>
+    <%= form.text_field :value, id: 'monitoring-rule-value', class: 'form-control', required: true, maxlength: 200 %>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <%= form.label :category, t('better_together.reports.attributes.category'), for: 'monitoring-rule-category', class: 'form-label' %>
+    <%= form.select :category, BetterTogether::MonitoringRule::CATEGORIES.map { |category| [safety_enum_label('report_categories', category), category] },
+                    {}, id: 'monitoring-rule-category', class: 'form-select' %>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <%= form.label :severity, t('better_together.monitoring_rules.attributes.severity'), for: 'monitoring-rule-severity', class: 'form-label' %>
+    <%= form.select :severity, BetterTogether::MonitoringRule::SEVERITIES.map { |severity| [t("better_together.monitoring_rules.severities.#{severity}"), severity] },
+                    {}, id: 'monitoring-rule-severity', class: 'form-select' %>
+  </div>
+  <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+    <div class="form-check mb-0">
+      <%= form.check_box :active, id: 'monitoring-rule-active', class: 'form-check-input' %>
+      <%= form.label :active, t('better_together.monitoring_rules.attributes.active'), for: 'monitoring-rule-active', class: 'form-check-label' %>
+    </div>
+    <%= form.submit t("better_together.monitoring_rules.#{rule.persisted? ? 'save' : 'add'}"), class: 'btn btn-primary', id: 'save-monitoring-rule' %>
+  </div>
+<% end %>

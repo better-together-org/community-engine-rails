@@ -1,0 +1,37 @@
+erDiagram
+  PLATFORM ||--o{ MONITORING_RULE : watches
+  PLATFORM ||--o{ REPORT : holds
+  PLATFORM ||--o{ MONITORING_SCAN : sends
+  PLATFORM ||--o{ AGREEMENT : publishes
+  REPORT }o--o| PERSON : "reporter (empty when automated)"
+  REPORT ||--|| SAFETY_CASE : opens
+  REPORT }o--|| MONITORABLE : about
+  MONITORING_SCAN }o--o| MONITORABLE : about
+  AGREEMENT ||--o{ AGREEMENT_PARTICIPANT : "accepted by"
+  PERSON ||--o{ AGREEMENT_PARTICIPANT : consents
+  MONITORING_RULE {
+    string kind
+    string value
+    string category
+    string severity
+    boolean active
+  }
+  REPORT {
+    string source
+    string monitoring_digest
+    string reviewed_digest
+    datetime held_at
+  }
+  MONITORING_SCAN {
+    string provider
+    string digest
+    string status
+    string category
+    string severity
+    datetime completed_at
+  }
+  AGREEMENT_PARTICIPANT {
+    jsonb audit_context "provider and history"
+    datetime accepted_at
+    datetime withdrawn_at
+  }

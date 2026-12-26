@@ -27,6 +27,8 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
   # public/robots.txt for this dynamic route to take effect.
   get '/robots.txt', to: 'robots_txt#show', as: :robots_txt, defaults: { format: 'text' }
   post '/inbound-email/relay', to: 'inbound_emails#create', as: :inbound_email_relay
+  post '/content-monitoring/callbacks/:provider', to: 'content_monitoring_callbacks#create',
+                                                  as: :content_monitoring_callback
   get '/bot-defense/challenges/:form_id',
       to: 'bot_defense/challenges#show',
       as: :bot_defense_challenge,
@@ -77,6 +79,10 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                  defaults: { format: :html, locale: I18n.locale }
 
       get 'search', to: 'search#search'
+
+      # Signed unsubscribe links from notice emails work without signing in.
+      get 'notices/unsubscribe/:token', to: 'notice_unsubscribes#show', as: :notice_unsubscribe
+      post 'notices/unsubscribe/:token', to: 'notice_unsubscribes#create'
 
       # Public community viewing - must be BEFORE authenticated routes
       resources :communities, only: %i[index]
@@ -260,6 +266,15 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           end
         end
 
+        resources :broadcasts, only: %i[index show new create edit update] do
+          member do
+            post :deliver
+            post :schedule
+            post :cancel
+            post :test_send
+          end
+        end
+
         resources :reports, only: %i[index show new create] do
           resource :followup, only: :create, controller: 'report_followups'
         end
@@ -350,9 +365,22 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
         resources :person_platform_integrations
 
-        resources :posts
+        resources :posts do
+          member do
+            post :read, to: 'post_read_states#create'
+            %w[lock unlock pin unpin].each do |change|
+              patch change, to: "post_moderation##{change}"
+            end
+          end
+        end
 
-        resources :comments, only: %i[create destroy]
+        resources :comments, only: %i[create edit update destroy] do
+          member do
+            patch :hide
+            patch :restore
+          end
+        end
+        resources :follows, only: :create
         # Pages: open to any authenticated user at the routing layer, same as
         # events/posts/communities above — PagePolicy already does the
         # fine-grained per-action authorization (platform/community content
@@ -392,6 +420,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
         resources :platform_deletion_requests, only: %i[new create destroy]
         patch 'settings/preferences', to: 'settings#update_preferences', as: :update_settings_preferences
         patch 'settings/cookie_consent', to: 'cookie_consents#update', as: :settings_cookie_consent
+        resource :scanning_consent, only: %i[create destroy], path: 'settings/scanning_consent'
         get 'settings/my_data', to: 'settings#my_data', as: :settings_my_data
         get 'settings/usage', to: 'settings#usage', as: :settings_usage
         post 'settings/mark_integration_notifications_read', to: 'settings#mark_integration_notifications_read',
@@ -559,7 +588,14 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                 resources :actions, only: [:create]
                 resources :notes, only: [:create]
                 resources :agreements, only: %i[create update]
+                resource :flagged_content, only: [] do
+                  post :reveal
+                  post :release
+                  post :uphold
+                end
               end
+              resources :monitoring_rules, only: %i[index create edit update destroy]
+              resource :monitoring_provider, only: :update
             end
 
             # Platform list

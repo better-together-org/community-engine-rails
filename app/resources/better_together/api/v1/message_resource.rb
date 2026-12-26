@@ -29,7 +29,8 @@ module BetterTogether
             conversation_ids = ::BetterTogether::ConversationParticipant
                                .where(person_id: person.id)
                                .select(:conversation_id)
-            super.where(conversation_id: conversation_ids)
+            # This resource does not use the policy scope, so held messages are left out here.
+            ::BetterTogether::Message.without_held(super.where(conversation_id: conversation_ids), except_author: person)
           else
             super.none
           end

@@ -4,6 +4,8 @@
 
 module BetterTogether
   class PagePolicy < PlatformRecordPolicy # rubocop:todo Style/Documentation
+    prepend BetterTogether::HeldContentPolicy
+
     include SelfServicePublishablePolicy
 
     def index?
@@ -39,6 +41,8 @@ module BetterTogether
     end
 
     class Scope < PlatformRecordPolicy::Scope # rubocop:todo Style/Documentation
+      prepend BetterTogether::HeldContentScope
+
       def resolve # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
         # Preload title translations and block images for page cards
         base = platform_scoped(scope.with_translations

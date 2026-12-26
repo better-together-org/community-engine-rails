@@ -1,0 +1,11 @@
+{
+  "name": "monitoring_provider_plain",
+  "device": "mobile",
+  "url": "/en/host/safety/monitoring_rules",
+  "title": "Monitoring rules | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_provider_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb"
+}

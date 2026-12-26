@@ -115,7 +115,11 @@ module BetterTogether
 
         # Chosen ids only narrow what the viewer may already see on this platform.
         scope = policy_scope(resource_class)
-        scope = scope.where(id: ids) if ids.any?
+        if ids.any?
+          scope = scope.where(id: ids)
+          # A block's output may be cached for all, so held records are dropped even for those who could see them.
+          scope = resource_class.without_held(scope) if resource_class.include?(BetterTogether::Holdable)
+        end
 
         scope = apply_community_scope(scope, resource_class, block.scoped_community) if block.scoped_community.present?
 

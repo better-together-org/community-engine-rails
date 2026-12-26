@@ -1,0 +1,14 @@
+flowchart TD
+  R[Member chooses Reply] --> F[Form names the answered reply]
+  F --> G{rich_replies gate on?}
+  G -- yes --> T[Formatted text and images]
+  G -- no --> P[Plain text]
+  T --> S[Reply creation service]
+  P --> S
+  S --> V{Allowed, unlocked, same discussion?}
+  V -- no --> X[Refused, nothing stored]
+  V -- yes --> C[Save formatting and its plain words]
+  C --> A{Answered someone else who can read it?}
+  A -- yes --> N1[Tell them: replied to your comment]
+  A -- no --> N2[Tell authors and followers]
+  N1 --> N2

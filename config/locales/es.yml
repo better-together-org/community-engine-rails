@@ -337,6 +337,11 @@ es:
         notifications: Notificaciones
         notify_by_email: Recibir notificaciones por correo electrónico
         notify_on_comments: Notificarme sobre comentarios
+        notify_on_community_announcements: Anuncios de la comunidad
+        notify_on_followed: Lo que sigo
+        notify_on_outages: Avisos de interrupciones programadas
+        notify_on_platform_updates: Novedades de la plataforma
+        notify_on_security: Avisos de seguridad
         person_community_memberships: Membresías de la comunidad de personas
         person_platform_memberships: Membresías de plataformas personales
         platform_roles: Roles de plataforma
@@ -958,6 +963,69 @@ es:
           e inténtalo de nuevo.
         submitted_too_quickly: Tómate un momento para revisar tu envío antes de enviarlo.
       trap_label: Deja este campo en blanco
+    broadcasts:
+      edit:
+        title: Editar difusión
+      form:
+        audience: Destinatarios
+        communities: Solo estas comunidades
+        community_audience_hint: Déjelo vacío para llegar a todos los miembros de
+          esta comunidad.
+        kind: Tipo de aviso
+        new_announcement: Nuevo anuncio
+        outage_hint: Use los avisos de interrupción solo para trabajos planificados.
+        people: Solo estas personas
+        people_hint: Solo aparecen las personas cuyos perfiles puede ver.
+        platform_audience_hint: Deje ambas listas vacías para llegar a todos los miembros
+          de la plataforma.
+        save: Guardar borrador
+        unavailable_pick: Seleccionado antes, ya no disponible (deseleccione para
+          quitar)
+      index:
+        empty: No hay difusiones para mostrar.
+        new: Nueva difusión
+        title: Difusiones
+      manage:
+        cancel: Cancelar el envío programado
+        confirm: He revisado el mensaje y el número de destinatarios
+        edit: Editar difusión
+        footer_address: 'Los correos mostrarán esta dirección postal: %{address}'
+        preview: Vista previa
+        recipients: Personas en el público
+        recipients_hint: Incluye a quienes desactivaron este tipo de aviso; no reciben
+          nada.
+        schedule: Programar
+        schedule_heading: Enviar más tarde
+        scheduled_at: Enviar el
+        send_heading: Enviar ahora
+        send_now: Enviar ahora
+        status: Estado
+        test: Enviarme una copia de prueba
+        time_zone: 'Zona horaria: %{zone}'
+      nav: Difusiones
+      new:
+        title: Nueva difusión
+      notices:
+        canceled: El envío programado se canceló.
+        saved: El borrador se guardó.
+        scheduled: La difusión está programada.
+        sending: La difusión se está enviando.
+        test_sent: Se envió una copia de prueba a su correo electrónico.
+      refused:
+        already_sent: Esta difusión ya se envió o se canceló.
+        audience: Algunas de las personas o comunidades elegidas no pueden recibir
+          esto.
+        confirm: Primero confirme que ha revisado el mensaje.
+        mailing_address: Añada una dirección postal pública a la comunidad antes de
+          enviar.
+        not_scheduled: Esta difusión no está programada.
+        schedule_time: Elija una hora futura.
+      statuses:
+        canceled: Cancelada
+        draft: Borrador
+        scheduled: Programada
+        sending: Enviando
+        sent: Enviada
     buildings:
       add: Agregar
       title: Edificios
@@ -987,7 +1055,7 @@ es:
         time-and-place: Hora y lugar
       view_call_for_interest: Ver convocatoria de interés
     categories:
-      back_to_categories: Volver a categorías
+      back_to_categories: Volver a categorías para no usar color.'
       index:
         new_btn_text: Nueva categoría
       save_category: Guardar categoría
@@ -1027,6 +1095,22 @@ es:
         completed_message: Lista de verificación completa
         items_title: Elementos
         no_items: No hay elementos para mostrar
+    color_field:
+      help: 'Código hexadecimal de seis dígitos, como #0072B2. Déjalo vacío para no
+        usar color.'
+      picker: Elegir un color
+      preview: 'Vista previa:'
+      preview_name: Nombre de la categoría
+      swatches:
+        blue: Azul
+        green: Verde
+        grey: Gris
+        orange: Naranja
+        purple: Morado
+        red: Rojo
+        sky: Celeste
+        yellow: Amarillo
+      use_color: Usar un color
     color_mode:
       announce:
         dark: 'Modo de color: oscuro.'
@@ -1053,6 +1137,8 @@ es:
         inherit: Cualquiera que pueda ver esto
     comment_mailer:
       added:
+        answered_intro: 'Alguien respondió a tu comentario:'
+        answered_subject: Alguien respondió a tu comentario
         greeting: Hola %{recipient_name},
         intro: 'Tienes un nuevo comentario en tu contenido:'
         signature_html: "— El equipo de %{platform}"
@@ -1060,21 +1146,41 @@ es:
         view_link: Ver comentario
     comments:
       accept_agreement_link: aceptar el acuerdo de publicación de contenido
+      answer: Responder
+      answer_cancel: Cancelar respuesta
+      answering: Respondiendo a %{name}
       delete: Eliminar comentario
       deleted_author: Miembro anterior
       denial_reasons:
         community_required: Solo los miembros de la comunidad pueden comentar en esta
           publicación.
         disabled: Los comentarios están deshabilitados para esta publicación.
+        locked: Esta conversación está cerrada. No admite nuevas respuestas.
+      edit: Editar respuesta
+      edited: Editado
       form:
+        edit_label: Edita tu respuesta
         error_summary: Este comentario no pudo ser publicado
         label: Añadir un comentario
         placeholder: Escribe un comentario…
+        save: Guardar respuesta
         submit: Publicar comentario
+      hidden: Esta respuesta está oculta.
+      hide: Ocultar respuesta
+      hide_replies: Ocultar respuestas
+      in_reply_to: En respuesta a %{name}
+      in_reply_to_earlier: En respuesta a un comentario anterior
+      jump_to_unread:
+        one: Ir a la respuesta sin leer
+        other: Ir a la primera de %{count} respuestas sin leer
       publishing_agreement_required_html: Debes %{link} antes de poder comentar.
+      removed: Esta respuesta fue retirada.
       report: Reportar comentario
+      restore: Restaurar respuesta
       section_heading: Comentarios
+      show_replies: Mostrar respuestas
       sign_in_to_comment: Inicia sesión para participar en la conversación.
+      unread: Nueva
     communities:
       form:
         allow_membership_requests: Permitir solicitudes de membresía
@@ -1444,6 +1550,34 @@ es:
         label: Reportar problema de seguridad
       trigger_label: Más acciones para %{resource}
       trigger_text: Acciones
+    content_checks:
+      agree: Permitir que %{name} revise lo que comparto
+      agreement:
+        description: Permite que un servicio de otra organización revise las publicaciones,
+          respuestas, ofertas y solicitudes que compartes. Nunca mensajes directos,
+          publicaciones privadas ni nada de una comunidad privada.
+        title: Revisión de contenidos por terceros
+      given: Consentimiento guardado.
+      notice:
+        no_service: Ningún otro servicio recibe tus palabras.
+        reviewers: Quienes revisan la seguridad ven el texto marcado, y cada consulta
+          queda registrada.
+        self_hosted: Un servicio de análisis en los servidores de la plataforma, %{name},
+          también revisa lo que escriben los miembros. Recibe las palabras y una referencia
+          aleatoria, sin nombres ni datos de cuentas.
+        third_party: "%{name}, de otra organización, revisa las publicaciones, respuestas,
+          ofertas y solicitudes publicadas y compartidas, solo de quienes lo aceptan.
+          Nunca mensajes directos, publicaciones privadas ni nada de una comunidad
+          privada. Recibe las palabras y una referencia aleatoria, sin nombres ni
+          datos de cuentas."
+        watch_list: Si la plataforma tiene una lista de vigilancia, lo que escriben
+          sus miembros, incluidos los mensajes directos y las publicaciones privadas,
+          se compara con ella dentro de la plataforma.
+      state_off: No has autorizado a %{name}. No recibe nada tuyo.
+      state_on: Has autorizado a %{name}.
+      title: Revisión de contenidos
+      withdraw: Dejar de enviar mis palabras a este servicio
+      withdrawn: Consentimiento retirado. No se envía nada más tuyo.
     content_security:
       attachments:
         held:
@@ -2205,6 +2339,28 @@ es:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Activar anuncios
+        stop: Silenciar anuncios
+      category:
+        start: Seguir publicaciones nuevas en %{name}
+        stop: Dejar de seguir %{name}
+      community_panel:
+        heading: Seguimiento
+      flash:
+        failed: No se pudo guardar tu elección.
+        saved: Se guardó tu elección.
+      notices:
+        new_post:
+          body: 'Se publicó algo nuevo en una categoría que sigues: %{title}'
+          subject: 'Nueva publicación: %{title}'
+        new_reply:
+          body: 'Hay una respuesta nueva en una conversación que sigues: %{title}'
+          subject: Nueva respuesta en %{title}
+      post:
+        start: Seguir respuestas
+        stop: Dejar de seguir respuestas
     geography:
       boundary_credit:
         openstreetmap: 'Límite: OpenStreetMap'
@@ -3005,6 +3161,80 @@ es:
       ends_at_before_starts_at: debe ser después de la hora de inicio
       host_single: solo se puede establecer para un registro
       protected_destroy: Este registro está protegido y no se puede eliminar.
+    monitoring_rules:
+      add: Añadir regla
+      attributes:
+        actions: Acciones
+        active: Activa
+        kind: Tipo
+        severity: Gravedad
+        value: Vigilar
+      back: Casos de seguridad
+      created: Regla añadida.
+      delete: Eliminar
+      delete_named: Eliminar la regla de %{value}
+      destroyed: Regla eliminada.
+      edit: Editar
+      edit_named: Editar la regla de %{value}
+      edit_title: Editar regla de supervisión
+      explanation: Palabras, frases y dominios de enlaces que la plataforma vigila
+        en lo que escriben sus miembros. Una coincidencia abre un caso de seguridad,
+        y una grave además retiene la publicación, respuesta o mensaje hasta que se
+        decida. Estas reglas se comprueban dentro de la plataforma. Sin reglas activas
+        ni servicio de análisis no se comprueba nada.
+      held: Retenido para revisión. Solo usted puede verlo hasta que decida una persona
+        revisora.
+      held_notice:
+        body: Una persona revisora lo examinará. Hasta entonces solo usted puede verlo.
+        title: Algo que publicó está retenido
+      kinds:
+        link_domain: Dominio de enlace
+        phrase: Frase
+        term: Palabra
+      matched: 'La comprobación automática encontró: %{matches}'
+      matches:
+        link_domain: un enlace a %{value}
+        many_links: muchos enlaces
+        phrase: la frase «%{value}»
+        posting_rate: un ritmo de publicación muy alto
+        provider: marcado por el servicio de análisis
+        repetition: texto repetido
+        term: la palabra «%{value}»
+      none: Todavía no hay reglas.
+      provider:
+        hint: Un servicio de análisis en sus propios servidores también puede revisar
+          el texto. Recibe las palabras y una referencia aleatoria, sin nombres ni
+          datos de cuentas.
+        label: Servicio de análisis
+        none: Ninguno
+        save: Guardar servicio de análisis
+        saved: Servicio de análisis guardado.
+        third_party: "%{name} (otra organización)"
+        title: Análisis adicional
+      review:
+        back: Volver al caso
+        dismiss: Descartar la marca
+        gone: El registro ya no existe.
+        hint: Este es solo el texto marcado, no la conversación que lo rodea.
+        is_held: 'Está retenido: solo lo ve quien lo escribió.'
+        is_visible: Se ve con normalidad.
+        logged: Su lectura queda registrada en el caso.
+        notes:
+          released: Liberó el contenido marcado.
+          revealed: Leyó el texto marcado.
+          upheld: Confirmó la marca.
+        release: Liberarlo
+        released: Liberado. El caso se cerró sin medidas.
+        reveal: Mostrar el texto marcado
+        title: Texto marcado
+        upheld: Confirmado. El caso está resuelto.
+        uphold: Confirmar la marca
+      save: Guardar regla
+      severities:
+        high: Alta
+        low: Baja
+      title: Reglas de supervisión
+      updated: Regla guardada.
     navigation_areas:
       edit:
         title: Editar área de navegación
@@ -3100,8 +3330,37 @@ es:
       description: La página que buscas pudo haber sido eliminada, cambiada o está
         temporalmente no disponible.
       title: 404 - Página no encontrada
+    notice_kinds:
+      community_announcement: anuncios de la comunidad
+      followed: novedades de lo que sigues
+      outage: avisos de interrupciones programadas
+      platform_update: novedades de la plataforma
+      security: avisos de seguridad
+    notice_mailer:
+      notice:
+        greeting: 'Hola, %{recipient_name}:'
+        sent_by: "%{sender_name} envió este mensaje como parte de sus %{kind}."
+        unsubscribe: Dejar de recibir %{kind}
+        view_link: Leer más
+    notice_unsubscribes:
+      create:
+        done: Ya no recibirás %{kind}.
+        manage: Gestionar todos tus avisos
+        title: Suscripción cancelada
+      invalid:
+        explanation: Puede que el enlace haya caducado o se haya copiado incompleto.
+          Inicia sesión para cambiar tus avisos.
+        manage: Iniciar sesión y gestionar avisos
+        title: Este enlace no funciona
+      show:
+        confirm: Cancelar suscripción
+        effect: Dejarán de llegar por correo y en la aplicación. Los demás avisos
+          no cambian.
+        question: "¿Dejar de recibir %{kind} de %{platform}?"
+        title: Cancelar suscripción
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} respondió a tu comentario"
         body: "%{content}"
         title: "%{commenter_name} comentó en tu contenido"
       event_invitation:
@@ -3332,6 +3591,10 @@ es:
           title: Mensajería
         no_form_context: Las preferencias no se pueden mostrar sin un contexto de
           formulario.
+        notices:
+          description: Elige qué avisos recibes. Al desactivar uno, deja de llegar
+            en la aplicación y por correo.
+          title: Avisos
         notifications:
           description: Gestione cómo recibe notificaciones sobre conversaciones y
             mensajes.
@@ -4240,11 +4503,13 @@ es:
         result_count:
           one: "%{count} publicación"
           other: "%{count} publicaciones"
+        start_topic_btn_text: Iniciar un tema
         table_headers:
           authors: Autores
           categories: Categorías
           community: Comunidad
           published: Publicado
+          replies: Respuestas
           title: Título
         toggle_filters: Filtros
       labels:
@@ -4267,12 +4532,35 @@ es:
         search_button: Buscar
         search_label: Búsqueda
         search_placeholder: Buscar por título o contenido...
+      moderation:
+        actions:
+          lock: Cerrar
+          pin: Fijar
+          unlock: Reabrir
+          unpin: Desfijar
+        lock: Conversación cerrada.
+        locked: Cerrado
+        pin: Publicación fijada.
+        unlock: Conversación reabierta.
+        unpin: Publicación desfijada.
       new_post: Nueva publicación
       none_body: No hay publicaciones para mostrar en este momento.
       none_title: Aún no hay publicaciones
       published_on: Publicado %{date}
       robot_authors: Autores robot
       save_post: Guardar publicación
+      topic:
+        jump_to_unread: Ir a la primera respuesta sin leer
+        last_activity: Última actividad
+        new: Nuevo
+        pinned: Fijado
+        posters: Personas en esta conversación
+        replies:
+          one: "%{count} respuesta"
+          other: "%{count} respuestas"
+        unread:
+          one: "%{count} respuesta sin leer"
+          other: "%{count} respuestas sin leer"
       updated_on_short: Actualizado
       view_post: Ver publicación
     primary: Primario
@@ -4714,7 +5002,13 @@ es:
         add_agreement: Crear acuerdo
         add_note: Agregar nota
         agreements: Acuerdos restaurativos
+        automated_reporter: Comprobación automática
         back: Volver a la cola
+        completed_at: Completado el
+        evidence: Versiones anteriores
+        evidence_hint: Se conservan cuando se edita o retira contenido denunciado.
+          Solo las ven quienes revisan la seguridad.
+        flagged_item: Elemento marcado
         intake: Recepción del reporte
         manage: Gestión del caso
         notes: Notas internas
@@ -4941,6 +5235,7 @@ es:
       recurring_badge_aria_label: 'Se repite: %{summary}'
       recurring_badge_label: Se repite
       translated_field_hints:
+        body: Escriba el mensaje (debe completar al menos un idioma)
         description: Descripción corta (al menos un idioma debe completarse)
         description_html: Descripción enriquecida (formatos admitidos; al menos un
           idioma debe completarse)
@@ -4949,6 +5244,7 @@ es:
           de búsqueda y las vistas previas de enlaces en lugar del título de la página.
           Se añade después el nombre de la plataforma.
         slug: Identificador amigable para URL (único entre idiomas)
+        subject: Un asunto breve y claro (debe completar al menos un idioma)
       unpublished: Unpublished
     short_links:
       edit:
@@ -5142,6 +5438,7 @@ es:
         list: Lista
         map: Mapa
         table: Tabla
+        topics: Temas
     weather:
       panel:
         current:
@@ -6211,6 +6508,16 @@ es:
           un mensage no leído.
         notify_on_comments: Envía un correo electrónico cuando alguien comenta tu
           contenido.
+        notify_on_community_announcements: Anuncios de quienes organizan las comunidades
+          a las que pertenezco.
+        notify_on_followed: Publicaciones y respuestas nuevas en los temas y categorías
+          que sigo.
+        notify_on_outages: Avisarme antes de que la plataforma se desconecte por trabajos
+          programados.
+        notify_on_platform_updates: Informarme sobre el desarrollo y los cambios de
+          la plataforma.
+        notify_on_security: Informarme de asuntos de seguridad que puedan afectar
+          mi cuenta.
         profile_image: Sube una imagen de perfil para la persona.
         show_conversation_details: Mostrar el título de la conversación y el nombre
           del remitente en las notificaciones.
@@ -6688,10 +6995,11 @@ es:
       host_dashboard: Panel de Control del Anfitrión
     confirm_delete: Confirmar eliminación
     seed_export:
-      description: 'Descarga todo lo que posee esta plataforma como un paquete de
-        semillas: contenido, archivos, navegación, redirecciones, roles, y sus personas
-        y membresías. Las credenciales de acceso nunca se incluyen. Puedes importar
-        el paquete al aprovisionar una plataforma en otro anfitrión.'
+      description: 'Descarga como paquete semilla lo que puedes ver de esta plataforma:
+        contenido, archivos, navegación, redirecciones, roles, personas y membresías.
+        El contenido privado que no puedes ver se omite; quien opera el servidor puede
+        hacer una exportación completa. Nunca se incluyen las credenciales de acceso.
+        Puedes importar el paquete al crear una plataforma en otro servidor.'
       download: Descargar paquete
       refresh: Actualizar
       start: Preparar exportación

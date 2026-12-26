@@ -6,8 +6,13 @@ erDiagram
   EXT_PERSON ||--o{ AGENT_GRANTS : "operator / operator_id"
   EXT_COMMUNITY o|--o{ AGENT_GRANTS : "community / community_id"
   EXT_PERSON o|--o{ AGENT_GRANTS : "granted_by / granted_by_id"
+  EXT_PLATFORM o|--o{ BROADCASTS : "platform / platform_id"
+  EXT_COMMUNITY o|--o{ BROADCASTS : "community / community_id"
+  EXT_PERSON ||--o{ BROADCASTS : "sender / sender_id"
+  EXT_PERSON o|--o{ BROADCASTS : "sent_by / sent_by_id"
   EXT_NOTICED_EVENT ||--o{ NOTICED_NOTIFICATIONS : "event / event_id"
   EXT_PLATFORM o|--o{ NOTICED_NOTIFICATIONS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ COMMENT_CONFIGS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTACT_DETAILS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTENT_SECURITY_FINDINGS : "platform / platform_id"
   CONTENT_SECURITY_ITEMS ||--o{ CONTENT_SECURITY_FINDINGS : "item / item_id"
@@ -32,6 +37,9 @@ erDiagram
   EXT_COMMUNITY ||--o{ PLATFORMS : "community / community_id"
   EXT_STORAGE_CONFIGURATION o|--o{ PLATFORMS : "active_storage_configuration / storage_configuration_id"
   EXT_PLATFORM_CONNECTION ||--o{ FEDERATION_CONTENT_GRANTS : "platform_connection / platform_connection_id"
+  EXT_PLATFORM o|--o{ FOLLOWS : "platform / platform_id"
+  EXT_PERSON ||--o{ FOLLOWS : "person / person_id"
+  EXT_COMMUNITY o|--o{ FOLLOWS : "community / community_id"
   EXT_ACTION_MAILBOX_INBOUND_EMAIL o|--o{ INBOUND_EMAIL_MESSAGES : "inbound_email / inbound_email_id"
   EXT_PLATFORM o|--o{ INBOUND_EMAIL_MESSAGES : "platform / platform_id"
   EXT_PERSON ||--o{ INBOUND_EMAIL_REPLY_TOKENS : "recipient / recipient_id"
@@ -56,6 +64,8 @@ erDiagram
   EXT_PERSON ||--o{ MESSAGE_REQUESTS : "sender / sender_id"
   EXT_PERSON ||--o{ MESSAGE_REQUESTS : "recipient / recipient_id"
   EXT_PLATFORM ||--o{ MESSAGE_REQUESTS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ MONITORING_RULES : "platform / platform_id"
+  EXT_PLATFORM o|--o{ MONITORING_SCANS : "platform / platform_id"
   EXT_PLATFORM o|--o{ PERSON_MESSAGING_GRANTS : "platform / platform_id"
   EXT_PERSON ||--o{ PERSON_MESSAGING_GRANTS : "grantor / grantor_id"
   EXT_PERSON ||--o{ PERSON_MESSAGING_GRANTS : "grantee / grantee_id"
@@ -80,6 +90,9 @@ erDiagram
   EXT_PLATFORM ||--o{ PLATFORM_TRUSTED_DOMAINS : "platform / platform_id"
   EXT_ROLE ||--o{ PLATFORM_TRUSTED_DOMAINS : "role / role_id"
   EXT_PERSON o|--o{ PLATFORM_TRUSTED_DOMAINS : "created_by / created_by_id"
+  EXT_PLATFORM o|--o{ POST_READ_STATES : "platform / platform_id"
+  EXT_PERSON ||--o{ POST_READ_STATES : "person / person_id"
+  EXT_POST ||--o{ POST_READ_STATES : "post / post_id"
   EXT_PLATFORM o|--o{ QUOTAS : "platform / platform_id"
   EXT_PLATFORM o|--o{ QUOTA_BALANCES : "platform / platform_id"
   QUOTAS ||--o{ QUOTA_BALANCES : "quota / quota_id"
@@ -132,6 +145,19 @@ erDiagram
     revoked_at datetime
   }
 
+  BROADCASTS {
+    community_id uuid
+    platform_id uuid
+    sender_id uuid
+    sent_by_id uuid
+    kind string
+    status string
+    recipient_count integer
+    scheduled_at datetime
+    sent_at datetime
+    audience jsonb
+  }
+
   NOTICED_EVENTS {
     record_id uuid
     record_type string
@@ -152,6 +178,7 @@ erDiagram
 
   COMMENT_CONFIGS {
     commentable_id uuid
+    platform_id uuid
     commentable_type string
     permission string
     visibility string
@@ -272,6 +299,15 @@ erDiagram
     status string
   }
 
+  FOLLOWS {
+    community_id uuid
+    followable_id uuid
+    person_id uuid
+    platform_id uuid
+    followable_type string
+    state string
+  }
+
   INBOUND_EMAIL_MESSAGES {
     message_id string
     inbound_email_id uuid
@@ -365,6 +401,27 @@ erDiagram
     responded_at datetime
   }
 
+  MONITORING_RULES {
+    platform_id uuid
+    category string
+    kind string
+    severity string
+    value string
+    active boolean
+  }
+
+  MONITORING_SCANS {
+    platform_id uuid
+    scannable_id uuid
+    category string
+    digest string
+    provider string
+    scannable_type string
+    severity string
+    status string
+    completed_at datetime
+  }
+
   PERSON_MESSAGING_GRANTS {
     grantee_id uuid
     grantor_id uuid
@@ -453,6 +510,13 @@ erDiagram
     include_subdomains boolean
     public_domain_confirmed boolean
     role_ceiling_confirmed boolean
+  }
+
+  POST_READ_STATES {
+    person_id uuid
+    platform_id uuid
+    post_id uuid
+    last_read_at datetime
   }
 
   QUOTAS {
@@ -671,6 +735,10 @@ erDiagram
   }
 
   EXT_ROLE {
+    string export_ref
+  }
+
+  EXT_POST {
     string export_ref
   }
 
