@@ -27,11 +27,15 @@ components:
       flows:
         clientCredentials:
           tokenUrl: /api/oauth/token
-          scopes: {}
+          scopes:
+            read: Read what you can see
+            write: Create, change and delete what you are allowed to
         authorizationCode:
           authorizationUrl: /api/oauth/authorize
           tokenUrl: /api/oauth/token
-          scopes: {}
+          scopes:
+            read: Read what you can see
+            write: Create, change and delete what you are allowed to
     inbound_email_password:
       type: http
       scheme: basic

@@ -11,6 +11,8 @@ module BetterTogether
         'swagger-ui-bundle.js' => 'text/javascript',
         'swagger-ui.css' => 'text/css',
         'docs.js' => 'text/javascript',
+        'oauth2-redirect.html' => 'text/html',
+        'oauth2-redirect.js' => 'text/javascript',
         'docs.css' => 'text/css'
       }.freeze
 

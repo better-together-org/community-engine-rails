@@ -1,7 +1,8 @@
 swagger-ui
 Copyright 2020-2021 SmartBear Software Inc.
 
-Vendored files: swagger-ui-bundle.js and swagger-ui.css from swagger-ui-dist 5.9.4 (Apache License 2.0, see LICENSE).
+Vendored files: swagger-ui-bundle.js, swagger-ui.css and the OAuth2 redirect script (split out of
+oauth2-redirect.html) from swagger-ui-dist 5.9.4 (Apache License 2.0, see LICENSE).
 The bundle header names swagger-ui-bundle.js.LICENSE.txt, which upstream does not publish in that package. The
 libraries compiled into the bundle and their licences are the dependencies in package.json of
 https://github.com/swagger-api/swagger-ui at tag v5.9.4.
