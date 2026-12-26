@@ -284,6 +284,15 @@ RSpec.describe 'Signing in to another app', :no_auth do
     expect(client.reload.update(redirect_uri: 'https://elsewhere.example.test/cb')).to be(false)
   end
 
+  it 'withdraws the tokens of an app with no platform when the host membership ends' do
+    membership
+    token = exchange(approve).fetch('access_token')
+    client.update_columns(platform_id: nil) # rubocop:disable Rails/SkipsModelValidations
+    membership.destroy!
+
+    expect(BetterTogether::OauthAccessToken.by_token(token)).to be_revoked
+  end
+
   it 'withdraws tokens when a membership is given an end date in the past' do
     membership
     token = exchange(approve).fetch('access_token')
