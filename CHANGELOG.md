@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Access checks tightened in invitations, the API, OAuth applications and tokens, private member names, offers and
+  requests, profile listings, calendar exports, media caching and tenant storage endpoints.
+- **Behaviour changes:** an OAuth application saved with no scopes gets only `read`; introspection answers only the
+  application that owns the token; inviting by id is limited to people the inviter can pick; platform managers who
+  cannot manage community roles can offer only Community Member; a tenant platform whose storage endpoint is an
+  internal or bare hostname can no longer read its files.
+
 ### API write scope
 
 - **Breaking:** OAuth tokens need the `write` (or `admin`) scope for any API request that is not a `GET`. A token

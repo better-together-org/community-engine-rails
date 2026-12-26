@@ -25,7 +25,7 @@ RSpec.describe 'Who an API message is from', :no_auth do
 
     expect { post '/api/v1/messages', params: body.to_json, headers: headers }
       .not_to(change { BetterTogether::Message.where(sender: other).count })
-    expect(response).to have_http_status(:bad_request)
+    expect(response).to have_http_status(:forbidden)
   end
 
   it 'makes the signed-in person the sender of a new message' do

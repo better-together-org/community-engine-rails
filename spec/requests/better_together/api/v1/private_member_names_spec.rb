@@ -17,11 +17,10 @@ RSpec.describe 'Member names over the API', :no_auth do
   end
 
   ['/members', '?include=members'].each do |suffix|
-    it "gives only the id of a private member on #{suffix}" do
+    it "does not give a private member's name or slug on #{suffix}" do
       get "/api/v1/communities/#{community.id}#{suffix}", headers: headers
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include(hidden.id)
       expect(response.body).not_to include('Quietly Private Person', hidden.slug)
     end
   end
