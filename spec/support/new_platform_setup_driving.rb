@@ -9,6 +9,7 @@ module NewPlatformSetupDriving
     find('#new-platform-setup-domain-skip-btn', wait: 10).click
     submit_steward_account(suffix)
     find('#new-platform-setup-invite-members-skip-btn', wait: 10).click
+    find('#new-platform-setup-storage-default-btn', wait: 10).click
     find('#seed_import_packet', wait: 10)
     BetterTogether::Platform.order(created_at: :desc).first
   end

@@ -3,8 +3,10 @@
 module BetterTogether
   # A platform's seed imports: its own stewards, and whoever provisions it while it is still being set up.
   class SeedImportPolicy < PlatformRecordPolicy
+    include ProvisioningOperator
+
     def show?
-      user.present? && (platform_policy.update? || provisioning_operator?)
+      user.present? && (platform_policy.update? || provisioning_operator?(record.platform))
     end
 
     def create?
@@ -23,11 +25,6 @@ module BetterTogether
 
     def platform_policy
       PlatformPolicy.new(user, record.platform)
-    end
-
-    def provisioning_operator?
-      wizard = Wizard.for_platform(record.platform).find_by(identifier: NewPlatformSetupWizardBuilder::IDENTIFIER)
-      wizard.present? && !wizard.completed? && platform_policy.create?
     end
 
     # Imports are never listed across platforms.

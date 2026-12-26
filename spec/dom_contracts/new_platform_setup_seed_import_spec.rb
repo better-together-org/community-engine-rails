@@ -23,6 +23,7 @@ RSpec.describe 'New platform setup seed import step DOM contract', :as_platform_
          params: { user: { email: "steward-#{suffix}@example.com", password: '!StrongPass12345?', password_confirmation: '!StrongPass12345?',
                            person_attributes: { identifier: "steward-#{suffix}", name: 'Steward', description: 'First steward.' } } }
     post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:), params: { skip_step: '1' }
+    post better_together.new_platform_setup_step_create_storage_path(platform_id: draft.to_param, locale:), params: { skip_step: '1' }
   end
 
   it 'renders the upload form, file field, upload button and skip button' do # rubocop:disable RSpec/MultipleExpectations

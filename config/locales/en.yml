@@ -3032,6 +3032,8 @@ en:
           please_address_errors: Please address the errors below.
       seed_import_changed: The packet on this page was replaced. Check the preview
         again.
+      storage_not_tested: The platform's storage has not passed its connection test.
+        Fix it on the storage step first.
       success_message: Your new platform has been provisioned successfully.
     not_found:
       description: The page you are looking for might have been removed, had its name
@@ -5479,6 +5481,21 @@ en:
             title: Steward Profile
           progress:
             step_name: Steward account
+        storage:
+          buttons:
+            keep_default: Keep the host's storage
+            test_and_use: Test and use this bucket
+          failed: 'The connection test failed: %{message}'
+          hero:
+            subtitle: Choose the storage before importing content.
+            title: Where this platform keeps its files
+          intro: Keep the host's storage, or connect a bucket that belongs to this
+            platform only. A bucket is connected only after a test file can be written,
+            read and deleted.
+          own:
+            heading: Use the platform's own bucket
+          progress:
+            step_name: Storage
         welcome:
           buttons:
             next: Next Step
