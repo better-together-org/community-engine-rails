@@ -94,29 +94,35 @@ module BetterTogether
       end
 
       # Emits the earliest entry in +sorted+ whose references have all been emitted, without rescanning the list.
+      # Readiness is tracked by position: two files can carry the same id, and both entries must come out.
       def emit(sorted, deps)
-        dependents, waiting = dependency_counts(deps)
-        rank = sorted.each_with_index.to_h { |entry, index| [entry.id, index] }
-        ready = sorted.filter_map { |entry| rank[entry.id] if waiting[entry.id].zero? }
+        waiting, dependents = dependency_counts(sorted, deps)
+        ready = waiting.each_index.select { |index| waiting[index].zero? }
+        emitted = Set.new
         result = []
         while (index = ready.shift)
           result << sorted[index]
-          dependents[sorted[index].id].each do |id|
-            next unless (waiting[id] -= 1).zero?
-
-            ready.insert(ready.bsearch_index { |other| other > rank[id] } || ready.size, rank[id])
-          end
+          release(dependents[sorted[index].id], waiting, ready) if emitted.add?(sorted[index].id)
         end
         result
       end
 
-      def dependency_counts(deps)
+      def dependency_counts(sorted, deps)
         dependents = Hash.new { |hash, id| hash[id] = [] }
-        waiting = deps.to_h do |id, needed|
-          needed.uniq.each { |other| dependents[other] << id }
-          [id, needed.uniq.size]
+        waiting = sorted.each_with_index.map do |entry, index|
+          needed = deps[entry.id].uniq
+          needed.each { |id| dependents[id] << index }
+          needed.size
         end
-        [dependents, waiting]
+        [waiting, dependents]
+      end
+
+      def release(indexes, waiting, ready)
+        indexes.each do |index|
+          next unless (waiting[index] -= 1).zero?
+
+          ready.insert(ready.bsearch_index { |other| other > index } || ready.size, index)
+        end
       end
 
       def report_cycle(pending)
