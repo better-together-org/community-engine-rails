@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Images inside rich text now have alternative text (their caption, or else the file name).
 - Creating a reply through the `comments` API returns the created reply instead of `data: null`.
+- Offer and request matching now respects privacy: a person is told about, or shown, a match only if they could open the other post themselves, and membership requests are never matched.
 - Cached permissions are rebuilt when a membership starts or ends by date (`ExpireMemberPermissionCacheJob`); before, a member could keep or lack access for up to 12 hours. On community memberships, `skip_notifications` now also covers the activation and role change notices.
 - A community membership can hold a role scoped to the community's own subtype (`CommunitySubtype`); before, the role was not found when looked up by id or read back. A subtype's roles are refused on other kinds of community.
 - The Sidekiq Scheduler schedule now loads when the worker starts instead of while the app initializes. Loading it early opened the Redis pool before host initializers ran, so workers on Sidekiq 8.1.8 crashed at boot in apps that set `config.redis`.
@@ -46,6 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Seed packets: planning or planting a `social_media_account` that references a `contact_detail` no longer crashes with `KeyError: key not found: :contactable`. Records keyed by their parents (`within:`, `by_refs:`) are now located through the parents their own refs name, in the packet and in an already planted database, and unresolvable parents fail the plan with a packet error
 
 ### Security
+- People can no longer change their own profile privacy through the profile form or the JSON:API; it stays operator or API controlled until a consented self-service control exists. The API answers 400 for such a change.
+- Sharing a conversation no longer opens a private profile or lists it in the directory. The API gives a partner's name and picture only. Partners still see the name and profile picture (`PersonPolicy#show_identity?`) and can still block each other. A policy may now answer media downloads per attachment (`download_attachment?`).
+- The people directory and profile pages now respect the platform privacy ceiling: a `public` profile on a non-public platform is not listed to signed-out visitors, or to signed-in members who share no community with that person. The conversation menu can report a participant whose profile is closed to you.
 - Bump addressable to 2.10.0 in the lockfile, fixing the URI template advisories reported against 2.9.2 (GHSA-q5vw-6v74-fg2g, GHSA-jrfq-gw62-2f3j, GHSA-xfg6-27c4-wr4r, GHSA-grhv-8jgq-r74x). Host apps need `bundle update addressable` in their own lockfiles
 - Bump omniauth to 2.3.1 and require `>= 2.2.0` (GHSA-m27g-v28p-f9fx / CVE-2026-63183, host header injection). The GitHub strategy now sets `full_host` through `BetterTogether::OmniauthFullHost`, so a forged `Host` or `X-Forwarded-Host` cannot change the OAuth `redirect_uri`; only active platform domains are honoured, otherwise the host platform URL is used
 

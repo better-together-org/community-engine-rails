@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_platform_identity",
   "device": "desktop",
-  "url": "/en/w/new_platform_setup/new-platform-a558b5d97078/platform_identity",
+  "url": "/en/w/new_platform_setup/new-platform-a68a7ed0d574/platform_identity",
   "title": "Platform Identity | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -16,32 +16,32 @@
         "Replaces the draft platform's placeholder name."
       ],
       "target": {
-        "x": 402.0,
-        "y": 451.59375,
+        "x": 394.5,
+        "y": 588.59375,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 489.59375,
-        "center_x": 720.0,
-        "center_y": 470.59375
+        "right": 1030.5,
+        "bottom": 626.59375,
+        "center_x": 712.5,
+        "center_y": 607.59375
       },
       "avoid": {
-        "x": 402.0,
-        "y": 451.59375,
+        "x": 394.5,
+        "y": 588.59375,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 489.59375,
-        "center_x": 720.0,
-        "center_y": 470.59375
+        "right": 1030.5,
+        "bottom": 626.59375,
+        "center_x": 712.5,
+        "center_y": 607.59375
       },
       "placement": {
         "side": "below",
-        "x": 530.0,
-        "y": 509.59,
+        "x": 522.5,
+        "y": 646.59,
         "width": 380,
         "height": 132,
-        "score": 967.40625
+        "score": 830.40625
       }
     },
     {
@@ -51,32 +51,32 @@
         "Replaces the draft platform's placeholder pending.invalid host URL."
       ],
       "target": {
-        "x": 402.0,
-        "y": 766.1875,
+        "x": 394.5,
+        "y": 903.1875,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 804.1875,
-        "center_x": 720.0,
-        "center_y": 785.1875
+        "right": 1030.5,
+        "bottom": 941.1875,
+        "center_x": 712.5,
+        "center_y": 922.1875
       },
       "avoid": {
-        "x": 402.0,
-        "y": 766.1875,
+        "x": 394.5,
+        "y": 903.1875,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 804.1875,
-        "center_x": 720.0,
-        "center_y": 785.1875
+        "right": 1030.5,
+        "bottom": 941.1875,
+        "center_x": 712.5,
+        "center_y": 922.1875
       },
       "placement": {
         "side": "below",
-        "x": 530.0,
-        "y": 824.19,
+        "x": 522.5,
+        "y": 961.19,
         "width": 380,
         "height": 158,
-        "score": 652.8125
+        "score": 515.8125
       }
     },
     {
@@ -86,24 +86,24 @@
         "Public or private — controls default visibility for the new platform."
       ],
       "target": {
-        "x": 402.0,
-        "y": 900.1875,
+        "x": 394.5,
+        "y": 1037.1875,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 938.1875,
-        "center_x": 720.0,
-        "center_y": 919.1875
+        "right": 1030.5,
+        "bottom": 1075.1875,
+        "center_x": 712.5,
+        "center_y": 1056.1875
       },
       "avoid": {
-        "x": 402.0,
-        "y": 900.1875,
+        "x": 394.5,
+        "y": 1037.1875,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 938.1875,
-        "center_x": 720.0,
-        "center_y": 919.1875
+        "right": 1030.5,
+        "bottom": 1075.1875,
+        "center_x": 712.5,
+        "center_y": 1056.1875
       },
       "placement": {
         "side": "right",
@@ -121,32 +121,32 @@
         "Pre-selects Etc/UTC — the IANA identifier the select actually renders as an option."
       ],
       "target": {
-        "x": 402.0,
-        "y": 1010.1875,
+        "x": 394.5,
+        "y": 1147.1875,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 1048.1875,
-        "center_x": 720.0,
-        "center_y": 1029.1875
+        "right": 1030.5,
+        "bottom": 1185.1875,
+        "center_x": 712.5,
+        "center_y": 1166.1875
       },
       "avoid": {
-        "x": 402.0,
-        "y": 1010.1875,
+        "x": 394.5,
+        "y": 1147.1875,
         "width": 636.0,
         "height": 38.0,
-        "right": 1038.0,
-        "bottom": 1048.1875,
-        "center_x": 720.0,
-        "center_y": 1029.1875
+        "right": 1030.5,
+        "bottom": 1185.1875,
+        "center_x": 712.5,
+        "center_y": 1166.1875
       },
       "placement": {
         "side": "below",
-        "x": 530.0,
-        "y": 1068.19,
+        "x": 522.5,
+        "y": 1205.19,
         "width": 380,
         "height": 184,
-        "score": 408.8125
+        "score": 271.8125
       }
     }
   ]

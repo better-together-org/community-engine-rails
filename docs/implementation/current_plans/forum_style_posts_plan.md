@@ -52,10 +52,33 @@ spec. The table of id to spec file is filled in by the PR that delivers the crit
 
 ## Delivered criteria
 
-| Id | Spec |
-|---|---|
-| AC-F1 to AC-F5, AC-F9 | `spec/features/forum/topics_spec.rb`, `spec/services/better_together/topic_listing_spec.rb` |
-| AC-F14 to AC-F17, AC-S2 | `spec/features/forum/moderation_spec.rb`, `spec/policies/better_together/comment_moderation_policy_spec.rb` |
+| Id | Browser specs | Other specs |
+|---|---|---|
+| AC-F1 | `features/forum/topics_spec.rb` | - |
+| AC-F2 | `features/forum/topics_spec.rb` | `services/better_together/topic_listing_spec.rb` |
+| AC-F3 | `features/forum/topics_spec.rb` | - |
+| AC-F4 | `features/forum/topics_spec.rb` | `services/better_together/topic_listing_spec.rb` |
+| AC-F5 | `features/forum/topics_spec.rb` | - |
+| AC-F6 | `features/categories/category_colors_spec.rb` | - |
+| AC-F7 | `features/categories/category_colors_spec.rb` | - |
+| AC-F8 | `features/categories/category_colors_spec.rb` | `requests/better_together/api/v1/categories_api_spec.rb` |
+| AC-F9 | `features/forum/topics_spec.rb` | - |
+| AC-F10 | `features/forum/rich_replies_spec.rb` | - |
+| AC-F11 | `features/forum/rich_replies_spec.rb` | - |
+| AC-F12 | `features/forum/rich_replies_spec.rb` | - |
+| AC-F13 | `features/forum/reply_sources_spec.rb` | `requests/better_together/api/v1/comments_api_spec.rb` |
+| AC-F14 | `features/forum/moderation_spec.rb` | `policies/better_together/comment_moderation_policy_spec.rb` |
+| AC-F15 | `features/forum/moderation_spec.rb` | - |
+| AC-F16 | `features/forum/moderation_spec.rb` | - |
+| AC-F17 | `features/forum/moderation_spec.rb` | `policies/better_together/comment_moderation_policy_spec.rb` |
+| AC-F18 | `features/forum/unread_spec.rb` | `requests/better_together/api/v1/post_read_states_api_spec.rb` |
+| AC-S1 | `features/forum/rich_replies_spec.rb` | - |
+| AC-S2 | `features/forum/moderation_spec.rb` | `policies/better_together/comment_moderation_policy_spec.rb` |
+| AC-X1 | `features/categories/category_colors_spec.rb`<br>`features/forum/topics_spec.rb` | - |
+| AC-X2 | `features/forum/boundaries_spec.rb` | - |
+| AC-X3 | `features/forum/boundaries_spec.rb` | - |
+| AC-X4 | `features/portability_and_api_parity_spec.rb` | - |
+| AC-X5 | `features/portability_and_api_parity_spec.rb` | `requests/better_together/api/v1/categories_api_spec.rb`<br>`requests/better_together/api/v1/comments_api_spec.rb`<br>`requests/better_together/api/v1/post_read_states_api_spec.rb` |
 
 ## Work order
 
@@ -79,11 +102,14 @@ spec. The table of id to spec file is filled in by the PR that delivers the crit
 
 ## Model audit
 
-| Model | Platform scope today | Work |
-|---|---|---|
-| `Post`, `Category`, `Categorization`, `Comment` | `PlatformRecord` | confirm scopes, queries, counts and jobs; seed types; API |
-| `CommentConfig` | none | add `platform_id`, backfill from the commentable, seed type |
-| `PostReadState` (new) | `PlatformRecord` | owner-only policy, API, full export only |
+| Model | Platform scope | Seed type | API | Policy |
+|---|---|---|---|---|
+| `Post` (changed) | `PlatformRecord` | `post` | `posts` | `PostPolicy` |
+| `Category` (changed) | `PlatformRecord` | `category` | `categories` | `CategoryPolicy` |
+| `Categorization` | `PlatformRecord` | `categorization` | through its owner | through its owner |
+| `Comment` (changed) | `PlatformRecord` | `comment` | `comments` | `CommentPolicy` |
+| `CommentConfig` (changed) | now `PlatformRecord`, `platform_id` backfilled | `comment_config` | none | through its post |
+| `PostReadState` (new) | `PlatformRecord` | `post_read_state`, full export only | `post_read_states`, own records | `PostReadStatePolicy` |
 
 ## Access contracts
 

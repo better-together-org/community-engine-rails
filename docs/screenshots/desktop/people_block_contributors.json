@@ -1,0 +1,48 @@
+{
+  "name": "people_block_contributors",
+  "device": "desktop",
+  "url": "/en/contributors",
+  "title": "Contributors | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "people_block",
+  "flow": "contributor_listing",
+  "source_spec": "./spec/docs_screenshots/better_together/people_block_contributors_spec.rb",
+  "callouts": [
+    {
+      "selector": ".people-block-collection",
+      "title": "Contributor listing",
+      "bullets": [
+        "Only people credited on pages you can open, in name order."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 210.0,
+        "width": 1296.0,
+        "height": 396.0,
+        "right": 1368.0,
+        "bottom": 606.0,
+        "center_x": 720.0,
+        "center_y": 408.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 210.0,
+        "width": 1296.0,
+        "height": 396.0,
+        "right": 1368.0,
+        "bottom": 606.0,
+        "center_x": 720.0,
+        "center_y": 408.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 626.0,
+        "width": 380,
+        "height": 158,
+        "score": 851.0
+      }
+    }
+  ]
+}
