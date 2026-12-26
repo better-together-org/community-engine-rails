@@ -20,6 +20,23 @@ RSpec.describe 'Settlement weather tab', :accessibility, :js, :weather_seed, ret
     expect(page).to be_axe_clean.within('#weather').according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
   end
 
+  # Bootstrap's table-responsive scrolls but does not make its wrapper focusable.
+  it 'lets the keyboard reach the scrolling tables on a narrow screen' do
+    original = page.current_window.size
+    page.current_window.resize_to(360, 800)
+    visit "/#{I18n.default_locale}/g/settlements/#{settlement.slug}"
+    find('#weather-tab').click
+    expect(page).to have_css('#weather-panel', wait: 15)
+    find('#weather-history-data summary').click
+
+    %w[daily history].each do |name|
+      expect(page).to have_css("#weather-#{name} .table-responsive[tabindex='0'][aria-labelledby='weather-#{name}-heading']")
+    end
+    expect(page).to be_axe_clean.within('#weather').according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+  ensure
+    page.current_window.resize_to(*original)
+  end
+
   it 'opens the weather tab from the current conditions card' do
     visit "/#{I18n.default_locale}/g/settlements/#{settlement.slug}"
     find('#weather-summary-link').click

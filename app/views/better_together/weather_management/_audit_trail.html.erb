@@ -6,7 +6,7 @@
     <% if entries.empty? %>
       <p id="weather-audit-empty" class="text-muted mb-0"><%= t('host_dashboard.weather.audit.empty') %></p>
     <% else %>
-      <div class="table-responsive">
+      <div class="table-responsive" role="group" tabindex="0" aria-labelledby="weather-audit-heading">
         <table id="weather-audit-table" class="table table-sm align-middle mb-0">
           <caption class="visually-hidden"><%= t('host_dashboard.weather.audit.caption') %></caption>
           <thead>

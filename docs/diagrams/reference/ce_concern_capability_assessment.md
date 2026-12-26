@@ -14,6 +14,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Api::Auth::RegistrationHelpers` | Registrationhelpers | `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::LocaleScoping` | Localescoping | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::OauthAuthorization` | Oauthauthorization | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Api::ToManyWriteGuard` | Tomanywriteguard | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `AppearancePreferenceParams` | Appearancepreferenceparams | `PeopleController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Attachments::Images` | Images | `Category`, `Post`, `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Author` | Author | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -90,6 +91,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Metrics::Viewable` | Viewable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NamespacedSlug` | Namespacedslug | `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `NotificationReadable` | Notificationreadable | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Oidc::SignedOutPrompt` | Signedoutprompt | `Api::Doorkeeper::AuthorizationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PageBlockVisibility` | Pageblockvisibility | `PagesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PerUserThrottling` | Peruserthrottling | `PersonBlocksController`, `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Permissible` | Adds role/resource-permission linkage for policy checks and platform governance. | `Platform`, `Community` | Permission bundling can create god-mode reads unless capabilities are split carefully. |
@@ -128,6 +130,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Resourceful` | Resourceful | `Role`, `ResourcePermission` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `RevokesSignInTokens` | Revokessignintokens | `PersonPlatformMembership`, `PersonCommunityMembership` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Searchable` | Registers backend-neutral search contracts, pg_search wiring, and Elasticsearch callbacks. | `Community` | Search can become a visibility bypass if model scopes and indexed payloads drift. |
+| `SecondFactorAccount` | Secondfactoraccount | `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Seedable` | Adds seed/import/export helper behavior for reusable content and onboarding flows. | `PersonPurgeAudit`, `PersonPlatformIntegration`, `PersonLinkedSeed`, `PersonLink`, `PersonAccessGrant`, `PersonPlatformMembership` | Seed portability can carry stale permissions or provenance unless metadata stays explicit. |
 | `Shortlinkable` | Shortlinkable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `SitemapRefreshable` | Sitemaprefreshable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -135,6 +138,7 @@ This assessment is generated from the current live class set and the concern cap
 | `TimezoneAttributeAliasing` | Adds consistent timezone aliases and coercion for scheduler-facing models. | `Person` | Hidden timezone aliasing can obscure which timestamps are canonical. |
 | `TrackedActivity` | Adds PublicActivity hooks and activity-feed integration. | `Post`, `Page` | Activity streams can reveal private operations if trackable scoping is too broad. |
 | `Translatable` | Translatable | `Role`, `ResourcePermission`, `Person`, `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `UploadStreaming` | Uploadstreaming | `UploadsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Viewable` | Adds view-tracking hooks and reader-facing display helpers. | `Person` | View analytics and cache helpers can become privacy-sensitive telemetry surfaces. |
 | `Visible` | Visible | `NavigationArea` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `WizardMethods` | Wizardmethods | `WizardsController`, `WizardStepsController`, `SetupWizardController`, `SetupWizardStepsController` | Review the concern source for configuration-specific coupling or visibility implications. |

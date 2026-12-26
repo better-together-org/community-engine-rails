@@ -2,7 +2,7 @@
 <section id="weather-daily" class="mb-4" aria-labelledby="weather-daily-heading">
   <h2 id="weather-daily-heading" class="h4"><%= t('better_together.weather.panel.daily.heading') %></h2>
   <% if panel.daily_periods.any? %>
-    <div class="table-responsive">
+    <div class="table-responsive" role="group" tabindex="0" aria-labelledby="weather-daily-heading">
       <table id="weather-daily-table" class="table table-sm align-middle">
         <caption class="visually-hidden"><%= t('better_together.weather.panel.daily.caption') %></caption>
         <thead>
