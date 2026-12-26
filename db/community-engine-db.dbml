@@ -1073,6 +1073,29 @@ Table "better_together_geography_maps" {
   }
 }
 
+Table "better_together_geography_place_versions" {
+  "id" uuid [pk]
+  "lock_version" integer [not null, default: 0]
+  "created_at" timestamp [not null]
+  "updated_at" timestamp [not null]
+  "place_type" varchar [not null]
+  "place_id" uuid [not null]
+  "name" varchar [not null]
+  "valid_from" date [not null]
+  "valid_to" date
+  "boundary" geography
+  "area_km2" decimal
+  "authority" varchar [not null]
+  "source_url" varchar
+  "source_sha256" varchar(64)
+  "license" varchar
+
+  indexes {
+    "boundary" [name: "by_geography_place_version_boundary"]
+    ("place_type", "place_id", "valid_from") [unique, name: "by_geography_place_version_start"]
+  }
+}
+
 Table "better_together_geography_region_settlements" {
   "id" uuid [pk]
   "lock_version" integer [not null, default: 0]

@@ -1,13 +1,13 @@
 <%# locals: (resource:) %>
-<% matches = BetterTogether::Joatu::Matchmaker.match(resource) %>
+<% matches = BetterTogether::Joatu::Matchmaker.visible_matches(resource, current_user) %>
 
-<div class="container my-4">
+<div class="container my-4" id="joatu-match-list">
   <h2 class="h5 mb-3"><%= t('better_together.joatu.matches.title', default: 'Potential Matches') %></h2>
 
   <% if matches.exists? %>
     <ul class="list-group">
       <% matches.each do |match| %>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li id="<%= dom_id(match, :match) %>" class="joatu-match list-group-item d-flex justify-content-between align-items-center">
           <div>
             <%# Link to the appropriate show page %>
             <% if match.is_a?(BetterTogether::Joatu::Offer) %>
