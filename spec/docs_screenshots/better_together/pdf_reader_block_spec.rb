@@ -1,0 +1,101 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# Capture command (run from repo root):
+#   bin/dc-run bash -c 'RUN_DOCS_SCREENSHOTS=1 bundle exec prspec spec/docs_screenshots/better_together/pdf_reader_block_spec.rb'
+RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:disable RSpec/SpecFilePathSuffix
+               :docs_screenshot,
+               :js,
+               :skip_host_setup,
+               retry: 0,
+               type: :feature do
+  let(:locale) { I18n.default_locale }
+  let(:host_platform) do
+    configure_host_platform.tap { |platform| platform.update!(privacy: 'public', host_url: 'http://www.example.com') }
+  end
+  let(:creator) { create(:better_together_user, :confirmed) }
+  let(:upload) do
+    create(:better_together_upload, creator: creator.person, privacy: 'public').tap do |record|
+      record.file.attach(io: StringIO.new(sample_pdf), filename: 'newsletter.pdf', content_type: 'application/pdf')
+    end
+  end
+  let(:page_record) do
+    create(:better_together_page, title: 'Spring newsletter', privacy: 'public', published_at: 1.day.ago).tap do |page|
+      page.page_blocks.create!(block: create(:content_pdf_reader_block, upload:, label_en: 'Spring newsletter'))
+    end
+  end
+
+  before do
+    skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
+
+    Current.platform = host_platform
+    upload.file_content_security_downloadable?
+  end
+
+  after { Current.platform = nil }
+
+  # Two pages of text in a standard font, which the viewer draws with its own vendored fonts.
+  def sample_pdf
+    objects = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R 5 0 R]/Count 2>>']
+    %w[one two].each_with_index do |word, index|
+      stream = "BT /F1 36 Tf 60 700 Td (Spring newsletter, page #{word}) Tj ET"
+      objects << "<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents #{4 + (index * 2)} 0 R" \
+                 '/Resources<</Font<</F1<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>>>>>'
+      objects << "<</Length #{stream.bytesize}>>\nstream\n#{stream}\nendstream"
+    end
+    assemble(objects)
+  end
+
+  def assemble(objects)
+    pdf = +"%PDF-1.4\n"
+    offsets = write_objects(pdf, objects)
+    xref = pdf.bytesize
+    pdf << "xref\n0 #{objects.size + 1}\n0000000000 65535 f \n"
+    offsets.each { |offset| pdf << format("%010d 00000 n \n", offset) }
+    pdf << "trailer\n<</Size #{objects.size + 1}/Root 1 0 R>>\nstartxref\n#{xref}\n%%EOF"
+  end
+
+  # Returns the byte position of each object, which the cross-reference table needs.
+  def write_objects(pdf, objects)
+    objects.each_with_index.map { |o, i| pdf.bytesize.tap { pdf << "#{i + 1} 0 obj\n#{o}\nendobj\n" } }
+  end
+
+  # Narrow screens follow the link to the full-window viewer, so only wide ones open it on the page.
+  def show
+    visit "/#{locale}/#{page_record.slug}"
+    expect(page).to have_css('.pdf-reader-block[data-ready]', wait: 10)
+    open_reader if page.evaluate_script('window.innerWidth') > 700
+  end
+
+  def open_reader
+    click_link 'Read online'
+    within_frame(find('.pdf-reader-block__frame iframe')) { expect(page).to have_css('.textLayer span', wait: 20) }
+    page.execute_script("document.querySelector('.pdf-reader-block').scrollIntoView({block: 'start', behavior: 'instant'})")
+    page.execute_script("window.scrollBy({top: -60, behavior: 'instant'})")
+  end
+
+  def capture(name, **, &)
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      name, device: :both,
+            metadata: { locale:, role: 'guest', feature_set: 'pdf_reader_block', flow: name,
+                        source_spec: self.class.metadata[:file_path] },
+            **, &
+    )
+  end
+
+  it 'captures the reader' do # rubocop:disable RSpec/NoExpectationExample
+    bullet = 'Read on the page, download, or go full screen.'
+    capture('pdf_reader_block',
+            callouts: [{ id: 'actions', selector: '.pdf-reader-block__actions', title: 'PDF reader', bullets: [bullet] }],
+            narrative: { title: 'PDF reader block', audience: %w[community_member platform_organizer],
+                         journey_step: 'Read a PDF', callouts: [{ id: 'actions', title: 'PDF reader', description: bullet }],
+                         accessibility_notes: 'The button reports whether the reader is open and the frame is titled.' }) do
+      show
+    end
+  end
+
+  it 'captures the plain reader' do # rubocop:disable RSpec/NoExpectationExample
+    capture('pdf_reader_block_plain') { show }
+  end
+end
