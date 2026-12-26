@@ -21,6 +21,7 @@ module BetterTogether
 
     # The archive can hold personal data, so it never outlives its row; a failed delete stops the destroy.
     before_destroy { BetterTogether::Seeds::PacketStore.delete(self) if storage_key.present? }
+    after_commit :announce_status, if: :saved_change_to_status?
 
     def self.current_for(platform)
       for_platform(platform).where.not(status: 'cancelled').latest_first.first
@@ -101,6 +102,14 @@ module BetterTogether
     end
 
     private
+
+    # Tells open wizard pages to reload. The signal carries no data: each page fetches its state with its own
+    # authorization.
+    def announce_status
+      Turbo::StreamsChannel.broadcast_refresh_to(*BetterTogether::SeedImportChannel.broadcast_streamables(platform))
+    rescue StandardError => e
+      Rails.logger.warn("SeedImport #{id}: status not sent: #{e.class}: #{e.message}")
+    end
 
     def lock_key(connection)
       "#{LOCK_SPACE}, hashtext(#{connection.quote(id)})"

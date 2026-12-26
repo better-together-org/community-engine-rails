@@ -18,8 +18,15 @@
       <% import = @seed_import %>
       <% report = import&.report_data || {} %>
       <% if import&.live? %>
-        <div id="seed-import-progress" class="alert alert-info" role="status">
-          <%= t(".status.#{import.status}") %>
+        <% progress = BetterTogether::Seeds::ImportProgress.read(import) if import.planting? %>
+        <% turbo_refreshes_with method: :morph, scroll: :preserve %>
+        <%= turbo_stream_from @platform, :seed_import, channel: BetterTogether::SeedImportChannel,
+                                                       id: "seed-import-stream-#{@platform.id}", data: { turbo_permanent: true } %>
+        <%# The count sits outside the live region, so only a change of phase is announced. %>
+        <div id="seed-import-progress" class="alert alert-info" data-controller="better_together--auto-refresh"
+             data-better_together--auto-refresh-state-value="<%= import.status %>">
+          <span id="seed-import-phase" role="status"><%= t(".status.#{import.status}") %></span>
+          <span id="seed-import-progress-count" class="ms-1" data-better_together--auto-refresh-target="count"><%= "#{progress[:done]} / #{progress[:total]}" if progress %></span>
           <%= link_to t('.buttons.refresh'), new_platform_setup_step_seed_import_path(platform_id: @platform.to_param), id: 'seed-import-refresh-btn', class: 'alert-link ms-2' %>
         </div>
       <% elsif import&.completed? || import&.failed? || import&.stalled? %>

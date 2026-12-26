@@ -54,6 +54,13 @@ RSpec.describe BetterTogether::SeedImport do
     expect(BetterTogether::Seeds::PacketStore).to have_received(:delete).with(import).twice
   end
 
+  it 'tells open wizard pages to reload when its status changes, and carries no record data' do
+    import
+    expect(Turbo::StreamsChannel).to receive(:broadcast_refresh_to).with('seed_import_live', platform, :seed_import)
+
+    import.update!(status: 'previewing')
+  end
+
   it 'is ready to plant only when previewed without errors', :aggregate_failures do
     import.update!(status: 'previewed', report: { errors: [] })
     expect(import).to be_ready_to_plant

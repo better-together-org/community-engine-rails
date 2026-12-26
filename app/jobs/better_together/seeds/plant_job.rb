@@ -18,6 +18,7 @@ module BetterTogether
         return import.discard_archive! if import.completed?
         return unless import.queued? || import.planting?
 
+        ImportProgress.clear(import) # a rerun must not show the last run's count
         import.update!(status: 'planting', failure_reason: nil)
         record(import, Current.set(platform: import.platform) { plant(import) })
       rescue PacketArchive::Rejected, ArgumentError => e
@@ -29,7 +30,8 @@ module BetterTogether
 
       def plant(import)
         PacketStore.with_local_copy(import) do |path|
-          Plant.call(path:, platform: import.platform, apply: true, planted_by: import.confirmer)
+          Plant.call(path:, platform: import.platform, apply: true, planted_by: import.confirmer,
+                     on_progress: ImportProgress.new(import))
         end
       end
 
