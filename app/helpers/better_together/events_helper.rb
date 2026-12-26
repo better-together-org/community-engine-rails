@@ -30,12 +30,22 @@ module BetterTogether
 
     # Pages the editor may choose from: those on the event's platform that they can see.
     def event_main_page_options(event)
+      pages = selectable_main_pages(event)
+      options = pages.map { |page| ["#{page.title} (#{page.slug})", page.id] }.sort_by { |title, _id| title.downcase }
+      options + hidden_main_page_option(event)
+    end
+
+    def selectable_main_pages(event)
       platform_id = event.platform_id || Current.platform&.id
       pages = policy_scope(BetterTogether::Page).where(platform_id:).includes(:string_translations).to_a
-      # The page already chosen stays listed, so saving cannot clear one this editor cannot see.
-      pages |= [event.main_page].compact
-      pages.map { |page| ["#{page.title} (#{page.slug})", page.id] }
-           .sort_by { |title, _id| title.downcase }
+      pages | [event_main_page(event)].compact
+    end
+
+    # A chosen page this editor cannot see stays selected, so saving keeps it, but is not named.
+    def hidden_main_page_option(event)
+      return [] unless event.main_page && !event_main_page(event)
+
+      [[t('better_together.events.labels.hidden_main_page'), event.main_page_id]]
     end
 
     def event_card_cache_key(event, show_series: true, options: {})

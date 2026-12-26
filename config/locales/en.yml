@@ -1852,6 +1852,7 @@ en:
         date_precision: Date shows as
         duration_minutes: Duration
         ends_at: Ends at
+        hidden_main_page: Current page (not visible to you)
         location: Location
         main_page: Main page
         privacy: Privacy

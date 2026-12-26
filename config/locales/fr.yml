@@ -1875,6 +1875,7 @@ fr:
         date_precision: La date s’affiche comme
         duration_minutes: Durée
         ends_at: Se termine à
+        hidden_main_page: Page actuelle (non visible pour vous)
         location: Lieu
         main_page: Page principale
         privacy: Confidentialité

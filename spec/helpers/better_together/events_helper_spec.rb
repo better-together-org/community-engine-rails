@@ -165,4 +165,21 @@ RSpec.describe BetterTogether::EventsHelper do
       expect(helper.visible_event_hosts(event)).to eq([])
     end
   end
+
+  describe '#event_main_page_options' do
+    it 'keeps a chosen page the editor cannot see, without naming it', :aggregate_failures do
+      platform = create(:better_together_platform)
+      page = create(:better_together_page, title: 'Unannounced report', platform:)
+      event = build(:better_together_event, platform:, main_page: page)
+      without_partial_double_verification do
+        allow(helper).to receive_messages(policy: instance_double(BetterTogether::PagePolicy, show?: false),
+                                          policy_scope: BetterTogether::Page.none)
+      end
+
+      options = helper.event_main_page_options(event)
+
+      expect(options).to eq([[I18n.t('better_together.events.labels.hidden_main_page'), page.id]])
+      expect(options.to_s).not_to include('Unannounced report', page.slug)
+    end
+  end
 end

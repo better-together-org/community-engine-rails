@@ -1860,6 +1860,7 @@ uk:
         date_precision: Як показувати дату
         duration_minutes: Тривалість
         ends_at: Закінчується о
+        hidden_main_page: Поточна сторінка (вам недоступна)
         location: Місце
         main_page: Головна сторінка
         privacy: Конфіденційність

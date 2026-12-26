@@ -1863,6 +1863,7 @@ es:
         date_precision: La fecha se muestra como
         duration_minutes: Duración
         ends_at: Termina en
+        hidden_main_page: Página actual (no visible para ti)
         location: Ubicación
         main_page: Página principal
         privacy: Privacidad
