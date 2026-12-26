@@ -20,6 +20,9 @@ module BetterTogether
           raise NotImplementedError, "#{self.class} must implement #fetch"
         end
 
+        # nil, or why this provider cannot use its config. Checked when a source is saved.
+        def config_error; end
+
         # @return [LevelScheme]
         def level_scheme
           raise NotImplementedError, "#{self.class} must implement #level_scheme"

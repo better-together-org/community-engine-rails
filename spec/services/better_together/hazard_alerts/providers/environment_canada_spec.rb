@@ -89,12 +89,20 @@ RSpec.describe BetterTogether::HazardAlerts::Providers::EnvironmentCanada do
     expect(provider.fetch(scope).complete).to be(false)
   end
 
-  it 'says the response is incomplete when a feature has no identity' do
+  it 'refuses the province when the source is saved' do
+    source = build(:hazard_alerts_source, provider_key: 'environment_canada', config: { 'province' => true })
+
+    expect(source).not_to be_valid
+    expect(source.errors[:config].join).to include('province')
+  end
+
+  it 'counts a feature with no identity and still returns the others' do
     body = JSON.parse(feed)
     body['features'].first['properties'].delete('feature_id')
     stub_feed(body: body.to_json)
 
-    expect(provider.fetch(scope).complete).to be(false)
+    expect(provider.fetch(scope)).to have_attributes(complete: true, unreadable: 1)
+    expect(provider.fetch(scope).alerts.size).to eq(body['features'].size - 1)
   end
 
   it 'raises on an HTTP failure or an unreadable body' do
