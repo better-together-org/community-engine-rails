@@ -7,12 +7,15 @@ module BetterTogether
     extend ActiveSupport::Concern
 
     MAX_RICH_BYTES = 50_000
+    # Media of its own, and classes or styles that could lay a link over the page.
+    REFUSED_MARKUP = 'img, picture, video, audio, source, iframe, object, embed, svg, [class], [style], [id]'
 
     included do
       has_rich_text :rich_content
 
       validate :rich_content_within_limit, :rich_content_from_uploads_only
       before_validation :take_plain_words, unless: :removed?
+      before_validation :drop_stale_formatting, on: :update, unless: :removed?
       # The rich text row is saved after the reply, so its change is remembered for the live update.
       before_save -> { @rich_changed = rich_words_changed? || @discard_formatting.present? }
       # After the earlier words are kept on any safety case, so a removed or replaced file is not lost first.
@@ -63,13 +66,17 @@ module BetterTogether
       !rich_content.new_record? || (rich_content.body.fragment.source.css('*').map(&:name) - %w[div p br]).any?
     end
 
+    # New plain words replace the formatting, which would otherwise keep showing the old ones.
+    def drop_stale_formatting
+      discard_formatting if content_changed? && !rich_words_changed? && rich_text_rich_content&.body.present?
+    end
+
     # Remote pictures and media would skip upload scanning and tell their host who is reading.
     def rich_content_from_uploads_only
       return unless rich_words_changed? && rich_content.body
 
       body = rich_content.body
-      return if body.attachables.all?(::ActiveStorage::Blob) &&
-                body.fragment.source.css('img, picture, video, audio, source, iframe, object, embed, svg').empty?
+      return if body.attachables.all?(::ActiveStorage::Blob) && body.fragment.source.css(REFUSED_MARKUP).empty?
 
       errors.add(:content, :invalid)
     end

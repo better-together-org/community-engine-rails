@@ -57,7 +57,8 @@ module BetterTogether
         # person_path) and profile image — same shape as ConversationPolicy::Scope's
         # participant eager-loading, to avoid an N+1 per comment on both fronts.
         base = platform_scoped.oldest_first.includes(:rich_text_rich_content,
-                                                     creator: [:string_translations, { profile_image_attachment: :blob }])
+                                                     creator: [:string_translations, { profile_image_attachment: :blob }],
+                                                     reply_to: { creator: :string_translations })
         base = base.excluding_blocked_for(agent) if agent
         restrict_to_visible_and_permitted(base)
       end
@@ -91,8 +92,10 @@ module BetterTogether
 
       def allowed_pairs_condition(relation, allowed_pairs)
         table = relation.arel_table
+        # One list per type: a condition per record grows too deep for a whole platform's export.
         allowed_pairs
-          .map { |type, id| table[:commentable_type].eq(type).and(table[:commentable_id].eq(id)) }
+          .group_by(&:first)
+          .map { |type, pairs| table[:commentable_type].eq(type).and(table[:commentable_id].in(pairs.map(&:last))) }
           .reduce(:or)
       end
 
