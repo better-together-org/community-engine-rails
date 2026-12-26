@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_publishing_agreement",
   "device": "desktop",
-  "url": "/en/w/new_platform_setup/new-platform-1f77244fdc63/platform_identity",
+  "url": "/en/w/new_platform_setup/new-platform-fdd627e7d703/platform_identity",
   "title": "Platform Identity | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 394.5,
-        "y": 419.59375,
+        "y": 427.59375,
         "width": 636.0,
         "height": 121.0,
         "right": 1030.5,
-        "bottom": 540.59375,
+        "bottom": 548.59375,
         "center_x": 712.5,
-        "center_y": 480.09375
+        "center_y": 488.09375
       },
       "avoid": {
         "x": 394.5,
-        "y": 419.59375,
+        "y": 427.59375,
         "width": 636.0,
         "height": 121.0,
         "right": 1030.5,
-        "bottom": 540.59375,
+        "bottom": 548.59375,
         "center_x": 712.5,
-        "center_y": 480.09375
+        "center_y": 488.09375
       },
       "placement": {
         "side": "below",
         "x": 522.5,
-        "y": 560.59,
+        "y": 568.59,
         "width": 380,
         "height": 158,
-        "score": 916.40625
+        "score": 908.40625
       }
     }
   ]

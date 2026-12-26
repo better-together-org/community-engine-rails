@@ -8,7 +8,7 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, UploadProbe, SeedImportProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe, SeedImportProbe, StorageConfigurationProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -463,6 +463,41 @@ module AccessContractProbe
         return false if %w[record_owner blocked_user].include?(persona)
 
         state != 'new' || persona.present?
+      end
+    end
+
+    # A hosted platform's storage settings, during and after setup.
+    class StorageConfigurationProbe < SeedImportProbe
+      KEY = 'storage_configuration'
+      POLICY = 'BetterTogether::StorageConfigurationPolicy'
+      MODEL = 'BetterTogether::StorageConfiguration'
+      ACTIONS = {
+        'provision' => %i[provision? subject],
+        'index' => %i[index? subject],
+        'show' => %i[show? subject],
+        'new' => %i[new? new],
+        'create' => %i[create? new],
+        'edit' => %i[edit? subject],
+        'update' => %i[update? subject],
+        'destroy' => %i[destroy? subject],
+        'activate' => %i[activate? subject],
+        'test_connection' => %i[test_connection? subject],
+        'scope' => :scope
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::StorageConfiguration.new(platform: @platforms.fetch('setting_up')) if target == :new
+
+        @configurations.fetch(state)
+      end
+
+      private
+
+      def build_fixtures
+        @platforms = %w[setting_up set_up].to_h { |state| [state, tenant(finished: state == 'set_up')] }
+        @configurations = @platforms.transform_values do |platform|
+          platform.storage_configurations.create!(name: 'Probe storage', service_type: 'local')
+        end
       end
     end
 

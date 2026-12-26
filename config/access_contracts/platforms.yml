@@ -7,7 +7,7 @@ subsystem: platforms
 title: Platforms
 summary: Hosted tenant platform records, who may open and administer them, who may import into one and who may export one as a seed packet.
 
-policy_pattern: ^(platform|seed_import)$
+policy_pattern: ^(platform|seed_import|storage_configuration)$
 deferred_policies: {}
 
 controllers:
@@ -125,3 +125,62 @@ resources:
         rows:
           - {personas: [record_owner, blocked_user], outcome: na}
           - {outcome: deny, rule: default_deny, reason: "Imports are never listed; a screen reads the one current import of its platform."}
+  storage_configuration:
+    model: BetterTogether::StorageConfiguration
+    policy: BetterTogether::StorageConfigurationPolicy
+    classification: system
+    title: Storage configuration
+    states: [setting_up, set_up]
+    permissions: [manage_platform_settings, manage_platform, create_platform]
+    controllers: []
+    rules:
+      - {id: provisioning, question: "Is the platform still being set up, and does the actor hold create_platform on the host?", on_yes: allow}
+      - {id: tenant_steward, question: "Does the actor hold manage_platform or manage_platform_settings on the platform itself?", on_yes: allow, unprobed: "The probe's standing roles are host roles; a tenant steward is covered by the policy spec."}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      provision:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [setting_up], personas: [platform_manager, platform_steward], outcome: allow, rule: provisioning,
+             reason: "Whoever provisions a platform chooses its storage during setup."}
+          - {outcome: deny, rule: default_deny, reason: "Once setup is finished only the platform's own stewards change its storage."}
+      index:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      new:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      create:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      edit:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      update:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      destroy:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      activate:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      test_connection:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}
+      scope:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "Stored credentials are reached only by the platform's own stewards."}

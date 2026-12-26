@@ -86,6 +86,11 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
 
   def skip_invite_members_step
     find('#new-platform-setup-invite-members-skip-btn').click
+    expect(page).to have_current_path(%r{/storage\z}, wait: 10)
+  end
+
+  def keep_default_storage_step
+    find('#new-platform-setup-storage-default-btn').click
     expect(page).to have_current_path(%r{/seed_import\z}, wait: 10)
   end
 
@@ -420,7 +425,35 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
   end
 
   # ---------------------------------------------------------------------------
-  # Step 6 — seed_import (optional)
+  # Step 6 — storage (optional)
+  # ---------------------------------------------------------------------------
+  it 'captures the storage step' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_storage',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'new_platform_setup_storage', role: 'platform_manager'),
+      callouts: [
+        { id: 'default', selector: '#new-platform-setup-storage-default-btn', title: "Host's storage",
+          bullets: ['The default: files are kept with the host.'] },
+        { id: 'bucket', selector: '#new-platform-setup-storage-submit-btn', title: 'Own bucket',
+          bullets: ['Used only after a test file can be written, read and deleted.'] }
+      ]
+    ) do
+      suffix = SecureRandom.hex(4)
+
+      capybara_login_as_platform_manager
+      visit better_together.new_platform_setup_path(locale: I18n.default_locale)
+      advance_past_welcome
+      fill_in_platform_identity_and_submit(suffix:)
+      skip_domain_step
+      fill_in_steward_account_and_submit(suffix:)
+      skip_invite_members_step
+      expect(page).to have_css('#new-platform-setup-storage-form', wait: 10)
+    end
+  end
+
+  # ---------------------------------------------------------------------------
+  # Step 7 — seed_import (optional)
   # ---------------------------------------------------------------------------
   it 'captures the seed_import step' do
     BetterTogether::CapybaraScreenshotEngine.capture(
@@ -469,6 +502,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       skip_domain_step
       fill_in_steward_account_and_submit(suffix:)
       skip_invite_members_step
+      keep_default_storage_step
       expect(page).to have_css('#seed_import_packet', wait: 10)
     end
   end
@@ -518,7 +552,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
   end
 
   # ---------------------------------------------------------------------------
-  # Step 7 — review_and_launch
+  # Step 8 — review_and_launch
   # ---------------------------------------------------------------------------
   it 'captures the review_and_launch step' do
     BetterTogether::CapybaraScreenshotEngine.capture(
@@ -569,6 +603,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       skip_domain_step
       fill_in_steward_account_and_submit(suffix:)
       skip_invite_members_step
+      keep_default_storage_step
       skip_seed_import_step
       expect(page).to have_css('#new-platform-setup-launch-btn', wait: 10)
     end

@@ -122,4 +122,38 @@ RSpec.describe BetterTogether::StorageConfigurationPolicy, type: :policy do
       expect(described_class.new(steward_b, platform_b_config).activate?).to be true
     end
   end
+
+  describe 'choosing storage during platform setup' do
+    let(:platform) { create(:better_together_platform) }
+    let(:record) { platform.storage_configurations.build }
+    let(:operator) { create(:better_together_user, :confirmed, :platform_manager) }
+    let(:build_wizard) do
+      lambda do |completed: false|
+        BetterTogether::NewPlatformSetupWizardBuilder.build(platform:, success_path: '/', success_message: 'Done.')
+        next unless completed
+
+        BetterTogether::Wizard.for_platform(platform)
+                              .find_by(identifier: BetterTogether::NewPlatformSetupWizardBuilder::IDENTIFIER)
+                              .update!(current_completions: 1, last_completed_at: Time.current)
+      end
+    end
+
+    it 'lets the provisioning operator choose while the platform is being set up' do
+      build_wizard.call
+
+      expect(described_class.new(operator, record).provision?).to be true
+    end
+
+    it 'keeps the operator out once setup is finished' do
+      build_wizard.call(completed: true)
+
+      expect(described_class.new(operator, record).provision?).to be false
+    end
+
+    it 'does not let the operator read stored credentials' do
+      build_wizard.call
+
+      expect(described_class.new(operator, record).show?).to be false
+    end
+  end
 end

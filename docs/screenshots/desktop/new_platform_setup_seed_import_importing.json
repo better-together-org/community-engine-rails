@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_seed_import_importing",
   "device": "desktop",
-  "url": "/en/w/new_platform_setup/tenant-platform-d64bddbc/seed_import",
+  "url": "/en/w/new_platform_setup/tenant-platform-d94f3115/seed_import",
   "title": "Import a Seed Packet (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 402.0,
-        "y": 395.59375,
+        "y": 403.59375,
         "width": 636.0,
         "height": 58.0,
         "right": 1038.0,
-        "bottom": 453.59375,
+        "bottom": 461.59375,
         "center_x": 720.0,
-        "center_y": 424.59375
+        "center_y": 432.59375
       },
       "avoid": {
         "x": 402.0,
-        "y": 395.59375,
+        "y": 403.59375,
         "width": 636.0,
         "height": 58.0,
         "right": 1038.0,
-        "bottom": 453.59375,
+        "bottom": 461.59375,
         "center_x": 720.0,
-        "center_y": 424.59375
+        "center_y": 432.59375
       },
       "placement": {
         "side": "below",
         "x": 530.0,
-        "y": 473.59,
+        "y": 481.59,
         "width": 380,
         "height": 158,
-        "score": 1003.40625
+        "score": 995.40625
       }
     }
   ]

@@ -1,0 +1,37 @@
+<% content_for :page_title do %>
+  <%= t('.hero.title') %>
+<% end %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <%= render 'better_together/wizard_step_definitions/new_platform_setup/progress', current_step_identifier: 'storage' %>
+
+      <h1 class="h3 mb-2"><%= t('.hero.title') %></h1>
+      <p class="text-muted mb-4"><%= t('.hero.subtitle') %></p>
+      <p class="mb-3"><%= t('.intro') %></p>
+
+      <%= button_to t('.buttons.keep_default'), new_platform_setup_step_create_storage_path(platform_id: @platform.to_param),
+                    method: :post, params: { skip_step: '1' }, id: 'new-platform-setup-storage-default-btn',
+                    class: 'btn btn-primary mb-4' %>
+
+      <h2 class="h5"><%= t('.own.heading') %></h2>
+      <% if @connection_failure %>
+        <div id="new-platform-setup-storage-failure" class="alert alert-danger" role="alert">
+          <%= t('.failed', message: @connection_failure) %>
+        </div>
+      <% end %>
+
+      <%= form_with model: @storage_configuration, scope: :storage_configuration,
+                    url: new_platform_setup_step_create_storage_path(platform_id: @platform.to_param), method: :post,
+                    id: 'new-platform-setup-storage-form',
+                    data: { controller: 'better_together--storage-configuration-form' } do |form| %>
+        <%= render 'layouts/better_together/errors', object: @storage_configuration %>
+        <%# The host's own storage is the button above, so only bucket types are offered here. %>
+        <%= render 'better_together/storage_configurations/fields', form:, storage_configuration: @storage_configuration,
+                   type_options: ::BetterTogether::StorageConfiguration.service_type_options.reject { |_, value| value == 'local' } %>
+        <%= form.submit t('.buttons.test_and_use'), id: 'new-platform-setup-storage-submit-btn', class: 'btn btn-outline-primary' %>
+      <% end %>
+    </div>
+  </div>
+</div>

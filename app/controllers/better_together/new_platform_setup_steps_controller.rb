@@ -17,10 +17,12 @@ module BetterTogether
 
     skip_before_action :determine_wizard_outcome, only: %i[
       update_welcome create_platform_identity create_domain create_steward_account
-      create_invite_members create_seed_import confirm_seed_import retry_seed_import launch_platform
+      create_invite_members create_storage create_seed_import confirm_seed_import retry_seed_import launch_platform
     ]
     before_action :authorize_target_platform
     before_action :ensure_wizard_incomplete
+
+    WIZARD_STORAGE_NAME = 'Platform storage'
 
     # --- Step 1: welcome -------------------------------------------------
 
@@ -195,7 +197,34 @@ module BetterTogether
       end
     end
 
-    # --- Step 6: seed_import (optional) ----------------------------------
+    # --- Step 6: storage (optional: the host's storage is the default) ----
+
+    def storage
+      return head(:not_found) unless wizard_step_definition
+
+      find_or_create_wizard_step
+      load_wizard_storage
+      @storage_configuration.service_type = 's3_compatible' if @storage_configuration.new_record?
+      render wizard_step_definition.template
+    end
+
+    # "skip_step" keeps the host's storage. Otherwise the platform's own bucket is tested first, and only a passing
+    # one is saved and made the platform's storage; a failure leaves what was there.
+    def create_storage
+      # A wizard started before this step existed must not have another step completed in its place.
+      return head(:not_found) unless wizard_step_definition
+
+      load_wizard_storage
+      return keep_default_storage if params[:skip_step].present?
+
+      @storage_configuration.assign_attributes(wizard_storage_params)
+      authorize @storage_configuration, :provision?
+      return render_storage_step unless acceptable_storage?
+
+      test_and_activate_storage
+    end
+
+    # --- Step 7: seed_import (optional) ----------------------------------
 
     # Shows whichever stage the import is in: nothing staged, a staged packet awaiting confirmation,
     # an import running or finished.
@@ -218,6 +247,9 @@ module BetterTogether
     # Plants the checked packet in the background. Only a preview with no errors can be confirmed.
     def confirm_seed_import
       @platform = target_platform
+      reason = storage_rejection
+      return reject_seed_import(reason) if reason
+
       import = queue_shown_seed_import
       return redirect_to(seed_import_step_path) unless import
 
@@ -232,12 +264,15 @@ module BetterTogether
       return redirect_to(seed_import_step_path) unless import&.retryable?
 
       authorize import, :update?
+      reason = storage_rejection
+      return reject_seed_import(reason) if reason
+
       import.update!(status: 'staged', failure_reason: nil, report: {})
       ::BetterTogether::Seeds::PreviewJob.perform_later(import.id)
       redirect_to seed_import_step_path
     end
 
-    # --- Step 7: review_and_launch (read-only recap + final confirmation) -
+    # --- Step 8: review_and_launch (read-only recap + final confirmation) -
 
     # A genuinely new pattern (no prior "review and confirm" step exists
     # elsewhere) — read-only recap of everything collected so far, built by
@@ -262,16 +297,93 @@ module BetterTogether
 
     private
 
+    # One configuration per wizard run, so a corrected key pair updates it instead of adding another.
+    def load_wizard_storage
+      @platform = target_platform
+      @storage_configuration = @platform.storage_configurations.find_or_initialize_by(name: WIZARD_STORAGE_NAME)
+    end
+
+    def wizard_storage_params
+      permitted = params.require(:storage_configuration).permit(:service_type, :endpoint, :bucket, :region,
+                                                                :access_key_id, :secret_access_key)
+      # Keys are write-only: a blank field keeps the saved one.
+      permitted.reject { |key, value| key.to_s.end_with?('_key', '_key_id') && value.blank? }
+    end
+
+    def render_storage_step
+      render wizard_step_definition.template, status: :unprocessable_entity
+    end
+
+    def acceptable_storage?
+      if @storage_configuration.local?
+        @storage_configuration.errors.add(:service_type, :inclusion)
+      elsif @storage_configuration.location_changed? && @storage_configuration.holds_files?
+        @storage_configuration.errors.add(:base, t('better_together.new_platform_setup_steps.storage_holds_files'))
+      else
+        return @storage_configuration.valid?
+      end
+      false
+    end
+
+    def test_and_activate_storage
+      result = ::BetterTogether::Storage::ConnectionTest.new(@storage_configuration).call
+      unless result.ok?
+        # The saved settings themselves failed, so their earlier pass no longer holds.
+        @storage_configuration.record_health!(result) if @storage_configuration.persisted? && !@storage_configuration.changed?
+        @connection_failure = result.message
+        return render_storage_step
+      end
+
+      @storage_configuration.save!
+      @storage_configuration.record_health!(result)
+      activate_wizard_storage
+    end
+
+    def activate_wizard_storage
+      @platform.update!(storage_configuration_id: @storage_configuration.id)
+      forget_cached_service
+      ::BetterTogether::StorageResolver.new(@platform.reload).register!
+      complete_current_step
+    end
+
+    # A corrected key or bucket is used at once by this process; others refresh within the registry's period.
+    def forget_cached_service
+      services = ActiveStorage::Blob.services
+      services.forget(@storage_configuration.storage_key) if services.respond_to?(:forget)
+    end
+
+    def keep_default_storage
+      authorize @storage_configuration, :provision?
+      # The configuration row is kept: files already stored in it are still read through it.
+      @platform.update!(storage_configuration_id: nil)
+      complete_current_step
+    end
+
+    # Going back and submitting again changes the choice without completing the step a second time.
+    def complete_current_step
+      mark_current_step_as_completed unless wizard.wizard_steps.exists?(identifier: wizard_step_definition_identifier, completed: true)
+      wizard.reload
+      determine_wizard_outcome
+    end
+
     def seed_import_step_path
       new_platform_setup_step_seed_import_path(platform_id: @platform.to_param)
     end
 
     def stage_seed_import
-      reason = ::BetterTogether::Seeds::PacketStore.rejection_for(params[:packet])
+      reason = storage_rejection || ::BetterTogether::Seeds::PacketStore.rejection_for(params[:packet])
       return reject_seed_import(reason) if reason
 
       replace_seed_import
       redirect_to seed_import_step_path
+    end
+
+    # An import must not fill storage that has not proved it can be written and read.
+    def storage_rejection
+      configuration = @platform.active_storage_configuration
+      return unless configuration && configuration.health_status != 'ok'
+
+      t('better_together.new_platform_setup_steps.storage_not_tested')
     end
 
     # A running import is left alone; anything else is replaced, once the new upload is safely stored.

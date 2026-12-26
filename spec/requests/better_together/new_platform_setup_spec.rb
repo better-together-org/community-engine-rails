@@ -250,7 +250,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
                                      .find_by(identifier: BetterTogether::NewPlatformSetupWizardBuilder::IDENTIFIER)
       expect(wizard.completed?).to be false
       expect(response).to redirect_to(
-        better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+        better_together.new_platform_setup_step_storage_path(platform_id: draft.to_param, locale:)
       )
     end
   end
@@ -294,25 +294,25 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { user: valid_steward_params }
     end
 
-    it 'skips invite_members without creating an invitation and advances to seed_import' do
+    it 'skips invite_members without creating an invitation and advances to storage' do
       expect do
         post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
              params: { skip_step: '1' }
       end.not_to change(BetterTogether::PlatformInvitation, :count)
 
       expect(response).to redirect_to(
-        better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+        better_together.new_platform_setup_step_storage_path(platform_id: draft.to_param, locale:)
       )
     end
 
-    it 'also treats a blank invitee_email as a skip and advances to seed_import' do
+    it 'also treats a blank invitee_email as a skip and advances to storage' do
       expect do
         post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
              params: { platform_invitation: { invitee_email: '' } }
       end.not_to change(BetterTogether::PlatformInvitation, :count)
 
       expect(response).to redirect_to(
-        better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+        better_together.new_platform_setup_step_storage_path(platform_id: draft.to_param, locale:)
       )
     end
 
@@ -410,6 +410,8 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
            params: { user: steward_params }
       post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
+           params: { skip_step: '1' }
+      post better_together.new_platform_setup_step_create_storage_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }
     end
 
@@ -638,6 +640,8 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
            params: { user: valid_steward_params }
       post better_together.new_platform_setup_step_create_invite_members_path(platform_id: draft.to_param, locale:),
+           params: { skip_step: '1' }
+      post better_together.new_platform_setup_step_create_storage_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }
       post better_together.new_platform_setup_step_create_seed_import_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }

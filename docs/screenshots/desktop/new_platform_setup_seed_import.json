@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_seed_import",
   "device": "desktop",
-  "url": "/en/w/new_platform_setup/tenant-platform-0af26a58/seed_import",
+  "url": "/en/w/new_platform_setup/tenant-platform-3e70fe72/seed_import",
   "title": "Import a Seed Packet (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 402.0,
-        "y": 427.59375,
+        "y": 435.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1038.0,
-        "bottom": 465.59375,
+        "bottom": 473.59375,
         "center_x": 720.0,
-        "center_y": 446.59375
+        "center_y": 454.59375
       },
       "avoid": {
         "x": 402.0,
-        "y": 427.59375,
+        "y": 435.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1038.0,
-        "bottom": 465.59375,
+        "bottom": 473.59375,
         "center_x": 720.0,
-        "center_y": 446.59375
+        "center_y": 454.59375
       },
       "placement": {
         "side": "below",
         "x": 530.0,
-        "y": 485.59,
+        "y": 493.59,
         "width": 380,
         "height": 158,
-        "score": 991.40625
+        "score": 983.40625
       }
     },
     {
@@ -52,23 +52,23 @@
       ],
       "target": {
         "x": 402.0,
-        "y": 529.59375,
+        "y": 537.59375,
         "width": 185.40625,
         "height": 38.0,
         "right": 587.40625,
-        "bottom": 567.59375,
+        "bottom": 575.59375,
         "center_x": 494.703125,
-        "center_y": 548.59375
+        "center_y": 556.59375
       },
       "avoid": {
         "x": 402.0,
-        "y": 529.59375,
+        "y": 537.59375,
         "width": 185.40625,
         "height": 38.0,
         "right": 587.40625,
-        "bottom": 567.59375,
+        "bottom": 575.59375,
         "center_x": 494.703125,
-        "center_y": 548.59375
+        "center_y": 556.59375
       },
       "placement": {
         "side": "right",
@@ -87,23 +87,23 @@
       ],
       "target": {
         "x": 402.0,
-        "y": 583.59375,
+        "y": 591.59375,
         "width": 97.953125,
         "height": 38.0,
         "right": 499.953125,
-        "bottom": 621.59375,
+        "bottom": 629.59375,
         "center_x": 450.9765625,
-        "center_y": 602.59375
+        "center_y": 610.59375
       },
       "avoid": {
         "x": 402.0,
-        "y": 583.59375,
+        "y": 591.59375,
         "width": 97.953125,
         "height": 38.0,
         "right": 499.953125,
-        "bottom": 621.59375,
+        "bottom": 629.59375,
         "center_x": 450.9765625,
-        "center_y": 602.59375
+        "center_y": 610.59375
       },
       "placement": {
         "side": "left",

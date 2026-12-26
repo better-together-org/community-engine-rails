@@ -3105,6 +3105,11 @@ fr:
           please_address_errors: Veuillez corriger les erreurs ci-dessous.
       seed_import_changed: Le paquet de cette page a été remplacé. Vérifiez de nouveau
         l’aperçu.
+      storage_holds_files: 'Des fichiers sont déjà conservés dans ce compartiment
+        : son type, son adresse, son nom et sa région ne peuvent pas changer. Ses
+        clés peuvent être mises à jour.'
+      storage_not_tested: Le stockage de la plateforme n’a pas réussi son test de
+        connexion. Corrigez-le d’abord à l’étape du stockage.
       success_message: Votre nouvelle plateforme a été provisionnée avec succès.
     not_found:
       description: The page you are looking for might have been removed, had its name
@@ -5661,6 +5666,21 @@ fr:
             title: Profil du responsable
           progress:
             step_name: Compte du responsable
+        storage:
+          buttons:
+            keep_default: Conserver le stockage de l’hôte
+            test_and_use: Tester et utiliser ce compartiment
+          failed: 'Le test de connexion a échoué : %{message}'
+          hero:
+            subtitle: Choisissez le stockage avant d’importer du contenu.
+            title: Où cette plateforme conserve ses fichiers
+          intro: Conservez le stockage de l’hôte ou connectez un compartiment réservé
+            à cette plateforme. Il n’est connecté qu’après l’écriture, la lecture
+            et la suppression d’un fichier d’essai.
+          own:
+            heading: Utiliser un compartiment propre à la plateforme
+          progress:
+            step_name: Stockage
         welcome:
           buttons:
             next: Étape suivante
