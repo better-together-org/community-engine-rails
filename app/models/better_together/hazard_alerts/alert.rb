@@ -19,6 +19,9 @@ module BetterTogether
         open.where(expires_at: nil).or(open.where(arel_table[:expires_at].gt(now)))
       }
 
+      # Lists never draw from the row, so they leave the polygon in the database.
+      scope :without_area, -> { select(column_names - ['area']) }
+
       delegate :provider, to: :source
 
       # A source whose provider is no longer installed still shows its stored warnings.

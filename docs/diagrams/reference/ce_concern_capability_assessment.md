@@ -110,7 +110,7 @@ This assessment is generated from the current live class set and the concern cap
 | `PlatformMembershipDisplay` | Platformmembershipdisplay | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformRegistryDefaults` | Platformregistrydefaults | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformScoped` | Platformscoped | `RoleResourcePermission`, `Role`, `ResourcePermission`, `PersonDeletionRequest`, `PersonDataExport`, `PersonChecklistItem` | Review the concern source for configuration-specific coupling or visibility implications. |
-| `PlatformSubtype` | Platformsubtype | `OauthPlatform`, `HostedPlatform`, `FederatedPlatform`, `OperatorPlatform` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `PlatformSubtype` | Platformsubtype | `OperatorPlatform`, `OauthPlatform`, `HostedPlatform`, `FederatedPlatform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformThemeSettings` | Platformthemesettings | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformWeatherSetting` | Platformweathersetting | `Platform` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Positioned` | Positioned | `Role`, `ResourcePermission` | Review the concern source for configuration-specific coupling or visibility implications. |

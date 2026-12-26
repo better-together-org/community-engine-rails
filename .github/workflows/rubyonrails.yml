@@ -140,7 +140,13 @@ jobs:
     # rubocop/security below) on every direct push to main/dev/compat/*,
     # regardless of the explicit "or skipped" clause below.
     if: always() && needs.prepare.result == 'success' && (needs.pr_evidence.result == 'success' || needs.pr_evidence.result == 'skipped')
-    runs-on: ubuntu-latest
+    # Overflow to our own runner: the variable is set only while GitHub's runners are full, one shard per suite,
+    # and only for our own branches by our accounts. The runner enforces the same rule itself.
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != '' && matrix.shard == 1
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     environment: test
     env:
       RAILS_ENV: test
