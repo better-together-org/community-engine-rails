@@ -75,7 +75,9 @@ module BetterTogether
       tabs = run.group_by { |block| tab_key(block) }
       return card_groups(run) unless tabs.keys.compact.size > 1
 
-      [[:tabs, tabs.to_h { |key, grouped| [tab_title(grouped, key), grouped] }]]
+      # Two labels can translate to one title; they then share a tab rather than one dropping out.
+      titled = tabs.each_with_object({}) { |(key, grouped), all| (all[tab_title(grouped, key)] ||= []).concat(grouped) }
+      [[:tabs, titled]]
     end
 
     # Two or more neighbouring cards become [:cards, blocks], shown as a grid.
@@ -107,13 +109,24 @@ module BetterTogether
         page.page_blocks.maximum(:updated_at),
         page.blocks.maximum(:updated_at),
         page.contributions.maximum(:updated_at),
-        [page_dynamic_cache_stamp(page), media_url_cache_context],
+        page_content_stamp(page),
         page.sidebar_nav&.cache_key_with_version,
         (breadcrumb_trail_cache_key(page) if respond_to?(:breadcrumb_trail_cache_key, true)),
         page_visibility_cache_context,
         I18n.locale,
-        'v9'
+        'v10'
       ]
+    end
+
+    def page_content_stamp(page)
+      [page_dynamic_cache_stamp(page), media_url_cache_context, page_tab_stamp(page)]
+    end
+
+    # Tab labels are translations, so editing one changes no block timestamp.
+    def page_tab_stamp(page)
+      page.content_blocks.map do |block|
+        [block.id, block.try(:tab_label), block.try(:tab_label, locale: I18n.default_locale)]
+      end
     end
 
     # What the page's record-listing blocks (posts, events, people, communities) hold right now for this viewer,
