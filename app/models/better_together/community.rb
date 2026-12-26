@@ -86,6 +86,14 @@ module BetterTogether
              class_name: 'BetterTogether::CommunityInvitation',
              dependent: :destroy
 
+    # Roles a membership here can hold: this platform's community roles and those of this community's own subtype.
+    def assignable_roles
+      types = BetterTogether::Membership.role_resource_types('BetterTogether::Community') &
+              self.class.ancestors.map(&:name)
+
+      BetterTogether::Role.for_platform(platform || Current.platform).where(resource_type: types)
+    end
+
     joinable joinable_type: 'community',
              member_type: 'person',
              dependent: :destroy

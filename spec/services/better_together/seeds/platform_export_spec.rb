@@ -65,6 +65,25 @@ RSpec.describe BetterTogether::Seeds::PlatformExport do
     expect(keys).to contain_exactly('nav-home', 'nav-about')
   end
 
+  it 'carries a governing body, its link to the community it governs and its offices', :aggregate_failures do
+    organisation = create(:better_together_community, platform: source, identifier: 'co-op')
+    board = create(:better_together_community, platform: source, identifier: 'co-op-board')
+            .becomes!(BetterTogether::GoverningBody)
+    board.update!(governed_community: organisation)
+    role = BetterTogether::Role.find_default('governing_body_secretary', platform: source)
+    person = create(:better_together_person, platform: source)
+    BetterTogether::PersonCommunityMembership.create!(joinable: board, member: person, role:, status: 'active')
+
+    described_class.call(platform: source, destination: export_path)
+    report = BetterTogether::Seeds::Plant.call(path: export_path, platform: target, apply: true)
+
+    expect(report[:errors]).to be_blank
+    moved = BetterTogether::Community.find_by!(platform: target, identifier: 'co-op-board')
+    expect(moved).to be_a(BetterTogether::GoverningBody)
+    expect(moved.governed_community.identifier).to eq('co-op')
+    expect(moved.person_community_memberships.map { |m| m.role.identifier }).to include('governing_body_secretary')
+  end
+
   it 'carries people and their memberships, and nothing that signs anyone in', :aggregate_failures do
     person = create(:better_together_person, platform: source)
     role = BetterTogether::Role.find_default('platform_steward', platform: source)

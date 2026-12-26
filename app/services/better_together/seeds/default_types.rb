@@ -55,6 +55,11 @@ module BetterTogether
         }
       end
 
+      # Only a governing body names a community it governs.
+      def self.community_profile(klass)
+        klass <= BetterTogether::GoverningBody ? { references: { governed_community: { to: :community } } } : {}
+      end
+
       # Block subclasses are autoloaded, so load them before asking for descendants (outside eager-load
       # environments the list is otherwise empty).
       def self.content_block_types
@@ -104,6 +109,8 @@ module BetterTogether
       def self.register_contacts
         Registry.register(:community) do
           model 'BetterTogether::Community'
+          sti :type, allowed: -> { BetterTogether::Membership.role_resource_types('BetterTogether::Community') },
+                     profile: ->(klass) { BetterTogether::Seeds::DefaultTypes.community_profile(klass) }
           attributes :privacy
           translated :name, :description
           attachment :cover_image

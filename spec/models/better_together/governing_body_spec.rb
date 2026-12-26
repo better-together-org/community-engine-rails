@@ -39,6 +39,15 @@ RSpec.describe BetterTogether::GoverningBody do
     expect(described_class.find(board.id).governed_community_id).to be_nil
   end
 
+  it 'offers its offices beside community roles, from its own platform only', :aggregate_failures do
+    BetterTogether::AccessControlBuilder.seed_data(platform: board.platform)
+    offered = board.assignable_roles.map(&:identifier)
+
+    expect(offered).to include('governing_body_director', 'community_member')
+    expect(organisation.assignable_roles.map(&:identifier)).not_to include('governing_body_director')
+    expect(board.assignable_roles.map(&:platform_id).uniq).to eq([board.platform_id])
+  end
+
   describe 'office roles' do
     let(:platform) { BetterTogether::Platform.find_by(host: true) }
 

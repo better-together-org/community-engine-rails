@@ -310,11 +310,9 @@ module BetterTogether
     end
 
     def load_community_roles_data
-      @community_roles = BetterTogether::Role
-                         .for_platform(@community.platform)
-                         .where(resource_type: 'BetterTogether::Community')
-                         .includes(:string_translations, :resource_permissions)
-                         .order(:position)
+      @community_roles = @community.assignable_roles
+                                   .includes(:string_translations, :resource_permissions)
+                                   .positioned
 
       @community_memberships_by_role = @community.person_community_memberships
                                                  .active

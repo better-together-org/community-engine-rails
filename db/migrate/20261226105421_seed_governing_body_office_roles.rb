@@ -33,7 +33,10 @@ class SeedGoverningBodyOfficeRoles < ActiveRecord::Migration[7.2]
 
     role = BetterTogether::Role.new(identifier: definition['key'], platform_id:, resource_type: RESOURCE_TYPE,
                                     protected: true, position: definition['position'])
-    definition['translations'].each { |locale, values| Mobility.with_locale(locale) { role.assign_attributes(values) } }
+    # A host may enable only some of the packet's locales.
+    definition['translations'].slice(*I18n.available_locales.map(&:to_s)).each do |locale, values|
+      Mobility.with_locale(locale) { role.assign_attributes(values) }
+    end
     role.save!
   end
 end
