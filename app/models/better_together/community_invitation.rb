@@ -3,6 +3,8 @@
 module BetterTogether
   # Invitation for Communities using the polymorphic invitations table
   class CommunityInvitation < Invitation
+    include InvitationRoleLimit
+
     validate :role_is_given_by_invitation
     validate :invitee_uniqueness_for_community
 
@@ -18,6 +20,9 @@ module BetterTogether
       # Create community membership with the specified role (default to community_member)
       ensure_community_membership!(person)
     end
+
+    def offered_role = role
+    def offered_community = community
 
     def url_for_review
       BetterTogether::Engine.routes.url_helpers.community_url(
@@ -46,7 +51,7 @@ module BetterTogether
       return unless community
 
       # Use the role specified in the invitation, or default to community_member
-      target_role = role || BetterTogether::Role.find_default('community_member', platform: community.platform)
+      target_role = granted_role || BetterTogether::Role.find_default('community_member', platform: community.platform)
 
       membership = community.person_community_memberships.find_or_initialize_by(
         member: person,

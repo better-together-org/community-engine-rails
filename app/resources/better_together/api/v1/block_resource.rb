@@ -206,6 +206,7 @@ module BetterTogether
       IframeBlockResource         = BlockResource
       ImageResource               = BlockResource
       MarkdownResource            = BlockResource
+      PdfReaderBlockResource      = BlockResource
       MermaidDiagramResource      = BlockResource
       NavigationAreaBlockResource = BlockResource
       PeopleBlockResource         = BlockResource

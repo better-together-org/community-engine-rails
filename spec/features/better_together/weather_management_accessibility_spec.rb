@@ -31,6 +31,21 @@ RSpec.describe 'Host dashboard weather management', :accessibility, :js, :skip_h
     expect_axe_clean
   end
 
+  it 'lets the keyboard reach the scrolling tables on a narrow screen' do
+    original = page.current_window.size
+    page.current_window.resize_to(360, 800)
+
+    visit better_together.host_dashboard_weather_path(locale:)
+    expect(page).to have_css(".table-responsive[tabindex='0'][aria-labelledby='weather-sources-heading']", wait: 10)
+    expect_axe_clean
+
+    visit better_together.host_dashboard_weather_source_path(source, locale:)
+    expect(page).to have_css(".table-responsive[tabindex='0'][aria-labelledby='weather-locations-heading']", wait: 10)
+    expect_axe_clean
+  ensure
+    page.current_window.resize_to(*original)
+  end
+
   it 'confirms, disables a source and records the change, passing WCAG 2.1 AA on the confirm step' do
     visit better_together.host_dashboard_weather_path(locale:)
     find("##{ActionView::RecordIdentifier.dom_id(source)} .weather-source-toggle-btn").click
@@ -40,6 +55,7 @@ RSpec.describe 'Host dashboard weather management', :accessibility, :js, :skip_h
     click_button 'weather-confirm-btn'
 
     expect(page).to have_css('#weather-audit-table .weather-audit-row', text: 'eccc-a11y', wait: 10)
+    expect(page).to have_css(".table-responsive[tabindex='0'][aria-labelledby='weather-audit-heading']")
     expect(source.reload.enabled).to be(false)
   end
 end

@@ -1,0 +1,11 @@
+{
+  "name": "navigation_item_form_privacy_plain",
+  "device": "desktop",
+  "url": "/en/host/navigation_areas/nobis-illo-rerum-sequi/navigation_items/new",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "stimulus_attributes",
+  "flow": "stimulus_attributes",
+  "source_spec": "./spec/docs_screenshots/better_together/stimulus_attribute_forms_spec.rb"
+}

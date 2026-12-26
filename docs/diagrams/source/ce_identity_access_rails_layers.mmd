@@ -6,7 +6,7 @@ classDiagram
     class BetterTogether__InvitationsController["InvitationsController"] {
       <<Controller>>
       models: Invitation
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: AssignablePeople, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__OauthApplicationsController["OauthApplicationsController"] {
       <<Controller>>
@@ -93,7 +93,7 @@ classDiagram
     class BetterTogether__GuestAccess["GuestAccess"] {
       <<Model>>
       table: better_together_platform_invitations
-      concerns: BetterTogetherId, BlockAwareInvitation, Seedable
+      concerns: BetterTogetherId, BlockAwareInvitation, InvitationRoleLimit, Seedable
       weak refs: owner: seeds, owner: rich_text_greeting
     }
     class BetterTogether__Identification["Identification"] {

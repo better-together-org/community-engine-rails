@@ -35,9 +35,12 @@ module BetterTogether
           end
         end
 
+        # The sender is whoever is signed in, never a client's choice.
+        before_save { @model.sender = context[:current_person] if @model.new_record? }
+
         # Creatable fields
         def self.creatable_fields(_context)
-          %i[content conversation sender]
+          %i[content conversation]
         end
 
         def self.updatable_fields(_context)
