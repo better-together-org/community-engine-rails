@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:01:28Z",
+  "generated_at": "2026-12-26T21:16:38Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -157,6 +157,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -2538,6 +2539,7 @@
             "BetterTogether::Invitation"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -2842,6 +2844,15 @@
           ]
         },
         {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "InvitationsController"
+          ]
+        },
+        {
           "name": "BetterTogether::Author",
           "label": "Author",
           "capability": "Author",
@@ -3021,6 +3032,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Person"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GuestAccess"
           ]
         },
         {
@@ -4705,6 +4725,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
             "BetterTogether::Creatable",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Seedable"
           ],
@@ -5482,6 +5503,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -6606,6 +6628,16 @@
           "risk": "Invitation authority is privacy-sensitive and should not piggyback on broad manager roles.",
           "included_by": [
             "Community"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PlatformInvitation",
+            "CommunityInvitation"
           ]
         },
         {
@@ -37311,7 +37343,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -37323,7 +37356,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -39211,6 +39245,16 @@
             "WebsiteLink",
             "PhoneNumber",
             "EmailAddress"
+          ]
+        },
+        {
+          "name": "BetterTogether::MediaCacheHeaders",
+          "label": "MediaCacheHeaders",
+          "capability": "Mediacacheheaders",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "ContentSecurity::ActiveStorage::Representations::ProxyController",
+            "ContentSecurity::ActiveStorage::Blobs::ProxyController"
           ]
         },
         {

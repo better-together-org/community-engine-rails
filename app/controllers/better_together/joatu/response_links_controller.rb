@@ -28,7 +28,10 @@ module BetterTogether
         end
 
         source = source_klass.with_translations.includes(:categories, :address, creator: :string_translations).find_by(id: source_id) # rubocop:disable Layout/LineLength
-        return redirect_back fallback_location: joatu_hub_path, alert: 'Source not found' unless source
+        # One the person cannot open is treated as not found: responding copies its contents.
+        unless source && policy(source).show?
+          return redirect_back fallback_location: joatu_hub_path, alert: 'Source not found'
+        end
 
         # A source from someone with a block between you is treated as not found.
         if helpers.current_person&.block_between?(source.creator)
