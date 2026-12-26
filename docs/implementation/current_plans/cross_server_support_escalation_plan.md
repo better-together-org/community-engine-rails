@@ -87,6 +87,15 @@ stateDiagram-v2
 - A new source value, `federated`, for requests that arrive this way. They have no local requester.
 - The outgoing queue is encrypted like message bodies.
 
+### How a received request is created
+
+The hub's ordinary create path cannot hold a federated request: it needs a requester or a guest address, and it works out the recipient from the requester, which for no requester is the origin platform. Receiving therefore has its own path:
+
+- A dedicated intake service, used only by the federation endpoint. No form, API resource or email route can set `source: federated`.
+- A requester and a guest address are not required when the source is `federated`, and only then.
+- The recipient is the local platform that owns the authenticated connection. The origin is the connected platform. Neither is read from the request body, and the automatic recipient rule does not run for this source.
+- Nothing is emailed to anyone on the other server. Replies are collected by its scheduled check.
+
 ## Access rules
 
 | Who | May |
