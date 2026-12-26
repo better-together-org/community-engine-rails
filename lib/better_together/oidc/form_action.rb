@@ -6,8 +6,8 @@ module BetterTogether
     # forms end up: a client's registered redirect origin, and the providers our sign-in buttons lead to.
     module FormAction
       LOGOUT_RETURN = 'better_together.oidc_logout_return'
-      # A host name or IP literal and nothing else: a ";" or "," would break the header for every page.
-      HOST = /\A(?:[a-z0-9._-]+|\[[0-9a-f:.]+\])\z/i
+      # A host name or IPv4 address only: a ";" or "," would break the header, and it cannot express IPv6.
+      HOST = /\A[a-z0-9._-]+\z/i
 
       def self.sources(controller)
         # A response with no controller hands the request itself to the policy.
@@ -60,15 +60,21 @@ module BetterTogether
       end
 
       def self.provider_addresses(domain)
-        BetterTogether::User.omniauth_providers.flat_map do |key|
-          provider = BetterTogether::IdentityProviders.find(key)
-          next [] unless provider
+        BetterTogether::User.omniauth_providers.flat_map { |key| addresses_for(key, domain) }
+      end
 
-          credentials = BetterTogether::IdentityProviderCredentials
-          next credentials.choices(key, domain:).map(&:issuer) if provider.requires_issuer
+      # Each provider on its own: a broken record must not take the other providers with it.
+      def self.addresses_for(key, domain)
+        provider = BetterTogether::IdentityProviders.find(key)
+        return [] unless provider
 
-          credentials.configured?(key, domain:) ? [provider.platform_url] : []
-        end
+        credentials = BetterTogether::IdentityProviderCredentials
+        return credentials.choices(key, domain:).map(&:issuer) if provider.requires_issuer
+
+        credentials.configured?(key, domain:) ? [provider.platform_url] : []
+      rescue StandardError => e
+        Rails.logger.warn("Sign-in form-action source for #{key} skipped: #{e.class}")
+        []
       end
 
       # One unreadable address is skipped, so it cannot take the others with it.
