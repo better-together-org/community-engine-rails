@@ -80,6 +80,33 @@ resources:
           - {states: [unconfirmed], personas: [platform_manager, platform_steward], outcome: deny, rule: default_deny, reason: "Staff see nothing before the address is confirmed."}
           - {outcome: deny, rule: default_deny, reason: "Nothing else grants it."}
 
+  support_guest_request:
+    model: BetterTogether::SupportRequest
+    policy: BetterTogether::SupportRequestPolicy
+    classification: support_correspondence
+    title: Support request by private link
+    states: [unconfirmed, open, closed]
+    permissions: []
+    controllers: [better_together/support_guest_requests]
+    rules:
+      - {id: link_holder, question: "Does the actor hold the emailed link of a request made without an account?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      guest_show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: allow, rule: link_holder, reason: "The link holder reads the request and its replies, never internal notes. The controller checks the link."}
+      guest_confirm:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [unconfirmed], outcome: allow, rule: link_holder, reason: "The link holder confirms the address."}
+          - {outcome: deny, rule: default_deny, reason: "There is nothing left to confirm."}
+      guest_reply:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {states: [open], outcome: allow, rule: link_holder, reason: "The link holder replies to and closes a confirmed, open request."}
+          - {outcome: deny, rule: default_deny, reason: "Unconfirmed and closed requests take no replies."}
+
   support_message:
     model: BetterTogether::SupportMessage
     policy: BetterTogether::SupportMessagePolicy

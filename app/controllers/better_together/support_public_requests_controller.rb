@@ -8,6 +8,8 @@ module BetterTogether
     # Host apps may set this, or override +validate_captcha_if_enabled?+, to add a captcha.
     class_attribute :captcha_validation_proc, default: nil
 
+    # People locked out of a private platform must still be able to ask for help.
+    skip_before_action :check_platform_privacy
     before_action :send_members_to_their_form, only: %i[new create]
     before_action :disallow_robots
     after_action :verify_authorized, except: :sent

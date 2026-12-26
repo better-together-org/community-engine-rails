@@ -81,7 +81,8 @@ RSpec.describe 'Support without an account', :no_auth, :support_platforms do
 
     expect(dom.text).to include('Try a reset', 'That worked')
     expect(dom.text).not_to include('Staff whisper')
-    expect(response.headers['Referrer-Policy']).to eq('no-referrer')
+    expect(response.headers['Referrer-Policy']).to eq('strict-origin')
+    expect(dom.at_css('body')['data-link-metrics-url']).to be_nil
 
     post better_together.close_support_guest_request_path(locale:), params: { token: }
     expect(support_request.reload).to be_status_closed
@@ -113,6 +114,30 @@ RSpec.describe 'Support without an account', :no_auth, :support_platforms do
 
     expect(response).to redirect_to(better_together.support_contact_sent_path(locale:))
     expect(filed.count).to eq(3)
+  end
+
+  it 'stays usable when the platform is private' do
+    host.update!(privacy: 'private')
+
+    get better_together.support_path(locale:)
+    expect(response).to have_http_status(:ok)
+
+    submit
+    get better_together.support_guest_request_path(token: confirmation_token, locale:)
+    expect(dom.at_css('#confirm-support-request-btn')).to be_present
+  end
+
+  it 'does not sign a deleted staff answer with the asker name' do
+    submit
+    token = confirmation_token
+    post better_together.confirm_support_guest_request_path(locale:), params: { token: }
+    create(:better_together_support_message, support_request: filed.sole, body: 'Try a reset')
+      .update_columns(author_id: nil)
+
+    get better_together.support_guest_request_path(token:, locale:)
+
+    names = dom.css('.support-message-author').map { |node| node.text.strip }
+    expect(names).to eq(['Pat', I18n.t('better_together.support_requests.show.unknown_author')])
   end
 
   it 'removes requests left unconfirmed for a week' do

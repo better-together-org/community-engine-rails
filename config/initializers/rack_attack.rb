@@ -172,7 +172,7 @@ module Rack
 
     # Public help requests send email to an address the sender types.
     throttle('support_public/ip', limit: 5, period: 10.minutes) do |req|
-      req.ip if req.path.end_with?('/support/contact') && req.post?
+      req.ip if req.post? && req.path.match?(%r{/support/contact(\.\w+)?/?\z})
     end
 
     throttle('support_guest/ip', limit: 10, period: 1.minute) do |req|
