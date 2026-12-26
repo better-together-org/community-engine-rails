@@ -147,7 +147,7 @@ RSpec.describe 'Signing in with a second factor', :no_auth do
         token = response.headers['Authorization']
         expect(token).to be_present
 
-        get '/api/v1/communities', headers: { 'Authorization' => token, 'Accept' => 'application/vnd.api+json' }
+        get '/api/v1/quotas', headers: { 'Authorization' => token, 'Accept' => 'application/vnd.api+json' }
         expect(response).to have_http_status(:ok)
       end
     end

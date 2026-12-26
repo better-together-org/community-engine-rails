@@ -12,16 +12,15 @@ module BetterTogether
         protect_from_forgery with: :null_session, if: -> { request.format.json? }
 
         skip_before_action :check_platform_privacy, raise: false
-        # #create checks the credentials itself. Devise's params sign-in would otherwise run first.
-        skip_before_action :allow_params_authentication!, raise: false
         prepend_before_action :authenticate_api_user!, only: :destroy
+        # Devise's own params sign-in can run before #create, so the code is checked ahead of everything.
+        prepend_before_action :check_second_factor, only: :create
         skip_before_action :verify_signed_out_user, only: :destroy
 
         def create
           self.resource = find_resource
 
           return render_invalid_credentials unless valid_credentials?(resource)
-          return render_second_factor_refused unless second_factor_passed?(resource)
 
           sign_in(resource_name, resource)
           respond_with(resource)
@@ -51,20 +50,23 @@ module BetterTogether
           resource&.valid_password?(password) && resource.active_for_authentication?
         end
 
-        def second_factor_passed?(resource)
-          return true unless resource.second_factor?
+        # Asked only once the password is right, so the answer tells a stranger nothing.
+        def check_second_factor
+          resource = find_resource
+          return unless resource&.second_factor? && valid_credentials?(resource)
+          return request.env[SecondFactorGate::ENV_PASSED] = resource.id if second_factor_code_good?(resource)
 
+          render json: { error: I18n.t('devise.failure.second_factor_required'), code: 'second_factor_required' },
+                 status: :unauthorized
+        end
+
+        def second_factor_code_good?(resource)
           code = params.dig(:user, :otp_attempt).presence
           return false unless code && SecondFactorGate.attempt_allowed?(resource)
           return false unless resource.verify_second_factor!(code)
 
           SecondFactorGate.clear_attempts(resource)
-          request.env[SecondFactorGate::ENV_PASSED] = resource.id
-        end
-
-        def render_second_factor_refused
-          render json: { error: I18n.t('devise.failure.second_factor_required'), code: 'second_factor_required' },
-                 status: :unauthorized
+          true
         end
 
         def render_invalid_credentials
