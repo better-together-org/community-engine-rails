@@ -81,7 +81,8 @@ module BetterTogether
         when BetterTogether::Content::ChecklistBlock then checklist_fingerprint(block.checklist)
         when BetterTogether::Content::NavigationAreaBlock then navigation_area_fingerprint(block.navigation_area)
         when BetterTogether::Content::ImageGalleryBlock then gallery_fingerprint(block)
-        when BetterTogether::Content::FileDownloadBlock then upload_fingerprint(block.upload)
+        when BetterTogether::Content::FileDownloadBlock, BetterTogether::Content::PdfReaderBlock
+          upload_fingerprint(block.upload)
         end
       end
 
