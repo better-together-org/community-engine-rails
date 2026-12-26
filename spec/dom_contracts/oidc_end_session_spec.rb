@@ -32,5 +32,6 @@ RSpec.describe 'Provider sign-out DOM contract', :as_platform_manager, type: :re
     %w[issuer discovery community post-logout].each do |part|
       expect(details.at_css("#oauth-application-#{part}")).to be_present
     end
+    expect(parsed_response.at_css('#oauth-application-secret-hidden')).to be_present
   end
 end

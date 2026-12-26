@@ -30,7 +30,10 @@ module BetterTogether
     def resource_params
       permitted = super
       scopes = params.dig(param_name, :scopes)
-      permitted[:scopes] = scopes.compact_blank.join(' ') if scopes.is_a?(Array)
+      # No scope at all would be read as every scope, so an empty choice gets the default one.
+      if scopes.is_a?(Array)
+        permitted[:scopes] = scopes.compact_blank.join(' ').presence || ::Doorkeeper.config.default_scopes.to_s
+      end
       permitted
     end
 

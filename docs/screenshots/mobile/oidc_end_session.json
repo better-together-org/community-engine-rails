@@ -1,7 +1,7 @@
 {
   "name": "oidc_end_session",
   "device": "mobile",
-  "url": "/api/oauth/end_session?client_id=3bG1hqADu1kSkM-RDN2dIQ5abjTOZrYf9swYYV45SvI&locale=en&post_logout_redirect_uri=https%3A%2F%2Fclient.example.test%2Foidc-signed-out",
+  "url": "/api/oauth/end_session?client_id=3frbDPfJh8hWcOQuZSyobNHD7UQAf4-ylSCN9AV49mc&locale=en&post_logout_redirect_uri=https%3A%2F%2Fclient.example.test%2Foidc-signed-out",
   "title": "Test Host Community",
   "locale": "en",
   "role": "platform_manager",

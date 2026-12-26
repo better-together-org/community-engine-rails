@@ -42,7 +42,7 @@
     </p>
   <% end %>
   <% destination = URI.parse(@pre_auth.redirect_uri) %>
-  <% if destination.is_a?(URI::HTTP) %>
+  <% if destination.scheme != 'urn' %>
     <p class="text-body-secondary" id="oidc-consent-destination">
       <%= t('better_together.oidc.authorize.returns_to',
             address: BetterTogether::Oidc::FormAction.origin_of(destination)) %>
