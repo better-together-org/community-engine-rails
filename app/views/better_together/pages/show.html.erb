@@ -1,9 +1,11 @@
+<% head_title = @page.seo_title.presence || @page.title %>
+
 <% content_for :page_title do %>
-  <%= @page.title %>
+  <%= head_title %>
 <% end %>
 
 <% content_for :og_title do %>
-  <%= t('og.page.title', title: @page.title, platform_name: host_platform.name) %>
+  <%= t('og.page.title', title: head_title, platform_name: host_platform.name) %>
 <% end %>
 
 <% content_for :og_description do %>
