@@ -299,6 +299,7 @@ uk:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Переклади багатого тексту
+        seo_title: Заголовок для пошуку та браузера
         show_title: Показати Заголовок
         slug: Слаг
         slugs: Слаги
@@ -1559,6 +1560,7 @@ uk:
         edit_conversation: Редагувати розмову
         leave_conversation: Покинути розмову
         options_tooltip: Параметри розмови
+        report_participant: Поскаржитися на %{name}
       empty:
         no_messages: Повідомлень поки що немає. Чому б не почати розмову?
       errors:
@@ -2523,6 +2525,14 @@ uk:
         matches_offer: 'Matches offer:'
         matches_request: 'Matches request:'
         none: No matches found right now.
+        notification:
+          not_visible: У вас є збіг, але інший допис вам недоступний.
+          title: Знайдено новий збіг
+          your_offer_html: Ваша пропозиція %{offer} збігається із запитом %{request}.
+          your_request_html: Ваш запит %{request} збігається з пропозицією %{offer}.
+        privacy_hint: Приватний допис також бере участь у пошуку збігів. Ви отримуєте
+          сповіщення про збіги з дописами, які можете відкрити. Тих, хто не може відкрити
+          ваш допис, про нього не сповіщають.
         title: Potential Matches
       nav:
         agreements: Agreements
@@ -4335,9 +4345,19 @@ uk:
       article_by: "%{title} — %{names}"
       breadcrumb: Навігаційний ланцюжок
       contents: Зміст
+      contributors_tab: Учасники
       download_pdf: Завантажити PDF (%{size})
       draft: Чернетка
       edited_by: 'Редакція: %{names}'
+      facts:
+        editor:
+          few: Редактори
+          many: Редакторів
+          one: Редактор
+          other: Редактори
+        length: Обсяг
+        pdf: PDF
+        published: Опубліковано
       file: Читати цей випуск
       form:
         add_article: Додати статтю
@@ -4369,8 +4389,21 @@ uk:
         not_a_pdf: має бути PDF
         order: Порядок
         page_count: Кількість сторінок
+        page_image_name: 'Ці назви файлів не закінчуються номером сторінки: %{name}'
+        page_image_repeated: 'Два з цих файлів мають однаковий номер сторінки: %{name}'
+        page_images: Зображення сторінок
+        page_images_count:
+          few: 'Зараз зображень сторінок: %{count}.'
+          many: 'Зараз зображень сторінок: %{count}.'
+          one: Зараз 1 зображення сторінки.
+          other: 'Зараз зображень сторінок: %{count}.'
+          zero: Зображень сторінок ще немає.
+        page_images_help: Зображення окремих сторінок, які показуються поруч з учасниками
+          цієї сторінки. Закінчуйте назву кожного файлу номером сторінки, наприклад
+          page-3.jpg.
         published_at: Опублікувати
         remove_article: Прибрати статтю
+        remove_page_images: Вилучити поточні зображення сторінок
         save: Зберегти
         send_file: Або додати PDF
         start_page: Початкова сторінка
@@ -4387,17 +4420,20 @@ uk:
       neighbours: Попередній і наступний
       no_issues: Ще не опубліковано жодного випуску.
       none: Видань ще немає.
+      overview_tab: Огляд
       page_number: Сторінка %{number}
       page_total:
         few: "%{count} сторінки"
         many: "%{count} сторінок"
         one: "%{count} сторінка"
         other: "%{count} сторінок"
+      page_unknown: Сторінку не визначено
       read_from_page: Читати %{title} зі сторінки %{number}
       report: Поскаржитися на цей випуск
       role_total: "%{role}: %{count}"
       title: Видання
       volume_number: Том %{number}
+      whole_issue: Увесь випуск
     quota_grants:
       created: Грант квоти створено.
       edit:
@@ -5053,6 +5089,9 @@ uk:
         description_html: Опис у форматі з багатим текстом (підтримує форматування;
           має бути заповнена щонайменше одна локаль)
         name: Введіть ім'я (потрібно заповнити принаймні одну локаль)
+        seo_title: Необов’язково. Відображається у вкладці браузера, результатах пошуку
+          та попередньому перегляді посилань замість назви сторінки. Після нього додається
+          назва платформи.
         slug: URL‑friendly identifier (unique across locales)
       unpublished: Неопублікований
     short_links:

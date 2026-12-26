@@ -25,7 +25,7 @@ module BetterTogether
           viewer_scoped
           attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title
           protectable
-          translated :title, :content
+          translated :title, :content, :seo_title
           reference :community, to: :community, optional: true
           reference :sidebar_nav, to: :navigation_area, optional: true
           attachment :feature_image

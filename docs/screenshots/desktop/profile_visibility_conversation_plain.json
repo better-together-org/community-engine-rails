@@ -1,0 +1,11 @@
+{
+  "name": "profile_visibility_conversation_plain",
+  "device": "desktop",
+  "url": "/en/conversations/cf3d1ce0-a823-491b-b9ad-b9f26a1af25e",
+  "title": "Planning the garden | Conversations | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_conversation_spec.rb"
+}

@@ -24,6 +24,7 @@ RSpec.describe 'Documentation screenshots for publication pages', # rubocop:disa
       cover = Rails.root.join('../fixtures/files/publication_cover.png')
       records[:issue].update!(page_count: 30)
       records[:issue].cover_image.attach(io: cover.open, filename: 'cover.png', content_type: 'image/png')
+      create(:better_together_publication_issue_page, issue: records[:issue], number: 3)
     end
   end
 
@@ -43,6 +44,14 @@ RSpec.describe 'Documentation screenshots for publication pages', # rubocop:disa
         expect(page).to have_css(selector)
         after_visit&.call
       end
+    end
+  end
+
+  # The cover's resized copy is made on first request, so the shot waits for it.
+  def wait_for_cover
+    expect(page).to have_css('img.publication-issue-cover')
+    Timeout.timeout(20) do
+      sleep 0.1 until page.evaluate_script("document.querySelector('img.publication-issue-cover').naturalWidth > 0")
     end
   end
 
@@ -68,7 +77,18 @@ RSpec.describe 'Documentation screenshots for publication pages', # rubocop:disa
   it 'captures an issue' do # rubocop:disable RSpec/NoExpectationExample
     seed_issue
     capture_page('publication_issue', better_together.publication_issue_path('field-notes', 4, 2, locale:),
-                 '.pdf-reader-block', 'Read or download the file; contents link to each article.')
+                 '.pdf-reader-block', 'Read or download the file; contents link to each article.') do
+      wait_for_cover
+    end
+  end
+
+  it 'captures the contributors tab' do # rubocop:disable RSpec/NoExpectationExample
+    seed_issue
+    capture_page('publication_contributors', better_together.publication_issue_path('field-notes', 4, 2, locale:),
+                 '#publication-contributors-tab', 'Who worked on each page, with a picture of the page.') do
+      find('#publication-contributors-tab').click
+      expect(page).to have_css('#publication-contributors.active .publication-page-thumb')
+    end
   end
 
   it 'captures search results' do # rubocop:disable RSpec/NoExpectationExample
@@ -83,7 +103,7 @@ RSpec.describe 'Documentation screenshots for publication pages', # rubocop:disa
 
     click_link 'Read online'
     within_frame(find('.pdf-reader-block__frame iframe')) { expect(page).to have_css('.textLayer span', wait: 20) }
-    page.execute_script("document.querySelector('.pdf-reader-block').scrollIntoView({block: 'start', behavior: 'instant'})")
+    page.execute_script("document.querySelector('.pdf-reader-block__frame').scrollIntoView({block: 'start', behavior: 'instant'})")
   end
 
   it 'captures the open reader' do # rubocop:disable RSpec/NoExpectationExample

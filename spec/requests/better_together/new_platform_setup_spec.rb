@@ -104,6 +104,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { locale: locale.to_s }
       post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
            params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
 
       draft.reload
       expect(draft.name).to eq(valid_identity_params[:name])
@@ -118,8 +119,56 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { locale: locale.to_s }
       post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
            params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
 
       expect(draft.reload.primary_community.name).to eq(valid_identity_params[:name])
+    end
+
+    it 'replaces the placeholder identifier and address slug with ones from the chosen name' do
+      post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
+           params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
+
+      platform = BetterTogether::Platform.find(draft.id)
+      expected = valid_identity_params[:name].parameterize
+      expect(platform.identifier).to eq(expected)
+      expect(platform.to_param).to eq(expected)
+      expect(platform.primary_community.identifier).to start_with(expected)
+      expect(BetterTogether::Wizard.for_platform(platform).first.success_path).to include(expected)
+      expect(response.location).to include(expected)
+    end
+
+    it 'gives the platform community the privacy chosen for the platform' do
+      agreement = BetterTogether::ChecksRequiredAgreements.public_publishing_agreement
+      manager = BetterTogether::User.find_by(email: 'manager@example.test').person
+      create(:better_together_agreement_participant, agreement:, participant: manager, accepted_at: Time.current)
+
+      post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
+           params: { platform: valid_identity_params.merge(privacy: 'public') }
+
+      platform = BetterTogether::Platform.find(draft.id)
+      expect([platform.privacy, platform.primary_community.privacy]).to eq(%w[public public])
+    end
+
+    it 'keeps identifiers unique when two platforms share a name' do
+      create(:better_together_platform, name: valid_identity_params[:name],
+                                        identifier: valid_identity_params[:name].parameterize)
+
+      post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
+           params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
+
+      expect(BetterTogether::Platform.find(draft.id).identifier).to eq("#{valid_identity_params[:name].parameterize}-2")
+    end
+
+    it 'offers the publishing agreement on the identity step' do
+      post better_together.new_platform_setup_step_update_welcome_path(platform_id: draft.to_param, locale:),
+           params: { locale: locale.to_s }
+      get better_together.new_platform_setup_step_platform_identity_path(platform_id: draft.to_param, locale:)
+
+      agreement = BetterTogether::ChecksRequiredAgreements.public_publishing_agreement
+      skip 'no publishing agreement seeded' unless agreement
+      expect(response.body).to include(%(data-agreement-identifier="#{agreement.identifier}"))
     end
 
     it 'skips the domain step without creating an extra domain and advances to steward_account' do
@@ -127,6 +176,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { locale: locale.to_s }
       post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
            params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
 
       expect do
         post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:),
@@ -143,6 +193,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { locale: locale.to_s }
       post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
            params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
 
       expect do
         post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:),
@@ -162,6 +213,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { locale: locale.to_s }
       post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
            params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
       post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }
 
@@ -235,6 +287,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { locale: locale.to_s }
       post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
            params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
       post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }
       post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
@@ -343,6 +396,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { platform: { name: "Tenant #{platform_suffix}", description: 'A place.',
                                  host_url: "https://tenant-#{platform_suffix}.example.com",
                                  time_zone: 'UTC', privacy: 'private' } }
+      draft.reload # the wizard now addresses the platform by its chosen name
       post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }
       post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
@@ -471,6 +525,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
            params: { locale: locale.to_s }
       post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
            params: { platform: valid_identity_params }
+      draft.reload # the wizard now addresses the platform by its chosen name
       post better_together.new_platform_setup_step_create_domain_path(platform_id: draft.to_param, locale:),
            params: { skip_step: '1' }
       post better_together.new_platform_setup_step_create_steward_account_path(platform_id: draft.to_param, locale:),
@@ -540,6 +595,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       before do
         post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
              params: { platform: invalid_identity_params }
+        draft.reload # the wizard now addresses the platform by its chosen name
       end
 
       it 'does not update the draft platform name' do
@@ -573,6 +629,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       before do
         post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
              params: { platform: valid_identity_params }
+        draft.reload # the wizard now addresses the platform by its chosen name
       end
 
       it 'does not create a duplicate domain' do
@@ -621,6 +678,7 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       before do
         post better_together.new_platform_setup_step_create_platform_identity_path(platform_id: draft.to_param, locale:),
              params: { platform: valid_identity_params }
+        draft.reload # the wizard now addresses the platform by its chosen name
       end
 
       it 'does not create a user' do

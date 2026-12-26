@@ -77,6 +77,32 @@ RSpec.describe 'Reading publications', :accessibility, :js, retry: 0 do
     end
   end
 
+  it 'switches between overview and contributors by keyboard (AC-P13)' do
+    visit better_together.publication_issue_path('field-notes', 4, 2, locale:)
+    find('#publication-contributors-tab').send_keys(:enter)
+
+    expect(page).to have_css('#publication-contributors.active .publication-contributor-group')
+    expect_accessible_and_fitting
+  end
+
+  it 'stays readable in dark mode on each publication page (AC-P13)' do
+    [better_together.publications_path(locale:), better_together.publication_path('field-notes', locale:),
+     better_together.publication_volume_path('field-notes', 4, locale:),
+     better_together.publication_issue_path('field-notes', 4, 2, locale:),
+     better_together.search_path(locale:, q: 'Chanterelle'),
+     better_together.person_path(records[:writer], locale:)].each do |path|
+      visit path
+      expect(page).to have_css('h1, main')
+      page.execute_script("document.documentElement.setAttribute('data-bs-theme', 'dark')")
+      expect(page).to be_axe_clean.according_to(*wcag)
+      next unless page.has_css?('#publication-contributors-tab', wait: 0)
+
+      find('#publication-contributors-tab').click
+      expect(page).to have_css('#publication-contributors.active')
+      expect(page).to be_axe_clean.according_to(*wcag)
+    end
+  end
+
   it 'says so, accessibly, when a publication has no issues (AC-P13)' do
     BetterTogether::PublicationIssue.find_each(&:destroy!)
     visit better_together.publication_path('field-notes', locale:)

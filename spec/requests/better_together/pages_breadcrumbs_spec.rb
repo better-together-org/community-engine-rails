@@ -44,6 +44,21 @@ RSpec.describe 'Page breadcrumbs', :as_platform_manager do
     end
   end
 
+  context 'with nested slugs' do
+    it 'follows the pages above it, nearest last, with links' do
+      make_page('foray-past', 'Past forays')
+      year = make_page('foray-past-year', 'Foray 2025')
+      year.update!(slug: 'foray-past/2025') # nested slugs come from imports and the page form
+      expect(year.slug).to eq('foray-past/2025')
+
+      get better_together.render_page_path(path: year.slug, locale:)
+      doc = Nokogiri::HTML(response.body)
+
+      expect(crumbs(doc)).to eq([I18n.t('breadcrumbs.home'), 'Past forays', 'Foray 2025'])
+      expect(doc.css('#breadcrumbs-list a').map { |a| a['href'] }.last).to end_with('/foray-past')
+    end
+  end
+
   context 'without navigation entries' do
     it 'shows Home then the page for a page outside any navigation tree' do
       lone = make_page('foray-lonely', 'Lonely page')

@@ -26,11 +26,16 @@ RSpec.describe 'Publication pages DOM contract', type: :request do
     issue, article = records.values_at(:issue, :article)
     page = rendered(better_together.publication_issue_path('field-notes', 4, 2, locale:))
 
-    expect(page.css('nav .breadcrumb-item').size).to eq(4)
+    expect(page.css('nav .breadcrumb-item').map { |crumb| crumb.text.squish })
+      .to eq(['Home', records[:publication].title, 'Volume 4', 'Issue 2'])
     expect(page.css('nav.publication-neighbours a.publication-all')).to be_one
     expect(page.css("##{dom_id(issue)} .pdf-reader-block a.pdf-reader-block__open[aria-controls='#{dom_id(issue, :reader)}']"))
       .to be_one
-    expect(page.css("##{dom_id(issue, :credits)} dt")).to be_one
-    expect(page.css("##{dom_id(article)} ##{dom_id(article, :credits)}")).to be_one
+    expect(page.css("##{dom_id(issue)} .publication-issue-summary dl.publication-issue-facts + .pdf-reader-block__actions"))
+      .to be_one
+    expect(page.css("##{dom_id(issue)} .pdf-reader-block > ##{dom_id(issue, :reader)}")).to be_one
+    expect(page.css('#publication-contributors-tab[aria-controls="publication-contributors"]')).to be_one
+    expect(page.css("#publication-overview ##{dom_id(article)}")).to be_one
+    expect(page.css("#publication-contributors ##{dom_id(issue, 'contributors_3')}")).to be_one
   end
 end

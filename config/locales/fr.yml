@@ -299,6 +299,7 @@ fr:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Traductions de texte enrichi
+        seo_title: Titre pour la recherche et le navigateur
         show_title: Afficher le Titre
         slug: Identifiant URL
         slugs: Identifiants URL
@@ -1565,6 +1566,7 @@ fr:
         edit_conversation: Modifier la conversation
         leave_conversation: Quitter la conversation
         options_tooltip: Options de la conversation
+        report_participant: Signaler %{name}
       empty:
         no_messages: Aucun message pour l'instant. Pourquoi ne pas commencer la conversation
           ?
@@ -2512,6 +2514,15 @@ fr:
         matches_offer: 'Correspond à l''offre :'
         matches_request: 'Correspond à la demande :'
         none: Aucune correspondance trouvée pour l'instant.
+        notification:
+          not_visible: Vous avez une correspondance, mais l’autre publication ne vous
+            est pas visible.
+          title: Nouvelle correspondance
+          your_offer_html: Votre offre %{offer} correspond à la demande %{request}.
+          your_request_html: Votre demande %{request} correspond à l’offre %{offer}.
+        privacy_hint: Une publication privée est quand même mise en correspondance.
+          Vous êtes informé des correspondances avec les publications que vous pouvez
+          ouvrir. Les personnes qui ne peuvent pas ouvrir la vôtre n’en sont pas informées.
         title: Correspondances potentielles
       nav:
         agreements: Accords
@@ -4371,9 +4382,17 @@ fr:
       article_by: "%{title}, par %{names}"
       breadcrumb: Fil d’Ariane
       contents: Sommaire
+      contributors_tab: Collaborateurs
       download_pdf: Télécharger le PDF (%{size})
       draft: Brouillon
       edited_by: 'Édition : %{names}'
+      facts:
+        editor:
+          one: Rédacteur en chef
+          other: Rédacteurs en chef
+        length: Longueur
+        pdf: PDF
+        published: Publié
       file: Lire ce numéro
       form:
         add_article: Ajouter un article
@@ -4407,8 +4426,20 @@ fr:
         not_a_pdf: doit être un PDF
         order: Ordre
         page_count: Nombre de pages
+        page_image_name: 'Ces noms de fichier ne se terminent pas par un numéro de
+          page : %{name}'
+        page_image_repeated: 'Deux de ces fichiers ont le même numéro de page : %{name}'
+        page_images: Images des pages
+        page_images_count:
+          one: 1 image de page actuellement.
+          other: "%{count} images de pages actuellement."
+          zero: Aucune image de page pour le moment.
+        page_images_help: Images de pages, affichées avec les collaborateurs de la
+          page. Terminez chaque nom de fichier par son numéro de page, par exemple
+          page-3.jpg.
         published_at: Publier le
         remove_article: Retirer l’article
+        remove_page_images: Retirer les images de pages actuelles
         save: Enregistrer
         send_file: Ou ajouter un PDF
         start_page: Page de début
@@ -4423,15 +4454,18 @@ fr:
       neighbours: Précédent et suivant
       no_issues: Aucun numéro n’a encore été publié.
       none: Il n’y a pas encore de publications.
+      overview_tab: Aperçu
       page_number: Page %{number}
       page_total:
         one: "%{count} page"
         other: "%{count} pages"
+      page_unknown: Page non précisée
       read_from_page: Lire %{title} à partir de la page %{number}
       report: Signaler ce numéro
       role_total: "%{role} : %{count}"
       title: Publications
       volume_number: Volume %{number}
+      whole_issue: Tout le numéro
     quota_grants:
       created: Dérogation de quota créée.
       edit:
@@ -5099,6 +5133,9 @@ fr:
         description_html: Description enrichie (mise en forme possible); au moins
           une langue doit être remplie)
         name: Entrez un nom (au moins une langue doit être remplie)
+        seo_title: Facultatif. Affiché dans l’onglet du navigateur, les résultats
+          de recherche et les aperçus de liens à la place du titre de la page. Le
+          nom de la plateforme est ajouté à la suite.
         slug: Identifiant URL-friendly (unique entre les langues)
       unpublished: Non publié
     short_links:

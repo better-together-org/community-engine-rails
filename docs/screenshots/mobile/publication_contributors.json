@@ -1,0 +1,48 @@
+{
+  "name": "publication_contributors",
+  "device": "mobile",
+  "url": "/en/publications/field-notes/volumes/4/issues/2",
+  "title": "Autumn issue | Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
+  "callouts": [
+    {
+      "selector": "#publication-contributors-tab",
+      "title": "Publications",
+      "bullets": [
+        "Who worked on each page, with a picture of the page."
+      ],
+      "target": {
+        "x": 121.328125,
+        "y": 761.390625,
+        "width": 162.71875,
+        "height": 42.0,
+        "right": 284.046875,
+        "bottom": 803.390625,
+        "center_x": 202.6875,
+        "center_y": 782.390625
+      },
+      "avoid": {
+        "x": 121.328125,
+        "y": 761.390625,
+        "width": 162.71875,
+        "height": 42.0,
+        "right": 284.046875,
+        "bottom": 803.390625,
+        "center_x": 202.6875,
+        "center_y": 782.390625
+      },
+      "placement": {
+        "side": "above",
+        "x": 67.69,
+        "y": 583.39,
+        "width": 270.0,
+        "height": 158,
+        "score": 761.390625
+      }
+    }
+  ]
+}

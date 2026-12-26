@@ -17,23 +17,23 @@
       ],
       "target": {
         "x": 64.5,
-        "y": 78.65625,
+        "y": 0,
         "width": 1296.0,
-        "height": 1299.4375,
+        "height": 1457,
         "right": 1360.5,
-        "bottom": 1378.09375,
+        "bottom": 1457,
         "center_x": 712.5,
-        "center_y": 728.375
+        "center_y": 728.5
       },
       "avoid": {
         "x": 64.5,
-        "y": 78.65625,
+        "y": 0,
         "width": 1296.0,
-        "height": 1299.4375,
+        "height": 1457,
         "right": 1360.5,
-        "bottom": 1378.09375,
+        "bottom": 1457,
         "center_x": 712.5,
-        "center_y": 728.375
+        "center_y": 728.5
       },
       "placement": {
         "side": "floating",

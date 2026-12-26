@@ -8,25 +8,34 @@
   <%= render 'better_together/publications/breadcrumbs',
              publication: @publication, volume: @volume, current: issue_label(@issue) %>
 
-  <header class="mb-4">
-    <h1><%= @issue.to_s %></h1>
-    <div class="d-flex flex-column flex-sm-row gap-3">
-      <% if @issue.cover_image.attached? %>
-        <%= cover_image_tag(@issue, class: 'publication-cover-thumb publication-issue-cover rounded align-self-start',
-                                    alt: '', width: 300, height: 400) %>
-      <% end %>
-      <div>
-        <p class="text-body-secondary mb-2 publication-issue-meta">
-          <%= [publication_date(@issue.issue_date), publication_page_count(@issue)].compact.join(" \u00b7 ") %>
+  <%# The reader's buttons sit beside the cover and its frame below, so one wrapper holds both. %>
+  <%= tag.div(class: ('pdf-reader-block' if readable), **(readable ? pdf_reader_attributes(@issue.to_s) : {})) do %>
+    <header class="publication-issue-header mb-4">
+      <h1><%= @issue.to_s %></h1>
+      <div class="d-flex flex-column flex-md-row gap-4">
+        <% if @issue.cover_image.attached? %>
+          <%= cover_image_tag(@issue, class: 'publication-issue-cover rounded align-self-start',
+                                      alt: '', width: 600, height: 800) %>
+        <% end %>
+        <div class="publication-issue-summary">
           <% unless @issue.published? %>
-            <span class="badge text-bg-warning"><%= t('better_together.publications.draft') %></span>
+            <p><span class="badge text-bg-warning"><%= t('better_together.publications.draft') %></span></p>
           <% end %>
-        </p>
-        <div class="trix-content"><%= @issue.overview %></div>
-        <%= render 'better_together/shared/credits', record: @issue %>
+          <%= render 'better_together/publication_issues/facts', issue: @issue, upload:, readable: %>
+          <% if readable %>
+            <%= render 'better_together/shared/pdf_reader_actions',
+                       upload:, label: @issue.to_s, frame_id: dom_id(@issue, :reader), caption: false, outline: 'primary',
+                       download_label: t('better_together.publications.download_pdf',
+                                         size: number_to_human_size(upload.byte_size)) %>
+          <% end %>
+          <div class="trix-content mt-3"><%= @issue.overview %></div>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
+    <% if readable %>
+      <%= render 'better_together/shared/pdf_reader_frame', frame_id: dom_id(@issue, :reader) %>
+    <% end %>
+  <% end %>
 
   <% if current_person && policy(@issue).update? %>
     <div class="d-flex flex-wrap gap-2 mb-3 publication-actions">
@@ -37,39 +46,46 @@
     </div>
   <% end %>
 
-  <% if readable %>
-    <section class="mb-4" aria-label="<%= t('better_together.publications.file') %>">
-      <%= render 'better_together/shared/pdf_reader',
-                 upload:, label: @issue.to_s, frame_id: dom_id(@issue, :reader) %>
-    </section>
-  <% end %>
-
-  <% if @articles.any? %>
-    <section aria-labelledby="publication-contents">
-      <h2 class="h4" id="publication-contents"><%= t('better_together.publications.contents') %></h2>
-      <ol class="list-group mb-4">
-        <% @articles.each do |article| %>
-          <li class="list-group-item" id="<%= dom_id(article) %>">
-            <div class="d-flex justify-content-between gap-3 flex-wrap">
-              <h3 class="h6 mb-1"><%= article.title %></h3>
-              <% if article.start_page %>
-                <% page_label = t('better_together.publications.page_number', number: article.start_page) %>
-                <% if readable %>
-                  <%= link_to page_label, pdf_viewer_path(upload, page: article.start_page),
-                              data: { turbo: false, pdf_reader: dom_id(@issue, :reader) },
-                              aria: { label: t('better_together.publications.read_from_page',
-                                               title: article.title, number: article.start_page) } %>
-                <% else %>
-                  <span class="text-body-secondary"><%= page_label %></span>
-                <% end %>
-              <% end %>
-            </div>
-            <div class="trix-content small"><%= article.summary %></div>
-            <%= render 'better_together/shared/credits', record: article %>
-          </li>
-        <% end %>
-      </ol>
-    </section>
+  <% groups = @contributors.groups %>
+  <% first_tab = @articles.any? ? :overview : :contributors %>
+  <% if @articles.any? || groups.any? %>
+    <ul class="nav nav-tabs mb-3 publication-issue-tabs" role="tablist">
+      <% if first_tab == :overview %>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link active" id="publication-overview-tab" data-bs-toggle="tab"
+                  data-bs-target="#publication-overview" role="tab" aria-controls="publication-overview"
+                  aria-selected="true"><%= t('better_together.publications.overview_tab') %></button>
+        </li>
+      <% end %>
+      <% if groups.any? %>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link<%= ' active' if first_tab == :contributors %>" id="publication-contributors-tab" data-bs-toggle="tab"
+                  data-bs-target="#publication-contributors" role="tab" aria-controls="publication-contributors"
+                  aria-selected="<%= first_tab == :contributors %>">
+            <%= t('better_together.publications.contributors_tab') %>
+            <span class="badge text-bg-secondary publication-contributor-count"><%= @contributors.people_count %></span>
+          </button>
+        </li>
+      <% end %>
+    </ul>
+    <div class="tab-content mb-4">
+      <% if first_tab == :overview %>
+        <div class="tab-pane active show" id="publication-overview" role="tabpanel"
+             aria-labelledby="publication-overview-tab" tabindex="0">
+          <h2 class="visually-hidden"><%= t('better_together.publications.contents') %></h2>
+          <%= render 'better_together/publication_issues/overview',
+                     issue: @issue, articles: @articles, upload:, readable: %>
+        </div>
+      <% end %>
+      <% if groups.any? %>
+        <div class="tab-pane<%= ' active show' if first_tab == :contributors %>" id="publication-contributors" role="tabpanel"
+             aria-labelledby="publication-contributors-tab" tabindex="0">
+          <h2 class="visually-hidden"><%= t('better_together.publications.contributors_tab') %></h2>
+          <%= render 'better_together/publication_issues/contributors',
+                     issue: @issue, groups:, pages: @page_images, upload:, readable: %>
+        </div>
+      <% end %>
+    </div>
   <% end %>
 
   <%= render 'better_together/publications/neighbours',

@@ -384,7 +384,7 @@ module BetterTogether
                        'footer .navbar, #app-footer .navbar { --bs-navbar-color: var(--bts-footer-link); ' \
                        '--bs-nav-link-color: var(--bts-footer-link); } ' \
                        'footer .navbar-toggler, #app-footer .navbar-toggler { color: var(--bts-footer-link); }',
-      'font' => 'body { font-family: var(--bts-font); }',
+      'font' => 'body, h1, h2, h3, h4, h5, h6, p { font-family: var(--bts-font); }',
       'radius' => ':root { --bs-border-radius: var(--bts-radius); }'
     }.freeze
 

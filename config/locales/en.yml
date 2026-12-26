@@ -299,6 +299,7 @@ en:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Rich text translations
+        seo_title: Search and browser title
         show_title: Show Title
         slug: Slug
         slugs: Slugs
@@ -1553,6 +1554,7 @@ en:
         edit_conversation: Edit Conversation
         leave_conversation: Leave Conversation
         options_tooltip: Conversation Options
+        report_participant: Report %{name}
       empty:
         no_messages: No messages yet. Why not start the conversation?
       errors:
@@ -2478,6 +2480,14 @@ en:
         matches_offer: 'Matches offer:'
         matches_request: 'Matches request:'
         none: No matches found right now.
+        notification:
+          not_visible: You have a match, but the other post is not visible to you.
+          title: New match found
+          your_offer_html: Your offer %{offer} matches the request %{request}.
+          your_request_html: Your request %{request} matches the offer %{offer}.
+        privacy_hint: A private post is still matched. You are told about matches
+          with posts you can open. People who cannot open your post are not told about
+          it.
         title: Potential Matches
       nav:
         agreements: Agreements
@@ -4261,9 +4271,17 @@ en:
       article_by: "%{title}, by %{names}"
       breadcrumb: Breadcrumb
       contents: Contents
+      contributors_tab: Contributors
       download_pdf: Download PDF (%{size})
       draft: Draft
       edited_by: Edited by %{names}
+      facts:
+        editor:
+          one: Editor
+          other: Editors
+        length: Length
+        pdf: PDF
+        published: Published
       file: Read this issue
       form:
         add_article: Add article
@@ -4295,8 +4313,18 @@ en:
         not_a_pdf: must be a PDF
         order: Order
         page_count: Number of pages
+        page_image_name: 'These file names do not end with a page number: %{name}'
+        page_image_repeated: 'Two of these files have the same page number: %{name}'
+        page_images: Page pictures
+        page_images_count:
+          one: 1 page picture now.
+          other: "%{count} page pictures now."
+          zero: No page pictures yet.
+        page_images_help: Pictures of single pages, shown with that page's contributors.
+          End each file name with its page number, such as page-3.jpg.
         published_at: Publish on
         remove_article: Remove article
+        remove_page_images: Remove the current page pictures
         save: Save
         send_file: Or add a PDF
         start_page: Starting page
@@ -4311,15 +4339,18 @@ en:
       neighbours: Before and after
       no_issues: No issues have been published yet.
       none: There are no publications yet.
+      overview_tab: Overview
       page_number: Page %{number}
       page_total:
         one: "%{count} page"
         other: "%{count} pages"
+      page_unknown: Page not identified
       read_from_page: Read %{title} from page %{number}
       report: Report this issue
       role_total: "%{role}: %{count}"
       title: Publications
       volume_number: Volume %{number}
+      whole_issue: Whole issue
     quota_grants:
       created: Quota grant created.
       edit:
@@ -4967,6 +4998,8 @@ en:
         description_html: Rich-text description (supports formatting; at least one
           locale must be filled)
         name: Enter a name (at least one locale must be filled)
+        seo_title: Optional. Shown in the browser tab, search results and link previews
+          instead of the page title. The platform name is added after it.
         slug: URL‑friendly identifier (unique across locales)
       unpublished: Unpublished
     short_links:

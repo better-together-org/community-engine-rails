@@ -1,5 +1,6 @@
-<%# locals: (record:) %>
+<%# locals: (record:, roles: nil) %>
 <% credits = publication_credits(record) %>
+<% credits = credits.select { |role, _| roles.include?(role) } if roles %>
 <% return if credits.empty? || !contributor_display_visible_for?(record) %>
 
 <dl class="credits row row-cols-auto g-3 mb-0" id="<%= dom_id(record, :credits) %>">

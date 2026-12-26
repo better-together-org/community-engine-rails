@@ -231,7 +231,7 @@ resources:
           - personas: [record_owner]
             outcome: conditional
             rule: self_service
-            condition: The community allows direct join or membership requests.
+            condition: The community allows direct join or membership requests, and the person takes the default member role at the self-service status while not suspended there.
             fixture: deny
             reason: "Joining oneself needs a self-service community; the fixture community requires an invitation."
           - {states: [own], outcome: na}

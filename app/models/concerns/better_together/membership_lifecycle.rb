@@ -6,7 +6,7 @@ module BetterTogether
   #
   # A membership is current only when its status is active and now sits inside starts_at..ends_at. Ending a
   # membership keeps the row as history; the unique key ignores ended rows so the role can be given again.
-  module MembershipLifecycle
+  module MembershipLifecycle # rubocop:todo Metrics/ModuleLength
     extend ActiveSupport::Concern
 
     SOURCES = %w[direct registration invitation request trusted_domain entitlement wizard backfill].freeze
@@ -22,6 +22,7 @@ module BetterTogether
       after_create :record_created_event
       after_update :record_lifecycle_events
       before_destroy :record_removed_event, prepend: true
+      after_save :schedule_permission_cache_expiry
 
       scope :current, -> { where(current_condition) }
       scope :history, -> { where(status: 'ended').or(where.not(ends_at: nil).where(arel_table[:ends_at].lteq(Time.current))) }
@@ -99,6 +100,20 @@ module BetterTogether
       return if starts_at.blank? || ends_at.blank? || ends_at > starts_at
 
       errors.add(:ends_at, :after_starts_at)
+    end
+
+    # Permissions are cached, and nothing commits when a future start or end date arrives, so schedule the expiry.
+    # Read the dates on each save: after_commit would only see the last save's changes.
+    def schedule_permission_cache_expiry
+      return unless saved_change_to_starts_at? || saved_change_to_ends_at?
+
+      times = [starts_at, ends_at].compact.select(&:future?)
+      id = member_id
+      ActiveRecord.after_all_transactions_commit do
+        times.each do |time|
+          BetterTogether::ExpireMemberPermissionCacheJob.set(wait_until: time + 1.second).perform_later(id)
+        end
+      end
     end
 
     def record_created_event

@@ -3,6 +3,7 @@ erDiagram
   Publication ||--o{ PublicationVolume : has
   PublicationVolume ||--o{ PublicationIssue : has
   PublicationIssue ||--o{ PublicationArticle : contains
+  PublicationIssue ||--o{ PublicationIssuePage : "pictured by"
   Upload |o--o{ PublicationIssue : "PDF of"
   Publication ||--o{ Authorship : credits
   PublicationIssue ||--o{ Authorship : credits
@@ -31,4 +32,9 @@ erDiagram
     string identifier "unique per platform"
     integer start_page
     integer position
+  }
+  PublicationIssuePage {
+    uuid platform_id
+    integer number "unique per issue"
+    attachment image
   }

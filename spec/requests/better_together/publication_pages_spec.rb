@@ -30,6 +30,19 @@ RSpec.describe 'Publication pages' do
     expect(response.body).not_to include('publication-report')
   end
 
+  it 'sets out the issue facts and names the file size on its download button' do
+    issue.update!(issue_date: Date.new(2025, 9, 1), page_count: 30)
+    BetterTogether::Authorship.create!(authorable: issue, author: records[:writer], role: 'editor')
+
+    get issue_path
+
+    page = Nokogiri::HTML(response.body)
+    expect(page.css('.publication-issue-facts dt').map(&:text)).to eq(%w[Published Editor PDF])
+    expect(page.css('.publication-issue-facts dd').map { |dd| dd.text.squish })
+      .to include('September 2025', 'Ann Writer', a_string_starting_with('30 pages, '))
+    expect(page.css('.pdf-reader-block__download').text).to include('Download PDF (')
+  end
+
   it 'lists each issue of a volume with its month, editor, length, contents and file' do
     issue.update!(issue_date: Date.new(2025, 9, 1), page_count: 30)
     BetterTogether::Authorship.create!(authorable: issue, author: records[:writer], role: 'editor')

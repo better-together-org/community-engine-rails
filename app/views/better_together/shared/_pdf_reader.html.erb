@@ -1,27 +1,5 @@
 <%# locals: (upload:, label:, frame_id:, start_page: nil) %>
-<% viewer = pdf_viewer_path(upload, page: start_page) %>
-<div class="pdf-reader-block"
-     data-controller="better_together--pdf-reader"
-     data-better_together--pdf-reader-title-value="<%= t('better_together.content.blocks.pdf_reader_block.frame_title', name: label) %>"
-     data-better_together--pdf-reader-close-label-value="<%= t('better_together.content.blocks.pdf_reader_block.close') %>">
-  <div class="pdf-reader-block__actions d-flex flex-wrap gap-2 align-items-center">
-    <%= link_to t('better_together.content.blocks.pdf_reader_block.read'), viewer,
-                class: 'btn btn-primary pdf-reader-block__open',
-                aria: { controls: frame_id, expanded: false },
-                'data-better_together--pdf-reader-target': 'open',
-                'data-action': 'better_together--pdf-reader#toggle' %>
-    <%= link_to t('better_together.content.blocks.pdf_reader_block.download', size: number_to_human_size(upload.byte_size)),
-                better_together.short_file_download_path(upload),
-                class: 'btn btn-outline-secondary pdf-reader-block__download' %>
-    <button type="button" class="btn btn-outline-secondary pdf-reader-block__fullscreen" hidden
-            data-better_together--pdf-reader-target="fullscreen"
-            data-action="better_together--pdf-reader#fullscreen">
-      <%= t('better_together.content.blocks.pdf_reader_block.fullscreen') %>
-    </button>
-    <span class="pdf-reader-block__meta small text-body-secondary">
-      <%= label %>, PDF
-    </span>
-  </div>
-  <div id="<%= frame_id %>" class="pdf-reader-block__frame mt-3" hidden
-       data-better_together--pdf-reader-target="frame"></div>
-</div>
+<%= tag.div(class: 'pdf-reader-block', **pdf_reader_attributes(label)) do %>
+  <%= render 'better_together/shared/pdf_reader_actions', upload:, label:, frame_id:, start_page: %>
+  <%= render 'better_together/shared/pdf_reader_frame', frame_id: %>
+<% end %>
