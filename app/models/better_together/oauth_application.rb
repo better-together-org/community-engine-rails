@@ -82,15 +82,26 @@ module BetterTogether
 
     # Anything that changes who is signed in or where the code goes. Renaming must still work after the owner's role ends.
     def approval_changing?
-      new_record? || changed.intersect?(%w[scopes owner_id owner_type platform_id robot_id redirect_uri confidential community_id])
+      new_record? ||
+        changed.intersect?(%w[scopes owner_id owner_type platform_id robot_id confidential community_id]) ||
+        redirect_uri.to_s.split != redirect_uri_in_database.to_s.split
     end
 
     # Only a platform manager registers a client that signs people in, and never for a robot.
     def identity_scopes_need_platform_manager
       return unless scopes.to_a.intersect?(IDENTITY_SCOPES) && approval_changing?
-      return if !agent? && owner&.platform_manager?(platform || Current.platform)
+      return if !agent? && manager_approved?
 
       errors.add(:scopes, :identity_needs_manager)
+    end
+
+    # The owner registered it as a manager, or a manager is editing it now, whoever registered it.
+    def manager_approved?
+      owner&.platform_manager?(platform || ::Current.platform) || edited_by_manager?
+    end
+
+    def edited_by_manager?
+      !new_record? && ::Current.person&.permitted_to?('manage_platform', platform || ::Current.platform)
     end
 
     def agent_credential_bound_to_platform

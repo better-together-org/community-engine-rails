@@ -304,6 +304,27 @@ RSpec.describe 'Signing in to another app', :no_auth do
     end
   end
 
+  it 'schedules the withdrawal even when the membership is saved again in the same transaction' do
+    membership
+
+    expect do
+      membership.class.transaction do
+        membership.update!(ends_at: 1.day.from_now)
+        membership.update!(updated_at: Time.current)
+      end
+    end.to have_enqueued_job(BetterTogether::Oidc::RevokeLapsedTokensJob)
+  end
+
+  it "lets a current manager's edit stand for a client whose owner is no longer one" do
+    BetterTogether::PersonPlatformMembership.where(member: manager.person).destroy_all
+    other = find_or_create_test_user('steward@example.test', 'SecureTest123!@#', :platform_manager)
+    client.reload
+
+    Current.set(person: other.person) do
+      expect(client.update(redirect_uri: 'https://moved.example.test/cb')).to be(true)
+    end
+  end
+
   context 'when the person is signed out' do
     before { reset! }
 
