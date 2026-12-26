@@ -39,7 +39,7 @@ classDiagram
     class BetterTogether__UploadsController["UploadsController"] {
       <<Controller>>
       models: Upload
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
   }
 
@@ -79,8 +79,8 @@ classDiagram
     class BetterTogether__Content__Block["Content::Block\n(shared table family)"] {
       <<Model>>
       table: better_together_content_blocks
-      variants: Content::AccordionBlock, Content::AlertBlock, Content::CallToActionBlock, Content::ChecklistBlock, Content::CommunitiesBlock +18
-      translates: accordion_items_json, heading, body_text, primary_button_label +24
+      variants: Content::AccordionBlock, Content::AlertBlock, Content::CallToActionBlock, Content::CardBlock, Content::ChecklistBlock +20
+      translates: accordion_items_json, heading, tab_label, body_text +26
       concerns: BetterTogetherId, Content::BlockAttributes, Creatable, PlatformScoped +11
       weak refs: owner: seeds, owner: background_image_file_attachment, owner: reports_received, owner: string_translations +9
     }
@@ -105,7 +105,7 @@ classDiagram
     class BetterTogether__Page["Page"] {
       <<Model>>
       table: better_together_pages
-      translates: content, slug, title
+      translates: content, seo_title, slug, title
       concerns: Attachments::Images, Authorable, Base64ImageInput, BetterTogetherId +24
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: author_contributions +21
     }

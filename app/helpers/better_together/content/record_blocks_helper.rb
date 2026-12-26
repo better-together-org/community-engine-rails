@@ -50,6 +50,7 @@ module BetterTogether
       def collection_parts(block, collection)
         parts = [collection_fingerprint(collection)]
         parts << post_card_fingerprint(collection) if block.is_a?(BetterTogether::Content::PostsBlock)
+        parts << event_card_fingerprint(collection) if block.is_a?(BetterTogether::Content::EventsBlock)
         parts
       end
 
@@ -60,6 +61,12 @@ module BetterTogether
         table = collection.klass.arel_table
         rows = collection.except(:includes, :preload, :eager_load).pluck(table[:id], table[:updated_at])
         Digest::SHA1.hexdigest(rows.map { |id, at| "#{id}:#{at.to_f}" }.join(','))
+      end
+
+      # An event card links to its main page, so publishing or renaming that page must refresh the block.
+      def event_card_fingerprint(collection)
+        ids = collection.except(:includes, :preload, :eager_load).pluck(:main_page_id).compact
+        Digest::SHA1.hexdigest(BetterTogether::Page.where(id: ids).order(:id).pluck(:id, :updated_at).to_s)
       end
 
       # What a post card draws besides the post itself: its community's mark, its categories (the first one with a
@@ -81,7 +88,8 @@ module BetterTogether
         when BetterTogether::Content::ChecklistBlock then checklist_fingerprint(block.checklist)
         when BetterTogether::Content::NavigationAreaBlock then navigation_area_fingerprint(block.navigation_area)
         when BetterTogether::Content::ImageGalleryBlock then gallery_fingerprint(block)
-        when BetterTogether::Content::FileDownloadBlock then upload_fingerprint(block.upload)
+        when BetterTogether::Content::FileDownloadBlock, BetterTogether::Content::PdfReaderBlock
+          upload_fingerprint(block.upload)
         end
       end
 
@@ -106,13 +114,21 @@ module BetterTogether
       end
 
       def event_block_collection(block)
-        starts_at = BetterTogether::Event.arel_table[:starts_at]
         order_scope = case block.event_scope
-                      when 'upcoming' then ->(s) { s.where(starts_at.gteq(Time.current)).reorder(starts_at: :asc) }
-                      when 'recent'   then ->(s) { s.where(starts_at.lt(Time.current)).reorder(starts_at: :desc) }
-                      else                 ->(s) { s.reorder(starts_at: :desc) }
+                      when 'upcoming' then ->(s) { s.merge(current_or_coming_events).reorder(starts_at: :asc) }
+                      when 'recent'   then lambda { |s|
+                        s.where.not(starts_at: nil).where.not(id: current_or_coming_events).reorder(starts_at: :desc)
+                      }
+                      else ->(s) { s.reorder(starts_at: :desc) }
                       end
         resource_block_collection(block, BetterTogether::Event, extra_scope: order_scope)
+      end
+
+      # Day and year events stay current until their last day or year is over; timed events until they start.
+      def current_or_coming_events
+        table = BetterTogether::Event.arel_table
+        untimed_running = table[:date_precision].not_eq('time').and(table[:ends_at].gteq(Time.current))
+        BetterTogether::Event.where(table[:starts_at].gteq(Time.current).or(untimed_running))
       end
 
       def post_block_collection(block)

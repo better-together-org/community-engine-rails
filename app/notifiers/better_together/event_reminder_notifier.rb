@@ -93,7 +93,7 @@ module BetterTogether
     end
 
     def formatted_start_time
-      I18n.l(target_event.starts_at, format: :long)
+      target_event.dates_label
     end
 
     notification_methods do

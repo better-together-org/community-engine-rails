@@ -76,12 +76,14 @@ module BetterTogether
                        :display_style, :item_limit, :show_view_more_link, :view_more_url,
                        :community_scope_id, :resource_ids, :people_filter, :people_order,
                        :event_scope, :posts_scope,
+                       :card_image_shape, :show_hosts, :show_privacy, :show_location, :show_summary,
                        :checklist_id, :navigation_area_id, :upload_id, :open_inline,
                        :image_ids, :lightbox,
                        :template_path,
                        :diagram_source, :theme, :auto_height,
                        :markdown_file_path, :auto_sync_from_file,
-                       :html_content, :cta_url
+                       :html_content, :cta_url,
+                       :placement, :link_label
 
         # ── Translatable attrs (Mobility — via locale suffix accessors) ──────────
         # Pre-define both getter AND setter with respond_to? guards before calling
@@ -89,7 +91,7 @@ module BetterTogether
         # both, so our guards are preserved and unguarded delegation is never installed.
         %w[en fr es uk].each do |locale|
           %i[markdown_source heading cta_text content attribution attribution_url link_url alt_text caption
-             diagram_source label description].each do |base|
+             diagram_source label description tab_label].each do |base|
             full = :"#{base}_#{locale}"
             define_method(full) { @model.respond_to?(full) ? @model.public_send(full) : nil }
             define_method(:"#{full}=") { |v| @model.public_send(:"#{full}=", v) if @model.respond_to?(:"#{full}=") }
@@ -151,15 +153,17 @@ module BetterTogether
             video_url caption aspect_ratio
             display_style item_limit show_view_more_link view_more_url
             community_scope_id resource_ids people_filter people_order event_scope posts_scope
+            card_image_shape show_hosts show_privacy show_location show_summary
             checklist_id navigation_area_id upload_id open_inline image_ids lightbox template_path
             diagram_source theme auto_height markdown_file_path auto_sync_from_file
-            html_content cta_url
+            html_content cta_url placement link_label
             markdown_source_en markdown_source_fr markdown_source_es markdown_source_uk
             heading_en heading_fr heading_es heading_uk
             cta_text_en cta_text_fr cta_text_es cta_text_uk
             content_en content_fr content_es content_uk
             attribution_en attribution_fr attribution_es attribution_uk
             label_en label_fr label_es label_uk description_en description_fr description_es description_uk
+            tab_label_en tab_label_fr tab_label_es tab_label_uk
             attribution_url_en attribution_url_fr attribution_url_es attribution_url_uk
             link_url_en link_url_fr link_url_es link_url_uk
             media_data media_filename background_image_data background_image_filename
@@ -203,6 +207,7 @@ module BetterTogether
       IframeBlockResource         = BlockResource
       ImageResource               = BlockResource
       MarkdownResource            = BlockResource
+      PdfReaderBlockResource      = BlockResource
       MermaidDiagramResource      = BlockResource
       NavigationAreaBlockResource = BlockResource
       PeopleBlockResource         = BlockResource

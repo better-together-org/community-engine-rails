@@ -1,0 +1,11 @@
+{
+  "name": "page_block_tab_label_field_plain",
+  "device": "desktop",
+  "url": "/en/host/content/blocks/e2782f0c-68bf-43ed-b387-0c9c3f7eb6a9/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "page_block_tabs",
+  "flow": "page_block_tab_label_field_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/page_block_tabs_spec.rb"
+}

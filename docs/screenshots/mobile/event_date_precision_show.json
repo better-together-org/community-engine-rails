@@ -1,0 +1,48 @@
+{
+  "name": "event_date_precision_show",
+  "device": "mobile",
+  "url": "/en/events/84b1a249-223b-4463-aefe-ea1e432c377b",
+  "title": "Autumn gathering | Events | Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_date_precision",
+  "flow": "day_event",
+  "source_spec": "./spec/docs_screenshots/better_together/event_date_precision_spec.rb",
+  "callouts": [
+    {
+      "selector": "h1",
+      "title": "A date-only event",
+      "bullets": [
+        "The dates appear without clock times or a time zone."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 422.0,
+        "width": 461.0,
+        "height": 35.390625,
+        "right": 473.0,
+        "bottom": 457.390625,
+        "center_x": 242.5,
+        "center_y": 439.6953125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 422.0,
+        "width": 461.0,
+        "height": 35.390625,
+        "right": 473.0,
+        "bottom": 457.390625,
+        "center_x": 242.5,
+        "center_y": 439.6953125
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 477.39,
+        "width": 270.0,
+        "height": 158,
+        "score": 799.609375
+      }
+    }
+  ]
+}

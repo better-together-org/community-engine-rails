@@ -63,6 +63,22 @@ module BetterTogether
           [location&.location&.space].compact
         end
 
+        # The name of a place given only as words, such as a park; nil for a structured location.
+        def place_name
+          location.name if location&.simple_location?
+        end
+
+        def place_name=(value)
+          # A linked address or building is never replaced by a name.
+          return if location && !location.simple_location?
+
+          if value.blank?
+            location&.mark_for_destruction
+          else
+            (location || build_location).assign_attributes(location: nil, name: value.strip)
+          end
+        end
+
         private
 
         def locatable_map_url

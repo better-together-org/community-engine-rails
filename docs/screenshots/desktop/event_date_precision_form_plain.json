@@ -1,0 +1,11 @@
+{
+  "name": "event_date_precision_form_plain",
+  "device": "desktop",
+  "url": "/en/events/50c32686-3258-4883-bfb8-6f0abd19d8c4/edit",
+  "title": "Edit Autumn gathering | Events | Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_date_precision",
+  "flow": "date_choice",
+  "source_spec": "./spec/docs_screenshots/better_together/event_date_precision_spec.rb"
+}

@@ -8,6 +8,7 @@ erDiagram
   EVENTS ||--o{ CALENDAR_ENTRIES : "event / event_id"
   EXT_PLATFORM o|--o{ EVENTS : "platform / platform_id"
   EXT_PERSON o|--o{ EVENTS : "creator / creator_id"
+  EXT_PAGE o|--o{ EVENTS : "main_page / main_page_id"
   EXT_PLATFORM o|--o{ EVENT_ATTENDANCES : "platform / platform_id"
   EVENTS ||--o{ EVENT_ATTENDANCES : "event / event_id"
   EXT_PERSON ||--o{ EVENT_ATTENDANCES : "person / person_id"
@@ -44,14 +45,14 @@ erDiagram
   EVENTS {
     source_id string
     creator_id uuid
+    main_page_id uuid
     platform_id uuid
+    date_precision string
     federation_visibility string
     identifier string
     privacy string
     registration_url string
     status string
-    timezone string
-    type string
   }
 
   EVENT_ATTENDANCES {
@@ -111,6 +112,10 @@ erDiagram
   }
 
   EXT_PLATFORM {
+    string export_ref
+  }
+
+  EXT_PAGE {
     string export_ref
   }
 

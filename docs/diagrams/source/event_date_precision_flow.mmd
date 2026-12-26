@@ -1,0 +1,13 @@
+flowchart TD
+  save["Event is saved"] --> choice{"Date shows as"}
+  choice -->|Date and time| keep["Keep the clock times as entered"]
+  choice -->|Date only| day["Start of the first day to end of the last day, in the event's time zone"]
+  choice -->|Year only| year["1 January to 31 December, in the event's time zone"]
+  year --> repeat{"Does it repeat?"}
+  repeat -->|Yes| refuse["Refused with an error"]
+  keep --> show["Pages, emails and structured data"]
+  day --> show
+  year --> show
+  keep --> export["Calendar export: date and time"]
+  day --> allday["Calendar export: all-day entry"]
+  year --> none["No calendar export and no reminders"]

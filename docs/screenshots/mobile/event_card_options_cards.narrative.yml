@@ -1,0 +1,13 @@
+---
+title: Card opens the main page
+audience:
+- organizer
+- developer
+journey_step: The title and picture lead to the page that tells the story.
+callouts:
+- :id: event_card_options_cards
+  :title: Card opens the main page
+  :description: The title and picture lead to the page that tells the story.
+accessibility_notes: Links stay keyboard reachable; choices are labelled controls.
+slug: event_card_options_cards
+device: mobile

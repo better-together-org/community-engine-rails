@@ -64,6 +64,19 @@ FactoryBot.define do
     secondary_button_url_en { '' }
   end
 
+  factory :content_card_block, class: 'BetterTogether::Content::CardBlock' do
+    privacy { 'public' }
+    sequence(:heading_en) { |n| "Card #{n}" }
+    body_text_en { 'A few words about it.' }
+    link_url_en { '/en/about' }
+    link_label_en { 'Read more' }
+
+    after(:build) do |block|
+      block.media.attach(io: File.open(BetterTogether::Engine.root.join('app/assets/images/better_together/unsplash-community-1.jpeg')),
+                         filename: 'card.jpeg', content_type: 'image/jpeg')
+    end
+  end
+
   factory :content_alert_block, class: 'BetterTogether::Content::AlertBlock' do
     privacy { 'public' }
     alert_level { 'info' }
@@ -83,6 +96,12 @@ FactoryBot.define do
     privacy { 'public' }
     upload_id { SecureRandom.uuid }
     label_en { 'Download the report' }
+  end
+
+  factory :content_pdf_reader_block, class: 'BetterTogether::Content::PdfReaderBlock' do
+    privacy { 'public' }
+    upload_id { SecureRandom.uuid }
+    label_en { 'Spring issue' }
   end
 
   factory :content_image_gallery_block, class: 'BetterTogether::Content::ImageGalleryBlock' do

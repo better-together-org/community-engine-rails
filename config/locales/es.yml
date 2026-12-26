@@ -567,8 +567,12 @@ es:
       models:
         better_together/event:
           attributes:
+            date_precision:
+              year_cannot_repeat: no puede ser solo el año en un evento que se repite
             event_hosts:
               too_short: Los eventos deben tener al menos un anfitrión
+            main_page_id:
+              other_platform: debe estar en la misma plataforma que el evento
         better_together/joatu/connection_request:
           attributes:
             base:
@@ -665,6 +669,7 @@ es:
       better_together/content/alert_block: Alerta
       better_together/content/block: Bloquear
       better_together/content/call_to_action_block: Llamada a la acción
+      better_together/content/card_block: Tarjeta
       better_together/content/checklist_block: Lista de verificación
       better_together/content/communities_block: Comunidades
       better_together/content/css: CSS personalizado
@@ -680,6 +685,7 @@ es:
       better_together/content/mermaid_diagram: Diagrama Mermaid
       better_together/content/navigation_area_block: Área de navegación
       better_together/content/page_block: Bloqueo de página
+      better_together/content/pdf_reader_block: Lector de PDF
       better_together/content/people_block: Personas
       better_together/content/platform_block: Plataforma
       better_together/content/posts_block: Publicaciones
@@ -1256,7 +1262,16 @@ es:
           invalid_url_title: Este contenido incrustado tiene una URL no válida
           open_in_new_tab: Abrir contenido incrustado en una nueva pestaña
         events_block:
+          card_image_shape: Forma de la imagen
+          card_options: Tarjetas de eventos
           empty: No hay eventos para mostrar.
+          shapes:
+            landscape: Ancha
+            portrait: Alta (cartel o portada)
+          show_hosts: Mostrar anfitriones
+          show_location: Mostrar el lugar
+          show_privacy: Mostrar la etiqueta de privacidad
+          show_summary: Mostrar la descripción con sus enlaces
         fields:
           block:
             identifier_hint: Un identificador opcional facilita encontrar este bloque
@@ -1264,6 +1279,11 @@ es:
             identifier_placeholder: "(opcional)"
             privacy_hint: Elige quién puede ver este bloque. Los bloques de una página
               pública deben ser Públicos.
+            tab_label_hint: Los bloques contiguos con un nombre de pestaña se muestran
+              como pestañas. Déjelo vacío para un bloque normal.
+            tab_label_summary: Mostrar como pestaña de la página
+          card_block:
+            link_label_help: Déjelo vacío para usar el encabezado como texto del enlace.
           image:
             library:
               empty: Aún no hay cargas de imagen revisadas disponibles en tu biblioteca.
@@ -1275,6 +1295,13 @@ es:
               view_uploads: Ver cargas y estados de revisión
             link_url_help: 'A dónde lleva la imagen al hacer clic: una dirección web
               (https://...) o una página de este sitio (/es/acerca).'
+            placement: Posición de la imagen
+            placement_help: Junto al texto permite que el texto rodee la imagen en
+              pantallas anchas.
+            placements:
+              end: Junto al texto, al final
+              full: Ancho completo, encima del texto
+              start: Junto al texto, al principio
         file_download_block:
           description_help: Descripción breve (opcional)
           empty: Este archivo no está disponible.
@@ -1348,6 +1375,19 @@ es:
         navigation_area_block:
           not_found: Área de navegación no encontrada.
           select_prompt: "— Seleccionar un área de navegación —"
+        pdf_reader_block:
+          close: Cerrar el lector
+          current_file: Archivo actual
+          download: Descargar
+          empty: Este archivo no está disponible.
+          frame_title: "%{name}, lector de PDF"
+          fullscreen: Pantalla completa
+          label_help: Nombre que se muestra con el lector (opcional, por defecto el
+            nombre del archivo)
+          not_a_pdf: no es un PDF
+          read: Leer en línea
+          select_prompt: Elige un PDF
+          start_page: Abrir en la página (opcional)
         people_block:
           empty: No hay personas para mostrar.
           people_filter:
@@ -1742,12 +1782,23 @@ es:
       attendees: Asistentes
       back_to_events: Volver a eventos
       date_and_time: Fecha y Hora
+      date_precisions:
+        day: Solo la fecha
+        time: Fecha y hora
+        year: Solo el año
+      dates:
+        day: "%-d de %B de %Y"
+        day_without_year: "%-d de %B"
+        range: "%{from} al %{to}"
+        same_month: "%{first}-%{last} de %{month} de %{year}"
       delete_event: Eliminar Evento
       edit_event: Editar Evento
       form_errors_heading: 'Se produjeron los siguientes errores:'
       greater_than_or_equal_to: debe ser mayor que o igual a %{count}
       hints:
         create_permission_denied: Permiso de creación denegado
+        date_precision: Con solo la fecha o solo el año, las horas se ignoran. Use
+          solo el año para un evento pasado cuya fecha no se conoce.
         description: Proporcione detalles sobre qué pueden esperar los asistentes
           en este evento
         duration_minutes: Cuánto tiempo durará el evento. Cambia automáticamente cuando
@@ -1757,6 +1808,8 @@ es:
         location: Busca una dirección, un edificio o un lugar existente. Si no está
           en la lista, elige «Crear nueva dirección» o usa el texto que escribiste
           como nombre personalizado.
+        main_page: La página que cuenta la historia de este evento, como un informe.
+          La tarjeta del evento la abre.
         name: Un título claro y descriptivo para su evento
         slug: Identificador amigable para URL de este evento
         starts_at: Cuándo comienza el evento. Todas las horas están en la zona horaria
@@ -1807,9 +1860,12 @@ es:
           other: "%{count} eventos"
         toggle_filters: Filtros
       labels:
+        date_precision: La fecha se muestra como
         duration_minutes: Duración
         ends_at: Termina en
+        hidden_main_page: Página actual (no visible para ti)
         location: Ubicación
+        main_page: Página principal
         privacy: Privacidad
         starts_at: Comienza en
         status: Estado
@@ -1839,9 +1895,11 @@ es:
         status_confirmed: Confirmado
         status_draft: Borrador
         status_label: Estado
+        status_not_held: No celebrado
       location: Ubicación
       login_required: Por favor, inicia sesión para gestionar las confirmaciones de
         asistencia.
+      main_page_link: Leer la página principal
       model_invalid: 'La validación falló: %{errors}'
       no_attendees: Aún no hay asistentes
       no_description_available: No hay descripción disponible.
@@ -1971,6 +2029,7 @@ es:
         cancelled: Cancelado
         confirmed: Confirmado
         draft: Borrador
+        not_held: No celebrado
       tabs:
         details: Detalles
         hosts: Anfitriones
@@ -3247,6 +3306,8 @@ es:
       removed: Has sido eliminado como autor en %{page_title}
       removed_by: "%{actor_name} eliminó tu autoría en %{page_title}"
     pages:
+      block_tabs:
+        label: Secciones de la página
       form:
         create_page_before_adding_content: Crear página antes de agregar contenido
       index:
@@ -3256,6 +3317,11 @@ es:
         new_page: Nueva página
         search_by_slug: Buscar por slug...
         search_by_title: Buscar por título...
+      section_nav:
+        placement_label: Posición del menú de sección
+        placements:
+          side: Al lado de la página
+          top: Franja sobre la ruta de navegación
     people:
       allow_messages_from_members: Permitir mensajes de miembros de la plataforma
       calendar:
@@ -4103,13 +4169,27 @@ es:
           band: Fondo de las franjas de sección
           body_text: Texto del cuerpo
           footer_bg: Fondo del pie de página
+          footer_border: Borde superior del pie
           footer_link: Enlaces del pie de página
+          heading: Color de los títulos
           link: Color de los enlaces
+          nav_active_bg: Fondo del elemento de menú actual
+          nav_active_text: Texto del elemento de menú actual
           navbar_bg: Fondo de la navegación
           navbar_link: Texto y enlaces de la navegación
           page_bg: Fondo de la página
           primary: Color principal
           primary_text: Texto de los botones principales
+          secondary: Color secundario
+          secondary_text: Texto sobre el color secundario
+          section_nav_bg: Fondo del menú de sección
+          section_nav_border: Borde del menú de sección
+          section_nav_text: Texto del menú de sección
+        content_width_label: Ancho del contenido
+        content_width_options:
+          narrow: Estrecho
+          standard: Estándar
+          wide: Ancho
         contrast_aaa: Cumple AAA
         contrast_fail: Por debajo de AA, difícil de leer
         contrast_hint: Las proporciones se actualizan al escribir. El texto normal
@@ -4130,6 +4210,10 @@ es:
         dark_source_label: Colores oscuros
         default_mode_label: Predeterminado para visitantes nuevos
         default_option: Predeterminado
+        email_link_icon_label: Icono antes de los enlaces de correo
+        email_link_icon_options:
+          disabled: Oculto
+          enabled: Visible
         favicon_hint: Un PNG, SVG o ICO pequeño y cuadrado que se muestra en la pestaña
           del navegador.
         favicon_label: Favicon
@@ -4142,6 +4226,14 @@ es:
         header_banner_hint: Una imagen ancha para el encabezado. Disponible para el
           tema como --bts-header-banner.
         header_banner_label: Banner de encabezado
+        header_layout_label: Diseño del encabezado
+        header_layout_options:
+          banner: Banner centrado con enlaces sociales
+          standard: Estándar
+        heading_size_label: Tamaño de los títulos
+        heading_size_options:
+          compact: Compacto
+          large: Grande
         hint: Defina los colores principales, la fuente y el estilo de las esquinas.
           Deje un campo vacío para conservar el valor predeterminado. El CSS personalizado
           de abajo aún puede reemplazar estos ajustes.
@@ -4192,6 +4284,7 @@ es:
         preview_nav_two: Acerca de
         preview_primary: Acción principal
         preview_secondary: Acción secundaria
+        preview_section_name: Acerca de
         preview_site_name: Su plataforma
         preview_text: El texto del cuerpo está sobre el fondo de la página, con un
         preview_title: Vista previa

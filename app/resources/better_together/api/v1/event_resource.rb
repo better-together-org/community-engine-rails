@@ -12,7 +12,7 @@ module BetterTogether
 
         # Standard attributes
         attributes :slug, :identifier, :privacy,
-                   :starts_at, :ends_at, :duration_minutes,
+                   :starts_at, :ends_at, :date_precision, :duration_minutes,
                    :registration_url, :timezone
 
         # Virtual attributes for attachments

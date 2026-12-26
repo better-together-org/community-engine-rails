@@ -84,6 +84,8 @@ module BetterTogether
           "#{block.parsed_accordion_items.size} item(s) — #{block.heading.presence || '(no heading)'}"
         when BetterTogether::Content::AlertBlock
           "[#{block.alert_level}] #{block.body_text.to_s.truncate(80)}"
+        when BetterTogether::Content::CardBlock
+          block.heading.to_s.truncate(80)
         when BetterTogether::Content::CallToActionBlock
           block.heading.presence || block.primary_button_label.presence || '(empty CTA)'
         when BetterTogether::Content::QuoteBlock
@@ -99,7 +101,7 @@ module BetterTogether
           "#{block.block_name} — limit #{block.item_limit}"
         when BetterTogether::Content::NavigationAreaBlock
           "nav_area_id=#{block.navigation_area_id}"
-        when BetterTogether::Content::FileDownloadBlock
+        when BetterTogether::Content::FileDownloadBlock, BetterTogether::Content::PdfReaderBlock
           "upload_id=#{block.upload_id}"
         when BetterTogether::Content::ImageGalleryBlock
           "images=#{block.parsed_image_ids.size} layout=#{block.layout}"

@@ -1,0 +1,13 @@
+---
+title: Page tabs
+audience:
+- visitor
+- content_editor
+journey_step: One tab per label.
+callouts:
+- :id: tabs
+  :title: Page tabs
+  :description: One tab per label.
+accessibility_notes: Keyboard operable tabs.
+slug: page_block_tabs
+device: mobile

@@ -51,6 +51,7 @@ module BetterTogether
           updated_at: record.updated_at,
           starts_at: record.starts_at,
           ends_at: record.ends_at,
+          date_precision: record.date_precision,
           duration_minutes: record.duration_minutes,
           registration_url: record.registration_url,
           timezone: record.timezone

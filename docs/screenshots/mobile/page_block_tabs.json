@@ -1,0 +1,48 @@
+{
+  "name": "page_block_tabs",
+  "device": "mobile",
+  "url": "/en/spring-issue",
+  "title": "Spring issue | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "page_block_tabs",
+  "flow": "page_block_tabs",
+  "source_spec": "./spec/docs_screenshots/better_together/page_block_tabs_spec.rb",
+  "callouts": [
+    {
+      "selector": ".page-block-tabs__list",
+      "title": "Page tabs",
+      "bullets": [
+        "One tab per label."
+      ],
+      "target": {
+        "x": 24.0,
+        "y": 223.390625,
+        "width": 452.0,
+        "height": 42.0,
+        "right": 476.0,
+        "bottom": 265.390625,
+        "center_x": 250.0,
+        "center_y": 244.390625
+      },
+      "avoid": {
+        "x": 24.0,
+        "y": 223.390625,
+        "width": 452.0,
+        "height": 42.0,
+        "right": 476.0,
+        "bottom": 265.390625,
+        "center_x": 250.0,
+        "center_y": 244.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 285.39,
+        "width": 270.0,
+        "height": 106,
+        "score": 991.609375
+      }
+    }
+  ]
+}

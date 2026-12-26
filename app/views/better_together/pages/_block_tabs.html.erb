@@ -1,0 +1,30 @@
+<%# locals: (tabs:) %>
+<%- base = "block-tabs-#{tabs.values.first.first.id}" %>
+<div id="<%= base %>" class="page-block-tabs my-3">
+  <div class="container">
+    <ul class="nav nav-tabs page-block-tabs__list" role="tablist" aria-label="<%= t('better_together.pages.block_tabs.label') %>">
+      <% tabs.keys.each_with_index do |label, index| %>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link<%= ' active' if index.zero? %>" id="<%= base %>-tab-<%= index %>"
+                  role="tab" data-bs-toggle="tab" data-bs-target="#<%= base %>-panel-<%= index %>"
+                  aria-controls="<%= base %>-panel-<%= index %>" aria-selected="<%= index.zero? %>"
+                  <%= 'tabindex=-1' unless index.zero? %>><%= label %></button>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="tab-content page-block-tabs__panels">
+    <% tabs.values.each_with_index do |blocks, index| %>
+      <div class="tab-pane<%= ' show active' if index.zero? %>" id="<%= base %>-panel-<%= index %>"
+           role="tabpanel" aria-labelledby="<%= base %>-tab-<%= index %>" tabindex="0">
+        <% card_groups(blocks).each do |kind, group| %>
+          <% if kind == :cards %>
+            <%= render 'better_together/pages/card_grid', cards: group %>
+          <% else %>
+            <%= render 'better_together/pages/block', content_block: group %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

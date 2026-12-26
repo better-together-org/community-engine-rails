@@ -54,7 +54,7 @@ RSpec.describe 'Documentation screenshots for the event form status field', # ru
           title: 'Event status',
           bullets: [
             'New events start as Draft — visible only to the creator, co-hosts, and platform managers.',
-            'Selecting Confirmed publishes the event to the events list; Cancelled marks it as called off.',
+            'Selecting Confirmed publishes the event to the events list; Cancelled or Not held marks it as not taking place.',
             'SlimSelect-enhanced, same pattern as the categories field.'
           ]
         }

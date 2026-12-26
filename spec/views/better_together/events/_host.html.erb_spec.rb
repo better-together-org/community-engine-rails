@@ -50,4 +50,16 @@ RSpec.describe 'better_together/events/_host.html.erb' do
     expect(rendered).to include('/rails/active_storage/proxy/platform-host')
     expect(rendered).to include('Platform Host')
   end
+
+  it 'keeps the host link outside any role that would hide it' do
+    host = create(:better_together_community, name: 'Community Host')
+    stub_host_view_dependencies(host, image_src: '/rails/active_storage/proxy/community-host')
+
+    render partial: 'better_together/events/host', locals: { host:, size: 32, show_name: true }
+
+    page = Capybara.string(rendered)
+    expect(page).to have_no_css('[role="img"]')
+    expect(page).to have_css('.event-host > .visually-hidden', text: 'Hosted By:')
+    expect(page).to have_link('Community Host', href: "/hosts/#{host.id}")
+  end
 end

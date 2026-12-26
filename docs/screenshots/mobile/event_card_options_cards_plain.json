@@ -1,0 +1,11 @@
+{
+  "name": "event_card_options_cards_plain",
+  "device": "mobile",
+  "url": "/en/past-gatherings",
+  "title": "Past gatherings | Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_card_options",
+  "flow": "event_card_options_cards",
+  "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb"
+}

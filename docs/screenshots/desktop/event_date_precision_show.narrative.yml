@@ -1,0 +1,13 @@
+---
+title: A date-only event
+audience:
+- organizer
+- developer
+journey_step: The dates appear without clock times or a time zone.
+callouts:
+- :id: day_event
+  :title: A date-only event
+  :description: The dates appear without clock times or a time zone.
+accessibility_notes: The choice is a labelled select with a hint.
+slug: event_date_precision_show
+device: desktop

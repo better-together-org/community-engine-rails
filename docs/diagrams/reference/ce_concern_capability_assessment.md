@@ -14,6 +14,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Api::Auth::RegistrationHelpers` | Registrationhelpers | `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::LocaleScoping` | Localescoping | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::OauthAuthorization` | Oauthauthorization | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Api::ToManyWriteGuard` | Tomanywriteguard | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `AppearancePreferenceParams` | Appearancepreferenceparams | `PeopleController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Attachments::Images` | Images | `Category`, `Page`, `Post` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Author` | Author | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -34,7 +35,7 @@ This assessment is generated from the current live class set and the concern cap
 | `ConsentCookieSync` | Consentcookiesync | `PersonSeedsController`, `PersonPlatformMembershipsController`, `PersonPlatformIntegrationsController`, `PersonLinksController`, `PersonLinkedSeedsController`, `PersonDeletionRequestsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `ContactData` | Contactdata | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Contactable` | Adds contact detail, website, phone, and social-link associations. | `Person` | Directory/admin surfaces can over-disclose private contact details if policies are too coarse. |
-| `Content::AttachableBlock` | Attachableblock | `Content::VideoBlock`, `Content::Image` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Content::AttachableBlock` | Attachableblock | `Content::VideoBlock`, `Content::Image`, `Content::CardBlock` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Content::BlockAttributes` | Blockattributes | `Content::Block`, `Content::VideoBlock`, `Content::Template`, `Content::StatisticsBlock`, `Content::RichText`, `Content::QuoteBlock` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Content::ResourceBlockAttributes` | Resourceblockattributes | `Content::PostsBlock`, `Content::PeopleBlock`, `Content::NavigationAreaBlock`, `Content::EventsBlock`, `Content::CommunitiesBlock`, `Content::ChecklistBlock` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `ContentSecurity::ActiveStorageGate` | Activestoragegate | `ContentSecurity::ActiveStorage::Representations::ProxyController`, `ContentSecurity::ActiveStorage::Blobs::ProxyController` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -43,7 +44,9 @@ This assessment is generated from the current live class set and the concern cap
 | `CreatedRecords` | Createdrecords | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `DeviseLocales` | Deviselocales | `Users::UnlocksController`, `Users::SessionsController`, `Api::Auth::SessionsController`, `Users::RegistrationsController`, `Api::Auth::RegistrationsController`, `Users::PasswordsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `DeviseUser` | Deviseuser | `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `EventDatePrecision` | Eventdateprecision | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventHosting` | Eventhosting | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `EventMainPage` | Eventmainpage | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeries` | Eventseries | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeriesActions` | Eventseriesactions | `EventsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeriesDisposition` | Eventseriesdisposition | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -133,6 +136,7 @@ This assessment is generated from the current live class set and the concern cap
 | `TimezoneAttributeAliasing` | Adds consistent timezone aliases and coercion for scheduler-facing models. | `Person` | Hidden timezone aliasing can obscure which timestamps are canonical. |
 | `TrackedActivity` | Adds PublicActivity hooks and activity-feed integration. | `Page`, `Post` | Activity streams can reveal private operations if trackable scoping is too broad. |
 | `Translatable` | Translatable | `ResourcePermission`, `User`, `Role`, `Person`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `UploadStreaming` | Uploadstreaming | `UploadsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Viewable` | Adds view-tracking hooks and reader-facing display helpers. | `Person` | View analytics and cache helpers can become privacy-sensitive telemetry surfaces. |
 | `Visible` | Visible | `NavigationArea` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `WizardMethods` | Wizardmethods | `WizardsController`, `WizardStepsController`, `SetupWizardController`, `SetupWizardStepsController` | Review the concern source for configuration-specific coupling or visibility implications. |
