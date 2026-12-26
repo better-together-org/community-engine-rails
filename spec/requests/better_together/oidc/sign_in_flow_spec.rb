@@ -260,6 +260,38 @@ RSpec.describe 'Signing in to another app', :no_auth do
     end
   end
 
+  it 'answers a request to choose an account, which there is nothing to choose from' do
+    get "#{api}/authorize", params: authorize_params.merge(prompt: 'select_account')
+
+    expect(response.location).to start_with(redirect_uri)
+    expect(response.location).to include('error=account_selection_required')
+  end
+
+  it 'does not ask for a second sign-in after honouring max_age' do
+    travel 1.hour do
+      get "#{api}/authorize", params: authorize_params.merge(max_age: 0, prompt: 'login consent')
+
+      expect(response.location).to include('sign-in')
+      expect(session['user_return_to']).to include('prompt=consent', 'nonce=n-1')
+      expect(session['user_return_to']).not_to include('max_age', 'login')
+    end
+  end
+
+  it 'still lets a sign-in app be renamed after its owner stops managing the platform' do
+    BetterTogether::PersonPlatformMembership.where(member: manager.person).destroy_all
+
+    expect(client.reload.update(name: 'Renamed')).to be(true)
+    expect(client.update(scopes: 'openid')).to be(false)
+  end
+
+  it 'withdraws tokens when a membership is given an end date in the past' do
+    membership
+    token = exchange(approve).fetch('access_token')
+    membership.update!(starts_at: 2.days.ago, ends_at: 1.day.ago)
+
+    expect(BetterTogether::OauthAccessToken.by_token(token)).to be_revoked
+  end
+
   context 'when the person is signed out' do
     before { reset! }
 
@@ -268,6 +300,12 @@ RSpec.describe 'Signing in to another app', :no_auth do
 
       expect(response.location).to start_with(redirect_uri)
       expect(response.location).to include('error=login_required', 'state=st')
+    end
+
+    it 'rejects none combined with another prompt' do
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'none login')
+
+      expect(response.location).to include('error=invalid_request')
     end
 
     it 'asks a prompt=login request to sign in only once' do

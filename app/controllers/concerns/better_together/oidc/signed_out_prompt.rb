@@ -15,26 +15,29 @@ module BetterTogether
 
       def answer_signed_out_prompt
         prompts = params[:prompt].to_s.split
-        return if prompts.empty? || warden.authenticate(scope: :user)
+        return unless signed_out_with?(prompts)
 
-        return answer_login_required if prompts == ['none']
+        # `none` forbids any page, and may not be combined with another value.
+        return answer_silently(prompts == ['none'] ? 'login_required' : 'invalid_request') if prompts.include?('none')
 
-        redirect_without_login_prompt(prompts) if prompts.include?('login')
+        redirect_to BetterTogether::Oidc.after_fresh_sign_in(request.fullpath) if asks_for_sign_in?(prompts)
       end
 
-      # Signing in now is the fresh sign-in asked for; keeping `login` would ask a second time.
-      def redirect_without_login_prompt(prompts)
-        query = request.query_parameters.merge('prompt' => (prompts - ['login']).join(' ')).compact_blank
-        redirect_to "#{request.path}?#{query.to_query}"
+      def signed_out_with?(prompts)
+        (prompts.any? || params.key?(:max_age)) && !warden.authenticate(scope: :user)
+      end
+
+      def asks_for_sign_in?(prompts)
+        prompts.intersect?(BetterTogether::Oidc::SIGN_IN_PROMPTS) || params.key?(:max_age)
       end
 
       # Only ever answers a redirect URI the named client has registered.
-      def answer_login_required
+      def answer_silently(error)
         target = params[:redirect_uri].to_s
         return unless registered_redirect?(target)
 
         url = URI.parse(target)
-        answer = { error: 'login_required', state: params[:state] }.compact.to_query
+        answer = { error:, state: params[:state] }.compact.to_query
         url.query = [url.query, answer].compact.join('&')
         redirect_to url.to_s, allow_other_host: true
       end
