@@ -3,6 +3,7 @@
 require 'faraday'
 require 'resolv'
 require 'ipaddr'
+require 'socket'
 
 module BetterTogether
   # Resolves a hostname and refuses it when any address is private, loopback,
@@ -31,6 +32,25 @@ module BetterTogether
       assert_public!(host)
     rescue UnsafeHost
       false
+    end
+
+    INTERNAL_SUFFIXES = %w[.localhost .local .internal].freeze
+
+    # True for a host that names something inside the deployment: a bare or reserved name, or one that
+    # resolves to a non-public address. A name that does not resolve is not internal; nothing can reach it.
+    def internal_host?(host)
+      name = host.to_s.downcase.delete_prefix('[').delete_suffix(']').chomp('.')
+      return private_address?(name) if literal_address(name)
+      return true if name.exclude?('.') || name.end_with?(*INTERNAL_SUFFIXES)
+
+      resolved_addresses(name).any? { |address| private_address?(address) }
+    end
+
+    # The system resolver, as the connection itself would use.
+    def resolved_addresses(host)
+      Addrinfo.getaddrinfo(host, nil).map(&:ip_address).uniq
+    rescue SocketError
+      []
     end
 
     def private_address?(address)

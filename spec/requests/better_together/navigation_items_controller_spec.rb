@@ -154,4 +154,20 @@ RSpec.describe 'BetterTogether::NavigationItemsController', :as_platform_manager
       expect(BetterTogether::NavigationItem.exists?(protected_item.id)).to be(true)
     end
   end
+
+  # rubocop:todo RSpec/MultipleExpectations
+  it 'clears a stored permission when a gated item is made public' do # rubocop:todo RSpec/MultipleExpectations
+    item = create(:better_together_navigation_item, navigation_area:, protected: false, privacy: 'private',
+                                                    visibility_strategy: 'permission',
+                                                    permission_identifier: 'view_metrics_dashboard')
+
+    grant_content_publishing_agreement(BetterTogether::User.find_by!(email: 'manager@example.test').person)
+
+    patch better_together.navigation_area_navigation_item_path(
+      locale:, navigation_area_id: navigation_area.slug, id: item.slug
+    ), params: { navigation_item: { privacy: 'public' } }
+
+    expect(response).to have_http_status(:see_other).or have_http_status(:found)
+    expect(item.reload.permission_identifier).to be_blank
+  end
 end

@@ -8,7 +8,8 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, UploadProbe, SeedImportProbe, StorageConfigurationProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe, SeedImportProbe, StorageConfigurationProbe,
+       OauthApplicationProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -536,6 +537,52 @@ module AccessContractProbe
         @details = @owners.transform_values { |user| user.person.contact_detail }
         unclaimed = make_privacy(create(:better_together_person), 'public')
         @details['unclaimed'] = unclaimed.contact_detail.reload
+      end
+    end
+
+    # One member's application on the host platform, with developer settings switched on and off.
+    class OauthApplicationProbe < Base
+      KEY = 'oauth_application'
+      POLICY = 'BetterTogether::OauthApplicationPolicy'
+      MODEL = 'BetterTogether::OauthApplication'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+      ROLLOUTS = { 'settings_on' => 'stable', 'settings_off' => 'off' }.freeze
+
+      def record_for(target, _state)
+        return BetterTogether::OauthApplication.new(platform: world.host) if target == :new
+
+        @application
+      end
+
+      def owner_for(_state) = @owner
+
+      def applicable?(persona, _state) = persona != 'blocked_user'
+
+      private
+
+      def policy_result(actor, spec, state)
+        with_rollout(state) { super }
+      end
+
+      def scope_result(actor, state)
+        with_rollout(state) { super }
+      end
+
+      def with_rollout(state)
+        previous = world.host.feature_gate_rollouts
+        world.host.update!(feature_gate_rollouts: previous.to_h.merge('developer_settings' => ROLLOUTS.fetch(state)))
+        ::Current.platform = world.host
+        yield
+      ensure
+        world.host.update!(feature_gate_rollouts: previous)
+      end
+
+      def build_fixtures
+        @owner = world.new_user
+        @application = create(:better_together_oauth_application, owner: @owner.person, platform: world.host)
       end
     end
   end

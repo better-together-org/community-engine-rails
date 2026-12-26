@@ -74,6 +74,15 @@ module BetterTogether
       amazon? || s3_compatible?
     end
 
+    # A tenant platform's endpoint must be outside the deployment; the host operator may use an internal store.
+    def internal_endpoint_refused?
+      return false if platform&.host? || endpoint.blank?
+
+      BetterTogether::SafeOutboundHost.internal_host?(URI.parse(endpoint).host)
+    rescue URI::InvalidURIError
+      true
+    end
+
     # Returns the options hash suitable for configuring an Active Storage service
     def to_active_storage_config
       local? ? local_storage_config : s3_storage_config
@@ -147,6 +156,9 @@ module BetterTogether
       BetterTogether::SafeFederationUrlValidator
         .new(attributes: [:endpoint])
         .validate_each(self, :endpoint, endpoint)
+      return unless errors[:endpoint].empty? && internal_endpoint_refused?
+
+      errors.add(:endpoint, :private_ip, message: I18n.t('better_together.validators.safe_federation_url.private_ip'))
     end
 
     def rotate_failed(result) # rubocop:disable Naming/PredicateMethod
@@ -176,7 +188,25 @@ module BetterTogether
       { service: 'Disk', root: Rails.root.join('storage').to_s }
     end
 
+    def refuse_internal_endpoint!
+      return unless internal_endpoint_refused?
+
+      raise BetterTogether::SafeOutboundHost::UnsafeHost, 'storage endpoint is not a public host'
+    end
+
+    def s3_compatible_options
+      # Newer aws-sdk-s3 defaults to CRC checksums that S3-compatible stores
+      # such as Garage do not return in a form the SDK accepts.
+      options = { endpoint:, force_path_style: true }.merge(S3_COMPATIBLE_CHECKSUM_OPTIONS)
+      # A tenant's store must not be able to redirect this server to an internal address.
+      options[:follow_redirects] = false unless platform&.host?
+      options
+    end
+
+    # Every client is built from here, so this is where a tenant endpoint is checked at connect time.
     def s3_storage_config
+      refuse_internal_endpoint!
+
       config = {
         service: 'S3',
         access_key_id:,
@@ -184,13 +214,7 @@ module BetterTogether
         region: region.presence || 'us-east-1',
         bucket:
       }
-      if endpoint.present?
-        config[:endpoint] = endpoint
-        config[:force_path_style] = true
-        # Newer aws-sdk-s3 defaults to CRC checksums that S3-compatible stores
-        # such as Garage do not return in a form the SDK accepts.
-        config.merge!(S3_COMPATIBLE_CHECKSUM_OPTIONS)
-      end
+      config.merge!(s3_compatible_options) if endpoint.present?
       config
     end
   end
