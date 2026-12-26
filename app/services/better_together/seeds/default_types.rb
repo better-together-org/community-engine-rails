@@ -15,6 +15,7 @@ module BetterTogether
         register_redirects
         register_rbac
         register_people
+        register_authorships
       end
 
       def self.register_content
@@ -23,7 +24,7 @@ module BetterTogether
           viewer_scoped
           attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title
           protectable
-          translated :title, :content
+          translated :title, :content, :seo_title
           reference :community, to: :community, optional: true
           reference :sidebar_nav, to: :navigation_area, optional: true
           attachment :feature_image
@@ -306,7 +307,20 @@ module BetterTogether
         end
       end
 
-      private_class_method :register_content, :register_discussions, :register_navigation, :register_files_and_events, :register_contacts,
+      # Who wrote, edited or illustrated a page. A planted credit is history, not news: nobody is notified.
+      def self.register_authorships
+        Registry.register(:authorship) do
+          model 'BetterTogether::Authorship'
+          natural_key by_refs: %i[author authorable], matching: %i[role]
+          attributes :role, :contribution_type
+          reference :author, to: :person
+          reference :authorable, to: :page
+          position :position
+          before_save { |authorship, _platform| authorship.skip_notifications = true }
+        end
+      end
+
+      private_class_method :register_content, :register_discussions, :register_authorships, :register_navigation, :register_files_and_events, :register_contacts,
                            :register_redirects, :register_rbac, :register_people
     end
   end

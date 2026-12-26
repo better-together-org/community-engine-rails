@@ -69,6 +69,14 @@ module BetterTogether
 
         private
 
+        # A conversation's participants or a message's sender, followed as a link, resolve by identity.
+        def context
+          source = request.path_parameters[:source].to_s
+          return super unless action_name.include?('_related_resource') && source.end_with?('/conversations', '/messages')
+
+          super.merge(conversation_identity: true)
+        end
+
         def restrict_private_relationships
           return unless PRIVATE_RELATIONSHIPS.include?(params[:relationship].to_s)
 

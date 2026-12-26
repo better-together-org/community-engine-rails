@@ -1,0 +1,33 @@
+<div id="about" class="nav-tab-pane tab-pane fade show active" role="tabpanel" aria-labelledby="about-tab">
+  <div class="row">
+    <div class="col-md-12">
+      <!-- Description Section -->
+      <p class="card-text text-muted">
+        <%= @person.description.presence || t('globals.no_description') %>
+      </p>
+
+      <% if @github_integrations.any? %>
+        <div class="mt-4">
+          <h3 class="h5">Linked GitHub Identities</h3>
+          <div class="d-flex flex-wrap gap-2">
+            <% @github_integrations.each do |integration| %>
+              <% label = integration.handle.presence || integration.name.presence || integration.uid %>
+              <% if integration.profile_url.present? %>
+                <%= link_to integration.profile_url.to_s,
+                            class: 'badge text-bg-dark text-decoration-none',
+                            target: '_blank',
+                            rel: 'noopener noreferrer' do %>
+                  GitHub: @<%= label %>
+                <% end %>
+              <% else %>
+                <span class="badge text-bg-dark">GitHub: @<%= label %></span>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <%= share_buttons(shareable: @person) if @person.privacy_public? %>
+    </div>
+  </div>
+</div>
