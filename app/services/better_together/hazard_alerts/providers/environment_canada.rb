@@ -31,11 +31,19 @@ module BetterTogether
 
         def fetch(_scope)
           features, complete = @client.fetch(province:)
-          alerts, readable = EnvironmentCanada::Parser.parse(features)
-          Result.new(alerts:, complete: complete && readable)
+          alerts, unreadable = EnvironmentCanada::Parser.parse(features)
+          Result.new(alerts:, complete:, unreadable:)
         end
 
         def level_scheme = SCHEME
+
+        def config_error
+          province
+          nil
+        rescue Error => e
+          e.message
+        end
+
         def attribution = I18n.t('better_together.hazard_alerts.attribution.environment_canada')
         def licence_url = LICENCE_URL
 
