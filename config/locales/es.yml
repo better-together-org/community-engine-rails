@@ -299,6 +299,7 @@ es:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Traducciones de texto enriquecido
+        seo_title: Título para buscadores y navegador
         show_title: Mostrar Título
         slug: Identificador
         slugs: Identificadors
@@ -2504,6 +2505,14 @@ es:
         matches_offer: 'Coincide con la oferta:'
         matches_request: 'Coincide con la solicitud:'
         none: No se encontraron coincidencias por ahora.
+        notification:
+          not_visible: Tienes una coincidencia, pero no puedes ver la otra publicación.
+          title: Nueva coincidencia
+          your_offer_html: Tu oferta %{offer} coincide con la solicitud %{request}.
+          your_request_html: Tu solicitud %{request} coincide con la oferta %{offer}.
+        privacy_hint: Una publicación privada también se empareja. Se te avisa de
+          las coincidencias con publicaciones que puedes abrir. No se avisa a quienes
+          no pueden abrir la tuya.
         title: Coincidencias potenciales
       nav:
         agreements: Acuerdos
@@ -5181,6 +5190,9 @@ es:
         description_html: Descripción enriquecida (formatos admitidos; al menos un
           idioma debe completarse)
         name: Ingrese un nombre (al menos un idioma debe completarse)
+        seo_title: Opcional. Se muestra en la pestaña del navegador, los resultados
+          de búsqueda y las vistas previas de enlaces en lugar del título de la página.
+          Se añade después el nombre de la plataforma.
         slug: Identificador amigable para URL (único entre idiomas)
       unpublished: Unpublished
     short_links:
