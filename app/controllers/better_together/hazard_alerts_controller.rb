@@ -29,6 +29,7 @@ module BetterTogether
       return visible.includes(:source).to_a if params[:settlement_id].blank?
 
       settlement = Geography::Settlement.find(params[:settlement_id])
+      authorize settlement, :show? # the same rule as the settlement's own page
       HazardAlerts::SettlementAlerts.new(settlement).alerts
     end
   end
