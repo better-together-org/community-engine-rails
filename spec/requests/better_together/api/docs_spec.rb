@@ -167,5 +167,23 @@ RSpec.describe 'API documentation page', :no_auth do
 
       expect(YAML.safe_load(response.body).dig('info', 'title')).to eq('Host API')
     end
+
+    it 'reads the document once until the file changes', :aggregate_failures, :skip_api_contract do
+      host.join('config/api_contract').mkpath
+      host.join('swagger/v1').mkpath
+      file = host.join('swagger/v1/swagger.yaml')
+      file.write({ 'openapi' => '3.1.0', 'info' => { 'title' => 'First' } }.to_yaml)
+      allow(BetterTogether::ApiContract).to receive(:host_root).and_return(host)
+      allow(YAML).to receive(:safe_load_file).and_call_original
+
+      2.times { get '/api/docs/v1/swagger.yaml', headers: { 'Accept' => 'application/yaml' } }
+      expect(YAML).to have_received(:safe_load_file).with(file).once
+
+      file.write({ 'openapi' => '3.1.0', 'info' => { 'title' => 'Second' } }.to_yaml)
+      later = file.mtime.to_i + 5
+      File.utime(later, later, file)
+      get '/api/docs/v1/swagger.yaml', headers: { 'Accept' => 'application/yaml' }
+      expect(YAML.safe_load(response.body).dig('info', 'title')).to eq('Second')
+    end
   end
 end
