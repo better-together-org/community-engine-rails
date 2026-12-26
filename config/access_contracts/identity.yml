@@ -6,13 +6,14 @@
 # platform serving the request has turned the provider on.
 subsystem: identity
 title: Identity provider
-summary: Who may see and rotate a platform's sign-in signing keys, and who may sign in to another app through it. Private keys are never readable.
+summary: Who may see and rotate a platform's sign-in signing keys, who may sign in to another app through it, and who may change a person's second factor. Private keys and factor secrets are never readable by others.
 
-policy_pattern: ^oidc_(signing_key|sign_in)$
+policy_pattern: ^(oidc_(signing_key|sign_in)|second_factor)$
 deferred_policies: {}
 
 controllers:
   - better_together/oidc_signing_keys
+  - better_together/second_factors
 controller_allowlist: {}
 
 decisions: {}
@@ -67,3 +68,22 @@ resources:
           - {states: [community_client], personas: [community_member, community_contributor, community_organizer], outcome: allow,
              rule: member, reason: "Active members of the client's community are admitted."}
           - {outcome: deny, rule: default_deny, reason: "A standing role does not substitute for membership."}
+  second_factor:
+    model: BetterTogether::User
+    policy: BetterTogether::SecondFactorPolicy
+    classification: system
+    title: Second sign-in factor
+    states: [own, someone_elses]
+    permissions: []
+    controllers: [better_together/second_factors]
+    rules:
+      - {id: self, question: "Is it the actor's own account?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      manage:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [own], personas: [record_owner], outcome: allow, rule: self, reason: "A person sets up and removes their own factor."}
+          - {states: [someone_elses], personas: [record_owner], outcome: na}
+          - {states: [own], outcome: na}
+          - {outcome: deny, rule: default_deny, reason: "No role reads or changes another person's factor."}

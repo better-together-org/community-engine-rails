@@ -122,6 +122,11 @@
             </h3>
             <p class="text-muted mb-4"><%= t('.account.description') %></p>
 
+            <p>
+              <%= link_to t('better_together.second_factors.settings_link'), better_together.second_factor_path(locale: I18n.locale),
+                          id: 'settings-second-factor-link' %>
+            </p>
+
             <!-- Account settings content -->
             <%= turbo_frame_tag "account-settings",
                                 src: edit_user_registration_path,

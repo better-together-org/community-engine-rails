@@ -4908,6 +4908,54 @@ fr:
     search:
       all: All
       page_title: Search Results for "%{query}"
+    second_factors:
+      backup_codes:
+        done: Je les ai enregistrés
+        shown_once: Ces codes ne sont affichés que maintenant. Conservez-les en lieu
+          sûr.
+        title: Vos codes de secours
+        use: Chaque code permet de vous connecter une fois si vous ne pouvez pas utiliser
+          votre application.
+      confirm_it_is_you: Saisissez votre mot de passe, ou reconnectez-vous, pour faire
+        ce changement.
+      current_password: Votre mot de passe
+      destroy:
+        removed: La connexion en deux étapes est désactivée.
+      password_help: Nécessaire parce que votre connexion date un peu. Si vous n’avez
+        pas de mot de passe ici, déconnectez-vous puis reconnectez-vous.
+      settings_link: Connexion en deux étapes
+      setup:
+        cancel: Annuler
+        code: Code à six chiffres
+        code_refused: Ce code ne correspond pas. Attendez le suivant et réessayez.
+        confirm: Activer
+        qr_label: Code QR à balayer avec votre application de codes. La même clé est
+          écrite en dessous.
+        secret_help: 'Clé à saisir si vous ne pouvez pas balayer :'
+        step_app: Ouvrez une application de codes comme Aegis, FreeOTP ou votre gestionnaire
+          de mots de passe.
+        step_code: Saisissez le code à six chiffres affiché par l’application.
+        step_scan: Ajoutez un compte en balayant cette image, ou saisissez la clé
+          écrite en dessous.
+        title: Configurer la connexion en deux étapes
+      show:
+        back: Retour aux paramètres
+        codes_left: 'Codes de secours restants : %{count}'
+        introduction: Ajoutez comme deuxième étape un code provenant d’une application
+          sur votre téléphone ou ordinateur. Aucun numéro de téléphone n’est demandé.
+        new_codes: Créer de nouveaux codes de secours
+        new_codes_help: Créez une nouvelle série si vous les avez utilisés ou perdus.
+          Les anciens cessent de fonctionner.
+        new_codes_title: Codes de secours
+        start: Configurer
+        status_off: La connexion en deux étapes est désactivée.
+        status_on: La connexion en deux étapes est activée depuis le %{date}.
+        title: Connexion en deux étapes
+        turn_off: Désactiver la connexion en deux étapes
+        turn_off_help: Votre compte ne demandera plus qu’une étape à la connexion.
+        turn_off_title: Désactiver
+        unavailable: La connexion en deux étapes n’est pas encore offerte sur cette
+          plateforme.
     select: Sélectionner
     settings:
       index:

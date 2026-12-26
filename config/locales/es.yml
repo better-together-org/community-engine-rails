@@ -4868,6 +4868,52 @@ es:
     search:
       all: Todo
       page_title: Resultados de búsqueda para "%{query}"
+    second_factors:
+      backup_codes:
+        done: Ya los guardé
+        shown_once: Estos códigos solo se muestran ahora. Guárdelos en un lugar seguro.
+        title: Sus códigos de respaldo
+        use: Cada código permite iniciar sesión una vez si no puede usar su aplicación.
+      confirm_it_is_you: Introduzca su contraseña, o vuelva a iniciar sesión, para
+        hacer este cambio.
+      current_password: Su contraseña
+      destroy:
+        removed: El inicio de sesión en dos pasos está desactivado.
+      password_help: Se necesita porque inició sesión hace un rato. Si no tiene contraseña
+        aquí, cierre la sesión y vuelva a iniciarla.
+      settings_link: Inicio de sesión en dos pasos
+      setup:
+        cancel: Cancelar
+        code: Código de seis cifras
+        code_refused: Ese código no coincide. Espere al siguiente e inténtelo de nuevo.
+        confirm: Activar
+        qr_label: Código QR para escanear con su aplicación de códigos. La misma clave
+          está escrita debajo.
+        secret_help: 'Clave para escribir si no puede escanear:'
+        step_app: Abra una aplicación de códigos como Aegis, FreeOTP o su gestor de
+          contraseñas.
+        step_code: Introduzca el código de seis cifras que muestra la aplicación.
+        step_scan: Añada una cuenta escaneando esta imagen, o escriba la clave que
+          aparece debajo.
+        title: Configurar el inicio de sesión en dos pasos
+      show:
+        back: Volver a la configuración
+        codes_left: 'Códigos de respaldo restantes: %{count}'
+        introduction: Añada como segundo paso un código de una aplicación en su teléfono
+          u ordenador. No se necesita número de teléfono.
+        new_codes: Crear códigos de respaldo nuevos
+        new_codes_help: Cree un juego nuevo si los usó o los perdió. Los anteriores
+          dejan de funcionar.
+        new_codes_title: Códigos de respaldo
+        start: Configurar
+        status_off: El inicio de sesión en dos pasos está desactivado.
+        status_on: El inicio de sesión en dos pasos está activado desde el %{date}.
+        title: Inicio de sesión en dos pasos
+        turn_off: Desactivar el inicio en dos pasos
+        turn_off_help: Su cuenta solo pedirá un paso para iniciar sesión.
+        turn_off_title: Desactivar
+        unavailable: El inicio de sesión en dos pasos aún no está disponible en esta
+          plataforma.
     select: Seleccionar
     settings:
       index:
