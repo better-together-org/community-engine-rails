@@ -24,6 +24,8 @@ module BetterTogether
       end
 
       def release(import)
+        return if import.updated_at > KEEP_FOR.ago # picked up again while this job was looking
+
         if import.completed? || import.failed? || import.cancelled?
           import.discard_archive!
         else

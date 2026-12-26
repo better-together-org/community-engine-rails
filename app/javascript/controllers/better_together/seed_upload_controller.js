@@ -6,10 +6,19 @@ const ATTEMPTS = 4
 // Uploads a seed packet straight to object storage in signed parts. Failed parts are retried, and choosing the same
 // file after an interruption sends only what storage does not already hold.
 export default class extends Controller {
-  static targets = ['file', 'submit', 'progress', 'bar', 'status', 'error']
+  static targets = ['file', 'submit', 'progress', 'bar', 'status', 'error', 'fallback']
   static values = {
     startUrl: String, partUrl: String, completeUrl: String,
     uploading: String, finishing: String, failed: String
+  }
+
+  disconnect () {
+    this.abort?.abort()
+  }
+
+  // The plain form post, for when this browser cannot reach the storage.
+  throughServer () {
+    this.element.submit()
   }
 
   async submit (event) {
@@ -18,13 +27,21 @@ export default class extends Controller {
 
     event.preventDefault()
     this.busy(true)
+    this.abort = new AbortController()
     try {
-      const upload = await this.post(this.startUrlValue, { filename: file.name, byte_size: file.size })
+      const upload = await this.post(this.startUrlValue,
+        { filename: file.name, byte_size: file.size, modified: file.lastModified })
       await this.sendParts(file, upload)
       this.statusTarget.textContent = this.finishingValue
       const done = await this.post(this.completeUrlValue, { import_id: upload.import_id })
+      if (!done.location) throw new Error('')
+
       window.location.assign(done.location)
     } catch (error) {
+      if (this.abort.signal.aborted && !this.element.isConnected) return
+
+      this.abort.abort() // stops the parts still being sent
+      this.fallbackTarget.hidden = false
       this.errorTarget.textContent = `${this.failedValue} ${error.message}`
       this.errorTarget.hidden = false
       this.busy(false)
@@ -39,9 +56,10 @@ export default class extends Controller {
     }
 
     let done = stored.size
+    this.statusTarget.textContent = this.uploadingValue // announced once; the progress bar carries the percent
     this.show(done, upload.part_count)
     const worker = async () => {
-      while (waiting.length) {
+      while (waiting.length && !this.abort.signal.aborted) {
         const number = waiting.shift()
         const start = (number - 1) * upload.part_size
         await this.sendPart(upload, number, file.slice(start, start + upload.part_size))
@@ -54,10 +72,11 @@ export default class extends Controller {
   async sendPart (upload, number, body, attempt = 1) {
     try {
       const { url } = await this.post(this.partUrlValue, { import_id: upload.import_id, part_number: number })
-      const response = await fetch(url, { method: 'PUT', body })
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const response = await fetch(url, { method: 'PUT', body, signal: this.abort.signal })
+      if (!response.ok) throw this.failure(`HTTP ${response.status}`, response.status)
     } catch (error) {
-      if (attempt >= ATTEMPTS) throw error
+      // A refusal will not change on another try.
+      if (attempt >= ATTEMPTS || error.refused || this.abort.signal.aborted) throw error
 
       await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** attempt))
       await this.sendPart(upload, number, body, attempt + 1)
@@ -69,25 +88,35 @@ export default class extends Controller {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-Token': token },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: this.abort.signal
     })
     const result = await response.json().catch(() => ({}))
-    if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`)
+    if (!response.ok) throw this.failure(result.error || `HTTP ${response.status}`, response.status)
 
     return result
+  }
+
+  failure (message, status) {
+    const error = new Error(message)
+    error.refused = status >= 400 && status < 500 && status !== 408 && status !== 429
+    return error
   }
 
   show (done, total) {
     const percent = Math.floor((done / total) * 100)
     this.barTarget.style.width = `${percent}%`
+    this.barTarget.textContent = `${percent}%`
     this.progressTarget.setAttribute('aria-valuenow', percent)
-    this.statusTarget.textContent = `${this.uploadingValue} ${percent}%`
   }
 
   busy (busy) {
     this.submitTarget.disabled = busy
     this.fileTarget.disabled = busy
     this.progressTarget.hidden = !busy
-    if (busy) this.errorTarget.hidden = true
+    if (busy) {
+      this.errorTarget.hidden = true
+      this.fallbackTarget.hidden = true
+    }
   }
 }

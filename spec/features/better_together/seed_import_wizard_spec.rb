@@ -50,8 +50,12 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
 
     # The stubbed store takes no parts, so this stops after the upload has been opened and shown.
     expect(page).to have_css('#seed-upload-progress:not([hidden])', wait: 10)
-    expect(page).to have_css('#seed-upload-status', text: '0%', wait: 10)
+    expect(page).to have_css('#seed-upload-progress[aria-valuenow="0"]', wait: 10)
+    expect(page).to have_css('#seed-upload-through-server-btn', wait: 30)
     expect(BetterTogether::SeedImport.current_for(draft)).to be_uploading
+
+    find('#seed-upload-through-server-btn').click
+    expect(page).to have_css('#seed-import-progress', wait: 10)
   end
 
   it 'IMP-2 checks in the background, previews, and imports after confirmation', :aggregate_failures do

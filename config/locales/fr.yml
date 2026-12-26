@@ -5630,6 +5630,7 @@ fr:
           upload:
             failed: Le téléversement s’est arrêté. Choisissez le même fichier et réessayez.
             finishing: Finalisation du téléversement.
+            through_server: Téléverser par le serveur
             unfinished: 'Téléversement inachevé : %{filename}. Choisissez le même
               fichier pour reprendre là où il s’est arrêté.'
             uploading: 'Téléversement :'

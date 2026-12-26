@@ -15,7 +15,7 @@ module BetterTogether
       return render_upload_error(reason) if reason
 
       # Set on a resumed upload too: the site may be reached at another address than when it was opened.
-      ::BetterTogether::Seeds::DirectUpload.allow_origin!(@platform, request.base_url)
+      ::BetterTogether::Seeds::UploadCors.allow_origin!(@platform, request.base_url)
       render json: upload_state(find_or_open_upload)
     end
 
@@ -34,11 +34,12 @@ module BetterTogether
     def complete_seed_upload
       import = open_upload
       return unless import
-      return render_upload_error('some parts are missing', upload_state(import)) unless
-        ::BetterTogether::Seeds::DirectUpload.complete!(import)
+      return render_incomplete_upload(import) unless ::BetterTogether::Seeds::DirectUpload.complete!(import)
 
       ::BetterTogether::Seeds::PreviewJob.perform_later(import.id) if keep_seed_import?(import)
       render json: { location: seed_import_step_path }
+    rescue Aws::S3::Errors::NoSuchUpload
+      render_upload_error(t('better_together.new_platform_setup_steps.seed_import_changed'))
     end
 
     private
@@ -58,8 +59,8 @@ module BetterTogether
 
     def find_or_open_upload
       upload = ::BetterTogether::Seeds::DirectUpload
-      upload.resumable(@platform, upload_filename, upload_byte_size) ||
-        upload.start!(@platform, filename: upload_filename, byte_size: upload_byte_size)
+      file = { filename: upload_filename, byte_size: upload_byte_size, modified: params[:modified].to_i }
+      upload.resumable(@platform, **file) || upload.start!(@platform, **file)
     end
 
     def upload_filename
@@ -73,11 +74,15 @@ module BetterTogether
     # The upload named in the request, if it is this platform's and still open.
     def open_upload
       prepare_seed_upload
-      import = current_seed_import
-      return import if import&.uploading? && import.id == params[:import_id]
+      import = ::BetterTogether::SeedImport.open_upload_for(@platform)
+      return import if import && import.id == params[:import_id]
 
       render_upload_error(t('better_together.new_platform_setup_steps.seed_import_changed'))
       nil
+    end
+
+    def render_incomplete_upload(import)
+      render_upload_error('some parts are missing', upload_state(import))
     end
 
     def upload_state(import)

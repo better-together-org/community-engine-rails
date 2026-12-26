@@ -5578,6 +5578,7 @@ es:
           upload:
             failed: La carga se detuvo. Elija el mismo archivo e inténtelo de nuevo.
             finishing: Finalizando la carga.
+            through_server: Cargar a través del servidor
             unfinished: 'Carga sin terminar: %{filename}. Elija el mismo archivo para
               continuar donde se detuvo.'
             uploading: 'Cargando:'

@@ -440,6 +440,7 @@ module BetterTogether
         authorize import, :destroy?
         import.cancel!
       end
+      ::BetterTogether::SeedImport.for_platform(@platform).uploading.each(&:cancel!)
       discard_leftover_archives
       finish_seed_import_step
     end
@@ -472,6 +473,7 @@ module BetterTogether
     def load_seed_import_state
       @platform = target_platform
       @seed_import = current_seed_import
+      @open_upload = ::BetterTogether::SeedImport.open_upload_for(@platform)
       allow_upload_origin
     end
 

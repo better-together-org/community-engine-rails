@@ -16,8 +16,8 @@ RSpec.describe 'New platform setup direct packet upload', :as_platform_manager d
     better_together.public_send("new_platform_setup_step_#{action}_path", platform_id: draft.to_param, locale:)
   end
 
-  def start(filename: 'packet.tar.gz', size: byte_size)
-    post path(:start_seed_upload), params: { filename:, byte_size: size }, as: :json
+  def start(filename: 'packet.tar.gz', size: byte_size, modified: 1000)
+    post path(:start_seed_upload), params: { filename:, byte_size: size, modified: }, as: :json
     response.parsed_body
   end
 
@@ -49,6 +49,37 @@ RSpec.describe 'New platform setup direct packet upload', :as_platform_manager d
     expect(second['import_id']).to eq(first['import_id'])
     expect(operations(client).count(:put_bucket_cors)).to eq(2) # the address may have changed since it was opened
     expect(second['stored']).to eq([1])
+  end
+
+  it 'opens a new upload for a changed or different file, ending the earlier one', :aggregate_failures do
+    first = start
+    changed = start(modified: 2000)
+    again = start(filename: 'other.tar.gz')
+    back = start
+
+    expect([changed, again, back].map { |state| state['import_id'] }).not_to include(first['import_id'])
+    expect(BetterTogether::SeedImport.for_platform(draft).uploading.pluck(:id)).to eq([back['import_id']])
+    post path(:sign_seed_upload_part), params: { import_id: back['import_id'], part_number: 1 }, as: :json
+    expect(response).to have_http_status(:ok)
+  end
+
+  it 'starts over when storage has dropped the unfinished upload', :aggregate_failures do
+    first = start
+    client.stub_responses(:list_parts, 'NoSuchUpload', { parts: [], is_truncated: false })
+
+    second = start
+
+    expect(response).to have_http_status(:ok)
+    expect(second['import_id']).not_to eq(first['import_id'])
+    expect(BetterTogether::SeedImport.find(first['import_id'])).to be_cancelled
+  end
+
+  it 'keeps a checked packet current while another upload is unfinished', :aggregate_failures do
+    checked = create(:better_together_seed_import, platform: draft, status: 'previewed')
+
+    start
+
+    expect(BetterTogether::SeedImport.current_for(draft)).to eq(checked)
   end
 
   it 'signs one part of the open upload and no other', :aggregate_failures do

@@ -5470,6 +5470,7 @@ en:
           upload:
             failed: The upload stopped. Choose the same file and try again.
             finishing: Finishing the upload.
+            through_server: Upload through the server instead
             unfinished: 'Upload not finished: %{filename}. Choose the same file to
               continue where it stopped.'
             uploading: 'Uploading:'

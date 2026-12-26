@@ -61,6 +61,16 @@ RSpec.describe 'New platform setup seed import step DOM contract', :as_platform_
     expect(response.headers['Content-Security-Policy']).to match(%r{connect-src[^;]*https://objects\.example\.test})
   end
 
+  it 'shows a checked packet together with a later unfinished upload', :aggregate_failures do
+    create(:better_together_seed_import, platform: draft, status: 'previewed', report: { errors: [] })
+    create(:better_together_seed_import, platform: draft, status: 'uploading', filename: 'later.tar.gz')
+
+    get better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+
+    expect(parsed_response.at_css('#seed-import-plan')).to be_present
+    expect(parsed_response.at_css('#seed-import-unfinished').text).to include('later.tar.gz')
+  end
+
   # parsed_response is memoized per example, so parse each response as it arrives.
   def page_now
     Nokogiri::HTML(response.body)

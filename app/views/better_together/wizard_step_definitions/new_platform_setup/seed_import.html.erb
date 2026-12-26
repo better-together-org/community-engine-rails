@@ -72,9 +72,9 @@
       <% end %>
 
       <% unless import&.completed? || (import&.live?) %>
-        <% if import&.uploading? %>
+        <% if @open_upload %>
           <div id="seed-import-unfinished" class="alert alert-warning" role="status">
-            <%= t('.upload.unfinished', filename: import.filename) %>
+            <%= t('.upload.unfinished', filename: @open_upload.filename) %>
           </div>
         <% end %>
         <%# Written as full attribute names: a data hash would turn the controller's underscore into a hyphen. %>
@@ -103,10 +103,14 @@
           <% if @direct_upload %>
             <div id="seed-upload-progress" class="progress mb-1" role="progressbar" aria-label="<%= t('.upload.uploading') %>"
                  aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden data-better_together--seed-upload-target="progress">
-              <div class="progress-bar" style="width: 0" data-better_together--seed-upload-target="bar"></div>
+              <div class="progress-bar" style="width: 0" data-better_together--seed-upload-target="bar">0%</div>
             </div>
             <p id="seed-upload-status" class="small mb-1" role="status" data-better_together--seed-upload-target="status"></p>
             <p id="seed-upload-error" class="alert alert-danger" role="alert" hidden data-better_together--seed-upload-target="error"></p>
+            <button type="button" id="seed-upload-through-server-btn" class="btn btn-link px-0" hidden
+                    data-better_together--seed-upload-target="fallback" data-action="better_together--seed-upload#throughServer">
+              <%= t('.upload.through_server') %>
+            </button>
           <% end %>
           <div class="d-flex gap-2 mt-3">
             <%= f.submit t('.buttons.upload'), id: 'new-platform-setup-seed-import-submit-btn', class: 'btn btn-outline-primary',

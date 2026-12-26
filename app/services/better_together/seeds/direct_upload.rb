@@ -7,7 +7,6 @@ module BetterTogether
     module DirectUpload
       PART_SIZE = 16.megabytes
       URL_TTL = 1.hour
-      CORS_MAX_AGE = 3600
 
       module_function
 
@@ -32,19 +31,44 @@ module BetterTogether
         'the packet is larger than this server accepts' if byte_size > BlobPolicy.max_archive_bytes
       end
 
-      def resumable(platform, filename, byte_size)
-        SeedImport.for_platform(platform).uploading.latest_first
-                  .find_by(filename:, byte_size:, service_name: service_name_for(platform))
+      # The platform's one open upload, if it is for this same file and storage still has it.
+      def resumable(platform, filename:, byte_size:, modified:)
+        import = SeedImport.open_upload_for(platform)
+        return unless import && same_file?(import, filename, byte_size, modified)
+        return unless import.service_name == service_name_for(platform)
+
+        import unless lost?(import)
       end
 
-      def start!(platform, filename:, byte_size:)
+      def same_file?(import, filename, byte_size, modified)
+        import.filename == filename && import.byte_size == byte_size && import.storage_key.end_with?("-m#{modified}")
+      end
+
+      # Storage may drop an unfinished upload on its own, for example by a bucket lifecycle rule.
+      def lost?(import)
+        stored_parts(import)
+        false
+      rescue Aws::S3::Errors::NoSuchUpload
+        true
+      end
+
+      # Opens an upload in place of any other unfinished one for the platform.
+      def start!(platform, filename:, byte_size:, modified:)
+        others = SeedImport.for_platform(platform).uploading.to_a
         import = SeedImport.create!(platform:, filename:, byte_size:, status: 'uploading',
                                     service_name: service_name_for(platform),
-                                    storage_key: "seed-import-#{SecureRandom.uuid}")
-        import.update!(upload_id: object(import).initiate_multipart_upload.id)
+                                    storage_key: "seed-import-#{SecureRandom.uuid}-m#{modified}")
+        open_multipart!(import)
+        others.each(&:cancel!)
         import
+      end
+
+      def open_multipart!(import)
+        upload = object(import).initiate_multipart_upload(**service(import).upload_options)
+        import.update!(upload_id: upload.id)
       rescue StandardError
-        import&.delete # nothing was opened in storage
+        upload&.abort
+        import.delete # nothing is left in storage
         raise
       end
 
@@ -89,31 +113,6 @@ module BetterTogether
         object(import).multipart_upload(import.upload_id).abort
       rescue Aws::S3::Errors::NoSuchUpload
         nil
-      end
-
-      # Lets the browser at this address send parts to the bucket, keeping the bucket's other rules. A key that may
-      # not manage them leaves the bucket as it is: the upload then works only if its owner has allowed it.
-      def allow_origin!(platform, origin)
-        bucket = ActiveStorage::Blob.services.fetch(service_name_for(platform)).bucket
-        add_cors_rule(bucket, origin)
-      rescue Aws::S3::Errors::ServiceError => e
-        Rails.logger.warn("Seed upload: CORS not set on #{bucket&.name}: #{e.class}")
-      end
-
-      def add_cors_rule(bucket, origin)
-        rules = cors_rules(bucket)
-        return if rules.any? { |rule| rule[:allowed_origins].include?(origin) && rule[:allowed_methods].include?('PUT') }
-
-        rule = { allowed_origins: [origin], allowed_methods: ['PUT'], allowed_headers: ['*'],
-                 max_age_seconds: CORS_MAX_AGE }
-        bucket.client.put_bucket_cors(bucket: bucket.name, cors_configuration: { cors_rules: rules + [rule] })
-      end
-
-      def cors_rules(bucket)
-        # Some stores answer an empty response, not an error, for a bucket with no rules.
-        bucket.client.get_bucket_cors(bucket: bucket.name).cors_rules.to_a.map(&:to_h)
-      rescue Aws::S3::Errors::NoSuchCORSConfiguration
-        []
       end
 
       def object(import)
