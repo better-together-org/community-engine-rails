@@ -70,6 +70,12 @@ states:
   muted:
     label: Muted
     description: A follow the person stopped or muted.
+  settings_on:
+    label: Developer settings on
+    description: The platform has developer settings switched on.
+  settings_off:
+    label: Developer settings off
+    description: The platform has developer settings switched off.
   public:
     label: Public
     description: Privacy is public.

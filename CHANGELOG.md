@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Access checks tightened in invitations, the API, OAuth applications and tokens, private member names, offers and
+  requests, profile listings, calendar exports, media caching and tenant storage endpoints.
+- **Behaviour changes:** an OAuth application saved with no scopes gets only `read`; introspection answers only the
+  application that owns the token; inviting by id is limited to people the inviter can pick; platform managers who
+  cannot manage community roles can offer only Community Member; a tenant platform whose storage endpoint is an
+  internal or bare hostname can no longer read its files.
+
+### API write scope
+
+- **Breaking:** OAuth tokens need the `write` (or `admin`) scope for any API request that is not a `GET`. A token
+  issued with only `read` now gets 403. Request `write` when issuing tokens for integrations that change data.
+  Sign-in (JWT) requests are not affected.
+
 ### Following and muting
 
 - Members can follow a category in a community, watch a post, and mute a community's announcements. Posting or replying
@@ -25,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Recipients can read and report what was sent to them.
 
 ### Added
+- Support staff have a queue with filters, assignment, status, replies and internal notes, from the account menu.
 - `/support` is now the help page. A CMS page with the slug `support` must be given another slug.
 - Members can ask their platform's support staff for help from **Help and support** in the account menu, follow their requests, reply with files, close and reopen them. Staff are notified; notices never repeat what was written.
 - Support requests, their messages and history (`BetterTogether::SupportRequest`), with a `manage_platform_support` permission for platform stewards, managers and tech support. No screens yet. Run the RBAC seed after upgrading.

@@ -17,7 +17,7 @@ module BetterTogether
       authorize message
       return render_rejected(message) unless BetterTogether::Support::ReplyCreator.new(message:).call
 
-      redirect_to support_request_path(@support_request), notice: t('better_together.support.notices.replied')
+      redirect_to thread_path, notice: t('better_together.support.notices.replied')
     end
 
     # Files are served only through here, so the thread's access rules apply to them.
@@ -30,14 +30,32 @@ module BetterTogether
 
     private
 
+    def staff_view?
+      policy(@support_request).private_record?
+    end
+
+    def thread_path
+      staff_view? ? support_queue_item_path(@support_request) : support_request_path(@support_request)
+    end
+
+    def thread_template
+      @assignees = BetterTogether::Support::Notifications.new(@support_request).holders if staff_view?
+      staff_view? ? 'better_together/support_queue/show' : 'better_together/support_requests/show'
+    end
+
     # Shows the thread again with what was typed, so nothing is lost.
     def render_rejected(message)
-      @reply_body = message.body
+      keep_typed(message)
       @messages = policy_scope(BetterTogether::SupportMessage)
                   .where(support_request_id: @support_request.id)
-                  .includes(:author).with_attached_files.order(:created_at)
+                  .includes(author: :string_translations).with_attached_files.order(:created_at)
       flash.now[:alert] = message.errors.full_messages.uniq.to_sentence
-      render 'better_together/support_requests/show', status: :unprocessable_entity
+      render thread_template, status: :unprocessable_entity
+    end
+
+    # Kept apart: a rejected note must never land in the box that sends to the requester.
+    def keep_typed(message)
+      message.kind_internal_note? ? (@note_body = message.body) : (@reply_body = message.body)
     end
 
     def readable_message
@@ -49,8 +67,9 @@ module BetterTogether
     end
 
     def build_message
-      permitted = params.require(:support_message).permit(:body, files: [])
-      @support_request.messages.new(body: permitted[:body], author: helpers.current_person).tap do |message|
+      permitted = params.require(:support_message).permit(:body, :kind, files: [])
+      kind = permitted[:kind] == 'internal_note' ? 'internal_note' : 'reply'
+      @support_request.messages.new(body: permitted[:body], kind:, author: helpers.current_person).tap do |message|
         files = Array(permitted[:files]).grep(ActionDispatch::Http::UploadedFile)
         message.files.attach(files) if files.any?
       end

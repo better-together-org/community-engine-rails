@@ -12,6 +12,7 @@ controllers:
   - better_together/support
   - better_together/support_requests
   - better_together/support_messages
+  - better_together/support_queue
 controller_allowlist: {}
 
 decisions: {}
@@ -24,7 +25,7 @@ resources:
     title: Support request
     states: [unconfirmed, open, closed]
     permissions: [manage_platform_support]
-    controllers: [better_together/support_requests]
+    controllers: [better_together/support_requests, better_together/support_queue]
     rules:
       - {id: own_request, question: "Is the actor the requester, on the platform it came from?", on_yes: allow}
       - {id: recipient_staff, question: "Does the actor hold manage_platform_support on the recipient platform, for a confirmed request?", on_yes: allow}

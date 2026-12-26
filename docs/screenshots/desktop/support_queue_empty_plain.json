@@ -1,0 +1,9 @@
+{
+  "name": "support_queue_empty_plain",
+  "device": "desktop",
+  "url": "/en/support/queue?status=closed",
+  "title": "Test Host Community",
+  "flow": "support_queue_empty",
+  "role": "steward",
+  "feature": "support"
+}

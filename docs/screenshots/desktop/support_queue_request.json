@@ -1,0 +1,46 @@
+{
+  "name": "support_queue_request",
+  "device": "desktop",
+  "url": "/en/support/queue/6664e873-ccad-4df0-8bb1-59210545c0c5",
+  "title": "Test Host Community",
+  "flow": "support_queue_request",
+  "role": "steward",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-thread",
+      "title": "Support queue request",
+      "bullets": [
+        "Support staff view"
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 272.0,
+        "width": 856.0,
+        "height": 222.0,
+        "right": 928.0,
+        "bottom": 494.0,
+        "center_x": 500.0,
+        "center_y": 383.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 272.0,
+        "width": 856.0,
+        "height": 222.0,
+        "right": 928.0,
+        "bottom": 494.0,
+        "center_x": 500.0,
+        "center_y": 383.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 310.0,
+        "y": 514.0,
+        "width": 380,
+        "height": 106,
+        "score": 963.0
+      }
+    }
+  ]
+}

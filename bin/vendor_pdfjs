@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Vendors Mozilla's PDF.js viewer (Apache 2.0), used by the PDF reader block, into lib/better_together/pdfjs/VERSION/.
+# To upgrade: set VERSION and SHA256 from the GitHub release, run this, update BetterTogether::PdfjsAssets::VERSION
+# and delete the old folder. The folder name is versioned because browsers cache these files for a year.
+set -euo pipefail
+VERSION=6.5.438
+SHA256=55138aa33b5f1f6f68809895338b947f395f344eb6381d424b2420d6daa6a844 # legacy build, for older browsers
+root="$(cd "$(dirname "$0")/.." && pwd)"
+dest="$root/lib/better_together/pdfjs/$VERSION"
+work="$root/tmp/vendor_pdfjs"
+rm -rf "$work" "$dest"
+mkdir -p "$work" "$dest"
+
+curl -fsSL -o "$work/dist.zip" "https://github.com/mozilla/pdf.js/releases/download/v$VERSION/pdfjs-$VERSION-legacy-dist.zip"
+echo "$SHA256  $work/dist.zip" | sha256sum -c -
+unzip -q "$work/dist.zip" -d "$dest"
+rm -rf "$work"
+
+# Not needed to read a PDF: source maps, the debugger, the sample file, form scripting and other interface languages.
+find "$dest" -name '*.map' -delete
+rm "$dest"/web/debugger.* "$dest"/web/compressed.tracemonkey-pldi-09.pdf "$dest"/build/pdf.sandbox.mjs
+find "$dest/web/locale" -mindepth 1 -maxdepth 1 -type d \
+  ! -name en-US ! -name en-CA ! -name fr ! -name es-ES ! -name uk -exec rm -r {} +
+
+python3 -I - "$dest/web" <<'PY'
+import json, pathlib, sys
+web = pathlib.Path(sys.argv[1])
+locales = web / 'locale' / 'locale.json'
+keep = ('en-us', 'en-ca', 'fr', 'es-es', 'uk')
+locales.write_text(json.dumps({k: v for k, v in json.loads(locales.read_text()).items() if k in keep}))
+# Load only the pages being read, run no PDF scripting, open no sample file, and stay out of search results.
+(web / 'reader-config.js').write_text("""// Added by bin/vendor_pdfjs.
+(function () {
+  function configure() {
+    var options = window.PDFViewerApplicationOptions;
+    options.set('disableAutoFetch', true);
+    options.set('disableStream', true);
+    options.set('enableScripting', false);
+    options.set('annotationEditorMode', -1); // no highlight, draw or text tools: this is for reading
+    options.set('disablePageLabels', true); // plain page numbers, not labels such as "TitlePg1"
+    options.set('defaultUrl', '');
+  }
+  document.addEventListener('webviewerloaded', configure);
+  // In a frame the viewer announces itself on the surrounding page's document instead.
+  try { if (window.parent !== window) window.parent.document.addEventListener('webviewerloaded', configure, { once: true }); } catch (e) {}
+})();
+""")
+page = web / 'viewer.html'
+tags = '<meta name="robots" content="noindex">\n<script src="reader-config.js"></script>\n</head>'
+page.write_text(page.read_text().replace('</head>', tags, 1))
+PY
+echo "vendored PDF.js $VERSION into lib/better_together/pdfjs/$VERSION"

@@ -23,6 +23,11 @@ RSpec.describe 'Enhanced Event Invitation System' do
     describe 'person-based invitations' do
       let!(:invitee_person) { create(:better_together_person, locale: 'es', name: "Invitee O'Malley") }
 
+      before do
+        create(:better_together_person_platform_membership,
+               member: invitee_person, joinable: BetterTogether::Platform.find_by(host: true))
+      end
+
       it 'creates invitations with automatic email and locale' do
         expect do
           post better_together.event_invitations_path(event_id: event.slug, locale: locale),

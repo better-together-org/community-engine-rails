@@ -7,13 +7,14 @@ module BetterTogether
       # POST /joatu/requests/:request_id/agreements
       def create # rubocop:todo Metrics/MethodLength
         resource_instance(resource_params)
-        authorize_resource
-        return if performed?
-
         # Support both nested params (joatu_agreement[offer_id]/[request_id])
-        # and top-level params (offer_id/request_id) from UI buttons.
+        # and top-level params (offer_id/request_id) from UI buttons. Set before
+        # authorizing, so the policy judges the pair that will be saved.
         @resource.offer_id ||= params[:offer_id]
         @resource.request_id ||= params[:request_id]
+
+        authorize_resource
+        return if performed?
 
         respond_to do |format|
           if @resource.save
@@ -114,6 +115,11 @@ module BetterTogether
       end
 
       private
+
+      # The offer and request are chosen when the agreement is made, never changed afterwards.
+      def resource_params
+        action_name == 'update' ? super.except(:offer_id, :request_id) : super
+      end
 
       def resource_class
         BetterTogether::Joatu::Agreement

@@ -44,6 +44,16 @@ RSpec.describe 'OAuth Applications API', :as_user do
       }
     end
 
+    it 'refuses when developer settings are switched off' do
+      BetterTogether::Platform.find_by(host: true).update!(feature_gate_rollouts: { 'developer_settings' => 'off' })
+
+      expect do
+        post '/api/oauth_applications',
+             params: { oauth_application: { name: 'Off', redirect_uri: 'https://example.com/callback' } }.to_json,
+             headers: auth_headers
+      end.not_to change(BetterTogether::OauthApplication, :count)
+    end
+
     it 'creates a new OAuth application' do
       expect do
         post '/api/oauth_applications', params: valid_params.to_json, headers: auth_headers

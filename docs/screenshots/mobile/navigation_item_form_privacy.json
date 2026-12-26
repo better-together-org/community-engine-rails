@@ -1,0 +1,48 @@
+{
+  "name": "navigation_item_form_privacy",
+  "device": "mobile",
+  "url": "/en/host/navigation_areas/nobis-illo-rerum-sequi/navigation_items/new",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "stimulus_attributes",
+  "flow": "stimulus_attributes",
+  "source_spec": "./spec/docs_screenshots/better_together/stimulus_attribute_forms_spec.rb",
+  "callouts": [
+    {
+      "selector": "#navigation_item_privacy + .ss-main",
+      "title": "Privacy",
+      "bullets": [
+        "Permission settings show for private items only."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 1003.78125,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 1041.78125,
+        "center_x": 242.5,
+        "center_y": 1022.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 1003.78125,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 1041.78125,
+        "center_x": 242.5,
+        "center_y": 1022.78125
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 825.78,
+        "width": 270.0,
+        "height": 158,
+        "score": 1003.78125
+      }
+    }
+  ]
+}
