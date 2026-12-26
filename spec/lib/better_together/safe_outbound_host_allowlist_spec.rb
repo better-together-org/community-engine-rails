@@ -45,9 +45,23 @@ RSpec.describe BetterTogether::SafeOutboundHost, :skip_host_setup do
     end
 
     it 'still refuses a listed host that resolves to a metadata address' do
-      allow(Resolv).to receive(:getaddresses).and_return(['169.254.169.254'])
+      %w[169.254.169.254 fd00:ec2::254 100.100.100.200].each do |address|
+        allow(Resolv).to receive(:getaddresses).and_return([address])
 
-      expect(described_class.public_host?('issuer.internal.test')).to be(false)
+        expect(described_class.public_host?('issuer.internal.test')).to be(false), address
+      end
+    end
+
+    it 'sends requests to a listed host over https on port 443 only' do
+      stack = Faraday.new do |f|
+        f.use described_class::Guard
+        f.adapter(:test) { |s| s.get('/x') { [200, {}, 'ok'] } }
+      end
+
+      expect(stack.get('https://issuer.internal.test/x').body).to eq('ok')
+      %w[http://issuer.internal.test/x https://issuer.internal.test:8443/x].each do |url|
+        expect { stack.get(url) }.to raise_error(described_class::UnsafeHost), url
+      end
     end
   end
 end

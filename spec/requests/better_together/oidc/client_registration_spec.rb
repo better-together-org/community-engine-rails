@@ -60,6 +60,20 @@ RSpec.describe 'Registering a sign-in app', :as_platform_manager do
       expect(body).to include('community_id' => community.id, 'post_logout_redirect_uris' => [address])
     end
 
+    it 'refuses a community limit that names no community, leaving the old one in place' do
+      id = api_register('manager@example.test')['id']
+      token = api_sign_in_and_get_token(BetterTogether::User.find_by(email: 'manager@example.test'))
+
+      ['family-circle', SecureRandom.uuid].each do |value|
+        patch "#{BetterTogether.route_scope_path}/api/oauth_applications/#{id}",
+              params: { oauth_application: { community_id: value } },
+              headers: { 'Authorization' => "Bearer #{token}" }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_content), value
+      end
+      expect(BetterTogether::OauthApplication.find(id).community_id).to be_present
+    end
+
     it 'ignores them from anyone else' do
       create(:better_together_user, :confirmed, email: 'member@example.test', password: 'SecureTest123!@#')
 

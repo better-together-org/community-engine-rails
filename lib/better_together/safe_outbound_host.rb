@@ -15,8 +15,8 @@ module BetterTogether
 
     # Exact host names an operator has chosen to trust although they are private, such as a staging issuer.
     ALLOWLIST_ENV = 'BETTER_TOGETHER_OIDC_PRIVATE_ISSUER_HOSTS'
-    # Never allowed, listed or not: link-local addresses hold cloud metadata services.
-    LINK_LOCAL_RANGES = [IPAddr.new('169.254.0.0/16'), IPAddr.new('fe80::/10')].freeze
+    # Never allowed, listed or not: link-local space and the other cloud metadata addresses.
+    FORBIDDEN_RANGES = %w[169.254.0.0/16 fe80::/10 fd00:ec2::254 100.100.100.200].map { |range| IPAddr.new(range) }.freeze
 
     module_function
 
@@ -33,14 +33,18 @@ module BetterTogether
       true
     end
 
-    def allowlisted?(host)
+    def listed?(host)
       name = normalize(host)
-      return false unless ENV.fetch(ALLOWLIST_ENV, '').split(/[\s,]+/).any? { |entry| normalize(entry) == name }
+      ENV.fetch(ALLOWLIST_ENV, '').split(/[\s,]+/).any? { |entry| normalize(entry) == name }
+    end
+
+    def allowlisted?(host)
+      return false unless listed?(host)
 
       addresses = literal_address(host) || Resolv.getaddresses(host.to_s)
-      return false if addresses.empty? || addresses.any? { |address| link_local?(address) }
+      return false if addresses.empty? || addresses.any? { |address| forbidden?(address) }
 
-      Rails.logger.info("SafeOutboundHost: #{name} admitted by #{ALLOWLIST_ENV}")
+      Rails.logger.info("SafeOutboundHost: #{normalize(host)} admitted by #{ALLOWLIST_ENV}")
       true
     end
 
@@ -48,10 +52,10 @@ module BetterTogether
       host.to_s.downcase.delete_suffix('.')
     end
 
-    def link_local?(address)
+    def forbidden?(address)
       ip = IPAddr.new(address.to_s)
       ip = ip.native if ip.ipv4_mapped?
-      LINK_LOCAL_RANGES.any? { |range| range.include?(ip) }
+      FORBIDDEN_RANGES.any? { |range| range.include?(ip) }
     rescue IPAddr::InvalidAddressError
       true
     end
@@ -81,7 +85,18 @@ module BetterTogether
     class Guard < Faraday::Middleware
       def call(env)
         SafeOutboundHost.assert_public!(env.url.host)
+        refuse_unusual_port!(env.url)
         @app.call(env)
+      end
+
+      private
+
+      # A listed host is trusted as a web issuer only, not for whatever else it serves.
+      def refuse_unusual_port!(url)
+        return unless SafeOutboundHost.listed?(url.host)
+        return if url.scheme == 'https' && url.port == 443
+
+        raise UnsafeHost, 'a listed host is reached over https on port 443 only'
       end
     end
   end
