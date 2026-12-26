@@ -75,6 +75,7 @@ module BetterTogether
                        :video_url, :caption, :aspect_ratio,
                        :display_style, :item_limit, :show_view_more_link, :view_more_url,
                        :community_scope_id, :resource_ids, :people_filter, :people_order,
+                       :body_id, :show_past, :as_of,
                        :event_scope, :posts_scope,
                        :checklist_id, :navigation_area_id, :upload_id, :open_inline,
                        :image_ids, :lightbox,
@@ -150,7 +151,7 @@ module BetterTogether
             stats_json columns
             video_url caption aspect_ratio
             display_style item_limit show_view_more_link view_more_url
-            community_scope_id resource_ids people_filter people_order event_scope posts_scope
+            community_scope_id resource_ids people_filter people_order body_id show_past as_of event_scope posts_scope
             checklist_id navigation_area_id upload_id open_inline image_ids lightbox template_path
             diagram_source theme auto_height markdown_file_path auto_sync_from_file
             html_content cta_url
@@ -197,6 +198,8 @@ module BetterTogether
       CssResource                 = BlockResource
       EventsBlockResource         = BlockResource
       FileDownloadBlockResource   = BlockResource
+      GovernanceOfficesBlockResource = BlockResource
+      GovernanceRosterBlockResource  = BlockResource
       HeroResource                = BlockResource
       HtmlResource                = BlockResource
       ImageGalleryBlockResource   = BlockResource

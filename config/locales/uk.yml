@@ -659,6 +659,8 @@ uk:
       better_together/content/css: Користувацький CSS
       better_together/content/events_block: Події
       better_together/content/file_download_block: Завантаження файлу
+      better_together/content/governance_offices_block: Посади керівного органу
+      better_together/content/governance_roster_block: Склад керівного органу
       better_together/content/hero: Герой
       better_together/content/html: HTML
       better_together/content/iframe_block: Iframe
@@ -1279,6 +1281,19 @@ uk:
           preview_image_help: Показується на картці замість значка файлу. Якщо порожнє,
             використовується перша сторінка PDF, коли сервер може її створити.
           select_prompt: Виберіть файл
+        governance:
+          as_of: Станом на дату (необов’язково)
+          body: Керівний орган
+          display_style: Вигляд
+          empty: Ще нікого не опубліковано.
+          not_listed: Не публікується
+          show_past: Показувати попередні строки
+          since: З %{date}
+          styles:
+            grid: Картки
+            list: Список
+          unavailable_body: Поточний вибір (вам не видно)
+          vacant: Вакантна
         hero:
           editor:
             background: Тло

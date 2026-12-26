@@ -25,11 +25,11 @@ module BetterTogether
 
       # The offices a term can be recorded in. They carry no permissions, so recording one grants nothing.
       def office_roles
-        BetterTogether::Role.for_platform(body.platform)
-                            .where(resource_type: 'BetterTogether::GoverningBody')
-                            .where.not(identifier: BetterTogether::GoverningBody::RECORDS_KEEPER_ROLE)
-                            .where.missing(:role_resource_permissions)
-                            .includes(:string_translations).positioned
+        @office_roles ||= BetterTogether::Role.for_platform(body.platform)
+                                              .where(resource_type: 'BetterTogether::GoverningBody')
+                                              .where.not(identifier: BetterTogether::GoverningBody::RECORDS_KEEPER_ROLE)
+                                              .where.missing(:role_resource_permissions)
+                                              .includes(:string_translations, :text_translations).positioned
       end
 
       def vacancies
@@ -41,9 +41,9 @@ module BetterTogether
       private
 
       def visible
-        mandates = BetterTogether::GovernanceMandatePolicy::Scope.new(user, BetterTogether::GovernanceMandate).resolve
+        @mandates ||= BetterTogether::GovernanceMandatePolicy::Scope.new(user, BetterTogether::GovernanceMandate).resolve
 
-        BetterTogether::Governance::Roster.holdings(body).recorded.where(id: mandates.select(:membership_id))
+        BetterTogether::Governance::Roster.holdings(body).recorded.where(id: @mandates.select(:membership_id))
       end
     end
   end

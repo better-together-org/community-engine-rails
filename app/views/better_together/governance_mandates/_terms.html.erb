@@ -1,4 +1,5 @@
 <% endable_ids = local_assigns.fetch(:endable_ids, []) %>
+<% visible_ids = BetterTogether::PersonPolicy.visible_ids(current_user, terms.map(&:member)) %>
 <div class="table-responsive">
   <table class="table align-middle" id="<%= table_id %>">
     <thead>
@@ -17,7 +18,7 @@
         <% mandate = term.governance_mandate %>
         <tr id="<%= dom_id(mandate) %>">
           <th scope="row" class="board-member-name">
-            <% if policy(term.member).show? %>
+            <% if visible_ids.include?(term.member_id) %>
               <%= link_to term.member.name, person_path(term.member) %>
             <% else %>
               <%= term.member.name %>

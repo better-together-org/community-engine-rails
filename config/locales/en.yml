@@ -681,6 +681,8 @@ en:
       better_together/content/css: Custom CSS
       better_together/content/events_block: Events
       better_together/content/file_download_block: File Download
+      better_together/content/governance_offices_block: Governance offices
+      better_together/content/governance_roster_block: Governance roster
       better_together/content/hero: Hero
       better_together/content/html: HTML
       better_together/content/iframe_block: Iframe
@@ -1288,6 +1290,19 @@ en:
           preview_image_help: Shown on the card instead of the file icon. When empty,
             the first page of a PDF is used if the server can draw it.
           select_prompt: Select a file
+        governance:
+          as_of: As of date (optional)
+          body: Governing body
+          display_style: Layout
+          empty: Nobody is listed yet.
+          not_listed: Not listed
+          show_past: Show past terms
+          since: Since %{date}
+          styles:
+            grid: Cards
+            list: List
+          unavailable_body: Current choice (not visible to you)
+          vacant: Vacant
         hero:
           editor:
             background: Background

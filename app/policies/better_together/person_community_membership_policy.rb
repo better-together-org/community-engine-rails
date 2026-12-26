@@ -39,7 +39,7 @@ module BetterTogether
     end
 
     def reinstate?
-      user.present? && !me? && can_manage_community_members? && !record.current?
+      user.present? && !me? && can_manage_community_members? && may_grant_role? && !record.current?
     end
 
     def leave?

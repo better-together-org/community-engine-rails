@@ -78,6 +78,15 @@ RSpec.describe BetterTogether::GovernanceMandatePolicy do
     expect(BetterTogether::PersonCommunityMembershipPolicy.new(secretary, grant).create?).to be(false)
   end
 
+  it 'needs role management to reinstate a keeper', :aggregate_failures do
+    ended = seat(create(:better_together_person), 'governing_body_records_keeper')
+    ended.update_columns(status: 'suspended')
+    member_manager = create(:better_together_user, :confirmed)
+    allow(member_manager.person).to receive(:permitted_to?) { |permission, *| permission == 'manage_community_members' }
+
+    expect(BetterTogether::PersonCommunityMembershipPolicy.new(member_manager, ended).reinstate?).to be(false)
+  end
+
   it 'does not give the records by invitation' do
     role = BetterTogether::Role.find_default('governing_body_records_keeper', platform:)
     invitation = build(:better_together_community_invitation, invitable: board, role:)

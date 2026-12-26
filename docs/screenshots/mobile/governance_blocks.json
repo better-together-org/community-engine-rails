@@ -1,0 +1,48 @@
+{
+  "name": "governance_blocks",
+  "device": "mobile",
+  "url": "/en/our-board",
+  "title": "Our board | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "governance_blocks",
+  "flow": "page",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_blocks_spec.rb",
+  "callouts": [
+    {
+      "selector": ".governance-roster",
+      "title": "Roster",
+      "bullets": [
+        "Listed holders, with office and start."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 199.390625,
+        "width": 461.0,
+        "height": 855.0,
+        "right": 473.0,
+        "bottom": 1054.390625,
+        "center_x": 242.5,
+        "center_y": 626.890625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 199.390625,
+        "width": 461.0,
+        "height": 855.0,
+        "right": 473.0,
+        "bottom": 1054.390625,
+        "center_x": 242.5,
+        "center_y": 626.890625
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 1074.39,
+        "width": 270.0,
+        "height": 158,
+        "score": 202.609375
+      }
+    }
+  ]
+}

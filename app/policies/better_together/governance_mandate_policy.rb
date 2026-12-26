@@ -44,7 +44,9 @@ module BetterTogether
                    .select { |body| agent.permitted_to?(PERMISSION, body) }.map(&:id)
         return ids unless platform_manager?
 
-        ids + BetterTogether::Community.where(privacy: 'public').within_privacy_ceiling.pluck(:id)
+        BetterTogether::Community.where(id: ids)
+                                 .or(BetterTogether::Community.where(privacy: 'public').within_privacy_ceiling)
+                                 .select(:id)
       end
     end
 

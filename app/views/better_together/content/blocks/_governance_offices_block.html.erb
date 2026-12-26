@@ -1,0 +1,27 @@
+<%# locals: (governance_offices_block:) -%>
+<%
+  block = governance_offices_block
+%>
+<%= render layout: 'better_together/content/blocks/block', locals: { block: } do %>
+  <%= cache [block, dynamic_block_cache_stamp(block), I18n.locale] do %>
+    <% if (data = governance_block_data(block)) %>
+      <dl class="governance-offices">
+        <% data[:offices].each do |role, holders, held| %>
+          <dt id="<%= dom_id(block, "office_#{role.id}") %>" class="governance-office-name"><%= role.name %></dt>
+          <dd class="mb-3">
+            <% if role.description.present? %>
+              <p class="mb-1 governance-office-description"><%= role.description %></p>
+            <% end %>
+            <p class="mb-0 small text-body-secondary governance-office-holders">
+              <% if holders.any? %>
+                <%= holders.map { |term| term.member.name }.to_sentence %>
+              <% else %>
+                <%= t("better_together.content.blocks.governance.#{held ? 'not_listed' : 'vacant'}") %>
+              <% end %>
+            </p>
+          </dd>
+        <% end %>
+      </dl>
+    <% end %>
+  <% end %>
+<% end %>

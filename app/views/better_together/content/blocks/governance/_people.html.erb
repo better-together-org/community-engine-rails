@@ -1,0 +1,28 @@
+<%# locals: (terms:, style:, list_class:, visible_ids:) -%>
+<ul class="list-unstyled <%= list_class %> <%= style == 'grid' ? 'row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4' : 'vstack gap-2' %>">
+  <% terms.each do |term| %>
+    <% person = term.member %>
+    <% visible = visible_ids.include?(person.id) %>
+    <li class="governance-holder <%= 'col' if style == 'grid' %>" id="<%= dom_id(term, :holder) %>">
+      <div class="<%= 'card h-100 text-center p-3' if style == 'grid' %>">
+        <% if style == 'grid' && visible %>
+          <%= profile_image_tag(person, class: 'mx-auto mb-2 governance-holder-photo', size: 96, alt: '', title: '') %>
+        <% end %>
+        <span class="fw-semibold governance-holder-name">
+          <%= visible ? link_to(person.name, better_together.person_path(person)) : person.name %>
+        </span>
+        <span class="governance-holder-office"><%= term.role.name %></span>
+        <% if term.starts_at %>
+          <% mandate = term.governance_mandate %>
+          <span class="small text-body-secondary governance-holder-term">
+            <% if term.ends_at && !term.ends_at.future? %>
+              <%= governance_date(term.starts_at, mandate.start_precision) %> - <%= governance_date(term.ends_at, mandate.end_precision) %>
+            <% else %>
+              <%= t('better_together.content.blocks.governance.since', date: governance_date(term.starts_at, mandate.start_precision)) %>
+            <% end %>
+          </span>
+        <% end %>
+      </div>
+    </li>
+  <% end %>
+</ul>

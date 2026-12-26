@@ -672,6 +672,8 @@ fr:
       better_together/content/css: CSS Personnalisé
       better_together/content/events_block: Événements
       better_together/content/file_download_block: Téléchargement de fichier
+      better_together/content/governance_offices_block: Postes du conseil
+      better_together/content/governance_roster_block: Liste du conseil
       better_together/content/hero: Héros
       better_together/content/html: HTML
       better_together/content/iframe_block: Iframe
@@ -1292,6 +1294,19 @@ fr:
             Si elle est vide, la première page d’un PDF est utilisée lorsque le serveur
             peut la produire.
           select_prompt: Sélectionner un fichier
+        governance:
+          as_of: À la date du (facultatif)
+          body: Instance dirigeante
+          display_style: Présentation
+          empty: Personne n'est encore publié.
+          not_listed: Non publié
+          show_past: Afficher les mandats passés
+          since: Depuis le %{date}
+          styles:
+            grid: Cartes
+            list: Liste
+          unavailable_body: Choix actuel (non visible pour vous)
+          vacant: Vacant
         hero:
           editor:
             background: Arrière-plan
