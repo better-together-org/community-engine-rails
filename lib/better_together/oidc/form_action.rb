@@ -6,6 +6,8 @@ module BetterTogether
     # forms end up: a client's registered redirect origin, and the providers our sign-in buttons lead to.
     module FormAction
       LOGOUT_RETURN = 'better_together.oidc_logout_return'
+      # A host name or IP literal and nothing else: a ";" or "," would break the header for every page.
+      HOST = /\A(?:[a-z0-9._-]+|\[[0-9a-f:.]+\])\z/i
 
       def self.sources(controller)
         # A response with no controller hands the request itself to the policy.
@@ -51,6 +53,10 @@ module BetterTogether
         Rails.cache.fetch(['better_together/sign_in_origins', domain.id], expires_in: 1.minute) do
           provider_addresses(domain).filter_map { |address| web_origin(address) }
         end
+      rescue StandardError => e
+        # A broken provider record must not take the client and sign-out sources with it.
+        Rails.logger.warn("Sign-in form-action sources skipped: #{e.class}")
+        []
       end
 
       def self.provider_addresses(domain)
@@ -68,7 +74,7 @@ module BetterTogether
       # One unreadable address is skipped, so it cannot take the others with it.
       def self.web_origin(address)
         uri = URI.parse(address.to_s)
-        origin_of(uri) if uri.is_a?(URI::HTTP) && uri.host
+        origin_of(uri) if uri.is_a?(URI::HTTP)
       rescue URI::InvalidURIError
         nil
       end
@@ -79,6 +85,7 @@ module BetterTogether
 
       def self.origin_of(uri)
         return "#{uri.scheme}:" unless uri.is_a?(URI::HTTP)
+        return unless HOST.match?(uri.host.to_s)
 
         "#{uri.scheme}://#{uri.host}#{":#{uri.port}" unless uri.port == uri.default_port}"
       end

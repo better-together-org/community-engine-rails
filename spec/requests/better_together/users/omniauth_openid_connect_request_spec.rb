@@ -53,4 +53,18 @@ RSpec.describe 'OpenID Connect request phase', :no_auth do
 
     expect(allowed_form_targets).not_to include(issuer)
   end
+
+  it 'leaves out an address that would break the header', :aggregate_failures do
+    expect(BetterTogether::Oidc::FormAction.web_origin('https://a;b.example.org')).to be_nil
+    expect(BetterTogether::Oidc::FormAction.web_origin('https://a,b.example.org')).to be_nil
+    expect(BetterTogether::Oidc::FormAction.web_origin('https://[2001:db8::1]:8443/x')).to eq('https://[2001:db8::1]:8443')
+  end
+
+  it 'keeps the other sources when a provider record cannot be read' do
+    allow(BetterTogether::IdentityProviderCredentials).to receive(:choices).and_raise(ActiveRecord::Encryption::Errors::Decryption)
+    request = ActionDispatch::Request.new(Rack::MockRequest.env_for('http://www.example.com/'))
+    request.env[BetterTogether::Oidc::FormAction::LOGOUT_RETURN] = 'https://client.example.test/out'
+
+    expect(BetterTogether::Oidc::FormAction.sources(request)).to eq(['https://client.example.test'])
+  end
 end
