@@ -5633,7 +5633,7 @@ fr:
             through_server: Téléverser par le serveur
             unfinished: 'Téléversement inachevé : %{filename}. Choisissez le même
               fichier pour reprendre là où il s’est arrêté.'
-            uploading: 'Téléversement :'
+            uploading: Téléversement en cours
         steward_account:
           buttons:
             submit: Créer le compte du responsable

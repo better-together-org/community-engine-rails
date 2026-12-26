@@ -5473,7 +5473,7 @@ en:
             through_server: Upload through the server instead
             unfinished: 'Upload not finished: %{filename}. Choose the same file to
               continue where it stopped.'
-            uploading: 'Uploading:'
+            uploading: Uploading
         steward_account:
           buttons:
             submit: Create Steward Account

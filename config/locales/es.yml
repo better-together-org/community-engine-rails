@@ -5581,7 +5581,7 @@ es:
             through_server: Cargar a través del servidor
             unfinished: 'Carga sin terminar: %{filename}. Elija el mismo archivo para
               continuar donde se detuvo.'
-            uploading: 'Cargando:'
+            uploading: Cargando
         steward_account:
           buttons:
             submit: Crear cuenta de responsable
