@@ -55,6 +55,13 @@ module BetterTogether
         }
       end
 
+      # A host's subtype registers when its class loads, which a rake import may not have done yet.
+      def self.community_types
+        host_models = Rails.root.join('app/models')
+        Rails.autoloaders.main.eager_load_dir(host_models.to_s) if host_models.directory?
+        BetterTogether::Membership.role_resource_types('BetterTogether::Community')
+      end
+
       # Only a governing body names a community it governs.
       def self.community_profile(klass)
         klass <= BetterTogether::GoverningBody ? { references: { governed_community: { to: :community } } } : {}
@@ -109,7 +116,7 @@ module BetterTogether
       def self.register_contacts
         Registry.register(:community) do
           model 'BetterTogether::Community'
-          sti :type, allowed: -> { BetterTogether::Membership.role_resource_types('BetterTogether::Community') },
+          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.community_types },
                      profile: ->(klass) { BetterTogether::Seeds::DefaultTypes.community_profile(klass) }
           attributes :privacy
           translated :name, :description

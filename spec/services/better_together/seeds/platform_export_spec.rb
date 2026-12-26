@@ -84,6 +84,14 @@ RSpec.describe BetterTogether::Seeds::PlatformExport do
     expect(moved.person_community_memberships.map { |m| m.role.identifier }).to include('governing_body_secretary')
   end
 
+  it "loads the host's models before listing the community types a packet may use" do
+    allow(Rails.autoloaders.main).to receive(:eager_load_dir).and_call_original
+
+    expect(BetterTogether::Seeds::DefaultTypes.community_types)
+      .to include('BetterTogether::Community', 'BetterTogether::GoverningBody')
+    expect(Rails.autoloaders.main).to have_received(:eager_load_dir).with(Rails.root.join('app/models').to_s)
+  end
+
   it 'carries people and their memberships, and nothing that signs anyone in', :aggregate_failures do
     person = create(:better_together_person, platform: source)
     role = BetterTogether::Role.find_default('platform_steward', platform: source)
