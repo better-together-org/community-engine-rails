@@ -12,7 +12,7 @@ operations:
   get /api/oauth/authorize: Browser consent flow; its address is in the oauth2 security scheme
   post /api/oauth/authorize: Browser consent flow; its address is in the oauth2 security scheme
   delete /api/oauth/authorize: Browser consent flow; its address is in the oauth2 security scheme
-  # Relationships cannot be changed through the API; spec/api_contract proves each of these answers 403.
+  # The relationship endpoints cannot be used to change relationships; spec/api_contract proves each is refused.
   delete /api/v1/authorships/{authorship_id}/relationships/creator: Always refused; a pruning candidate
   delete /api/v1/blocks/{block_id}/relationships/creator: Always refused; a pruning candidate
   delete /api/v1/blocks/{block_id}/relationships/page_blocks: Always refused; a pruning candidate

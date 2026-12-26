@@ -16,6 +16,8 @@ RSpec.describe 'Relationship writes left out of the API document', :as_user, :sk
       verb, path = operation.split
       send(verb, path.gsub(/\{[^}]+\}/, SecureRandom.uuid), params: { data: [] }.to_json, headers:)
       expect(response.status).to eq(403), "#{operation} answered #{response.status}"
+      # The guard's own refusal, not a role check that a more privileged caller would pass.
+      expect(response.body).to include('Relationships cannot be changed this way.'), operation
     end
   end
 end
