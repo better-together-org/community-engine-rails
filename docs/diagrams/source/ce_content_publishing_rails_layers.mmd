@@ -79,8 +79,8 @@ classDiagram
     class BetterTogether__Content__Block["Content::Block\n(shared table family)"] {
       <<Model>>
       table: better_together_content_blocks
-      variants: Content::AccordionBlock, Content::AlertBlock, Content::CallToActionBlock, Content::ChecklistBlock, Content::CommunitiesBlock +19
-      translates: accordion_items_json, heading, tab_label, body_text +25
+      variants: Content::AccordionBlock, Content::AlertBlock, Content::CallToActionBlock, Content::CardBlock, Content::ChecklistBlock +20
+      translates: accordion_items_json, heading, tab_label, body_text +26
       concerns: BetterTogetherId, Content::BlockAttributes, Creatable, PlatformScoped +11
       weak refs: owner: seeds, owner: background_image_file_attachment, owner: reports_received, owner: string_translations +9
     }
