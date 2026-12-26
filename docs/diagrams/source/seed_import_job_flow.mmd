@@ -2,6 +2,11 @@
 flowchart LR
   W[Wizard request] -->|PacketStore.store!| S[(Platform storage service)]
   W -->|staged| P[PreviewJob]
+  B[Browser] -->|open upload, sign each part| W
+  B -->|signed part PUTs, S3 storage only| S
+  W -. uploading, resumed by the same file .-> B
+  W -->|all parts stored, staged| P
+  E[ExpireUploadsJob, daily] -->|abort or delete after 7 days| S
   P -->|previewing| S
   P -->|rejected archive| X[failed, archive deleted]
   P -->|plan stored| V[previewed]

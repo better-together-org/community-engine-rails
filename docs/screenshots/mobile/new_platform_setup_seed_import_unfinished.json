@@ -1,0 +1,48 @@
+{
+  "name": "new_platform_setup_seed_import_unfinished",
+  "device": "mobile",
+  "url": "/en/w/new_platform_setup/tenant-platform-e74e391b/seed_import",
+  "title": "Import a Seed Packet (Optional) | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "new_platform_setup",
+  "flow": "new_platform_setup_seed_import_unfinished",
+  "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
+  "callouts": [
+    {
+      "selector": "#seed-import-unfinished",
+      "title": "Resumable upload",
+      "bullets": [
+        "Choosing the same file sends only the parts storage does not hold."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 448.546875,
+        "width": 476.0,
+        "height": 82.0,
+        "right": 488.0,
+        "bottom": 530.546875,
+        "center_x": 250.0,
+        "center_y": 489.546875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 448.546875,
+        "width": 476.0,
+        "height": 82.0,
+        "right": 488.0,
+        "bottom": 530.546875,
+        "center_x": 250.0,
+        "center_y": 489.546875
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 550.55,
+        "width": 270.0,
+        "height": 184,
+        "score": 726.453125
+      }
+    }
+  ]
+}

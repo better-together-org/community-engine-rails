@@ -13,7 +13,7 @@ module BetterTogether
     belongs_to :confirmer, class_name: 'BetterTogether::Person', optional: true
 
     enum :status, {
-      staged: 'staged', previewing: 'previewing', previewed: 'previewed', queued: 'queued',
+      uploading: 'uploading', staged: 'staged', previewing: 'previewing', previewed: 'previewed', queued: 'queued',
       planting: 'planting', completed: 'completed', failed: 'failed', cancelled: 'cancelled'
     }, default: :staged, validate: true
 
@@ -23,8 +23,14 @@ module BetterTogether
     before_destroy { BetterTogether::Seeds::PacketStore.delete(self) if storage_key.present? }
     after_commit :announce_status, if: :saved_change_to_status?
 
+    # An unfinished upload is current only when there is nothing else, so it never hides a checked packet.
     def self.current_for(platform)
-      for_platform(platform).where.not(status: 'cancelled').latest_first.first
+      rows = for_platform(platform).where.not(status: 'cancelled').latest_first
+      rows.where.not(status: 'uploading').first || rows.first
+    end
+
+    def self.open_upload_for(platform)
+      for_platform(platform).uploading.latest_first.first
     end
 
     def report_data
