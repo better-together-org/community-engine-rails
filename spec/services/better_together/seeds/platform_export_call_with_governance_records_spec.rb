@@ -15,7 +15,7 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, '.call with governance rec
 
   before do
     seat(starts_at: Time.utc(2022, 5, 1, 12), ends_at: Time.utc(2023, 5, 1, 12), status: 'ended', listed: true)
-    seat(starts_at: Time.utc(2024, 5, 1, 12), ends_at: nil, status: 'active', listed: false)
+    seat(starts_at: Time.utc(2024, 5, 1, 12, 0, 0, 123_456), ends_at: nil, status: 'active', listed: false)
   end
 
   after { FileUtils.remove_entry(dir) }
@@ -36,7 +36,24 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, '.call with governance rec
     BetterTogether::Seeds::Plant.call(path: dir, platform:, apply: true)
   end
 
+  def current_term
+    BetterTogether::PersonCommunityMembership.where(joinable_id: board.id, status: 'active').sole
+  end
+
+  it 'recognises its own terms, and one whose start was since corrected', :aggregate_failures do
+    described_class.call(platform:, destination: dir)
+
+    expect(plant[:errors]).to eq([])
+    expect(terms.size).to eq(2)
+
+    current_term.update_columns(starts_at: Time.utc(2024, 6, 1, 12))
+    expect(plant[:errors]).to eq([])
+    expect(terms.size).to eq(2)
+  end
+
   it 'restores both terms of the same office, then changes nothing on a rerun', :aggregate_failures do
+    # Packets carry milliseconds, so compare to that precision.
+    current_term.update_columns(starts_at: Time.utc(2024, 5, 1, 12, 0, 0, 123_000))
     before_export = terms
     described_class.call(platform:, destination: dir)
     BetterTogether::PersonCommunityMembership.where(joinable_id: board.id).destroy_all
