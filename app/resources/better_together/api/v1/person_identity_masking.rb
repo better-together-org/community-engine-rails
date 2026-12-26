@@ -23,7 +23,7 @@ module BetterTogether
         end
 
         def name
-          name_hidden? ? identity.pseudonym : @model.name
+          name_hidden? ? shown_identity.pseudonym : @model.name
         end
 
         def slug
@@ -49,11 +49,11 @@ module BetterTogether
         private
 
         def name_hidden?
-          !identity.name_visible? && !profile_open?
+          !shown_identity.name_visible? && !profile_open?
         end
 
         def photo_hidden?
-          !identity.photo_visible? && !profile_open?
+          !shown_identity.photo_visible? && !profile_open?
         end
 
         def profile_open?
@@ -62,8 +62,9 @@ module BetterTogether
           @profile_open = ::BetterTogether::PersonPolicy.new(context[:current_user], @model).show?
         end
 
-        def identity
-          @identity ||= ::BetterTogether::PersonIdentity.new(
+        # Not `identity`: JSONAPI::Resource has a public method of that name.
+        def shown_identity
+          @shown_identity ||= ::BetterTogether::PersonIdentity.new(
             @model, viewer: context[:current_user]&.person, member: viewer_member?,
                     context: context[:conversation_identity] ? :conversation : :content
           )

@@ -223,19 +223,19 @@ module BetterTogether
     end
 
     def load_authored_pages
-      pages_for_profile(@person.authored_pages, page: params[:authored_pages_page])
+      pages_for_profile(credit_shown(@person.authored_pages), page: params[:authored_pages_page])
     end
 
     def load_contributed_pages
       pages_for_profile(
-        BetterTogether::Page.where(id: @person.contributed_pages.select(:id)),
+        credit_shown(BetterTogether::Page.where(id: @person.contributed_pages.select(:id))),
         page: params[:contributed_pages_page]
       )
     end
 
     def load_contributed_posts
       posts_for_profile(
-        BetterTogether::Post.where(id: @person.contributed_posts.select(:id)),
+        credit_shown(BetterTogether::Post.where(id: @person.contributed_posts.select(:id))),
         page: params[:contributed_posts_page]
       )
     end
@@ -273,6 +273,17 @@ module BetterTogether
 
     def credited_ids(model)
       BetterTogether::Authorship.where(author: @person, authorable_type: model.name).select(:authorable_id)
+    end
+
+    # Listing a record credits the person with it, so others see only records that show their contributors.
+    # Filtered before paginating, so the counts match what is listed.
+    def credit_shown(scope)
+      return scope if @person == helpers.current_person
+
+      parents = %i[platform community].select { |name| scope.klass.reflect_on_association(name) }
+      shown = policy_scope(scope).preload(*parents).to_a
+                                 .select { |record| helpers.contributor_display_visible_for?(record) }
+      scope.klass.where(id: shown.map(&:id))
     end
 
     def load_agreement_participants

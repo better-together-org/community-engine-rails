@@ -19,15 +19,17 @@ module BetterTogether
       protection = BetterTogether::PersonIdentity.protection_on?
       response.last_modified = last_modified_time if last_modified_time && !protection
 
-      # Include locale and format so the wrong language or format is never served
-      cache_key = "#{@calendar.id}-#{last_modified_time}-#{I18n.locale}-#{request.format.symbol}"
-      cache_key += identity_etag if protection
-      response.etag = Digest::SHA256.hexdigest(cache_key)
+      response.etag = Digest::SHA256.hexdigest("#{feed_cache_key(last_modified_time)}#{identity_etag if protection}")
+    end
+
+    # Locale, format and reader, so no one is served another's language, format or copy.
+    def feed_cache_key(last_modified_time)
+      "#{@calendar.id}-#{last_modified_time}-#{I18n.locale}-#{request.format.symbol}-#{helpers.current_person&.id}"
     end
 
     # A download differs by reader, and must not stay fresh after someone changes their choice.
     def identity_etag
-      "-#{helpers.current_person&.id}-#{helpers.identity_audience}-#{BetterTogether::PersonIdentity.cache_stamp}"
+      "-#{helpers.identity_audience}-#{BetterTogether::PersonIdentity.cache_stamp}"
     end
   end
 end

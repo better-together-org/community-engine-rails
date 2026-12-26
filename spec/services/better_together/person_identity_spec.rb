@@ -74,4 +74,12 @@ RSpec.describe BetterTogether::PersonIdentity do
     Current.set(agent: person) { expect(person.update(identity_disclosure: 'named')).to be(true) }
     expect(person.update(identity_disclosure: 'anonymous')).to be(true)
   end
+
+  it 'asks about the host platform when there is no current one (AC-V18)' do
+    host = BetterTogether::Platform.find_by(host: true)
+    host.update!(feature_gate_rollouts: { 'public_profiles' => 'stable' })
+    Current.platform = nil
+
+    expect(described_class.member?(create(:better_together_person))).to be(false)
+  end
 end

@@ -183,7 +183,7 @@ app/controllers/better_together/invitations_controller.rb:
   reason: Invitation picker for people who may invite.
   lines:
   - '{ value: person.id, text: person.select_option_title }'
-  - invitation_params_hash[:invitee_email] = person.email if person
+  - invitation_params_hash[:invitee_email] = person.email
 app/controllers/better_together/person_blocks_controller.rb:
   reason: Signed-in block picker over the policy-scoped list.
   lines:
@@ -244,5 +244,5 @@ app/notifiers/better_together/page_authorship_notifier.rb:
 app/services/better_together/calendar_export/google_calendar_json.rb:
   reason: The unprotected form, used while names are not protected.
   lines:
-  - 'return { email: person.email, displayName: person.name } unless BetterTogether::PersonIdentity.protection_on?'
-  - '{ email: (person.email if @viewer == person), displayName: identity.name }.compact'
+  - 'return { email: own_email(person), displayName: person.name }.compact unless BetterTogether::PersonIdentity.protection_on?'
+  - 'person.email if @viewer && person == @viewer'

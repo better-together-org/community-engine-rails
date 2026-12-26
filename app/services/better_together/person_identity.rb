@@ -40,7 +40,10 @@ module BetterTogether
 
     # Callers naming many people ask this once and pass the answer to +new+.
     def self.member?(viewer)
-      viewer.present? && protection_on? && BetterTogether::PlatformMembers.new(::Current.platform).include?(viewer)
+      return false unless viewer.present? && protection_on?
+
+      # Jobs and file builders can run with no current platform; the host's members are meant then.
+      BetterTogether::PlatformMembers.new(::Current.platform || BetterTogether::Platform.find_by(host: true)).include?(viewer)
     end
 
     def initialize(person, viewer: nil, member: false, context: :content)

@@ -6,6 +6,7 @@ module BetterTogether
     class GoogleCalendarJson
       attr_reader :events
 
+      # +viewer+ is the person downloading: only their own address is ever included.
       def initialize(events, viewer: nil)
         @events = Array.wrap(events)
         @viewer = viewer
@@ -56,13 +57,13 @@ module BetterTogether
         person_json(creator)
       end
 
-      # Where names are protected, an address goes only to its owner.
+      # An address goes only to its owner; where names are protected, the name follows that rule too.
       def person_json(person)
-        return { email: person.email, displayName: person.name } unless BetterTogether::PersonIdentity.protection_on?
+        return { email: own_email(person), displayName: person.name }.compact unless BetterTogether::PersonIdentity.protection_on?
 
         identity = BetterTogether::PersonIdentity.new(person, viewer: @viewer, member: viewer_member?)
 
-        { email: (person.email if @viewer == person), displayName: identity.name }.compact
+        { email: own_email(person), displayName: identity.name }.compact
       end
 
       def viewer_member?
@@ -77,6 +78,10 @@ module BetterTogether
         event.event_attendances.includes(person: :user).map do |attendance|
           person_json(attendance.person).merge(responseStatus: attendance_status(attendance.status))
         end
+      end
+
+      def own_email(person)
+        person.email if @viewer && person == @viewer
       end
 
       def attendance_status(status)

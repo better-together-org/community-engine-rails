@@ -131,6 +131,8 @@ module BetterTogether
         def fetchable_fields
           return %i[id name profile_image_url] if identity_only?
           return super if private_fields_visible?
+          # Related routes and includes load people without the policy scope, so ask here.
+          return %i[id] unless profile_visible?
 
           super - PRIVATE_FIELDS
         end
@@ -140,6 +142,10 @@ module BetterTogether
         # A conversation partner whose profile the viewer may not open.
         def identity_only?
           context[:conversation_identity] && !profile_open?
+        end
+
+        def profile_visible?
+          ::BetterTogether::PersonPolicy.new(context[:current_user], @model).show?
         end
 
         def private_fields_visible?

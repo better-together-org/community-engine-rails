@@ -150,11 +150,14 @@ RSpec.describe BetterTogether::PlatformInvitationsController, :as_platform_manag
   end
 
   describe 'POST #create' do
+    # A platform manager without manage_community_roles may offer only the member role.
+    let(:member_role) { BetterTogether::Role.find_by!(identifier: 'community_member') }
+
     let(:valid_attributes) do
       {
         invitee_email: 'newuser@example.com',
         message: 'Welcome to our platform!',
-        community_role_id: create(:better_together_role, :community_role).id,
+        community_role_id: member_role.id,
         platform_role_id: create(:better_together_role, :platform_role).id,
         type: 'BetterTogether::PlatformInvitation'
       }
@@ -194,7 +197,7 @@ RSpec.describe BetterTogether::PlatformInvitationsController, :as_platform_manag
       let(:invalid_attributes) do
         {
           invitee_email: '',
-          community_role_id: create(:better_together_role, :community_role).id,
+          community_role_id: member_role.id,
           platform_role_id: create(:better_together_role, :platform_role).id,
           type: 'BetterTogether::PlatformInvitation'
         }
