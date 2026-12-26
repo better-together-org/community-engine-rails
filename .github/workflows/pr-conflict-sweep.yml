@@ -4,6 +4,11 @@ name: PR Conflict Sweep
 # being merged into it), and labels them `merge-conflict` with one comment naming the conflicted files.
 # It only reports: it never changes a PR's branch. See bin/ci-pr-conflict-sweep.
 #
+# A push to a PR's own branch, a base change or a close checks that one PR, so its label does not wait
+# for the schedule (which GitHub often runs hours late). It uses pull_request, because GitHub blocks
+# pull_request_target on public repositories by default. GitHub skips pull_request while a PR conflicts,
+# which is fine here: only clearing the label needs it. Fork PRs get no token, so they wait for a sweep.
+#
 # Writes use BTS_ROBOT_PUSH_TOKEN so the label and comment come from bts-robot. A merge made with the
 # default GITHUB_TOKEN does not fire a push-triggered workflow, so the schedule is the backstop.
 
@@ -14,6 +19,8 @@ on:
       - "feature/**"
       - "billing/**"
       - "release/**"
+  pull_request:
+    types: [synchronize, reopened, edited, closed]
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
@@ -27,9 +34,9 @@ on:
         type: boolean
         default: false
 
-# One sweep per branch at a time; a newer push makes the older sweep pointless.
+# One sweep per branch or PR at a time; a newer push makes the older sweep pointless.
 concurrency:
-  group: pr-conflict-sweep-${{ github.ref }}
+  group: pr-conflict-sweep-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -39,6 +46,7 @@ permissions:
 
 jobs:
   sweep:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -50,6 +58,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          ref: ${{ github.event_name == 'pull_request' && github.event.repository.default_branch || '' }}
 
       - name: Sweep open pull requests
         shell: bash
@@ -58,10 +67,13 @@ jobs:
           INPUT_BASE: ${{ inputs.base }}
           INPUT_APPLY: ${{ inputs.apply }}
           PUSHED_BRANCH: ${{ github.ref_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           args=()
           if [[ "${EVENT}" == "push" ]]; then
             args+=(--base "${PUSHED_BRANCH}" --apply)
+          elif [[ "${EVENT}" == "pull_request" ]]; then
+            args+=(--pr "${PR_NUMBER}" --apply)
           elif [[ "${EVENT}" == "schedule" ]]; then
             args+=(--apply)
           else
