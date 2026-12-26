@@ -12,7 +12,8 @@ module BetterTogether
       def self.sources(controller)
         # A response with no controller hands the request itself to the policy.
         request = controller.respond_to?(:request) ? controller.request : controller
-        return [] unless request.get? || request.post?
+        # Only a page needs this; data responses are left without session or provider lookups.
+        return [] unless page_request?(request)
 
         authorize_urls(request).filter_map { |url| origin_for(url) }
                                .push(logout_origin(request), *provider_origins(request)).compact.uniq
@@ -21,8 +22,18 @@ module BetterTogether
         []
       end
 
+      def self.page_request?(request)
+        (request.get? || request.post?) && !(request.format&.json? || request.format&.xml?)
+      end
+
       def self.authorize_urls(request)
-        [request.fullpath, request.params['return_to'], request.session['user_return_to']]
+        [request.fullpath, request.params['return_to'], remembered_return(request)]
+      end
+
+      # Reading an unloaded cookie session would send its cookie again on a response that never used it.
+      def self.remembered_return(request)
+        session = request.session
+        session['user_return_to'] unless session.respond_to?(:loaded?) && !session.loaded?
       end
 
       # Only a redirect URI the named client has registered is ever allowed.
@@ -47,11 +58,10 @@ module BetterTogether
       # On every page: the browser keeps the policy of the page it first loaded, and Turbo and frames
       # bring the buttons in later. Cached briefly, as this runs for each response.
       def self.provider_origins(request)
-        domain = BetterTogether::OmniauthFullHost.domain_for(request.env)
-        return [] unless domain
-
-        Rails.cache.fetch(['better_together/sign_in_origins', domain.id], expires_in: 1.minute) do
-          provider_addresses(domain).filter_map { |address| web_origin(address) }
+        # Keyed by host name, so an unknown one does not look the host platform up on every response.
+        Rails.cache.fetch(['better_together/sign_in_origins', request.host.to_s.downcase], expires_in: 1.minute) do
+          domain = BetterTogether::OmniauthFullHost.domain_for(request.env)
+          domain ? provider_addresses(domain).filter_map { |address| web_origin(address) } : []
         end
       rescue StandardError => e
         # A broken provider record must not take the client and sign-out sources with it.
