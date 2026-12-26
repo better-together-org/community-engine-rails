@@ -1,0 +1,14 @@
+---
+title: Community page, add member
+audience:
+- community_organizer
+- developer
+journey_step: As an organizer, I add someone I can see to my community.
+callouts:
+- :id: person
+  :title: Person
+  :description: Platform managers see the platform's members; others see who they
+    may see.
+accessibility_notes: The select has a visible label.
+slug: community_add_member
+device: mobile

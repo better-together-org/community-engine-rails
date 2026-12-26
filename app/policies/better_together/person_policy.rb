@@ -149,6 +149,40 @@ module BetterTogether
       end
     end
 
+    # The people the actor may pick to invite or add: platform managers see the platform's members,
+    # everyone else only the people they may see.
+    class AssignableScope < Scope
+      def resolve
+        # Picker labels need only the name translations, not the rich text the parent scope preloads.
+        return super.except(:includes).includes(:string_translations) unless manages_platform_people?
+
+        platform_members.includes(:string_translations)
+      end
+
+      private
+
+      # Checked against the platform being served: a role held on another platform does not count.
+      def manages_platform_people?
+        return false unless current_platform
+
+        %w[manage_platform manage_platform_members manage_platform_roles manage_platform_settings].any? do |permission|
+          permitted_to?(permission, current_platform)
+        end
+      end
+
+      def platform_members
+        members = scope.where(id: active_member_ids(BetterTogether::PersonPlatformMembership, current_platform))
+        return members unless current_platform.host? && current_platform.community.present?
+
+        members.or(scope.where(id: active_member_ids(BetterTogether::PersonCommunityMembership,
+                                                     current_platform.community)))
+      end
+
+      def active_member_ids(memberships, joinable)
+        memberships.active.where(joinable:).select(:member_id)
+      end
+    end
+
     private
 
     # Claiming ends the exemption at once. Managers and stewards edit unclaimed profiles; community

@@ -2,6 +2,7 @@
 
 module BetterTogether
   class CommunitiesController < FriendlyResourceController # rubocop:todo Style/Documentation, Metrics/ClassLength
+    include AssignablePeople
     include InvitationTokenAuthorization
     include NotificationReadable
     include ChecksRequiredAgreements
