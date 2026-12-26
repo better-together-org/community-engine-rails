@@ -25,8 +25,8 @@ Members choose who sees their profile. Both controls are off by default and set 
 
 ## What taking a choice back does
 
-A change applies from the next request, including stored pictures and cached fragments. It cannot recall copies that others saved, emails already sent, search engine caches, or copies on connected platforms before their next update.
+A change applies from the next request, including stored pictures and cached fragments, while either gate is on. It cannot recall pictures that browsers or a CDN cached before a gate was turned on (purge the CDN if that matters), copies that others saved, emails already sent, search engine caches, or copies on connected platforms before their next update.
 
 ## Turning a gate off
 
-Turning `profile_visibility` off removes the control. Settings members already chose stay. Turning `public_profiles` off shows names again everywhere, including for people who opted out of credits, so announce it before you do.
+Turning `profile_visibility` off removes the control. Settings members already chose stay. Turning `public_profiles` off shows names again everywhere, including for people who opted out of credits, so announce it before you do. Stored pictures go back to the earlier rule: a signed-out reader gets only the pictures of public profiles.

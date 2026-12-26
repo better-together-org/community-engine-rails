@@ -11,11 +11,10 @@ module BetterTogether
       host_brand_asset?(record) || public_credit_photo?(record)
     end
 
-    # A credit shows the picture of someone who chose to be named, to signed-out readers too,
-    # where the platform itself is public.
+    # A credit shows the picture of someone who chose to be named, to signed-out readers too.
     def public_credit_photo?(record)
       record.is_a?(BetterTogether::Person) && person_attachment&.name == 'profile_image' &&
-        record.credit_photo_public? && ::Current.platform&.privacy_public?
+        BetterTogether::PersonPolicy.new(current_user, record).credit_photo_here?
     end
 
     # Someone may take their picture back, so theirs is checked on every use while that can
@@ -28,7 +27,14 @@ module BetterTogether
     end
 
     def revalidate_person_media?
-      BetterTogether::PersonIdentity.protection_on? && person_attachment&.record.is_a?(BetterTogether::Person)
+      choices_on? && person_attachment&.record.is_a?(BetterTogether::Person)
+    end
+
+    # Either rollout gate lets someone close what they had opened.
+    def choices_on?
+      BetterTogether::PersonIdentity.protection_on? ||
+        BetterTogether::FeatureGate.rollout_for(BetterTogether::ProfileVisibility::FEATURE_KEY,
+                                                platform: ::Current.platform) != 'off'
     end
 
     def person_attachment

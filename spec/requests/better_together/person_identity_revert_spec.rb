@@ -18,6 +18,7 @@ RSpec.describe 'Taking a profile choice back, and what stays hidden', :no_auth d
   before do
     platform.update!(privacy: 'public', feature_gate_rollouts: { 'public_profiles' => 'stable' })
     Current.platform = platform
+    create(:better_together_person_community_membership, member: person, joinable: platform.community, status: 'active')
     choose(privacy: 'public')
     picture_path
   end
@@ -50,12 +51,41 @@ RSpec.describe 'Taking a profile choice back, and what stays hidden', :no_auth d
     expect(response).to have_http_status(:unauthorized)
   end
 
+  it 'revalidates a picture when only the visibility gate is on (AC-V19)' do
+    platform.update!(feature_gate_rollouts: { 'profile_visibility' => 'stable' })
+
+    get picture_path
+
+    expect(response.headers['Cache-Control']).to include('must-revalidate')
+    expect(response.headers['Cache-Control']).not_to include('public', 'immutable')
+    expect(response.headers['X-BTS-Cache-Scope']).to eq('private')
+  end
+
+  it 'keeps a named credit picture from a platform the person does not belong to (AC-V16)' do
+    choose(privacy: 'private', identity_disclosure: 'named')
+    BetterTogether::PersonCommunityMembership.where(member: person).destroy_all
+    BetterTogether::PersonPlatformMembership.where(member: person).destroy_all
+
+    get picture_path
+
+    expect(response).to have_http_status(:unauthorized)
+  end
+
+  it 'gives a named credit picture on a private platform to its members only (AC-V16)' do
+    platform.update!(privacy: 'private')
+    choose(privacy: 'private', identity_disclosure: 'named')
+    sign_in create(:better_together_user, :confirmed)
+
+    get picture_path
+
+    expect(response).not_to have_http_status(:ok)
+  end
+
   it 'asks search engines not to index a profile that is not public (AC-V20)' do
     choose(privacy: 'community')
     member = find_or_create_test_user('revert-member@example.test', 'SecureTest123!@#', :user)
     create(:better_together_person_community_membership, member: member.person, joinable: platform.community,
                                                          status: 'active')
-    create(:better_together_person_community_membership, member: person, joinable: platform.community, status: 'active')
     sign_in member
 
     get better_together.person_path(person, locale:)

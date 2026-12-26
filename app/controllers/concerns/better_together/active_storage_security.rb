@@ -180,7 +180,7 @@ module BetterTogether
       return unless @blob.present?
 
       policy = media_cache_policy_for_blob
-      response.set_header('X-BTS-Cache-Scope', policy.cache_scope)
+      response.set_header('X-BTS-Cache-Scope', revalidate_person_media? ? 'private' : policy.cache_scope)
 
       return if policy.public?
 
