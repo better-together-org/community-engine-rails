@@ -81,6 +81,31 @@ RSpec.describe BetterTogether::PagesHelper do
     end
   end
 
+  describe 'block tabs' do
+    let(:page) { create(:better_together_page) }
+
+    let(:tab_block) do
+      ->(label) { create(:better_together_content_rich_text).tap { |block| block.update!(tab_label: label) } }
+    end
+
+    it 'rebuilds a cached page when only a tab label changes' do
+      block = tab_block.call('Dates')
+      page.page_blocks.create!(block:, position: 0)
+
+      expect { block.update!(tab_label: 'Schedule') }.to(change { helper.page_show_cache_key(page.reload) })
+    end
+
+    it 'keeps every block when two labels translate to the same title', :aggregate_failures do
+      blocks = [tab_block.call('Food'), tab_block.call('Meals')]
+      Mobility.with_locale(:fr) { blocks.each { |block| block.update!(tab_label: 'Repas') } }
+
+      grouped = Mobility.with_locale(:fr) { helper.page_block_groups(blocks) }
+
+      expect(grouped.first.first).to eq(:tabs)
+      expect(grouped.first.last['Repas']).to eq(blocks)
+    end
+  end
+
   describe '#render_page_content' do
     let(:page) { create(:better_together_page) }
 
