@@ -25,6 +25,12 @@ RSpec.describe 'OAuth consent page content security policy', :as_user do
     expect(consent(application.redirect_uri)).to eq("form-action 'self' https:")
   end
 
+  it 'allows a callback host with an underscore by scheme' do
+    application.update!(redirect_uri: 'https://my_app.example.com/callback')
+
+    expect(consent(application.redirect_uri)).to eq("form-action 'self' https:")
+  end
+
   it 'renders no consent page for a redirect URI that is not registered' do
     expect { consent('https://evil.example.net/callback') }.to raise_error(Doorkeeper::Errors::InvalidRedirectUri)
   end

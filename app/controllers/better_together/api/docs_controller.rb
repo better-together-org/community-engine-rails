@@ -78,7 +78,9 @@ module BetterTogether
         prefix = server_url.chomp('/')
         flows = document.dig('components', 'securitySchemes', 'oauth2', 'flows').to_h
         flows.each_value do |flow|
-          %w[authorizationUrl tokenUrl].each { |key| flow[key] = "#{prefix}#{flow[key]}" if flow[key] }
+          %w[authorizationUrl tokenUrl].each do |key|
+            flow[key] = "#{prefix}#{flow[key]}" if flow[key].to_s.match?(%r{\A/(?!/)})
+          end
         end
       end
 

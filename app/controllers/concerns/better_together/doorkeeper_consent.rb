@@ -26,12 +26,13 @@ module BetterTogether
       "'self'"
     end
 
-    # CSP host sources cannot name an IPv6 address, so those (and app schemes) are allowed by scheme.
+    # CSP host sources cannot name an IPv6 address or a host with an underscore, so those (and app schemes)
+    # are allowed by scheme.
     def form_action_source(uri)
       host = uri.host.to_s
-      return "#{uri.scheme}:" if %w[http https].exclude?(uri.scheme) || host.start_with?('[')
+      return "#{uri.scheme}:" unless %w[http https].include?(uri.scheme) && host.match?(/\A[a-z0-9.-]+\z/i)
 
-      host.match?(/\A[a-z0-9.-]+\z/i) ? "#{uri.scheme}://#{host}:#{uri.port}" : "'self'"
+      "#{uri.scheme}://#{host}:#{uri.port}"
     end
   end
 end
