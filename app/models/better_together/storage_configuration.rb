@@ -158,7 +158,25 @@ module BetterTogether
       { service: 'Disk', root: Rails.root.join('storage').to_s }
     end
 
+    def refuse_internal_endpoint!
+      return unless internal_endpoint_refused?
+
+      raise BetterTogether::SafeOutboundHost::UnsafeHost, 'storage endpoint is not a public host'
+    end
+
+    def s3_compatible_options
+      # Newer aws-sdk-s3 defaults to CRC checksums that S3-compatible stores
+      # such as Garage do not return in a form the SDK accepts.
+      options = { endpoint:, force_path_style: true }.merge(S3_COMPATIBLE_CHECKSUM_OPTIONS)
+      # A tenant's store must not be able to redirect this server to an internal address.
+      options[:follow_redirects] = false unless platform&.host?
+      options
+    end
+
+    # Every client is built from here, so this is where a tenant endpoint is checked at connect time.
     def s3_storage_config
+      refuse_internal_endpoint!
+
       config = {
         service: 'S3',
         access_key_id:,
@@ -166,13 +184,7 @@ module BetterTogether
         region: region.presence || 'us-east-1',
         bucket:
       }
-      if endpoint.present?
-        config[:endpoint] = endpoint
-        config[:force_path_style] = true
-        # Newer aws-sdk-s3 defaults to CRC checksums that S3-compatible stores
-        # such as Garage do not return in a form the SDK accepts.
-        config.merge!(S3_COMPATIBLE_CHECKSUM_OPTIONS)
-      end
+      config.merge!(s3_compatible_options) if endpoint.present?
       config
     end
   end
