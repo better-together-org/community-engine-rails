@@ -238,7 +238,10 @@ module BetterTogether
 
     enum :identity_disclosure, { anonymous: 'anonymous', named: 'named' }, prefix: true, validate: true
     validate :naming_opened_by_owner, if: :opening_name?
-    after_commit :expire_identity_fragments, on: %i[update destroy]
+    # Touches from related records skip save callbacks, so they leave cached names alone.
+    # Decided on the instance being saved: commit callbacks can run on another copy of the record.
+    after_save :expire_identity_fragments_after_commit, unless: :previously_new_record?
+    after_destroy_commit :expire_identity_fragments
     store_attributes :preferences do
       locale String, default: I18n.default_locale.to_s
       time_zone String, default: ENV.fetch('APP_TIME_ZONE', 'America/St_Johns')
@@ -418,6 +421,11 @@ module BetterTogether
     end
 
     # A remote or mirrored profile: its origin decides how it is shown.
+    # Every real save: translated names and pictures change no column here. Touches skip save callbacks.
+    def expire_identity_fragments_after_commit
+      ActiveRecord.after_all_transactions_commit { expire_identity_fragments }
+    end
+
     def expire_identity_fragments
       BetterTogether::PersonIdentity.expire_cache_stamp
     end

@@ -9,7 +9,7 @@
 
     <div id="<%= commentable.comments_stream_target %>" data-controller="better_together--comments">
       <%= render partial: 'better_together/comments/comment',
-                 collection: policy_scope(commentable.comments),
+                 collection: BetterTogether::PersonIdentity.preload(policy_scope(commentable.comments), person: :creator),
                  as: :comment %>
     </div>
 

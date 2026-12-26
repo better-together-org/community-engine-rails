@@ -22,6 +22,8 @@ module BetterTogether
           params: params
         ).with_translations.includes(categories: :string_translations, creator: %i[string_translations profile_image_attachment profile_image_blob]) # rubocop:disable Layout/LineLength
 
+        BetterTogether::PersonIdentity.preload(@joatu_offers, person: :creator)
+
         # Build options for the filter form
         @category_options = BetterTogether::Joatu::CategoryOptions.call
 
