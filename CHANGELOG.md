@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### API write scope
+
+- **Breaking:** OAuth tokens need the `write` (or `admin`) scope for any API request that is not a `GET`. A token
+  issued with only `read` now gets 403. Request `write` when issuing tokens for integrations that change data.
+  Sign-in (JWT) requests are not affected.
+
 ### Added
 - Regions and settlements can record the name and boundary they had over a date range (`Geography::PlaceVersion`, `place.version_on(date)`, `place.current_version`). A host with its own version table renames it before this migration runs and keeps its rows.
 - `better_together:weather:load` creates a host's weather sources and locations from a YAML file (dry run unless `APPLY=1`). The boundary import now rejects a settlement polygon that does not hold the settlement's point.
