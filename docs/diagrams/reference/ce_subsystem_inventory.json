@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:17:56Z",
+  "generated_at": "2026-12-26T11:49:17Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -4280,6 +4280,10 @@
               "uuid FK"
             ],
             [
+              "governed_community_id",
+              "uuid FK"
+            ],
+            [
               "platform_id",
               "uuid FK"
             ],
@@ -4310,10 +4314,6 @@
             [
               "requires_invitation",
               "boolean"
-            ],
-            [
-              "settings",
-              "jsonb"
             ]
           ],
           "validations": [
@@ -29144,6 +29144,10 @@
               "uuid FK"
             ],
             [
+              "governed_community_id",
+              "uuid FK"
+            ],
+            [
               "platform_id",
               "uuid FK"
             ],
@@ -29174,10 +29178,6 @@
             [
               "requires_invitation",
               "boolean"
-            ],
-            [
-              "settings",
-              "jsonb"
             ]
           ],
           "validations": [

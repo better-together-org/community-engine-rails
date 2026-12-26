@@ -292,6 +292,7 @@ erDiagram
 
   COMMUNITIES {
     creator_id uuid
+    governed_community_id uuid
     platform_id uuid
     identifier string
     privacy string
@@ -300,7 +301,6 @@ erDiagram
     host boolean
     protected boolean
     requires_invitation boolean
-    settings jsonb
   }
 
   INBOUND_EMAIL_MESSAGES {
