@@ -5273,6 +5273,8 @@ uk:
         status: Стан
         subject: Тема
       notices:
+        assignee_unavailable: Цю особу більше не можна призначити. Призначення не
+          змінено.
         claimed: Запит призначено вам.
         closed: Запит закрито.
         created: Ваш запит надіслано.

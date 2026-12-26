@@ -136,6 +136,14 @@ RSpec.describe 'Support queue', :as_platform_manager, :support_platforms do
     expect(support_request.reload.updated_at).to be < 1.week.ago
   end
 
+  it 'says so when the chosen person can no longer be assigned' do
+    patch better_together.update_support_queue_item_path(support_request, locale:),
+          params: { support_request: { assignee_id: create(:better_together_user).person.id } }
+
+    expect(support_request.reload.assignee_id).to be_nil
+    expect(flash[:alert]).to eq(I18n.t('better_together.support.notices.assignee_unavailable'))
+  end
+
   it 'answers an empty update with a bad request' do
     patch better_together.update_support_queue_item_path(support_request, locale:)
 

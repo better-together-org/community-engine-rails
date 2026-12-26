@@ -5285,6 +5285,8 @@ es:
         status: Estado
         subject: Asunto
       notices:
+        assignee_unavailable: Ya no se puede asignar a esa persona. La asignación
+          no ha cambiado.
         claimed: La solicitud está asignada a ti.
         closed: La solicitud está cerrada.
         created: Tu solicitud se ha enviado.

@@ -5328,6 +5328,8 @@ fr:
         status: État
         subject: Objet
       notices:
+        assignee_unavailable: Cette personne ne peut plus être désignée. L’attribution
+          n’a pas changé.
         claimed: La demande vous est attribuée.
         closed: La demande est close.
         created: Votre demande a été envoyée.

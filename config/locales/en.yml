@@ -5190,6 +5190,8 @@ en:
         status: Status
         subject: Subject
       notices:
+        assignee_unavailable: That person can no longer be assigned. Nothing about
+          the assignment changed.
         claimed: The request is assigned to you.
         closed: The request is closed.
         created: Your request has been sent.

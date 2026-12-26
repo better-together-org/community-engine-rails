@@ -36,9 +36,9 @@ module BetterTogether
       authorize @support_request, :update?
       return head :bad_request if params[:support_request].blank?
 
-      change_assignee if changed?(:assignee_id)
+      refused = changed?(:assignee_id) && !reassigned?
       change_status if changed?(:status) && STAFF_STATUSES.include?(manage_params[:status])
-      redirect_to support_queue_item_path(@support_request), notice: t('better_together.support.notices.updated')
+      redirect_to support_queue_item_path(@support_request), update_message(refused)
     end
 
     private
@@ -72,12 +72,20 @@ module BetterTogether
       manage_params.key?(field) && manage_params[field] != manage_params[:"seen_#{field}"]
     end
 
-    def change_assignee
-      id = manage_params[:assignee_id]
-      return assign(nil) if id.blank?
+    def update_message(refused)
+      return { alert: t('better_together.support.notices.assignee_unavailable') } if refused
 
+      { notice: t('better_together.support.notices.updated') }
+    end
+
+    # Applies the chosen assignee; false when that person can no longer be assigned.
+    def reassigned?
+      id = manage_params[:assignee_id]
       person = assignable.find { |holder| holder.id == id }
-      assign(person) if person
+      return false if id.present? && !person
+
+      assign(person)
+      true
     end
 
     def assign(person)
