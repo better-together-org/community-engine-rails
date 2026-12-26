@@ -5,6 +5,10 @@ module BetterTogether
     # Public OpenID Connect metadata and key set of the platform serving the request.
     # Answers 404 unless that platform has turned the provider on.
     class DiscoveryController < ActionController::API
+      # Read-only public documents; declared so any write action added here is protected.
+      include ActionController::RequestForgeryProtection
+
+      protect_from_forgery with: :exception
       before_action :require_identity_provider
 
       # GET /.well-known/openid-configuration
