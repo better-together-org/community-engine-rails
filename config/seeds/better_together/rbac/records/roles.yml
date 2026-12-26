@@ -281,3 +281,21 @@ records:
       name: "Скарбник"
       description: "Відповідає за фінанси та фінансову звітність."
   position: 4
+- key: governing_body_records_keeper
+  attributes:
+    resource_type: BetterTogether::GoverningBody
+    protected: true
+  translations:
+    en:
+      name: "Records Keeper"
+      description: "Keeps the governing body's record of seats, offices, meetings and elections."
+    es:
+      name: "Responsable de registros"
+      description: "Mantiene el registro de cargos, reuniones y elecciones del órgano de gobierno."
+    fr:
+      name: "Responsable des registres"
+      description: "Tient le registre des sièges, des réunions et des élections de l'instance."
+    uk:
+      name: "Хранитель записів"
+      description: "Веде облік місць, посад, засідань і виборів керівного органу."
+  position: 5

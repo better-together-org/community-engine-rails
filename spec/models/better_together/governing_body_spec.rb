@@ -53,9 +53,13 @@ RSpec.describe BetterTogether::GoverningBody do
 
     before { BetterTogether::AccessControlBuilder.seed_data(platform:) }
 
-    it 'are seeded with no permissions' do
-      expect(office_roles(platform).count).to eq(5)
-      expect(BetterTogether::RoleResourcePermission.where(role_id: office_roles(platform))).to be_empty
+    it 'are seeded with no permissions, apart from the records keeper' do
+      offices = office_roles(platform).where.not(identifier: 'governing_body_records_keeper')
+      keeper = office_roles(platform).find_by!(identifier: 'governing_body_records_keeper')
+
+      expect(offices.count).to eq(5)
+      expect(BetterTogether::RoleResourcePermission.where(role_id: offices)).to be_empty
+      expect(keeper.resource_permissions.map(&:identifier)).to eq(['manage_governance'])
     end
 
     it 'can be held on a governing body but not on an ordinary community' do
@@ -68,11 +72,12 @@ RSpec.describe BetterTogether::GoverningBody do
 
     it 'are restored by the data migration, once' do
       require BetterTogether::Engine.root.join('db/migrate/20261226105421_seed_governing_body_office_roles.rb').to_s
+      BetterTogether::RoleResourcePermission.where(role_id: office_roles(platform)).delete_all
       office_roles(platform).delete_all
 
       2.times { ActiveRecord::Migration.suppress_messages { SeedGoverningBodyOfficeRoles.new.up } }
 
-      expect(office_roles(platform).count).to eq(5)
+      expect(office_roles(platform).count).to eq(6)
       expect(office_roles(platform).find_by!(identifier: 'governing_body_director').name).to eq('Director')
     end
   end
