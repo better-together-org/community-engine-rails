@@ -35,14 +35,14 @@
       <!-- Navigation tabs -->
       <%# Initialize the active tab state with accessible attributes %>
       <%= content_tag :div, id: 'geography-settlement', class: 'nav nav-tabs card-header-tabs', role: 'tablist', aria: { label: t('.sections_aria') } do %>
-        <%= link_to t('globals.tabs.about'), '#about', class: 'nav-link active', id: 'about-tab', data: { bs_toggle: 'tab', bs_target: '#about', turbo: false, 'better_together--tabs-target': 'tab' }, role: 'tab', aria: { controls: 'about', selected: 'true' }, tabindex: '0' %>
-        <%= link_to t('globals.tabs.posts'), '#posts', class: 'nav-link', id: 'posts-tab', data: { bs_toggle: 'tab', bs_target: '#posts', turbo: false, 'better_together--tabs-target': 'tab' }, role: 'tab', aria: { controls: 'posts', selected: 'false' }, tabindex: '-1' %>
-        <%= link_to t('globals.tabs.events'), '#events', class: 'nav-link', id: 'events-tab', data: { bs_toggle: 'tab', bs_target: '#events', turbo: false, 'better_together--tabs-target': 'tab' }, role: 'tab', aria: { controls: 'events', selected: 'false' }, tabindex: '-1' %>
+        <%= link_to t('globals.tabs.about'), '#about', class: 'nav-link active', id: 'about-tab', data: { bs_toggle: 'tab', bs_target: '#about', turbo: false }, 'data-better_together--tabs-target': 'tab', role: 'tab', aria: { controls: 'about', selected: 'true' }, tabindex: '0' %>
+        <%= link_to t('globals.tabs.posts'), '#posts', class: 'nav-link', id: 'posts-tab', data: { bs_toggle: 'tab', bs_target: '#posts', turbo: false }, 'data-better_together--tabs-target': 'tab', role: 'tab', aria: { controls: 'posts', selected: 'false' }, tabindex: '-1' %>
+        <%= link_to t('globals.tabs.events'), '#events', class: 'nav-link', id: 'events-tab', data: { bs_toggle: 'tab', bs_target: '#events', turbo: false }, 'data-better_together--tabs-target': 'tab', role: 'tab', aria: { controls: 'events', selected: 'false' }, tabindex: '-1' %>
         <% if @located_communities.present? %>
-          <%= link_to t('globals.tabs.communities'), '#communities', class: 'nav-link', id: 'communities-tab', data: { bs_toggle: 'tab', bs_target: '#communities', turbo: false, 'better_together--tabs-target': 'tab' }, role: 'tab', aria: { controls: 'communities', selected: 'false' }, tabindex: '-1' %>
+          <%= link_to t('globals.tabs.communities'), '#communities', class: 'nav-link', id: 'communities-tab', data: { bs_toggle: 'tab', bs_target: '#communities', turbo: false }, 'data-better_together--tabs-target': 'tab', role: 'tab', aria: { controls: 'communities', selected: 'false' }, tabindex: '-1' %>
         <% end %>
         <% if @weather_location.present? %>
-          <%= link_to t('globals.tabs.weather'), '#weather', class: 'nav-link', id: 'weather-tab', data: { bs_toggle: 'tab', bs_target: '#weather', turbo: false, 'better_together--tabs-target': 'tab' }, role: 'tab', aria: { controls: 'weather', selected: 'false' }, tabindex: '-1' %>
+          <%= link_to t('globals.tabs.weather'), '#weather', class: 'nav-link', id: 'weather-tab', data: { bs_toggle: 'tab', bs_target: '#weather', turbo: false }, 'data-better_together--tabs-target': 'tab', role: 'tab', aria: { controls: 'weather', selected: 'false' }, tabindex: '-1' %>
         <% end %>
         <%= render 'better_together/geography/settlements/tab_links_extra', settlement: @geography_settlement %>
       <% end %>

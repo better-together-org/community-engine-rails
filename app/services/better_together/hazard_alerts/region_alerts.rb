@@ -17,7 +17,7 @@ module BetterTogether
 
       # Most serious level first, then by type.
       def alerts
-        @alerts ||= @scope.includes(:source)
+        @alerts ||= @scope.without_area.includes(:source)
                           .to_a.sort_by { |alert| [-alert.level.rank, alert.text(:type_label).to_s] }
       end
 

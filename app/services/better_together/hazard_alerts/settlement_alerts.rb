@@ -16,7 +16,7 @@ module BetterTogether
 
       # Most serious level first, then by type.
       def alerts
-        @alerts ||= coverages.flat_map { |coverage| coverage.current_alerts(now: @now).to_a }
+        @alerts ||= coverages.flat_map { |coverage| coverage.current_alerts(now: @now).without_area.to_a }
                              .uniq.sort_by { |alert| [-alert.level.rank, alert.text(:type_label).to_s] }
       end
 
