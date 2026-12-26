@@ -67,8 +67,17 @@ module BetterTogether # :nodoc:
 
           it 'includes creator information' do
             expect(event_json['creator']).to be_a(Hash)
-            expect(event_json['creator']['email']).to eq(creator.email)
             expect(event_json['creator']['displayName']).to eq(creator.name)
+          end
+
+          it "leaves out an address that is not the downloader's own" do
+            expect(event_json['creator']).not_to have_key('email')
+          end
+
+          it 'includes the address of the person downloading' do
+            own = JSON.parse(described_class.new(event, viewer: creator).generate)['items'].first
+
+            expect(own['creator']['email']).to eq(creator.email)
           end
         end
 

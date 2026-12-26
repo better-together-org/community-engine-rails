@@ -45,7 +45,19 @@ module BetterTogether
         base = @config.base.deep_dup
         base['paths'] = sort(paths)
         base['components']['schemas'] = sort(base['components'].fetch('schemas', {}).merge(@schemas))
-        JSON.parse(base.to_json)
+        require_write_scope(JSON.parse(base.to_json))
+      end
+
+      # OAuth tokens need `write` for anything but a read (Api::OauthAuthorization).
+      def require_write_scope(document)
+        document['paths'].each do |path, item|
+          next unless path.start_with?('/api/v1/')
+
+          item.slice('post', 'put', 'patch', 'delete').each_value do |operation|
+            Array(operation['security']).each { |entry| entry['oauth2'] = ['write'] if entry['oauth2'] == [] }
+          end
+        end
+        document
       end
 
       def sort(hash)

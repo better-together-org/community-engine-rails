@@ -69,8 +69,13 @@ module BetterTogether
         resource._attributes.keys.map(&:to_s) - ['id']
       end
 
+      # What a visitor with no account is given for a record they may open. A blank record is in no
+      # policy scope, so a resource that hides unreadable records names that check in `visibility_check`.
       def anonymous_fields
-        resource.new(model.new, current_user: nil).fetchable_fields.map(&:to_s)
+        probe = resource.new(model.new, current_user: nil)
+        check = settings['visibility_check']
+        probe.define_singleton_method(check) { true } if check
+        probe.fetchable_fields.map(&:to_s)
       end
 
       def write_only
