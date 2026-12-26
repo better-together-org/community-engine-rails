@@ -2236,14 +2236,18 @@ en:
         unknown: Alert
         yellow: Yellow
       page:
+        all_heading: Official alerts in this region
         clear: No alerts in effect. Last checked %{time}.
         full_text: Read the full alert
         heading: Official alerts
         issued: Issued %{time}
         last_checked: 'Last successful check: %{time}.'
+        legend: Alert levels on the map
+        map_label: Map of alert areas
         official_link: See the official alerts
         out_of_date: 'Alerts may be out of date: we could not check the official source
           recently. Check it directly.'
+        view_all: See all alerts in this region
       types:
         advisory: Advisory
         statement: Special statement

@@ -131,3 +131,19 @@ flowchart TD
 ```
 
 [Source](../../diagrams/source/hazard_alerts_steward_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_steward_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_steward_flow.svg)
+
+## Alerts page and map
+
+`/hazard-alerts` lists every current alert from the enabled sources. It and settlement pages draw alert areas from
+`/hazard-alerts/areas`; a provider with no polygons gets the list without a map.
+
+```mermaid
+flowchart LR
+    DB[(current alerts with areas)] --> P[Alert policy scope]
+    P --> A[AreaCollection: simplified GeoJSON with level colour and name]
+    A -->|GET hazard-alerts/areas| M[Map controller layer]
+    M --> S[Polygons, most serious on top; select for name and level]
+    P --> L[List and legend rendered with the page]
+```
+
+[Source](../../diagrams/source/hazard_alerts_map_flow.mmd) · [PNG](../../diagrams/exports/png/hazard_alerts_map_flow.png) · [SVG](../../diagrams/exports/svg/hazard_alerts_map_flow.svg)

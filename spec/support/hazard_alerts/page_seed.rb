@@ -13,6 +13,14 @@ module HazardAlertPageSeed
     create(:hazard_alerts_coverage, source:, settlement:, area_codes: [ZONE])
   end
 
+  # A square area around Corner Brook, offset so several alerts stay distinct on a map.
+  def seed_hazard_area(alert, offset = 0)
+    lng = -58.0 + offset
+    ring = [[lng, 48.7], [lng + 0.9, 48.7], [lng + 0.9, 49.2], [lng, 49.2], [lng, 48.7]]
+    alert.write_area!({ 'type' => 'Polygon', 'coordinates' => [ring] })
+    alert
+  end
+
   def seed_hazard_alert(source, level_key, **attributes)
     title, type_label = LEVELS.fetch(level_key)
     texts = { 'en' => { 'title' => title, 'type_label' => type_label, 'area_name' => 'Corner Brook and vicinity',

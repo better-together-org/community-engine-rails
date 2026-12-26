@@ -89,6 +89,14 @@ RSpec.describe 'Documentation screenshots for hazard alerts',
     capture('out_of_date', settlement_path, '#hazard-alerts', 'Says alerts may be out of date.')
   end
 
+  it 'captures the alerts page with its map' do # rubocop:disable RSpec/NoExpectationExample
+    %w[statement yellow orange red].each_with_index do |level, index|
+      seed_hazard_area(seed_hazard_alert(source, level), index * 0.6)
+    end
+    capture('map', "/#{I18n.default_locale}/hazard-alerts", '#hazard-alerts-page',
+            'Alert areas in their level colours, with a legend and a list.', anchor: '#hazard-alerts-sources')
+  end
+
   it 'captures the steward section' do # rubocop:disable RSpec/NoExpectationExample
     source.record_error!('The feed did not answer in time')
     capture('steward', "/#{I18n.default_locale}/host/weather", '#hazard-alerts-management',
