@@ -39,11 +39,6 @@ Doorkeeper::OpenidConnect.configure do # rubocop:disable Metrics/BlockLength
     redirect_to BetterTogether::Engine.routes.url_helpers.new_user_session_path(locale: I18n.locale)
   end
 
-  # There is one account per browser session, so there is nothing to choose between.
-  select_account_for_resource_owner do |_user, _return_to|
-    raise Doorkeeper::OpenidConnect::Errors::AccountSelectionRequired
-  end
-
   claims do
     # Blocks, not &:method: generators are called with the user, the scopes and the token.
     claim :email, scope: :email do |user| # rubocop:disable Style/SymbolProc

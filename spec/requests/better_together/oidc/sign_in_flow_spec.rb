@@ -260,11 +260,10 @@ RSpec.describe 'Signing in to another app', :no_auth do
     end
   end
 
-  it 'answers a request to choose an account, which there is nothing to choose from' do
+  it 'treats the one signed-in account as the choice when an app asks to choose' do
     get "#{api}/authorize", params: authorize_params.merge(prompt: 'select_account')
 
-    expect(response.location).to start_with(redirect_uri)
-    expect(response.location).to include('error=account_selection_required')
+    expect(response.location.to_s).not_to include('error=')
   end
 
   it 'does not ask for a second sign-in after honouring max_age' do
@@ -282,6 +281,7 @@ RSpec.describe 'Signing in to another app', :no_auth do
 
     expect(client.reload.update(name: 'Renamed')).to be(true)
     expect(client.update(scopes: 'openid')).to be(false)
+    expect(client.reload.update(redirect_uri: 'https://elsewhere.example.test/cb')).to be(false)
   end
 
   it 'withdraws tokens when a membership is given an end date in the past' do
@@ -290,6 +290,18 @@ RSpec.describe 'Signing in to another app', :no_auth do
     membership.update!(starts_at: 2.days.ago, ends_at: 1.day.ago)
 
     expect(BetterTogether::OauthAccessToken.by_token(token)).to be_revoked
+  end
+
+  it 'withdraws tokens when a future end date arrives' do
+    membership
+    token = exchange(approve).fetch('access_token')
+    membership.update!(ends_at: 30.minutes.from_now)
+
+    travel 1.hour do
+      BetterTogether::Oidc::RevokeLapsedTokensJob.perform_now(membership.class.name, membership.id)
+
+      expect(BetterTogether::OauthAccessToken.by_token(token)).to be_revoked
+    end
   end
 
   context 'when the person is signed out' do

@@ -16,6 +16,9 @@ module BetterTogether
       def revoke_for_membership!(membership)
         user = membership.member&.user
         return unless user
+        # Losing one of several roles leaves the person a member.
+        return if membership.class.current.where(member_id: membership.member_id, joinable_id: membership.joinable_id)
+                            .exists?
 
         column = membership.is_a?(BetterTogether::PersonPlatformMembership) ? :platform_id : :community_id
         revoke!(user_id: user.id,

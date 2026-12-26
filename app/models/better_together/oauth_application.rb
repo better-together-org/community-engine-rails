@@ -80,12 +80,12 @@ module BetterTogether
 
     private
 
-    # Only a platform manager registers a client that signs people in, and never for a robot.
-    # Only when what was approved changes: renaming must still work after the owner's role ends.
+    # Anything that changes who is signed in or where the code goes. Renaming must still work after the owner's role ends.
     def approval_changing?
-      new_record? || changed.intersect?(%w[scopes owner_id owner_type platform_id robot_id])
+      new_record? || changed.intersect?(%w[scopes owner_id owner_type platform_id robot_id redirect_uri confidential community_id])
     end
 
+    # Only a platform manager registers a client that signs people in, and never for a robot.
     def identity_scopes_need_platform_manager
       return unless scopes.to_a.intersect?(IDENTITY_SCOPES) && approval_changing?
       return if !agent? && owner&.platform_manager?(platform || Current.platform)

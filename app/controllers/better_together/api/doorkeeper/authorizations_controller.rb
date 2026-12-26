@@ -31,6 +31,9 @@ module BetterTogether
           I18n.with_locale(locale, &)
         end
 
+        # One account per browser session, so it is the selection. Some apps always ask.
+        def select_account_for_oidc_resource_owner(_owner); end
+
         # Overwrites anything the client sent under this name.
         def stamp_auth_time
           params[:auth_time] = session[BetterTogether::Oidc::SIGNED_IN_AT]
