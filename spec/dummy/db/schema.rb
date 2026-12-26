@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_25_220000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1116,7 +1116,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_220000) do
 
   create_table "better_together_inbound_email_reply_tokens", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "token", null: false
-    t.uuid "recipient_id", null: false
+    t.uuid "recipient_id"
     t.string "repliable_type", null: false
     t.uuid "repliable_id", null: false
     t.uuid "platform_id"
@@ -1125,6 +1125,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_220000) do
     t.datetime "consumed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "guest_email"
     t.index ["platform_id"], name: "idx_on_platform_id_8dc3b40c76"
     t.index ["recipient_id"], name: "idx_on_recipient_id_12218a66ab"
     t.index ["repliable_type", "repliable_id"], name: "index_better_together_inbound_email_reply_tokens_on_repliable"

@@ -5297,6 +5297,7 @@ fr:
         privacy: Confidentialité
         sign_in_account: Connexion et compte
         technical: Problème technique
+      email_subject: Demande d’aide par courriel
       fields:
         body: Pour quoi avez-vous besoin d’aide ?
         category: Catégorie

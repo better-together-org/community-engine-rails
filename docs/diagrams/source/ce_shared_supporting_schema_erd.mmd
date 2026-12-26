@@ -42,7 +42,7 @@ erDiagram
   EXT_COMMUNITY o|--o{ FOLLOWS : "community / community_id"
   EXT_ACTION_MAILBOX_INBOUND_EMAIL o|--o{ INBOUND_EMAIL_MESSAGES : "inbound_email / inbound_email_id"
   EXT_PLATFORM o|--o{ INBOUND_EMAIL_MESSAGES : "platform / platform_id"
-  EXT_PERSON ||--o{ INBOUND_EMAIL_REPLY_TOKENS : "recipient / recipient_id"
+  EXT_PERSON o|--o{ INBOUND_EMAIL_REPLY_TOKENS : "recipient / recipient_id"
   EXT_PLATFORM o|--o{ INBOUND_EMAIL_REPLY_TOKENS : "platform / platform_id"
   EXT_PLATFORM o|--o{ INFRASTRUCTURE_BUILDINGS : "platform / platform_id"
   EXT_PERSON o|--o{ INFRASTRUCTURE_BUILDINGS : "creator / creator_id"

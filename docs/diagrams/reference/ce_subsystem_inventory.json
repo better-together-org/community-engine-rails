@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:20:57Z",
+  "generated_at": "2026-12-26T15:20:25Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -29862,7 +29862,7 @@
           ],
           "validations": [
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
-            "InclusionValidator: route_kind (in=[\"community\", \"agent\", \"membership_request\", \"reply\", \"unresolved\"])",
+            "InclusionValidator: route_kind (in=[\"community\", \"agent\", \"membership_request\", \"reply\", \"support\", \"unresolved\"])",
             "InclusionValidator: status (in=[\"received\", \"routed\", \"rejected\", \"failed\"])",
             "InclusionValidator: screening_state (in=[\"pending\", \"passed\", \"held\", \"error\"])",
             "PresenceValidator: sender_email",
@@ -29962,14 +29962,15 @@
           ],
           "validations": [
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
-            "PresenceValidator: notification_type"
+            "PresenceValidator: notification_type",
+            "PresenceValidator: recipient (if=dynamic)"
           ],
           "belongs_to": [
             {
               "name": "recipient",
               "foreign_key": "recipient_id",
               "target": "BetterTogether::Person",
-              "optional": false
+              "optional": true
             },
             {
               "name": "platform",
@@ -30004,7 +30005,7 @@
               "name": "recipient",
               "foreign_key": "recipient_id",
               "target": "BetterTogether::Person",
-              "optional": false,
+              "optional": true,
               "target_subsystem": "identity_access"
             },
             {

@@ -5255,6 +5255,7 @@ es:
         privacy: Privacidad
         sign_in_account: Acceso y cuenta
         technical: Problema técnico
+      email_subject: Solicitud de ayuda por correo
       fields:
         body: "¿Con qué necesitas ayuda?"
         category: Categoría

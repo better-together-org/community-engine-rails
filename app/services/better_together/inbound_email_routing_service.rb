@@ -27,11 +27,11 @@ module BetterTogether
 
     private
 
-    # A reply that was refused leaves no record, so its message is marked rejected.
+    # A reply or help request that was refused leaves no record, so its message is marked rejected.
     def record_outcome(message, resolution, routed_record)
       if routed_record.present?
         message.update!(routed_record:, status: 'routed')
-      elsif resolution.route_kind == 'reply'
+      elsif %w[reply support].include?(resolution.route_kind)
         message.update!(status: 'rejected')
       end
       message
@@ -99,6 +99,8 @@ module BetterTogether
         create_membership_request!(resolution.target, sender:, body_plain:)
       when 'reply'
         create_reply!(resolution.target, body_plain:)
+      when 'support'
+        BetterTogether::Support::EmailIntake.new(platform: resolution.platform, mail: @mail, sender:).call(body_plain)
       end
     end
 
@@ -120,6 +122,8 @@ module BetterTogether
     # "what does a reply create" is inherently notification-type-specific.
     # Refused wherever the reply form would refuse; the token then stays unused and nothing is created.
     def create_reply!(token, body_plain:)
+      return BetterTogether::Support::EmailReply.new(token:, mail: @mail).call(body_plain) if token.repliable.is_a?(BetterTogether::SupportRequest)
+
       reply = ReplyCreator.new(commentable: token.repliable, user: token.recipient.user, content: body_plain)
       comment = reply.call
       return unless comment.persisted?

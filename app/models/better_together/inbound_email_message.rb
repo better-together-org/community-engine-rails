@@ -28,6 +28,7 @@ module BetterTogether
       agent: 'agent',
       membership_request: 'membership_request',
       reply: 'reply',
+      support: 'support',
       unresolved: 'unresolved'
     }.freeze
 

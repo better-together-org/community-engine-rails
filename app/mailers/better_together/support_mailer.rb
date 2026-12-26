@@ -9,6 +9,8 @@ module BetterTogether
       address_to(params[:recipient])
 
       # The base mailer has already set the sender's locale; the recipient's applies here.
+      reply_by_email(recipient: @recipient)
+
       I18n.with_locale(locale) do
         mail(to: @recipient.email, subject: t("better_together.support.notifications.#{@title_key}"))
       end
@@ -21,10 +23,22 @@ module BetterTogether
     end
 
     def guest_update
+      @support_request = params[:support_request]
+      @platform = @support_request.platform
+      reply_by_email
       mail_guest('staff_replied')
     end
 
     private
+
+    # An answer to this email joins the thread, where the platform receives mail.
+    def reply_by_email(recipient: nil)
+      domain = @platform&.primary_platform_domain&.hostname
+      return unless domain.present? && @platform.allow_inbound_mail? && !@support_request.status_closed?
+
+      token = BetterTogether::InboundEmailReplyToken.for_support!(@support_request, platform: @platform, recipient:)
+      headers['Reply-To'] = token.reply_address(domain)
+    end
 
     def mail_guest(title_key)
       @support_request = params[:support_request]

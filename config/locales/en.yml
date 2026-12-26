@@ -5161,6 +5161,7 @@ en:
         privacy: Privacy
         sign_in_account: Sign-in and account
         technical: Technical problem
+      email_subject: Help request by email
       fields:
         body: What do you need help with?
         category: Category
