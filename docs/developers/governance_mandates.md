@@ -24,3 +24,11 @@ erDiagram
 Diagram: [source](../diagrams/source/governance_mandates_schema_erd.mmd),
 [PNG](../diagrams/exports/png/governance_mandates_schema_erd.png),
 [SVG](../diagrams/exports/svg/governance_mandates_schema_erd.svg).
+
+## Board tab
+
+A governing body's page has a **Board** tab: current and past terms, vacant offices, and, for whoever keeps the
+records, forms to record a term or end one. Only offices that carry no permissions can be recorded there. A term
+entered with an end date in the past is stored as history and notifies nobody.
+
+![Board tab](../screenshots/desktop/governance_board_roster.png)

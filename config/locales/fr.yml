@@ -2256,6 +2256,55 @@ fr:
         details: Détails
         images: Images
     governance:
+      board:
+        actions: Actions
+        choose_office: Choisissez un poste
+        choose_person: Choisissez une personne
+        current: Conseil actuel
+        empty: Personne n'est encore inscrit au conseil.
+        end_precision: Précision de la fin
+        end_reason: Motif de la fin
+        end_term: Mettre fin au mandat
+        ended: Le mandat a pris fin.
+        ends_on: Dernier jour
+        ends_on_optional: Fin (mandats passés seulement)
+        former: Mandats passés
+        how_held: Mode d'accès
+        listed: Afficher dans les listes publiques
+        listed_hint: Seules les personnes publiées sont visibles aux visiteurs. Vérifiez
+          leur accord.
+        name: Nom
+        office: Poste
+        person: Personne
+        record: Inscrire le mandat
+        record_term: Inscrire un mandat
+        recorded: Le mandat a été inscrit.
+        start_precision: Précision du début
+        starts_on: Début
+        tab: Conseil
+        term: Mandat
+        unknown_date: Date inconnue
+        unlisted: Non publié
+        vacancies: Postes vacants
+      end_reasons:
+        defeated: Non réélu
+        died: Décès
+        dissolved: Dissolution
+        removed: Révocation
+        replaced: Remplacement
+        resigned: Démission
+        retired: Retraite
+        term_ended: Fin du mandat
+      kinds:
+        acclaimed: Élu par acclamation
+        appointed: Nommé
+        elected: Élu
+        ex_officio: D'office
+        member: Membre
+      precisions:
+        day: Jour
+        month: Mois
+        year: Année
       robot_author: Auteur robot
     host_nav:
       label: Navigation de l’hôte

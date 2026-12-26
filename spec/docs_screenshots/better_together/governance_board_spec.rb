@@ -1,0 +1,96 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# Capture command (run from repo root):
+#   bin/dc-run bash -c 'RUN_DOCS_SCREENSHOTS=1 bundle exec prspec spec/docs_screenshots/better_together/governance_board_spec.rb'
+# The screenshot engine asserts inside each capture block.
+# rubocop:disable-next RSpec/NoExpectationExample
+RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable RSpec/SpecFilePathSuffix
+               :docs_screenshot,
+               :js,
+               :skip_host_setup,
+               retry: 0,
+               type: :feature do
+  include BetterTogether::CapybaraFeatureHelpers
+
+  let(:locale) { I18n.default_locale }
+  let(:host_platform) do
+    configure_host_platform.tap { |platform| platform.update!(privacy: 'public', host_url: 'http://www.example.com') }
+  end
+  let(:manager) { find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager) }
+  let(:board) do
+    community = create(:community, name: 'Board of Directors', privacy: 'public', creator: manager.person,
+                                   description: 'The elected board of the society.')
+    community.becomes!(BetterTogether::GoverningBody).tap(&:save!)
+  end
+
+  def seat(name, role, **attributes)
+    membership = create(:better_together_person_community_membership,
+                        joinable: board, member: create(:better_together_person, name:, privacy: 'public'),
+                        role: BetterTogether::Role.find_default(role, platform: host_platform),
+                        starts_at: Time.utc(2025, 3, 1, 12), **attributes)
+    create(:better_together_governance_mandate, membership:, listed: true, kind: 'elected')
+  end
+
+  before do
+    skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
+
+    Current.platform = host_platform
+    BetterTogether::AccessControlBuilder.seed_data(platform: host_platform)
+    seat('Ada Penney', 'governing_body_president')
+    seat('Ben Osmond', 'governing_body_treasurer')
+    seat('Cleo Hynes', 'governing_body_director')
+    seat('Dev Sandhu', 'governing_body_secretary', status: 'ended', ends_at: Time.utc(2026, 3, 1, 12))
+  end
+
+  after { Current.platform = nil }
+
+  def metadata(flow)
+    { locale:, role: 'platform_manager', feature_set: 'governance_board', flow:,
+      source_spec: self.class.metadata[:file_path] }
+  end
+
+  def visit_board
+    capybara_login_as_platform_manager
+    visit better_together.community_path(locale:, id: board.slug)
+    find('#board-tab').click
+    expect(page).to have_css('#board.active.show #board-current-table')
+  end
+
+  it 'captures the roster' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'governance_board_roster', device: :both, metadata: metadata('roster'),
+                                 callouts: [{ id: 'current', selector: '#board-current-table', title: 'Current board',
+                                              bullets: ['Who holds each seat and office, and since when.'] }],
+                                 narrative: {
+                                   title: 'Board tab, current and past terms',
+                                   audience: %w[community_organizer developer],
+                                   journey_step: 'As a steward, I see who is on the board.',
+                                   callouts: [{ id: 'current', title: 'Current board', description: 'Past terms follow.' }],
+                                   accessibility_notes: 'Each table has column headers and a row header per person.'
+                                 }
+    ) { visit_board }
+  end
+
+  it 'captures the plain roster' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'governance_board_roster_plain', device: :both, metadata: metadata('roster_plain')
+    ) { visit_board }
+  end
+
+  it 'captures the form that records a term' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'governance_board_record_term', device: :both, metadata: metadata('record_term'),
+                                      callouts: [{ id: 'form', selector: '#new-board-term-form', title: 'Record a term',
+                                                   bullets: ['An office, how it is held and how exact the dates are.'] }],
+                                      narrative: {
+                                        title: 'Board tab, recording a term',
+                                        audience: %w[community_organizer developer],
+                                        journey_step: 'As a records keeper, I add a director or a past term.',
+                                        callouts: [{ id: 'form', title: 'Record a term', description: 'Past terms email nobody.' }],
+                                        accessibility_notes: 'Every control has a visible label.'
+                                      }
+    ) { visit_board }
+  end
+end

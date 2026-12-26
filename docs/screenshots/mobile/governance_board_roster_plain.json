@@ -1,0 +1,11 @@
+{
+  "name": "governance_board_roster_plain",
+  "device": "mobile",
+  "url": "/en/c/community-5c1a174cc0c0ef40ea25",
+  "title": "Board of Directors | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "governance_board",
+  "flow": "roster_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb"
+}

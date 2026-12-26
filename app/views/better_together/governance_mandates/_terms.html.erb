@@ -1,0 +1,57 @@
+<div class="table-responsive">
+  <table class="table align-middle" id="<%= table_id %>">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('better_together.governance.board.name') %></th>
+        <th scope="col"><%= t('better_together.governance.board.office') %></th>
+        <th scope="col"><%= t('better_together.governance.board.how_held') %></th>
+        <th scope="col"><%= t('better_together.governance.board.term') %></th>
+        <% if may_record %>
+          <th scope="col"><%= t('better_together.governance.board.actions') %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% terms.each do |term| %>
+        <% mandate = term.governance_mandate %>
+        <tr id="<%= dom_id(mandate) %>">
+          <th scope="row" class="board-member-name">
+            <% if policy(term.member).show? %>
+              <%= link_to term.member.name, person_path(term.member) %>
+            <% else %>
+              <%= term.member.name %>
+            <% end %>
+            <% if may_record && !mandate.listed? %>
+              <span class="badge text-bg-secondary board-unlisted-badge"><%= t('better_together.governance.board.unlisted') %></span>
+            <% end %>
+          </th>
+          <td><%= term.role.name %></td>
+          <td><%= t("better_together.governance.kinds.#{mandate.kind}") %></td>
+          <td>
+            <% from = term.starts_at ? governance_date(term.starts_at, mandate.start_precision) : t('better_together.governance.board.unknown_date') %>
+            <%= term.ends_at ? "#{from} - #{governance_date(term.ends_at, mandate.end_precision)}" : from %>
+            <% if mandate.end_reason.present? %>
+              <span class="d-block small text-body-secondary"><%= t("better_together.governance.end_reasons.#{mandate.end_reason}") %></span>
+            <% end %>
+          </td>
+          <% if may_record %>
+            <td>
+              <details>
+                <summary class="btn btn-sm btn-outline-danger"><%= t('better_together.governance.board.end_term') %><span class="visually-hidden">: <%= term.member.name %>, <%= term.role.name %></span></summary>
+                <%= form_with scope: :governance_mandate, url: finish_community_governance_mandate_path(body, mandate),
+                              method: :patch, data: { turbo: false }, class: 'mt-2' do |form| %>
+                  <%= form.label :ends_on, t('better_together.governance.board.ends_on'), for: "#{dom_id(mandate)}_ends_on", class: 'form-label' %>
+                  <%= form.date_field :ends_on, id: "#{dom_id(mandate)}_ends_on", value: Date.current, required: true, class: 'form-control mb-2' %>
+                  <%= form.label :end_reason, t('better_together.governance.board.end_reason'), for: "#{dom_id(mandate)}_end_reason", class: 'form-label' %>
+                  <%= form.select :end_reason, governance_options(:end_reasons, BetterTogether::GovernanceMandate::END_REASONS),
+                                  {}, id: "#{dom_id(mandate)}_end_reason", class: 'form-select mb-2' %>
+                  <%= form.submit t('better_together.governance.board.end_term'), class: 'btn btn-danger btn-sm' %>
+                <% end %>
+              </details>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

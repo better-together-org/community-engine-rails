@@ -1,0 +1,31 @@
+<% board = BetterTogether::Governance::Board.new(community, current_user) %>
+<% may_record = policy(BetterTogether::GovernanceMandate.new(
+     membership: BetterTogether::PersonCommunityMembership.new(joinable: community))).create? %>
+<div id="board" class="tab-pane fade" role="tabpanel" aria-labelledby="board-tab">
+  <h2 class="h5"><%= t('better_together.governance.board.current') %></h2>
+  <% if board.current.any? %>
+    <%= render 'better_together/governance_mandates/terms', body: community, terms: board.current,
+                                                            table_id: 'board-current-table', may_record: %>
+  <% else %>
+    <p class="text-body-secondary" id="board-empty"><%= t('better_together.governance.board.empty') %></p>
+  <% end %>
+
+  <% if may_record && (vacancies = board.vacancies).any? %>
+    <h2 class="h5 mt-4"><%= t('better_together.governance.board.vacancies') %></h2>
+    <ul id="board-vacancies">
+      <% vacancies.each do |role| %>
+        <li><%= role.name %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <% if board.former.any? %>
+    <h2 class="h5 mt-4"><%= t('better_together.governance.board.former') %></h2>
+    <%= render 'better_together/governance_mandates/terms', body: community, terms: board.former,
+                                                            table_id: 'board-former-table', may_record: false %>
+  <% end %>
+
+  <% if may_record %>
+    <%= render 'better_together/governance_mandates/form', body: community, board: board %>
+  <% end %>
+</div>

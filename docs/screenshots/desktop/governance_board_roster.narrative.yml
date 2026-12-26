@@ -1,0 +1,13 @@
+---
+title: Board tab, current and past terms
+audience:
+- community_organizer
+- developer
+journey_step: As a steward, I see who is on the board.
+callouts:
+- :id: current
+  :title: Current board
+  :description: Past terms follow.
+accessibility_notes: Each table has column headers and a row header per person.
+slug: governance_board_roster
+device: desktop
