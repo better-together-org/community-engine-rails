@@ -44,7 +44,6 @@ RSpec.describe 'What naming people costs while names are protected', :no_auth do
     allow(BetterTogether::PersonIdentity).to receive(:expire_cache_stamp) { stamps << :expired }
 
     person.touch
-    person.update!(theme: nil, color_mode: 'dark')
     expect(stamps).to be_empty
 
     BetterTogether::Person.transaction do
@@ -53,7 +52,7 @@ RSpec.describe 'What naming people costs while names are protected', :no_auth do
     end
     expect(stamps.size).to eq(1)
 
-    person.reload.update!(name: 'A New Name')
+    person.reload.update!(name: 'A New Name', color_mode: 'dark')
     person.update!(privacy: 'community')
     expect(stamps.size).to be >= 3
   end

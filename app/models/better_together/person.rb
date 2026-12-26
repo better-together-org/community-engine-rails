@@ -421,11 +421,8 @@ module BetterTogether
     end
 
     # A remote or mirrored profile: its origin decides how it is shown.
-    # A translated name or a new picture changes no column here, so an empty change set counts.
+    # Every real save: translated names and pictures change no column here. Touches skip save callbacks.
     def expire_identity_fragments_after_commit
-      changed = saved_changes.keys
-      return if changed.any? && (changed - %w[preferences notification_preferences updated_at lock_version]).empty?
-
       ActiveRecord.after_all_transactions_commit { expire_identity_fragments }
     end
 
