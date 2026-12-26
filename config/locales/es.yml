@@ -3844,10 +3844,10 @@ es:
         scopes_hint: Déjelo en blanco para usar el valor predeterminado del proveedor.
         scopes_label: Ámbitos
         strategy_label: Proveedor
-        trust_verified_email_hint: Desactivado por defecto. Si se activa, un correo
-          que este emisor marque como verificado puede iniciar sesión en una cuenta
-          existente con esa dirección. Actívelo solo para emisores que verifiquen
-          las direcciones de correo.
+        trust_verified_email_hint: Desactivado por defecto. Si se activa, una persona
+          que este emisor declare con un correo verificado puede iniciar sesión en
+          la cuenta existente con esa dirección. Actívelo solo para emisores que administre
+          su organización.
         trust_verified_email_label: Confiar en los correos verificados de este emisor
         update_btn: Actualizar proveedor
       index:
