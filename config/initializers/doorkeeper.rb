@@ -106,3 +106,7 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
   # Use custom error responses matching JSONAPI format
   handle_auth_errors :raise
 end
+
+Rails.application.config.to_prepare do
+  Doorkeeper::AuthorizationsController.include(BetterTogether::DoorkeeperConsent)
+end
