@@ -300,6 +300,14 @@ module BetterTogether # :nodoc:
         expect(helper.dynamic_block_cache_stamp(create(:content_markdown))).to be_nil
       end
 
+      it 'changes when a scanned file is released, which does not touch the upload' do
+        upload = create(:better_together_upload)
+        helper.extend(Module.new { def policy(_record) = Struct.new(:download?).new(true) })
+        allow(upload).to receive(:content_security_releasable?).and_return(false, true)
+
+        expect(helper.send(:upload_fingerprint, upload)).not_to eq(helper.send(:upload_fingerprint, upload))
+      end
+
       it 'changes when a listed event is added, so a cached page is rebuilt' do
         block = create(:content_events_block, event_scope: 'all')
         before_stamp = helper.dynamic_block_cache_stamp(block)
