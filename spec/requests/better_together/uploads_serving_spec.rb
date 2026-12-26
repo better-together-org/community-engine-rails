@@ -165,7 +165,8 @@ RSpec.describe 'BetterTogether upload serving' do
       expect(response).to have_http_status(:ok)
       expect(response.headers['Content-Disposition']).to start_with('attachment')
       expect(response.headers['Content-Length']).to eq(upload.byte_size.to_s)
-      expect(response.headers['Cache-Control']).to include('public', 'max-age=86400')
+      expect(response.headers['Cache-Control']).to include('public', 'max-age=300', 'must-revalidate')
+      expect(response.headers['Cache-Control']).not_to include('stale-while-revalidate')
       expect(response.headers['ETag']).to be_present
     end
 

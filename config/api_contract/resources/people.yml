@@ -1,5 +1,9 @@
 # Hand-written parts of the people resource; the rest is read from its JSON:API resource class.
 tag: People
+visibility_check: profile_visible?
+# A profile the caller cannot open is returned as its id alone.
+descriptions:
+  show: A profile you cannot open is returned as its id alone.
 restricted:
   email: Only returned to the person and to those allowed to update them
   locale: Only returned to the person and to those allowed to update them

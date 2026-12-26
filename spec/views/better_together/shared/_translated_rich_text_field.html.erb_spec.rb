@@ -18,6 +18,6 @@ RSpec.describe 'better_together/shared/_translated_rich_text_field' do
              attribute: 'content'
            }
 
-    expect(rendered).to include(%(data-better_together-translation-target="trix"))
+    expect(rendered).to include(%(data-better_together--translation-target="trix"))
   end
 end

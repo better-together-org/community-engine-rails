@@ -2785,8 +2785,6 @@ components:
               properties:
                 conversation:
                   "$ref": "#/components/schemas/Relationship"
-                sender:
-                  "$ref": "#/components/schemas/Relationship"
           required:
           - type
       required:
@@ -6234,7 +6232,8 @@ paths:
       operationId: create_communities
       security:
       - bearer_auth: []
-      - oauth2: []
+      - oauth2:
+        - write
       requestBody:
         required: true
         content:
@@ -6280,7 +6279,8 @@ paths:
       operationId: destroy_communities
       security:
       - bearer_auth: []
-      - oauth2: []
+      - oauth2:
+        - write
       parameters:
       - name: id
         in: path
@@ -6351,7 +6351,8 @@ paths:
       operationId: update_communities
       security:
       - bearer_auth: []
-      - oauth2: []
+      - oauth2:
+        - write
       parameters:
       - name: id
         in: path
@@ -7940,7 +7941,8 @@ paths:
       security:
       - {}
       - bearer_auth: []
-      - oauth2: []
+      - oauth2:
+        - write
       requestBody:
         required: true
         content:
@@ -8650,7 +8652,8 @@ paths:
       operationId: create_people
       security:
       - bearer_auth: []
-      - oauth2: []
+      - oauth2:
+        - write
       requestBody:
         required: true
         content:
@@ -8723,6 +8726,7 @@ paths:
       tags:
       - People
       summary: Get people
+      description: A profile you cannot open is returned as its id alone.
       operationId: show_people
       security:
       - bearer_auth: []
@@ -8772,7 +8776,8 @@ paths:
       operationId: update_people
       security:
       - bearer_auth: []
-      - oauth2: []
+      - oauth2:
+        - write
       parameters:
       - name: id
         in: path

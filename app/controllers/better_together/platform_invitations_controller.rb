@@ -134,9 +134,17 @@ module BetterTogether
     # Preload the platform's own roles for the form to prevent N+1 queries during rendering
     def load_invitation_form_roles
       roles = BetterTogether::Role.for_platform(@platform).includes(:string_translations).order(:position)
-      @community_roles = roles.where(resource_type: 'BetterTogether::Community')
+      @community_roles = offerable_roles(roles.where(resource_type: 'BetterTogether::Community'))
       @platform_roles = roles.where(resource_type: 'BetterTogether::Platform')
-      @default_community_role = @community_roles.find_by(identifier: 'community_member')
+      @default_community_role = @community_roles.find { |role| role.identifier == 'community_member' }
+    end
+
+    # Only the community roles this person may offer, so the form never shows a choice that is refused.
+    def offerable_roles(roles)
+      roles.to_a.select do |role|
+        BetterTogether::PlatformInvitation.new(invitable: @platform, community_role: role)
+                                          .role_within?(helpers.current_person)
+      end
     end
 
     def set_platform

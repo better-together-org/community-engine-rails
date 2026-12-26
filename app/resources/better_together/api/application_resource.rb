@@ -45,6 +45,25 @@ module BetterTogether
         subclass.singleton_class.prepend(CredentialCommunityScoping)
       end
 
+      # jsonapi-resources reads related records through the association, so the related resource's policy
+      # scope is applied to what it found. Covers related reads, relationship linkage and `include`.
+      def self.find_related_fragments(source_rids, relationship_name, options = {})
+        visible_fragments(super, options)
+      end
+
+      def self.find_included_fragments(source_rids, relationship_name, options)
+        visible_fragments(super, options)
+      end
+
+      def self.visible_fragments(fragments, options)
+        hidden = fragments.keys.group_by(&:resource_klass).flat_map do |resource, identities|
+          visible = resource.records(options).where(id: identities.map(&:id)).pluck(:id).map(&:to_s)
+          identities.reject { |identity| visible.include?(identity.id.to_s) }
+        end
+        fragments.except(*hidden)
+      end
+      private_class_method :visible_fragments
+
       # Helper method for defining translatable attributes
       # Usage: translatable_attribute :name
       def self.translatable_attribute(attr_name)

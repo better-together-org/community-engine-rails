@@ -1,0 +1,48 @@
+{
+  "name": "post_form_robot_contributor",
+  "device": "mobile",
+  "url": "/en/posts/new",
+  "title": "New Post | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "stimulus_attributes",
+  "flow": "stimulus_attributes",
+  "source_spec": "./spec/docs_screenshots/better_together/stimulus_attribute_forms_spec.rb",
+  "callouts": [
+    {
+      "selector": "select[name$=\"[author_id]\"]",
+      "title": "Contributor",
+      "bullets": [
+        "Choosing Robot now lists this platform’s robots."
+      ],
+      "target": {
+        "x": 28.0,
+        "y": 607.4375,
+        "width": 429.0,
+        "height": 38.0,
+        "right": 457.0,
+        "bottom": 645.4375,
+        "center_x": 242.5,
+        "center_y": 626.4375
+      },
+      "avoid": {
+        "x": 28.0,
+        "y": 607.4375,
+        "width": 429.0,
+        "height": 38.0,
+        "right": 457.0,
+        "bottom": 645.4375,
+        "center_x": 242.5,
+        "center_y": 626.4375
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 665.44,
+        "width": 270.0,
+        "height": 158,
+        "score": 611.5625
+      }
+    }
+  ]
+}
