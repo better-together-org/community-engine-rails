@@ -31,7 +31,7 @@ module BetterTogether
         prompts.intersect?(BetterTogether::Oidc::SIGN_IN_PROMPTS) || params.key?(:max_age)
       end
 
-      # Only ever answers a redirect URI the named client has registered.
+      # Answers only for a sign-in app of this platform, at an address it registered. Others get the sign-in page.
       def answer_silently(error)
         target = params[:redirect_uri].to_s
         return unless registered_redirect?(target)
@@ -44,8 +44,14 @@ module BetterTogether
 
       def registered_redirect?(target)
         client = BetterTogether::OauthApplication.find_by(uid: params[:client_id].to_s)
-        client.present? &&
+        sign_in_app_here?(client) &&
           ::Doorkeeper::OAuth::Helpers::URIChecker.valid_for_authorization?(target, client.redirect_uri)
+      end
+
+      def sign_in_app_here?(client)
+        return false unless ::Current.platform&.identity_provider_enabled? && client&.usable_on?(::Current.platform)
+
+        client.scopes.to_a.intersect?(BetterTogether::OauthApplication::IDENTITY_SCOPES)
       end
     end
   end
