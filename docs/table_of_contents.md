@@ -78,6 +78,7 @@ Welcome to the comprehensive documentation for the Better Together Community Eng
 - [Search Backend Adapter System](developers/systems/search_backend_adapter_system.md) - Adapterized backend selection across pg_search (default) and database search modes, with Elasticsearch as an optional extension gem
 - [Robot Authored Page And Post Publishing](developers/systems/robot_authored_page_post_publishing_system.md) - Narrow workflow for truthful robot bylines on pages and posts
 - [Security Protection System](developers/systems/security_protection_system.md) - Security measures
+- [CSRF Tokens and API Clients](developers/api_csrf.md) - Which API requests run without a CSRF token
 - [Short Links System](developers/systems/short_links_system.md) - Short URLs, redirect, visit tracking
 - [Person Links, Access Grants and Messaging Permissions](developers/systems/person_links_grants_and_messaging_system.md) - Message requests, messaging grants, cross-platform person links
 - [Seed Catalog and Seed Plantings](developers/systems/seed_catalog_and_plantings_system.md) - On-demand reference data and planting audit records
@@ -177,6 +178,7 @@ Welcome to the comprehensive documentation for the Better Together Community Eng
 - [0.11.0 Release Capability Map](diagrams/source/release_0_11_0_capability_map.mmd)
 - [Role Based Access Control Flow](diagrams/source/role_based_access_control_flow.mmd)
 - [Security Protection Flow](diagrams/source/security_protection_flow.mmd)
+- [API Tokenless Request Flow](diagrams/source/api_csrf_tokenless_flow.mmd)
 - [Sitemap Generation Flow](diagrams/source/sitemap_generation_flow.mmd)
 
 ##### **Conceptual Diagrams** - [`diagrams/source/`](diagrams/source/)
