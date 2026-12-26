@@ -6,12 +6,27 @@ module BetterTogether
   # background broadcast_append_to/broadcast_remove_to jobs (no Warden/current_user
   # there — see ApplicationHelper#safe_current_user/#safe_current_person).
   module CommentsHelper
+    # Deeper answers stay at this level, so a long chain cannot overflow the page or its rendering.
+    MAX_THREAD_DEPTH = 8
+
     # Groups replies by the one they answer; nil holds those that answer none the viewer can see.
     def comment_threads(comments)
-      list = comments.to_a.sort_by(&:created_at)
-      shown = list.to_set(&:id)
-      list.group_by { |comment| comment.reply_to_id if shown.include?(comment.reply_to_id) }
+      parents = {}
+      depths = {}
+      comments.to_a.sort_by(&:created_at).group_by do |comment|
+        parent = shallow_parent(comment.reply_to_id, parents, depths)
+        depths[comment.id] = parent ? depths[parent] + 1 : 0
+        parents[comment.id] = parent
+      end
     end
+
+    # The answered reply when it is listed and shallow enough, otherwise its nearest ancestor that is.
+    def shallow_parent(id, parents, depths)
+      id = nil unless depths.key?(id)
+      id = parents[id] while id && depths[id] >= MAX_THREAD_DEPTH
+      id
+    end
+    private :shallow_parent
 
     def reply_total(comment, children)
       children.fetch(comment.id, []).sum { |answer| 1 + reply_total(answer, children) }

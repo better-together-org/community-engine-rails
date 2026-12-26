@@ -94,4 +94,33 @@ RSpec.describe BetterTogether::Comment do
 
     expect(copy.rich_content_html).to include('<em>Soft</em>')
   end
+
+  it 'refuses classes and styles that could lay a link over the page', :aggregate_failures do
+    %w[class="position-fixed" style="position:fixed" id="new_comment"].each do |attribute|
+      reply = build(:comment, commentable: post_record, rich_content: %(<a href="https://example.test" #{attribute}>x</a>))
+
+      expect(reply).not_to be_valid
+    end
+  end
+
+  it 'drops the formatting when only the plain words are replaced', :aggregate_failures do
+    reply = create(:comment, commentable: post_record, rich_content: '<strong>Old words</strong>')
+
+    reply.update!(content: 'New words')
+
+    expect(reply.reload.content).to eq('New words')
+    expect(reply.rich_content).not_to be_present
+  end
+
+  it 'stops nesting a long chain at the depth limit', :aggregate_failures do
+    limit = BetterTogether::CommentsHelper::MAX_THREAD_DEPTH
+    chain = (0..(limit + 2)).each_with_object([]) do |index, replies|
+      replies << create(:comment, commentable: post_record, reply_to: replies.last,
+                                  created_at: 1.hour.ago + index.seconds)
+    end
+    threads = Class.new { include BetterTogether::CommentsHelper }.new.comment_threads(chain)
+
+    expect(threads[chain[limit - 1].id]).to match_array(chain[limit..])
+    expect(threads[chain.last.id]).to be_nil
+  end
 end
