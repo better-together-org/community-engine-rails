@@ -1,0 +1,11 @@
+{
+  "name": "pdf_reader_block_plain",
+  "device": "mobile",
+  "url": "/en/spring-newsletter",
+  "title": "Spring newsletter | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "pdf_reader_block",
+  "flow": "pdf_reader_block_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/pdf_reader_block_spec.rb"
+}

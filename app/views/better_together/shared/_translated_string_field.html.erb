@@ -29,7 +29,7 @@
             id: field_id,
             class: "form-control#{' is-invalid' if model.errors[locale_attribute].any?}",
             data: {action: "input->better_together--translation#updateTranslationStatus" },
-            'data-better_together-translation-target' => "input" %>
+            'data-better_together--translation-target' => "input" %>
         <% if model.errors[locale_attribute].any? %>
           <div class="invalid-feedback">
             <%= model.errors[locale_attribute].join(", ") %>
