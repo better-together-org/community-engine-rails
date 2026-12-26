@@ -47,8 +47,9 @@ module BetterTogether
 
     LOCATION_ATTRIBUTES = %w[service_type endpoint bucket region].freeze
 
-    # A passed test says nothing about a different store.
-    before_update :forget_health, if: :location_changed?
+    # A passed test says nothing about a different store or key pair, unless this save records a new result.
+    before_update :forget_health,
+                  if: -> { (location_changed? || credentials_changed?) && !will_save_change_to_health_checked_at? }
 
     scope :s3_services, -> { where.not(service_type: 'local') }
     scope :for_platform, ->(platform) { where(platform:) }
@@ -97,6 +98,10 @@ module BetterTogether
 
     def location_changed?
       LOCATION_ATTRIBUTES.any? { |name| will_save_change_to_attribute?(name) }
+    end
+
+    def credentials_changed?
+      will_save_change_to_access_key_id? || will_save_change_to_secret_access_key?
     end
 
     # Whether files or an import archive are already stored here; pointing it elsewhere would lose them.

@@ -100,6 +100,24 @@ RSpec.describe 'New platform setup: storage step', :as_platform_manager do # rub
     expect(draft.reload.active_storage_configuration).to have_attributes(bucket: "tenant-#{suffix}", health_status: 'ok')
   end
 
+  it 'records a failed re-test of unchanged settings' do
+    allow(connection).to receive(:call).and_return(passing, failing)
+    submit.call(bucket_params)
+
+    submit.call(bucket_params.merge(access_key_id: '', secret_access_key: ''))
+
+    expect(draft.reload.active_storage_configuration).to have_attributes(health_status: 'failed')
+  end
+
+  it 'forgets a passed test when a key is changed elsewhere' do
+    submit.call(bucket_params)
+    configuration = draft.reload.active_storage_configuration
+
+    configuration.update!(secret_access_key: 'another-secret')
+
+    expect(configuration.health_status).to be_nil
+  end
+
   it 'refuses to point storage that holds files somewhere else', :aggregate_failures do
     submit.call(bucket_params)
     configuration = draft.reload.active_storage_configuration

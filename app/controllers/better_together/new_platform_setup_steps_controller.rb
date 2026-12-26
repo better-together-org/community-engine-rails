@@ -328,6 +328,8 @@ module BetterTogether
     def test_and_activate_storage
       result = ::BetterTogether::Storage::ConnectionTest.new(@storage_configuration).call
       unless result.ok?
+        # The saved settings themselves failed, so their earlier pass no longer holds.
+        @storage_configuration.record_health!(result) if @storage_configuration.persisted? && !@storage_configuration.changed?
         @connection_failure = result.message
         return render_storage_step
       end
