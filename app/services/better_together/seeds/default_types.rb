@@ -15,6 +15,7 @@ module BetterTogether
         register_rbac
         register_people
         register_authorships
+        register_governance
       end
 
       def self.register_content
@@ -197,10 +198,13 @@ module BetterTogether
           reference :role, to: :role
           export_scope { |platform| BetterTogether::PersonPlatformMembership.where(joinable_id: platform.id) }
         end
+        # A role can be held again in a later term, so the start date tells terms apart.
         Registry.register(:person_community_membership) do
           model 'BetterTogether::PersonCommunityMembership'
-          natural_key by_refs: %i[member joinable role]
-          attributes :status, :starts_at, :ends_at
+          natural_key by_refs: %i[member joinable role], matching: %i[starts_at]
+          attributes :status, :starts_at, :ends_at, :ended_reason
+          # A loaded history is not news.
+          before_save { |membership, _platform| membership.skip_notifications = true }
           reference :member, to: :person
           reference :joinable, to: :community
           reference :role, to: :role
@@ -221,8 +225,18 @@ module BetterTogether
         end
       end
 
+      # How each seat and office on a governing body is held.
+      def self.register_governance
+        Registry.register(:governance_mandate) do
+          model 'BetterTogether::GovernanceMandate'
+          natural_key by_refs: %i[membership]
+          attributes :kind, :title, :end_reason, :start_precision, :end_precision, :listed
+          reference :membership, to: :person_community_membership
+        end
+      end
+
       private_class_method :register_content, :register_authorships, :register_navigation, :register_files_and_events, :register_contacts,
-                           :register_redirects, :register_rbac, :register_people
+                           :register_redirects, :register_rbac, :register_people, :register_governance
     end
   end
 end
