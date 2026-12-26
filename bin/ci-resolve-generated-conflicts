@@ -25,6 +25,8 @@ ALLOWLIST="${ALLOWLIST:-.github/generated-conflict-paths}"
 PR=""; PHASE=""; APPLY=0
 REGENERATED_PATHS=(db/community-engine-db.dbml docs/diagrams docs/reference/access_contracts)
 NOTE_MARKER="<!-- pr-conflict-resolver -->"
+# Set on a mixed conflict, so the files are regenerated once a person has merged the rest.
+REGEN_LABEL="needs-regeneration"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -80,11 +82,28 @@ note_on_pr() { # note_on_pr <body-file>
   fi
 }
 
+# A person merged the base after a mixed conflict: leave the checkout on the PR head for regeneration.
+regenerate_after_manual_merge() { # regenerate_after_manual_merge <cross> <head> <base> <oid>
+  [ "$1" = "false" ] || stop "PR #${PR} is from a fork; the robot cannot push to it."
+  [ "$APPLY" = 1 ] || stop "[dry run] would regenerate the generated files on ${2} and commit the difference."
+  git fetch -q "$REMOTE" "$2"
+  git checkout -q -B "$2" "refs/remotes/${REMOTE}/${2}"
+  require_tip "$2" "$4"
+  output "merged=true"
+  output "regenerate_only=true"
+  output "head=${2}"
+  output "base=${3}"
+}
+
 merge_phase() {
   local state mergeable cross head base oid new files=() generated=() others=() f body
   state="$(pr_field state)"; mergeable="$(pr_field mergeable)"; cross="$(pr_field isCrossRepository)"
   head="$(pr_field headRefName)"; base="$(pr_field baseRefName)"; oid="$(pr_field headRefOid)"
   [ "$state" = "OPEN" ] || stop "PR #${PR} is ${state}; nothing to do."
+  if [ "$mergeable" = "MERGEABLE" ] && "$GH" pr view "$PR" --json labels --jq '.labels[].name' | grep -x "$REGEN_LABEL" >/dev/null; then
+    regenerate_after_manual_merge "$cross" "$head" "$base" "$oid"
+    return 0
+  fi
   [ "$mergeable" = "CONFLICTING" ] || stop "PR #${PR} is ${mergeable}, not conflicting; nothing to do."
   [ "$cross" = "false" ] || stop "PR #${PR} is from a fork; the robot cannot push to it."
 
@@ -131,10 +150,12 @@ merge_phase() {
       # shellcheck disable=SC2016 # backticks here are Markdown, not a command
       printf -- '- `%s`\n' "${others[@]}"
       echo
-      echo "Once the merge is done the diagrams are regenerated automatically if their checks fail."
+      echo "Once the merge is pushed, the generated files are regenerated and committed automatically."
     } > "$body"
     note_on_pr "$body"
     rm -f "$body"
+    "$GH" label create "$REGEN_LABEL" --color fbca04 --description 'Regenerate generated files after the merge' >/dev/null 2>&1 || true
+    "$GH" pr edit "$PR" --add-label "$REGEN_LABEL" >/dev/null
     stop "Generated files fixed; ${#others[@]} other conflicted file(s) left for a person."
   fi
 
@@ -167,11 +188,13 @@ commit_phase() {
   head="$(pr_field headRefName)"; base="$(pr_field baseRefName)"
   if [ -z "$(git status --porcelain -- "${REGENERATED_PATHS[@]}")" ]; then
     echo "Regeneration changed nothing; the merge already left the diagrams current."
+    "$GH" pr edit "$PR" --remove-label "$REGEN_LABEL" >/dev/null 2>&1 || true
     return 0
   fi
   git status --short -- "${REGENERATED_PATHS[@]}" | head -50
   progress "committing the regenerated files"
   BRANCH="$head" timeout 600 "$(dirname "$0")/ci-signed-commit" "chore(diagrams): regenerate after merging ${base}" "${REGENERATED_PATHS[@]}"
+  "$GH" pr edit "$PR" --remove-label "$REGEN_LABEL" >/dev/null 2>&1 || true
 }
 
 case "$PHASE" in

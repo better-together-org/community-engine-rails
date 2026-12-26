@@ -123,6 +123,13 @@ clear_conflict() { # clear_conflict <number> <why>
   fi
 }
 
+# A mixed conflict leaves this label; once a person has merged, the resolver regenerates.
+regenerate_if_waiting() { # regenerate_if_waiting <number>
+  [ "$RESOLVER_MODE" != "off" ] || return 0
+  "$GH" pr view "$1" --json labels --jq '.labels[].name' | grep -x "needs-regeneration" >/dev/null || return 0
+  start_resolver "$1"
+}
+
 CLOSED_WHY="This pull request is no longer open, so the merge conflict label was removed."
 
 sweep_open() { # sweep_open <number> <base>
@@ -138,7 +145,10 @@ sweep_open() { # sweep_open <number> <base>
         report_conflict "$number" "$base" "${files[@]}"
       fi
       ;;
-    MERGEABLE) clear_conflict "$number" "The merge conflict is resolved." ;;
+    MERGEABLE)
+      clear_conflict "$number" "The merge conflict is resolved."
+      regenerate_if_waiting "$number"
+      ;;
     *) echo "PR #${number}: mergeable state still ${state}; will be checked on the next run." ;;
   esac
 }
