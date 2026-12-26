@@ -106,7 +106,7 @@ module BetterTogether
       end
 
       def upload_fingerprint(upload)
-        upload && [upload.cache_key_with_version, policy(upload).download?]
+        upload && [upload.cache_key_with_version, policy(upload).download?, upload.content_security_releasable?]
       end
 
       def child_stamp(relation)
