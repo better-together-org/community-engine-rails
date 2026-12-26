@@ -273,7 +273,7 @@ GEM
       bigdecimal
       rexml
     crass (1.0.10)
-    css_parser (3.3.0)
+    css_parser (3.8.0)
       addressable
       base64
       ssrf_filter (~> 1.5)
@@ -477,11 +477,10 @@ GEM
     i18n_generators (2.2.2)
       activerecord (>= 3.0.0)
       railties (>= 3.0.0)
-    icalendar (2.12.3)
+    icalendar (2.14.0)
       base64
       ice_cube (~> 0.16)
       logger
-      ostruct
     ice_cube (0.17.0)
     ice_nine (0.11.2)
     image_processing (2.3.1)
@@ -642,7 +641,6 @@ GEM
       webfinger (~> 2.0)
     optimist (3.2.1)
     orm_adapter (0.5.0)
-    ostruct (0.6.3)
     parallel (2.3.0)
     parallel_rspec (3.1.0)
       rake (> 10.0)

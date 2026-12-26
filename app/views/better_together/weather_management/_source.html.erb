@@ -14,7 +14,7 @@
       <% if locations.empty? %>
         <p id="weather-locations-empty" class="text-muted mb-0"><%= t('host_dashboard.weather.locations.empty') %></p>
       <% else %>
-        <div class="table-responsive">
+        <div class="table-responsive" role="group" tabindex="0" aria-labelledby="weather-locations-heading">
           <table id="weather-locations-table" class="table align-middle mb-0">
             <caption class="visually-hidden"><%= t('host_dashboard.weather.locations.caption', source: @source.identifier) %></caption>
             <thead>

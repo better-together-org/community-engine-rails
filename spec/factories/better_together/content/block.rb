@@ -85,6 +85,12 @@ FactoryBot.define do
     label_en { 'Download the report' }
   end
 
+  factory :content_pdf_reader_block, class: 'BetterTogether::Content::PdfReaderBlock' do
+    privacy { 'public' }
+    upload_id { SecureRandom.uuid }
+    label_en { 'Spring issue' }
+  end
+
   factory :content_image_gallery_block, class: 'BetterTogether::Content::ImageGalleryBlock' do
     privacy { 'public' }
     heading_en { 'Field photos' }
