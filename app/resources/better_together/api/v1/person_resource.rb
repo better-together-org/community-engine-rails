@@ -49,12 +49,16 @@ module BetterTogether
         # Filters. On identity-only lists they match nothing, so hidden fields cannot be probed.
         %i[privacy identifier].each do |field|
           filter field, apply: lambda { |records, value, options|
-            options.dig(:context, :conversation_identity) ? records.none : records.where(field => value)
+            next records.none if options.dig(:context, :conversation_identity)
+
+            probe_safe(records.where(field => value), options[:context])
           }
         end
 
         def self.sortable_fields(context = nil)
-          context&.dig(:conversation_identity) ? %i[id name] : super
+          return %i[id name] if context&.dig(:conversation_identity)
+
+          hidden_names_possible?(context) ? %i[id] : super
         end
 
         # Conversation endpoints set :conversation_identity so participants and senders stay named.

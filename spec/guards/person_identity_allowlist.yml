@@ -1,136 +1,248 @@
-# File => lines that read a person directly, and why that is allowed.
+# Lines that read a person directly, by file, and why that is allowed.
 app/views/better_together/agreements/_acceptance_history.html.erb:
-  lines: 1
   reason: Acceptance records on signed-in agreement and own-profile screens.
+  lines:
+  - '<strong><%= participant.respond_to?(:name) ? participant.name : participant.to_s %></strong>'
 app/views/better_together/community_invitations_mailer/invite.html.erb:
-  lines: 1
   reason: Mail to the person, an invitee or a participant; invitations keep naming who sent them.
+  lines:
+  - '<%= t(''.invited_by_html'', default: ''You were invited by <strong>%{inviter_name}</strong>.'', inviter_name: @invitation.inviter.name).html_safe %>'
 app/views/better_together/conversation_mailer/new_message_notification.html.erb:
-  lines: 1
   reason: Mail to the person, an invitee or a participant; invitations keep naming who sent them.
+  lines:
+  - '<p><%= t(''.message_intro_with_sender'', sender_name: @sender.name) %></p>'
 app/views/better_together/conversations/_conversation_content.html.erb:
-  lines: 1
   reason: Conversation participants see each other by name.
+  lines:
+  - '<%= t(''.report_participant'', name: participant.name) %>'
 app/views/better_together/event_invitations_mailer/invite.html.erb:
-  lines: 1
   reason: Mail to the person, an invitee or a participant; invitations keep naming who sent them.
+  lines:
+  - '<%= t(''.invited_by_html'', default: ''You were invited by <strong>%{inviter_name}</strong>.'', inviter_name: @invitation.inviter.name).html_safe %>'
 app/views/better_together/events/_event_host_fields.html.erb:
-  lines: 2
   reason: Editing form for people who manage the event.
+  lines:
+  - 'alt: form.object.host.name) %>'
+  - <%= form.object.host.name %>
 app/views/better_together/feature_access_grants/_form.html.erb:
-  lines: 2
   reason: Staff and owner administration screens.
+  lines:
+  - <div class="form-control-plaintext"><%= feature_access_grant.person.select_option_title %></div>
+  - 'feature_access_grant.person.present? ? [[feature_access_grant.person.select_option_title, feature_access_grant.person_id]] : [],'
 app/views/better_together/feature_access_grants/index.html.erb:
-  lines: 1
   reason: Staff and owner administration screens.
+  lines:
+  - <div class="fw-semibold"><%= grant.person.select_option_title %></div>
 app/views/better_together/host_dashboard/_membership_review_section.html.erb:
-  lines: 1
   reason: Membership and invitation administration by people who manage them.
+  lines:
+  - <span class="fw-semibold"><%= request.requestor_name.presence || request.creator&.name || t('host_dashboard.membership_review.anonymous_requester') %></span>
 app/views/better_together/joatu/agreements/show.html.erb:
-  lines: 1
   reason: Visible to signed-in parties to the exchange.
+  lines:
+  - <%= participant.name.presence || participant.to_s %>
 app/views/better_together/membership_requests/_membership_request.html.erb:
-  lines: 2
   reason: Membership and invitation administration by people who manage them.
+  lines:
+  - '<td><%= membership_request.requestor_name.presence || membership_request.creator&.name || t(''globals.unknown'', default: ''Unknown'') %></td>'
+  - <% email = membership_request.requestor_email.presence || membership_request.creator&.email %>
 app/views/better_together/membership_requests/show.html.erb:
-  lines: 2
   reason: Membership and invitation administration by people who manage them.
+  lines:
+  - '@membership_request.creator&.name ||'
+  - <% email = @membership_request.requestor_email.presence || @membership_request.creator&.email %>
 app/views/better_together/message_requests/index.html.erb:
-  lines: 1
   reason: Conversation participants see each other by name.
+  lines:
+  - <strong><%= req.sender.name %></strong>
 app/views/better_together/message_requests/show.html.erb:
-  lines: 1
   reason: Conversation participants see each other by name.
+  lines:
+  - <%= @message_request.sender.name %>
 app/views/better_together/messages/_message.html.erb:
-  lines: 1
   reason: Conversation participants see each other by name.
+  lines:
+  - <%= message.sender.name %>
 app/views/better_together/messages/_message_simple.html.erb:
-  lines: 1
   reason: Conversation participants see each other by name.
+  lines:
+  - <strong class="me-2"><%= message.sender.name %></strong>
 app/views/better_together/oauth_applications/show.html.erb:
-  lines: 1
   reason: Staff and owner administration screens.
+  lines:
+  - <dd class="col-sm-9"><%= @oauth_application.owner.name %></dd>
 app/views/better_together/page_authorship_notifier/notifications/_notification.html.erb:
-  lines: 3
   reason: Notifications go to members, who see names.
+  lines:
+  - 't(''better_together.page_authorship_notifier.removed_by'', page_title: notification.page.title, actor_name: notification.actor.name) :'
+  - 't(''better_together.page_authorship_notifier.added_by'', page_title: notification.page.title, actor_name: notification.actor.name) :'
+  - <%= notification.actor_name || notification.actor&.name %>
 app/views/better_together/people/_person_row.html.erb:
-  lines: 3
   reason: Rows of the policy-scoped people list.
+  lines:
+  - <td><%= person.identifier %></td> <!-- Assuming `identifier` is a valid attribute -->
+  - <td><%= person.name %></td>
+  - <td><%= person.slug %></td>
 app/views/better_together/people/edit.html.erb:
-  lines: 1
   reason: The profile itself, rendered only when PersonPolicy#show? passes.
+  lines:
+  - <%= @person.name %> | <%= resource_class.model_name.human.pluralize %>
 app/views/better_together/people/sections/_agreements.html.erb:
-  lines: 1
   reason: Acceptance records on signed-in agreement and own-profile screens.
+  lines:
+  - '<div id="agreements" class="nav-tab-pane tab-pane fade" role="tabpanel" aria-labelledby="agreements-tab" aria-label="#{BetterTogether::Agreement.model_name.human.pluralize} for #{@person.name}" title="#{BetterTogether::Agreement.model_name.human.pluralize} for #{@person.name}">'
 app/views/better_together/people/show.html.erb:
-  lines: 4
   reason: The profile itself, rendered only when PersonPolicy#show? passes.
+  lines:
+  - <%= @person.name %> | <%= resource_class.model_name.human.pluralize %>
+  - <h1 id="profile-name" class="profile-name mt-3"><%= @person.name %></h1>
+  - <p class="profile-username">@<%= @person.slug %></p>
+  - 'name: @person.name) %>'
 app/views/better_together/person_platform_integration_mailer/integration_created.html.erb:
-  lines: 1
   reason: Mail to the person, an invitee or a participant; invitations keep naming who sent them.
+  lines:
+  - '<h2><%= t(''.greeting'', name: @person.name) %></h2>'
 app/views/better_together/person_platform_integration_mailer/integration_created.text.erb:
-  lines: 1
   reason: Mail to the person, an invitee or a participant; invitations keep naming who sent them.
+  lines:
+  - '<%= t(''.greeting'', name: @person.name) %>'
 app/views/better_together/person_platform_memberships/_edit_form.html.erb:
-  lines: 1
   reason: Membership and invitation administration by people who manage them.
+  lines:
+  - <strong><%= person_platform_membership.member.name %></strong>
 app/views/better_together/person_platform_memberships/_person_platform_membership_member.html.erb:
-  lines: 2
   reason: Membership and invitation administration by people who manage them.
+  lines:
+  - '<%= link_to person_platform_membership.member.name, person_platform_membership.member, class: ''text-decoration-none'' %>'
+  - <%= person_platform_membership.member.name %>
 app/views/better_together/platform_invitations/_platform_invitation.html.erb:
-  lines: 2
   reason: Membership and invitation administration by people who manage them.
+  lines:
+  - '<%= link_to platform_invitation.invitee.name, platform_invitation.invitee, class: "text-decoration-none" %>'
+  - '<%= link_to platform_invitation.inviter.name, platform_invitation.inviter, class: "text-decoration-none" %>'
 app/views/better_together/quota_grants/_form.html.erb:
-  lines: 2
   reason: Staff and owner administration screens.
+  lines:
+  - '<%= quota_grant.owner_type.demodulize %>: <%= quota_grant.owner.respond_to?(:select_option_title) ? quota_grant.owner.select_option_title : quota_grant.owner.name %>'
+  - 'quota_grant.owner.is_a?(::BetterTogether::Person) ? options_for_select([[quota_grant.owner.select_option_title, quota_grant.owner_id]]) : '''','
 app/views/better_together/quota_grants/index.html.erb:
-  lines: 2
   reason: Staff and owner administration screens.
+  lines:
+  - '<%= quota.owner.respond_to?(:select_option_title) ? quota.owner.select_option_title : quota.owner.name %>'
+  - '<%= grant.owner.respond_to?(:select_option_title) ? grant.owner.select_option_title : grant.owner.name %>'
 app/views/better_together/reports/show.html.erb:
-  lines: 1
   reason: Staff and owner administration screens.
+  lines:
+  - '<%= note.author.name %> · <%= l(note.created_at, format: :long) %>'
 app/views/better_together/safety/cases/show.html.erb:
-  lines: 3
   reason: Staff and owner administration screens.
+  lines:
+  - <dd class="col-sm-8"><%= @safety_case.reporter.name %></dd>
+  - '<div class="small text-muted mb-2"><%= action.actor.name %> · <%= l(action.created_at, format: :long) %></div>'
+  - '<div class="small text-muted mb-1"><%= note.author.name %> · <%= safety_enum_label(''note_visibilities'', note.visibility) %> · <%= l(note.created_at, format: :long) %></div>'
 app/views/better_together/shared/_invitation_row.html.erb:
-  lines: 2
   reason: Membership and invitation administration by people who manage them.
+  lines:
+  - <div class="fw-medium"><%= invitation_row.invitee.name %></div>
+  - <small class="text-muted">@<%= invitation_row.invitee.identifier %></small>
 app/views/better_together/weather_management/_audit_trail.html.erb:
-  lines: 1
   reason: Staff and owner administration screens.
+  lines:
+  - <td class="weather-audit-actor"><%= entry.owner&.name || t('host_dashboard.weather.audit.unknown_actor') %></td>
 app/views/devise/registrations/new.html.erb:
-  lines: 2
   reason: Sign-up form field labels, no person shown.
+  lines:
+  - '<%= person_form.label :name, t(''.person.name''), class: ''form-label'', for: ''user_person_attributes_name'' %>'
+  - '<%= person_form.label :identifier, t(''.person.identifier''), class: ''form-label'', for: ''user_person_attributes_identifier'' %>'
+app/helpers/better_together/hub_helper.rb:
+  reason: Activity wording for signed-in viewers only.
+  lines:
+  - '"#{owner.name}''s"'
+app/helpers/better_together/person_identity_helper.rb:
+  reason: 'The resolver helpers: non-people, and names already checked.'
+  lines:
+  - return actor&.name unless actor.is_a?(BetterTogether::Person)
+  - 'shown.map { |author| [identity_member? ? author.select_option_title : author.name, author.id] }'
+app/helpers/better_together/publications_helper.rb:
+  reason: Links a name the resolver already returned.
+  lines:
+  - 'path && name == actor.name ? link_to(name, path) : name'
+app/controllers/better_together/api/auth/sessions_controller.rb:
+  reason: The signed-in person's own details.
+  lines:
+  - 'name: resource.person.name,'
+  - 'identifier: resource.person.identifier,'
+app/controllers/better_together/events_controller.rb:
+  reason: Host picker for people who manage the event.
+  lines:
+  - if host.respond_to?(:slug) && host.slug.present?
+  - text = "#{text} (#{host.slug})"
+  - elsif host.respond_to?(:identifier) && host.identifier.present?
+  - text = "#{text} (#{host.identifier})"
+app/controllers/better_together/invitations_controller.rb:
+  reason: Invitation picker for people who may invite.
+  lines:
+  - '{ value: person.id, text: person.select_option_title }'
+  - invitation_params_hash[:invitee_email] = person.email if person
+app/controllers/better_together/person_blocks_controller.rb:
+  reason: Signed-in block picker over the policy-scoped list.
+  lines:
+  - 'text: person.name, # This will be the display text'
+  - 'slug: person.slug'
+app/controllers/better_together/platforms_controller.rb:
+  reason: Platform administration picker.
+  lines:
+  - '{ value: person.id, text: person.select_option_title }'
+app/controllers/better_together/users/registrations_controller.rb:
+  reason: Server log line, not shown to anyone.
+  lines:
+  - 'Rails.logger.info "Using existing person from invitation: #{user.person.identifier}"'
 app/mailers/better_together/conversation_mailer.rb:
-  lines: 1
   reason: Mail to the person, an invitee or a participant; invitations keep naming who sent them.
+  lines:
+  - 'sender_name: @sender.name,'
 app/mailers/better_together/membership_request_mailer.rb:
-  lines: 2
   reason: Mail to the person, an invitee or a participant; invitations keep naming who sent them.
+  lines:
+  - '@requestor_email = @membership_request&.requestor_email.presence || @membership_request&.creator&.email'
+  - '@membership_request&.creator&.name ||'
 app/tools/better_together/mcp/application_tool.rb:
-  lines: 1
   reason: Names of actors that are not people.
+  lines:
+  - return actor&.name unless actor.is_a?(BetterTogether::Person)
 app/tools/better_together/mcp/list_conversations_tool.rb:
-  lines: 2
   reason: Conversation participants see each other by name.
+  lines:
+  - 'creator_name: conversation.creator&.name,'
+  - 'participant_names: conversation.participants.map(&:name),'
 app/tools/better_together/mcp/list_invitations_tool.rb:
-  lines: 2
   reason: Signed-in person reading their own invitations.
+  lines:
+  - 'inviter_name: invitation.inviter&.name,'
+  - 'invitee_name: invitation.invitee&.name,'
 app/tools/better_together/mcp/search_people_tool.rb:
-  lines: 2
   reason: Only people whose profile the viewer may open.
+  lines:
+  - 'name: person.name,'
+  - 'handle: person.identifier,'
 app/tools/better_together/mcp/send_message_tool.rb:
-  lines: 1
   reason: Conversation participants see each other by name.
+  lines:
+  - 'sender_name: message.sender&.name'
 app/notifiers/better_together/comment_added_notifier.rb:
-  lines: 1
   reason: Notifications go to members, who see names.
+  lines:
+  - 'comment.creator&.name || I18n.t(''better_together.comments.deleted_author'', default: ''A member'')'
 app/notifiers/better_together/membership_request_submitted_notifier.rb:
-  lines: 1
   reason: Notifications go to members, who see names.
+  lines:
+  - membership_request.requestor_name.presence || membership_request.creator&.name || membership_request.requestor_email
 app/notifiers/better_together/page_authorship_notifier.rb:
-  lines: 1
   reason: Notifications go to members, who see names.
+  lines:
+  - name = actor_name || actor&.name
 app/services/better_together/calendar_export/google_calendar_json.rb:
-  lines: 2
   reason: The unprotected form, used while names are not protected.
+  lines:
+  - 'return { email: person.email, displayName: person.name } unless BetterTogether::PersonIdentity.protection_on?'
+  - '{ email: (person.email if @viewer == person), displayName: identity.name }.compact'

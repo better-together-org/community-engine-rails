@@ -3,6 +3,8 @@
 module BetterTogether
   # CRUD for calendars
   class CalendarsController < FriendlyResourceController
+    include CalendarFeedCaching
+
     # GET /better_together/calendars
     def show
       @calendar = set_resource_instance
@@ -120,27 +122,11 @@ module BetterTogether
 
     def cache_feed(events)
       # HTTP caching for improved performance
-      # Calendar apps typically poll feeds every 15-60 minutes
-      expires_in 1.hour, public: false # Private caching only (token-based auth)
+      # Calendar apps typically poll feeds every 15-60 minutes; while names are protected they revalidate.
+      apply_feed_lifetime
 
       # Set ETag and Last-Modified headers for conditional GET support
       apply_feed_validators([@calendar.updated_at, events.maximum(:updated_at)].compact.max)
-    end
-
-    # While names are protected the date alone cannot say a download is current.
-    def apply_feed_validators(last_modified_time)
-      protection = BetterTogether::PersonIdentity.protection_on?
-      response.last_modified = last_modified_time if last_modified_time && !protection
-
-      # Include locale and format so the wrong language or format is never served
-      cache_key = "#{@calendar.id}-#{last_modified_time}-#{I18n.locale}-#{request.format.symbol}"
-      cache_key += identity_etag if protection
-      response.etag = Digest::SHA256.hexdigest(cache_key)
-    end
-
-    # A download differs by reader, and must not stay fresh after someone changes their choice.
-    def identity_etag
-      "-#{helpers.current_person&.id}-#{BetterTogether::PersonIdentity.cache_stamp}"
     end
 
     # simple_calendar's month/week/day grids all read the same params[:start_date]

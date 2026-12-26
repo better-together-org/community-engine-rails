@@ -46,6 +46,17 @@ RSpec.describe 'How people are named to software and files', :no_auth do
     expect(attributes.values_at('slug', 'identifier', 'handle', 'profile_image_url', 'cover_image_url').compact).to be_empty
   end
 
+  it 'does not let an outsider filter or sort a member list by what is hidden (AC-V15)' do
+    url = "/api/v1/communities/#{community_with_author.id}/members"
+    headers = api_auth_headers(create(:better_together_user, :confirmed))
+
+    get "#{url}?filter[identifier]=#{author.identifier}", headers: headers
+    expect(response.body).not_to include(author.id)
+
+    get "#{url}?sort=name", headers: headers
+    expect(response).to have_http_status(:bad_request)
+  end
+
   it 'names the same person to a member over the API (AC-V9, AC-V18)' do
     expect(listed_member(api_auth_headers(member_user))['name']).to eq('Robin Example')
   end

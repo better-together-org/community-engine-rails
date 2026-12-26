@@ -60,15 +60,21 @@ module BetterTogether
       def person_json(person)
         return { email: person.email, displayName: person.name } unless BetterTogether::PersonIdentity.protection_on?
 
-        identity = BetterTogether::PersonIdentity.for(person, viewer: @viewer)
+        identity = BetterTogether::PersonIdentity.new(person, viewer: @viewer, member: viewer_member?)
 
         { email: (person.email if @viewer == person), displayName: identity.name }.compact
+      end
+
+      def viewer_member?
+        return @viewer_member if defined?(@viewer_member)
+
+        @viewer_member = BetterTogether::PersonIdentity.member?(@viewer)
       end
 
       def attendees_json(event)
         return nil if event.event_attendances.empty?
 
-        event.event_attendances.includes(:person).map do |attendance|
+        event.event_attendances.includes(person: :user).map do |attendance|
           person_json(attendance.person).merge(responseStatus: attendance_status(attendance.status))
         end
       end

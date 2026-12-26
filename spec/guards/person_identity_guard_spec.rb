@@ -13,7 +13,7 @@ RSpec.describe 'Person identity guard' do # rubocop:disable RSpec/DescribeClass
   end
 
   let(:roots) do
-    %w[app/views app/mailers app/tools app/resources app/notifiers app/services/better_together/calendar_export]
+    %w[app/views app/helpers app/controllers app/mailers app/tools app/resources app/notifiers app/services/better_together/calendar_export]
   end
 
   let(:allowed) { YAML.load_file(BetterTogether::Engine.root.join('spec/guards/person_identity_allowlist.yml')) }
@@ -24,9 +24,8 @@ RSpec.describe 'Person identity guard' do # rubocop:disable RSpec/DescribeClass
 
   it 'has no unreviewed direct read of a person (AC-V15, AC-V18)' do
     files = roots.flat_map { |root| Dir[BetterTogether::Engine.root.join(root, '**/*.{rb,erb}')] }
-    counts = files.to_h { |file| [relative(file), File.readlines(file).grep(direct_read).size] }
-    found = counts.reject { |_file, count| count.zero? }
+    found = files.to_h { |file| [relative(file), File.readlines(file).grep(direct_read).map(&:strip)] }
 
-    expect(found).to eq(allowed.transform_values { |entry| entry.fetch('lines') })
+    expect(found.reject { |_file, lines| lines.empty? }).to eq(allowed.transform_values { |entry| entry.fetch('lines') })
   end
 end

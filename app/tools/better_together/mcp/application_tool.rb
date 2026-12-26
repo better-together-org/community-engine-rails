@@ -33,7 +33,9 @@ module BetterTogether
       def person_name(actor, context: :content)
         return actor&.name unless actor.is_a?(BetterTogether::Person)
 
-        BetterTogether::PersonIdentity.for(actor, viewer: current_user&.person, context:).name
+        viewer = current_user&.person
+        @identity_member = BetterTogether::PersonIdentity.member?(viewer) unless defined?(@identity_member)
+        BetterTogether::PersonIdentity.new(actor, viewer:, member: @identity_member, context:).name
       end
 
       def with_current_agent(actor = current_user&.person)
