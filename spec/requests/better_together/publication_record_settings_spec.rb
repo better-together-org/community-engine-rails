@@ -1,0 +1,65 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# Profile credits and the issue file follow the record's current settings.
+RSpec.describe 'Publication record settings', :no_auth do
+  let(:locale) { I18n.default_locale }
+  let!(:records) { build_published_issue }
+  let(:publication) { records[:publication] }
+  let(:issue) { records[:issue] }
+  let(:upload) { issue.upload }
+
+  describe 'a profile where contributor display is off' do
+    before do
+      publication.community.update!(contributors_display_visibility: 'off')
+      get better_together.person_path(records[:writer], locale:)
+    end
+
+    it 'names neither the issue nor the article', :aggregate_failures do
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include('Chanterelle season')
+      expect(response.body).not_to include('profile-publication-credit')
+    end
+  end
+
+  describe 'the file of an open issue' do
+    it 'stays public through an ordinary edit' do
+      issue.update!(page_count: 12)
+      expect(upload.reload.privacy).to eq('public')
+    end
+
+    it 'turns private with the issue' do
+      issue.update!(privacy: 'private')
+      expect(upload.reload.privacy).to eq('private')
+    end
+
+    it 'turns private when the issue is unpublished' do
+      issue.update!(published_at: nil)
+      expect(upload.reload.privacy).to eq('private')
+    end
+
+    it 'turns private with the publication' do
+      publication.update!(privacy: 'private')
+      expect(upload.reload.privacy).to eq('private')
+    end
+
+    it 'turns private when the publication is removed' do
+      id = upload.id
+      publication.destroy!
+      expect(BetterTogether::Upload.find(id).privacy).to eq('private')
+    end
+
+    it 'turns private when another file replaces it' do
+      old = upload
+      issue.update!(upload: pdf_upload(issue.platform, 'public'))
+      expect(old.reload.privacy).to eq('private')
+    end
+
+    it 'stays public while another open issue uses it' do
+      create(:better_together_publication_issue, volume: records[:volume], number: 9, upload:)
+      issue.update!(privacy: 'private')
+      expect(upload.reload.privacy).to eq('public')
+    end
+  end
+end

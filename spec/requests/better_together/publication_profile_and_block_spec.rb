@@ -36,13 +36,13 @@ RSpec.describe 'Publication credits on profiles and pages', :no_auth do
       expect(entry.find('.profile-article-credits')).to have_link('Chanterelle season')
     end
 
-    it 'leaves out the roles where contributor display is off', :aggregate_failures do
+    it 'lists nothing where contributor display is off', :aggregate_failures do
       BetterTogether::Platform.find_by(host: true).update!(contributors_display_visibility: 'off')
 
-      entry = profile.find('#contributions .profile-publication-credit')
+      html = profile
 
-      expect(entry).to have_link('Autumn issue')
-      expect(entry).to have_no_css('.profile-issue-roles')
+      expect(html).to have_no_css('.profile-publication-credit')
+      expect(html.text).not_to include('Chanterelle season', 'Autumn issue')
     end
 
     it 'leaves out work in an issue the viewer may not read', :aggregate_failures do
