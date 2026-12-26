@@ -2,6 +2,7 @@
 
 # See: https://guides.rubyonrails.org/security.html#content-security-policy
 require_relative '../../lib/better_together/content_security_policy_sources'
+require_relative '../../lib/better_together/oidc/form_action'
 
 Rails.application.configure do
   config.content_security_policy do |p|
@@ -19,7 +20,7 @@ Rails.application.configure do
     p.font_src(*BetterTogether::ContentSecurityPolicySources.font_sources)
     p.frame_src(*BetterTogether::ContentSecurityPolicySources.frame_sources)
     p.connect_src(*BetterTogether::ContentSecurityPolicySources.connect_sources)
-    p.form_action :self
+    p.form_action :self, -> { BetterTogether::Oidc::FormAction.sources(self) }
     p.frame_ancestors(*BetterTogether::ContentSecurityPolicySources.frame_ancestor_sources)
     p.object_src :none
   end

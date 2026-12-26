@@ -1,0 +1,19 @@
+---
+title: Signing keys
+journey_step: As a platform manager, I check and rotate the signing keys.
+audience:
+- platform_manager
+- platform_steward
+- developer
+callouts:
+- :id: actions
+  :title: Rotate or replace
+  :description: Rotate keeps old tokens working; replacing a leaked key withdraws
+    them.
+- :id: keys
+  :title: Keys and status
+  :description: Public key ids only. Private keys are never shown.
+accessibility_notes: Controls are labelled and described; the table scrolls in a focusable
+  region.
+slug: oidc_signing_keys
+device: mobile

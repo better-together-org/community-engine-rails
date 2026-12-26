@@ -1,0 +1,14 @@
+---
+title: Who can sign in
+journey_step: A manager limits an app to a community and lists sign-out addresses.
+audience:
+- end_user
+- platform_manager
+- developer
+callouts:
+- :id: oidc_client_form
+  :title: Who can sign in
+  :description: A manager limits an app to a community and lists sign-out addresses.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: oidc_client_form
+device: desktop

@@ -1,0 +1,14 @@
+---
+title: Signed out
+journey_step: Shown when the app gave no registered address to return to.
+audience:
+- end_user
+- platform_manager
+- developer
+callouts:
+- :id: oidc_signed_out
+  :title: Signed out
+  :description: Shown when the app gave no registered address to return to.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: oidc_signed_out
+device: desktop

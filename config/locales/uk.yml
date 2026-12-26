@@ -583,6 +583,27 @@ uk:
                 особи, цільової особи та активного підключення платформи
             target:
               must_be_person: повинна бути особою
+        better_together/oauth_application:
+          attributes:
+            community:
+              not_on_this_platform: не належить до цієї платформи
+            post_logout_redirect_uris:
+              forbidden_uri: не дозволена
+              fragment_present: не повинна містити фрагмент
+              invalid_uri: не є дійсною адресою
+              relative_uri: має бути повною адресою
+              secured_uri: має використовувати https
+              unspecified_scheme: має містити http:// або https://
+            redirect_uri:
+              forbidden_uri: не дозволена
+              fragment_present: не повинна містити фрагмент
+              invalid_uri: не є дійсною адресою
+              relative_uri: має бути повною адресою
+              secured_uri: має використовувати https
+              unspecified_scheme: має містити http:// або https://
+            scopes:
+              identity_needs_manager: не може містити openid, email або profile, якщо
+                клієнта реєструє не керівник платформи
         better_together/person_deletion_request:
           attributes:
             base:
@@ -703,6 +724,16 @@ uk:
       better_together/new_message_notifier: Сповіщувач Нових Повідомлень
       better_together/new_message_notifier/notification: Сповіщувач Нових Повідомлень/Сповіщення
       better_together/oauth_application: Додаток OAuth
+      better_together/oauth_openid_request:
+        few: Запити на вхід
+        many: Запитів на вхід
+        one: Запит на вхід
+        other: Запити на вхід
+      better_together/oidc_signing_key:
+        few: Ключі підпису
+        many: Ключів підпису
+        one: Ключ підпису
+        other: Ключі підпису
       better_together/page: Сторінка
       better_together/person: Особа
       better_together/person_access_grant: Дозвіл доступу особи
@@ -3219,6 +3250,10 @@ uk:
     oauth_applications:
       actions_aria: Дії додатка
       back_to_list: Назад до додатків
+      community_anyone: Будь-хто з обліковим записом на цій платформі
+      community_help: Виберіть спільноту, щоб через цей застосунок могли входити лише
+        її активні учасники.
+      community_label: Хто може увійти
       confidential: Конфіденційний
       confidential_help: Конфіденційні клієнти можуть безпечно зберігати свої облікові
         дані (серверні додатки). Публічні клієнти не можуть (SPA, мобільні додатки).
@@ -3226,6 +3261,7 @@ uk:
       default_scopes: Області доступу за замовчуванням
       delete_aria: Видалити додаток OAuth
       details: Деталі додатка
+      discovery_url: Адреса виявлення
       edit_aria: Редагувати додаток OAuth
       field_client_id: ID клієнта
       field_created: Створено
@@ -3247,22 +3283,117 @@ uk:
         no_applications: Жодного додатка OAuth ще не зареєстровано.
         table_aria: Список додатків OAuth
         title: Додатки OAuth
+      issuer: Видавець
       name_help: Описова назва для цього додатка OAuth.
       name_placeholder: напр., Мій додаток інтеграції
       no_redirect: Не налаштовано
       no_scopes: За замовчуванням
       no_secret_public: Не застосовується (публічний клієнт)
+      post_logout_help: Одна адреса в рядку. Після виходу тут застосунок може спрямовувати
+        людей лише на ці адреси.
+      post_logout_label: Адреси після виходу
       public_type: Публічний
       redirect_help: Один URI перенаправлення на рядок. Для потоків машина-до-машини
         (client_credentials) використовуйте urn:ietf:wg:oauth:2.0:oob
       save: Зберегти додаток
       scopes_help: Виберіть дозволи, які повинен мати цей додаток.
       secret_aria: Значення секрету клієнта
+      secret_hidden: Показано лише один раз, під час створення застосунку.
+      secret_shown_once: Скопіюйте цей секрет зараз. Він зберігається лише як хеш
+        і більше не показуватиметься.
+      sign_in_legend: Вхід користувачів
       title: Додатки OAuth
       toggle_secret: Перемкнути видимість секрету
       trusted_no: Ні
       trusted_yes: Так
       view: Переглянути додаток
+    oidc:
+      authorize:
+        able_to: 'Застосунок зможе:'
+        allow: Дозволити
+        deny: Відхилити
+        members_only: Увійти в цей застосунок можуть лише учасники спільноти %{community}.
+        prompt_html: "%{client_name} хоче використати ваш обліковий запис."
+        returns_to: Вас буде повернуто на %{address}.
+        scopes:
+          admin: Керувати платформою через API
+          email: Бачити вашу електронну адресу
+          mcp_access: Користуватися інструментами помічника (MCP)
+          openid: Підтверджувати, хто ви
+          profile: Бачити ваше ім’я та ім’я профілю
+          read: Читати ваші дані
+          read_communities: Читати спільноти
+          read_conversations: Читати розмови
+          read_events: Читати події
+          read_metrics: Читати статистику використання
+          read_people: Читати профілі
+          read_posts: Читати дописи
+          write: Змінювати ваші дані
+          write_communities: Змінювати спільноти
+          write_conversations: Надсилати повідомлення
+          write_events: Змінювати події
+          write_metrics: Записувати статистику використання
+          write_posts: Писати дописи
+        signed_in_as: Ви увійшли як %{name} (%{email}).
+        switch_account: Використати інший обліковий запис
+        title: Дозволити доступ
+      end_session:
+        cancel: Залишитися в системі
+        confirm: Вийти
+        home: Перейти на головну сторінку
+        prompt: Бажаєте вийти з %{platform}?
+        prompt_app_html: "%{client_name} просить вас вийти з %{platform}."
+        signed_out_message: Ви вийшли з %{platform}.
+        signed_out_title: Ви вийшли
+        title: Вихід
+      refusals:
+        show:
+          home: На головну сторінку
+          next_step: Якщо ви вважаєте, що повинні мати доступ, зверніться до того,
+            хто керує цією платформою.
+          reasons:
+            locked: Ваш обліковий запис заблоковано.
+            no_account: Ваш обліковий запис ще не має профілю.
+            not_a_member: Цей застосунок лише для учасників спільноти, до якої ви
+              не приєдналися.
+            not_registered: Цей застосунок не зареєстровано для входу користувачів.
+            provider_off: Ця платформа не здійснює вхід до інших застосунків.
+            suspended: Ваше членство на цій платформі призупинено.
+            unconfirmed: Спершу підтвердьте свою електронну адресу, а потім спробуйте
+              ще раз.
+            wrong_platform: Цей застосунок не зареєстровано на цій платформі.
+          title: Увійти неможливо
+    oidc_signing_keys:
+      index:
+        back_to_platform: Назад до платформи
+        header_activated: Активовано
+        header_key: Ідентифікатор ключа
+        header_status: Стан
+        header_superseded: Замінено
+        none: Ключа підпису ще немає. Він створюється, коли застосунок уперше його
+          запитує.
+        revoke_btn: Замінити скомпрометований ключ
+        revoke_confirm: Відкликати всі попередні ключі зараз? Застосунки відхилятимуть
+          підписані ними токени, тож людям, можливо, доведеться ввійти знову.
+        rotate_btn: Замінити ключ
+        rotate_confirm: Створити новий ключ підпису? Токени, підписані поточним ключем,
+          і далі працюватимуть.
+        status:
+          active: Активний
+          retired: Виведений з ужитку
+          retiring: Виводиться з ужитку
+        subtitle: Ключі, якими підписуються токени входу для %{platform_name}. Приватні
+          ключі ніколи не показуються.
+        table_aria: Ключі підпису
+        title: Ключі підпису
+        unavailable: Увімкніть вхід для інших застосунків, щоб створювати й замінювати
+          ключі.
+      rotate:
+        revoked: Попередні ключі відкликано, новий ключ підпису активний.
+        rotated: Новий ключ підпису активний.
+        unavailable: Увімкніть вхід для інших застосунків, щоб створювати й замінювати
+          ключі.
+        withdrawn: Ключі підпису відкликано.
     page_authorship_notifier:
       added: You were added as an author on %{page_title}
       added_by: "%{actor_name} added you as an author on %{page_title}"
@@ -3730,10 +3861,10 @@ uk:
         scopes_hint: Залиште порожнім, щоб використати типові значення постачальника.
         scopes_label: Області доступу
         strategy_label: Постачальник
-        trust_verified_email_hint: Вимкнено за замовчуванням. Якщо ввімкнено, електронна
-          адреса, яку цей емітент позначає як підтверджену, може увійти в наявний
-          обліковий запис із цією адресою. Вмикайте лише для емітентів, які перевіряють
-          адреси.
+        trust_verified_email_hint: Вимкнено за замовчуванням. Якщо ввімкнено, особа,
+          чию електронну адресу цей емітент позначає як підтверджену, може увійти
+          в наявний обліковий запис із цією адресою. Вмикайте лише для емітентів,
+          якими керує ваша організація.
         trust_verified_email_label: Довіряти підтвердженим адресам цього емітента
         update_btn: Оновити постачальника
       index:
@@ -4031,6 +4162,14 @@ uk:
         host_url_hint: Канонічна публічна URL-адреса цієї платформи (наприклад, https://example.com).
           Використовується для її ідентифікації у федерації та генерації URL-адрес
           OAuth-ендпоінту. Для production має бути HTTPS.
+        identity_provider_enabled: Дозволити іншим застосункам здійснювати вхід через
+          цю платформу
+        identity_provider_heading: Вхід для інших застосунків
+        identity_provider_hint: Типово вимкнено. Коли ввімкнено, додані вами застосунки
+          можуть використовувати %{issuer} як постачальника входу (OpenID Connect).
+        identity_provider_keys: Ключі підпису
+        identity_provider_needs_encryption: Перш ніж увімкнути, задайте ключі шифрування
+          Active Record для цього застосунку.
         integrations_empty: Інтеграцій не встановлено.
         integrations_env_fallback: Використовується змінна середовища %{variable}.
           Збережене тут значення замінює її.
@@ -5108,6 +5247,8 @@ uk:
         credentials_in_url: не повинен містити облікові дані (користувач:пароль@)
         insecure_scheme: повинен використовувати http або https
         invalid_url: не є дійсною URL-адресою
+        listed_host_port: використовує приватний хост зі списку, доступний лише через
+          порт 443
         private_ip: не повинен вказувати на приватну або зарезервовану IP-адресу
     view_switcher:
       button_label: Перегляд %{view}

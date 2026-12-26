@@ -25,6 +25,7 @@ classDiagram
     }
     class BetterTogether__Api__Doorkeeper__AuthorizationsController["Api::Doorkeeper::AuthorizationsController"] {
       <<Controller>>
+      concerns: Oidc::SignedOutPrompt
     }
     class BetterTogether__Api__Oauth__ApplicationsController["Api::Oauth::ApplicationsController"] {
       <<Controller>>
@@ -336,6 +337,19 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
+    class BetterTogether__Oidc__EndSessionsController["Oidc::EndSessionsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__Oidc__RefusalsController["Oidc::RefusalsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__OidcSigningKeysController["OidcSigningKeysController"] {
+      <<Controller>>
+      models: OidcSigningKey
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__OmniauthCallbacksController["OmniauthCallbacksController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -531,7 +545,7 @@ classDiagram
       table: better_together_platforms
       variants: HostedPlatform, OauthPlatform, OperatorPlatform
       translates: description, name, slug
-      concerns: BetterTogetherId, Creatable, FriendlySlug, Identifier +23
+      concerns: BetterTogetherId, Creatable, FriendlySlug, Identifier +24
       weak refs: owner: seeds, owner: slugs, owner: views, owner: rich_text_translations +12
     }
     class BetterTogether__FederationContentGrant["FederationContentGrant"] {
@@ -594,6 +608,18 @@ classDiagram
     class BetterTogether__MessageRequest["MessageRequest"] {
       <<Model>>
       table: better_together_message_requests
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__OauthOpenidRequest["OauthOpenidRequest"] {
+      <<Model>>
+      table: better_together_oauth_openid_requests
+      concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__OidcSigningKey["OidcSigningKey"] {
+      <<Model>>
+      table: better_together_oidc_signing_keys
       concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: owner: seeds
     }
@@ -842,6 +868,10 @@ classDiagram
   BetterTogether__Metrics__UserAccountReportsController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupController --|> BetterTogether__ApplicationController
   BetterTogether__NewPlatformSetupStepsController --|> BetterTogether__WizardStepsController
+  BetterTogether__Oidc__EndSessionsController --|> BetterTogether__ApplicationController
+  BetterTogether__Oidc__RefusalsController --|> BetterTogether__ApplicationController
+  BetterTogether__OidcSigningKeysController ..> BetterTogether__OidcSigningKey : manages
+  BetterTogether__OidcSigningKeysController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformDeletionRequestsController ..> BetterTogether__PlatformDeletionRequest : manages
   BetterTogether__PlatformDeletionRequestsController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformDomainsController --|> BetterTogether__ApplicationController
@@ -923,6 +953,8 @@ classDiagram
   BetterTogether__MessageRequest --> BetterTogether__Person : sender
   BetterTogether__MessageRequest --> BetterTogether__Person : recipient
   BetterTogether__MessageRequest --> BetterTogether__Platform : platform
+  BetterTogether__OauthOpenidRequest --> BetterTogether__OauthAccessGrant : access_grant
+  BetterTogether__OidcSigningKey --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Person : grantor
   BetterTogether__PersonMessagingGrant --> BetterTogether__Person : grantee
