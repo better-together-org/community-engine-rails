@@ -1,0 +1,48 @@
+{
+  "name": "profile_identity_request_annotated",
+  "device": "desktop",
+  "url": "/en/exchange/requests/looking-for-pots",
+  "title": "Looking for pots | Requests | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_surfaces_spec.rb",
+  "callouts": [
+    {
+      "selector": "main .mention",
+      "title": "Who asks",
+      "bullets": [
+        "A pseudonym and generated picture."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 256.0,
+        "width": 128.546875,
+        "height": 48.0,
+        "right": 200.546875,
+        "bottom": 304.0,
+        "center_x": 136.2734375,
+        "center_y": 280.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 256.0,
+        "width": 128.546875,
+        "height": 48.0,
+        "right": 200.546875,
+        "bottom": 304.0,
+        "center_x": 136.2734375,
+        "center_y": 280.0
+      },
+      "placement": {
+        "side": "right",
+        "x": 220.55,
+        "y": 214.0,
+        "width": 380,
+        "height": 132,
+        "score": 1239.453125
+      }
+    }
+  ]
+}

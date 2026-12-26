@@ -1,0 +1,48 @@
+{
+  "name": "profile_identity_publication_credits_annotated",
+  "device": "desktop",
+  "url": "/en/publications/field-notes-2",
+  "title": "Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_surfaces_spec.rb",
+  "callouts": [
+    {
+      "selector": "dl.credits",
+      "title": "Credit opt-out",
+      "bullets": [
+        "Editors are named unless they opt out."
+      ],
+      "target": {
+        "x": 64.0,
+        "y": 164.0,
+        "width": 1312.0,
+        "height": 85.0,
+        "right": 1376.0,
+        "bottom": 249.0,
+        "center_x": 720.0,
+        "center_y": 206.5
+      },
+      "avoid": {
+        "x": 64.0,
+        "y": 164.0,
+        "width": 1312.0,
+        "height": 85.0,
+        "right": 1376.0,
+        "bottom": 249.0,
+        "center_x": 720.0,
+        "center_y": 206.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 269.0,
+        "width": 380,
+        "height": 132,
+        "score": 1208.0
+      }
+    }
+  ]
+}

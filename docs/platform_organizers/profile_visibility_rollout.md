@@ -7,6 +7,10 @@ Members choose who sees their profile. Both controls are off by default and set 
 | `profile_visibility` | Members choose Private or Community in Settings, Privacy |
 | `public_profiles` | Public becomes a choice, and people who are not signed-in members see pseudonyms unless a person is public, chose to be named or is credited |
 
+![Rollout steps](../diagrams/exports/png/profile_visibility_rollout_process.png)
+
+Source: [`profile_visibility_rollout_process.mmd`](../diagrams/source/profile_visibility_rollout_process.mmd)
+
 ## Before you start
 
 1. Upgrade and run migrations with both gates off. Nothing changes for anyone.
