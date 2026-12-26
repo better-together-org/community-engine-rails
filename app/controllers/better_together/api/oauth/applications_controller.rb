@@ -21,6 +21,7 @@ module BetterTogether
 
         # GET /api/oauth_applications
         def index
+          authorize BetterTogether::OauthApplication
           @applications = current_user.person.oauth_applications.order(created_at: :desc)
 
           respond_to do |format|
@@ -30,6 +31,7 @@ module BetterTogether
 
         # GET /api/oauth_applications/:id
         def show
+          authorize @application
           respond_to do |format|
             format.json { render json: serialize_application(@application, include_secret: false) }
           end
@@ -38,6 +40,7 @@ module BetterTogether
         # POST /api/oauth_applications
         def create
           @application = current_user.person.oauth_applications.build(application_params)
+          authorize @application
 
           if @application.save
             respond_to do |format|
@@ -56,6 +59,7 @@ module BetterTogether
 
         # PATCH/PUT /api/oauth_applications/:id
         def update
+          authorize @application
           if @application.update(application_params)
             respond_to do |format|
               format.json { render json: serialize_application(@application, include_secret: false) }
@@ -69,6 +73,7 @@ module BetterTogether
 
         # DELETE /api/oauth_applications/:id
         def destroy
+          authorize @application
           @application.destroy!
 
           respond_to do |format|
