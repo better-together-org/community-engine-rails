@@ -44,7 +44,7 @@ module BetterTogether
             break if request_ids.size >= max_total_matches
 
             BetterTogether::Joatu::Matchmaker
-              .match(offer)
+              .visible_matches(offer, current_user)
               .limit([max_per_offer, (max_total_matches - request_ids.size)].min)
               .each do |req|
                 next if request_offer_map.key?(req.id)

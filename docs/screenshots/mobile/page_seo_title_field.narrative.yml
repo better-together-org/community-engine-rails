@@ -1,0 +1,12 @@
+---
+title: 'Page form: search and browser title'
+audience:
+- content_editor
+journey_step: As an editor, I give a short page title a fuller one for search results.
+callouts:
+- :id: seo_title
+  :title: Search and browser title
+  :description: Left blank, the page title is used.
+accessibility_notes: Each language input has its own label and hint.
+slug: page_seo_title_field
+device: mobile

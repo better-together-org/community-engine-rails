@@ -13,6 +13,11 @@ on:
 permissions:
   contents: read
 
+# Cancel a superseded run when a pull request gets new commits. Other events never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   detect:
     # Skip automated sync PRs (main → compat/*) — those have head_ref == 'main'
@@ -25,7 +30,7 @@ jobs:
       changed_dependencies: ${{ steps.detect.outputs.changed_dependencies }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
@@ -90,10 +95,10 @@ jobs:
           --health-retries 5
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Install Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.4.13"
 

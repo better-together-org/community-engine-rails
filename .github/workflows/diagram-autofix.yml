@@ -58,7 +58,7 @@ jobs:
     steps:
       # The robot token is given only to the commit step, never to steps that run the branch's own code.
       - name: Checkout the branch
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.workflow_run.head_branch }}
           fetch-depth: 0

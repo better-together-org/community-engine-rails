@@ -46,7 +46,7 @@ module BetterTogether
       def upload
         return nil if upload_id.blank?
 
-        BetterTogether::Upload.find_by(id: upload_id)
+        platform_records(BetterTogether::Upload).find_by(id: upload_id)
       end
 
       # The attachment to show as the card's picture, or nil for the icon. Pictures are served by their own blob,

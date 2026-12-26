@@ -231,7 +231,7 @@ resources:
           - personas: [record_owner]
             outcome: conditional
             rule: self_service
-            condition: The community allows direct join or membership requests.
+            condition: The community allows direct join or membership requests, and the person takes the default member role at the self-service status while not suspended there.
             fixture: deny
             reason: "Joining oneself needs a self-service community; the fixture community requires an invitation."
           - {states: [own], outcome: na}
@@ -295,7 +295,7 @@ resources:
              reason: "Sending an invitation needs the permission now, whoever sent an earlier one."}
           - {states: [own], outcome: na}
           - {personas: [community_contributor, community_organizer], outcome: allow, rule: invite_permission,
-             reason: "Contributors hold invite_community_members; organizers hold the manage permissions."}
+             reason: "Contributors hold invite_community_members; organizers hold the manage permissions. Offering more than the default member role also needs manage_community_roles."}
           - {outcome: deny, rule: default_deny, reason: "Inviting needs an invite or manage permission in that community. Platform roles hold none."}
       destroy:
         rows:
@@ -311,7 +311,7 @@ resources:
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: allow, rule: own_pending, reason: "An inviter keeps their own pending invitation."}
           - {states: [own], outcome: na}
-          - {personas: [community_contributor, community_organizer], outcome: allow, rule: invite_permission, reason: "Resending needs the same permission as sending."}
+          - {personas: [community_contributor, community_organizer], outcome: allow, rule: invite_permission, reason: "Resending needs the same permission as sending, including for the role offered."}
           - {outcome: deny, rule: default_deny, reason: "Resending needs an invite or manage permission in that community."}
       scope:
         rows:

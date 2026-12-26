@@ -52,7 +52,7 @@ module BetterTogether
           @platform.assign_attributes(platform_identity_params)
 
           if @platform.save!
-            rename_placeholder_community
+            adopt_platform_identity
             mark_current_step_as_completed
             wizard.reload
             determine_wizard_outcome
@@ -276,13 +276,10 @@ module BetterTogether
       determine_wizard_outcome
     end
 
-    # The site header shows the community's name. The draft's community starts with the same placeholder
-    # as the draft platform, so give it the real name once the steward has chosen one.
-    def rename_placeholder_community
-      community = @platform.primary_community
-      return unless community && community.name.to_s.start_with?(::BetterTogether::NewPlatformSetupController::PLACEHOLDER_PREFIX)
-
-      community.update!(name: @platform.name)
+    # The wizard stored its finishing address before the platform had its real name and slug.
+    def adopt_platform_identity
+      ::BetterTogether::DraftPlatformIdentity.call(@platform)
+      wizard.update!(success_path: platform_path(@platform, locale: I18n.locale))
     end
 
     def target_platform

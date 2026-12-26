@@ -35,8 +35,8 @@
                      prompt: t('better_together.quota_grants.form.person_prompt', default: 'Search for a person'),
                      class: 'form-select mb-2',
                      data: {
-                       controller: 'better_together--slim-select',
-                       'better_together--slim-select-options-value': {
+                       controller: 'better_together--slim-select' },
+                     'data-better_together--slim-select-options-value': {
                          ajax: { url: available_people_platform_path(platform) },
                          settings: {
                            searchPlaceholder: t('better_together.quota_grants.form.person_prompt', default: 'Search for a person'),
@@ -45,8 +45,7 @@
                            allowDeselect: true,
                            openPosition: 'down'
                          }
-                       }.to_json
-                     } %>
+                       }.to_json %>
 
       <%= label_tag 'quota_grant_community_id',
                     t('better_together.quota_grants.form.community', default: 'Community (if owner type is Community)'),
