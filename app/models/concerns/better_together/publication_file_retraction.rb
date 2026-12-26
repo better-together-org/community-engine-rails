@@ -16,13 +16,22 @@ module BetterTogether
     private
 
     def remember_open_files
-      @open_file_ids = open_issues.where.not(upload_id: nil).pluck(:upload_id)
+      # Added to, not replaced: a transaction may save the record more than once.
+      @open_file_ids = Array(@open_file_ids) | open_issues.where.not(upload_id: nil).pluck(:upload_id)
     end
 
     def retract_closed_files
       ids = Array(@open_file_ids) - BetterTogether::PublicationIssue.open_to_everyone.pluck(:upload_id)
-      BetterTogether::Upload.where(id: ids, privacy: 'public').find_each { |upload| upload.update(privacy: 'private') }
+      BetterTogether::Upload.where(id: ids, privacy: 'public').find_each { |upload| make_private(upload) }
       @open_file_ids = nil
+    end
+
+    # An upload that no longer validates must not stay public because of it.
+    def make_private(upload)
+      return if upload.update(privacy: 'private')
+
+      Rails.logger.warn("Upload #{upload.id} made private despite errors: #{upload.errors.full_messages.to_sentence}")
+      upload.update_columns(privacy: 'private')
     end
   end
 end

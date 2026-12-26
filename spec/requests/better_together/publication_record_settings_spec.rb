@@ -39,6 +39,20 @@ RSpec.describe 'Publication record settings', :no_auth do
       expect(upload.reload.privacy).to eq('private')
     end
 
+    it 'turns private when the closing save is followed by another in one transaction' do
+      BetterTogether::PublicationIssue.transaction do
+        issue.update!(privacy: 'private')
+        issue.update!(page_count: 8)
+      end
+      expect(upload.reload.privacy).to eq('private')
+    end
+
+    it 'turns private even when the upload no longer validates' do
+      allow_any_instance_of(BetterTogether::Upload).to receive(:update).and_return(false) # rubocop:disable RSpec/AnyInstance
+      issue.update!(privacy: 'private')
+      expect(BetterTogether::Upload.find(upload.id).privacy).to eq('private')
+    end
+
     it 'turns private with the publication' do
       publication.update!(privacy: 'private')
       expect(upload.reload.privacy).to eq('private')
