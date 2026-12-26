@@ -335,6 +335,30 @@ RSpec.describe 'Signing in to another app', :no_auth do
       expect(response.location).to include('error=login_required', 'state=st')
     end
 
+    it 'shows the sign-in page when the provider is off', :aggregate_failures do
+      platform.update!(identity_provider_enabled: false)
+
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'none')
+
+      expect(response.location.to_s).not_to start_with(redirect_uri)
+    end
+
+    it 'shows the sign-in page for an app that does not sign people in' do
+      client.update_columns(scopes: 'read') # rubocop:disable Rails/SkipsModelValidations
+
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'none')
+
+      expect(response.location.to_s).not_to start_with(redirect_uri)
+    end
+
+    it 'shows the sign-in page for an app of another platform' do
+      client.update_columns(platform_id: create(:better_together_platform).id) # rubocop:disable Rails/SkipsModelValidations
+
+      get "#{api}/authorize", params: authorize_params.merge(prompt: 'none')
+
+      expect(response.location.to_s).not_to start_with(redirect_uri)
+    end
+
     it 'rejects none combined with another prompt' do
       get "#{api}/authorize", params: authorize_params.merge(prompt: 'none login')
 
