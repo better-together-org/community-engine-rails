@@ -5017,7 +5017,7 @@ paths:
       summary: Resend confirmation email
       tags:
       - Authentication
-      description: Resend email confirmation instructions. Returns success even for non-existent emails to prevent email enumeration. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
+      description: Resend email confirmation instructions. Returns success even for non-existent emails to prevent email enumeration. Send a JSON body; no CSRF token is needed.
       responses:
         '200':
           description: confirmation email sent (or email not found)
@@ -5063,7 +5063,7 @@ paths:
       summary: Request password reset email
       tags:
       - Authentication
-      description: Send password reset instructions to the user email. Returns success even for non-existent emails to prevent email enumeration. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
+      description: Send password reset instructions to the user email. Returns success even for non-existent emails to prevent email enumeration. Send a JSON body; no CSRF token is needed.
       responses:
         '200':
           description: password reset email sent (or email not found)
@@ -5089,7 +5089,7 @@ paths:
       summary: Reset password with token
       tags:
       - Authentication
-      description: Reset password using the token received via email Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
+      description: Reset password using the token received via email. Send a JSON body; no CSRF token is needed.
       responses:
         '204':
           description: password reset successfully
@@ -5273,10 +5273,12 @@ paths:
       summary: Register a new user account
       tags:
       - Authentication
-      description: Create a new user account with email, password, and person details. Sends a confirmation email. Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
+      description: Create a new user account with email, password, and person details. Sends a confirmation email. Send a JSON body; no CSRF token is needed.
       responses:
         '201':
           description: user registered successfully
+        '403':
+          description: this platform needs a community or event invitation code, sent as user[invitation_code]
         '422':
           description: invalid registration data
       requestBody:
@@ -5649,6 +5651,83 @@ paths:
                 - applications
         '401':
           "$ref": "#/components/responses/Unauthorized"
+    post:
+      tags:
+      - OAuth applications
+      summary: Register an application
+      description: The secret is returned only by this call. Send a JSON body with your sign-in token.
+      operationId: create_oauth_application
+      security:
+      - bearer_auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                oauth_application:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    redirect_uri:
+                      type: string
+                    scopes:
+                      type: string
+                    confidential:
+                      type: boolean
+                  required:
+                  - name
+                  - redirect_uri
+              required:
+              - oauth_application
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  application:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      uid:
+                        type: string
+                      redirect_uri:
+                        type:
+                        - string
+                        - 'null'
+                      scopes:
+                        type: string
+                      confidential:
+                        type: boolean
+                      created_at:
+                        type: string
+                      secret:
+                        type: string
+                    required:
+                    - id
+                    - name
+                    - uid
+                    - redirect_uri
+                    - scopes
+                    - confidential
+                    - created_at
+                    - secret
+                required:
+                - application
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '422':
+          description: Invalid application
   "/api/oauth_applications/{id}":
     get:
       tags:
@@ -5702,6 +5781,104 @@ paths:
                     - created_at
                 required:
                 - application
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+    patch:
+      tags:
+      - OAuth applications
+      summary: Update one of your applications
+      operationId: update_oauth_application
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                oauth_application:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    redirect_uri:
+                      type: string
+                    scopes:
+                      type: string
+                    confidential:
+                      type: boolean
+              required:
+              - oauth_application
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  application:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      uid:
+                        type: string
+                      redirect_uri:
+                        type:
+                        - string
+                        - 'null'
+                      scopes:
+                        type: string
+                      confidential:
+                        type: boolean
+                      created_at:
+                        type: string
+                    required:
+                    - id
+                    - name
+                    - uid
+                    - redirect_uri
+                    - scopes
+                    - confidential
+                    - created_at
+                required:
+                - application
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+        '422':
+          description: Invalid application
+    delete:
+      tags:
+      - OAuth applications
+      summary: Delete one of your applications
+      operationId: destroy_oauth_application
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Deleted
         '401':
           "$ref": "#/components/responses/Unauthorized"
         '404':

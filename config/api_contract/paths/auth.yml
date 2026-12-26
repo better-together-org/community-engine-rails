@@ -5,8 +5,8 @@
     tags:
     - Authentication
     description: Resend email confirmation instructions. Returns success even for non-existent emails to prevent
-      email enumeration. Currently refused unless the request carries a CSRF token from the platform, so other clients
-      cannot use it.
+      email enumeration.
+      Send a JSON body; no CSRF token is needed.
     responses:
       '200':
         description: confirmation email sent (or email not found)
@@ -53,8 +53,8 @@
     tags:
     - Authentication
     description: Send password reset instructions to the user email. Returns success even for non-existent emails
-      to prevent email enumeration. Currently refused unless the request carries a CSRF token from the platform,
-      so other clients cannot use it.
+      to prevent email enumeration.
+      Send a JSON body; no CSRF token is needed.
     responses:
       '200':
         description: password reset email sent (or email not found)
@@ -80,8 +80,7 @@
     summary: Reset password with token
     tags:
     - Authentication
-    description: Reset password using the token received via email Currently refused unless the request carries
-      a CSRF token from the platform, so other clients cannot use it.
+    description: Reset password using the token received via email. Send a JSON body; no CSRF token is needed.
     responses:
       '204':
         description: password reset successfully
@@ -119,10 +118,12 @@
     tags:
     - Authentication
     description: Create a new user account with email, password, and person details. Sends a confirmation email.
-      Currently refused unless the request carries a CSRF token from the platform, so other clients cannot use it.
+      Send a JSON body; no CSRF token is needed.
     responses:
       '201':
         description: user registered successfully
+      '403':
+        description: this platform needs a community or event invitation code, sent as user[invitation_code]
       '422':
         description: invalid registration data
     requestBody:

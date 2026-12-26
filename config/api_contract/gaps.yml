@@ -1,10 +1,6 @@
 # Operations not yet documented. This list may only shrink (bin/ci-api-contract-guard).
 ---
 operations:
-# Refused without a CSRF token, so API clients cannot use them.
-- delete /api/oauth_applications/{id}
-- patch /api/oauth_applications/{id}
-- post /api/oauth_applications
 # Pending review.
 - get /api/v1/navigation_areas
 - get /api/v1/navigation_areas/{id}
