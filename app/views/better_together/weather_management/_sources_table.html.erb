@@ -7,7 +7,7 @@
     <% if overview.source_rows.empty? %>
       <p id="weather-sources-empty" class="text-muted mb-0"><%= t('host_dashboard.weather.sources.empty') %></p>
     <% else %>
-      <div class="table-responsive">
+      <div class="table-responsive" role="group" tabindex="0" aria-labelledby="weather-sources-heading">
         <table id="weather-sources-table" class="table align-middle mb-0">
           <caption class="visually-hidden"><%= t('host_dashboard.weather.sources.caption') %></caption>
           <thead>

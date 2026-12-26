@@ -31,7 +31,7 @@
 
     <details id="weather-history-data" class="mb-2">
       <summary><%= t('better_together.weather.panel.history.show_table') %></summary>
-      <div class="table-responsive mt-2">
+      <div class="table-responsive mt-2" role="group" tabindex="0" aria-labelledby="weather-history-heading">
         <table id="weather-history-table" class="table table-sm">
           <caption class="visually-hidden"><%= t('better_together.weather.panel.history.table_caption') %></caption>
           <thead>
