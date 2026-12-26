@@ -11,7 +11,7 @@ module BetterTogether
     end
 
     def people
-      candidates.select { |person| may_hear?(person) }
+      candidates.includes(:user).select { |person| person.user && readable_by?(person.user) }
     end
 
     private
@@ -21,14 +21,12 @@ module BetterTogether
     def candidates
       BetterTogether::NoticeAudience.for(record.platform)
                                     .where(id: follows.following.where(platform_id: record.platform_id).select(:person_id))
-                                    .where.not(id: excluding.map(&:id))
+                                    .where.not(id: unreachable_ids)
     end
 
-    def may_hear?(person)
-      return false if excluding.any? { |other| person.block_between?(other) }
-
-      user = person.user
-      user.present? && readable_by?(user)
+    # Those left out, and anyone blocked by or blocking one of them: read once, not once per follower.
+    def unreachable_ids
+      excluding.flat_map { |other| [other.id, *other.block_related_person_ids] }.uniq
     end
 
     # Checks only this record: the comment scope would inspect every discussion on the site.
