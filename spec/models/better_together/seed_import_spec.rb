@@ -76,4 +76,15 @@ RSpec.describe BetterTogether::SeedImport do
     expect(import).to be_cancelled
     expect(import.storage_key).to be_nil
   end
+
+  describe '.storable_report' do
+    let(:report) { { packet: 'demo', records: [{ record: 'page:a' }], errors: Array.new(150, 'e'), warnings: [] } }
+
+    it 'drops the per-record list and caps the problems', :aggregate_failures do
+      stored = described_class.storable_report(report)
+
+      expect(stored.keys).to contain_exactly('packet', 'errors', 'warnings')
+      expect(stored['errors'].size).to eq(described_class::REPORTED_PROBLEMS)
+    end
+  end
 end

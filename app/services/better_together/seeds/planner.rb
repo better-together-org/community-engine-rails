@@ -88,17 +88,39 @@ module BetterTogether
         by_id = entries.index_by(&:id)
         deps = entries.to_h { |e| [e.id, e.refs.values.flatten.map { |r| "#{r['type']}:#{r['key']}" }.select { |id| by_id.key?(id) && id != e.id }] }
         sorted = entries.sort_by { |e| [type_rank.fetch(e.type.to_sym, 999), e.position || 0, e.index] }
+        result = emit(sorted, deps)
+        report_cycle(sorted - result) if result.size < sorted.size
+        result
+      end
+
+      # Emits the earliest entry in +sorted+ whose references have all been emitted, without rescanning the list.
+      def emit(sorted, deps)
+        dependents, waiting = dependency_counts(deps)
+        rank = sorted.each_with_index.to_h { |entry, index| [entry.id, index] }
+        ready = sorted.filter_map { |entry| rank[entry.id] if waiting[entry.id].zero? }
         result = []
-        pending = sorted.dup
-        until pending.empty?
-          ready = pending.find { |e| (deps[e.id] - result.map(&:id)).empty? }
-          unless ready
-            plan.add_error(record: pending.first.id, message: "reference cycle among #{pending.map(&:id).first(5).join(', ')}")
-            break
+        while (index = ready.shift)
+          result << sorted[index]
+          dependents[sorted[index].id].each do |id|
+            next unless (waiting[id] -= 1).zero?
+
+            ready.insert(ready.bsearch_index { |other| other > rank[id] } || ready.size, rank[id])
           end
-          result << pending.delete(ready)
         end
         result
+      end
+
+      def dependency_counts(deps)
+        dependents = Hash.new { |hash, id| hash[id] = [] }
+        waiting = deps.to_h do |id, needed|
+          needed.uniq.each { |other| dependents[other] << id }
+          [id, needed.uniq.size]
+        end
+        [dependents, waiting]
+      end
+
+      def report_cycle(pending)
+        plan.add_error(record: pending.first.id, message: "reference cycle among #{pending.map(&:id).first(5).join(', ')}")
       end
 
       def plan_entry(entry, index)
@@ -215,7 +237,7 @@ module BetterTogether
         return definition.find(platform:, key: target['key']) unless definition.within || definition.by_refs.any?
 
         id = "#{target['type']}:#{target['key']}"
-        entry = @entries.find { |e| e.id == id }
+        entry = (@entries_by_id ||= @entries.index_by(&:id))[id]
         return nil if entry.nil? || seen.include?(id)
 
         slots = definition.by_refs.presence || [definition.within]

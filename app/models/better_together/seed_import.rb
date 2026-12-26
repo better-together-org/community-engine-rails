@@ -8,6 +8,7 @@ module BetterTogether
     STARTED = %w[previewing planting].freeze
     STALLED_AFTER = 1.hour
     REQUEUE_GRACE = 2.minutes
+    REPORTED_PROBLEMS = 100
     LOCK_SPACE = "hashtext('better_together_seed_import')"
 
     belongs_to :confirmer, class_name: 'BetterTogether::Person', optional: true
@@ -31,6 +32,13 @@ module BetterTogether
 
     def self.open_upload_for(platform)
       for_platform(platform).uploading.latest_first.first
+    end
+
+    # The wizard reads counts and the first few problems, so the per-record list of a large packet is not kept.
+    def self.storable_report(report)
+      problems = report.slice(:errors, :warnings).transform_values { |list| list.first(REPORTED_PROBLEMS) }
+
+      report.except(:records).merge(problems).as_json
     end
 
     def report_data
@@ -89,7 +97,7 @@ module BetterTogether
     def fail!(reason, report: nil)
       return if completed?
 
-      update!({ status: 'failed', failure_reason: reason, report: report&.as_json }.compact)
+      update!({ status: 'failed', failure_reason: reason, report: report && self.class.storable_report(report) }.compact)
     end
 
     def discard_archive!

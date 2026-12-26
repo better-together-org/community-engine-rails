@@ -18,12 +18,12 @@ module BetterTogether
 
         import.update!(status: 'previewing', failure_reason: nil)
         report = Current.set(platform: import.platform) { plan(import) }
-        import.update!(status: 'previewed', report: report.as_json)
+        import.update!(status: 'previewed', report: SeedImport.storable_report(report))
       rescue PacketArchive::Rejected, ArgumentError, KeyError, Psych::Exception, Zlib::Error => e
         import.fail!(e.message)
         import.discard_archive!
       rescue StandardError => e
-        import.fail!(e.message)
+        import.fail!(e.class.name) # the detail stays in the job's error report
         raise
       end
 
