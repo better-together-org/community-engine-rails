@@ -1,0 +1,47 @@
+<% content_for :page_title, t('.title') %>
+
+<div class="container my-4" id="second-factor">
+  <h1><%= t('.title') %></h1>
+  <p><%= t('.introduction') %></p>
+
+  <% if !BetterTogether::SecondFactorAccount.available? %>
+    <div class="alert alert-info" id="second-factor-unavailable"><%= t('.unavailable') %></div>
+  <% elsif current_user.second_factor? %>
+    <p class="fw-semibold" id="second-factor-status">
+      <%= t('.status_on', date: l(current_user.otp_enabled_at.to_date, format: :long)) %>
+    </p>
+    <p id="second-factor-codes-left"><%= t('.codes_left', count: Array(current_user.otp_backup_codes).size) %></p>
+
+    <section class="card mb-3" aria-labelledby="second-factor-codes-heading">
+      <div class="card-body">
+        <h2 class="h5" id="second-factor-codes-heading"><%= t('.new_codes_title') %></h2>
+        <p><%= t('.new_codes_help') %></p>
+        <%= form_tag better_together.backup_codes_second_factor_path(locale: I18n.locale), id: 'second-factor-new-codes-form', data: { turbo: false } do %>
+          <%= render 'password_field', field_id: 'new-codes-password' %>
+          <%= submit_tag t('.new_codes'), class: 'btn btn-outline-dark', id: 'second-factor-new-codes' %>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="second-factor-off-heading">
+      <div class="card-body">
+        <h2 class="h5" id="second-factor-off-heading"><%= t('.turn_off_title') %></h2>
+        <p><%= t('.turn_off_help') %></p>
+        <%= form_tag better_together.second_factor_path(locale: I18n.locale), method: :delete, id: 'second-factor-off-form', data: { turbo: false } do %>
+          <%= render 'password_field', field_id: 'turn-off-password' %>
+          <%= submit_tag t('.turn_off'), class: 'btn btn-outline-danger', id: 'second-factor-off' %>
+        <% end %>
+      </div>
+    </section>
+  <% else %>
+    <p class="fw-semibold" id="second-factor-status"><%= t('.status_off') %></p>
+    <%= form_tag better_together.setup_second_factor_path(locale: I18n.locale), id: 'second-factor-start-form', data: { turbo: false } do %>
+      <%= render 'password_field', field_id: 'start-password' %>
+      <%= submit_tag t('.start'), class: 'btn btn-dark', id: 'second-factor-start' %>
+    <% end %>
+  <% end %>
+
+  <p class="mt-4">
+    <%= link_to t('.back'), better_together.settings_path(locale: I18n.locale), id: 'second-factor-back' %>
+  </p>
+</div>

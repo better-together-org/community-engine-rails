@@ -2,7 +2,10 @@
 
 A person may add a code app (TOTP) as a second factor, with ten backup codes. SMS is not offered.
 
-This page covers storage and code checking. No screen asks for a factor yet, and nothing changes at sign-in.
+A person manages their factor at `settings/second-factor`. No sign-in step asks for it yet.
+
+Changing the factor needs a sign-in from the last ten minutes, or the password. The policy lets a person act on their
+own account only ([access contract](../../reference/access_contracts/identity.md)).
 
 ## Storage
 

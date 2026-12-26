@@ -84,6 +84,7 @@ Gem::Specification.new do |spec|
   # patched 1.x release -- the fix landed only in the 2.0 line, which is still
   # release-candidate. Exact pin (not >=) so a future rc5/final requires a
   # deliberate bump/review rather than being picked up silently.
+  spec.add_dependency 'rqrcode', '~> 3.2'
   spec.add_dependency 'ruby_llm', '2.0.0.rc4'
   spec.add_dependency 'ruby-vips', '~> 2.2'
   spec.add_dependency 'sidekiq-scheduler'

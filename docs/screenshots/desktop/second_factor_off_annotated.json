@@ -1,0 +1,48 @@
+{
+  "name": "second_factor_off_annotated",
+  "device": "desktop",
+  "url": "/en/settings/second-factor",
+  "title": "Two-step sign-in | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#second-factor-start",
+      "title": "Set up",
+      "bullets": [
+        "Starts enrolment."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 264.0,
+        "width": 77.65625,
+        "height": 38.0,
+        "right": 149.65625,
+        "bottom": 302.0,
+        "center_x": 110.828125,
+        "center_y": 283.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 264.0,
+        "width": 77.65625,
+        "height": 38.0,
+        "right": 149.65625,
+        "bottom": 302.0,
+        "center_x": 110.828125,
+        "center_y": 283.0
+      },
+      "placement": {
+        "side": "right",
+        "x": 169.66,
+        "y": 230.0,
+        "width": 380,
+        "height": 106,
+        "score": 1290.34375
+      }
+    }
+  ]
+}

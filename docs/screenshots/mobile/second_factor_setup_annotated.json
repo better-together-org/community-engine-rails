@@ -1,0 +1,48 @@
+{
+  "name": "second_factor_setup_annotated",
+  "device": "mobile",
+  "url": "/en/settings/second-factor/setup",
+  "title": "Set up two-step sign-in | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#second-factor-qr",
+      "title": "Scan",
+      "bullets": [
+        "Or type the key."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 317.390625,
+        "width": 224.0,
+        "height": 224.0,
+        "right": 236.0,
+        "bottom": 541.390625,
+        "center_x": 124.0,
+        "center_y": 429.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 317.390625,
+        "width": 224.0,
+        "height": 224.0,
+        "right": 236.0,
+        "bottom": 541.390625,
+        "center_x": 124.0,
+        "center_y": 429.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 561.39,
+        "width": 270.0,
+        "height": 106,
+        "score": 715.609375
+      }
+    }
+  ]
+}
