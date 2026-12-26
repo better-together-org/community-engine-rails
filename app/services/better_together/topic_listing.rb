@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module BetterTogether
-  # Orders posts as discussion topics and summarises their replies, counting only what the viewer may read.
+  # Orders posts as discussion topics and summarises their replies. Never counts what the viewer may not read, and
+  # leaves hidden and removed replies out for everyone, so a hidden reply cannot move a topic up the list.
   # Mirrors CommentPolicy#show? in SQL; spec/services/better_together/topic_listing_spec.rb keeps them in step.
   class TopicListing
     Summary = Data.define(:replies, :last_activity_at, :posters)
