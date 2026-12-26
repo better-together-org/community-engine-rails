@@ -128,6 +128,8 @@ module BetterTogether
       existing_invitation = find_existing_invitation
       return unless existing_invitation&.status_declined? && force_resend?
 
+      # The row being reopened is the one that will be sent, so it is the one to authorize.
+      authorize existing_invitation, :resend?
       handle_declined_invitation_resend(existing_invitation)
     end
 
@@ -219,12 +221,13 @@ module BetterTogether
       invitation_params_hash
     end
 
+    # Only a person the inviter could have picked may be invited by id; anyone else reads as not found.
     def handle_invitee_assignment(invitation_params_hash)
       return unless invitation_params_hash[:invitee_id].present?
 
-      person = BetterTogether::Person.find(invitation_params_hash[:invitee_id])
+      person = assignable_people_scope.find(invitation_params_hash[:invitee_id])
       invitation_params_hash[:invitee] = person
-      invitation_params_hash[:invitee_email] = person.email if person
+      invitation_params_hash[:invitee_email] = person.email
       invitation_params_hash[:locale] = person.locale || invitation_params_hash[:locale]
       invitation_params_hash.delete(:invitee_id)
     end
@@ -268,7 +271,8 @@ module BetterTogether
       respond_to do |format|
         format.html { redirect_to @invitable_resource, notice: success_message(invitation), status: :see_other }
         format.turbo_stream { render_success_turbo_stream(status) }
-        format.json { render json: invitation, status: }
+        # The token accepts the invitation, so it goes only to the invitee.
+        format.json { render json: invitation.as_json(except: 'token'), status: }
       end
     end
 

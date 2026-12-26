@@ -729,7 +729,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 <details><summary>Reasons</summary>
 
-- allow via `invite_permission`: Contributors hold invite_community_members; organizers hold the manage permissions. (community_contributor, community_organizer)
+- allow via `invite_permission`: Contributors hold invite_community_members; organizers hold the manage permissions. Offering more than the default member role also needs manage_community_roles. (community_contributor, community_organizer)
 - deny via `default_deny`: Inviting needs an invite or manage permission in that community. Platform roles hold none. (anonymous, community_member, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: Sending an invitation needs the permission now, whoever sent an earlier one. (record_owner)
 
@@ -779,7 +779,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 <details><summary>Reasons</summary>
 
-- allow via `invite_permission`: Resending needs the same permission as sending. (community_contributor, community_organizer)
+- allow via `invite_permission`: Resending needs the same permission as sending, including for the role offered. (community_contributor, community_organizer)
 - allow via `own_pending`: An inviter keeps their own pending invitation. (record_owner)
 - deny via `default_deny`: Resending needs an invite or manage permission in that community. (anonymous, community_member, platform_manager, platform_steward, signed_in_non_member)
 

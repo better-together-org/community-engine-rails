@@ -30,8 +30,15 @@ module BetterTogether
         filter :member_id
         filter :joinable_id
 
-        # Override records to bypass abstract policy scope options issue
-        # and handle scoping manually
+        # Platform managers read the memberships of the platform being served. Everyone else reads what
+        # the membership policy allows: their own, and those of the communities they manage.
+        def self.readable_memberships(user, person)
+          memberships = BetterTogether::PersonCommunityMembership
+          return memberships.where(joinable_id: platform_community_ids) if person&.platform_manager?
+
+          BetterTogether::PersonCommunityMembershipPolicy::Scope.new(user, memberships.all).resolve
+        end
+
         def self.platform_community_ids
           BetterTogether::Community.where(platform_id: Current.platform&.id).select(:id)
         end
@@ -42,13 +49,12 @@ module BetterTogether
           person = context[:current_person]
           context[:policy_used]&.call
 
-          scope = BetterTogether::PersonCommunityMembership.all
-          return scope.none unless user.present?
+          return BetterTogether::PersonCommunityMembership.none unless user.present?
+
+          scope = readable_memberships(user, person)
 
           # Scope by community_id if nested under communities
-          if context[:community_id].present?
-            scope = scope.where(joinable_id: context[:community_id])
-          end
+          scope = scope.where(joinable_id: context[:community_id]) if context[:community_id].present?
 
           # Scope by person_id if nested under people
           if context[:person_id].present?
@@ -57,10 +63,7 @@ module BetterTogether
             scope = scope.where(member_id: context[:person_id])
           end
 
-          return scope.all if person&.permitted_to?('update_community')
-          return scope.where(joinable_id: platform_community_ids) if person&.platform_manager?
-
-          scope.where(member_id: person&.id)
+          scope
         end # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
       end
     end

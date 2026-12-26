@@ -153,6 +153,31 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
     end
   end
 
+  describe 'what a community organizer can read' do
+    let(:organizer_user) { create(:better_together_user, :confirmed) }
+    let(:organizer_headers) { api_auth_headers(organizer_user, token: api_sign_in_and_get_token(organizer_user)) }
+    let!(:managed_membership) do
+      create(:better_together_person_community_membership, member: target_person, joinable: community, role: role)
+    end
+    let!(:unrelated_membership) { create(:better_together_person_community_membership) }
+
+    before { make_community_organizer(organizer_user, community) }
+
+    it 'lists the memberships of the communities they manage and no others', :aggregate_failures do
+      get '/api/v1/person_community_memberships', headers: organizer_headers
+
+      ids = JSON.parse(response.body).fetch('data').pluck('id')
+      expect(ids).to include(managed_membership.id)
+      expect(ids).not_to include(unrelated_membership.id)
+    end
+
+    it 'does not show a membership from a community they do not manage' do
+      get "/api/v1/person_community_memberships/#{unrelated_membership.id}", headers: organizer_headers
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe 'GET /api/v1/people/:person_id/relationships/communities' do
     let!(:membership) do
       create(:better_together_person_community_membership,
