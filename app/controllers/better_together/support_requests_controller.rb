@@ -26,7 +26,7 @@ module BetterTogether
 
       @messages = policy_scope(BetterTogether::SupportMessage)
                   .where(support_request_id: @support_request.id)
-                  .includes(:author).with_attached_files.order(:created_at)
+                  .includes(author: :string_translations).with_attached_files.order(:created_at)
     end
 
     def new

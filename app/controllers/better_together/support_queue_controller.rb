@@ -13,7 +13,8 @@ module BetterTogether
     def index
       authorize BetterTogether::SupportRequest, :queue?
       @filters = params.permit(:status, :category, :mine).to_h.symbolize_keys
-      @support_requests = filtered(queue).includes(:requester, :assignee).order(updated_at: :desc).page(params[:page])
+      names = { requester: :string_translations, assignee: :string_translations }
+      @support_requests = filtered(queue).includes(names).order(updated_at: :desc).page(params[:page])
     end
 
     def show
@@ -21,7 +22,7 @@ module BetterTogether
       @support_request.events.create!(action: 'viewed', actor: helpers.current_person)
       @messages = policy_scope(BetterTogether::SupportMessage)
                   .where(support_request_id: @support_request.id)
-                  .includes(:author).with_attached_files.order(:created_at)
+                  .includes(author: :string_translations).with_attached_files.order(:created_at)
       @assignees = assignable
     end
 

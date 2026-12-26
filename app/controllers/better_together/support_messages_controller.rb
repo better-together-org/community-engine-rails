@@ -48,7 +48,7 @@ module BetterTogether
       keep_typed(message)
       @messages = policy_scope(BetterTogether::SupportMessage)
                   .where(support_request_id: @support_request.id)
-                  .includes(:author).with_attached_files.order(:created_at)
+                  .includes(author: :string_translations).with_attached_files.order(:created_at)
       flash.now[:alert] = message.errors.full_messages.uniq.to_sentence
       render thread_template, status: :unprocessable_entity
     end
