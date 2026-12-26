@@ -33,8 +33,10 @@ module BetterTogether
 
     def update
       authorize @support_request, :update?
-      change_assignee if params[:support_request].key?(:assignee_id)
-      change_status if STAFF_STATUSES.include?(params[:support_request][:status])
+      return head :bad_request if params[:support_request].blank?
+
+      change_assignee if changed?(:assignee_id)
+      change_status if changed?(:status) && STAFF_STATUSES.include?(manage_params[:status])
       redirect_to support_queue_item_path(@support_request), notice: t('better_together.support.notices.updated')
     end
 
@@ -60,8 +62,17 @@ module BetterTogether
       BetterTogether::Support::Notifications.new(@support_request).holders
     end
 
+    def manage_params
+      params.require(:support_request).permit(:status, :assignee_id, :seen_status, :seen_assignee_id)
+    end
+
+    # True when the person altered the field, not merely resubmitted what their page showed.
+    def changed?(field)
+      manage_params.key?(field) && manage_params[field] != manage_params[:"seen_#{field}"]
+    end
+
     def change_assignee
-      id = params[:support_request][:assignee_id]
+      id = manage_params[:assignee_id]
       return assign(nil) if id.blank?
 
       person = assignable.find { |holder| holder.id == id }
@@ -78,7 +89,7 @@ module BetterTogether
     end
 
     def change_status
-      status = params[:support_request][:status]
+      status = manage_params[:status]
       return if status == @support_request.status
 
       BetterTogether::Support::StatusChange.call(request: @support_request, status:, actor: helpers.current_person)

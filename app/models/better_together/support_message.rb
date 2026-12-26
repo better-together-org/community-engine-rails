@@ -26,7 +26,7 @@ module BetterTogether
 
     # Moves the request up its lists. Not `touch: true`, which would bump the lock version and
     # make two replies (or a reply and a file) collide.
-    after_create :mark_request_active
+    after_create :mark_request_active, unless: :kind_internal_note?
 
     private
 

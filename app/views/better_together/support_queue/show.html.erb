@@ -20,7 +20,7 @@
       <%= form_with url: better_together.support_request_messages_path(@support_request), scope: :support_message, id: 'support-note-form', class: 'mt-4' do %>
         <%= hidden_field_tag 'support_message[kind]', 'internal_note' %>
         <label class="form-label" for="support_note_body"><%= t('.note_label') %></label>
-        <textarea class="form-control mb-2" id="support_note_body" name="support_message[body]" rows="3" maxlength="20000" required></textarea>
+        <textarea class="form-control mb-2" id="support_note_body" name="support_message[body]" rows="3" maxlength="20000" required><%= @note_body %></textarea>
         <button type="submit" class="btn btn-outline-warning text-body" id="add-support-note-btn"><%= t('.add_note') %></button>
       <% end %>
     </div>
@@ -30,10 +30,13 @@
         <%= button_to t('.claim'), better_together.claim_support_queue_item_path(@support_request), id: 'claim-support-request-btn', class: 'btn btn-primary mb-3' %>
       <% end %>
       <%= form_with url: better_together.update_support_queue_item_path(@support_request), method: :patch, scope: :support_request, id: 'support-request-manage-form' do %>
+        <%# What the page showed, so saving one field never puts back an outdated other one. %>
+        <%= hidden_field_tag 'support_request[seen_status]', @support_request.status %>
+        <%= hidden_field_tag 'support_request[seen_assignee_id]', @support_request.assignee_id %>
         <label class="form-label" for="support_request_status"><%= t('better_together.support.fields.status') %></label>
         <%= select_tag 'support_request[status]', options_for_select(BetterTogether::SupportQueueController::STAFF_STATUSES.map { |key| [t("better_together.support.statuses.#{key}"), key] }, @support_request.status), id: 'support_request_status', class: 'form-select mb-3' %>
         <label class="form-label" for="support_request_assignee_id"><%= t('.assignee') %></label>
-        <%= select_tag 'support_request[assignee_id]', options_for_select([[t('better_together.support_queue.index.unassigned'), '']] + @assignees.map { |person| [person.name, person.id] }, @support_request.assignee_id), id: 'support_request_assignee_id', class: 'form-select mb-3' %>
+        <%= select_tag 'support_request[assignee_id]', options_for_select([[t('better_together.support_queue.index.unassigned'), '']] + (@assignees | [@support_request.assignee].compact).map { |person| [person.name, person.id] }, @support_request.assignee_id), id: 'support_request_assignee_id', class: 'form-select mb-3' %>
         <button type="submit" class="btn btn-outline-primary" id="update-support-request-btn"><%= t('.save') %></button>
       <% end %>
     </div>
