@@ -62,14 +62,14 @@ RSpec.describe BetterTogether::HazardAlerts::SettlementAlerts do
     end
 
     it 'never says clear for a settlement it cannot place' do
-      expect(view.status).to eq(:out_of_date)
+      expect(view.status).to eq(:unconfirmed)
     end
 
     it 'never says clear while an active alert has no polygon to test' do
       place(48.95, -57.95)
       alert
 
-      expect(view.status).to eq(:out_of_date)
+      expect(view.status).to eq(:unconfirmed)
     end
   end
 
@@ -87,7 +87,7 @@ RSpec.describe BetterTogether::HazardAlerts::SettlementAlerts do
     it 'does not say clear when it cannot be placed' do
       alert
 
-      expect(view.status).to eq(:out_of_date)
+      expect(view.status).to eq(:unconfirmed)
     end
   end
 

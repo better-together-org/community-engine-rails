@@ -2279,6 +2279,8 @@ fr:
         official_link: Voir les alertes officielles
         out_of_date: 'Les alertes ne sont peut-être pas à jour : la source officielle
           n''a pas pu être consultée récemment. Consultez-la directement.'
+        unconfirmed: Nous ne pouvons pas confirmer quelles alertes visent cet endroit.
+          Consultez directement la source officielle.
         view_all: Voir toutes les alertes de la région
       types:
         advisory: Avis
@@ -6342,6 +6344,7 @@ fr:
       description: Alertes officielles affichées sur les pages des localités.
       empty: Aucune source d'alertes n'est encore chargée.
       flash:
+        env_forced_off: Les alertes de dangers sont désactivées par le serveur.
         feature_disabled: Les alertes de dangers sont désactivées.
         feature_enabled: Les alertes de dangers sont activées.
         source_disabled: "%{name} est désactivée."
@@ -6355,6 +6358,7 @@ fr:
         'on': Activées
       turn_off: Désactiver les alertes
       turn_on: Activer les alertes
+      unplaceable: Alertes impossibles à confirmer pour %{names}
     index:
       better_together: Mieux ensemble
       content: Contenu

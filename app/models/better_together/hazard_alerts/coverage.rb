@@ -23,6 +23,11 @@ module BetterTogether
         area_codes.any? || point.present?
       end
 
+      # False when "no alerts" cannot be trusted here even with a fresh source.
+      def placeable?(now: Time.current)
+        matchable? && !blind_spot?(now:)
+      end
+
       # An alert that carries no codes is matched by its polygon even when the coverage uses codes.
       def current_alerts(now: Time.current)
         alerts = source.alerts.current(now)

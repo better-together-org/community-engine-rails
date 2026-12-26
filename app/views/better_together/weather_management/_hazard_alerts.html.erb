@@ -42,7 +42,15 @@
                   <%= render 'better_together/weather_management/status_badges', enabled: source.enabled?,
                              stale: source.enabled? && !source.fresh?(now: overview.now) %>
                 </td>
-                <td class="hazard-alerts-source-settlements"><%= overview.settlement_names(source).to_sentence.presence || t('host_dashboard.hazard_alerts.none') %></td>
+                <td class="hazard-alerts-source-settlements">
+                  <%= overview.settlement_names(source).to_sentence.presence || t('host_dashboard.hazard_alerts.none') %>
+                  <% unplaceable = overview.unplaceable_names(source) %>
+                  <% if unplaceable.any? %>
+                    <div class="small text-danger hazard-alerts-source-unplaceable">
+                      <%= t('host_dashboard.hazard_alerts.unplaceable', names: unplaceable.to_sentence) %>
+                    </div>
+                  <% end %>
+                </td>
                 <td><%= render 'better_together/weather_management/time', time: source.last_success_at %></td>
                 <td class="hazard-alerts-source-error">
                   <% if source.last_error %>

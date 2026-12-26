@@ -46,6 +46,33 @@ RSpec.describe 'Host dashboard hazard alert management', :hazard_pages, :skip_ho
     end
   end
 
+  context 'when the server has alerts forced off' do
+    around do |example|
+      original = BetterTogether.hazard_alerts_enabled
+      BetterTogether.hazard_alerts_enabled = false
+      example.run
+    ensure
+      BetterTogether.hazard_alerts_enabled = original
+    end
+
+    it 'does not claim to turn them on' do
+      sign_in weather_host_steward
+
+      patch better_together.host_dashboard_hazard_alerts_feature_path(locale:), params: { enabled: true }
+
+      expect(flash[:alert]).to include('forced off')
+    end
+  end
+
+  it 'names a settlement whose alerts cannot be confirmed' do
+    sign_in weather_host_steward
+    create(:hazard_alerts_alert, source:, area_codes: [])
+
+    get better_together.host_dashboard_weather_path(locale:)
+
+    expect(page_html.at_css('.hazard-alerts-source-unplaceable').text).to include('Corner Brook')
+  end
+
   it 'refuses a signed-in member who is not a steward' do
     sign_in create(:user)
 

@@ -22,14 +22,18 @@ module BetterTogether
 
       # False when a source is stale or cannot be matched: the page must not say "no alerts".
       def reliable?
-        covered? && coverages.all? do |coverage|
-          coverage.source.fresh?(now: @now) && coverage.matchable? && !coverage.blind_spot?(now: @now)
-        end
+        covered? && !stale? && coverages.all? { |coverage| coverage.placeable?(now: @now) }
+      end
+
+      # A source has not been reached recently.
+      def stale?
+        coverages.any? { |coverage| !coverage.source.fresh?(now: @now) }
       end
 
       def status
         return :not_covered unless covered?
-        return :out_of_date unless reliable?
+        return :out_of_date if stale?
+        return :unconfirmed unless reliable?
 
         alerts.any? ? :alerts : :clear
       end

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:50:32Z",
+  "generated_at": "2026-12-26T05:35:15Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -36043,6 +36043,36 @@
           ]
         },
         {
+          "name": "BetterTogether::HazardAlertsController",
+          "label": "HazardAlertsController",
+          "source_path": "app/controllers/better_together/hazard_alerts_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::HazardAlertsManagementController",
+          "label": "HazardAlertsManagementController",
+          "source_path": "app/controllers/better_together/hazard_alerts_management_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::HostJobsController",
           "label": "HostJobsController",
           "source_path": "app/controllers/better_together/host_jobs_controller.rb",
@@ -37040,6 +37070,8 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37274,6 +37306,8 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37349,6 +37383,8 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37424,6 +37460,8 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -37522,6 +37560,8 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
@@ -38007,6 +38047,8 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "HazardAlertsManagementController",
+            "HazardAlertsController",
             "FederationHubController",
             "FeatureAccessGrantsController",
             "EventOccurrencesController",
