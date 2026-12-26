@@ -7,6 +7,8 @@ module BetterTogether
       # An app's cross-site POST changes nothing: it is sent on to the confirmation page.
       skip_forgery_protection only: :create
       skip_before_action :check_platform_privacy
+      # The address can carry an ID token.
+      skip_third_party_tracking
       before_action :require_identity_provider
 
       def show
@@ -18,6 +20,8 @@ module BetterTogether
       end
 
       def create
+        # The cross-site request arrives without the session cookie; answering with a new one would sign the person out.
+        request.session_options[:skip] = true
         redirect_to BetterTogether::Engine.routes.url_helpers.api_oidc_end_session_path(logout_params),
                     status: :see_other
       end

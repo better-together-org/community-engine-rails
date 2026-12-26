@@ -33,11 +33,14 @@
 
         <dt class="col-sm-3"><%= t('better_together.oauth_applications.field_secret', default: 'Client Secret') %></dt>
         <dd class="col-sm-9">
-          <% if @oauth_application.confidential? %>
+          <% if @oauth_application.confidential? && @new_secret %>
+            <p class="small" id="oauth-application-secret-once">
+              <%= t('better_together.oauth_applications.secret_shown_once') %>
+            </p>
             <div class="input-group input-group-sm" style="max-width: 450px;"
                  data-controller="better-together--secret-toggle">
               <input type="password"
-                     value="<%= @oauth_application.secret %>"
+                     value="<%= @new_secret %>"
                      class="form-control form-control-sm font-monospace"
                      readonly
                      aria-label="<%= t('better_together.oauth_applications.secret_aria', default: 'Client secret value') %>"
@@ -48,6 +51,10 @@
                 <i class="fas fa-eye" aria-hidden="true" data-better-together--secret-toggle-target="icon"></i>
               </button>
             </div>
+          <% elsif @oauth_application.confidential? %>
+            <span class="text-body-secondary" id="oauth-application-secret-hidden">
+              <%= t('better_together.oauth_applications.secret_hidden') %>
+            </span>
           <% else %>
             <span class="text-muted"><%= t('better_together.oauth_applications.no_secret_public', default: 'Not applicable (public client)') %></span>
           <% end %>

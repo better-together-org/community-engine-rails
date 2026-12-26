@@ -6,7 +6,15 @@ module BetterTogether
   # Available under the host dashboard.
   class OauthApplicationsController < ResourceController
     SIGN_IN_ATTRIBUTES = %i[community_id post_logout_redirect_uris].freeze
+    NEW_SECRET = 'better_together_new_oauth_secret'
     helper_method :platform_manager?, :sign_in_communities
+    after_action :keep_new_secret, only: :create
+
+    def show
+      kept = session.delete(NEW_SECRET)
+      @new_secret = kept['secret'] if kept && kept['id'] == @resource.id
+      super
+    end
 
     protected
 
@@ -18,10 +26,24 @@ module BetterTogether
       policy_scope(resource_class).order(created_at: :desc)
     end
 
-    # Only platform managers decide who may sign in through an app and where it may send them afterwards.
+    # The form sends its scopes as a list; the column holds them as one string.
     def resource_params
       permitted = super
-      platform_manager? ? permitted : permitted.except(*SIGN_IN_ATTRIBUTES)
+      scopes = params.dig(param_name, :scopes)
+      permitted[:scopes] = scopes.compact_blank.join(' ') if scopes.is_a?(Array)
+      permitted
+    end
+
+    # Only platform managers decide who may sign in through an app and where it may send them afterwards.
+    def permitted_attributes
+      platform_manager? ? super + SIGN_IN_ATTRIBUTES : super
+    end
+
+    # Secrets are stored hashed, so a new one is kept for exactly one view of the application.
+    def keep_new_secret
+      return unless @resource&.previously_new_record? && @resource.confidential?
+
+      session[NEW_SECRET] = { 'id' => @resource.id, 'secret' => @resource.plaintext_secret }
     end
 
     def platform_manager?

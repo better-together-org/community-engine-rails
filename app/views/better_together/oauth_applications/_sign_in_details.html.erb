@@ -5,7 +5,7 @@
   </div>
   <div class="card-body">
     <% issuer = application.issuing_platform.oidc_issuer %>
-    <dl class="row mb-0">
+    <dl class="row mb-0" id="<%= dom_id(application, :details) %>">
       <dt class="col-sm-3"><%= t('better_together.oauth_applications.issuer') %></dt>
       <dd class="col-sm-9" id="oauth-application-issuer"><code class="user-select-all"><%= issuer %></code></dd>
 

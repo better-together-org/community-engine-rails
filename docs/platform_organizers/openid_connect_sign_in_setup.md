@@ -28,7 +28,8 @@ Each configuration has an optional **Button label** (default: the issuer host). 
    other app's redirect address.
 3. Under **Signing people in**, choose **Who can sign in**. Limit any service run by others to a community, so that only
    its active members can sign in. Add the addresses the app may send people to after sign-out.
-4. Copy the issuer, client ID and client secret from the application's page into the other app.
+4. Copy the issuer, client ID and client secret from the application's page into the other app. The secret is shown
+   only once, right after the application is created; if it is lost, delete the application and register it again.
 
 The first time someone signs in they are shown what will be shared and can refuse.
 

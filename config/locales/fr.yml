@@ -3294,6 +3294,9 @@ fr:
       save: Enregistrer l'application
       scopes_help: Sélectionnez les permissions que cette application devrait avoir.
       secret_aria: Valeur du secret du client
+      secret_hidden: Affiché une seule fois, à la création de l'application.
+      secret_shown_once: Copiez ce secret maintenant. Il est conservé uniquement sous
+        forme de hachage et ne sera plus affiché.
       sign_in_legend: Connexion des personnes
       title: Applications OAuth
       toggle_secret: Basculer la visibilité du secret

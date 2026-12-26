@@ -11,9 +11,12 @@
 
   <p id="oidc-consent-account">
     <%= t('better_together.oidc.authorize.signed_in_as', name: user.person.name, email: user.email) %>
-    <%= link_to t('better_together.oidc.authorize.switch_account'),
-                "#{request.path}?#{request.query_parameters.merge('prompt' => 'login').to_query}",
-                id: 'oidc-consent-switch-account', class: 'link-body-emphasis text-decoration-underline' %>
+    <%# prompt=login is only honoured for OpenID Connect requests. %>
+    <% if @pre_auth.scopes.to_a.include?('openid') %>
+      <%= link_to t('better_together.oidc.authorize.switch_account'),
+                  "#{request.path}?#{request.query_parameters.merge('prompt' => 'login').to_query}",
+                  id: 'oidc-consent-switch-account', class: 'link-body-emphasis text-decoration-underline' %>
+    <% end %>
   </p>
 
   <% if @pre_auth.scopes.count > 0 %>
@@ -38,10 +41,13 @@
       <%= t('better_together.oidc.authorize.members_only', community: client.community.name) %>
     </p>
   <% end %>
-  <p class="text-body-secondary" id="oidc-consent-destination">
-    <%= t('better_together.oidc.authorize.returns_to',
-          address: BetterTogether::Oidc::FormAction.origin_of(URI.parse(@pre_auth.redirect_uri))) %>
-  </p>
+  <% destination = URI.parse(@pre_auth.redirect_uri) %>
+  <% if destination.is_a?(URI::HTTP) %>
+    <p class="text-body-secondary" id="oidc-consent-destination">
+      <%= t('better_together.oidc.authorize.returns_to',
+            address: BetterTogether::Oidc::FormAction.origin_of(destination)) %>
+    </p>
+  <% end %>
 
   <div class="actions d-flex flex-wrap gap-2">
     <%= form_tag better_together.api_oauth_authorization_path, method: :post, id: 'oidc-consent-allow-form' do %>

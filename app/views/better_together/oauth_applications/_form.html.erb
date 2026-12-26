@@ -60,6 +60,7 @@
     <p class="form-text mt-0 mb-2">
       <%= t('better_together.oauth_applications.scopes_help', default: 'Select the permissions this application should have.') %>
     </p>
+    <%= hidden_field_tag 'oauth_application[scopes][]', '', id: nil %>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-2">
       <% available_scopes = BetterTogether::OauthApplication.available_scopes %>
       <% current_scopes = oauth_application.scopes.to_a %>
@@ -127,22 +128,7 @@
 
           <% if oauth_application.confidential? %>
             <dt class="col-sm-3"><%= t('better_together.oauth_applications.field_secret', default: 'Client Secret') %></dt>
-            <dd class="col-sm-9">
-              <div class="input-group input-group-sm" style="max-width: 450px;"
-                   data-controller="better-together--secret-toggle">
-                <input type="password"
-                       value="<%= oauth_application.secret %>"
-                       class="form-control form-control-sm font-monospace"
-                       readonly
-                       aria-label="<%= t('better_together.oauth_applications.secret_aria', default: 'Client secret value') %>"
-                       data-better-together--secret-toggle-target="field">
-                <button class="btn btn-outline-secondary" type="button"
-                        data-action="better-together--secret-toggle#toggle"
-                        aria-label="<%= t('better_together.oauth_applications.toggle_secret', default: 'Toggle secret visibility') %>">
-                  <i class="fas fa-eye" aria-hidden="true" data-better-together--secret-toggle-target="icon"></i>
-                </button>
-              </div>
-            </dd>
+            <dd class="col-sm-9 text-body-secondary"><%= t('better_together.oauth_applications.secret_hidden') %></dd>
           <% end %>
         </dl>
       </div>

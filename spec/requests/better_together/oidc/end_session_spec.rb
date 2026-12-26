@@ -94,6 +94,7 @@ RSpec.describe 'Signing out at the provider', :no_auth do
 
     expect(response).to have_http_status(:see_other)
     expect(response.location).to include('/oauth/end_session?', 'state=posted')
+    expect(response.headers['Set-Cookie'].to_s).not_to include(Rails.application.config.session_options[:key])
     expect(token.reload).not_to be_revoked
   end
 

@@ -3237,6 +3237,9 @@ en:
       save: Save Application
       scopes_help: Select the permissions this application should have.
       secret_aria: Client secret value
+      secret_hidden: Shown only once, when the application was created.
+      secret_shown_once: Copy this secret now. It is stored only as a hash and will
+        not be shown again.
       sign_in_legend: Signing people in
       title: OAuth Applications
       toggle_secret: Toggle secret visibility
