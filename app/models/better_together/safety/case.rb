@@ -74,12 +74,24 @@ module BetterTogether
 
       private
 
-      # The scan record moves with the file, so a held file stays held.
+      # The case gets its own copy of the scan record, so a held file stays held and one the reply still
+      # shows is not sent back for review.
       def keep_file!(record, blob)
         evidence_files.attach(blob) unless evidence_files.blobs.include?(blob)
         BetterTogether::ContentSecurity::Subject.where(subject: record, active_storage_blob_id: blob.id)
-                                                .update_all(subject_type: self.class.name, subject_id: id, # rubocop:disable Rails/SkipsModelValidations
-                                                            attachment_name: "evidence_files:embed:#{blob.id}")
+                                                .find_each { |original| copy_scan_record!(original) }
+      end
+
+      def copy_scan_record!(original)
+        name = "evidence_files:embed:#{original.active_storage_blob_id}"
+        copy = BetterTogether::ContentSecurity::Subject.find_or_initialize_by(subject: self, attachment_name: name)
+        return unless copy.new_record?
+
+        copy.assign_attributes(original.attributes.except('id', 'content_id', 'subject_type', 'subject_id',
+                                                          'attachment_name', 'updated_at', 'lock_version'))
+        # Pages judge a file by its newest scan record; the case's copy must never outrank the live one.
+        copy.created_at = original.created_at - 1.second
+        copy.save!
       end
 
       def set_default_lane

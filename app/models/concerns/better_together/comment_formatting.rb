@@ -28,7 +28,8 @@ module BetterTogether
 
       fragment = Nokogiri::HTML5.fragment(rich_content.body.to_html)
       fragment.css('action-text-attachment').remove
-      fragment.to_html.strip
+      # Files do not travel, so a picture-only reply keeps just its plain words.
+      fragment.text.strip.empty? ? '' : fragment.to_html.strip
     end
 
     def rich_content_html=(html)
