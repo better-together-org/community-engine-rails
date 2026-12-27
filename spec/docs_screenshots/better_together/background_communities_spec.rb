@@ -63,7 +63,7 @@ RSpec.describe 'Documentation screenshots for background communities', # rubocop
   end
 
   it 'captures the profile Communities tab' do
-    capture('background_community_profile_tab', ready: '#communities.active') do
+    capture('background_community_profile_tab', ready: '#communities.active.show') do
       visit better_together.person_path(person, locale:)
       find('#communities-tab').click
     end
