@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_27_000000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_27_112807) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1513,6 +1513,25 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_27_000000) do
     t.index ["creator_id"], name: "idx_on_creator_id_008b4bf925"
     t.index ["filters"], name: "index_better_together_metrics_user_account_reports_on_filters", using: :gin
     t.index ["platform_id"], name: "idx_on_platform_id_119e41a660"
+  end
+
+  create_table "better_together_mfa_reset_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "platform_id", null: false
+    t.uuid "subject_id", null: false
+    t.uuid "requested_by_id"
+    t.uuid "cancelled_by_id"
+    t.string "status", default: "pending", null: false
+    t.text "identity_check", null: false
+    t.datetime "execute_after", null: false
+    t.datetime "resolved_at"
+    t.index ["cancelled_by_id"], name: "idx_bt_mfa_resets_canceller"
+    t.index ["platform_id"], name: "idx_bt_mfa_resets_platform"
+    t.index ["requested_by_id"], name: "idx_bt_mfa_resets_requester"
+    t.index ["subject_id"], name: "idx_bt_mfa_resets_pending", unique: true, where: "((status)::text = 'pending'::text)"
+    t.index ["subject_id"], name: "idx_bt_mfa_resets_subject"
   end
 
   create_table "better_together_navigation_areas", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3213,6 +3232,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_27_000000) do
   add_foreign_key "better_together_metrics_short_link_visits", "better_together_short_links", column: "short_link_id"
   add_foreign_key "better_together_metrics_user_account_reports", "better_together_people", column: "creator_id"
   add_foreign_key "better_together_metrics_user_account_reports", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_mfa_reset_requests", "better_together_people", column: "cancelled_by_id"
+  add_foreign_key "better_together_mfa_reset_requests", "better_together_people", column: "requested_by_id"
+  add_foreign_key "better_together_mfa_reset_requests", "better_together_people", column: "subject_id"
+  add_foreign_key "better_together_mfa_reset_requests", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_navigation_areas", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_navigation_items", "better_together_navigation_areas", column: "navigation_area_id"
   add_foreign_key "better_together_navigation_items", "better_together_navigation_items", column: "parent_id"

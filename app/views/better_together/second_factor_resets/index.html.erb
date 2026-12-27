@@ -1,0 +1,73 @@
+<% content_for :page_title do %>
+  <%= t('.title') %>
+<% end %>
+
+<div class="container my-3">
+  <h1><%= t('.title') %></h1>
+  <p class="text-muted"><%= t('.subtitle', platform_name: @platform.name) %></p>
+
+  <% if @reset.errors.any? %>
+    <div class="alert alert-danger" id="second-factor-reset-errors" role="alert">
+      <% @reset.errors.full_messages.uniq.each do |message| %>
+        <p class="mb-0"><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= form_with url: platform_second_factor_resets_path(@platform), method: :post, id: 'new-second-factor-reset-form',
+                class: 'mb-4' do %>
+    <div class="mb-3">
+      <label class="form-label" for="second-factor-reset-email"><%= t('.email') %></label>
+      <%= email_field_tag :email, @email, id: 'second-factor-reset-email', class: 'form-control', required: true,
+                                          autocomplete: 'off' %>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="second-factor-reset-identity-check"><%= t('.identity_check') %></label>
+      <%= text_area_tag :identity_check, @reset.identity_check, id: 'second-factor-reset-identity-check',
+                                                                 class: 'form-control', required: true, maxlength: 1000,
+                                                                 aria: { describedby: 'second-factor-reset-identity-hint' } %>
+      <div class="form-text" id="second-factor-reset-identity-hint"><%= t('.identity_check_hint') %></div>
+    </div>
+    <%= submit_tag t('.request_btn'), id: 'request-second-factor-reset-btn', class: 'btn btn-primary' %>
+  <% end %>
+
+  <% if @resets.any? %>
+    <div class="table-responsive" tabindex="0" role="region" aria-label="<%= t('.table_aria') %>">
+      <table id="second-factor-resets-table" class="table">
+        <thead class="bt-table-head">
+          <tr>
+            <th scope="col"><%= t('.header_person') %></th>
+            <th scope="col"><%= t('.header_requested_by') %></th>
+            <th scope="col"><%= t('.identity_check') %></th>
+            <th scope="col"><%= t('.header_status') %></th>
+            <th scope="col"><%= t('.header_takes_effect') %></th>
+            <th scope="col"><span class="visually-hidden"><%= t('.header_actions') %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @resets.each do |reset| %>
+            <tr id="<%= dom_id(reset) %>">
+              <td><%= reset.subject.name %></td>
+              <td><%= reset.requested_by&.name %></td>
+              <td class="text-break"><%= reset.identity_check %></td>
+              <td><span class="second-factor-reset-status-badge"><%= t(".status.#{reset.status}") %></span></td>
+              <td><%= l(reset.execute_after, format: :short) %></td>
+              <td>
+                <% if reset.pending? %>
+                  <%= button_to t('.cancel_btn'), platform_second_factor_reset_path(@platform, reset), method: :delete,
+                                class: 'btn btn-outline-secondary btn-sm cancel-second-factor-reset' %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="alert alert-info" id="second-factor-resets-empty"><%= t('.none') %></div>
+  <% end %>
+
+  <div class="mt-3">
+    <%= link_to t('.back_to_platform'), edit_platform_path(@platform), class: 'btn btn-outline-secondary' %>
+  </div>
+</div>

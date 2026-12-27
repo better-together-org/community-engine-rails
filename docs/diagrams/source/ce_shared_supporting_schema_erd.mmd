@@ -56,6 +56,10 @@ erDiagram
   EXT_PERSON ||--o{ MESSAGE_REQUESTS : "sender / sender_id"
   EXT_PERSON ||--o{ MESSAGE_REQUESTS : "recipient / recipient_id"
   EXT_PLATFORM ||--o{ MESSAGE_REQUESTS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ MFA_RESET_REQUESTS : "platform / platform_id"
+  EXT_PERSON ||--o{ MFA_RESET_REQUESTS : "subject / subject_id"
+  EXT_PERSON o|--o{ MFA_RESET_REQUESTS : "requested_by / requested_by_id"
+  EXT_PERSON o|--o{ MFA_RESET_REQUESTS : "cancelled_by / cancelled_by_id"
   EXT_OAUTH_ACCESS_GRANT ||--o{ OAUTH_OPENID_REQUESTS : "access_grant / access_grant_id"
   EXT_PLATFORM o|--o{ OIDC_SIGNING_KEYS : "platform / platform_id"
   EXT_PLATFORM o|--o{ PERSON_MESSAGING_GRANTS : "platform / platform_id"
@@ -365,6 +369,17 @@ erDiagram
     status string
     note text
     responded_at datetime
+  }
+
+  MFA_RESET_REQUESTS {
+    cancelled_by_id uuid
+    platform_id uuid
+    requested_by_id uuid
+    subject_id uuid
+    status string
+    identity_check text
+    execute_after datetime
+    resolved_at datetime
   }
 
   OAUTH_OPENID_REQUESTS {

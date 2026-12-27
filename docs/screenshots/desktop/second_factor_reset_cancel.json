@@ -1,0 +1,11 @@
+{
+  "name": "second_factor_reset_cancel",
+  "device": "desktop",
+  "url": "/en/users/second-factor-reset?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IklqazRaVEUwWXpjeExXTTJabVl0TkRobU1TMDVNemt3TFdJd01HVmlNamsxTVRsa055ST0iLCJleHAiOiIyMDI2LTEyLTMwVDExOjM3OjUwLjg4MVoiLCJwdXIiOiJiZXR0ZXJfdG9nZXRoZXIvbWZhX3Jlc2V0X3JlcXVlc3QvY2FuY2VsX21mYV9yZXNldCJ9fQ--ef024f7e152db774c40548685a11382125d78e67ca5f3c650620b24746ea47e1",
+  "title": "Cancel the reset of your two-step sign-in | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb"
+}

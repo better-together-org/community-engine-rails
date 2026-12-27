@@ -170,6 +170,12 @@ module BetterTogether
     has_many :reviewed_platform_deletion_requests, class_name: 'BetterTogether::PlatformDeletionRequest',
                                                    foreign_key: :reviewed_by_id, dependent: :nullify,
                                                    inverse_of: :reviewed_by
+    has_many :mfa_reset_requests, class_name: 'BetterTogether::MfaResetRequest', foreign_key: :subject_id,
+                                  dependent: :destroy, inverse_of: :subject
+    has_many :requested_mfa_resets, class_name: 'BetterTogether::MfaResetRequest', foreign_key: :requested_by_id,
+                                    dependent: :nullify, inverse_of: :requested_by
+    has_many :cancelled_mfa_resets, class_name: 'BetterTogether::MfaResetRequest', foreign_key: :cancelled_by_id,
+                                    dependent: :nullify, inverse_of: :cancelled_by
     has_many :person_purge_audits,
              class_name: 'BetterTogether::PersonPurgeAudit',
              dependent: :nullify,

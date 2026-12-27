@@ -43,7 +43,7 @@ This assessment is generated from the current live class set and the concern cap
 | `ContentSecurity::ScannableAttachment` | Scannableattachment | `Upload` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Creatable` | Adds creator ownership hooks and creator-aware defaults. | `PersonChecklistItem`, `Invitation` | Creator fallback behavior can accidentally widen operational visibility. |
 | `CreatedRecords` | Createdrecords | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
-| `DeviseLocales` | Deviselocales | `Users::SecondFactorChallengesController`, `Users::UnlocksController`, `Users::SessionsController`, `Api::Auth::SessionsController`, `Users::RegistrationsController`, `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `DeviseLocales` | Deviselocales | `Users::SecondFactorResetCancellationsController`, `Users::SecondFactorChallengesController`, `Users::UnlocksController`, `Users::SessionsController`, `Api::Auth::SessionsController`, `Users::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `DeviseUser` | Deviseuser | `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventHosting` | Eventhosting | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeries` | Eventseries | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |

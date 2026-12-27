@@ -586,6 +586,16 @@ fr:
                 active
             target:
               must_be_person: doit être une personne
+        better_together/mfa_reset_request:
+          attributes:
+            base:
+              manages_a_platform: Seul un gestionnaire de la plateforme hôte peut
+                réinitialiser celle d'un autre gestionnaire.
+              not_eligible: Aucun membre avec ce courriel n'a la connexion en deux
+                étapes activée.
+              own_account: Vous ne pouvez pas réinitialiser votre propre connexion
+                en deux étapes.
+              taken: Une réinitialisation est déjà en attente pour cette personne.
         better_together/navigation_item:
           attributes:
             permission_identifier:
@@ -732,6 +742,9 @@ fr:
       better_together/joatu/request: Demande
       better_together/jwt_denylist: Liste Refusée JWT
       better_together/message: Message
+      better_together/mfa_reset_request:
+        one: Réinitialisation en deux étapes
+        other: Réinitialisations de la connexion en deux étapes
       better_together/navigation_area: Zone de Navigation
       better_together/navigation_item: Élément de Navigation
       better_together/new_message_notifier: Notificateur de Nouveau Message
@@ -3043,6 +3056,27 @@ fr:
         title: User Account Report
         total_accounts_confirmed: Total Accounts Confirmed
         total_accounts_created: Total Accounts Created
+    mfa_reset_mailer:
+      cancelled:
+        body: La réinitialisation demandée sur %{platform} a été annulée. Elle n'a
+          rien changé à votre connexion en deux étapes.
+        greeting: Bonjour %{name},
+        subject: La réinitialisation de votre connexion en deux étapes sur %{platform}
+          a été annulée
+      completed:
+        body: Votre connexion en deux étapes a été désactivée à la suite d'une demande
+          sur %{platform}. Connectez-vous avec votre mot de passe et configurez-la
+          de nouveau.
+        greeting: Bonjour %{name},
+        subject: Votre connexion en deux étapes sur %{platform} a été désactivée
+      requested:
+        body: Un gestionnaire de %{platform} a demandé la désactivation de votre connexion
+          en deux étapes. Elle aura lieu le %{time}.
+        cancel: Annuler la réinitialisation
+        greeting: Bonjour %{name},
+        not_you: Si vous ne l'avez pas demandé, annulez maintenant et changez votre
+          mot de passe.
+        subject: Votre connexion en deux étapes sur %{platform} sera désactivée
     mobile_bar:
       conversations: Conversations
       navigation: Navigation
@@ -4240,6 +4274,7 @@ fr:
           gestionnaires de la plateforme
         require_manager_second_factor_hint: Les gestionnaires qui ne l’ont pas devront
           la configurer avant de faire quoi que ce soit d’autre.
+        second_factor_resets: Aider une personne qui a perdu sa seconde étape
         trusted_domains:
           after_save: Enregistrez d'abord la plateforme, puis ajoutez ici les domaines
             de courriel de confiance.
@@ -4915,6 +4950,34 @@ fr:
     search:
       all: All
       page_title: Search Results for "%{query}"
+    second_factor_resets:
+      create:
+        requested: Réinitialisation demandée. La personne a reçu un courriel.
+      destroy:
+        cancelled: La réinitialisation a été annulée.
+      index:
+        back_to_platform: Retour à la plateforme
+        cancel_btn: Annuler
+        email: Adresse courriel du membre
+        header_actions: Actions
+        header_person: Personne
+        header_requested_by: Demandé par
+        header_status: État
+        header_takes_effect: Prend effet
+        identity_check: Comment vous avez vérifié son identité
+        identity_check_hint: Par exemple, un appel vidéo ou une rencontre en personne.
+          Cette note est conservée.
+        none: Aucune réinitialisation n'a été demandée.
+        request_btn: Demander la réinitialisation
+        status:
+          cancelled: Annulée
+          completed: Effectuée
+          pending: En attente
+        subtitle: Pour les membres de %{platform_name} qui ne peuvent plus obtenir
+          de code. La réinitialisation attend 72 heures; la personne reçoit un courriel
+          et peut l'annuler.
+        table_aria: Demandes de réinitialisation
+        title: Réinitialisations de la connexion en deux étapes
     second_factors:
       backup_codes:
         done: Je les ai enregistrés
@@ -4956,6 +5019,9 @@ fr:
         new_codes_help: Créez une nouvelle série si vous les avez utilisés ou perdus.
           Les anciens cessent de fonctionner.
         new_codes_title: Codes de secours
+        reset_cancel: L'annuler
+        reset_pending: Une réinitialisation de votre connexion en deux étapes est
+          en attente.
         start: Configurer
         status_off: La connexion en deux étapes est désactivée.
         status_on: La connexion en deux étapes est activée depuis le %{date}.
@@ -5374,6 +5440,15 @@ fr:
           help: Ouvrez votre application de codes et saisissez le code à 6 chiffres
             de ce site. Vous pouvez aussi utiliser un de vos codes de secours.
           title: Saisissez votre code
+      second_factor_reset_cancellations:
+        create:
+          cancelled: La connexion en deux étapes reste activée.
+        expired: Ce lien n'est plus valide.
+        show:
+          body: Votre connexion en deux étapes sera désactivée le %{time}. Annulez
+            pour la conserver.
+          confirm: Conserver la connexion en deux étapes
+          title: Annuler la réinitialisation de votre connexion en deux étapes
     validators:
       safe_federation_url:
         credentials_in_url: ne doit pas contenir d'identifiants (utilisateur:motdepasse@)

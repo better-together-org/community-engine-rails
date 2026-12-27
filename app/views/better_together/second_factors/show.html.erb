@@ -11,6 +11,15 @@
       <%= t('.status_on', date: l(current_user.otp_enabled_at.to_date, format: :long)) %>
     </p>
     <p id="second-factor-codes-left"><%= t('.codes_left', count: Array(current_user.otp_backup_codes).size) %></p>
+    <% pending_reset = current_user.person.mfa_reset_requests.pending.first %>
+    <% if pending_reset %>
+      <div class="alert alert-warning" id="second-factor-reset-pending">
+        <%= t('.reset_pending') %>
+        <%= link_to t('.reset_cancel'),
+                    better_together.second_factor_reset_cancellation_path(locale: I18n.locale, token: pending_reset.cancel_token),
+                    class: 'alert-link' %>
+      </div>
+    <% end %>
 
     <section class="card mb-3" aria-labelledby="second-factor-codes-heading">
       <div class="card-body">

@@ -595,6 +595,14 @@ en:
             sender_id:
               already_pending: you already have a pending message request to this
                 person
+        better_together/mfa_reset_request:
+          attributes:
+            base:
+              manages_a_platform: Only a host platform manager can reset another platform
+                manager's two-step sign-in.
+              not_eligible: No member here with that email has two-step sign-in on.
+              own_account: You cannot reset your own two-step sign-in.
+              taken: A reset is already waiting for this person.
         better_together/navigation_item:
           attributes:
             permission_identifier:
@@ -741,6 +749,9 @@ en:
       better_together/joatu/request: Request
       better_together/jwt_denylist: Jwt Denylist
       better_together/message: Message
+      better_together/mfa_reset_request:
+        one: Two-step reset
+        other: Two-step sign-in resets
       better_together/navigation_area: Navigation Area
       better_together/navigation_item: Navigation Item
       better_together/new_message_notifier: New Message Notifier
@@ -2989,6 +3000,24 @@ en:
         title: User Account Report
         total_accounts_confirmed: Total Accounts Confirmed
         total_accounts_created: Total Accounts Created
+    mfa_reset_mailer:
+      cancelled:
+        body: The reset asked for on %{platform} was cancelled. Your two-step sign-in
+          has not been changed by it.
+        greeting: Hello %{name},
+        subject: The reset of your two-step sign-in on %{platform} was cancelled
+      completed:
+        body: Your two-step sign-in was turned off after a reset asked for on %{platform}.
+          Sign in with your password and set it up again.
+        greeting: Hello %{name},
+        subject: Your two-step sign-in on %{platform} was turned off
+      requested:
+        body: A manager of %{platform} asked to turn off your two-step sign-in. It
+          will happen on %{time}.
+        cancel: Cancel the reset
+        greeting: Hello %{name},
+        not_you: If you did not ask for this, cancel it now and change your password.
+        subject: Your two-step sign-in on %{platform} is due to be turned off
     mobile_bar:
       conversations: Conversations
       navigation: Navigation
@@ -4125,6 +4154,7 @@ en:
         require_manager_second_factor: Require two-step sign-in for platform managers
         require_manager_second_factor_hint: Managers without it are asked to set it
           up before they can do anything else.
+        second_factor_resets: Help someone who has lost their second step
         trusted_domains:
           after_save: Save the platform first, then add trusted email domains here.
           heading: Trusted email domains
@@ -4779,6 +4809,33 @@ en:
     search:
       all: All
       page_title: Search Results for "%{query}"
+    second_factor_resets:
+      create:
+        requested: Reset requested. The person has been emailed.
+      destroy:
+        cancelled: The reset was cancelled.
+      index:
+        back_to_platform: Back to the platform
+        cancel_btn: Cancel
+        email: The member's email address
+        header_actions: Actions
+        header_person: Person
+        header_requested_by: Requested by
+        header_status: Status
+        header_takes_effect: Takes effect
+        identity_check: How you checked who they are
+        identity_check_hint: For example, a video call or meeting in person. This
+          is kept as a record.
+        none: No resets have been requested.
+        request_btn: Request the reset
+        status:
+          cancelled: Cancelled
+          completed: Done
+          pending: Waiting
+        subtitle: For members of %{platform_name} who can no longer get a code. The
+          reset waits 72 hours, and the person is emailed and can cancel it.
+        table_aria: Reset requests
+        title: Two-step sign-in resets
     second_factors:
       backup_codes:
         done: I have saved them
@@ -4815,6 +4872,8 @@ en:
         new_codes_help: Make a new set if you have used or lost them. The old ones
           stop working.
         new_codes_title: Backup codes
+        reset_cancel: Cancel it
+        reset_pending: A reset of your two-step sign-in is waiting.
         start: Set up
         status_off: Two-step sign-in is off.
         status_on: Two-step sign-in has been on since %{date}.
@@ -5224,6 +5283,15 @@ en:
           help: Open your code app and enter the 6-digit code for this site. You can
             use one of your backup codes instead.
           title: Enter your code
+      second_factor_reset_cancellations:
+        create:
+          cancelled: Two-step sign-in stays on.
+        expired: This link is no longer valid.
+        show:
+          body: Your two-step sign-in is due to be turned off on %{time}. Cancel to
+            keep it on.
+          confirm: Keep two-step sign-in on
+          title: Cancel the reset of your two-step sign-in
     validators:
       safe_federation_url:
         credentials_in_url: must not include credentials (user:password@)

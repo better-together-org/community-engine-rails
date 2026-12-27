@@ -1,0 +1,11 @@
+<% content_for :page_title do %>
+  <%= t('.title') %>
+<% end %>
+
+<div class="container my-3" id="second-factor-reset-cancellation">
+  <h1><%= t('.title') %></h1>
+  <p><%= t('.body', time: l(@reset.execute_after, format: :long)) %></p>
+
+  <%= button_to t('.confirm'), second_factor_reset_cancellation_path(locale: I18n.locale),
+                params: { token: params[:token] }, id: 'cancel-second-factor-reset-btn', class: 'btn btn-primary' %>
+</div>

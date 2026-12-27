@@ -1,0 +1,11 @@
+{
+  "name": "second_factor_resets",
+  "device": "desktop",
+  "url": "/en/host/platforms/test-host-community/second_factor_resets",
+  "title": "Two-step sign-in resets | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb"
+}

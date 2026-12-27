@@ -10,7 +10,7 @@
   "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
   "callouts": [
     {
-      "selector": "#platform_006f40f8-a0cd-4d3f-a7a4-13f289c4f344_require_manager_second_factor",
+      "selector": "#platform_2f464965-5960-4507-a3a2-a0ee8722633e_require_manager_second_factor",
       "title": "Require it",
       "bullets": [
         "Off by default."
@@ -29,11 +29,11 @@
         "x": 12.0,
         "y": 917.25,
         "width": 461.0,
-        "height": 70.0,
+        "height": 94.0,
         "right": 473.0,
-        "bottom": 987.25,
+        "bottom": 1011.25,
         "center_x": 242.5,
-        "center_y": 952.25
+        "center_y": 964.25
       },
       "placement": {
         "side": "above",

@@ -1,0 +1,48 @@
+{
+  "name": "second_factor_reset_cancel_annotated",
+  "device": "mobile",
+  "url": "/en/users/second-factor-reset?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IklqUTRaalkzT1RFMUxXVXdNamt0TkRBNFppMWlOelkyTFdJeU1UazNNMll4TlRBek5pST0iLCJleHAiOiIyMDI2LTEyLTMwVDExOjM3OjI2Ljg4N1oiLCJwdXIiOiJiZXR0ZXJfdG9nZXRoZXIvbWZhX3Jlc2V0X3JlcXVlc3QvY2FuY2VsX21mYV9yZXNldCJ9fQ--77794c1a19ba461cb9e0efde16738680f06f5306618355c5e6658a390aea2b30",
+  "title": "Cancel the reset of your two-step sign-in | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#cancel-second-factor-reset-btn",
+      "title": "Stop it",
+      "bullets": [
+        "No sign-in needed."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 258.78125,
+        "width": 224.0,
+        "height": 38.0,
+        "right": 236.0,
+        "bottom": 296.78125,
+        "center_x": 124.0,
+        "center_y": 277.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 258.78125,
+        "width": 224.0,
+        "height": 38.0,
+        "right": 236.0,
+        "bottom": 296.78125,
+        "center_x": 124.0,
+        "center_y": 277.78125
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 316.78,
+        "width": 270.0,
+        "height": 106,
+        "score": 960.21875
+      }
+    }
+  ]
+}

@@ -412,6 +412,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
+    class BetterTogether__SecondFactorResetsController["SecondFactorResetsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
     class BetterTogether__SecondFactorsController["SecondFactorsController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
@@ -446,6 +450,10 @@ classDiagram
       concerns: BotProtectedSubmissions, ConsentCookieSync, DeviseLocales, InvitationSessionManagement +5
     }
     class BetterTogether__Users__SecondFactorChallengesController["Users::SecondFactorChallengesController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
+    }
+    class BetterTogether__Users__SecondFactorResetCancellationsController["Users::SecondFactorResetCancellationsController"] {
       <<Controller>>
       concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
@@ -616,6 +624,12 @@ classDiagram
     class BetterTogether__MessageRequest["MessageRequest"] {
       <<Model>>
       table: better_together_message_requests
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__MfaResetRequest["MfaResetRequest"] {
+      <<Model>>
+      table: better_together_mfa_reset_requests
       concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: owner: seeds
     }
@@ -899,6 +913,7 @@ classDiagram
   BetterTogether__RobotsTxtController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__ActionsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__AgreementsController --|> BetterTogether__ApplicationController
+  BetterTogether__SecondFactorResetsController --|> BetterTogether__ApplicationController
   BetterTogether__SecondFactorsController --|> BetterTogether__ApplicationController
   BetterTogether__SeedCatalogController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController
@@ -906,6 +921,7 @@ classDiagram
   BetterTogether__ShortLinksController --|> BetterTogether__ResourceController
   BetterTogether__Users__OmniauthCallbacksController --|> BetterTogether__OmniauthCallbacksController
   BetterTogether__Users__SecondFactorChallengesController --|> BetterTogether__ApplicationController
+  BetterTogether__Users__SecondFactorResetCancellationsController --|> BetterTogether__ApplicationController
   BetterTogether__WeatherManagementController --|> BetterTogether__ApplicationController
   BetterTogether__Activity --> BetterTogether__Platform : platform
   BetterTogether__AgentGrant --> BetterTogether__Robot : robot
@@ -963,6 +979,10 @@ classDiagram
   BetterTogether__MessageRequest --> BetterTogether__Person : sender
   BetterTogether__MessageRequest --> BetterTogether__Person : recipient
   BetterTogether__MessageRequest --> BetterTogether__Platform : platform
+  BetterTogether__MfaResetRequest --> BetterTogether__Platform : platform
+  BetterTogether__MfaResetRequest --> BetterTogether__Person : subject
+  BetterTogether__MfaResetRequest --> BetterTogether__Person : requested_by
+  BetterTogether__MfaResetRequest --> BetterTogether__Person : cancelled_by
   BetterTogether__OauthOpenidRequest --> BetterTogether__OauthAccessGrant : access_grant
   BetterTogether__OidcSigningKey --> BetterTogether__Platform : platform
   BetterTogether__PersonMessagingGrant --> BetterTogether__Platform : platform

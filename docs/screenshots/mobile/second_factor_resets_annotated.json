@@ -1,0 +1,48 @@
+{
+  "name": "second_factor_resets_annotated",
+  "device": "mobile",
+  "url": "/en/host/platforms/test-host-community/second_factor_resets",
+  "title": "Two-step sign-in resets | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#request-second-factor-reset-btn",
+      "title": "Request",
+      "bullets": [
+        "Waits 72 hours."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 495.390625,
+        "width": 167.953125,
+        "height": 38.0,
+        "right": 179.953125,
+        "bottom": 533.390625,
+        "center_x": 95.9765625,
+        "center_y": 514.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 495.390625,
+        "width": 167.953125,
+        "height": 38.0,
+        "right": 179.953125,
+        "bottom": 533.390625,
+        "center_x": 95.9765625,
+        "center_y": 514.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 553.39,
+        "width": 270.0,
+        "height": 106,
+        "score": 723.609375
+      }
+    }
+  ]
+}

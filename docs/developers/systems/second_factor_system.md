@@ -59,3 +59,36 @@ one up:
 A sign-in where a trusted provider already asked for a second step counts. Nothing is enforced where encryption keys
 are missing, since no factor could be stored. Tokens issued to other apps before the switch was turned on stay valid
 until they expire.
+
+## Lost-factor reset
+
+Someone who has lost both the code app and the backup codes is helped by a manager of a platform they belong to, from
+that platform's settings (**Help someone who has lost their second step**).
+
+Safeguards:
+
+- never for the manager's own account;
+- only for an active member of the platform who has a factor on. One error covers every other case;
+- accounts are shared between platforms, so only a host platform manager can reset someone who manages a platform;
+- the manager records how identity was checked;
+- the person is emailed a link that cancels the reset without signing in (opening it changes nothing);
+- nothing happens for 72 hours, and a lost background job leaves the factor on;
+- the reset cancels itself if the person turns the factor off or sets one up again, or the requester stops being a
+  manager;
+- requests are never edited or removed by hand, so they are the audit trail.
+
+```mermaid
+<!-- source: docs/diagrams/source/second_factor_reset_flow.mmd -->
+flowchart TD
+  A[Manager enters email and identity check] --> B{Eligible?}
+  B -- no --> C[One plain refusal]
+  B -- yes --> D[Request waits 72 hours, person emailed]
+  D --> E{Cancelled by the person or a manager?}
+  E -- yes --> F[Factor stays on]
+  E -- no --> G{Still locked out, requester still a manager?}
+  G -- no --> F
+  G -- yes --> H[Factor turned off, remembered browsers forgotten, person emailed]
+```
+
+Diagrams: [flow](../../diagrams/exports/png/second_factor_reset_flow.png),
+[model](../../diagrams/exports/png/second_factor_reset_model.png).

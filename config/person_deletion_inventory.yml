@@ -139,6 +139,33 @@ entries:
     action: retain
     reverse_association: reviewed_person_deletion_requests
 
+  - key: BetterTogether::MfaResetRequest#subject
+    kind: model_reference
+    owner: person
+    model: BetterTogether::MfaResetRequest
+    association: subject
+    foreign_key: subject_id
+    action: destroy
+    reverse_association: mfa_reset_requests
+
+  - key: BetterTogether::MfaResetRequest#requested_by
+    kind: model_reference
+    owner: person
+    model: BetterTogether::MfaResetRequest
+    association: requested_by
+    foreign_key: requested_by_id
+    action: retain
+    reverse_association: requested_mfa_resets
+
+  - key: BetterTogether::MfaResetRequest#cancelled_by
+    kind: model_reference
+    owner: person
+    model: BetterTogether::MfaResetRequest
+    association: cancelled_by
+    foreign_key: cancelled_by_id
+    action: retain
+    reverse_association: cancelled_mfa_resets
+
   - key: BetterTogether::PlatformDeletionRequest#requested_by
     kind: model_reference
     owner: person
