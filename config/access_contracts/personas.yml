@@ -79,6 +79,9 @@ states:
   claimed:
     label: Claimed
     description: A person with a confirmed linked user (see Person#claimed?). The probe fixture is a public profile; only the person edits it, never a standing role.
+  background:
+    label: Background
+    description: A community that is only plumbing for a person or host-app record (see BackgroundCommunityOwner). The probe fixture is a person's own community.
   unowned:
     label: No recorded owner
     description: A private record with no creator, for example a file brought in by a seed or migration.

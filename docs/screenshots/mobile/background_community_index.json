@@ -1,0 +1,11 @@
+{
+  "name": "background_community_index",
+  "device": "mobile",
+  "url": "/en/communities",
+  "title": "Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "background_communities",
+  "flow": "background_community_index",
+  "source_spec": "./spec/docs_screenshots/better_together/background_communities_spec.rb"
+}
