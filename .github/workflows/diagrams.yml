@@ -27,6 +27,9 @@ jobs:
       # Sources are skipped when their recorded content hash matches (docs/diagrams/exports/.hashes/<source>.hash).
       # The renderer or this workflow changing can alter every export, so those changes re-render everything.
       - name: Render Mermaid diagrams
+        env:
+          # Ubuntu blocks the sandbox of Puppeteer's downloaded Chromium; the runner's own Chrome is allowed to use it.
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: |
           chmod +x bin/render_diagrams || true
           FORCE_ARG=""
