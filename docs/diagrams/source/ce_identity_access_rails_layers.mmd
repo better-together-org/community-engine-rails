@@ -36,7 +36,7 @@ classDiagram
     class BetterTogether__PersonCommunityMembershipsController["PersonCommunityMembershipsController"] {
       <<Controller>>
       models: PersonCommunityMembership
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: AssignablePeople, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__PersonDataExportsController["PersonDataExportsController"] {
       <<Controller>>
@@ -130,7 +130,7 @@ classDiagram
       <<Model>>
       table: better_together_people
       translates: description, name, slug
-      concerns: Agentic, Author, BetterTogetherId, Communicator +23
+      concerns: Agentic, Author, BackgroundCommunityOwner, BetterTogetherId +24
       weak refs: owner: seeds, owner: contributions, owner: authorships, owner: page_contributions +25
     }
     class BetterTogether__PersonAccessGrant["PersonAccessGrant"] {

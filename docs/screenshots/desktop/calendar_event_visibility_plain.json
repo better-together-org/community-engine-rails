@@ -1,0 +1,11 @@
+{
+  "name": "calendar_event_visibility_plain",
+  "device": "desktop",
+  "url": "/en/calendars/cc5fa7a8-c53d-4dcc-8a20-9a4054f5541d",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "filter_option_visibility",
+  "flow": "member",
+  "source_spec": "./spec/docs_screenshots/better_together/filter_option_visibility_spec.rb"
+}
