@@ -37,6 +37,18 @@ RSpec.describe 'Agent credentials on the REST API', :no_auth do
     JSON.parse(response.body)['data'].map { |row| row['id'] }
   end
 
+  it 'does not let an agent write or send a broadcast', :aggregate_failures do
+    body = { data: { type: 'broadcasts', attributes: { subject: 'Terms', body: 'Read them.' } } }.to_json
+    headers = agent_headers.merge('Content-Type' => 'application/vnd.api+json')
+
+    post '/api/v1/broadcasts', params: body, headers: headers
+    expect(response).to have_http_status(:forbidden)
+
+    post "/api/v1/broadcasts/#{SecureRandom.uuid}/send", params: { meta: { confirm: true } }.to_json, headers: headers
+    expect(response).to have_http_status(:forbidden)
+    expect(BetterTogether::Broadcast.count).to eq(0)
+  end
+
   describe 'platform-wide agent' do
     it 'acts with the operator permissions' do
       get '/api/v1/webhook_endpoints', headers: agent_headers

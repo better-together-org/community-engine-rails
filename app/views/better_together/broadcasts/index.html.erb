@@ -25,6 +25,7 @@
         </li>
       <% end %>
     </ul>
+    <%= paginate @broadcasts %>
   <% else %>
     <p class="alert alert-light border" id="broadcasts-empty"><%= t('.empty') %></p>
   <% end %>

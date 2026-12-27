@@ -6,13 +6,17 @@ module BetterTogether
   class CommunityInvitationPolicy < InvitationPolicy
     INVITE_PERMISSIONS = %w[invite_community_members manage_community_members manage_community_roles].freeze
 
+    def create?
+      super && may_offer_role?
+    end
+
     # An inviter keeps their own pending invitation: they can see, resend and withdraw it.
     def destroy?
       super || own_pending_invitation?
     end
 
     def resend?
-      super || own_pending_invitation?
+      (super || own_pending_invitation?) && may_offer_role?
     end
 
     # Scope class for filtering community invitations based on user permissions
@@ -42,6 +46,10 @@ module BetterTogether
     end
 
     private
+
+    def may_offer_role?
+      !record.respond_to?(:role_within?) || record.role_within?(agent)
+    end
 
     def own_pending_invitation?
       user.present? && record.status_pending? && record.inviter == agent

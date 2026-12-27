@@ -5,7 +5,7 @@ module BetterTogether
   class CommentsController < ApplicationController
     include PerUserThrottling
 
-    throttle_per_user :comment_create, only: :create
+    throttle_per_user :comment_create, only: %i[create update]
 
     include ChecksRequiredAgreements
 
