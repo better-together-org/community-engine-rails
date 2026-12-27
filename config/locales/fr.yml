@@ -4414,7 +4414,8 @@ fr:
         file: Fichier du numéro
         file_not_available: n’est pas un fichier que vous pouvez utiliser
         file_not_public: 'Les lecteurs ne peuvent pas encore ouvrir le fichier : il
-          n’est pas public.'
+          n’est pas public. Une fois le numéro public et publié, modifiez-le et cochez
+          « Rendre ce fichier public ».'
         issue_date: Date du numéro
         issue_number: Numéro de l’édition
         make_file_public: Rendre ce fichier public pour que le lectorat puisse l’ouvrir
@@ -4436,7 +4437,7 @@ fr:
           zero: Aucune image de page pour le moment.
         page_images_help: Images de pages, affichées avec les collaborateurs de la
           page. Terminez chaque nom de fichier par son numéro de page, par exemple
-          page-3.jpg.
+          page-3.jpg. Changer ou retirer le fichier du numéro supprime ces images.
         published_at: Publier le
         remove_article: Retirer l’article
         remove_page_images: Retirer les images de pages actuelles

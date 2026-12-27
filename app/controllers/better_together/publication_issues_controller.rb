@@ -108,10 +108,10 @@ module BetterTogether
                   notice: saved_notice(@issue, created:), status: :see_other
     end
 
-    # A sent file opens with a published public issue; one kept from before only on request.
+    # Only an issue open to everyone opens its file: a sent one at once, a kept one on request.
     def publish_file_if_due
       asked = params.dig(:publication_issue, :make_file_public) == '1' && file_hidden_from_readers?
-      return unless asked || (@sent_upload && issue_open_to_everyone?)
+      return unless (asked || @sent_upload) && issue_open_to_everyone?
 
       # Attaching the blob touched the row, so work from a fresh copy.
       upload = @issue.upload.reload

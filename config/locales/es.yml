@@ -4376,7 +4376,9 @@ es:
         existing_file: Usar un archivo ya añadido
         file: Archivo del número
         file_not_available: no es un archivo que pueda usar
-        file_not_public: 'Los lectores aún no pueden abrir el archivo: no es público.'
+        file_not_public: 'Los lectores aún no pueden abrir el archivo: no es público.
+          Cuando el número sea público y esté publicado, edítalo y marca «Hacer público
+          este archivo».'
         issue_date: Fecha del número
         issue_number: Número de la edición
         make_file_public: Hacer público este archivo para que se pueda abrir
@@ -4399,7 +4401,8 @@ es:
           zero: Aún no hay imágenes de páginas.
         page_images_help: Imágenes de páginas sueltas, que se muestran con los colaboradores
           de esa página. Termine cada nombre de archivo con su número de página, por
-          ejemplo page-3.jpg.
+          ejemplo page-3.jpg. Al cambiar o quitar el archivo del número se eliminan
+          estas imágenes.
         published_at: Publicar el
         remove_article: Quitar artículo
         remove_page_images: Quitar las imágenes de páginas actuales
