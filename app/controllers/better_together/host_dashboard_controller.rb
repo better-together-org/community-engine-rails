@@ -182,8 +182,7 @@ module BetterTogether
     end
 
     def organizational_communities_scope
-      dashboard_scope(Community)
-        .where.not(id: ::BetterTogether::Person.where.not(community_id: nil).select(:community_id))
+      dashboard_scope(Community).foreground
     end
 
     def set_organizational_geography_map_variables
@@ -193,10 +192,8 @@ module BetterTogether
     end
 
     def organizational_geography_maps_scope
-      personal_community_ids = ::BetterTogether::Person.where.not(community_id: nil).select(:community_id)
-
       dashboard_scope(::BetterTogether::Geography::Map).where.not(
-        mappable_type: 'BetterTogether::Community', mappable_id: personal_community_ids
+        mappable_type: 'BetterTogether::Community', mappable_id: ::BetterTogether::Community.background.select(:id)
       )
     end
 
@@ -224,7 +221,7 @@ module BetterTogether
     end
 
     def sorted_review_communities
-      dashboard_scope(Community).with_translations.to_a.sort_by { |community| community.name.to_s.downcase }
+      dashboard_scope(Community).foreground.with_translations.to_a.sort_by { |community| community.name.to_s.downcase }
     end
 
     def open_membership_requests_for(communities)

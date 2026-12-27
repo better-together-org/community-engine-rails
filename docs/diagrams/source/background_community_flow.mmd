@@ -1,0 +1,11 @@
+flowchart TD
+  owner["Owner record: Person, or a host-app model such as Venue"] -->|has_community| community["Community (private plumbing)"]
+  owner -->|include BackgroundCommunityOwner| mark["Community.background"]
+  mark --> list{"A list, picker, search or API index?"}
+  list -->|yes| hidden["Community.foreground leaves it out"]
+  community --> access{"Access check: membership, permission, calendar, content?"}
+  access -->|yes| unchanged["Unchanged: memberships and roles still apply"]
+  community --> manage{"Edit, members, roles, invite, join or delete as a community?"}
+  manage -->|yes| refused["Refused by policy"]
+  community --> moderate{"Platform suspend, quarantine or hide?"}
+  moderate -->|yes| allowed["Allowed for platform managers"]

@@ -105,7 +105,12 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
     end
 
     context 'when authenticated as platform manager' do
-      before { post url, params: payload, headers: manager_headers }
+      before do
+        # Platform managers pick from the platform's members.
+        create(:better_together_person_platform_membership,
+               member: target_person, joinable: BetterTogether::Platform.find_by!(host: true), status: 'active')
+        post url, params: payload, headers: manager_headers
+      end
 
       it 'returns created status' do
         expect(response).to have_http_status(:created)
@@ -115,6 +120,27 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
         json = JSON.parse(response.body)
         expect(json['data']['type']).to eq('person_community_memberships')
         expect(json['data']['attributes']['status']).to eq('active')
+      end
+    end
+
+    context 'when an organizer adds a person they may not see' do
+      let(:target_person) { create(:better_together_person) }
+      let!(:community_manager_membership) { make_community_organizer(regular_user, community) }
+
+      it 'creates nothing' do
+        expect { post url, params: payload, headers: regular_headers }
+          .not_to change(BetterTogether::PersonCommunityMembership, :count)
+      end
+    end
+
+    context 'when an organizer adds a person they may see' do
+      let(:target_person) { create(:better_together_person, privacy: 'public') }
+      let!(:community_manager_membership) { make_community_organizer(regular_user, community) }
+
+      it 'creates the membership' do
+        post url, params: payload, headers: regular_headers
+
+        expect(response).to have_http_status(:created)
       end
     end
 
