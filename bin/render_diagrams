@@ -448,13 +448,14 @@ render_svg_output() {
     "useMaxWidth": false
   },
   "theme": "default",
+  "maxTextSize": 900000,
   "fontFamily": "trebuchet ms, verdana, arial, sans-serif"
 }
 EOF
 
   if ! "${RENDERER[@]}" -i "$input_file" -o "$output_file" -w "$render_width" -H "$render_height" --configFile "$svg_config" --scale "$render_scale"; then
     echo "WARN: Failed to render $input_file to svg with native text; trying minimal config..." >&2
-    echo '{"theme": "default"}' > "$svg_config"
+    echo '{"theme": "default", "maxTextSize": 900000}' > "$svg_config"
     if ! "${RENDERER[@]}" -i "$input_file" -o "$output_file" -w "$render_width" -H "$render_height" --configFile "$svg_config" --scale "$render_scale"; then
       if ! "${RENDERER[@]}" -i "$input_file" -o "$output_file" -w "$render_width" -H "$render_height" --scale "$render_scale"; then
         rm -f "$svg_config"
@@ -464,6 +465,12 @@ EOF
   fi
 
   rm -f "$svg_config"
+
+  # Mermaid reports an oversized source by drawing an error image and exiting successfully.
+  if [[ "$output_file" == *.svg ]] && grep -q 'Maximum text size in diagram exceeded' "$output_file"; then
+    echo "ERROR: $input_file is larger than maxTextSize; raise it or split the diagram." >&2
+    return 1
+  fi
 }
 
 render_output() {
@@ -477,7 +484,12 @@ render_output() {
   if [ "$format" = "svg" ]; then
     render_svg_output "$input_file" "$output_file" "$render_width" "$render_height" "$render_scale"
   else
-    "${RENDERER[@]}" -i "$input_file" -o "$output_file" -w "$render_width" -H "$render_height" --scale "$render_scale"
+    local size_config status=0
+    size_config=$(mktemp)
+    echo '{"maxTextSize": 900000}' > "$size_config"
+    "${RENDERER[@]}" -i "$input_file" -o "$output_file" -w "$render_width" -H "$render_height" --configFile "$size_config" --scale "$render_scale" || status=$?
+    rm -f "$size_config"
+    return "$status"
   fi
 }
 
