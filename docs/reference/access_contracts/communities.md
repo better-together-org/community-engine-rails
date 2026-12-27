@@ -84,12 +84,13 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 | # | Rule | Question | Decides | Note |
 | --- | --- | --- | --- | --- |
-| 1 | `privacy_gate` | Is the community effectively public (its platform and community are public too)? | allow |  |
-| 2 | `membership` | Is the actor an active member, or holder of an invitation or valid token? | allow |  |
-| 3 | `role_permission` | Does the actor's community role grant manage_community_settings or manage_community_members? | allow |  |
-| 4 | `platform_operate` | Is the actor a platform manager acting on a public community or creating one? | allow |  |
-| 5 | `platform_moderate` | Is the actor a platform manager moderating, deleting or reading aggregate usage of a community, whatever its privacy? | allow |  |
-| 6 | `default_deny` | Nothing above matched | deny |  |
+| 1 | `background_unmanaged` | Is this a background community (plumbing for a person or host-app record) and a management action? | deny |  |
+| 2 | `privacy_gate` | Is the community effectively public (its platform and community are public too)? | allow |  |
+| 3 | `membership` | Is the actor an active member, or holder of an invitation or valid token? | allow |  |
+| 4 | `role_permission` | Does the actor's community role grant manage_community_settings or manage_community_members? | allow |  |
+| 5 | `platform_operate` | Is the actor a platform manager acting on a public community or creating one? | allow |  |
+| 6 | `platform_moderate` | Is the actor a platform manager moderating, deleting or reading aggregate usage of a community, whatever its privacy? | allow |  |
+| 7 | `default_deny` | Nothing above matched | deny |  |
 
 ### index
 
@@ -116,20 +117,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### show
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `blocked_user` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `blocked_user` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -143,20 +144,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### download
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `blocked_user` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `blocked_user` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -196,25 +197,26 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### update
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
 
 <details><summary>Reasons</summary>
 
 - allow via `platform_operate`: Managers operate the platform's public communities. (platform_manager, platform_steward)
 - allow via `role_permission`: Organizers hold update_community and manage_community_settings. (community_organizer, record_owner)
+- deny via `background_unmanaged`: Background communities are managed through their owner, not as communities. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 - deny via `default_deny`: Members and contributors read and contribute; they do not edit community settings. (anonymous, blocked_user, community_contributor, community_member, signed_in_non_member)
 - deny via `default_deny`: Operating a non-public community needs the organizer's grant. (break-glass pending) (platform_manager, platform_steward)
 
@@ -222,25 +224,26 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### manage_integrations
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
 
 <details><summary>Reasons</summary>
 
 - allow via `platform_operate`: Managers operate public communities. (platform_manager, platform_steward)
 - allow via `role_permission`: Same gate as update. (community_organizer, record_owner)
+- deny via `background_unmanaged`: No integrations are configured on a background community. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 - deny via `default_deny`: Integrations are configured by organizers only. (anonymous, blocked_user, community_contributor, community_member, signed_in_non_member)
 - deny via `default_deny`: Operating a non-public community needs the organizer's grant. (break-glass pending) (platform_manager, platform_steward)
 
@@ -248,20 +251,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### create_events
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_contributor` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_organizer` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_contributor` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_organizer` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -274,24 +277,25 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### view_members
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_contributor` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_organizer` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `platform_manager` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | deny <sub>background_unmanaged</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
 
 <details><summary>Reasons</summary>
 
 - allow via `membership`: Members see who else is in the community. (community_contributor, community_member, community_organizer, record_owner)
+- deny via `background_unmanaged`: No member list is offered for a background community. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 - deny via `default_deny`: Member lists are member private; standing roles do not disclose them. (platform_manager, platform_steward)
 - deny via `default_deny`: The member list is member private, even for a public community. (anonymous, blocked_user, signed_in_non_member)
 
@@ -299,25 +303,26 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### manage_roles
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | allow <sub>platform_operate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
 
 <details><summary>Reasons</summary>
 
 - allow via `platform_operate`: Managers operate public communities. (platform_manager, platform_steward)
 - allow via `role_permission`: Organizers hold manage_community_roles. (community_organizer, record_owner)
+- deny via `background_unmanaged`: No role management is offered for a background community. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 - deny via `default_deny`: Only organizers assign roles. (anonymous, blocked_user, community_contributor, community_member, signed_in_non_member)
 - deny via `default_deny`: Operating a non-public community needs the organizer's grant. (break-glass pending) (platform_manager, platform_steward)
 
@@ -325,20 +330,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### view_quota_usage
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
+| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -350,45 +355,46 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### destroy
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
 
 <details><summary>Reasons</summary>
 
 - allow via `platform_moderate`: Managers delete communities of any privacy; deleting discloses nothing. (platform_manager, platform_steward)
 - allow via `role_permission`: Organizers hold delete_community. (community_organizer, record_owner)
+- deny via `background_unmanaged`: A background community goes when its owner record goes. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, record_owner, signed_in_non_member)
 - deny via `default_deny`: Only organizers or platform managers delete a community. (anonymous, blocked_user, community_contributor, community_member, signed_in_non_member)
 
 </details>
 
 ### suspend
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -399,20 +405,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### quarantine
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -423,20 +429,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### hide
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `platform_steward` | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> | allow <sub>platform_moderate</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `blocked_user` | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -447,20 +453,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### scope
 
-| Persona | public | community | private |
-| --- | --- | --- | --- |
-| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending | pending |
-| `remote_operator` (pending) | pending | pending | pending |
-| `support_grantee` (pending) | pending | pending | pending |
-| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
-| `blocked_user` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| Persona | public | community | private | background |
+| --- | --- | --- | --- | --- |
+| `anonymous` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_contributor` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `community_organizer` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `platform_manager` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending | pending |
+| `record_owner` | allow <sub>privacy_gate</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> | allow <sub>membership</sub> |
+| `blocked_user` | allow <sub>privacy_gate</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
 
 <details><summary>Reasons</summary>
 
@@ -488,10 +494,11 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 | # | Rule | Question | Decides | Note |
 | --- | --- | --- | --- | --- |
-| 1 | `own_record` | Is this the actor's own membership? | allow |  |
-| 2 | `role_permission` | Does the actor's role in that community grant manage_community_members or manage_community_roles? | allow |  |
-| 3 | `self_service` | Does the community allow direct join or membership requests, and is this the actor's own record? | conditional |  |
-| 4 | `default_deny` | Nothing above matched | deny |  |
+| 1 | `background_unmanaged` | Would this grant or change access to a background community? | deny |  |
+| 2 | `own_record` | Is this the actor's own membership? | allow |  |
+| 3 | `role_permission` | Does the actor's role in that community grant manage_community_members or manage_community_roles? | allow |  |
+| 4 | `self_service` | Does the community allow direct join or membership requests, and is this the actor's own record? | conditional |  |
+| 5 | `default_deny` | Nothing above matched | deny |  |
 
 ### index
 
@@ -519,20 +526,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### show
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | allow <sub>role_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_record</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | n/a | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>own_record</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
@@ -544,51 +551,53 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### create
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | allow <sub>role_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | conditional [^1] <sub>self_service</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | n/a | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | conditional [^1] <sub>self_service</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 [^1]: The community allows direct join or membership requests, and the person takes the default member role at the self-service status while not suspended there. Probe fixture: deny.
 
 <details><summary>Reasons</summary>
 
-- allow via `role_permission`: Organizers add members. (community_organizer)
+- allow via `role_permission`: Organizers add members, choosing only from people they may see; platform managers from the platform's members. (community_organizer)
 - conditional via `self_service`: Joining oneself needs a self-service community; the fixture community requires an invitation. (record_owner)
+- deny via `background_unmanaged`: Access to a background community is not granted through community memberships. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: Adding someone else needs a manage permission in that community. (anonymous, community_contributor, community_member, platform_manager, platform_steward, signed_in_non_member)
 
 </details>
 
 ### edit
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | allow <sub>role_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | n/a | allow <sub>role_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `role_permission`: Organizers change roles. (community_organizer)
+- deny via `background_unmanaged`: Access to a background community is not granted through community memberships. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: Changing a membership needs a manage permission. (anonymous, community_contributor, community_member, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: People do not change their own role. (record_owner)
 
@@ -596,20 +605,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### destroy
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | allow <sub>role_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_record</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | n/a | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>own_record</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
@@ -621,20 +630,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### scope
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | allow <sub>role_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_record</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | n/a | allow <sub>role_permission</sub> | allow <sub>role_permission</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>own_record</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
@@ -660,9 +669,10 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 | # | Rule | Question | Decides | Note |
 | --- | --- | --- | --- | --- |
-| 1 | `invite_permission` | Does the actor's own role in that community grant invite_community_members, manage_community_members or manage_community_roles? | allow |  |
-| 2 | `own_pending` | Is this a pending invitation the actor sent? | allow |  |
-| 3 | `default_deny` | Nothing above matched | deny |  |
+| 1 | `background_unmanaged` | Would this invite someone into a background community? | deny |  |
+| 2 | `invite_permission` | Does the actor's own role in that community grant invite_community_members, manage_community_members or manage_community_roles? | allow |  |
+| 3 | `own_pending` | Is this a pending invitation the actor sent? | allow |  |
+| 4 | `default_deny` | Nothing above matched | deny |  |
 
 ### index
 
@@ -689,20 +699,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### show
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | deny <sub>default_deny</sub> |
-| `community_organizer` | n/a | deny <sub>default_deny</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_organizer` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
@@ -712,24 +722,25 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### create
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | allow <sub>invite_permission</sub> |
-| `community_organizer` | n/a | allow <sub>invite_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | deny <sub>default_deny</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | n/a | allow <sub>invite_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | n/a | allow <sub>invite_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | deny <sub>default_deny</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `invite_permission`: Contributors hold invite_community_members; organizers hold the manage permissions. Offering more than the default member role also needs manage_community_roles. (community_contributor, community_organizer)
+- deny via `background_unmanaged`: Nobody is invited into a background community. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: Inviting needs an invite or manage permission in that community. Platform roles hold none. (anonymous, community_member, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: Sending an invitation needs the permission now, whoever sent an earlier one. (record_owner)
 
@@ -737,20 +748,20 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### destroy
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | allow <sub>invite_permission</sub> |
-| `community_organizer` | n/a | allow <sub>invite_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_pending</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | n/a | allow <sub>invite_permission</sub> | allow <sub>invite_permission</sub> |
+| `community_organizer` | n/a | allow <sub>invite_permission</sub> | allow <sub>invite_permission</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>own_pending</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
@@ -762,45 +773,46 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 ### resend
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | allow <sub>invite_permission</sub> |
-| `community_organizer` | n/a | allow <sub>invite_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_pending</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `community_contributor` | n/a | allow <sub>invite_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `community_organizer` | n/a | allow <sub>invite_permission</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>background_unmanaged</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>own_pending</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 
 - allow via `invite_permission`: Resending needs the same permission as sending, including for the role offered. (community_contributor, community_organizer)
 - allow via `own_pending`: An inviter keeps their own pending invitation. (record_owner)
+- deny via `background_unmanaged`: Nobody is invited into a background community. (anonymous, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 - deny via `default_deny`: Resending needs an invite or manage permission in that community. (anonymous, community_member, platform_manager, platform_steward, signed_in_non_member)
 
 </details>
 
 ### scope
 
-| Persona | own | someone_elses |
-| --- | --- | --- |
-| `anonymous` | n/a | deny <sub>default_deny</sub> |
-| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> |
-| `community_member` | n/a | deny <sub>default_deny</sub> |
-| `community_contributor` | n/a | allow <sub>invite_permission</sub> |
-| `community_organizer` | n/a | allow <sub>invite_permission</sub> |
-| `platform_manager` | n/a | deny <sub>default_deny</sub> |
-| `platform_steward` | n/a | deny <sub>default_deny</sub> |
-| `safety_reviewer` (pending) | pending | pending |
-| `remote_operator` (pending) | pending | pending |
-| `support_grantee` (pending) | pending | pending |
-| `record_owner` | allow <sub>own_pending</sub> | n/a |
-| `blocked_user` | n/a | n/a |
+| Persona | own | someone_elses | background |
+| --- | --- | --- | --- |
+| `anonymous` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `signed_in_non_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_member` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `community_contributor` | n/a | allow <sub>invite_permission</sub> | allow <sub>invite_permission</sub> |
+| `community_organizer` | n/a | allow <sub>invite_permission</sub> | allow <sub>invite_permission</sub> |
+| `platform_manager` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `platform_steward` | n/a | deny <sub>default_deny</sub> | deny <sub>default_deny</sub> |
+| `safety_reviewer` (pending) | pending | pending | pending |
+| `remote_operator` (pending) | pending | pending | pending |
+| `support_grantee` (pending) | pending | pending | pending |
+| `record_owner` | allow <sub>own_pending</sub> | n/a | n/a |
+| `blocked_user` | n/a | n/a | n/a |
 
 <details><summary>Reasons</summary>
 

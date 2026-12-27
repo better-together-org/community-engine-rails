@@ -127,9 +127,7 @@ module BetterTogether
     end
 
     def set_pages
-      @pages = ::BetterTogether::Page.all.includes(
-        :string_translations
-      )
+      @pages = policy_scope(::BetterTogether::Page)
     end
 
     def navigation_area

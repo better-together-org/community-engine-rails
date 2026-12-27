@@ -1,0 +1,11 @@
+{
+  "name": "background_community_profile_tab_before",
+  "device": "mobile",
+  "url": "/en/p/manager-example-test",
+  "title": "Platform Steward | People | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "background_communities",
+  "flow": "background_community_profile_tab",
+  "source_spec": "./spec/docs_screenshots/better_together/background_communities_spec.rb"
+}
