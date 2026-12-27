@@ -12,8 +12,9 @@ module BetterTogether
       # next_occurrence_at (not starts_at): override- and recurrence-aware —
       # see Event#refresh_next_occurrence_at! — so a recurring event whose
       # original starts_at is long past still sorts correctly as upcoming.
-      @upcoming_events = @calendar.events.upcoming.order(:next_occurrence_at)
-      @past_events = @calendar.events.past.order(next_occurrence_at: :desc)
+      events = visible_calendar_events
+      @upcoming_events = events.upcoming.order(:next_occurrence_at)
+      @past_events = events.past.order(next_occurrence_at: :desc)
       # Grid views (month/week/day) need every occurrence in range, not just
       # upcoming, since navigating to a past month/week/day must still show
       # its events — expanded via CalendarOccurrenceExpander so a recurring
@@ -22,7 +23,7 @@ module BetterTogether
       # bounded regardless of how far into the past/future the grid is
       # navigated.
       @calendar_events = BetterTogether::CalendarOccurrenceExpander.call(
-        events: @calendar.events.includes(:recurrence, cover_image_attachment: :blob),
+        events: events.includes(:recurrence, cover_image_attachment: :blob),
         window_start: calendar_window_start,
         window_end: calendar_window_end
       )
@@ -55,7 +56,7 @@ module BetterTogether
         authorize @calendar
       end
 
-      events = @calendar.events.includes(:creator, :recurrence).order(:starts_at)
+      events = feed_events.includes(:creator, :recurrence).order(:starts_at)
 
       cache_feed(events)
 
@@ -127,6 +128,18 @@ module BetterTogether
 
       # Set ETag and Last-Modified headers for conditional GET support
       apply_feed_validators([@calendar.updated_at, events.maximum(:updated_at)].compact.max)
+    end
+
+    # A subscription token carries no viewer, so its feed lists the whole calendar.
+    def feed_events
+      params[:token].present? ? @calendar.events : visible_calendar_events
+    end
+
+    # Being able to open a calendar does not open its draft or private events.
+    def visible_calendar_events
+      visible = policy_scope(BetterTogether::Event).except(:includes, :preload, :eager_load, :order)
+                                                   .reselect(BetterTogether::Event.arel_table[:id])
+      @calendar.events.where(id: visible)
     end
 
     # simple_calendar's month/week/day grids all read the same params[:start_date]

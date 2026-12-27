@@ -94,6 +94,7 @@ module BetterTogether
         authorize resource_class, :search_blocks? if resource_klass <= BetterTogether::Content::Block
 
         scope = policy_scope(resource_klass)
+        scope = scope.foreground if resource_klass <= BetterTogether::Community
         scope = search_term.present? ? search_scope(scope, search_term) : browse_order(resource_klass, scope)
         records = scope.limit(50).to_a
         # Read again: the search join loads only matching translations, and labels need them all at once.

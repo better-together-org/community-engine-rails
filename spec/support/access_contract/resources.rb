@@ -47,6 +47,14 @@ module AccessContractProbe
 
       private
 
+      # A person's own community: it gets the community personas and its person holds the Organizer role.
+      def background_community(owner)
+        community = owner.person.community
+        world.join(community, owner.person, 'community_organizer')
+        world.join_personas(community)
+        community
+      end
+
       def policy_class = self.class::POLICY.constantize
       def model_class = self.class::MODEL.constantize
 
@@ -111,6 +119,7 @@ module AccessContractProbe
           world.join_personas(community)
           [privacy, community]
         end
+        @communities['background'] = background_community(@owner)
       end
     end
 
@@ -124,10 +133,12 @@ module AccessContractProbe
         'edit' => %i[edit? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
       }.freeze
 
-      def record_for(target, _state)
-        return @membership unless target == :new
+      def record_for(target, state)
+        membership = state == 'background' ? @background_membership : @membership
+        return membership unless target == :new
 
-        BetterTogether::PersonCommunityMembership.new(joinable: @community, member: @target.person, role: @membership.role)
+        BetterTogether::PersonCommunityMembership.new(joinable: membership.joinable, member: @target.person,
+                                                      role: membership.role)
       end
 
       def owner_for(_state) = @target
@@ -139,6 +150,7 @@ module AccessContractProbe
         world.join_personas(@community)
         @target = world.new_user
         @membership = world.join(@community, @target.person, 'community_member')
+        @background_membership = world.join(background_community(world.new_user), @target.person, 'community_member')
       end
 
       def applicable?(persona, state)
@@ -160,7 +172,7 @@ module AccessContractProbe
         'destroy' => %i[destroy? subject], 'resend' => %i[resend? subject], 'scope' => :scope
       }.freeze
 
-      def record_for(_target, _state) = @invitation
+      def record_for(_target, state) = state == 'background' ? @background_invitation : @invitation
       def owner_for(_state) = @inviter
 
       private
@@ -171,6 +183,9 @@ module AccessContractProbe
         @inviter = world.new_user
         @invitation = create(:better_together_community_invitation, invitable: @community, inviter: @inviter.person,
                                                                     status: 'pending')
+        @background_invitation = create(:better_together_community_invitation,
+                                        invitable: background_community(world.new_user), inviter: @inviter.person,
+                                        status: 'pending')
       end
 
       def applicable?(persona, state)

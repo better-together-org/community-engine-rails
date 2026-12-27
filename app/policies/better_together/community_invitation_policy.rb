@@ -7,7 +7,7 @@ module BetterTogether
     INVITE_PERMISSIONS = %w[invite_community_members manage_community_members manage_community_roles].freeze
 
     def create?
-      super && may_offer_role?
+      super && may_offer_role? && !background_invitable?
     end
 
     # An inviter keeps their own pending invitation: they can see, resend and withdraw it.
@@ -16,7 +16,7 @@ module BetterTogether
     end
 
     def resend?
-      (super || own_pending_invitation?) && may_offer_role?
+      (super || own_pending_invitation?) && may_offer_role? && !background_invitable?
     end
 
     # Scope class for filtering community invitations based on user permissions
@@ -46,6 +46,10 @@ module BetterTogether
     end
 
     private
+
+    def background_invitable?
+      record.try(:invitable).try(:background?) || false
+    end
 
     def may_offer_role?
       !record.respond_to?(:role_within?) || record.role_within?(agent)
