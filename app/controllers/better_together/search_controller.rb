@@ -73,7 +73,9 @@ module BetterTogether
     end
 
     def visible_records_for(model_class, records)
-      visible_ids = stripped_policy_scope(model_class).where(id: records.map(&:id)).pluck(:id)
+      scope = stripped_policy_scope(model_class)
+      scope = scope.foreground if model_class <= BetterTogether::Community
+      visible_ids = scope.where(id: records.map(&:id)).pluck(:id)
       records.select { |record| visible_ids.include?(record.id) }
     rescue ActiveRecord::EagerLoadPolymorphicError, Pundit::Error, NoMethodError
       records.select { |record| search_record_visible?(record) }

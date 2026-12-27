@@ -128,7 +128,7 @@ jobs:
           "${RESOLVER}" --pr "${PR}" --phase commit --apply
 
       - name: Tell the pull request
-        if: steps.merge.outputs.merged == 'true'
+        if: steps.merge.outputs.merged == 'true' && steps.merge.outputs.regenerate_only != 'true'
         env:
           GH_TOKEN: ${{ secrets.BTS_ROBOT_PUSH_TOKEN }}
           BASE: ${{ steps.merge.outputs.base }}

@@ -20,6 +20,7 @@ module BetterTogether
       # The communities located here, through the viewer's policy scope so visibility never widens.
       def show
         @located_communities = policy_scope(::BetterTogether::Community)
+                               .foreground
                                .located_in(@geography_settlement)
                                .with_translations
                                .order(:identifier)

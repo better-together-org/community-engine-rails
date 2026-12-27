@@ -20,9 +20,17 @@ module BetterTogether
         return if membership.class.current.where(member_id: membership.member_id, joinable_id: membership.joinable_id)
                             .exists?
 
+        applications = applications_for(membership)
+        # Most places have no sign-in app, and a community can lose many members at once.
+        revoke!(user_id: user.id, applications:) if applications.exists?
+      end
+
+      def applications_for(membership)
         column = membership.is_a?(BetterTogether::PersonPlatformMembership) ? :platform_id : :community_id
-        revoke!(user_id: user.id,
-                applications: BetterTogether::OauthApplication.where(column => membership.joinable_id))
+        ids = [membership.joinable_id]
+        # An app with no platform belongs to the host platform (see OauthApplication#usable_on?).
+        ids << nil if column == :platform_id && membership.joinable&.host?
+        BetterTogether::OauthApplication.where(column => ids)
       end
     end
   end

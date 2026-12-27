@@ -13,7 +13,8 @@ RSpec.describe 'Registering a sign-in app', :as_platform_manager do
   def register
     post routes.personal_oauth_applications_path(locale: I18n.default_locale),
          params: { oauth_application: attributes }
-    BetterTogether::OauthApplication.find_by(name: 'Partner app')
+    # The newest one: an interrupted earlier run can leave an app of the same name behind.
+    BetterTogether::OauthApplication.where(name: 'Partner app').order(:created_at).last
   end
 
   it 'saves the scopes ticked on the form' do
