@@ -47,6 +47,8 @@
               - applications
       '401':
         $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
   post:
     tags:
     - OAuth applications
@@ -102,6 +104,8 @@
               - application
       '401':
         $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
       '422':
         description: Invalid application
 /api/oauth_applications/{id}:
@@ -141,6 +145,8 @@
               - application
       '401':
         $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
       '404':
         $ref: '#/components/responses/NotFound'
   patch:
@@ -197,6 +203,8 @@
               - application
       '401':
         $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
       '404':
         $ref: '#/components/responses/NotFound'
       '422':
@@ -217,5 +225,7 @@
         description: Deleted
       '401':
         $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
       '404':
         $ref: '#/components/responses/NotFound'

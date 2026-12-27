@@ -93,6 +93,11 @@ module BetterTogether
 
         private
 
+        # An API client gets a status, not the redirect the HTML screens use.
+        def user_not_authorized(_exception)
+          render json: { error: 'Forbidden' }, status: :forbidden
+        end
+
         def set_application
           @application = current_user.person.oauth_applications.find(params[:id])
         rescue ActiveRecord::RecordNotFound

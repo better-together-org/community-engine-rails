@@ -5649,6 +5649,8 @@ paths:
                 - applications
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
     post:
       tags:
       - OAuth applications
@@ -5724,6 +5726,8 @@ paths:
                 - application
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '422':
           description: Invalid application
   "/api/oauth_applications/{id}":
@@ -5781,6 +5785,8 @@ paths:
                 - application
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
     patch:
@@ -5857,6 +5863,8 @@ paths:
                 - application
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
         '422':
@@ -5879,6 +5887,8 @@ paths:
           description: Deleted
         '401':
           "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
         '404':
           "$ref": "#/components/responses/NotFound"
   "/api/v1/authorships":
