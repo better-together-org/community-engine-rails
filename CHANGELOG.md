@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Background communities
+
+- A person's own community is now plumbing: it is left out of community lists, pickers, search, the profile
+  Communities tab and API lists, and has no edit, member, role, invite, join or delete controls. Memberships and
+  permissions are unchanged. Host apps mark their own owners with `include BetterTogether::BackgroundCommunityOwner`.
+
 ### Security
 
 - Access checks tightened in invitations, the API, OAuth applications and tokens, private member names, offers and
