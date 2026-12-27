@@ -6,6 +6,10 @@ module BetterTogether
       # Controller for managing OAuth applications via the API
       # Allows users to register and manage applications that access the API
       class ApplicationsController < BetterTogether::ApplicationController
+        include BetterTogether::Api::TokenlessRequests
+
+        accepts_bearer_without_csrf
+
         # Use api_user scope — this controller lives under /api/ where devise_for :users
         # inside namespace :api creates the :api_user Devise/Warden scope.
         before_action :authenticate_api_user!
@@ -89,6 +93,11 @@ module BetterTogether
 
         private
 
+        # An API client gets a status, not the redirect the HTML screens use.
+        def user_not_authorized(_exception)
+          render json: { error: 'Forbidden' }, status: :forbidden
+        end
+
         def set_application
           @application = current_user.person.oauth_applications.find(params[:id])
         rescue ActiveRecord::RecordNotFound
@@ -115,7 +124,7 @@ module BetterTogether
             confidential: app.confidential,
             created_at: app.created_at
           }
-          data[:secret] = app.secret if include_secret
+          data[:secret] = app.plaintext_secret if include_secret # app.secret is the stored hash
           { application: data }
         end
 

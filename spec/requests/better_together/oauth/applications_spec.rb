@@ -52,6 +52,7 @@ RSpec.describe 'OAuth Applications API', :as_user do
              params: { oauth_application: { name: 'Off', redirect_uri: 'https://example.com/callback' } }.to_json,
              headers: auth_headers
       end.not_to change(BetterTogether::OauthApplication, :count)
+      expect(response).to have_http_status(:forbidden)
     end
 
     it 'creates a new OAuth application' do

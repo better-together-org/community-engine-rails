@@ -1,0 +1,22 @@
+%% Which authentication and OAuth application requests may run without a CSRF token.
+flowchart TD
+    REQ([Request to an /api auth or OAuth application action]) --> SAFE{GET or HEAD?}
+    SAFE -->|Yes| NORMAL[Runs normally]
+    SAFE -->|No| TOKEN{Valid CSRF token?}
+    TOKEN -->|Yes| NORMAL
+    TOKEN -->|No| WHICH{Which action?}
+
+    WHICH -->|OAuth applications| BEARER{Authorization header<br/>starts with Bearer?}
+    WHICH -->|Sign-up, confirmation request,<br/>password reset request or change| JSON{Content-Type is JSON<br/>or JSON:API?}
+    WHICH -->|Any other action| REFUSE[Refused: 422]
+
+    BEARER -->|Yes| NULL[Runs with an empty session<br/>and no cookies]
+    BEARER -->|No| REFUSE
+    JSON -->|Yes| NULL
+    JSON -->|No| REFUSE
+
+    NULL --> AUTH{Action needs sign-in?}
+    AUTH -->|Yes| JWT{Valid sign-in token?}
+    AUTH -->|No| RUN[Action runs]
+    JWT -->|Yes| RUN
+    JWT -->|No| UNAUTH[Refused: 401]
