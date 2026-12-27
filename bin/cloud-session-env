@@ -181,8 +181,10 @@ cmd_diagrams() {
   log 'exporting DBML and the full-schema ERD'
   env $(host_ruby_env) CHROME_PATH="$chrome" bin/export_schema_diagrams --skip-subsystems
 
-  log 'exporting subsystem inventory and ERD sources (dev DB)'
-  RAILS_ENV=development cmd_run ./bin/dummy bundle exec rails runner export_subsystem_diagrams.rb
+  log 'exporting subsystem inventory and ERD sources (test DB built from schema.rb)'
+  local scratch=(env RAILS_ENV=test CE_WORKTREE_DB_SUFFIX=_dg)
+  cmd_run ./bin/dummy "${scratch[@]}" bundle exec rails db:drop db:create db:schema:load
+  cmd_run ./bin/dummy "${scratch[@]}" bundle exec rails runner export_subsystem_diagrams.rb
 
   local files=("$@")
   if [[ ${#files[@]} -eq 0 ]]; then
