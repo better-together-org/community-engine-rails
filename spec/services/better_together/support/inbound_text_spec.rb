@@ -31,6 +31,12 @@ RSpec.describe BetterTogether::Support::InboundText do
     end
   end
 
+  it 'drops Ukrainian quotes with a short date or either verb ending' do
+    ['10.01.24 14:00, Іван пише:', '10.01.2024, Іван написав(-ла):', '10.01.24, Іван написав(ла):'].each do |marker|
+      expect(described_class.written("Thanks.\n\n#{marker}\nOlder text")).to eq('Thanks.')
+    end
+  end
+
   it 'keeps a Ukrainian sentence that mentions what was written' do
     body = "У 2 листі я написала таке:\nпароль не працює"
 
