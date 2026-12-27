@@ -1,7 +1,11 @@
 <% policy = policy(@support_request) %>
 <div class="container my-4" id="<%= dom_id(@support_request) %>">
   <nav aria-label="<%= t('.breadcrumb') %>">
-    <%= link_to t('better_together.support_requests.index.heading'), better_together.support_requests_path, id: 'support-requests-link' %>
+    <% if @support_request.sent_to_operator? && !policy.requester? %>
+      <%= link_to t('better_together.support_queue.tabs.operator'), better_together.operator_support_queue_path, id: 'support-operator-link' %>
+    <% else %>
+      <%= link_to t('better_together.support_requests.index.heading'), better_together.support_requests_path, id: 'support-requests-link' %>
+    <% end %>
   </nav>
   <h1 class="my-3 text-break" id="<%= dom_id(@support_request, :subject) %>"><%= @support_request.subject %></h1>
   <p>

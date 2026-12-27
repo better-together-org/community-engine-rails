@@ -172,6 +172,9 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
       end
       scope 'support/queue', controller: 'support_queue' do
         get '/', action: :index, as: :support_queue
+        get 'operator', action: :operator, as: :operator_support_queue
+        get ':id/escalate', controller: 'support_escalations', action: :new, as: :new_escalate_support_queue_item
+        post ':id/escalate', controller: 'support_escalations', action: :create, as: :escalate_support_queue_item
         get ':id', action: :show, as: :support_queue_item
         post ':id/claim', action: :claim, as: :claim_support_queue_item
         patch ':id', action: :update, as: :update_support_queue_item

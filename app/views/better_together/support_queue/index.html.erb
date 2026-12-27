@@ -1,5 +1,6 @@
 <div class="container my-4" id="support-queue">
   <h1><%= t('.heading') %></h1>
+  <%= render 'tabs', current: :received %>
 
   <%= form_with url: better_together.support_queue_path, method: :get, id: 'support-queue-filters', class: 'row g-2 align-items-end mb-3' do %>
     <div class="col-12 col-md-auto">

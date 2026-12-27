@@ -1,0 +1,32 @@
+<div class="container my-4" id="new-support-escalation">
+  <nav aria-label="<%= t('better_together.support_requests.show.breadcrumb') %>">
+    <%= link_to @support_request.subject, better_together.support_queue_item_path(@support_request), id: 'escalated-request-link' %>
+  </nav>
+  <h1 class="my-3"><%= t('.heading') %></h1>
+  <p id="support-escalation-recipient"><%= t('.recipient', platform: @operator.name) %></p>
+
+  <%= form_with url: better_together.escalate_support_queue_item_path(@support_request), scope: :escalation, id: 'support-escalation-form' do |form| %>
+    <div class="mb-3">
+      <label class="form-label" for="escalation_subject"><%= t('better_together.support.fields.subject') %></label>
+      <input class="form-control" type="text" id="escalation_subject" name="escalation[subject]" maxlength="200" required value="<%= @subject || @support_request.subject %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="escalation_note"><%= t('.note') %></label>
+      <textarea class="form-control" id="escalation_note" name="escalation[note]" rows="5" maxlength="10000" required><%= @note %></textarea>
+    </div>
+    <fieldset class="mb-3" id="support-escalation-messages">
+      <legend class="h6"><%= t('.copy_heading') %></legend>
+      <p class="form-text"><%= t('.copy_hint') %></p>
+      <% @messages.each do |message| %>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" name="escalation[message_ids][]" value="<%= message.id %>" id="<%= dom_id(message, :copy) %>">
+          <label class="form-check-label text-break" for="<%= dom_id(message, :copy) %>">
+            <span class="d-block small text-body-secondary"><%= message.author&.name || (@support_request.guest_name if message.from_guest?) || t('better_together.support_requests.show.unknown_author') %></span>
+            <%= truncate(message.body, length: 300) %>
+          </label>
+        </div>
+      <% end %>
+    </fieldset>
+    <button type="submit" class="btn btn-primary" id="submit-support-escalation-btn"><%= t('.submit') %></button>
+  <% end %>
+</div>

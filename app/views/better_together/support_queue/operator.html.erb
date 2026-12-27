@@ -1,0 +1,28 @@
+<div class="container my-4" id="support-operator-queue">
+  <h1><%= t('better_together.support_queue.index.heading') %></h1>
+  <%= render 'tabs', current: :operator %>
+
+  <% if @operator %>
+    <p><%= t('.intro', platform: @operator.name) %></p>
+    <%= link_to t('.ask'), better_together.new_support_request_path, id: 'ask-operator-btn', class: 'btn btn-primary mb-3' %>
+  <% else %>
+    <div class="alert alert-info" id="support-no-operator"><%= t('.no_operator') %></div>
+  <% end %>
+
+  <% if @support_requests.empty? %>
+    <p id="support-operator-empty"><%= t('.empty') %></p>
+  <% else %>
+    <ul class="list-group" id="support-operator-list">
+      <% @support_requests.each do |support_request| %>
+        <li class="list-group-item d-flex flex-wrap justify-content-between gap-2" id="<%= dom_id(support_request) %>">
+          <%= link_to support_request.subject, better_together.support_request_path(support_request), class: 'support-operator-link text-break' %>
+          <span>
+            <%= render 'better_together/support_requests/status_badge', support_request: support_request %>
+            <time class="text-body-secondary small ms-2" datetime="<%= support_request.updated_at.iso8601 %>"><%= l(support_request.updated_at, format: :short) %></time>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+    <%= paginate @support_requests %>
+  <% end %>
+</div>

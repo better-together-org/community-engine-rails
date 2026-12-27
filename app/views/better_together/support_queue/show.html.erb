@@ -26,6 +26,19 @@
     </div>
 
     <div class="col-12 col-lg-4" id="support-request-staff-actions">
+      <% if @escalations.present? %>
+        <ul class="list-unstyled" id="support-escalations">
+          <% @escalations.each do |escalation| %>
+            <li class="mb-1">
+              <%= link_to t('.asked_operator'), better_together.support_request_path(escalation), class: 'support-escalation-link' %>
+              <%= render 'better_together/support_requests/status_badge', support_request: escalation %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+      <% if policy(@support_request).escalate? %>
+        <%= link_to t('.escalate'), better_together.new_escalate_support_queue_item_path(@support_request), id: 'escalate-support-request-btn', class: 'btn btn-outline-primary mb-3 d-block' %>
+      <% end %>
       <% unless @support_request.assignee_id == current_person.id %>
         <%= button_to t('.claim'), better_together.claim_support_queue_item_path(@support_request), id: 'claim-support-request-btn', class: 'btn btn-primary mb-3' %>
       <% end %>
