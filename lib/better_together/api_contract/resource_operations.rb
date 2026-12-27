@@ -84,14 +84,9 @@ module BetterTogether
       end
 
       def security(action)
-        signed_in = [{ 'bearer_auth' => [] }, { 'oauth2' => scopes(action) }]
+        signed_in = Security.signed_in("better_together/api/v1/#{schema.name}", action)
         # A public operation still uses a credential when one is sent.
         Array(schema.settings['public']).include?(action) ? [{}, *signed_in] : signed_in
-      end
-
-      def scopes(action)
-        controller = "better_together/api/v1/#{schema.name}_controller".camelize.constantize
-        controller.required_scopes_for_action(action).map(&:to_s).sort
       end
 
       def responses(action)

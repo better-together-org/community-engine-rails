@@ -27,6 +27,9 @@ RSpec.describe 'API contract conformance, people and membership', :skip_host_set
 
   it 'DOC-3 creates a membership as documented' do
     role = BetterTogether::Role.find_by!(identifier: 'community_member')
+    # A manager can only add someone who belongs to the platform.
+    create(:better_together_person_platform_membership, member: other, joinable: configure_host_platform,
+                                                        status: 'active')
     post '/api/v1/person_community_memberships', headers: headers, params: data_body(
       'person_community_memberships', {},
       relationships: { member: { data: { type: 'people', id: other.id } },
