@@ -1,0 +1,30 @@
+<% new_record = meeting.new_record? %>
+<% prefix = new_record ? 'new_board_meeting' : "edit_#{dom_id(meeting)}" %>
+<%= form_with scope: :governance_meeting, method: (new_record ? :post : :patch), data: { turbo: false },
+              url: (new_record ? community_governance_meetings_path(body) : community_governance_meeting_path(body, meeting)),
+              id: "#{prefix}_form", class: 'row g-3 mt-1' do |form| %>
+  <% [[:kind, governance_options('meetings.kinds', BetterTogether::GovernanceMeeting::KINDS), meeting.kind, false],
+      [:event_id, governance_record_options(choices[:events], meeting.event), meeting.event_id, new_record],
+      [:agenda_page_id, governance_record_options(choices[:pages], meeting.agenda_page), meeting.agenda_page_id, false],
+      [:minutes_page_id, governance_record_options(choices[:pages], meeting.minutes_page), meeting.minutes_page_id, false]].each do |field, options, value, required| %>
+    <div class="col-md-6">
+      <%= form.label field, t("better_together.governance.meetings.fields.#{field}"), for: "#{prefix}_#{field}", class: 'form-label' %>
+      <%= form.select field, options_for_select(options, value),
+                      { include_blank: field != :kind }, id: "#{prefix}_#{field}", class: 'form-select', required: required %>
+    </div>
+  <% end %>
+  <div class="col-md-4">
+    <%= form.label :notice_sent_on, t('better_together.governance.meetings.notice_sent_on'), for: "#{prefix}_notice_sent_on", class: 'form-label' %>
+    <%= form.date_field :notice_sent_on, value: meeting.notice_sent_on, id: "#{prefix}_notice_sent_on", class: 'form-control' %>
+  </div>
+  <% %i[attendance_count quorum_required].each do |field| %>
+    <div class="col-md-4">
+      <%= form.label field, t("better_together.governance.meetings.fields.#{field}"), for: "#{prefix}_#{field}", class: 'form-label' %>
+      <%= form.number_field field, value: meeting.public_send(field), min: 0, step: 1, id: "#{prefix}_#{field}", class: 'form-control' %>
+    </div>
+  <% end %>
+  <div class="col-12">
+    <%= form.submit t("better_together.governance.meetings.#{new_record ? 'record' : 'save'}"),
+                    id: "#{prefix}_submit", class: 'btn btn-primary' %>
+  </div>
+<% end %>

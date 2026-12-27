@@ -124,4 +124,43 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
                                       }
     ) { visit_board }
   end
+
+  # The capture block runs once per device, so the meeting is recorded only the first time.
+  def record_meeting
+    return if BetterTogether::GovernanceMeeting.exists?(body_id: board.id)
+
+    minutes = create(:better_together_page, platform: host_platform, title: 'Annual meeting minutes', privacy: 'public')
+    event = create(:better_together_event, platform: host_platform, name: 'Annual general meeting', privacy: 'public',
+                                           starts_at: Time.utc(2026, 3, 7, 18), ends_at: Time.utc(2026, 3, 7, 20))
+    create(:better_together_governance_meeting, body: board, event:, kind: 'annual', attendance_count: 34,
+                                                quorum_required: 20, notice_sent_on: Date.new(2026, 2, 14),
+                                                minutes_page: minutes)
+  end
+
+  def visit_meetings
+    record_meeting
+    visit_board
+    page.execute_script("document.querySelector('#board-meetings').scrollIntoView({ block: 'start' })")
+  end
+
+  def capture_meetings(name, **)
+    BetterTogether::CapybaraScreenshotEngine.capture(name, device: :both, metadata: metadata(name), **) do
+      visit_meetings
+    end
+  end
+
+  it('captures plain meetings') { capture_meetings('governance_board_meetings_plain') }
+
+  it 'captures meetings' do
+    capture_meetings('governance_board_meetings',
+                     callouts: [{ id: 'meetings', selector: '#board-meetings-list', title: 'Meetings',
+                                  bullets: ['Notice, head count against quorum, and minutes.'] }],
+                     narrative: {
+                       title: 'Board tab, meetings',
+                       audience: %w[community_organizer developer],
+                       journey_step: 'As a records keeper, I record an annual general meeting.',
+                       callouts: [{ id: 'meetings', title: 'Meetings', description: 'Only records keepers see them.' }],
+                       accessibility_notes: 'Each meeting has a heading and labelled details.'
+                     })
+  end
 end

@@ -34,6 +34,11 @@ erDiagram
   EXT_PLATFORM_CONNECTION ||--o{ FEDERATION_CONTENT_GRANTS : "platform_connection / platform_connection_id"
   EXT_PLATFORM o|--o{ GOVERNANCE_MANDATES : "platform / platform_id"
   EXT_PERSON_COMMUNITY_MEMBERSHIP ||--o{ GOVERNANCE_MANDATES : "membership / membership_id"
+  EXT_PLATFORM o|--o{ GOVERNANCE_MEETINGS : "platform / platform_id"
+  COMMUNITIES ||--o{ GOVERNANCE_MEETINGS : "body / body_id"
+  EXT_EVENT o|--o{ GOVERNANCE_MEETINGS : "event / event_id"
+  EXT_PAGE o|--o{ GOVERNANCE_MEETINGS : "agenda_page / agenda_page_id"
+  EXT_PAGE o|--o{ GOVERNANCE_MEETINGS : "minutes_page / minutes_page_id"
   EXT_PLATFORM o|--o{ COMMUNITIES : "platform / platform_id"
   EXT_PERSON o|--o{ COMMUNITIES : "creator / creator_id"
   EXT_COMMUNITY o|--o{ COMMUNITIES : "governed_community / governed_community_id"
@@ -288,6 +293,19 @@ erDiagram
     kind string
     seat_type string
     start_precision string
+  }
+
+  GOVERNANCE_MEETINGS {
+    agenda_page_id uuid
+    body_id uuid
+    event_id uuid
+    minutes_page_id uuid
+    platform_id uuid
+    kind string
+    attendance_count integer
+    quorum_required integer
+    held_on date
+    notice_sent_on date
   }
 
   COMMUNITIES {
@@ -694,6 +712,10 @@ erDiagram
   }
 
   EXT_PERSON_COMMUNITY_MEMBERSHIP {
+    string export_ref
+  }
+
+  EXT_PAGE {
     string export_ref
   }
 

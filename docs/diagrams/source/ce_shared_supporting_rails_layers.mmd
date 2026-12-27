@@ -265,6 +265,11 @@ classDiagram
       models: GovernanceMandate
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__GovernanceMeetingsController["GovernanceMeetingsController"] {
+      <<Controller>>
+      models: GovernanceMeeting
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__HostJobsController["HostJobsController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -550,6 +555,12 @@ classDiagram
       table: better_together_governance_mandates
       concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: target: seat, target: conferred_by, owner: seeds
+    }
+    class BetterTogether__GovernanceMeeting["GovernanceMeeting"] {
+      <<Model>>
+      table: better_together_governance_meetings
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
     }
     class BetterTogether__GoverningBody["GoverningBody"] {
       <<Model>>
@@ -843,6 +854,8 @@ classDiagram
   BetterTogether__Geography__StatesController --|> BetterTogether__ApplicationController
   BetterTogether__GovernanceMandatesController ..> BetterTogether__GovernanceMandate : manages
   BetterTogether__GovernanceMandatesController --|> BetterTogether__ApplicationController
+  BetterTogether__GovernanceMeetingsController ..> BetterTogether__GovernanceMeeting : manages
+  BetterTogether__GovernanceMeetingsController --|> BetterTogether__ApplicationController
   BetterTogether__HostJobsController --|> BetterTogether__ApplicationController
   BetterTogether__Joatu__CategoriesController --|> BetterTogether__CategoriesController
   BetterTogether__Joatu__HubController --|> BetterTogether__ApplicationController
@@ -921,6 +934,11 @@ classDiagram
   BetterTogether__FederationContentGrant --> BetterTogether__PlatformConnection : platform_connection
   BetterTogether__GovernanceMandate --> BetterTogether__Platform : platform
   BetterTogether__GovernanceMandate --> BetterTogether__PersonCommunityMembership : membership
+  BetterTogether__GovernanceMeeting --> BetterTogether__Platform : platform
+  BetterTogether__GovernanceMeeting --> BetterTogether__GoverningBody : body
+  BetterTogether__GovernanceMeeting --> BetterTogether__Event : event
+  BetterTogether__GovernanceMeeting --> BetterTogether__Page : agenda_page
+  BetterTogether__GovernanceMeeting --> BetterTogether__Page : minutes_page
   BetterTogether__GoverningBody --> BetterTogether__Platform : platform
   BetterTogether__GoverningBody --> BetterTogether__Person : creator
   BetterTogether__GoverningBody --> BetterTogether__Community : governed_community

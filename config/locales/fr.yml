@@ -2330,6 +2330,39 @@ fr:
         elected: Élu
         ex_officio: D'office
         member: Membre
+      meetings:
+        agenda: Ordre du jour
+        attendance: Présence
+        edit: Modifier la réunion
+        empty: Aucune réunion enregistrée.
+        event: Événement
+        fields:
+          agenda_page_id: Page de l’ordre du jour
+          attendance_count: Nombre de présents
+          event_id: Événement
+          kind: Type de réunion
+          minutes_page_id: Page du procès-verbal
+          quorum_required: Quorum requis
+        heading: Réunions
+        hidden: Lié, mais vous ne pouvez pas le consulter
+        kinds:
+          annual: Assemblée générale annuelle
+          board: Réunion du conseil
+          special: Assemblée générale extraordinaire
+        minutes: Procès-verbal
+        not_recorded: Non consigné
+        notice_sent_on: Avis envoyé le
+        privacy: Seules les personnes qui tiennent ces registres voient cette liste.
+          La présence est un décompte, sans noms.
+        quorum_met: "%{number} présents ; quorum de %{required} atteint"
+        quorum_missed: "%{number} présents ; quorum de %{required} non atteint"
+        quorum_unknown: "%{number} présents ; aucun quorum consigné"
+        record: Enregistrer la réunion
+        recorded: Réunion enregistrée.
+        remove: Retirer la réunion
+        removed: Réunion retirée.
+        save: Sauvegarder la réunion
+        updated: Réunion mise à jour.
       precisions:
         day: Jour
         month: Mois

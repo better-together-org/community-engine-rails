@@ -1,0 +1,12 @@
+%% Who records a meeting, and in what order.
+flowchart TD
+  S[Secretary or steward] --> E[Create the meeting event and send notice]
+  E --> M[Hold the meeting and count who attends]
+  M --> R[Record the meeting on the Board tab: event, kind, notice date, count, quorum]
+  R --> Q{Count reaches quorum?}
+  Q -->|yes| OK[Shown as quorum met]
+  Q -->|no| NO[Shown as not met, nothing is blocked]
+  R --> P[Link agenda and minutes pages]
+  P --> V{Minutes page published?}
+  V -->|yes| PUB[Readers allowed by the page can read them]
+  V -->|no| KEEP[Only people who can edit or view the page]

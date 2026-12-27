@@ -1,0 +1,11 @@
+erDiagram
+    COMMUNITY ||--o{ GOVERNANCE_MEETING : "body"
+    EVENT |o--o| GOVERNANCE_MEETING : "held as"
+    PAGE |o--o{ GOVERNANCE_MEETING : "agenda, minutes"
+    GOVERNANCE_MEETING {
+        string kind
+        date held_on
+        date notice_sent_on
+        int attendance_count
+        int quorum_required
+    }

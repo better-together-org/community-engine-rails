@@ -2334,6 +2334,39 @@ uk:
         elected: Обрано
         ex_officio: За посадою
         member: Член
+      meetings:
+        agenda: Порядок денний
+        attendance: Присутність
+        edit: Редагувати засідання
+        empty: Засідань ще не записано.
+        event: Подія
+        fields:
+          agenda_page_id: Сторінка порядку денного
+          attendance_count: Кількість присутніх
+          event_id: Подія
+          kind: Вид засідання
+          minutes_page_id: Сторінка протоколу
+          quorum_required: Потрібний кворум
+        heading: Засідання
+        hidden: Пов’язано, але ви не можете це переглянути
+        kinds:
+          annual: Щорічні загальні збори
+          board: Засідання правління
+          special: Позачергові загальні збори
+        minutes: Протокол
+        not_recorded: Не записано
+        notice_sent_on: Повідомлення надіслано
+        privacy: Цей список бачать лише ті, хто веде ці записи. Присутність враховується
+          кількістю, без імен.
+        quorum_met: 'Присутні: %{number}; кворум %{required} досягнуто'
+        quorum_missed: 'Присутні: %{number}; кворум %{required} не досягнуто'
+        quorum_unknown: 'Присутні: %{number}; кворум не записано'
+        record: Записати засідання
+        recorded: Засідання записано.
+        remove: Видалити засідання
+        removed: Засідання видалено.
+        save: Зберегти засідання
+        updated: Засідання оновлено.
       precisions:
         day: День
         month: Місяць
