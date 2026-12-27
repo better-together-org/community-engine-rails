@@ -1,0 +1,69 @@
+<div id="members" class="tab-pane fade" role="tabpanel" aria-labelledby="members-tab">
+  <%= render 'better_together/shared/invitation_panel',
+    invitable: @community,
+    invitation_class: BetterTogether::CommunityInvitation,
+    invitation_path: better_together.community_invitations_path(community_id: @community.slug),
+    available_people_path: better_together.available_people_community_invitations_path(@community.slug, format: :json),
+    panel_title_key: 'better_together.invitations.community_panel.title',
+    additional_fields: {
+      role_id: {
+        label: t('better_together.invitations.select_role', default: 'Role'),
+        helper_method: 'role_select_field',
+        resource_type: 'BetterTogether::Community'
+      }
+    } %>
+
+<% sample_invitation = BetterTogether::CommunityInvitation.new(invitable: @community, inviter: current_person) %>
+<% if policy(sample_invitation).create? %>
+  <%= render 'better_together/shared/invitations_table',
+      invitations: @invitations,
+      title: t('better_together.invitations.title', default: 'Invitations'),
+      tbody_id: 'community_invitations_table_body',
+      resend_path_proc: ->(invitation) { better_together.resend_community_invitation_path(@community, invitation) },
+      destroy_path_proc: ->(invitation) { better_together.community_invitation_path(@community, invitation) } %>
+<% end %>
+
+<% if policy(@community.person_community_memberships.new).create? %>
+  <!-- Add Member Button -->
+  <div class="mb-3" data-controller="better_together--new-person-community-membership">
+    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addMemberModal">
+      <i class="fas fa-user-plus"></i> <%= t('globals.add_member') %>
+    </button>
+
+    <!-- Add Member Modal -->
+    <div class="modal fade" id="addMemberModal" tabindex="-1" aria-labelledby="addMemberModalLabel" data-better_together--new-person-community-membership-target="modal" data-action="turbo:submit-end->better_together--new-person-community-membership#handleSuccess">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addMemberModalLabel"><%= t('better_together.communities.show.members.add_member_modal.title') %></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('better_together.communities.show.members.add_member_modal.close') %>"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Your form or other modal content here -->
+            <%= form_with model: [ @resource, ::BetterTogether::PersonCommunityMembership.new ], url: community_person_community_memberships_path(@resource.id), data: { turbo_frame: "modal_form" }, local: true do |form| %>
+              <!-- Rendering error messages here -->
+              <%= turbo_frame_tag 'form_errors' %>
+
+              <div class="mb-3" id="member_select">
+                <%= form.label :member_id, t('better_together.communities.show.members.add_member_modal.select_person'), class: "form-label" %>
+                <%= form.collection_select :member_id, ::BetterTogether::Person.includes(:string_translations).where.not(id: @resource.person_community_memberships.pluck(:member_id)).distinct, :id, :select_option_title, { prompt: t('better_together.communities.show.members.add_member_modal.select_person_prompt') }, { class: "form-select", required: true, data: { controller: 'better_together--slim-select' } } %>
+              </div>
+
+              <div class="mb-3">
+                <%= form.label :role_id, t('better_together.communities.show.members.add_member_modal.select_role'), class: "form-label" %>
+                <%= form.collection_select :role_id, ::BetterTogether::Role.includes(:string_translations).where(resource_type: @resource.class.to_s).order(:position), :id, :name, {}, { class: "form-select", required: true, data: { controller: 'better_together--slim-select' } } %>
+              </div>
+              <div class="mb-3">
+                <%= form.submit t('better_together.communities.show.members.add_member_modal.submit'), class: "btn btn-primary" %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+  <div id="members_list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+    <%= render partial: 'better_together/person_community_memberships/person_community_membership_member', collection: @community_memberships, as: :membership %>
+  </div>
+</div>

@@ -12,6 +12,11 @@ on:
       - "bin/ci-migrate-from-zero"
       - ".github/workflows/migrations-from-zero.yml"
 
+# Cancel a superseded run when a pull request gets new commits. Other events never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   migrate-from-zero:
     runs-on: ubuntu-latest
@@ -37,7 +42,7 @@ jobs:
         image: redis:7-alpine
         ports: ["6379:6379"]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Install libvips
         env:
@@ -47,7 +52,7 @@ jobs:
           $APT update
           $APT install -y --no-install-recommends libvips42t64 || $APT install -y --no-install-recommends libvips42
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.4.13"
           bundler-cache: true

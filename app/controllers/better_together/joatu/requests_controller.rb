@@ -43,7 +43,7 @@ module BetterTogether
             break if offer_ids.size >= max_total_matches
 
             BetterTogether::Joatu::Matchmaker
-              .match(request)
+              .visible_matches(request, current_user)
               .limit([max_per_request, (max_total_matches - offer_ids.size)].min)
               .each do |offer|
                 next if offer_request_map.key?(offer.id)
@@ -72,7 +72,7 @@ module BetterTogether
       def matches
         @joatu_request = set_resource_instance
         authorize_resource
-        @matches = BetterTogether::Joatu::Matchmaker.match(@joatu_request)
+        @matches = BetterTogether::Joatu::Matchmaker.visible_matches(@joatu_request, current_user)
       end
 
       # Redirect to new offer form prefilled from a source Request

@@ -420,6 +420,9 @@ module BetterTogether
       location_geocoding_string
     end
 
+    # A settlement, address or building the event is held at already knows where it is.
+    def geocoded_place = location&.location
+
     # Public URL to this event for use in ICS export
     def url
       BetterTogether::Engine.routes.url_helpers.event_url(self, locale: I18n.locale)

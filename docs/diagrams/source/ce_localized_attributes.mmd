@@ -113,6 +113,9 @@ classDiagram
     class BetterTogether_Content_NavigationAreaBlock["Content::NavigationAreaBlock"] {
       +view_more_url : string
     }
+    class BetterTogether_Content_PdfReaderBlock["Content::PdfReaderBlock"] {
+      +label : string
+    }
     class BetterTogether_Content_PeopleBlock["Content::PeopleBlock"] {
       +view_more_url : string
     }
@@ -222,6 +225,7 @@ classDiagram
     }
     class BetterTogether_Page["Page"] {
       +content : rich_text
+      +seo_title : string
       +slug : string
       +title : string
     }

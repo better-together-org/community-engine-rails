@@ -92,7 +92,18 @@ module BetterTogether
       return false unless record.joinable.respond_to?(:supports_self_service_membership?)
 
       joinable = record.joinable
-      joinable.supports_self_service_membership? && (joinable.allows_direct_join? || joinable.membership_requests_enabled?)
+      return false unless joinable.supports_self_service_membership? &&
+                          (joinable.allows_direct_join? || joinable.membership_requests_enabled?)
+
+      record.persisted? || self_service_terms?(joinable)
+    end
+
+    # Joining yourself grants the default role, no further than the community's self-service status,
+    # and never while suspended there.
+    def self_service_terms?(joinable)
+      record.role == joinable.default_member_role &&
+        [joinable.self_service_membership_status, 'pending'].include?(record.status) &&
+        !BetterTogether::PersonCommunityMembership.exists?(member: agent, joinable:, status: 'suspended')
     end
 
     # A member may leave, except the only organizer, who would leave the community unmanaged.

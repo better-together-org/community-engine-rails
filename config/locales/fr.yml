@@ -299,6 +299,7 @@ fr:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Traductions de texte enrichi
+        seo_title: Titre pour la recherche et le navigateur
         show_title: Afficher le Titre
         slug: Identifiant URL
         slugs: Identifiants URL
@@ -686,6 +687,7 @@ fr:
       better_together/content/mermaid_diagram: Diagramme Mermaid
       better_together/content/navigation_area_block: Zone de navigation
       better_together/content/page_block: Blocage de Pages
+      better_together/content/pdf_reader_block: Lecteur PDF
       better_together/content/people_block: Personnes
       better_together/content/plan_button_block: Bouton de forfait
       better_together/content/plan_catalog_block: Catalogue des forfaits
@@ -3209,6 +3211,18 @@ fr:
         navigation_area_block:
           not_found: Zone de navigation introuvable.
           select_prompt: "— Sélectionner une zone de navigation —"
+        pdf_reader_block:
+          close: Fermer le lecteur
+          download: Télécharger
+          empty: Ce fichier n’est pas disponible.
+          frame_title: "%{name}, lecteur PDF"
+          fullscreen: Plein écran
+          label_help: Nom affiché avec le lecteur (facultatif, le nom du fichier par
+            défaut)
+          not_a_pdf: n’est pas un PDF
+          read: Lire en ligne
+          select_prompt: Choisir un PDF
+          start_page: Ouvrir à la page (facultatif)
         people_block:
           empty: Aucune personne à afficher.
         plan_button_block:
@@ -3223,6 +3237,14 @@ fr:
           create_label: Créer un nouveau bloc %{type} pour la page
           empty: Aucun forfait n'est offert pour le moment.
           item_limit_hint: Nombre de forfaits à afficher, jusqu'à 24.
+          people_filter:
+            all: Tout le monde
+            contributors: Contributeurs seulement
+            label: Personnes à afficher
+          people_order:
+            label: Ordre
+            name: Par nom
+            newest: Plus récents d’abord
         posts_block:
           empty: Aucune publication à afficher.
         resource_block:
@@ -3355,6 +3377,7 @@ fr:
         edit_conversation: Modifier la conversation
         leave_conversation: Quitter la conversation
         options_tooltip: Options de la conversation
+        report_participant: Signaler %{name}
       empty:
         no_messages: Aucun message pour l'instant. Pourquoi ne pas commencer la conversation
           ?
@@ -4066,6 +4089,8 @@ fr:
           heading: Section feedback
           label: Section feedback
     geography:
+      boundary_credit:
+        openstreetmap: 'Limite : OpenStreetMap'
       locatable_location:
         errors:
           no_location_source: Vous devez préciser soit un nom, soit un emplacement
@@ -4300,6 +4325,15 @@ fr:
         matches_offer: 'Correspond à l''offre :'
         matches_request: 'Correspond à la demande :'
         none: Aucune correspondance trouvée pour l'instant.
+        notification:
+          not_visible: Vous avez une correspondance, mais l’autre publication ne vous
+            est pas visible.
+          title: Nouvelle correspondance
+          your_offer_html: Votre offre %{offer} correspond à la demande %{request}.
+          your_request_html: Votre demande %{request} correspond à l’offre %{offer}.
+        privacy_hint: Une publication privée est quand même mise en correspondance.
+          Vous êtes informé des correspondances avec les publications que vous pouvez
+          ouvrir. Les personnes qui ne peuvent pas ouvrir la vôtre n’en sont pas informées.
         title: Correspondances potentielles
       nav:
         agreements: Accords
@@ -5300,6 +5334,7 @@ fr:
         time_zone:
           title: Fuseau Horaire
       show:
+        contributions_tab: Contributions
         memberships:
           showing_count: Affichage de %{shown} sur %{total}
       submit:
@@ -6935,6 +6970,9 @@ fr:
           doit être remplie)
         participant_summary: Résumé court pour les participants (au moins une langue
           doit être remplie)
+        seo_title: Facultatif. Affiché dans l’onglet du navigateur, les résultats
+          de recherche et les aperçus de liens à la place du titre de la page. Le
+          nom de la plateforme est ajouté à la suite.
         slug: Identifiant URL-friendly (unique entre les langues)
         solidarity_description: Comment cela soutient les autres (au moins une langue
           doit être remplie)

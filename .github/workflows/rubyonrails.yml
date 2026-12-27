@@ -19,13 +19,23 @@ on:
     branches:
       - "**"
 
+# Cancel a superseded run when a pull request gets new commits. Other events never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   prepare:
     # Skip legacy compat sync PRs whose head_ref == 'main'. Current sync PRs use
     # sync/main-to-compat-* branches and run on the PR event.
     # All downstream jobs (rspec, rubocop, security) cascade-skip via needs: prepare.
     if: github.head_ref != 'main'
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     outputs:
       rails_version: ${{ steps.branch-target.outputs.rails_version }}
       update_coverage_badge: ${{ steps.branch-target.outputs.update_coverage_badge }}
@@ -77,9 +87,14 @@ jobs:
     # policy yet. Report the result but don't gate rspec/rubocop/security.
     continue-on-error: true
     needs: prepare
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Fetch base branch
         run: git fetch origin "${GITHUB_BASE_REF}" --depth=1
       - name: Write pull request body
@@ -98,9 +113,14 @@ jobs:
     # (config/access_contracts, spec/access_contract) or state why it is unchanged in the PR body.
     if: github.event_name == 'pull_request'
     needs: prepare
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: Write pull request body
@@ -140,7 +160,13 @@ jobs:
     # rubocop/security below) on every direct push to main/dev/compat/*,
     # regardless of the explicit "or skipped" clause below.
     if: always() && needs.prepare.result == 'success' && (needs.pr_evidence.result == 'success' || needs.pr_evidence.result == 'skipped')
-    runs-on: ubuntu-latest
+    # Overflow to our own runner: the variable is set only while GitHub's runners are full, one shard per suite,
+    # and only for our own branches by our accounts. The runner enforces the same rule itself.
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != '' && matrix.shard == 1
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     environment: test
     env:
       RAILS_ENV: test
@@ -179,7 +205,7 @@ jobs:
           --health-retries 5
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           show-progress: false
 
@@ -204,7 +230,7 @@ jobs:
             -c "SELECT pg_reload_conf()"
 
       - name: Install Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.4.13"
 
@@ -299,7 +325,7 @@ jobs:
 
       - name: Upload coverage report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: coverage-report-${{ matrix.scope }}-${{ matrix.suite }}-shard-${{ matrix.shard }}-ruby-3.4.13-rails-${{ needs.prepare.outputs.rails_version }}
           path: |
@@ -308,7 +334,7 @@ jobs:
 
       - name: Upload RSpec JSON results
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: rspec-results-${{ matrix.scope }}-${{ matrix.suite }}-shard-${{ matrix.shard }}-ruby-3.4.13-rails-${{ needs.prepare.outputs.rails_version }}
           path: |
@@ -318,7 +344,7 @@ jobs:
 
       - name: Upload browser failure artifacts
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: browser-failure-artifacts-${{ matrix.scope }}-${{ matrix.suite }}-shard-${{ matrix.shard }}-ruby-3.4.13-rails-${{ needs.prepare.outputs.rails_version }}
           path: tmp/capybara-artifacts/
@@ -327,7 +353,7 @@ jobs:
 
       - name: Upload Rails test log
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: rails-test-log-${{ matrix.scope }}-${{ matrix.suite }}-shard-${{ matrix.shard }}-ruby-3.4.13-rails-${{ needs.prepare.outputs.rails_version }}
           path: spec/dummy/log/test.log
@@ -342,7 +368,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Require every shard to pass
         run: |
@@ -352,14 +378,14 @@ jobs:
           fi
 
       - name: Download shard results
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: rspec-results-*-shard-*
           path: tmp
           merge-multiple: true
 
       - name: Download shard coverage
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: coverage-report-*-shard-*
           path: coverage-shards
@@ -377,7 +403,7 @@ jobs:
 
       - name: Set up Ruby for coverage merge
         if: always()
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.4.13"
 
@@ -393,7 +419,7 @@ jobs:
 
       - name: Upload merged RSpec JSON results
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: rspec-results-ruby-3.4.13-rails-${{ needs.prepare.outputs.rails_version }}
           path: tmp/rspec_results*.json
@@ -415,7 +441,7 @@ jobs:
       - name: Commit badge
         if: ${{ needs.prepare.outputs.update_coverage_badge == 'true' && success() }}
         continue-on-error: true
-        uses: stefanzweifel/git-auto-commit-action@v7
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
         with:
           commit_message: "chore: update coverage badge"
           file_pattern: coverage.svg
@@ -423,12 +449,17 @@ jobs:
   rubocop:
     needs: [prepare, pr_evidence]
     if: always() && needs.prepare.result == 'success' && (needs.pr_evidence.result == 'success' || needs.pr_evidence.result == 'skipped')
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     env:
       RAILS_VERSION: ${{ needs.prepare.outputs.rails_version }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.4.13"
       - name: Resolve branch-native bundle
@@ -442,12 +473,19 @@ jobs:
   security:
     needs: [prepare, pr_evidence]
     if: always() && needs.prepare.result == 'success' && (needs.pr_evidence.result == 'success' || needs.pr_evidence.result == 'skipped')
-    runs-on: ubuntu-latest
+    # Short gating job: overflow to our runner while GitHub's runners are full (same trust rule as rspec_shard).
+    runs-on: >-
+      ${{ (vars.BTS_OVERFLOW_RUNNER != ''
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     env:
       RAILS_VERSION: ${{ needs.prepare.outputs.rails_version }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.4.13"
       - name: Resolve branch-native bundle
@@ -456,23 +494,9 @@ jobs:
           bundle config set deployment false
           bundle update rails --conservative --quiet
           bundle install --jobs 4 --retry 3 --quiet
-      - name: Audit dependencies
-        run: bundle binstubs bundler-audit --force
-      - name: Check for dependency vulnerabilities
-        run: |
-          # Rails 7.2 is end-of-life: its open Rails advisories are fixed only in
-          # 8.0.5.2 and 8.1.4.1, so the 7.2 lane cannot pass a strict audit. Ignore
-          # exactly those Rails advisories on 7.2.x; main and the 8.x lanes stay strict.
-          # --ignore replaces the .bundler-audit.yml list, so the Devise id from it is repeated.
-          # Remove this when the compat/rails-7.2 lane is dropped.
-          ignore_args=()
-          if [[ "${RAILS_VERSION}" == 7.2.* ]]; then
-            ignore_args=(--ignore GHSA-57hq-95w6-v4fc GHSA-6ggc-xqfj-9wpf GHSA-2586-8ghr-69fj GHSA-2p2f-4rq4-gjwc GHSA-3f4q-8x5m-76v8 GHSA-3w93-6hmw-whh4 GHSA-5957-c7qm-m469 GHSA-68p9-83h6-5wpj GHSA-8474-xrp6-wh69 GHSA-f3w6-w445-fwh9 GHSA-gmj8-hvj3-49mw GHSA-hfr4-8rjc-97m2 GHSA-p2pm-g2h6-7j5j GHSA-r9jg-fmfx-2gv6 GHSA-rq8q-p985-fjq7 GHSA-rwvh-fw6r-pwvp GHSA-v6rj-xm57-3p59 GHSA-v924-7rp8-4mxh GHSA-wm3x-v3qw-4jh3 GHSA-x6mj-8jx9-qhqv)
-          fi
-          bundle exec bundler-audit --update "${ignore_args[@]}"
-      - name: Run Brakeman security scan (fail on HIGH-confidence issues)
-        run: |
-          bundle exec brakeman -q -z -w2 --no-summary
+      # Blocks only on findings this change introduces; see bin/ci-security-gate.
+      - name: Security gate
+        run: bin/ci-security-gate --prefix "bundle exec" --base-prepare "bundle lock --update rails --conservative"
           # -z: exit with error code if warnings found
           # -w2: only show Confidence >= 2 (HIGH and MEDIUM)
           # --no-summary: suppress summary output

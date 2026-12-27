@@ -88,13 +88,13 @@ classDiagram
       <<Model>>
       table: better_together_communities
       translates: description, name, slug
-      concerns: Base64ImageInput, BetterTogetherId, Billing::AgreementTarget, Billing::Billable +29
+      concerns: Base64ImageInput, BetterTogetherId, Billing::AgreementTarget, Billing::Billable +30
       weak refs: owner: seeds, owner: contact_detail, owner: contacts, owner: event_hosts +19
     }
     class BetterTogether__CommunityInvitation["CommunityInvitation"] {
       <<Model>>
       table: better_together_invitations
-      concerns: BetterTogetherId, BlockAwareInvitation, Creatable, PlatformScoped +1
+      concerns: BetterTogetherId, BlockAwareInvitation, Creatable, InvitationRoleLimit +2
       weak refs: target: invitable, target: inviter, target: invitee, owner: seeds
     }
     class BetterTogether__FederationAccessToken["FederationAccessToken"] {
@@ -139,7 +139,7 @@ classDiagram
     class BetterTogether__PlatformInvitation["PlatformInvitation"] {
       <<Model>>
       table: better_together_platform_invitations
-      concerns: BetterTogetherId, BlockAwareInvitation, Seedable
+      concerns: BetterTogetherId, BlockAwareInvitation, InvitationRoleLimit, Seedable
       weak refs: owner: seeds, owner: rich_text_greeting
     }
     class BetterTogether__Robot["Robot"] {
