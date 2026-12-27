@@ -53,8 +53,10 @@ module BetterTogether
     end
 
     def submitted_attributes
-      permitted = BetterTogether::GovernanceMeeting.extra_permitted_attributes
-      params.slice(:governance_meeting).permit(governance_meeting: permitted).fetch(:governance_meeting, {})
+      submitted = params[:governance_meeting]
+      return {} unless submitted.is_a?(ActionController::Parameters)
+
+      submitted.permit(*BetterTogether::GovernanceMeeting.extra_permitted_attributes)
     end
 
     # An event or page may be newly linked only by someone who can see it; a link already there is kept as it is.

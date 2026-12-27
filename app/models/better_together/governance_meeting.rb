@@ -43,7 +43,7 @@ module BetterTogether
     private
 
     def copy_date_from_event
-      return unless event&.starts_at && (held_on.blank? || (persisted? && event_id_changed?))
+      return unless event&.starts_at && (held_on.blank? || (persisted? && event_id_changed? && !held_on_changed?))
 
       self.held_on = event.starts_at.in_time_zone(event.timezone).to_date
     end

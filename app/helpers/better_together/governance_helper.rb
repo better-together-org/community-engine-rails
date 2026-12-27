@@ -22,16 +22,20 @@ module BetterTogether
     MEETING_CHOICES = 100
 
     # The events and pages the viewer may link to a meeting, newest first and capped.
+    # Built once for the page: every meeting's form offers the same labelled events and pages.
     def governance_meeting_choices(body)
-      { events: policy_scope(BetterTogether::Event).where(platform_id: body.platform_id).where.not(starts_at: nil)
-                                                   .reorder(starts_at: :desc).limit(MEETING_CHOICES).to_a,
-        pages: policy_scope(BetterTogether::Page).where(platform_id: body.platform_id)
-                                                 .reorder(created_at: :desc).limit(MEETING_CHOICES).to_a }
+      events = policy_scope(BetterTogether::Event).where.not(starts_at: nil).reorder(starts_at: :desc)
+      pages = policy_scope(BetterTogether::Page).reorder(created_at: :desc)
+
+      { events: governance_offerable(events, body), pages: governance_offerable(pages, body) }
     end
 
-    # The linked record stays selectable even when it is older than the capped list.
-    def governance_record_options(records, linked)
-      (records | [linked].compact).map { |record| [governance_record_label(record), record.id] }
+    # The linked record stays selectable even when it is older than the capped list or hidden from the viewer.
+    def governance_record_options(choices, linked)
+      return choices if linked.nil? || choices.any? { |_label, id| id == linked.id }
+
+      label = policy(linked).show? ? governance_record_label(linked) : t('better_together.governance.meetings.hidden')
+      choices + [[label, linked.id]]
     end
 
     def governance_meeting_link(record)
@@ -62,9 +66,13 @@ module BetterTogether
 
     private
 
+    def governance_offerable(scope, body)
+      scope.where(platform_id: body.platform_id).limit(MEETING_CHOICES).to_a
+           .select { |record| policy(record).show? }
+           .map { |record| [governance_record_label(record), record.id] }
+    end
+
     def governance_record_label(record)
-      # A link someone else made stays selectable without naming what the viewer may not see.
-      return t('better_together.governance.meetings.hidden') unless policy(record).show?
       return record.title if record.is_a?(BetterTogether::Page)
       return record.name unless record.starts_at
 

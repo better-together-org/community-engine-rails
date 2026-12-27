@@ -30,6 +30,14 @@ RSpec.describe BetterTogether::GovernanceMeeting do
     expect(history.valid?(:recording)).to be(false)
   end
 
+  it 'keeps a date given with a changed event, as an import does' do
+    meeting.assign_attributes(event: create(:better_together_event, platform: meeting.platform),
+                              held_on: Date.new(2021, 6, 1))
+    meeting.valid?
+
+    expect(meeting.held_on).to eq(Date.new(2021, 6, 1))
+  end
+
   it 'keeps one meeting of a kind per day for a body' do
     again = build(:better_together_governance_meeting, body: meeting.body, event: nil, held_on: meeting.held_on)
 

@@ -84,6 +84,16 @@ RSpec.describe 'Governance meetings on the Board tab', :skip_host_setup do
     expect(page_html.at_css('#board-meetings').text).not_to include('Closed session notes')
   end
 
+  it 'ignores parameters of the wrong shape', :aggregate_failures do
+    as_keeper
+
+    [{ governance_meeting: 'x' }, { governance_meeting: ['x'] }].each do |shape|
+      post better_together.community_governance_meetings_path(board, locale:), params: shape
+      expect(response).to have_http_status(:redirect)
+    end
+    expect(BetterTogether::GovernanceMeeting.where(body_id: board.id)).to be_empty
+  end
+
   it 'shows and records nothing for a member who does not keep the records', :aggregate_failures do
     create(:better_together_governance_meeting, body: board, event:, attendance_count: 7)
     member = find_or_create_test_user('member@example.test', 'SecureTest123!@#', :user)
