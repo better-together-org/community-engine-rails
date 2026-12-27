@@ -35,6 +35,14 @@ Navigate to **Host Dashboard → OAuth Applications** (`/host/oauth_applications
 
 ---
 
+### Over the API
+
+A signed-in client can register and manage its own applications at `/api/oauth_applications`, sending its sign-in
+token as `Authorization: Bearer`. No CSRF token is needed: see
+[CSRF tokens and API clients](../developers/api_csrf.md).
+
+---
+
 ## Scopes
 
 | Scope | Description | Trusted-only? |

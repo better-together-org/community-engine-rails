@@ -23,7 +23,6 @@ RSpec.describe 'API refusals and removals', :no_auth do # rubocop:disable RSpec/
     expect(response).to have_http_status(:unauthorized)
   end
 
-  # These writes need a CSRF token outside tests, so they are listed in gaps.yml for API clients.
   it 'registers and removes an OAuth application', :aggregate_failures do
     post '/api/oauth_applications', headers: headers.merge('Accept' => 'application/json'), as: :json,
                                     params: { oauth_application: { name: 'Sync', scopes: 'read',
