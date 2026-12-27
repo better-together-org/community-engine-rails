@@ -1,0 +1,11 @@
+{
+  "name": "posts_author_filter_visibility_plain",
+  "device": "desktop",
+  "url": "/en/posts",
+  "title": "Posts | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "filter_option_visibility",
+  "flow": "visitor",
+  "source_spec": "./spec/docs_screenshots/better_together/filter_option_visibility_spec.rb"
+}

@@ -95,6 +95,7 @@ module BetterTogether
 
       # Get policy-scoped hosts
       policy_scope = Pundit.policy_scope!(current_user, host_class)
+      policy_scope = policy_scope.foreground if host_class <= BetterTogether::Community
 
       # Filter by valid event host IDs for the current person
       valid_ids = helpers.current_person.valid_event_host_ids

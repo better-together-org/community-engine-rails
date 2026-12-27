@@ -21,7 +21,7 @@ RSpec.describe 'BetterTogether::PersonCommunityMembershipsController', :as_platf
         status: 'active'
       )
 
-      member = create(:better_together_person)
+      member = create(:better_together_person, privacy: 'public')
       target_role = BetterTogether::Role.find_by(identifier: 'community_member')
 
       post better_together.community_person_community_memberships_path(locale:, community_id: community.id), params: {
@@ -79,7 +79,7 @@ RSpec.describe 'BetterTogether::PersonCommunityMembershipsController as communit
       creator = BetterTogether::User.find_by(email: 'user@example.test').person
       community = create(:better_together_community, creator: creator)
 
-      member = create(:better_together_person)
+      member = create(:better_together_person, privacy: 'public')
       target_role = BetterTogether::Role.find_by(identifier: 'community_member')
 
       expect do
@@ -96,12 +96,40 @@ RSpec.describe 'BetterTogether::PersonCommunityMembershipsController as communit
       expect(response).to have_http_status(:ok)
     end
 
+    # rubocop:todo-next RSpec/ExampleLength
+    it 'offers only people the organizer may see in the add-member select', :aggregate_failures do
+      creator = BetterTogether::User.find_by(email: 'user@example.test').person
+      community = create(:better_together_community, creator: creator)
+      visible = create(:better_together_person, privacy: 'public')
+      hidden = create(:better_together_person)
+
+      get better_together.community_path(locale:, id: community.slug)
+
+      offered = Nokogiri::HTML(response.body).css('#member_select option').pluck('value')
+      expect(offered).to include(visible.id)
+      expect(offered).not_to include(hidden.id)
+    end
+
+    # rubocop:todo-next RSpec/ExampleLength
+    it 'does not add a person the organizer may not see' do
+      creator = BetterTogether::User.find_by(email: 'user@example.test').person
+      community = create(:better_together_community, creator: creator)
+      hidden = create(:better_together_person)
+      target_role = BetterTogether::Role.find_by(identifier: 'community_member')
+
+      expect do
+        post better_together.community_person_community_memberships_path(locale:, community_id: community.id), params: {
+          person_community_membership: { member_id: hidden.id, role_id: target_role.id }
+        }
+      end.not_to change(BetterTogether::PersonCommunityMembership, :count)
+    end
+
     # rubocop:todo-next RSpec/ExampleLength, RSpec/MultipleExpectations
     it 'excludes existing members from the add-member select on the community page' do
       creator = BetterTogether::User.find_by(email: 'user@example.test').person
       community = create(:better_together_community, creator: creator)
       member_role = BetterTogether::Role.find_by(identifier: 'community_member')
-      existing_member = create(:better_together_person)
+      existing_member = create(:better_together_person, privacy: 'public')
       BetterTogether::PersonCommunityMembership.create!(
         joinable: community, member: existing_member, role: member_role, status: 'active'
       )
