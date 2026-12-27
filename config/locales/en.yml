@@ -5194,6 +5194,7 @@ en:
         privacy: Privacy
         sign_in_account: Sign-in and account
         technical: Technical problem
+      email_attachments_dropped: "(Files attached to this email were not kept.)"
       email_subject: Help request by email
       fields:
         body: What do you need help with?

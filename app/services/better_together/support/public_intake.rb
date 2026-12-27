@@ -39,7 +39,8 @@ module BetterTogether
       end
 
       def platform_full?
-        full = recent.where(status: 'unconfirmed', created_at: 1.hour.ago..).count >= PER_PLATFORM_PER_HOUR
+        # Counted by source, so a flood of mail cannot close the form.
+        full = recent.where(source: request.source, status: 'unconfirmed', created_at: 1.hour.ago..).count >= PER_PLATFORM_PER_HOUR
         Rails.logger.warn("support: public request cap reached on platform #{request.platform_id}") if full
         full
       end

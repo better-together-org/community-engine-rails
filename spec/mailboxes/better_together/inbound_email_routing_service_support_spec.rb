@@ -50,6 +50,26 @@ RSpec.describe BetterTogether::InboundEmailRoutingService, :no_auth, :support_pl
     expect(filed).to be_empty
   end
 
+  it 'reads accented text from an encoded single-part mail as UTF-8' do
+    deliver(to: "support@#{domain}", headers: 'Content-Transfer-Encoding: quoted-printable',
+            body: 'Un probl=C3=A8me =C3=A0 la connexion.')
+
+    body = filed.sole.messages.sole.body
+    expect(body).to eq('Un problème à la connexion.')
+    expect(body.encoding).to eq(Encoding::UTF_8)
+  end
+
+  it 'does not let a full mail queue close the public form' do
+    stub_const('BetterTogether::Support::PublicIntake::PER_PLATFORM_PER_HOUR', 1)
+    deliver(to: "support@#{domain}")
+    web = BetterTogether::SupportRequest.new(platform: host, source: 'public', status: 'unconfirmed',
+                                             category: 'other', subject: 'Help', guest_name: 'Sam',
+                                             guest_email: 'sam@example.test')
+
+    expect(BetterTogether::Support::PublicIntake.new(request: web, body: 'Help').call).to eq(:accepted)
+    expect(web).to be_persisted
+  end
+
   context 'when screening holds the mail' do
     let(:verdict) { 'review_required' }
 

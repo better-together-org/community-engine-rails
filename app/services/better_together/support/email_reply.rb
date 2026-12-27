@@ -14,7 +14,7 @@ module BetterTogether
       def call(body)
         return if InboundText.automatic?(mail) || !open_thread?
 
-        message = request.messages.new(body: InboundText.written(body), source: 'email', author: token.recipient)
+        message = request.messages.new(body: InboundText.message_body(body, mail, reply: true), source: 'email', author: token.recipient)
         return unless allowed?(message) && BetterTogether::Support::ReplyCreator.new(message:).call
 
         token.extend_lifetime!

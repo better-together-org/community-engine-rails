@@ -145,7 +145,14 @@ module BetterTogether
       Mail::Address.new(address)
     end
 
-    def extract_body_plain = @mail.multipart? ? multipart_body_plain : @mail.body.decoded.to_s.strip
+    def extract_body_plain = utf8(@mail.multipart? ? multipart_body_plain : @mail.decoded).strip
+
+    # A part with no declared charset decodes as bytes; views need valid UTF-8.
+    def utf8(text)
+      text = text.to_s.dup
+      text.force_encoding(Encoding::UTF_8) if text.encoding == Encoding::BINARY
+      text.scrub.encode(Encoding::UTF_8)
+    end
 
     def multipart_body_plain
       text_part = @mail.text_part&.decoded.to_s.strip

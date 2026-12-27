@@ -15,7 +15,7 @@ module BetterTogether
         return if refused?
 
         request = build_request
-        intake = BetterTogether::Support::PublicIntake.new(request:, body: InboundText.written(body))
+        intake = BetterTogether::Support::PublicIntake.new(request:, body: InboundText.message_body(body, mail, reply: false))
         return unless intake.valid?
 
         intake.call

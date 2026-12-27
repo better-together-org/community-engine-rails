@@ -5,7 +5,15 @@ module BetterTogether
     # What a person actually wrote in an email, and whether a person wrote it at all.
     module InboundText
       AUTOMATIC_SENDERS = /\A(mailer-daemon|postmaster|no-?reply|do-?not-?reply|bounces?)\b/i
-      QUOTE_STARTS = [/\A\s*On .+wrote:\s*\z/, /\A-+\s*Original Message\s*-+/i, /\A_{10,}\z/].freeze
+      # An attribution line carries a date or an address, or has the quote right below it, so
+      # ordinary sentences do not match.
+      BARE_ATTRIBUTION = /\A[[:space:]]*(On|El|Le)[[:space:]].*(wrote|escribió|a écrit)[[:space:]]*:[[:space:]]*\z/
+      QUOTE_STARTS = [
+        /\A[[:space:]]*(On|El|Le)[[:space:]].*(\d|@).*(wrote|escribió|a écrit)[[:space:]]*:[[:space:]]*\z/,
+        /(\d|@).*(пише|написав|написала)[^:]*:[[:space:]]*\z/,
+        /\A-+[[:space:]]*(Original Message|Mensaje original|Message d.origine|Оригінальне повідомлення)[[:space:]]*-+/i,
+        /\A_{10,}\z/
+      ].freeze
       PRIVATE_LINK = %r{\S*/support/guest\?\S*}
 
       module_function
@@ -23,13 +31,33 @@ module BetterTogether
         header.call('Precedence').match?(/bulk|list|junk|auto_reply/)
       end
 
-      # Drops the quoted message below a reply, and any private link, which must not enter a
-      # thread that staff can read.
-      def written(body)
+      # What goes into the thread. A reply loses the message quoted below it; a new request keeps
+      # forwarded text. Private links never enter a thread that staff can read. Mail attachments
+      # are not kept, and the thread says so.
+      def message_body(body, mail, reply:)
+        text = written(body, reply:)
+        return text unless mail.attachments.any?
+
+        [text.presence, I18n.t('better_together.support.email_attachments_dropped')].compact.join("\n\n")
+      end
+
+      def written(body, reply: true)
         lines = body.to_s.lines.map(&:chomp)
-        cut = lines.index { |line| QUOTE_STARTS.any? { |pattern| line.match?(pattern) } }
-        lines = lines.first(cut) if cut
-        lines.reject { |line| line.start_with?('>') }.join("\n").gsub(PRIVATE_LINK, '').strip.truncate(20_000)
+        lines = unquoted(lines) if reply
+        lines.join("\n").gsub(PRIVATE_LINK, '').strip.truncate(20_000)
+      end
+
+      def quote_start?(lines, index)
+        return true if QUOTE_STARTS.any? { |pattern| lines[index].match?(pattern) }
+
+        lines[index].match?(BARE_ATTRIBUTION) && lines.drop(index + 1).find(&:present?).to_s.start_with?('>')
+      end
+
+      def unquoted(lines)
+        cut = lines.each_index.find { |index| quote_start?(lines, index) }
+        # An answer written below the quote has nothing above the marker; keep what is not quoted.
+        lines = lines.first(cut) if cut && lines.first(cut).any?(&:present?)
+        lines.reject { |line| line.start_with?('>') }
       end
     end
   end
