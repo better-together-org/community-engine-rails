@@ -38,10 +38,11 @@ module BetterTogether
             totals.uniq.one? && features.map { |feature| identity(feature) }.uniq.size >= totals.first
           end
 
-          # A republished alert has a new id, so it is counted by zone and code.
+          # A republished alert has a new id, so it is counted by zone and code. An ended entry
+          # can sit beside an active one for the same pair, so the two are counted apart.
           def identity(feature)
-            zone, code = (feature['properties'] || {}).values_at('feature_id', 'alert_code')
-            zone && code ? [zone, code] : feature
+            zone, code, status = (feature['properties'] || {}).values_at('feature_id', 'alert_code', 'status_en')
+            zone && code ? [zone, code, status == 'ended'] : feature
           end
 
           def page(province, offset)

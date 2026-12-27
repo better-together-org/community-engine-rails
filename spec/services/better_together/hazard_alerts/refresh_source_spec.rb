@@ -164,6 +164,17 @@ RSpec.describe BetterTogether::HazardAlerts::RefreshSource do
     expect(source.reload.last_error).to include('gone')
   end
 
+  it 'records the failure when the source was changed during the fetch' do
+    loaded = source.reload
+    loaded.provider_key
+    BetterTogether::HazardAlerts::Source.find(source.id).update!(enabled: false)
+    FakeHazardAlertProvider.error = BetterTogether::HazardAlerts::Providers::Base::Error.new('HTTP 503')
+
+    described_class.call(loaded)
+
+    expect(source.reload).to have_attributes(enabled: false, last_error: a_string_including('HTTP 503'))
+  end
+
   it 'tells the provider what its coverage needs' do
     create(:hazard_alerts_coverage, source:, area_codes: ['z1'])
     refresh

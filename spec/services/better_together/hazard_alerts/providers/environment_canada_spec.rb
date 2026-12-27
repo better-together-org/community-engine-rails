@@ -66,6 +66,15 @@ RSpec.describe BetterTogether::HazardAlerts::Providers::EnvironmentCanada do
     expect(provider.fetch(scope).complete).to be(false)
   end
 
+  it 'counts an ended entry and an active one for the same zone and code apart across pages' do
+    active = JSON.parse(feed).fetch('features').first
+    ended = active.deep_merge('id' => 'ended-copy', 'properties' => { 'status_en' => 'ended' })
+    stub_request(:get, url).to_return({ body: { features: [active], numberMatched: 2 }.to_json },
+                                      { body: { features: [ended], numberMatched: 2 }.to_json })
+
+    expect(provider.fetch(scope).complete).to be(true)
+  end
+
   it 'reports a response without its fields as unreadable' do
     stub_feed(body: '{"code":"error"}')
 

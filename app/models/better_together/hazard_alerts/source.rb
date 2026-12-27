@@ -38,8 +38,9 @@ module BetterTogether
         update!(last_success_at: now, last_error: nil, last_error_at: nil)
       end
 
+      # Reloads first: a steward may have changed the source while the feed was being fetched.
       def record_error!(message, now: Time.current)
-        update!(last_error: message.to_s.truncate(ERROR_LIMIT), last_error_at: now)
+        reload.update!(last_error: message.to_s.truncate(ERROR_LIMIT), last_error_at: now)
       end
 
       private
