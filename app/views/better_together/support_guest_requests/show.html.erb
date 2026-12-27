@@ -1,0 +1,22 @@
+<div class="container my-4" id="<%= dom_id(@support_request, :guest) %>">
+  <h1 class="my-3 text-break"><%= @support_request.subject %></h1>
+  <p><%= render 'better_together/support_requests/status_badge', support_request: @support_request %></p>
+
+  <% if @support_request.status_unconfirmed? %>
+    <div class="alert alert-info" id="support-confirm-notice"><%= t('.confirm_text') %></div>
+    <%= button_to t('.confirm'), better_together.confirm_support_guest_request_path, params: { token: @token }, id: 'confirm-support-request-btn', class: 'btn btn-primary mb-3' %>
+  <% end %>
+
+  <%= render 'better_together/support_requests/thread', support_request: @support_request, messages: @messages,
+             file_path: ->(message, file) { better_together.file_support_guest_request_path(message_id: message.id, file_id: file.id, token: @token) } %>
+
+  <% if policy(@support_request).guest_reply? %>
+    <%= form_with url: better_together.reply_support_guest_request_path, scope: :support_message, id: 'support-reply-form' do %>
+      <%= hidden_field_tag :token, @token %>
+      <label class="form-label" for="support_message_body"><%= t('better_together.support_requests.show.reply_label') %></label>
+      <textarea class="form-control mb-3" id="support_message_body" name="support_message[body]" rows="4" maxlength="20000" required><%= @reply_body %></textarea>
+      <button type="submit" class="btn btn-primary" id="send-support-reply-btn"><%= t('better_together.support_requests.show.send_reply') %></button>
+    <% end %>
+    <%= button_to t('.close'), better_together.close_support_guest_request_path, params: { token: @token }, id: 'close-support-request-btn', class: 'btn btn-outline-secondary mt-3' %>
+  <% end %>
+</div>

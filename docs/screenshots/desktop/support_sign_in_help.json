@@ -1,0 +1,46 @@
+{
+  "name": "support_sign_in_help",
+  "device": "desktop",
+  "url": "/en/users/sign-in",
+  "title": "Sign In | Test Host Community",
+  "flow": "support_sign_in_help",
+  "role": "public",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#trouble-signing-in-link",
+      "title": "Support sign in help",
+      "bullets": [
+        "Signed out"
+      ],
+      "target": {
+        "x": 645.453125,
+        "y": 717.390625,
+        "width": 149.09375,
+        "height": 19.0,
+        "right": 794.546875,
+        "bottom": 736.390625,
+        "center_x": 720.0,
+        "center_y": 726.890625
+      },
+      "avoid": {
+        "x": 645.453125,
+        "y": 717.390625,
+        "width": 149.09375,
+        "height": 19.0,
+        "right": 794.546875,
+        "bottom": 736.390625,
+        "center_x": 720.0,
+        "center_y": 726.890625
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 756.39,
+        "width": 380,
+        "height": 106,
+        "score": 720.609375
+      }
+    }
+  ]
+}

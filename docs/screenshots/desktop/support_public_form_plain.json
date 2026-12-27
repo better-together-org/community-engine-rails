@@ -1,0 +1,9 @@
+{
+  "name": "support_public_form_plain",
+  "device": "desktop",
+  "url": "/en/support/contact",
+  "title": "Test Host Community",
+  "flow": "support_public_form",
+  "role": "public",
+  "feature": "support"
+}

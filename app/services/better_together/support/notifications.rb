@@ -68,6 +68,8 @@ module BetterTogether
       end
 
       def notify_requester
+        return BetterTogether::SupportMailer.with(support_request: request).guest_update.deliver_later if request.from_guest?
+
         deliver(BetterTogether::SupportReplyNotifier, [request.requester].compact, request.platform, staff_side: false)
       end
 

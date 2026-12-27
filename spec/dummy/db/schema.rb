@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_25_054421) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2781,6 +2781,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_054421) do
     t.uuid "assignee_id"
     t.uuid "parent_id"
     t.text "guest_name"
+    t.string "guest_locale"
     t.string "guest_email"
     t.string "category", null: false
     t.text "subject", null: false

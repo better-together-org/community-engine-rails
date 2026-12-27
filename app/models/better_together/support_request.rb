@@ -29,10 +29,22 @@ module BetterTogether
 
     validates :subject, presence: true, length: { maximum: 200 }
     # Only on create: account deletion later removes the requester and keeps the thread.
-    validates :requester, presence: true, on: :create, if: -> { guest_email.blank? }
+    validates :requester, presence: true, on: :create, if: -> { guest_email.blank? && !source_public? }
+    validates :guest_name, :guest_email, presence: true, on: :create, if: :source_public?
+    validates :guest_name, length: { maximum: 100 }
     validates :guest_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
 
     before_validation :assign_recipient_platform, on: :create
+
+    # The private link for a person without an account. It stops working if the address changes;
+    # only a digest of the address travels inside it.
+    generates_token_for :guest_access, expires_in: 30.days do
+      Digest::SHA256.hexdigest(guest_email.to_s)
+    end
+
+    def from_guest?
+      requester_id.nil? && guest_email.present?
+    end
 
     scope :confirmed, -> { where.not(status: 'unconfirmed') }
 

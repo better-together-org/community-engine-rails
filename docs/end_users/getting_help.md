@@ -13,3 +13,17 @@ If someone is unsafe or breaking the rules, use the report option on the person 
 ![How a request moves](../diagrams/exports/png/support_member_process.png)
 
 [Diagram source](../diagrams/source/support_member_process.mmd)
+
+## Without an account
+
+If you cannot sign in, or do not have an account, choose **Ask without signing in** on the help page, or **Trouble signing in?** on the sign-in page.
+
+1. Fill in your name, email address and question. Files cannot be attached.
+2. We email you a private link. Open it and press **Send to the support team**. Until you do, nobody sees your request, and it is deleted after 7 days.
+3. Answers arrive as an email with a private link where you can read, reply and close. Links work for 30 days.
+
+Do not forward the link: anyone who has it can read your request.
+
+![Asking without an account](../diagrams/exports/png/support_public_process.png)
+
+[Diagram source](../diagrams/source/support_public_process.mmd)

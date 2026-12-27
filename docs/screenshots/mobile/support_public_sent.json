@@ -1,0 +1,46 @@
+{
+  "name": "support_public_sent",
+  "device": "mobile",
+  "url": "/en/support/contact/sent",
+  "title": "Test Host Community",
+  "flow": "support_public_sent",
+  "role": "public",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-contact-sent",
+      "title": "Support public sent",
+      "bullets": [
+        "Signed out"
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 124.0,
+        "width": 500.0,
+        "height": 173.390625,
+        "right": 500.0,
+        "bottom": 297.390625,
+        "center_x": 250.0,
+        "center_y": 210.6953125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 124.0,
+        "width": 500.0,
+        "height": 173.390625,
+        "right": 500.0,
+        "bottom": 297.390625,
+        "center_x": 250.0,
+        "center_y": 210.6953125
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 317.39,
+        "width": 270.0,
+        "height": 138,
+        "score": 959.609375
+      }
+    }
+  ]
+}
