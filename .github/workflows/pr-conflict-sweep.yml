@@ -43,6 +43,8 @@ permissions:
   contents: read
   pull-requests: write
   issues: write
+  # Lets the built-in token start the Diagram Conflict Resolver.
+  actions: write
 
 jobs:
   sweep:
@@ -53,6 +55,7 @@ jobs:
       GH_TOKEN: ${{ secrets.BTS_ROBOT_PUSH_TOKEN || github.token }}
       # off | dry-run | apply: whether a conflict in generated files starts the Diagram Conflict Resolver.
       CONFLICT_RESOLVER_MODE: ${{ vars.CONFLICT_RESOLVER_MODE || 'off' }}
+      DISPATCH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
