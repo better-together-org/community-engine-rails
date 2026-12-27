@@ -1,4 +1,12 @@
 # Hand-written parts of the messages resource; the rest is read from its JSON:API resource class.
 tag: Conversations
+write_only:
+- content
+descriptions:
+  create: >-
+    Send a message to a conversation you take part in. You are the sender; the other participants are notified.
 types:
+  content: string
   content_plain_text: string
+rate_limited:
+- create

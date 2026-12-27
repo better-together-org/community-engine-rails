@@ -8,12 +8,21 @@ module BetterTogether
       class MessageResource < ::BetterTogether::Api::ApplicationResource
         model_name '::BetterTogether::Message'
 
-        # Standard attributes
+        # Standard attributes. `content` is accepted when sending and read back as `content_plain_text`.
+        attribute :content
         attribute :content_plain_text
 
         # Relationships
         has_one :sender, class_name: 'Person'
         has_one :conversation
+
+        def content=(value)
+          @model.content = value.to_s
+        end
+
+        def fetchable_fields
+          super - %i[content]
+        end
 
         # Custom attribute: return plain text of rich text content
         def content_plain_text
@@ -38,6 +47,9 @@ module BetterTogether
         # The sender is whoever is signed in, never a client's choice.
         before_save { @model.sender = context[:current_person] if @model.new_record? }
 
+        # Tell the other participants, as the message form does.
+        after_save :notify_participants
+
         # Creatable fields
         def self.creatable_fields(_context)
           %i[content conversation]
@@ -45,6 +57,16 @@ module BetterTogether
 
         def self.updatable_fields(_context)
           [] # Messages are immutable once sent
+        end
+
+        private
+
+        def notify_participants
+          return unless @model.previously_new_record?
+
+          recipients = @model.conversation.participants.where.not(id: @model.sender_id)
+          ::BetterTogether::NewMessageNotifier.with(record: @model, conversation_id: @model.conversation_id)
+                                              .deliver_later(recipients.to_a)
         end
       end
     end

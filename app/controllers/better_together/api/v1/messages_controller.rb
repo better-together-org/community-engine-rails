@@ -6,6 +6,10 @@ module BetterTogether
       # JSONAPI resource controller for messages
       # Messages are scoped to conversations the current user participates in
       class MessagesController < BetterTogether::Api::ApplicationController
+        include BetterTogether::PerUserThrottling
+
+        throttle_per_user :message_send, only: :create
+
         # GET /api/v1/messages
         # Returns messages from conversations the user participates in
         def index

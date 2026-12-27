@@ -101,5 +101,3 @@ components:
     Forbidden:
       description: The credential does not allow this
       content: *id001
-    TooManyRequests:
-      description: Too many requests; try again later
