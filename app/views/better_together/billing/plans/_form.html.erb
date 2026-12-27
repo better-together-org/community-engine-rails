@@ -136,7 +136,7 @@
                         { include_blank: t('better_together.billing.plans.product_none') },
                         class: 'form-select',
                         data: { controller: 'better_together--slim-select',
-                                'better_together--slim-select-options-value': billing_lookup_options(kind: 'products', preserve_selection: true) } %>
+                                'better-together--slim-select-options-value': billing_lookup_options(kind: 'products', preserve_selection: true) } %>
         <div class="form-text"><%= t('better_together.billing.plans.field_processor_product_id_hint') %></div>
       </div>
 
@@ -149,7 +149,7 @@
                           class: 'form-select',
                           required: true,
                           data: { controller: 'better_together--slim-select',
-                                  'better_together--slim-select-options-value':
+                                  'better-together--slim-select-options-value':
                                     billing_lookup_options(kind: 'prices', preserve_selection: true,
                                                            scope_from: { 'scope[product]' => '#billing_plan_processor_product_id' }) } %>
           <div class="form-text"><%= t('better_together.billing.plans.field_price_hint') %></div>
@@ -166,7 +166,7 @@
                                 class: 'form-select',
                                 required: true,
                                 data: { controller: 'better_together--slim-select',
-                                        'better_together--slim-select-options-value': billing_lookup_options(kind: 'intervals', preserve_selection: true) } %>
+                                        'better-together--slim-select-options-value': billing_lookup_options(kind: 'intervals', preserve_selection: true) } %>
               </div>
             </div>
           </div>
@@ -190,7 +190,7 @@
                                 class: 'form-select',
                                 required: true,
                                 data: { controller: 'better_together--slim-select',
-                                        'better_together--slim-select-options-value': billing_lookup_options(kind: 'currencies', preserve_selection: true) } %>
+                                        'better-together--slim-select-options-value': billing_lookup_options(kind: 'currencies', preserve_selection: true) } %>
               </div>
             </div>
           </div>
