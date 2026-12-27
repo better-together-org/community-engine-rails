@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:20:05Z",
+  "generated_at": "2026-12-27T13:43:00Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -1033,6 +1033,7 @@
           "concerns": [
             "BetterTogether::Agentic",
             "BetterTogether::Author",
+            "BetterTogether::BackgroundCommunityOwner",
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Communicator",
             "BetterTogether::Contactable",
@@ -2645,6 +2646,7 @@
             "BetterTogether::PersonCommunityMembership"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -2849,6 +2851,7 @@
           "capability": "Assignablepeople",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
+            "PersonCommunityMembershipsController",
             "InvitationsController"
           ]
         },
@@ -2856,6 +2859,15 @@
           "name": "BetterTogether::Author",
           "label": "Author",
           "capability": "Author",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Person"
+          ]
+        },
+        {
+          "name": "BetterTogether::BackgroundCommunityOwner",
+          "label": "BackgroundCommunityOwner",
+          "capability": "Backgroundcommunityowner",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Person"
@@ -6103,6 +6115,7 @@
             "BetterTogether::Community"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ChecksRequiredAgreements",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
@@ -6397,6 +6410,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "SettingsController"
+          ]
+        },
+        {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "CommunitiesController"
           ]
         },
         {

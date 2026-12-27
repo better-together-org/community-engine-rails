@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Background communities
+
+- A person's own community is now plumbing: it is left out of community lists, pickers, search, the profile
+  Communities tab and API lists, and has no edit, member, role, invite, join or delete controls. Memberships and
+  permissions are unchanged. Host apps mark their own owners with `include BetterTogether::BackgroundCommunityOwner`.
+
 ### Security
 
 - Access checks tightened in invitations, the API, OAuth applications and tokens, private member names, offers and
@@ -59,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Images inside rich text now have alternative text (their caption, or else the file name).
 - Creating a reply through the `comments` API returns the created reply instead of `data: null`.
+- The hub page builds its recent offers and recent requests cards for each viewer.
 - Offer and request matching now respects privacy: a person is told about, or shown, a match only if they could open the other post themselves, and membership requests are never matched.
 - Cached permissions are rebuilt when a membership starts or ends by date (`ExpireMemberPermissionCacheJob`); before, a member could keep or lack access for up to 12 hours. On community memberships, `skip_notifications` now also covers the activation and role change notices.
 - A community membership can hold a role scoped to the community's own subtype (`CommunitySubtype`); before, the role was not found when looked up by id or read back. A subtype's roles are refused on other kinds of community.

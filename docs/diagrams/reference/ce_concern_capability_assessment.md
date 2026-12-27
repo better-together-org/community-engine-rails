@@ -17,10 +17,11 @@ This assessment is generated from the current live class set and the concern cap
 | `Api::OauthAuthorization` | Oauthauthorization | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::ToManyWriteGuard` | Tomanywriteguard | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `AppearancePreferenceParams` | Appearancepreferenceparams | `PeopleController` | Review the concern source for configuration-specific coupling or visibility implications. |
-| `AssignablePeople` | Assignablepeople | `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `AssignablePeople` | Assignablepeople | `PersonCommunityMembershipsController`, `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Attachments::Images` | Images | `Post`, `Page`, `Category` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Author` | Author | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Authorable` | Adds author/authorship associations and creator-aware authorship workflow. | `Post`, `Page` | Author visibility and blocked-author behavior must stay aligned with policy scopes. |
+| `BackgroundCommunityOwner` | Backgroundcommunityowner | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Base64ImageInput` | Base64imageinput | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `BetterTogetherId` | Bettertogetherid | `PersonPurgeAudit`, `PersonPlatformIntegration`, `PersonLinkedSeed`, `PersonLink`, `PersonAccessGrant`, `PersonPlatformMembership` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `BlockAttachments` | Blockattachments | `Post` | Review the concern source for configuration-specific coupling or visibility implications. |

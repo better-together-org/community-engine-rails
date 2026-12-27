@@ -18,11 +18,11 @@ module BetterTogether
         with_timezone_scope do
           # Use policy_scope to get communities, then explicitly filter to public only
           # This ensures we only return public communities even if user is platform manager
-          communities = policy_scope(BetterTogether::Community)
-                        .includes(:person_community_memberships)
-                        .where(privacy: 'public')
-                        .within_privacy_ceiling
-                        .order(created_at: :desc)
+          communities = policy_scope(BetterTogether::Community).foreground
+                                                               .includes(:person_community_memberships)
+                                                               .where(privacy: 'public')
+                                                               .within_privacy_ceiling
+                                                               .order(created_at: :desc)
 
           result = JSON.generate({
                                    communities: communities.map { |community| serialize_community(community) },
