@@ -114,7 +114,8 @@ Diagrams: [model](../../diagrams/source/oidc_identity_provider_model_diagram.mmd
 
 ## Consent
 
-A client that is not trusted asks the person first. The page uses CE's styling with no navigation
+A request for `openid`, `email` or `profile` asks the person first, whoever registered the app. A trusted app (a host
+platform app owned by one of its managers) skips the question only when it asks for none of those. The page uses CE's styling with no navigation
 (`layouts/better_together/consent`), names the app, the account signed in, the values that will be shared, any community
 limit and the address the person will be sent to. "Use a different account" repeats the request with `prompt=login`.
 

@@ -35,8 +35,8 @@ module BetterTogether
     # Scopes that let a client learn who a person is.
     IDENTITY_SCOPES = %w[openid email profile].freeze
 
-    # Trusted (skips the consent screen) only when the application belongs to the host
-    # platform and is owned by a manager of it. Tenant owned apps always get consent.
+    # Trusted only when the application belongs to the host platform and is owned by a manager of it.
+    # A trusted app skips the consent screen unless it asks for an identity scope.
     # @return [Boolean]
     def trusted?
       !!(platform&.host? && owner&.platform_manager?(platform))

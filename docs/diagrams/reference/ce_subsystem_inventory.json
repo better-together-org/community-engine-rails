@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:08:14Z",
+  "generated_at": "2026-12-26T17:56:21Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -708,19 +708,19 @@
               "string"
             ],
             [
-              "otp_backup_codes",
-              "string"
-            ],
-            [
-              "otp_secret",
-              "string"
-            ],
-            [
               "reset_password_token",
               "string"
             ],
             [
               "type",
+              "string"
+            ],
+            [
+              "unconfirmed_email",
+              "string"
+            ],
+            [
+              "unlock_token",
               "string"
             ]
           ],
@@ -776,7 +776,6 @@
             "BetterTogether::DeviseUser",
             "BetterTogether::FriendlySlug",
             "BetterTogether::PlatformScoped",
-            "BetterTogether::SecondFactorAccount",
             "BetterTogether::Seedable",
             "BetterTogether::Translatable"
           ],
@@ -2447,19 +2446,19 @@
               "string"
             ],
             [
-              "otp_backup_codes",
-              "string"
-            ],
-            [
-              "otp_secret",
-              "string"
-            ],
-            [
               "reset_password_token",
               "string"
             ],
             [
               "type",
+              "string"
+            ],
+            [
+              "unconfirmed_email",
+              "string"
+            ],
+            [
+              "unlock_token",
               "string"
             ]
           ],
@@ -2515,7 +2514,6 @@
             "BetterTogether::DeviseUser",
             "BetterTogether::FriendlySlug",
             "BetterTogether::PlatformScoped",
-            "BetterTogether::SecondFactorAccount",
             "BetterTogether::Seedable",
             "BetterTogether::Translatable"
           ],
@@ -3308,16 +3306,6 @@
           "included_by": [
             "PersonPlatformMembership",
             "PersonCommunityMembership"
-          ]
-        },
-        {
-          "name": "BetterTogether::SecondFactorAccount",
-          "label": "SecondFactorAccount",
-          "capability": "Secondfactoraccount",
-          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
-          "included_by": [
-            "User",
-            "OauthUser"
           ]
         },
         {
