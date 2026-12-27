@@ -3857,6 +3857,9 @@ es:
         scopes_hint: Déjelo en blanco para usar el valor predeterminado del proveedor.
         scopes_label: Ámbitos
         strategy_label: Proveedor
+        trust_mfa_hint: Desactivado por defecto. Si se activa, no se pide aquí el
+          segundo factor a quien este emisor indique que ya usó uno.
+        trust_mfa_label: Confiar en el segundo paso de este emisor
         trust_verified_email_hint: Desactivado por defecto. Si se activa, una persona
           que este emisor declare con un correo verificado puede iniciar sesión en
           la cuenta existente con esa dirección. Actívelo solo para emisores que administre

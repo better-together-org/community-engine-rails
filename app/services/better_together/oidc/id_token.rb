@@ -8,6 +8,14 @@ module BetterTogether
         platform.oidc_issuer
       end
 
+      # amr and acr say how the session that approved this sign-in was signed in, when that is known.
+      def claims
+        methods = access_token.try(:sign_in_methods).to_s.split
+        return super if methods.empty?
+
+        super.merge(amr: methods, acr: methods.include?('mfa') ? 'mfa' : 'single')
+      end
+
       def select_key
         jwk = BetterTogether::OidcSigningKey.current_for!(platform).jwk
         SigningKey.new(keypair: jwk.keypair, kid: jwk.kid, algorithm: BetterTogether::OidcSigningKey::ALGORITHM)

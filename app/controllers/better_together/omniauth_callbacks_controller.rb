@@ -99,6 +99,7 @@ module BetterTogether
         Rails.logger.debug '[OAUTH DEBUG] New OAuth signup - signing in and redirecting' if ENV['DEBUG_OAUTH']
         # New OAuth signup - complete sign-in
         flash[:success] = t 'devise_omniauth_callbacks.success', kind: kind if is_navigational_format?
+        note_provider_second_factor(user)
         sign_in user, event: :authentication
         redirect_to after_sign_in_path_for(user), allow_other_host: false
       end
@@ -122,6 +123,7 @@ module BetterTogether
         Rails.logger.debug '[OAUTH DEBUG] User not signed in - signing in before agreements redirect' if ENV['DEBUG_OAUTH']
         # User wasn't signed in (either new OAuth signup OR existing user using OAuth to authenticate)
         # Sign them in and redirect to agreements
+        note_provider_second_factor(user)
         sign_in user
         store_location_for(:user, after_sign_in_path_for(user))
       end
@@ -144,6 +146,18 @@ module BetterTogether
 
       # Process any pending invitations (may update role/membership)
       handle_all_invitations(user)
+    end
+
+    # A provider trusted for this, whose ID token says it asked for a second factor, is not asked again here.
+    def note_provider_second_factor(user)
+      return unless identity_credentials&.trust_mfa && provider_methods.include?('mfa')
+
+      request.env[SecondFactorGate::ENV_PASSED] = user.id
+      request.env[BetterTogether::Oidc::METHODS_ENV] = %w[mfa]
+    end
+
+    def provider_methods
+      Array(auth&.dig('extra', 'raw_info', 'amr'))
     end
 
     # The platform's trusted domain covering this provider-verified email, if any (never for unverified emails)

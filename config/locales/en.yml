@@ -3794,6 +3794,9 @@ en:
         scopes_hint: Leave blank to use the provider default.
         scopes_label: Scopes
         strategy_label: Provider
+        trust_mfa_hint: Off by default. When on, a person this issuer reports as having
+          used a second factor is not asked for theirs here.
+        trust_mfa_label: Trust this issuer's second sign-in step
         trust_verified_email_hint: Off by default. When on, a person this issuer reports
           as having a verified email address can sign in to the existing account with
           that address. Turn on only for issuers your organization runs.

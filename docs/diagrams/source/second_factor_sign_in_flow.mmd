@@ -3,7 +3,9 @@ flowchart TD
   B -- no --> S[Signed in]
   B -- yes --> C{Token request, or a remembered browser?}
   C -- yes: a code was given when it was made --> S
-  C -- no --> D{This browser already gave the code?}
+  C -- no --> M{Trusted issuer, and its ID token says mfa?}
+  M -- yes --> S
+  M -- no --> D{This browser already gave the code?}
   D -- yes --> S
   D -- no --> H[Signed out again, sign-in held for 5 minutes]
   H --> P[Code page]

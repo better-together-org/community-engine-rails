@@ -189,11 +189,11 @@ classDiagram
     }
     class BetterTogether__ContentSecurity__ActiveStorage__Blobs__ProxyController["ContentSecurity::ActiveStorage::Blobs::ProxyController"] {
       <<Controller>>
-      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate
+      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate, MediaCacheHeaders
     }
     class BetterTogether__ContentSecurity__ActiveStorage__Representations__ProxyController["ContentSecurity::ActiveStorage::Representations::ProxyController"] {
       <<Controller>>
-      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate
+      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate, MediaCacheHeaders
     }
     class BetterTogether__CookieConsentsController["CookieConsentsController"] {
       <<Controller>>
@@ -412,6 +412,10 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__SecondFactorsController["SecondFactorsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__SeedCatalogController["SeedCatalogController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -440,6 +444,10 @@ classDiagram
     class BetterTogether__Users__RegistrationsController["Users::RegistrationsController"] {
       <<Controller>>
       concerns: BotProtectedSubmissions, ConsentCookieSync, DeviseLocales, InvitationSessionManagement +4
+    }
+    class BetterTogether__Users__SecondFactorChallengesController["Users::SecondFactorChallengesController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
     }
     class BetterTogether__Users__SessionsController["Users::SessionsController"] {
       <<Controller>>
@@ -891,11 +899,13 @@ classDiagram
   BetterTogether__RobotsTxtController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__ActionsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__AgreementsController --|> BetterTogether__ApplicationController
+  BetterTogether__SecondFactorsController --|> BetterTogether__ApplicationController
   BetterTogether__SeedCatalogController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinksController ..> BetterTogether__ShortLink : manages
   BetterTogether__ShortLinksController --|> BetterTogether__ResourceController
   BetterTogether__Users__OmniauthCallbacksController --|> BetterTogether__OmniauthCallbacksController
+  BetterTogether__Users__SecondFactorChallengesController --|> BetterTogether__ApplicationController
   BetterTogether__WeatherManagementController --|> BetterTogether__ApplicationController
   BetterTogether__Activity --> BetterTogether__Platform : platform
   BetterTogether__AgentGrant --> BetterTogether__Robot : robot

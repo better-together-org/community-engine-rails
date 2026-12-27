@@ -30,7 +30,8 @@ module BetterTogether
     # OpenID Connect issuer (stored in options); required by catalog entries with requires_issuer.
     # `label` names the sign-in button; `trust_verified_email` lets an issuer's email_verified claim link
     # an existing account (off by default: an issuer can assert any address).
-    store_accessor :options, :issuer, :label, :trust_verified_email
+    # `trust_mfa` accepts the issuer's word (the `mfa` method in its ID token) in place of a local second factor.
+    store_accessor :options, :issuer, :label, :trust_verified_email, :trust_mfa
     validates :issuer, presence: true, if: -> { catalog_entry&.requires_issuer }
     validate :issuer_is_safe_https_url, if: -> { issuer.present? }
     validate :issuer_unchanged, on: :update
@@ -57,6 +58,10 @@ module BetterTogether
       ActiveModel::Type::Boolean.new.cast(trust_verified_email) == true
     end
 
+    def trust_mfa?
+      issuer_provider? && ActiveModel::Type::Boolean.new.cast(trust_mfa) == true
+    end
+
     # Text for the sign-in button: the organizer's label, else the issuer host.
     def display_name
       label.presence || issuer_host || catalog_entry&.kind
@@ -80,7 +85,8 @@ module BetterTogether
       return if action.end_with?('updated') && changed.empty?
 
       BetterTogether::TenancyAudit.record(action, identity_provider_id: id, owner_platform_id: platform_id,
-                                                  strategy:, changed:, trust_verified_email: trust_verified_email?)
+                                                  strategy:, changed:, trust_verified_email: trust_verified_email?,
+                                                  trust_mfa: trust_mfa?)
     end
 
     def issuer_provider?

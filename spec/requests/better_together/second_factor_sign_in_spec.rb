@@ -133,6 +133,13 @@ RSpec.describe 'Signing in with a second factor', :no_auth do
       expect(signed_in?).to be(true)
     end
 
+    it 'records how the session signed in', :aggregate_failures do
+      sign_in_with_password
+      give(code_now)
+
+      expect(session[BetterTogether::Oidc::METHODS]).to eq(%w[pwd otp mfa])
+    end
+
     describe 'by the API' do
       it 'gives no token for the password alone', :aggregate_failures do
         api_sign_in

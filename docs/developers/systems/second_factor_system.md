@@ -33,4 +33,13 @@ sign-in is held for five minutes and the code page at `users/second-factor` fini
   app whose cache is a null store or is down does not limit tries.
 
 Limits for now: sessions and API tokens that already exist when the factor is turned on stay valid until they end
-(tokens last an hour). An outside provider's own second step is not trusted, so its users are asked again.
+(tokens last an hour).
+
+## How a person signed in
+
+The session records its methods (`pwd`, `otp`, `mfa`) and each authorization code and token keeps them, so the ID
+token carries `amr` and `acr` (`mfa` or `single`). Nothing is claimed for a sign-in whose method is not known for
+certain, such as a restored "remember me".
+
+A host platform manager may mark an OpenID Connect issuer to **trust its second sign-in step**. When that issuer's ID
+token lists `mfa` in `amr`, the local factor is not asked for. It is off by default.

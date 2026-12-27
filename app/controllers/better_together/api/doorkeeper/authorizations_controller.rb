@@ -40,6 +40,7 @@ module BetterTogether
         # Overwrites anything the client sent under this name.
         def stamp_auth_time
           params[:auth_time] = session[BetterTogether::Oidc::SIGNED_IN_AT]
+          params[:sign_in_methods] = Array(session[BetterTogether::Oidc::METHODS]).join(' ').presence
         end
 
         # Doorkeeper asks every time once custom token attributes exist; keep skipping an approved app.
