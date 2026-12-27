@@ -2298,6 +2298,39 @@ en:
         elected: Elected
         ex_officio: Ex officio
         member: Member
+      meetings:
+        agenda: Agenda
+        attendance: Attendance
+        edit: Edit meeting
+        empty: No meetings recorded yet.
+        event: Event
+        fields:
+          agenda_page_id: Agenda page
+          attendance_count: Number attending
+          event_id: Event
+          kind: Kind of meeting
+          minutes_page_id: Minutes page
+          quorum_required: Quorum needed
+        heading: Meetings
+        hidden: Linked, but you cannot view it
+        kinds:
+          annual: Annual general meeting
+          board: Board meeting
+          special: Special general meeting
+        minutes: Minutes
+        not_recorded: Not recorded
+        notice_sent_on: Notice sent on
+        privacy: Only the people who keep these records can see this list. Attendance
+          is a head count, without names.
+        quorum_met: "%{number} attended; quorum of %{required} met"
+        quorum_missed: "%{number} attended; quorum of %{required} not met"
+        quorum_unknown: "%{number} attended; no quorum recorded"
+        record: Record meeting
+        recorded: Meeting recorded.
+        remove: Remove meeting
+        removed: Meeting removed.
+        save: Save meeting
+        updated: Meeting updated.
       precisions:
         day: Day
         month: Month

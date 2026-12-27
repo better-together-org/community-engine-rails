@@ -33,6 +33,19 @@ entered with an end date in the past is stored as history and notifies nobody.
 
 ![Board tab](../screenshots/desktop/governance_board_roster.png)
 
+## Meetings
+
+A `BetterTogether::GovernanceMeeting` records a body's annual, special or board meeting on an event: the date notice
+was sent, a head count against quorum, and agenda and minutes pages. No individual attendance is kept. Only the
+records keepers see the list; a page's own publishing decides who reads minutes. A missed quorum is shown, not
+enforced. A body has at most one meeting of each kind on a day. Agenda and minutes are pages; a file can be attached to a page.
+
+Diagrams: [who does what](../diagrams/exports/png/governance_meetings_process.png),
+[request flow](../diagrams/exports/png/governance_meetings_request_flow.png),
+[model](../diagrams/exports/png/governance_meetings_model.png).
+
+![Meetings](../screenshots/desktop/governance_board_meetings.png)
+
 ## Page blocks
 
 Two content blocks build a board page from the records, so nobody retypes it:

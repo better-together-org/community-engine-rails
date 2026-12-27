@@ -32,6 +32,17 @@ RSpec.describe 'Board tab DOM contract', :as_platform_manager, type: :request do
     expect(page_html.at_css('#new-board-term-form #record-board-term-btn')).to be_present
   end
 
+  it 'names the meetings list, each meeting and the forms', :aggregate_failures do
+    meeting = create(:better_together_governance_meeting, body: board,
+                                                          event: create(:better_together_event, platform:))
+    get better_together.community_path(board, locale: I18n.default_locale)
+    row = "#board-meetings-list ##{ActionView::RecordIdentifier.dom_id(meeting)}"
+
+    expect(page_html.at_css("#{row} .board-meeting-attendance")).to be_present
+    expect(page_html.at_css("#{row} .board-meeting-edit .board-meeting-remove")).to be_present
+    expect(page_html.at_css('#new_board_meeting_form #new_board_meeting_submit')).to be_present
+  end
+
   it 'names the service tab on a profile and each term row' do
     membership = term.membership
     get better_together.person_path(membership.member, locale: I18n.default_locale)

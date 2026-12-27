@@ -233,10 +233,25 @@ module BetterTogether
           attributes :kind, :title, :end_reason, :start_precision, :end_precision, :listed
           reference :membership, to: :person_community_membership
         end
+        register_governance_meetings
+      end
+
+      # A head count and links only; nobody's attendance is carried.
+      def self.register_governance_meetings
+        Registry.register(:governance_meeting) do
+          model 'BetterTogether::GovernanceMeeting'
+          natural_key by_refs: %i[body], matching: %i[kind held_on]
+          attributes :kind, :held_on, :notice_sent_on, :attendance_count, :quorum_required
+          reference :body, to: :community
+          reference :event, to: :event, optional: true
+          reference :agenda_page, to: :page, optional: true
+          reference :minutes_page, to: :page, optional: true
+        end
       end
 
       private_class_method :register_content, :register_authorships, :register_navigation, :register_files_and_events, :register_contacts,
-                           :register_redirects, :register_rbac, :register_people, :register_governance
+                           :register_redirects, :register_rbac, :register_people, :register_governance,
+                           :register_governance_meetings
     end
   end
 end

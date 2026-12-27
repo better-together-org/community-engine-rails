@@ -4,7 +4,7 @@ module BetterTogether
   # Board records. Managed by the body's records keeper, or by a platform steward for a public body. A listed
   # mandate is readable by whoever may see the body; everyone else's stays with the holder and the keepers.
   class GovernanceMandatePolicy < PlatformRecordPolicy
-    PERMISSION = 'manage_governance'
+    include GovernanceKeeping
 
     def index? = true
 
@@ -17,12 +17,14 @@ module BetterTogether
     def destroy? = manages_governance?
 
     class Scope < Scope # rubocop:todo Style/Documentation
+      include GovernanceKeeping
+
       def resolve
         visible = platform_scoped.where(listed: true, membership_id: memberships_in(visible_bodies).recorded)
         return visible unless agent
 
         visible.or(platform_scoped.where(membership_id: own_memberships))
-               .or(platform_scoped.where(membership_id: memberships_in(managed_bodies)))
+               .or(platform_scoped.where(membership_id: memberships_in(kept_bodies)))
       end
 
       private
@@ -37,16 +39,6 @@ module BetterTogether
 
       def visible_bodies
         BetterTogether::CommunityPolicy::Scope.new(user, BetterTogether::Community).resolve.reselect(:id)
-      end
-
-      def managed_bodies
-        ids = agent.person_community_memberships.current.includes(:joinable).map(&:joinable).uniq
-                   .select { |body| agent.permitted_to?(PERMISSION, body) }.map(&:id)
-        return ids unless platform_manager?
-
-        BetterTogether::Community.where(id: ids)
-                                 .or(BetterTogether::Community.where(privacy: 'public').within_privacy_ceiling)
-                                 .select(:id)
       end
     end
 
@@ -69,10 +61,7 @@ module BetterTogether
     end
 
     def manages_governance?
-      return false unless agent.present? && body.present?
-      return false unless body.platform_id == current_platform&.id
-
-      permitted_to?(PERMISSION, body) || (platform_manager? && privacy_public?(body))
+      keeps_records_of?(body)
     end
   end
 end

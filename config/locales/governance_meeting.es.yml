@@ -1,0 +1,17 @@
+es:
+  activerecord:
+    attributes:
+      better_together/governance_meeting:
+        kind: "Tipo de reunión"
+        event: "Evento"
+        held_on: "Fecha"
+        notice_sent_on: "Convocatoria enviada el"
+        attendance_count: "Número de asistentes"
+        quorum_required: "Cuórum necesario"
+        agenda_page: "Orden del día"
+        minutes_page: "Acta"
+        event_id: "Evento"
+    models:
+      better_together/governance_meeting:
+        one: "Reunión de gobierno"
+        other: "Reuniones de gobierno"

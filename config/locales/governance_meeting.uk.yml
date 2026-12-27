@@ -1,0 +1,17 @@
+uk:
+  activerecord:
+    attributes:
+      better_together/governance_meeting:
+        kind: "Вид засідання"
+        event: "Подія"
+        held_on: "Дата"
+        notice_sent_on: "Повідомлення надіслано"
+        attendance_count: "Кількість присутніх"
+        quorum_required: "Потрібний кворум"
+        agenda_page: "Порядок денний"
+        minutes_page: "Протокол"
+        event_id: "Подія"
+    models:
+      better_together/governance_meeting:
+        one: "Засідання органу управління"
+        other: "Засідання органів управління"

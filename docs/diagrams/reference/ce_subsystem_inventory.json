@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T21:45:09Z",
+  "generated_at": "2026-12-27T12:55:36Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -8340,6 +8340,12 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::GovernanceMeeting",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::GovernanceMandate",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -15343,6 +15349,18 @@
           "to": "BetterTogether::Content::Link",
           "label": "link (link_id)",
           "source_subsystem": "metrics_search_ai"
+        },
+        {
+          "from": "BetterTogether::GovernanceMeeting",
+          "to": "BetterTogether::Page",
+          "label": "agenda_page (agenda_page_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::GovernanceMeeting",
+          "to": "BetterTogether::Page",
+          "label": "minutes_page (minutes_page_id)",
+          "source_subsystem": "shared_supporting"
         }
       ]
     },
@@ -20046,6 +20064,12 @@
         },
         {
           "from": "BetterTogether::EventOccurrence",
+          "to": "BetterTogether::Event",
+          "label": "event (event_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::GovernanceMeeting",
           "to": "BetterTogether::Event",
           "label": "event (event_id)",
           "source_subsystem": "shared_supporting"
@@ -29681,6 +29705,140 @@
           ]
         },
         {
+          "name": "BetterTogether::GovernanceMeeting",
+          "label": "GovernanceMeeting",
+          "source_path": "app/models/better_together/governance_meeting.rb",
+          "table_name": "better_together_governance_meetings",
+          "columns": [
+            [
+              "agenda_page_id",
+              "uuid FK"
+            ],
+            [
+              "body_id",
+              "uuid FK"
+            ],
+            [
+              "event_id",
+              "uuid FK"
+            ],
+            [
+              "minutes_page_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "kind",
+              "string"
+            ],
+            [
+              "attendance_count",
+              "integer"
+            ],
+            [
+              "quorum_required",
+              "integer"
+            ],
+            [
+              "held_on",
+              "date"
+            ],
+            [
+              "notice_sent_on",
+              "date"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "InclusionValidator: kind (in=[\"annual\", \"special\", \"board\"])",
+            "PresenceValidator: held_on",
+            "UniquenessValidator: held_on (scope=[:body_id, :kind])",
+            "PresenceValidator: event (on=:recording)",
+            "UniquenessValidator: event_id (allow_nil=true, scope=:body_id)",
+            "NumericalityValidator: attendance_count, quorum_required (allow_nil=true, only_integer=true, greater_than_or_equal_to=0, less_than_or_equal_to=1000000)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "body",
+              "foreign_key": "body_id",
+              "target": "BetterTogether::GoverningBody",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "foreign_key": "event_id",
+              "target": "BetterTogether::Event",
+              "optional": true
+            },
+            {
+              "name": "agenda_page",
+              "foreign_key": "agenda_page_id",
+              "target": "BetterTogether::Page",
+              "optional": true
+            },
+            {
+              "name": "minutes_page",
+              "foreign_key": "minutes_page_id",
+              "target": "BetterTogether::Page",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "event",
+              "foreign_key": "event_id",
+              "target": "BetterTogether::Event",
+              "optional": true,
+              "target_subsystem": "events_calendar"
+            },
+            {
+              "name": "agenda_page",
+              "foreign_key": "agenda_page_id",
+              "target": "BetterTogether::Page",
+              "optional": true,
+              "target_subsystem": "content_publishing"
+            },
+            {
+              "name": "minutes_page",
+              "foreign_key": "minutes_page_id",
+              "target": "BetterTogether::Page",
+              "optional": true,
+              "target_subsystem": "content_publishing"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::GoverningBody",
           "label": "GoverningBody",
           "source_path": "app/models/better_together/governing_body.rb",
@@ -36844,6 +37002,23 @@
           ]
         },
         {
+          "name": "BetterTogether::GovernanceMeetingsController",
+          "label": "GovernanceMeetingsController",
+          "source_path": "app/controllers/better_together/governance_meetings_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [
+            "BetterTogether::GovernanceMeeting"
+          ],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::HostJobsController",
           "label": "HostJobsController",
           "source_path": "app/controllers/better_together/host_jobs_controller.rb",
@@ -37769,6 +37944,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "GovernanceMeeting",
             "GovernanceMandate",
             "JwtDenylist",
             "QuotaUsage",
@@ -37861,6 +38037,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMeetingsController",
             "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
@@ -38148,6 +38325,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMeetingsController",
             "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
@@ -38224,6 +38402,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMeetingsController",
             "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
@@ -38300,6 +38479,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMeetingsController",
             "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
@@ -38410,6 +38590,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMeetingsController",
             "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
@@ -38651,6 +38832,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "GovernanceMeeting",
             "GovernanceMandate",
             "JwtDenylist",
             "QuotaUsage",
@@ -38882,6 +39064,7 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "GovernanceMeeting",
             "GovernanceMandate",
             "JwtDenylist",
             "QuotaUsage",
@@ -38953,6 +39136,7 @@
             "MessageRequestsController",
             "LocationsController",
             "HostJobsController",
+            "GovernanceMeetingsController",
             "GovernanceMandatesController",
             "FederationHubController",
             "FeatureAccessGrantsController",
@@ -39227,6 +39411,30 @@
         },
         {
           "from": "BetterTogether::GovernanceMandate",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::GovernanceMeeting",
+          "to": "BetterTogether::Event",
+          "label": "event (event_id)",
+          "target_subsystem": "events_calendar"
+        },
+        {
+          "from": "BetterTogether::GovernanceMeeting",
+          "to": "BetterTogether::Page",
+          "label": "agenda_page (agenda_page_id)",
+          "target_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::GovernanceMeeting",
+          "to": "BetterTogether::Page",
+          "label": "minutes_page (minutes_page_id)",
+          "target_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::GovernanceMeeting",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

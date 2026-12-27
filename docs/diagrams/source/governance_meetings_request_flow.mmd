@@ -1,0 +1,10 @@
+%% How a meeting request is authorized and saved, including refusals.
+flowchart LR
+  B[Board tab form] --> C[GovernanceMeetingsController]
+  C --> P{Keeps this body's records?}
+  P -->|no| X[refused, nothing saved]
+  P -->|yes| L{Linked event and pages visible to the actor?}
+  L -->|no| NF[404, nothing saved]
+  L -->|yes| V{Valid and on this platform?}
+  V -->|no| A[back to the tab with the errors]
+  V -->|yes| D[(governance_meetings)]

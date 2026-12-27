@@ -3,7 +3,7 @@ title: Board service on a profile
 audience:
 - community_member
 - developer
-journey_step: As a visitor, I see what a director has served as.
+journey_step: As a platform manager, I see what a director has served as.
 callouts:
 - :id: service
   :title: Board service

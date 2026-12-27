@@ -12,6 +12,9 @@ module BetterTogether
     belongs_to :governed_community, class_name: 'BetterTogether::Community', optional: true,
                                     inverse_of: :governing_bodies
 
+    has_many :governance_meetings, class_name: 'BetterTogether::GovernanceMeeting', foreign_key: :body_id,
+                                   inverse_of: :body, dependent: :destroy
+
     validate :governed_community_fits
 
     def self.extra_permitted_attributes

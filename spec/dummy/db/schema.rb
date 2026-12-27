@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_26_130000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_27_121747) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1037,6 +1037,29 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_130000) do
     t.index ["membership_id"], name: "index_bt_governance_mandates_on_membership", unique: true
     t.index ["platform_id"], name: "index_bt_governance_mandates_on_platform_id"
     t.index ["seat_type", "seat_id"], name: "index_bt_governance_mandates_on_seat"
+  end
+
+  create_table "better_together_governance_meetings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "body_id", null: false
+    t.uuid "event_id"
+    t.uuid "agenda_page_id"
+    t.uuid "minutes_page_id"
+    t.string "kind", null: false
+    t.date "held_on", null: false
+    t.date "notice_sent_on"
+    t.integer "attendance_count"
+    t.integer "quorum_required"
+    t.uuid "platform_id", null: false
+    t.index ["agenda_page_id"], name: "index_bt_governance_meetings_on_agenda_page"
+    t.index ["body_id", "event_id"], name: "index_bt_governance_meetings_on_body_event", unique: true
+    t.index ["body_id", "kind", "held_on"], name: "index_bt_governance_meetings_on_body_kind_date", unique: true
+    t.index ["body_id"], name: "index_bt_governance_meetings_on_body"
+    t.index ["event_id"], name: "index_bt_governance_meetings_on_event"
+    t.index ["minutes_page_id"], name: "index_bt_governance_meetings_on_minutes_page"
+    t.index ["platform_id"], name: "index_bt_governance_meetings_on_platform_id"
   end
 
   create_table "better_together_identifications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3144,6 +3167,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_130000) do
   add_foreign_key "better_together_geography_states", "better_together_geography_countries", column: "country_id"
   add_foreign_key "better_together_governance_mandates", "better_together_person_community_memberships", column: "membership_id", on_delete: :cascade
   add_foreign_key "better_together_governance_mandates", "better_together_platforms", column: "platform_id"
+  add_foreign_key "better_together_governance_meetings", "better_together_communities", column: "body_id", on_delete: :cascade
+  add_foreign_key "better_together_governance_meetings", "better_together_events", column: "event_id", on_delete: :nullify
+  add_foreign_key "better_together_governance_meetings", "better_together_pages", column: "agenda_page_id", on_delete: :nullify
+  add_foreign_key "better_together_governance_meetings", "better_together_pages", column: "minutes_page_id", on_delete: :nullify
+  add_foreign_key "better_together_governance_meetings", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_identifications", "better_together_platforms", column: "platform_id"
   add_foreign_key "better_together_inbound_email_messages", "action_mailbox_inbound_emails", column: "inbound_email_id", on_delete: :nullify
   add_foreign_key "better_together_inbound_email_messages", "better_together_platforms", column: "platform_id"

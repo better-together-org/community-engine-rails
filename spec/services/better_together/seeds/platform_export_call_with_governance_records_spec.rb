@@ -40,6 +40,18 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, '.call with governance rec
     BetterTogether::PersonCommunityMembership.where(joinable_id: board.id, status: 'active').sole
   end
 
+  it 'restores a meeting that has no event, agenda or minutes, then changes nothing on a rerun', :aggregate_failures do
+    BetterTogether::GovernanceMeeting.create!(body: board, kind: 'annual', held_on: Date.new(2023, 3, 4),
+                                              attendance_count: 21, platform:)
+    described_class.call(platform:, destination: dir)
+    BetterTogether::GovernanceMeeting.where(body_id: board.id).delete_all
+
+    expect(plant[:errors]).to eq([])
+    expect(plant[:errors]).to eq([])
+    expect(BetterTogether::GovernanceMeeting.where(body_id: board.id).pluck(:held_on, :attendance_count))
+      .to eq([[Date.new(2023, 3, 4), 21]])
+  end
+
   it 'recognises its own terms, and one whose start was since corrected', :aggregate_failures do
     described_class.call(platform:, destination: dir)
 

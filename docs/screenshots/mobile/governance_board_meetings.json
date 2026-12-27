@@ -1,0 +1,48 @@
+{
+  "name": "governance_board_meetings",
+  "device": "mobile",
+  "url": "/en/c/community-d54a2b64231420252737",
+  "title": "Board of Directors | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "governance_board",
+  "flow": "governance_board_meetings",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb",
+  "callouts": [
+    {
+      "selector": "#board-meetings-list",
+      "title": "Meetings",
+      "bullets": [
+        "Notice, head count against quorum, and minutes."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 463.4375,
+        "width": 427.0,
+        "height": 330.1875,
+        "right": 456.0,
+        "bottom": 793.625,
+        "center_x": 242.5,
+        "center_y": 628.53125
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 463.4375,
+        "width": 427.0,
+        "height": 330.1875,
+        "right": 456.0,
+        "bottom": 793.625,
+        "center_x": 242.5,
+        "center_y": 628.53125
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 285.44,
+        "width": 270.0,
+        "height": 158,
+        "score": 463.4375
+      }
+    }
+  ]
+}

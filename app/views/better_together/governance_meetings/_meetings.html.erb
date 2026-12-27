@@ -1,0 +1,50 @@
+<% meetings = BetterTogether::GovernanceMeetingPolicy::Scope.new(current_user, BetterTogether::GovernanceMeeting).resolve
+                                                            .where(body_id: body.id).latest_first
+                                                            .includes(:event, :agenda_page, :minutes_page).to_a %>
+<% choices = governance_meeting_choices(body) %>
+<section class="mt-4" id="board-meetings" aria-labelledby="board-meetings-title">
+  <h2 class="h5" id="board-meetings-title"><%= t('better_together.governance.meetings.heading') %></h2>
+  <p class="text-body-secondary"><%= t('better_together.governance.meetings.privacy') %></p>
+
+  <% if meetings.any? %>
+    <ul class="list-group mb-3" id="board-meetings-list">
+      <% meetings.each do |meeting| %>
+        <li class="list-group-item board-meeting" id="<%= dom_id(meeting) %>">
+          <h3 class="h6 mb-1">
+            <%= t("better_together.governance.meetings.kinds.#{meeting.kind}") %>,
+            <%= l(meeting.held_on, format: :long) %>
+          </h3>
+          <dl class="row small mb-2">
+            <dt class="col-sm-3"><%= t('better_together.governance.meetings.event') %></dt>
+            <dd class="col-sm-9 board-meeting-event"><%= governance_meeting_link(meeting.event) %></dd>
+            <dt class="col-sm-3"><%= t('better_together.governance.meetings.notice_sent_on') %></dt>
+            <dd class="col-sm-9 board-meeting-notice">
+              <%= meeting.notice_sent_on ? l(meeting.notice_sent_on, format: :long) : t('better_together.governance.meetings.not_recorded') %>
+            </dd>
+            <dt class="col-sm-3"><%= t('better_together.governance.meetings.attendance') %></dt>
+            <dd class="col-sm-9 board-meeting-attendance"><%= governance_attendance(meeting) %></dd>
+            <dt class="col-sm-3"><%= t('better_together.governance.meetings.agenda') %></dt>
+            <dd class="col-sm-9 board-meeting-agenda"><%= governance_meeting_link(meeting.agenda_page) %></dd>
+            <dt class="col-sm-3"><%= t('better_together.governance.meetings.minutes') %></dt>
+            <dd class="col-sm-9 board-meeting-minutes"><%= governance_meeting_link(meeting.minutes_page) %></dd>
+          </dl>
+          <details class="board-meeting-edit">
+            <summary class="btn btn-sm btn-outline-secondary">
+              <%= t('better_together.governance.meetings.edit') %><span class="visually-hidden">: <%= l(meeting.held_on, format: :long) %></span>
+            </summary>
+            <%= render 'better_together/governance_meetings/form', body:, meeting:, choices: %>
+            <%= button_to t('better_together.governance.meetings.remove'),
+                          community_governance_meeting_path(body, meeting), method: :delete,
+                          class: 'btn btn-sm btn-outline-danger mt-2 board-meeting-remove',
+                          form: { data: { turbo: false } } %>
+          </details>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-body-secondary" id="board-meetings-empty"><%= t('better_together.governance.meetings.empty') %></p>
+  <% end %>
+
+  <h3 class="h6"><%= t('better_together.governance.meetings.record') %></h3>
+  <%= render 'better_together/governance_meetings/form', body:, meeting: BetterTogether::GovernanceMeeting.new, choices: %>
+</section>
