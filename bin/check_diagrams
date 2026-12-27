@@ -20,18 +20,34 @@ fingerprint() {
   { git ls-files -co --exclude-standard -- "${PATHS[@]}" | sort | xargs -r sha256sum; } | sha256sum
 }
 
+# --fix stages what regeneration leaves behind, so it starts from a tree with nothing unstaged in the diagram
+# inputs or outputs. Otherwise drafts would be committed, or diagrams would describe uncommitted code.
+INPUTS=(app/models app/controllers db/migrate spec/dummy/db/schema.rb)
+unstaged() { git diff --name-only -- "$@"; git ls-files --others --exclude-standard -- "$@"; }
+if [ "$FIX" = "1" ]; then
+  dirty=$(unstaged "${PATHS[@]}" "${INPUTS[@]}" docs/diagrams/reference)
+  if [ -n "$dirty" ]; then
+    echo "Stage or set aside these first; diagrams are generated from the working tree:" >&2
+    echo "$dirty" >&2
+    exit 1
+  fi
+fi
+
 before=$(fingerprint)
 bin/export_schema_diagrams
 bin/render_diagrams
 after=$(fingerprint)
 
 if [ "$before" != "$after" ] && [ "$FIX" = "1" ]; then
-  git add -A -- "${PATHS[@]}"
+  git add -A -- "${PATHS[@]}" docs/diagrams/reference
   echo "Diagrams were stale; regenerated and staged:" >&2
   git status --short -- "${PATHS[@]}" >&2
 elif [ "$before" != "$after" ]; then
   echo "Diagrams were stale. Regeneration rewrote files; review and commit them:" >&2
   git status --short -- "${PATHS[@]}" >&2
   exit 1
+elif [ "$FIX" = "1" ]; then
+  # Only the inventory timestamps changed.
+  git checkout -q -- docs/diagrams/reference
 fi
 echo "Diagrams are current."
