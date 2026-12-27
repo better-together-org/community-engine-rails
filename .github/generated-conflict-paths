@@ -9,3 +9,7 @@ db/community-engine-db.dbml
 docs/diagrams/exports/*
 docs/diagrams/reference/*
 docs/diagrams/source/ce_*.mmd
+# Written by `rake better_together:access:docs` from the contracts and the probe snapshot. The snapshot
+# itself (spec/access_contract/snapshot.json) is reviewed by a person, so it is not listed.
+docs/diagrams/source/access_contract_*.mmd
+docs/reference/access_contracts/*.md

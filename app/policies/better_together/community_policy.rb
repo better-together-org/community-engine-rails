@@ -39,7 +39,8 @@ module BetterTogether
     end
 
     def update?
-      user.present? && (manages_community? || permitted_to?('update_community', record) || platform_operates_public?)
+      user.present? && (manages_community? || permitted_to?('update_community', record) || platform_operates_public?) &&
+        !background_community?
     end
 
     def manage_integrations?
@@ -63,15 +64,16 @@ module BetterTogether
     def view_members?
       return false unless user.present?
 
-      member_of_community? ||
+      (member_of_community? ||
         permitted_to?('manage_community_members', record) ||
-        manages_community?
+        manages_community?) && !background_community?
     end
 
     def manage_roles?
       return false unless user.present?
 
-      permitted_to?('manage_community_roles', record) || manages_community? || platform_operates_public?
+      (permitted_to?('manage_community_roles', record) || manages_community? || platform_operates_public?) &&
+        !background_community?
     end
 
     # Platform managers moderate any community regardless of privacy; none of these opens the
@@ -94,7 +96,7 @@ module BetterTogether
 
     def destroy?
       user.present? && !record.protected? && !record.host? &&
-        (platform_manager? || permitted_to?('delete_community', record))
+        (platform_manager? || permitted_to?('delete_community', record)) && !background_community?
     end
 
     def invitation?
@@ -168,6 +170,11 @@ module BetterTogether
     end
 
     private
+
+    # Plumbing for another record: no management here, though moderation (suspend, quarantine, hide) stays.
+    def background_community?
+      record.is_a?(BetterTogether::Community) && record.background?
+    end
 
     # The actor's own community role grants settings or member management here.
     def manages_community?

@@ -189,11 +189,11 @@ classDiagram
     }
     class BetterTogether__ContentSecurity__ActiveStorage__Blobs__ProxyController["ContentSecurity::ActiveStorage::Blobs::ProxyController"] {
       <<Controller>>
-      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate
+      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate, MediaCacheHeaders
     }
     class BetterTogether__ContentSecurity__ActiveStorage__Representations__ProxyController["ContentSecurity::ActiveStorage::Representations::ProxyController"] {
       <<Controller>>
-      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate
+      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate, MediaCacheHeaders
     }
     class BetterTogether__CookieConsentsController["CookieConsentsController"] {
       <<Controller>>
