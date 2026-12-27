@@ -131,6 +131,11 @@ module BetterTogether
 
       protected
 
+      # Records a block points at by id are looked up on the block's own platform only.
+      def platform_records(model_class)
+        model_class.in_current_platform(platform)
+      end
+
       # Define how to extract the main content from the block
       def block_content
         if respond_to?(:rich_text_content)

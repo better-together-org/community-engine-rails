@@ -1,0 +1,8 @@
+<%# locals: (section:, record:, active:, **) -%>
+<% label = instance_exec(&section.label) %>
+<% hint = "#{label} for #{record.name}" if section.hint %>
+<%= link_to label, "##{section.key}", title: hint, 'aria-label': hint,
+            id: "#{section.key}-tab", class: class_names('nav-link', active: active),
+            data: { bs_toggle: 'tab', bs_target: "##{section.key}", turbo: false },
+            'data-better_together--tabs-target' => 'tab',
+            role: 'tab', aria: { controls: section.key, selected: active.to_s }, tabindex: active ? '0' : '-1' %>

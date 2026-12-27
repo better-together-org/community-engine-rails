@@ -24,6 +24,9 @@ module BetterTogether
     COMMUNITY_EXCHANGE_CONTRIBUTION = 'community_exchange'
     RESEARCH_CONTRIBUTION = 'research'
 
+    # Set by seed planting: credits carried from elsewhere must not notify the people named.
+    attr_accessor :skip_notifications
+
     # Per-request creator context for assigning creator_id during author adds
     thread_mattr_accessor :creator_context_id
 
@@ -111,6 +114,7 @@ module BetterTogether
     # rubocop:todo Metrics/MethodLength
     # rubocop:todo-next Metrics/CyclomaticComplexity
     def notify_added_to_page # rubocop:todo Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
+      return if skip_notifications
       return unless authorable.is_a?(BetterTogether::Page)
       return unless author_role?
       return unless author.is_a?(BetterTogether::Person)

@@ -64,4 +64,41 @@ RSpec.describe BetterTogether::UploadPolicy do
       expect(described_class.new(other_user, public_upload).download?).to be(true)
     end
   end
+
+  describe 'a private file with no recorded uploader' do
+    let(:orphan) do
+      build(:better_together_upload, creator: nil, privacy: 'private').tap do |file|
+        file.file.attach(io: StringIO.new('orphan'), filename: 'orphan.txt', content_type: 'text/plain')
+        file.save!
+      end
+    end
+
+    it 'is closed to signed-out visitors and to any signed-in person' do
+      [nil, other_user].each do |user|
+        policy = described_class.new(user, orphan)
+
+        expect([policy.show?, policy.update?, policy.download?, policy.inline?]).to all(be(false))
+      end
+    end
+
+    it 'is not listed for a signed-out visitor' do
+      orphan
+
+      expect(described_class::Scope.new(nil, BetterTogether::Upload).resolve).to be_empty
+    end
+  end
+
+  describe 'SelectableScope' do
+    it 'offers a person without platform management only their own files' do
+      theirs = create(:better_together_upload, creator: other_user.person, privacy: 'private')
+      own = upload
+      public_orphan = create(:better_together_upload, creator: nil, privacy: 'private')
+      BetterTogether::Upload.where(id: public_orphan.id).update_all(privacy: 'public')
+
+      resolved = described_class::SelectableScope.new(creator_user, BetterTogether::Upload).resolve
+
+      expect(resolved).to include(own)
+      expect(resolved).not_to include(theirs, public_orphan)
+    end
+  end
 end

@@ -14,7 +14,7 @@ module BetterTogether
       private
 
       def verify_oauth_scopes
-        required_scopes = self.class.required_scopes_for_action(action_name)
+        required_scopes = self.class.required_scopes_for_action(action_name).presence || default_required_scopes
         return if required_scopes.empty?
 
         # Check token validity first (expired, revoked)
@@ -30,6 +30,15 @@ module BetterTogether
       rescue StandardError => e
         Rails.logger.warn("OAuth scope verification failed: #{e.message}")
         render_token_invalid
+      end
+
+      # Anything that is not a read needs a write scope, unless the controller declares its own. Agent
+      # credentials are bounded by their grant instead.
+      def default_required_scopes
+        return [] if request.get? || request.head?
+        return [] if respond_to?(:token_actor, true) && token_actor
+
+        %i[write admin]
       end
 
       def render_token_invalid

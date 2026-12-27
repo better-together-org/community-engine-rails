@@ -1,0 +1,46 @@
+{
+  "name": "joatu_match_notifications",
+  "device": "desktop",
+  "url": "/en/notifications",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "joatu_match_privacy",
+  "flow": "joatu_match_notifications",
+  "source_spec": "./spec/docs_screenshots/better_together/joatu_match_privacy_spec.rb",
+  "callouts": [
+    {
+      "selector": ".joatu-match-summary",
+      "title": "No names for a post the viewer cannot open",
+      "bullets": [],
+      "target": {
+        "x": 89.0,
+        "y": 232.1875,
+        "width": 1262.0,
+        "height": 24.0,
+        "right": 1351.0,
+        "bottom": 256.1875,
+        "center_x": 720.0,
+        "center_y": 244.1875
+      },
+      "avoid": {
+        "x": 89.0,
+        "y": 232.1875,
+        "width": 1262.0,
+        "height": 24.0,
+        "right": 1351.0,
+        "bottom": 256.1875,
+        "center_x": 720.0,
+        "center_y": 244.1875
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 276.19,
+        "width": 380,
+        "height": 112,
+        "score": 1200.8125
+      }
+    }
+  ]
+}

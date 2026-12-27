@@ -10,6 +10,8 @@ RSpec.describe 'uploads gallery', :js do # rubocop:disable Metrics/BlockLength
 
   before do
     configure_host_platform
+    # The library also lists public images used on the platform, so hide any left behind by other specs.
+    BetterTogether::Content::Image.update_all(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
     login_as_platform_manager
     # Content blocks are kept between browser tests, and public image blocks show in the upload library.
     leftover = BetterTogether::Content::Image.ids

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module BetterTogether
-  # Breadcrumb trail for pages, built from the navigation hierarchy, plus the
-  # JSON-LD to render it. A page outside any navigation tree gets Home > page.
+  # Breadcrumb trail for pages, plus the JSON-LD to render it. A nested slug (about/mission) follows the
+  # pages above it; otherwise the navigation hierarchy is used, and failing that the trail is Home > page.
   module BreadcrumbsHelper
     Crumb = Struct.new(:title, :url, keyword_init: true)
 
@@ -34,26 +34,61 @@ module BetterTogether
       return [] if breadcrumb_home_page?(page)
 
       home = Crumb.new(title: t('breadcrumbs.home'), url: base_path_with_locale)
-      ancestors = navigation_breadcrumbs_for(page) || []
-
-      [home, *ancestors, Crumb.new(title: page.title, url: nil)]
+      [home, *breadcrumb_ancestors_for(page), Crumb.new(title: page.title, url: nil)]
     end
 
     def breadcrumb_home_page?(page)
       page.identifier == 'home' || page.slug == 'home'
     end
 
+    def breadcrumb_ancestors_for(page)
+      parent = breadcrumb_parent_page(page)
+      return breadcrumb_ancestors_for(parent) + [Crumb.new(title: parent.title, url: URI.parse(parent.url).path)] if parent
+
+      # A menu heading named after the page would only repeat it.
+      (navigation_breadcrumbs_for(page) || []).reject { |crumb| crumb.title == page.title }
+    end
+
+    # The nearest page above this one in its slug that the viewer may see.
+    def breadcrumb_parent_page(page)
+      slugs = breadcrumb_parent_slugs(page.slug.to_s)
+      return if slugs.empty?
+
+      found = breadcrumb_slug_translations(slugs).index_by(&:value)
+      slugs.filter_map { |slug| found[slug]&.translatable }.first
+    end
+
+    # "a/b/c" gives "a/b" then "a".
+    def breadcrumb_parent_slugs(slug)
+      segments = slug.split('/')[0...-1]
+      segments.each_index.map { |index| segments[0..index].join('/') }.reverse
+    end
+
+    def breadcrumb_slug_translations(slugs)
+      Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
+        translatable_type: 'BetterTogether::Page', key: 'slug', value: slugs,
+        translatable_id: policy_scope(::BetterTogether::Page).select(:id)
+      ).includes(:translatable).to_a
+    end
+
     # Ancestors of the page's navigation item (header area first), or nil when
     # the page is not in a navigation tree.
     def navigation_breadcrumbs_for(page)
-      items = ::BetterTogether::NavigationItem.where(linkable: page).includes(:navigation_area).to_a
-      return if items.empty?
-
-      header_id = platform_header_nav_area&.id
-      item = items.find { |candidate| candidate.navigation_area_id == header_id } || items.first
-      return unless navigation_item_visible_for?(item)
+      item = breadcrumb_navigation_item(page)
+      return unless item && navigation_item_visible_for?(item)
 
       navigation_ancestors(item).map { |ancestor| navigation_crumb(ancestor) }
+    end
+
+    # A header item may link the page by record or by address; either beats a footer listing.
+    def breadcrumb_navigation_item(page)
+      items = ::BetterTogether::NavigationItem.where(linkable: page).includes(:navigation_area).to_a
+      header = platform_header_nav_area
+      return items.first unless header
+
+      items.find { |item| item.navigation_area_id == header.id } ||
+        header.navigation_items.find_by(url: URI.parse(page.url).path) ||
+        items.first
     end
 
     def navigation_ancestors(item)
@@ -64,9 +99,10 @@ module BetterTogether
       ancestors
     end
 
-    # Dropdown headings have no page of their own; they render as plain text.
+    # Dropdown headings have no page of their own; they borrow the link of a child with the same name.
     def navigation_crumb(item)
       url = item.url.to_s
+      url = item.children.find { |child| child.title == item.title }&.url.to_s if url.start_with?('#')
       Crumb.new(title: item.title, url: url.start_with?('#') || url.blank? ? nil : url)
     end
 

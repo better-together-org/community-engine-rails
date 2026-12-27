@@ -319,6 +319,17 @@ BetterTogether.settlement_identifier_schemes += %w[statcan_csd]
 
 A host that already has these two tables keeps them: the migration skips a table that exists.
 
+## Dated names and boundaries
+
+Regions and settlements share one history model, `Geography::PlaceVersion` (polymorphic `place`): the name, boundary,
+area, date range and source of each period. `place.version_on(date)` and `place.current_version` resolve it, and
+`version.assign_boundary_from_geojson!(geometry)` stores a repaired multi polygon. The place's `Space#boundary` is not
+updated from a version; a host that loads versions copies the one in force there if maps and placement should use it.
+There is no controller or API yet; hosts load versions from their own sources.
+
+A host that already keeps versions in its own table renames it to `better_together_geography_place_versions` (with
+`place_type` and `place_id`) in a migration that runs before the engine's, which then leaves it alone.
+
 ## Address geography links
 
 An address can be linked to the geography records it was entered against through three optional foreign keys on `better_together_addresses`: `country_id`, `state_id` and `settlement_id` (`on_delete: :nullify`). The string columns `country_name`, `state_province_name` and `city_name` stay as the free-text fallback for places that are not geography records yet.

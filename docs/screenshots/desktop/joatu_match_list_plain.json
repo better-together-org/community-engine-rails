@@ -1,0 +1,11 @@
+{
+  "name": "joatu_match_list_plain",
+  "device": "desktop",
+  "url": "/en/exchange/offers/lend-a-ladder",
+  "title": "Lend a ladder | Offers | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "joatu_match_privacy",
+  "flow": "joatu_match_list",
+  "source_spec": "./spec/docs_screenshots/better_together/joatu_match_privacy_spec.rb"
+}

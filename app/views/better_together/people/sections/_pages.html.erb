@@ -1,0 +1,20 @@
+<div id="pages" class="nav-tab-pane tab-pane fade" role="tabpanel" aria-labelledby="pages-tab">
+  <% if @authored_pages.total_pages > 1 %>
+    <nav class="d-flex justify-content-center">
+      <%= paginate @authored_pages, param_name: :authored_pages_page %>
+    </nav>
+  <% end %>
+  <p class="text-muted small mb-3">
+    <%= t('better_together.people.show.memberships.showing_count', shown: @authored_pages.size, total: @authored_pages.total_count) %>
+  </p>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
+    <%= render partial: 'better_together/pages/page',
+               collection: @authored_pages,
+               as: :page %>
+  </div>
+  <% if @authored_pages.total_pages > 1 %>
+    <nav class="d-flex justify-content-center">
+      <%= paginate @authored_pages, param_name: :authored_pages_page %>
+    </nav>
+  <% end %>
+</div>
