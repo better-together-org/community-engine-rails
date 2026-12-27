@@ -4311,7 +4311,8 @@ en:
         existing_file: Use a file already added
         file: Issue file
         file_not_available: is not a file you can use
-        file_not_public: 'Readers cannot open the file yet: it is not public.'
+        file_not_public: 'Readers cannot open the file yet: it is not public. Once
+          the issue is public and published, edit it and tick “Make this file public”.'
         issue_date: Issue date
         issue_number: Issue number
         make_file_public: Make this file public, so readers can open it
@@ -4331,7 +4332,8 @@ en:
           other: "%{count} page pictures now."
           zero: No page pictures yet.
         page_images_help: Pictures of single pages, shown with that page's contributors.
-          End each file name with its page number, such as page-3.jpg.
+          End each file name with its page number, such as page-3.jpg. Changing or
+          removing the issue file removes these pictures.
         published_at: Publish on
         remove_article: Remove article
         remove_page_images: Remove the current page pictures

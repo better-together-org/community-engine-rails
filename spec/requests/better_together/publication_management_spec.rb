@@ -195,6 +195,19 @@ RSpec.describe 'Publication management' do
     expect(created.upload.reload.privacy).to eq('public')
   end
 
+  it 'keeps the file private while the issue is not yet published, even when asked' do
+    sign_in_editor
+    post issues_path, params: new_issue_params(privacy: 'private')
+    created = volume.issues.find_by!(number: 7)
+
+    patch better_together.publication_issue_path('field-notes', 4, 7, locale:),
+          params: { publication_issue: { privacy: 'public', published_at: '', make_file_public: '1' } }
+
+    expect(created.reload.published_at).to be_nil
+    expect(created.upload.reload.privacy).to eq('private')
+    expect(flash[:warning]).to be_present
+  end
+
   it 'leaves the publishing time alone when the date field is sent back unchanged' do
     sign_in_editor
     issue = records[:issue]

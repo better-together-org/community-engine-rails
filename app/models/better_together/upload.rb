@@ -24,6 +24,8 @@ module BetterTogether
                                          as: :subject, inverse_of: :subject, dependent: :destroy
 
     after_commit :sync_legacy_content_security_subject, on: %i[create update]
+    # Deleting a file unlinks it from issues in the database, so their page pictures are removed here.
+    before_destroy :discard_publication_page_pictures
 
     def content_security_item
       BetterTogether::ContentSecurity::Item.for_attachment(self, :file).find_by(blob_id: file.blob_id) if file.attached?
@@ -66,6 +68,11 @@ module BetterTogether
     end
 
     private
+
+    def discard_publication_page_pictures
+      issues = BetterTogether::PublicationIssue.where(upload_id: id)
+      BetterTogether::PublicationIssuePage.where(publication_issue_id: issues.select(:id)).find_each(&:destroy)
+    end
 
     def sync_legacy_content_security_subject
       return unless upload_content_security_enabled?

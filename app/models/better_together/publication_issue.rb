@@ -44,6 +44,9 @@ module BetterTogether
 
     validates :page_count, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
+    # Page pictures show the file's content, so they do not outlive it.
+    after_update -> { pages.destroy_all }, if: -> { saved_change_to_upload_id? && upload_id_before_last_save }
+
     # Published and public, in a publication that is too.
     def self.open_to_everyone
       publications = BetterTogether::Publication.published.privacy_public

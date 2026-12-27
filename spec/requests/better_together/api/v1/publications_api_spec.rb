@@ -68,6 +68,19 @@ RSpec.describe 'BetterTogether::Api::V1 publication records', :no_auth do
     expect(response).to have_http_status(:created)
   end
 
+  it 'judges a change on the stored record, not on the values being sent' do
+    reader = create(:better_together_user, :confirmed, :platform_manager)
+    BetterTogether::PersonCommunityMembership.create!(
+      joinable: community, member: reader.person, status: 'active',
+      role: BetterTogether::Role.find_default('community_member', platform: host)
+    )
+    issue.update!(privacy: 'private')
+
+    send_data(:patch, "publication_issues/#{issue.id}", { privacy: 'public', title: 'Taken' }, user: reader)
+
+    expect(issue.reload).to have_attributes(privacy: 'private', title: 'Autumn issue')
+  end
+
   it 'refuses writes by someone who does not manage the community', :aggregate_failures do
     send_data(:post, 'publication_volumes',
               { publication_id: publication.id, number: 9 }, user: member)

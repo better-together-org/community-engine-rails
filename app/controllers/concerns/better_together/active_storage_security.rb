@@ -147,15 +147,16 @@ module BetterTogether
     def publicly_accessible?(record)
       return sitemap_publicly_accessible?(record) if record.is_a?(BetterTogether::Sitemap)
       return true if always_shown?(record)
+      # Drafts and children of a hidden publication keep a public privacy value, and some
+      # have none of their own, so ask the policy.
+      return Pundit.policy(nil, record).show? if record.is_a?(BetterTogether::PublicationPlatformConsistency)
+
       return false unless record.respond_to?(:privacy_public?)
 
       # A content block is bounded by its page: a public block whose page is
       # unpublished/private is not anonymously accessible. Delegate to the block
       # policy (evaluated as an anonymous viewer) so markup and media agree.
       return BetterTogether::Content::BlockPolicy.new(nil, record).show? if record.is_a?(BetterTogether::Content::Block)
-
-      # Drafts and children of a hidden publication keep a public privacy value, so ask the policy.
-      return Pundit.policy(nil, record).show? if record.is_a?(BetterTogether::PublicationPlatformConsistency)
 
       record.respond_to?(:effective_privacy_public?) ? record.effective_privacy_public? : record.privacy_public?
     end
