@@ -14,6 +14,11 @@ module BetterTogether
         { 'type' => 'object', 'properties' => names.sort.to_h { |name| [name, ref('Relationship')] } }
       end
 
+      # The limiters answer 503 with an empty body, so none is described.
+      def rate_limit_refusal
+        { 'description' => 'Too many requests; wait the number of seconds in Retry-After and try again' }
+      end
+
       # Top-level members the controller reads beside `data`.
       def with_request_fields(definition)
         definition.merge('properties' => definition['properties'].merge(schema.settings.fetch('request_fields', {})))

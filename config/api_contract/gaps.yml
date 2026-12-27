@@ -89,7 +89,6 @@ operations:
 - post /api/v1/joatu_agreements/{id}/reject
 - post /api/v1/joatu_offers
 - post /api/v1/joatu_requests
-- post /api/v1/messages
 - post /api/v1/navigation_areas
 - post /api/v1/navigation_items
 - post /api/v1/notifications/mark_all_read

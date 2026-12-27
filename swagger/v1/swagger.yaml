@@ -2779,7 +2779,11 @@ components:
             attributes:
               type: object
               additionalProperties: false
-              properties: {}
+              properties:
+                content:
+                  type:
+                  - string
+                  - 'null'
             relationships:
               type: object
               properties:
@@ -5007,8 +5011,6 @@ components:
         application/json:
           schema:
             "$ref": "#/components/schemas/Error"
-    TooManyRequests:
-      description: Too many requests; try again later
 paths:
   "/api/auth/confirmation":
     post:
@@ -9673,8 +9675,8 @@ paths:
           "$ref": "#/components/responses/NotFound"
         '422':
           "$ref": "#/components/responses/Invalid"
-        '429':
-          "$ref": "#/components/responses/TooManyRequests"
+        '503':
+          description: Too many requests; wait the number of seconds in Retry-After and try again
   "/api/v1/membership_requests/{id}":
     get:
       tags:
@@ -9981,6 +9983,55 @@ paths:
           "$ref": "#/components/responses/Unauthorized"
         '403':
           "$ref": "#/components/responses/Forbidden"
+    post:
+      tags:
+      - Conversations
+      summary: Create messages
+      description: Send a message to a conversation you take part in. You are the sender; the other participants are notified.
+      operationId: create_messages
+      security:
+      - bearer_auth: []
+      - oauth2:
+        - write
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema:
+              "$ref": "#/components/schemas/MessageCreate"
+      responses:
+        '201':
+          description: Success
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                    - "$ref": "#/components/schemas/MessageResource"
+                    - type: 'null'
+                  included:
+                    type: array
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+        '400':
+          "$ref": "#/components/responses/BadRequest"
+        '401':
+          "$ref": "#/components/responses/Unauthorized"
+        '403':
+          "$ref": "#/components/responses/Forbidden"
+        '404':
+          "$ref": "#/components/responses/NotFound"
+        '422':
+          "$ref": "#/components/responses/Invalid"
+        '503':
+          description: Too many requests; wait the number of seconds in Retry-After and try again
   "/api/v1/messages/{id}":
     get:
       tags:

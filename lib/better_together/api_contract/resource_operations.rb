@@ -92,6 +92,7 @@ module BetterTogether
       def responses(action)
         statuses = { SUCCESS.fetch(action) => success(action) }
         error_statuses(action).each { |code, name| statuses[code] = { '$ref' => "#/components/responses/#{name}" } }
+        statuses['503'] = rate_limit_refusal if Array(schema.settings['rate_limited']).include?(action)
         statuses.sort.to_h
       end
 
@@ -101,7 +102,6 @@ module BetterTogether
         errors['401'] = 'Unauthorized' unless Array(schema.settings['public']).include?(action)
         errors['404'] = 'NotFound' unless action == 'index'
         errors['422'] = 'Invalid' if %w[create update].include?(action)
-        errors['429'] = 'TooManyRequests' if Array(schema.settings['rate_limited']).include?(action)
         errors
       end
 
