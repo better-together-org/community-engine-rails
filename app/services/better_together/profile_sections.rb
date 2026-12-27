@@ -79,11 +79,12 @@ module BetterTogether
         register_person_records
       end
 
-      def register_person_records
+      def register_person_records # rubocop:disable Metrics/AbcSize
         person_section :pages, -> { BetterTogether::Page.model_name.human.pluralize },
                        ->(_) { @authored_pages.any? }
         person_section :contributions, -> { t('better_together.people.show.contributions_tab') },
                        ->(_) { @contributed_pages.any? || @contributed_posts.any? }
+        person_section :service, -> { t('better_together.governance.service.tab') }, ->(_) { @service_terms.present? }
         register_person_private
       end
 

@@ -1,0 +1,48 @@
+{
+  "name": "governance_board_profile_service",
+  "device": "mobile",
+  "url": "/en/p/person-b2c4cd0e020a60a67303",
+  "title": "Ada Penney | People | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "governance_board",
+  "flow": "profile_service",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb",
+  "callouts": [
+    {
+      "selector": "#person-service-table",
+      "title": "Board service",
+      "bullets": [
+        "Each seat or office held, on which body, and when."
+      ],
+      "target": {
+        "x": 28.0,
+        "y": 624.890625,
+        "width": 444.0,
+        "height": 130.0,
+        "right": 472.0,
+        "bottom": 754.890625,
+        "center_x": 250.0,
+        "center_y": 689.890625
+      },
+      "avoid": {
+        "x": 28.0,
+        "y": 624.890625,
+        "width": 444.0,
+        "height": 130.0,
+        "right": 472.0,
+        "bottom": 754.890625,
+        "center_x": 250.0,
+        "center_y": 689.890625
+      },
+      "placement": {
+        "side": "above",
+        "x": 115.0,
+        "y": 420.89,
+        "width": 270.0,
+        "height": 184,
+        "score": 624.890625
+      }
+    }
+  ]
+}

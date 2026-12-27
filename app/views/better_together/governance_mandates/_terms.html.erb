@@ -30,8 +30,7 @@
           <td><%= term.role.name %></td>
           <td><%= t("better_together.governance.kinds.#{mandate.kind}") %></td>
           <td>
-            <% from = term.starts_at ? governance_date(term.starts_at, mandate.start_precision) : t('better_together.governance.board.unknown_date') %>
-            <%= term.ends_at ? "#{from} - #{governance_date(term.ends_at, mandate.end_precision)}" : from %>
+            <%= governance_term_range(term) %>
             <% if mandate.end_reason.present? %>
               <span class="d-block small text-body-secondary"><%= t("better_together.governance.end_reasons.#{mandate.end_reason}") %></span>
             <% end %>

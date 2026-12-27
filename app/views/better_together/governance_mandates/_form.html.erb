@@ -1,6 +1,6 @@
 <section class="mt-4" id="board-record-term" aria-labelledby="board-record-term-title">
   <h2 class="h5" id="board-record-term-title"><%= t('better_together.governance.board.record_term') %></h2>
-  <%= form_with scope: :governance_mandate, url: community_governance_mandates_path(body), data: { turbo: false },
+  <%= form_with scope: :governance_mandate, url: community_governance_mandates_path(body), data: { turbo: false }, skip_default_ids: false,
                 id: 'new-board-term-form', class: 'row g-3' do |form| %>
     <div class="col-md-6">
       <%= form.label :member_id, t('better_together.governance.board.person'), class: 'form-label' %>

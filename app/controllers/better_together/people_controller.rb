@@ -16,6 +16,7 @@ module BetterTogether
       load_profile_content_collections
       @github_integrations = @person.github_integrations.order(:handle).load
       load_calendar_collections
+      @service_terms = service_terms
     end
 
     # GET /people/new
@@ -217,6 +218,13 @@ module BetterTogether
       @contributed_pages      = load_contributed_pages
       @contributed_posts      = load_contributed_posts
       @agreement_participants = load_agreement_participants
+    end
+
+    # Board terms this viewer may read: listed ones on bodies they can see, their own, or ones they keep.
+    def service_terms
+      readable = policy_scope(BetterTogether::GovernanceMandate)
+
+      BetterTogether::Governance::Roster.served_by(@person).where(id: readable.select(:membership_id)).to_a
     end
 
     def load_authored_pages

@@ -1,0 +1,30 @@
+<div id="service" class="nav-tab-pane tab-pane fade" role="tabpanel" aria-labelledby="service-tab">
+  <div class="table-responsive">
+    <table class="table align-middle" id="person-service-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t('better_together.governance.service.body') %></th>
+          <th scope="col"><%= t('better_together.governance.board.office') %></th>
+          <th scope="col"><%= t('better_together.governance.board.how_held') %></th>
+          <th scope="col"><%= t('better_together.governance.board.term') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% Array(@service_terms).each do |term| %>
+          <% mandate = term.governance_mandate %>
+          <tr id="<%= dom_id(term, :service) %>">
+            <th scope="row" class="service-body-name">
+              <%= link_to term.joinable.name, community_path(term.joinable, anchor: 'board') %>
+              <% unless mandate.listed? %>
+                <span class="badge text-bg-secondary service-unlisted-badge"><%= t('better_together.governance.board.unlisted') %></span>
+              <% end %>
+            </th>
+            <td><%= term.role.name %></td>
+            <td><%= t("better_together.governance.kinds.#{mandate.kind}") %></td>
+            <td><%= governance_term_range(term) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

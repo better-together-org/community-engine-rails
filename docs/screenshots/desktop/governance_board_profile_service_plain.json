@@ -1,0 +1,11 @@
+{
+  "name": "governance_board_profile_service_plain",
+  "device": "desktop",
+  "url": "/en/p/person-ba96c8cee05c9ca13b41",
+  "title": "Ada Penney | People | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "governance_board",
+  "flow": "profile_service_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb"
+}

@@ -2319,6 +2319,9 @@ es:
         month: Mes
         year: Año
       robot_author: Autor robótico
+      service:
+        body: Junta o comité
+        tab: Cargos ejercidos
     host_nav:
       label: Navegación del anfitrión
       toggle: Navegación del anfitrión
