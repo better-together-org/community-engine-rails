@@ -94,6 +94,36 @@ RSpec.describe 'Asking the operator', :no_auth, :support_platforms do
     expect(system_messages.size).to eq(2)
   end
 
+  it 'says nothing to the member when the steward withdraws the question' do
+    escalate
+    BetterTogether::Support::StatusChange.call(request: escalations.sole, status: 'closed', actor: tenant_staff.person)
+
+    expect(system_messages).to eq([I18n.t('better_together.support.system.request_escalated')])
+  end
+
+  it 'explains when the copied replies are too long and keeps them ticked' do
+    reply.update!(body: 'a' * BetterTogether::SupportMessage::MAX_BODY)
+
+    as(tenant_staff) do
+      post better_together.escalate_support_queue_item_path(support_request, locale:),
+           params: { escalation: { subject: 'For the operator', note: 'Please look', message_ids: [reply.id] } }
+
+      expect(dom.text).to include(I18n.t('better_together.support.notices.escalation_too_long'))
+      expect(dom.css('#support-escalation-messages input[checked]').map { |box| box['value'] }).to eq([reply.id])
+    end
+    expect(escalations).to be_empty
+  end
+
+  it 'sends the operator one request when two staff submit at once' do
+    first, second = Array.new(2) do
+      BetterTogether::Support::Escalation.new(parent: support_request, actor: tenant_staff.person,
+                                              subject: 'For the operator', note: 'Please look')
+    end
+
+    on(tenant) { expect([first.call, second.call]).to eq([true, false]) }
+    expect(escalations.count).to eq(1)
+  end
+
   it 'SUP-H1 lists what was asked of the operator' do
     escalate
     as(tenant_staff) do

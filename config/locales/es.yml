@@ -5309,6 +5309,9 @@ es:
         confirmed: Gracias. El equipo de soporte ya puede ver tu solicitud.
         created: Tu solicitud se ha enviado.
         escalated: Se ha consultado al operador.
+        escalation_too_long: Las respuestas copiadas lo hacen demasiado largo. Desmarca
+          algunas e inténtalo de nuevo.
+        escalation_under_way: Ya se ha consultado al operador sobre esta solicitud.
         open: La solicitud está abierta de nuevo.
         replied: Tu respuesta se ha enviado.
         updated: La solicitud se ha actualizado.
@@ -5375,6 +5378,7 @@ es:
         view_link: Confirmar tu solicitud
       guest_update:
         explanation: Usa tu enlace privado para leer la respuesta y contestar.
+        notice_explanation: Usa tu enlace privado para ver las novedades de tu solicitud.
         signature_html: Soporte de %{platform}
         view_link: Abrir tu solicitud
       update_notice:

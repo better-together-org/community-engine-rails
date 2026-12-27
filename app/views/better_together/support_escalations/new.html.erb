@@ -19,7 +19,7 @@
       <p class="form-text"><%= t('.copy_hint') %></p>
       <% @messages.each do |message| %>
         <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" name="escalation[message_ids][]" value="<%= message.id %>" id="<%= dom_id(message, :copy) %>">
+          <input class="form-check-input" type="checkbox" name="escalation[message_ids][]" value="<%= message.id %>" id="<%= dom_id(message, :copy) %>" <%= 'checked' if @ticked&.include?(message.id) %>>
           <label class="form-check-label text-break" for="<%= dom_id(message, :copy) %>">
             <span class="d-block small text-body-secondary"><%= message.author&.name || (@support_request.guest_name if message.from_guest?) || t('better_together.support_requests.show.unknown_author') %></span>
             <%= truncate(message.body, length: 300) %>

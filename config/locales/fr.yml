@@ -5353,6 +5353,10 @@ fr:
         confirmed: Merci. L’équipe d’assistance peut maintenant voir votre demande.
         created: Votre demande a été envoyée.
         escalated: L’exploitant a été sollicité.
+        escalation_too_long: Les réponses copiées rendent le message trop long. Décochez-en
+          et réessayez.
+        escalation_under_way: L’exploitant a déjà été sollicité au sujet de cette
+          demande.
         open: La demande est rouverte.
         replied: Votre réponse a été envoyée.
         updated: La demande a été mise à jour.
@@ -5419,6 +5423,8 @@ fr:
         view_link: Confirmer votre demande
       guest_update:
         explanation: Utilisez votre lien privé pour lire la réponse et répondre.
+        notice_explanation: Utilisez votre lien privé pour voir les nouvelles de votre
+          demande.
         signature_html: Assistance %{platform}
         view_link: Ouvrir votre demande
       update_notice:

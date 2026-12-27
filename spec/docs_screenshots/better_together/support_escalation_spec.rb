@@ -30,6 +30,17 @@ RSpec.describe 'Documentation screenshots for asking the operator',
     create(:better_together_platform_association, :active, operator_platform: operator, managed_platform: host_platform)
   end
 
+  def operator_staff
+    operator = escalation.recipient_platform
+    BetterTogether::AccessControlBuilder.seed_data(platform: host_platform)
+    person = create(:better_together_person)
+    operator.person_platform_memberships.create!(
+      member: person, role: BetterTogether::Role.find_default('platform_tech_support', platform: host_platform),
+      status: 'active'
+    )
+    person
+  end
+
   before do
     skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
 
@@ -102,7 +113,7 @@ RSpec.describe 'Documentation screenshots for asking the operator',
   it 'captures what the member is told' do
     add_operator
     escalation
-    BetterTogether::Support::StatusChange.call(request: escalation, status: 'resolved', actor: manager.person)
+    BetterTogether::Support::StatusChange.call(request: escalation, status: 'resolved', actor: operator_staff)
     path = -> { better_together.support_request_path(support_request, locale:) }
     shots = capture_both('support_escalation_member', '#support-thread', role: 'Member view',
                                                                          login: :capybara_login_as_user, path:)

@@ -5213,6 +5213,9 @@ en:
         confirmed: Thank you. The support team can now see your request.
         created: Your request has been sent.
         escalated: The operator has been asked.
+        escalation_too_long: The copied replies make this too long. Untick some and
+          try again.
+        escalation_under_way: The operator has already been asked about this request.
         open: The request is open again.
         replied: Your reply has been sent.
         updated: The request has been updated.
@@ -5279,6 +5282,7 @@ en:
         view_link: Confirm your request
       guest_update:
         explanation: Use your private link to read the answer and reply.
+        notice_explanation: Use your private link to see the latest on your request.
         signature_html: "%{platform} support"
         view_link: Open your request
       update_notice:

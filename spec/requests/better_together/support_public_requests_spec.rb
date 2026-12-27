@@ -180,4 +180,17 @@ RSpec.describe 'Support without an account', :no_auth, :support_platforms do
     get better_together.new_user_session_path(locale:)
     expect(dom.at_css('#trouble-signing-in-link')).to be_present
   end
+
+  it 'shows a guest the notices about their request, never internal notes' do
+    guest = create(:better_together_support_request, platform: host, requester: nil, source: 'public',
+                                                     guest_name: 'Sam', guest_email: 'sam@example.test')
+    create(:better_together_support_message, support_request: guest, kind: 'system', body: 'Passed on')
+    create(:better_together_support_message, support_request: guest, author: host_staff.person, kind: 'internal_note',
+                                             body: 'Staff only')
+
+    get better_together.support_guest_request_path(locale:, token: guest.generate_token_for(:guest_access))
+
+    expect(response.body).to include('Passed on')
+    expect(response.body).not_to include('Staff only')
+  end
 end

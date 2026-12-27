@@ -38,9 +38,15 @@ module BetterTogether
     def render_again(escalation)
       @subject = escalation.request.subject
       @note = params.dig(:escalation, :note)
+      @ticked = Array(params.dig(:escalation, :message_ids))
       load_form
-      flash.now[:alert] = t('better_together.support_escalations.create.incomplete')
+      flash.now[:alert] = reason_for(escalation)
       render :new, status: :unprocessable_entity
+    end
+
+    def reason_for(escalation)
+      escalation.request.errors.full_messages.to_sentence.presence ||
+        t('better_together.support_escalations.create.incomplete')
     end
 
     def escalation_params
