@@ -24,6 +24,11 @@ module BetterTogether
           super - %i[content]
         end
 
+        # There is no column behind `content` to sort by.
+        def self.sortable_fields(context)
+          super - %i[content]
+        end
+
         # Custom attribute: return plain text of rich text content
         def content_plain_text
           @model.content&.to_plain_text
@@ -64,9 +69,12 @@ module BetterTogether
         def notify_participants
           return unless @model.previously_new_record?
 
-          recipients = @model.conversation.participants.where.not(id: @model.sender_id)
-          ::BetterTogether::NewMessageNotifier.with(record: @model, conversation_id: @model.conversation_id)
-                                              .deliver_later(recipients.to_a)
+          message = @model
+          recipients = message.conversation.participants.where.not(id: message.sender_id).to_a
+          notifier = ::BetterTogether::NewMessageNotifier.with(record: message, conversation_id: message.conversation_id)
+
+          # The request is one transaction; a worker must not pick the job up before it commits.
+          ActiveRecord.after_all_transactions_commit { notifier.deliver_later(recipients) }
         end
       end
     end

@@ -41,6 +41,26 @@ RSpec.describe 'Sending a message over the API', :no_auth do
       .to have_enqueued_job(Noticed::EventJob)
   end
 
+  it 'queues the notification only once the message is committed' do
+    depth = -> { ActiveRecord::Base.connection.open_transactions }
+    before_request = depth.call
+    queued_at = nil
+    allow(Noticed::EventJob).to receive(:set).and_wrap_original do |original, *args|
+      queued_at = depth.call
+      original.call(*args)
+    end
+
+    send_message
+
+    expect(queued_at).to eq(before_request)
+  end
+
+  it 'does not offer sorting by the write-only content' do
+    get '/api/v1/messages', params: { sort: 'content' }, headers: headers
+
+    expect(response).to have_http_status(:bad_request), response.body
+  end
+
   it 'refuses an empty message' do
     expect { send_message('') }.not_to change(BetterTogether::Message, :count)
 
