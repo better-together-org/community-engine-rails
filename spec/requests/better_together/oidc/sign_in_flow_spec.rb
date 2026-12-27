@@ -146,9 +146,10 @@ RSpec.describe 'Signing in to another app', :no_auth do
   it 'refuses a client that did not register for sign-in' do
     client.update_columns(scopes: '') # rubocop:disable Rails/SkipsModelValidations
 
-    # With no scopes of its own a client holds only the default ones, so `openid` is refused outright.
-    expect { get "#{api}/authorize", params: authorize_params }
-      .to raise_error(Doorkeeper::Errors::InvalidScope)
+    # With no scopes of its own a client holds only the default ones.
+    get "#{api}/authorize", params: authorize_params
+
+    expect(response.location).to include('reason=not_registered')
     expect(BetterTogether::OauthAccessGrant.where(application_id: client.id)).to be_empty
   end
 
