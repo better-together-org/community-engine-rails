@@ -1,0 +1,46 @@
+{
+  "name": "support_escalation_button",
+  "device": "mobile",
+  "url": "/en/support/queue/9206aa32-af91-400e-93c7-248877605de6",
+  "title": "Test Host Community",
+  "flow": "support_escalation_button",
+  "role": "Support staff view",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#escalate-support-request-btn",
+      "title": "Support escalation button",
+      "bullets": [
+        "Support staff view"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 616.78125,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 654.78125,
+        "center_x": 242.5,
+        "center_y": 635.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 616.78125,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 654.78125,
+        "center_x": 242.5,
+        "center_y": 635.78125
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 458.78,
+        "width": 270.0,
+        "height": 138,
+        "score": 616.78125
+      }
+    }
+  ]
+}

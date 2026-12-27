@@ -13,3 +13,25 @@ Opening a request is recorded in its history. You see only requests addressed to
 ![Answering a request](../diagrams/exports/png/support_steward_process.png)
 
 [Diagram source](../diagrams/source/support_steward_process.mmd)
+
+## Asking the operator
+
+If another platform looks after yours, you can ask its support staff about a request: open the request and
+choose **Ask the operator about this**. Write what you need and tick any replies to copy. The operator reads
+only that. Internal notes are never copied, and copied replies carry no names.
+
+The person who asked is told that the request was passed on, and later that the operator has finished.
+Follow your questions under **Support queue**, on the **To our operator** tab. The button and the tab's
+**Ask the operator** link appear only where an operator can be reached.
+
+![Asking the operator about a request](../screenshots/desktop/support_escalation_form.png)
+
+![Escalating a request](../diagrams/exports/png/support_escalation_flow.png)
+
+[Diagram source](../diagrams/source/support_escalation_flow.mmd)
+
+The operator's side:
+
+![How the operator answers](../diagrams/exports/png/support_operator_process.png)
+
+[Diagram source](../diagrams/source/support_operator_process.mmd)

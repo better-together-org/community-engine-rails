@@ -120,6 +120,18 @@ RSpec.describe 'Asking the operator', :no_auth, :support_platforms do
     end
   end
 
+  it 'offers no escalation where no operator can be reached' do
+    own_request = create(:better_together_support_request, platform: host, requester: member.person)
+
+    on_host(host_staff) do
+      get better_together.support_queue_item_path(own_request, locale:)
+      expect(dom.at_css('#escalate-support-request-btn')).to be_nil
+
+      get better_together.new_escalate_support_queue_item_path(own_request, locale:)
+      expect(dom.at_css('#support-escalation-form')).to be_nil
+    end
+  end
+
   it 'refuses the member and keeps escalation to the staff who handle the request' do
     as(member) do
       get better_together.new_escalate_support_queue_item_path(support_request, locale:)

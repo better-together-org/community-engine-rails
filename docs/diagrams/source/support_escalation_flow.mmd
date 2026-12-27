@@ -1,0 +1,11 @@
+flowchart TD
+  A[Staff open a request from their queue] --> B{Addressed to this platform, open,<br>not already with the operator,<br>and an operator can be reached?}
+  B -->|no| X[No way to ask is offered]
+  B -->|yes| C[Write subject and note,<br>tick replies to copy]
+  C --> D[New linked request to the operator<br>holding only the note and ticked replies,<br>without names or internal notes]
+  D --> E[Person who asked is told<br>it was passed to the operator]
+  D --> F[Operator staff are notified]
+  F --> G[Operator answers the steward<br>in the new request]
+  G --> H{Resolved or closed?}
+  H -->|no| G
+  H -->|yes| I[Person who asked is told<br>the operator has finished]
