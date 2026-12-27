@@ -16,6 +16,9 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
     configure_host_platform
   end
 
+  # The host platform outlives each example, so put the setting back.
+  after { BetterTogether::Platform.find_by(host: true)&.update!(require_manager_second_factor: false) }
+
   def capture(name, annotated, callout, &)
     full_name = "#{name}#{'_annotated' if annotated}"
     result = BetterTogether::CapybaraScreenshotEngine.capture(
@@ -79,6 +82,32 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
         fill_in 'otp_attempt', with: ROTP::TOTP.new(find_by_id('second-factor-secret').text.delete(' ')).at(Time.current)
         click_button(id: 'second-factor-confirm')
         expect(page).to have_css('.second-factor-code', count: 10)
+      end
+    end
+
+    it "captures the require-for-managers switch#{' annotated' if annotated}" do
+      platform = BetterTogether::Platform.find_by(host: true)
+      field = "##{ActionView::RecordIdentifier.dom_id(platform)}_require_manager_second_factor"
+
+      capture('second_factor_required_switch', annotated,
+              { selector: field, title: 'Require it',
+                avoid_container_selector: '#platform-require-manager-second-factor-group', bullets: ['Off by default.'] }) do
+        capybara_login_as_platform_manager unless page.has_css?('#platform-access-tab', wait: 0)
+        visit better_together.edit_platform_path(platform, locale:)
+        find_by_id('platform-access-tab').click
+        expect(page).to have_css(field, wait: 10)
+        find(field).scroll_to(:center)
+      end
+    end
+
+    it "captures what a manager without one is shown#{' annotated' if annotated}" do
+      capture('second_factor_required_notice', annotated,
+              { selector: '#second-factor-start', title: 'Set up to continue', position: 'below',
+                bullets: ['Other pages lead here.'] }) do
+        capybara_login_as_platform_manager unless page.has_css?('#second-factor', wait: 0)
+        BetterTogether::Platform.find_by(host: true).update!(require_manager_second_factor: true)
+        visit better_together.host_dashboard_path(locale:)
+        expect(page).to have_css('#second-factor-start', wait: 10)
       end
     end
   end

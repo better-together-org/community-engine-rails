@@ -8,7 +8,8 @@ module BetterTogether
       user = request.env['warden']&.user(:user)
       return false unless user
 
-      HostJobsPolicy.new(user, :host_jobs).show?
+      HostJobsPolicy.new(user, :host_jobs).show? &&
+        !SecondFactorGate.enrolment_due?(user, request.session[BetterTogether::Oidc::METHODS])
     end
   end
 end

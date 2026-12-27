@@ -1,6 +1,8 @@
 flowchart TD
   A[Any way of signing in] --> B{Factor turned on?}
-  B -- no --> S[Signed in]
+  B -- no --> G{Manager, on a platform that requires it?}
+  G -- no --> S[Signed in]
+  G -- yes --> E[Signed in, sent to set one up]
   B -- yes --> C{Token request, or a remembered browser?}
   C -- yes: a code was given when it was made --> S
   C -- no --> M{Trusted issuer, and its ID token says mfa?}

@@ -4200,6 +4200,10 @@ es:
           ai_translation_tokens: Tokens de uso de LLM de IA por mes
           media_storage: Almacenamiento
         quota_use_default: Usar el valor predeterminado (%{size})
+        require_manager_second_factor: Exigir la verificación en dos pasos a los administradores
+          de la plataforma
+        require_manager_second_factor_hint: A quienes no la tengan se les pedirá configurarla
+          antes de hacer cualquier otra cosa.
         trusted_domains:
           after_save: Guarde primero la plataforma y luego agregue aquí los dominios
             de correo de confianza.
@@ -4884,6 +4888,8 @@ es:
         removed: El inicio de sesión en dos pasos está desactivado.
       password_help: Se necesita porque inició sesión hace un rato. Si no tiene contraseña
         aquí, cierre la sesión y vuelva a iniciarla.
+      required_for_managers: Configure la verificación en dos pasos para continuar.
+        Esta plataforma la exige a sus administradores.
       settings_link: Inicio de sesión en dos pasos
       setup:
         cancel: Cancelar

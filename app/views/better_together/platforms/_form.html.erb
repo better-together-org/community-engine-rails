@@ -166,6 +166,21 @@
           </div>
         </fieldset>
 
+        <% if BetterTogether::SecondFactorAccount.available? %>
+          <div class="form-check mb-3" id="platform-require-manager-second-factor-group">
+            <%= form.check_box :require_manager_second_factor,
+                               { class: "form-check-input", checked: platform.require_manager_second_factor,
+                                 id: "#{dom_id(platform)}_require_manager_second_factor",
+                                 aria: { describedby: "platform-require-manager-second-factor-hint" } } %>
+            <%= form.label :require_manager_second_factor,
+                           t('better_together.platforms.form.require_manager_second_factor'),
+                           class: "form-check-label", for: "#{dom_id(platform)}_require_manager_second_factor" %>
+            <div class="form-text" id="platform-require-manager-second-factor-hint">
+              <%= t('better_together.platforms.form.require_manager_second_factor_hint') %>
+            </div>
+          </div>
+        <% end %>
+
         <%= render 'better_together/platforms/trusted_domains_section', platform: platform %>
 
         <div class="mb-3">

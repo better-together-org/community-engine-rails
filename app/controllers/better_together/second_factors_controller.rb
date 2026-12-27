@@ -7,6 +7,7 @@ module BetterTogether
     RECENT_SIGN_IN = 10.minutes
     PROVED_AT = 'better_together_second_factor_proved_at'
 
+    skip_before_action :require_second_factor_enrolment # this is where it is set up
     before_action :authenticate_user!
     before_action :authorize_own_factor
     before_action :require_encryption, except: :show

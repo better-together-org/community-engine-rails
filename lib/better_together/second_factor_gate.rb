@@ -47,6 +47,14 @@ module BetterTogether
         user if user&.second_factor? && user.active_for_authentication?
       end
 
+      # A manager still owes a second factor where the platform, or the host platform, asks managers for one.
+      def enrolment_due?(user, methods = nil)
+        return false unless user && !user.try(:second_factor?) && BetterTogether::SecondFactorAccount.available?
+        return false if Array(methods).include?('mfa') # a trusted provider has already asked
+
+        [::Current.platform, ::Current.host_platform].compact.uniq.any? { |platform| required_on?(platform, user) }
+      end
+
       # One count per account, whichever way the code arrives.
       def attempt_allowed?(user)
         count = Rails.cache.increment(attempts_key(user), 1, expires_in: ATTEMPTS_WINDOW)
@@ -63,6 +71,10 @@ module BetterTogether
       end
 
       private
+
+      def required_on?(platform, user)
+        platform.require_manager_second_factor && user.person&.platform_manager?(platform)
+      end
 
       # A token strategy stores no session, and its token was only issued after a code was given.
       def authenticating_strategy(auth, opts)

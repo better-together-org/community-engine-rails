@@ -21,6 +21,8 @@ module BetterTogether
       # devise_for :users inside namespace :api creates the :api_user Warden scope.
       before_action :authenticate_api_user!, unless: :oauth2_authenticated?
       prepend_before_action :enforce_agent_credential, if: :oauth2_authenticated?
+      include BetterTogether::Api::SecondFactorEnrolmentGuard
+
       around_action :with_current_agent_context
       include BetterTogether::Api::ToManyWriteGuard
       include BetterTogether::Api::IdentityLinkGuard

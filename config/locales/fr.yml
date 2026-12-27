@@ -4236,6 +4236,10 @@ fr:
           ai_translation_tokens: Jetons d'utilisation de LLM IA par mois
           media_storage: Stockage
         quota_use_default: Utiliser la valeur par défaut (%{size})
+        require_manager_second_factor: Exiger la connexion en deux étapes pour les
+          gestionnaires de la plateforme
+        require_manager_second_factor_hint: Les gestionnaires qui ne l’ont pas devront
+          la configurer avant de faire quoi que ce soit d’autre.
         trusted_domains:
           after_save: Enregistrez d'abord la plateforme, puis ajoutez ici les domaines
             de courriel de confiance.
@@ -4926,6 +4930,8 @@ fr:
         removed: La connexion en deux étapes est désactivée.
       password_help: Nécessaire parce que votre connexion date un peu. Si vous n’avez
         pas de mot de passe ici, déconnectez-vous puis reconnectez-vous.
+      required_for_managers: Configurez la connexion en deux étapes pour continuer.
+        Cette plateforme l’exige de ses gestionnaires.
       settings_link: Connexion en deux étapes
       setup:
         cancel: Annuler
