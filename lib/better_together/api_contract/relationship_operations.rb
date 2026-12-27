@@ -20,7 +20,7 @@ module BetterTogether
           'tags' => [@source.settings.fetch('tag')],
           'summary' => summary(name, linkage),
           'operationId' => "#{linkage ? 'linkage' : 'related'}_#{@source.name}_#{name}",
-          'security' => [{ 'bearer_auth' => [] }, { 'oauth2' => scopes(route) }],
+          'security' => Security.signed_in(route.controller, route.action),
           'parameters' => route_parameters(route),
           'responses' => responses(linkage ? linkage_body(name) : related_body(name))
         }
@@ -35,11 +35,6 @@ module BetterTogether
 
       def to_many?(name)
         @source.relationships.fetch(name)
-      end
-
-      def scopes(route)
-        controller = "#{route.controller}_controller".camelize.constantize
-        controller.required_scopes_for_action(route.action).map(&:to_s).sort
       end
 
       def route_parameters(route)

@@ -5,6 +5,8 @@ module BetterTogether
     # What an existing client could rely on in the old document and no longer can in the new one. Each
     # operation is compared with its references expanded, so inline and shared schemas are treated alike.
     class BreakingChanges
+      include DocumentShapes
+
       def initialize(old_document, new_document)
         @old = old_document
         @new = new_document
@@ -81,8 +83,7 @@ module BetterTogether
       end
 
       def security(old, new)
-        before = Array(old['security'])
-        return ['authentication is now required'] if before.empty? && Array(new['security']).any?
+        return ['authentication is now required'] if anonymous?(old) && !anonymous?(new)
 
         scopes(new) - scopes(old) == [] ? [] : ["scope #{(scopes(new) - scopes(old)).join(', ')} is now required"]
       end
@@ -111,6 +112,7 @@ module BetterTogether
 
       # Every property, as a dotted path, with its type. Array items share their parent's path.
       def types(schema, prefix = nil)
+        schema = present_branch(schema)
         nested = schema['items'] ? types(schema['items'], prefix) : {}
         schema.fetch('properties', {}).each_with_object(nested) do |(name, child), found|
           path = [prefix, name].compact.join('.')
@@ -120,6 +122,7 @@ module BetterTogether
       end
 
       def required(schema, prefix = nil)
+        schema = present_branch(schema)
         own = Array(schema['required']).map { |name| [prefix, name].compact.join('.') }
         own + schema.fetch('properties', {}).flat_map { |name, child| required(child, [prefix, name].compact.join('.')) }
       end
