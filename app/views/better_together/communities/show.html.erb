@@ -47,9 +47,11 @@
       <%= render 'better_together/shared/invitation_review', invitation: @current_invitation %>
     <% end %>
 
-    <%= render 'better_together/shared/access_mode_panel',
-               resource: @community,
-               memberships: @current_person_community_memberships %>
+    <% unless @community.background? %>
+      <%= render 'better_together/shared/access_mode_panel',
+                 resource: @community,
+                 memberships: @current_person_community_memberships %>
+    <% end %>
 
     <% if @membership_request_review_allowed %>
       <%= render 'better_together/communities/membership_review_panel',

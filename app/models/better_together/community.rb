@@ -180,9 +180,42 @@ module BetterTogether
       super + %i[requires_invitation allow_membership_requests contributors_display_visibility]
     end
 
+    # Communities that stand behind a BackgroundCommunityOwner record. A host or platform community is never one,
+    # even if a record points at it.
+    def self.background
+      owned = owned_by_background_owners
+      return BetterTogether::Community.unscoped.none unless owned
+
+      owned.where(host: [false, nil])
+           .where.not(id: BetterTogether::Platform.unscoped.where.not(community_id: nil).select(:community_id))
+    end
+
+    def self.owned_by_background_owners
+      base = BetterTogether::Community.unscoped
+      relations = BetterTogether::BackgroundCommunityOwner.included_in_models.map do |owner|
+        base.where(id: owner.unscoped.where.not(community_id: nil).select(:community_id))
+      end
+      relations.reduce(:or)
+    end
+    private_class_method :owned_by_background_owners
+
+    # For every list, picker and directory of communities. Access checks must not use it.
+    def self.foreground
+      where.not(id: background.select(:id))
+    end
+
+    def background?
+      persisted? && self.class.background.exists?(id)
+    end
+
+    # Nobody joins a background community by themselves.
+    def supports_self_service_membership?
+      super && !background?
+    end
+
     # Communities the sitemap indexes for a platform. Host apps narrow this to keep communities out of it.
     def self.sitemap_listable(platform)
-      for_platform(platform).privacy_public.within_privacy_ceiling
+      for_platform(platform).privacy_public.within_privacy_ceiling.foreground
     end
 
     def self.host_community
@@ -203,7 +236,8 @@ module BetterTogether
 
     def membership_requests_enabled?(platform: primary_platform || ::BetterTogether::Platform.find_by(host: true))
       ActiveModel::Type::Boolean.new.cast(self[:allow_membership_requests]) &&
-        ActiveModel::Type::Boolean.new.cast(platform&.allow_membership_requests?)
+        ActiveModel::Type::Boolean.new.cast(platform&.allow_membership_requests?) &&
+        !background?
     end
 
     # Resize the cover image to specific dimensions
