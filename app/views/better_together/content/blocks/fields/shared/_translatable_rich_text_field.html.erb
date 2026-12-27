@@ -8,7 +8,7 @@
   <%=
     rich_text_area_tag "#{scope}[#{locale_attribute}]", model.public_send(locale_attribute),
     class: "form-control#{' is-invalid' if model.errors[locale_attribute].any?}",
-    'data-better_together-translation-target' => 'trix',
+    'data-better_together--translation-target' => 'trix',
     id: "#{dom_id(model)}-#{locale_attribute}"
   %>
 

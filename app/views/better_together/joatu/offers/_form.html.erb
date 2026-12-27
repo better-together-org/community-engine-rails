@@ -82,6 +82,9 @@
     <%= required_label form, :privacy, class: 'form-label' %>
     <%= privacy_field(form:, klass: joatu_offer.class) %>
     <%= privacy_ceiling_notice(joatu_offer) %>
+    <small id="joatu-privacy-matching-hint" class="form-text text-muted d-block">
+      <%= t('better_together.joatu.matches.privacy_hint') %>
+    </small>
   </div>
 
   <div class="mb-3">

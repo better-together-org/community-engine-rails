@@ -299,6 +299,7 @@ en:
         rich_text_content_es: :activerecord.models.rich_text_content_es
         rich_text_content_fr: :activerecord.models.rich_text_content_fr
         rich_text_translations: Rich text translations
+        seo_title: Search and browser title
         show_title: Show Title
         slug: Slug
         slugs: Slugs
@@ -690,6 +691,7 @@ en:
       better_together/content/mermaid_diagram: Mermaid Diagram
       better_together/content/navigation_area_block: Navigation Area
       better_together/content/page_block: Page Block
+      better_together/content/pdf_reader_block: PDF Reader
       better_together/content/people_block: People
       better_together/content/platform_block: Platform
       better_together/content/posts_block: Posts
@@ -1347,8 +1349,27 @@ en:
         navigation_area_block:
           not_found: Navigation area not found.
           select_prompt: "— Select a navigation area —"
+        pdf_reader_block:
+          close: Close reader
+          download: Download
+          empty: This file is not available.
+          frame_title: "%{name}, PDF reader"
+          fullscreen: Full screen
+          label_help: Name shown with the reader (optional, defaults to the file name)
+          not_a_pdf: is not a PDF
+          read: Read online
+          select_prompt: Choose a PDF
+          start_page: Open at page (optional)
         people_block:
           empty: No people to display.
+          people_filter:
+            all: Everyone
+            contributors: Contributors only
+            label: People to show
+          people_order:
+            label: Order
+            name: By name
+            newest: Newest first
         posts_block:
           empty: No posts to display.
         resource_block:
@@ -1478,6 +1499,7 @@ en:
         edit_conversation: Edit Conversation
         leave_conversation: Leave Conversation
         options_tooltip: Conversation Options
+        report_participant: Report %{name}
       empty:
         no_messages: No messages yet. Why not start the conversation?
       errors:
@@ -2403,6 +2425,14 @@ en:
         matches_offer: 'Matches offer:'
         matches_request: 'Matches request:'
         none: No matches found right now.
+        notification:
+          not_visible: You have a match, but the other post is not visible to you.
+          title: New match found
+          your_offer_html: Your offer %{offer} matches the request %{request}.
+          your_request_html: Your request %{request} matches the offer %{offer}.
+        privacy_hint: A private post is still matched. You are told about matches
+          with posts you can open. People who cannot open your post are not told about
+          it.
         title: Potential Matches
       nav:
         agreements: Agreements
@@ -3272,6 +3302,7 @@ en:
         time_zone:
           title: Time Zone
       show:
+        contributions_tab: Contributions
         memberships:
           showing_count: Showing %{shown} of %{total}
       submit:
@@ -4826,6 +4857,8 @@ en:
         description_html: Rich-text description (supports formatting; at least one
           locale must be filled)
         name: Enter a name (at least one locale must be filled)
+        seo_title: Optional. Shown in the browser tab, search results and link previews
+          instead of the page title. The platform name is added after it.
         slug: URL‑friendly identifier (unique across locales)
       unpublished: Unpublished
     short_links:

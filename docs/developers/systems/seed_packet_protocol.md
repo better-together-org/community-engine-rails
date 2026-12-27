@@ -182,6 +182,8 @@ end
 
 Registered: `page`, `content_block`, `page_block`, `navigation_area`, `navigation_item`, `upload`, `event`, `community`, `contact_detail`, `social_media_account`, `platform` (lookup target only). `SocialMediaAccount::PLATFORMS` gains Flickr.
 
+`authorship` (who wrote, edited or illustrated a page) refs `author` (a `person`) and `authorable` (a `page`). One record per author, page and `role`: join types may name plain columns that tell two rows apart with `natural_key by_refs: [...], matching: [:role]`. Planting a credit sends no notification. Credits travel in a platform export with the people they name, and are left out when people are.
+
 ### Findings while registering (added to the numbered list)
 
 | # | Deficiency | Resolution |

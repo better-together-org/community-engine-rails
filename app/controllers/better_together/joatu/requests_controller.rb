@@ -4,6 +4,8 @@ module BetterTogether
   module Joatu
     # CRUD for BetterTogether::Joatu::Request
     class RequestsController < JoatuController # rubocop:todo Metrics/ClassLength
+      before_action :require_visible_link_targets, only: %i[create update]
+
       def show
         super
         mark_match_notifications_read_for(resource_instance)
@@ -43,7 +45,7 @@ module BetterTogether
             break if offer_ids.size >= max_total_matches
 
             BetterTogether::Joatu::Matchmaker
-              .match(request)
+              .visible_matches(request, current_user)
               .limit([max_per_request, (max_total_matches - offer_ids.size)].min)
               .each do |offer|
                 next if offer_request_map.key?(offer.id)
@@ -72,7 +74,7 @@ module BetterTogether
       def matches
         @joatu_request = set_resource_instance
         authorize_resource
-        @matches = BetterTogether::Joatu::Matchmaker.match(@joatu_request)
+        @matches = BetterTogether::Joatu::Matchmaker.visible_matches(@joatu_request, current_user)
       end
 
       # Redirect to new offer form prefilled from a source Request
@@ -92,7 +94,7 @@ module BetterTogether
 
           @source = source_klass&.with_translations&.includes(:categories, :address, creator: :string_translations)&.find_by(id: source_id) # rubocop:disable Layout/LineLength,Style/SafeNavigationChainLength
           begin
-            authorize @source if @source
+            authorize @source, :show? if @source
           rescue Pundit::NotAuthorizedError
             render_not_found and return
           end
@@ -122,7 +124,7 @@ module BetterTogether
 
         return unless source_type == 'BetterTogether::Joatu::Offer' && source_id.present?
 
-        source = BetterTogether::Joatu::Offer.with_translations.includes(:categories, :address, creator: :string_translations).find_by(id: source_id) # rubocop:disable Layout/LineLength
+        source = visible_exchange(source_type, source_id)
         return unless source
         # Do not build nested response_link if source is not respondable
         return unless source.respond_to?(:status) ? %w[open matched].include?(source.status) : true

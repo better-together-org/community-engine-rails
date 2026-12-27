@@ -14,7 +14,7 @@
     <%= form.hidden_field :_destroy %>
     <%= form.hidden_field :author_type,
                           value: selected_author_type,
-                          data: { 'better_together--contribution-assignments-target': 'authorTypeInput' } %>
+                          'data-better_together--contribution-assignments-target': 'authorTypeInput' %>
     <%= form.hidden_field :contribution_type,
                           value: form.object.contribution_type.presence || BetterTogether::Authorship::CONTENT_CONTRIBUTION %>
     <%= form.hidden_field :position %>
@@ -79,7 +79,7 @@
                         options_for_select(contributor_options, selected_author_id),
                         { include_blank: t('better_together.contributions.form.select_contributor', default: 'Select contributor') },
                         class: "form-select#{' is-invalid' if form.object.errors[:author_id].any?}",
-                        data: { 'better_together--contribution-assignments-target': 'contributorSelect' } %>
+                        'data-better_together--contribution-assignments-target': 'contributorSelect' %>
         <% if form.object.errors[:author_id].any? %>
           <div class="invalid-feedback d-block">
             <%= form.object.errors[:author_id].join(', ') %>

@@ -118,7 +118,7 @@ group :test do
   # WebMock for stubbing external HTTP requests in specs
   gem 'webmock'
   # Coveralls for test coverage reporting
-  gem 'coveralls_reborn', require: false
+  gem 'coveralls_reborn', '>= 1.0', require: false
   # Database cleaner for test database cleaning
   gem 'database_cleaner'
   gem 'database_cleaner-active_record'
@@ -147,5 +147,5 @@ group :test do
   # Shoulda Matchers for simplifying model tests
   gem 'shoulda-matchers'
   # SimpleCov for test coverage analysis
-  gem 'simplecov', require: false
+  gem 'simplecov', '>= 1.3.3', require: false
 end

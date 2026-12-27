@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_partner_profile_annotated",
+  "device": "mobile",
+  "url": "/en/p/person-ae4f579dc1cc54e1df31",
+  "title": "404 - Page Not Found | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_conversation_spec.rb",
+  "callouts": [
+    {
+      "selector": "main h1, #main-content h1, h1",
+      "title": "Private profile address",
+      "bullets": [
+        "What a conversation partner gets when opening the private profile."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 130.0,
+        "width": 476.0,
+        "height": 35.390625,
+        "right": 488.0,
+        "bottom": 165.390625,
+        "center_x": 250.0,
+        "center_y": 147.6953125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 130.0,
+        "width": 476.0,
+        "height": 35.390625,
+        "right": 488.0,
+        "bottom": 165.390625,
+        "center_x": 250.0,
+        "center_y": 147.6953125
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 185.39,
+        "width": 270.0,
+        "height": 216,
+        "score": 1091.609375
+      }
+    }
+  ]
+}

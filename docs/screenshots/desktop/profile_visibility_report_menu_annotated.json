@@ -1,0 +1,48 @@
+{
+  "name": "profile_visibility_report_menu_annotated",
+  "device": "desktop",
+  "url": "/en/conversations/e40c4157-fa42-4c22-a738-41745410cce3",
+  "title": "Planning the garden | Conversations | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_conversation_spec.rb",
+  "callouts": [
+    {
+      "selector": ".conversation-report-participant",
+      "title": "Report a participant",
+      "bullets": [
+        "A partner whose profile is closed to you can still be reported."
+      ],
+      "target": {
+        "x": 1184.25,
+        "y": 213.0,
+        "width": 213.75,
+        "height": 38.0,
+        "right": 1398.0,
+        "bottom": 251.0,
+        "center_x": 1291.125,
+        "center_y": 232.0
+      },
+      "avoid": {
+        "x": 1184.25,
+        "y": 213.0,
+        "width": 213.75,
+        "height": 38.0,
+        "right": 1398.0,
+        "bottom": 251.0,
+        "center_x": 1291.125,
+        "center_y": 232.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 1036,
+        "y": 271.0,
+        "width": 380,
+        "height": 158,
+        "score": 1206.0
+      }
+    }
+  ]
+}

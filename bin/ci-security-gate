@@ -1,0 +1,589 @@
+#!/usr/bin/env python3
+"""Fail only for security findings the change introduces, not for ones it inherits.
+
+The base revision and the head are scanned by the same tools with the same
+advisory database and the head's ignore files; only the difference blocks. A
+newly published advisory against something the base already had is inherited,
+and so is a finding that only moved, or a gem bumped to a version that still
+has the same advisory. Inherited findings are reported here and tracked by
+management-tool's security_findings_tracker.py.
+
+  security_gate.py [--base REV|auto] [--scanners bundler-audit,brakeman]
+
+Exit 0: nothing introduced. 1: something introduced. 2: cannot tell (fail closed).
+
+Self-contained (standard library only): management-tool imports it, and app and
+gem repos carry a verbatim copy as bin/ci-security-gate. Change it there first.
+Owner: bts-ops | Criticality: high | Lifecycle: active
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Mapping, Sequence
+
+SCANNERS = ("bundler-audit", "brakeman", "bandit")
+# Findings about a dependency or the runtime: keyed without file, line or version.
+DEPENDENCY_PATHS = (
+    "Gemfile",
+    "Gemfile.lock",
+    ".ruby-version",
+    "gems.rb",
+    "gems.locked",
+)
+BUNDLER_AUDIT_CONFIG = ".bundler-audit.yml"
+BRAKEMAN_IGNORE = "config/brakeman.ignore"
+BRAKEMAN_CONFIG = "config/brakeman.yml"
+
+
+class ScanError(RuntimeError):
+    """A scanner did not produce a result that can be trusted."""
+
+
+@dataclass(frozen=True)
+class Finding:
+    scanner: str
+    ident: str  # advisory id, warning type or test id
+    package: str = ""  # gem name for dependency findings
+    path: str = ""
+    line: int | None = None
+    title: str = ""
+    version: str = ""
+    patched: tuple[str, ...] = ()
+    key: tuple = ()  # identity across revisions
+    moved_key: tuple = ()  # identity when the file moved or was renamed
+    suppressed: bool = False  # on the repo's reviewed ignore list
+
+    @property
+    def is_dependency(self) -> bool:
+        return bool(self.package) or self.path in DEPENDENCY_PATHS
+
+    def public(self) -> str:
+        """One line safe for a public log: advisories by name, own code by type only."""
+        if self.package:
+            fix = ", ".join(self.patched) or "no patched release"
+            return f"{self.scanner}: {self.package} {self.version} {self.ident} ({fix})"
+        return f"{self.scanner}: {self.ident}"
+
+    def located(self) -> str:
+        where = f" {self.path}:{self.line or 0}" if self.path else ""
+        return f"{self.public()}{where}"
+
+    def to_dict(self) -> dict:
+        return {
+            "scanner": self.scanner,
+            "id": self.ident,
+            "package": self.package,
+            "path": self.path,
+            "line": self.line,
+            "title": self.title,
+            "version": self.version,
+            "patched": list(self.patched),
+            "suppressed": self.suppressed,
+        }
+
+
+# ── parsers ──────────────────────────────────────────────────────────────────
+
+
+def ignored_advisories(root: Path) -> set[str]:
+    """Ids on the reviewed ignore list (a flat YAML list under `ignore:`)."""
+    path = Path(root) / BUNDLER_AUDIT_CONFIG
+    if not path.exists():
+        return set()
+    return set(re.findall(r"^\s*-\s*([A-Za-z0-9-]+)", path.read_text(), re.MULTILINE))
+
+
+def parse_bundler_audit(doc: Mapping, ignored: set[str]) -> list[Finding]:
+    out = []
+    for row in doc.get("results", []):
+        if row.get("type") == "insecure_source":
+            source = str(row.get("source", ""))
+            out.append(
+                Finding(
+                    "bundler-audit",
+                    "insecure-source",
+                    path="Gemfile.lock",
+                    title=source,
+                    key=("source", source),
+                    moved_key=("source", source),
+                )
+            )
+            continue
+        advisory, gem = row.get("advisory") or {}, row.get("gem") or {}
+        name, ident = str(gem.get("name", "")), str(advisory.get("id", ""))
+        if not name or not ident:
+            raise ScanError("bundler-audit result without a gem name and advisory id")
+        aliases = {ident}
+        if advisory.get("ghsa"):
+            aliases.add(f"GHSA-{advisory['ghsa']}".replace("GHSA-GHSA-", "GHSA-"))
+        if advisory.get("cve"):
+            aliases.add(f"CVE-{advisory['cve']}".replace("CVE-CVE-", "CVE-"))
+        out.append(
+            Finding(
+                "bundler-audit",
+                ident,
+                package=name,
+                path="Gemfile.lock",
+                title=str(advisory.get("title") or ""),
+                version=str(gem.get("version", "")),
+                patched=tuple(advisory.get("patched_versions") or ()),
+                key=("gem", name, ident),
+                moved_key=("gem", name, ident),
+                suppressed=bool(aliases & ignored),
+            )
+        )
+    return out
+
+
+def parse_brakeman(doc: Mapping) -> list[Finding]:
+    out = []
+    groups = (("warnings", False), ("ignored_warnings", True))
+    for field, suppressed in groups:
+        for w in doc.get(field) or []:
+            path = str(w.get("file", ""))
+            check = str(w.get("check_name", ""))
+            code = w.get("warning_code")
+            if path in DEPENDENCY_PATHS:
+                key = moved = ("runtime", check, code)
+            else:
+                key = ("print", str(w.get("fingerprint", "")))
+                message = str(w.get("message", ""))
+                moved = ("code", check, code, str(w.get("code") or ""), message)
+            out.append(
+                Finding(
+                    "brakeman",
+                    check,
+                    path=path,
+                    line=w.get("line"),
+                    title=str(w.get("message", "")),
+                    key=key,
+                    moved_key=moved,
+                    suppressed=suppressed,
+                )
+            )
+    for err in doc.get("errors") or []:
+        # a file Brakeman cannot read could hide anything, so a new one blocks
+        text = re.sub(r":\d+", "", str(err.get("error", "")))
+        out.append(
+            Finding(
+                "brakeman", "scan-error", title=text, key=("error", text),
+                moved_key=("error", text),
+            )
+        )  # fmt: skip
+    return out
+
+
+def parse_bandit(doc: Mapping, root: Path) -> list[Finding]:
+    out = []
+    for row in doc.get("results") or []:
+        path = os.path.relpath(str(row.get("filename", "")), root)
+        # bandit prefixes each source line with its number, which must not count
+        code = re.sub(r"^\d+ ?", "", str(row.get("code", "")), flags=re.MULTILINE)
+        flagged = " ".join(code.split())
+        test = str(row.get("test_id", ""))
+        out.append(
+            Finding(
+                "bandit",
+                test,
+                path=path,
+                line=row.get("line_number"),
+                title=str(row.get("issue_text", "")),
+                key=("bandit", test, path, flagged),
+                moved_key=("bandit", test, flagged),
+            )
+        )
+    for err in doc.get("errors") or []:
+        path = os.path.relpath(str(err.get("filename", "")), root)
+        out.append(
+            Finding(
+                "bandit", "scan-error", path=path, key=("error", path),
+                moved_key=("error", path),
+            )
+        )  # fmt: skip
+    return out
+
+
+# ── attribution ──────────────────────────────────────────────────────────────
+
+
+def introduced(base: Sequence[Finding], head: Sequence[Finding]) -> list[Finding]:
+    """Head findings with no counterpart in base.
+
+    Each base finding accounts for one head finding, so a second copy of an
+    existing flaw is introduced. Only base findings left unmatched by the exact
+    identity can absorb a moved or renamed one.
+    """
+    pool: dict[tuple, list[Finding]] = {}
+    for f in base:
+        pool.setdefault(f.key, []).append(f)
+    leftover = []
+    for f in head:
+        if pool.get(f.key):
+            pool[f.key].pop()
+        else:
+            leftover.append(f)
+    moved: dict[tuple, int] = {}
+    for rows in pool.values():
+        for f in rows:
+            moved[f.moved_key] = moved.get(f.moved_key, 0) + 1
+    new = []
+    for f in leftover:
+        if moved.get(f.moved_key):
+            moved[f.moved_key] -= 1
+        else:
+            new.append(f)
+    return new
+
+
+# ── scanning ─────────────────────────────────────────────────────────────────
+
+
+class Scanner:
+    """Runs the tools. `config_root` supplies the ignore files for every tree."""
+
+    def __init__(
+        self,
+        config_root: Path,
+        scanners: Sequence[str],
+        run: Callable = subprocess.run,
+        env: Mapping[str, str] | None = None,
+        commands: Mapping[str, Sequence[str]] | None = None,
+        brakeman_args: Sequence[str] = ("-w2",),
+        bandit_args: Sequence[str] = ("-ll",),
+        bandit_target: str = ".",
+        timeout: int = 900,
+    ):
+        unknown = [s for s in scanners if s not in SCANNERS]
+        if unknown or not scanners:
+            raise ScanError(f"unknown or empty scanner list: {', '.join(unknown)}")
+        self.config_root = Path(config_root).resolve()
+        self.scanners = tuple(scanners)
+        self.run = run
+        self.env = dict(env) if env is not None else None
+        self.commands = {
+            "bundler-audit": ["bundle-audit"],
+            "brakeman": ["brakeman"],
+            "bandit": ["bandit"],
+            **{k: list(v) for k, v in (commands or {}).items()},
+        }
+        self.brakeman_args = list(brakeman_args)
+        self.bandit_args = list(bandit_args)
+        self.bandit_target = bandit_target
+        self.timeout = timeout
+
+    def _exec(self, argv: Sequence[str], cwd: Path | None = None):
+        try:
+            return self.run(
+                list(argv), capture_output=True, text=True, env=self.env,
+                timeout=self.timeout, cwd=str(cwd) if cwd else None,
+            )  # fmt: skip
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise ScanError(f"{argv[0]} did not run: {exc}") from exc
+
+    def _json(self, proc, what: str, text: str) -> dict:
+        try:
+            doc = json.loads(text)
+        except ValueError:
+            tail = (proc.stderr or proc.stdout or "").strip()[-300:]
+            raise ScanError(f"{what} failed (rc {proc.returncode}): {tail}") from None
+        if not isinstance(doc, dict):
+            raise ScanError(f"{what} returned unexpected JSON")
+        return doc
+
+    def update_database(self) -> None:
+        if "bundler-audit" not in self.scanners:
+            return
+        proc = self._exec([*self.commands["bundler-audit"], "update"])
+        if proc.returncode != 0:
+            raise ScanError("advisory database update failed")
+
+    def scan(self, tree: Path) -> list[Finding]:
+        tree = Path(tree).resolve()
+        found: list[Finding] = []
+        with tempfile.TemporaryDirectory(prefix="secgate-") as tmp:
+            for name in self.scanners:
+                found += getattr(self, "_" + name.replace("-", "_"))(tree, Path(tmp))
+        return found
+
+    def _bundler_audit(self, tree: Path, tmp: Path) -> list[Finding]:
+        if not (tree / "Gemfile.lock").exists():
+            raise ScanError("no Gemfile.lock to audit")
+        # an empty config: ignored ids are still wanted, marked, for tracking
+        config = tmp / "bundler-audit.yml"
+        config.write_text("ignore: []\n")
+        proc = self._exec(
+            [*self.commands["bundler-audit"], "check", str(tree),
+             "--format", "json", "--config", str(config)]
+        )  # fmt: skip
+        doc = self._json(proc, "bundler-audit", proc.stdout)
+        if "results" not in doc:
+            raise ScanError("bundler-audit returned no results field")
+        return parse_bundler_audit(doc, ignored_advisories(self.config_root))
+
+    def _brakeman(self, tree: Path, tmp: Path) -> list[Finding]:
+        out = tmp / "brakeman.json"
+        argv = [*self.commands["brakeman"], "-q", "--no-pager", *self.brakeman_args,
+                "--no-exit-on-warn", "--no-exit-on-error", "-f", "json", "-o", str(out)]  # fmt: skip
+        for flag, name in (("-i", BRAKEMAN_IGNORE), ("-c", BRAKEMAN_CONFIG)):
+            if (self.config_root / name).exists():
+                argv += [flag, str(self.config_root / name)]
+        proc = self._exec([*argv, str(tree)])
+        if proc.returncode != 0 or not out.exists():
+            raise ScanError(
+                f"brakeman failed (rc {proc.returncode}): {proc.stderr.strip()[-300:]}"
+            )
+        doc = self._json(proc, "brakeman", out.read_text())
+        if "warnings" not in doc:
+            raise ScanError("brakeman returned no warnings field")
+        return parse_brakeman(doc)
+
+    def _bandit(self, tree: Path, tmp: Path) -> list[Finding]:
+        target = tree / self.bandit_target
+        if not target.exists():
+            return []
+        proc = self._exec(
+            [*self.commands["bandit"], "-q", "-r", str(target), "-f", "json",
+             *self.bandit_args],
+            cwd=tree,
+        )  # fmt: skip
+        if proc.returncode not in (0, 1):
+            raise ScanError(f"bandit failed (rc {proc.returncode})")
+        doc = self._json(proc, "bandit", proc.stdout)
+        if "results" not in doc:
+            raise ScanError("bandit returned no results field")
+        return parse_bandit(doc, tree)
+
+
+# ── revisions ────────────────────────────────────────────────────────────────
+
+
+def export_tree(git_args: Sequence[str], rev: str, dest: Path, run=subprocess.run):
+    """Write the tree of `rev` into dest without touching any checkout."""
+    # LFS pointers are enough to scan; downloading objects would fail in a mirror
+    no_lfs = ["-c", "filter.lfs.process=", "-c", "filter.lfs.smudge=cat",
+              "-c", "filter.lfs.required=false"]  # fmt: skip
+    archive = run(
+        ["git", *git_args, *no_lfs, "archive", "--format=tar", rev],
+        capture_output=True,
+        timeout=300,
+    )
+    if archive.returncode != 0:
+        raise ScanError(f"cannot read revision {rev[:12]}")
+    untar = run(
+        ["tar", "-x", "-C", str(dest)],
+        input=archive.stdout,
+        capture_output=True,
+        timeout=300,
+    )
+    if untar.returncode != 0:
+        raise ScanError(f"cannot unpack revision {rev[:12]}")
+
+
+@dataclass
+class Result:
+    introduced: list[Finding]
+    preexisting: list[Finding]
+    error: str = ""
+
+    @property
+    def outcome(self) -> str:
+        if self.error:
+            return "unknown"
+        return "introduced" if self.introduced else "clean"
+
+    def to_dict(self) -> dict:
+        return {
+            "outcome": self.outcome,
+            "introduced": [f.to_dict() for f in self.introduced],
+            "preexisting": [f.to_dict() for f in self.preexisting],
+            "error": self.error,
+        }
+
+
+def compare(
+    scanner: Scanner,
+    head_tree: Path,
+    base_tree: Callable[[], Path] | None,
+) -> Result:
+    """Scan head, then base only if head has something to attribute.
+
+    `base_tree` returns the prepared base checkout; None means there is no base.
+    """
+    try:
+        head = scanner.scan(head_tree)
+    except ScanError as exc:
+        return Result([], [], f"head scan: {exc}")
+    live = [f for f in head if not f.suppressed]
+    if not live:
+        return Result([], head)
+    if base_tree is None:
+        return Result([], head, "no base revision to compare with")
+    try:
+        base = scanner.scan(base_tree())
+    except ScanError as exc:
+        return Result([], head, f"baseline scan: {exc}")
+    new = introduced(base, live)
+    fresh = {id(f) for f in new}
+    return Result(new, [f for f in head if id(f) not in fresh])
+
+
+# ── command line (CI) ────────────────────────────────────────────────────────
+
+
+def _git(*args: str) -> str:
+    proc = subprocess.run(["git", *args], capture_output=True, text=True, timeout=300)
+    return proc.stdout.strip() if proc.returncode == 0 else ""
+
+
+def _commit(rev: str) -> str:
+    """The commit id of rev, fetching it first if a shallow clone lacks it."""
+    if not rev or set(rev) == {"0"}:
+        return ""
+    found = _git("rev-parse", "--verify", "-q", f"{rev}^{{commit}}")
+    if not found:
+        _git("fetch", "--quiet", "--depth=1", "origin", rev)
+        found = _git("rev-parse", "--verify", "-q", f"{rev}^{{commit}}")
+    return found
+
+
+def ci_base(env: Mapping[str, str]) -> str:
+    """The revision this run's change is measured against, or "" if unknown.
+
+    pull_request: the base tip the merge commit was built on. push: the branch
+    before the push. Scheduled or manual on the default branch: itself (nothing
+    is being changed, so nothing is introduced). Manual elsewhere: the merge base.
+    """
+    event, payload = env.get("GITHUB_EVENT_NAME", ""), {}
+    if env.get("GITHUB_EVENT_PATH"):
+        try:
+            payload = json.loads(Path(env["GITHUB_EVENT_PATH"]).read_text())
+        except (OSError, ValueError):
+            payload = {}
+    default = (payload.get("repository") or {}).get("default_branch") or "main"
+    if event.startswith("pull_request"):
+        pull = payload.get("pull_request") or {}
+        head = (pull.get("head") or {}).get("sha", "")
+        parents = _git("rev-list", "--parents", "-n", "1", "HEAD").split()
+        if len(parents) == 3 and parents[2] == head:  # the PR merge commit
+            return parents[1]
+        # Head checkout (Forgejo): where the branch left the base, so that a fix
+        # landed on the base since then is not counted against this change.
+        base = _commit((pull.get("base") or {}).get("sha", ""))
+        return (base and _git("merge-base", base, "HEAD")) or base
+    if event == "push":
+        before = _commit(payload.get("before", ""))
+        if before:
+            return before
+    elif env.get("GITHUB_REF_NAME") == default:
+        return _git("rev-parse", "HEAD")
+    if env.get("GITHUB_REF_NAME") == default:
+        return ""
+    _git("fetch", "--quiet", "origin", default)
+    return _git("merge-base", "HEAD", f"origin/{default}")
+
+
+def report(result: Result, base: str, summary_path: str | None) -> None:
+    lines = [f"Security gate: {result.outcome} (base {base[:12] or 'none'})"]
+    if result.error:
+        lines.append(f"Cannot attribute findings, failing closed: {result.error}")
+    for f in result.introduced:
+        lines.append(f"Introduced by this change: {f.located()}")
+        print(f"::error::Introduced by this change: {f.located()}")
+    # own-code findings are only counted: the log of a public repo is public
+    code = [f for f in result.preexisting if not f.is_dependency]
+    for f in result.preexisting:
+        if f.is_dependency:
+            note = " [ignored by repo config]" if f.suppressed else ""
+            lines.append(f"Already on the base, not blocking: {f.public()}{note}")
+            print(f"::warning::Already on the base, needs a fix: {f.public()}{note}")
+    if code:
+        lines.append(
+            f"Already on the base, not blocking: {len(code)} code finding(s). "
+            "Run the scanner locally for details."
+        )
+        print(f"::warning::{len(code)} existing code finding(s) need assessment")
+    text = "\n".join(lines)
+    print(text)
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as fh:
+            fh.write(text.replace("\n", "  \n") + "\n")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--base", default="auto", help="revision, or auto in CI")
+    ap.add_argument("--scanners", default="bundler-audit,brakeman")
+    ap.add_argument(
+        "--prefix", default="", help="run scanners through this, e.g. 'bundle exec'"
+    )
+    ap.add_argument(
+        "--base-prepare",
+        action="append",
+        default=[],
+        help="command run inside the base tree, to resolve it the way CI resolved head",
+    )
+    ap.add_argument("--brakeman-args", default="-w2")
+    ap.add_argument("--bandit-args", default="-ll")
+    ap.add_argument("--bandit-target", default=".")
+    ap.add_argument("--no-update", action="store_true")
+    ap.add_argument("--report", help="write the result as JSON")
+    args = ap.parse_args(argv)
+
+    head_tree = Path.cwd()
+    prefix = shlex.split(args.prefix)
+    scanners = [s for s in args.scanners.split(",") if s]
+    try:
+        scanner = Scanner(
+            head_tree,
+            scanners,
+            commands={
+                "bundler-audit": [*prefix, "bundle-audit"],
+                "brakeman": [*prefix, "brakeman"],
+                "bandit": [*prefix, "bandit"],
+            },
+            brakeman_args=shlex.split(args.brakeman_args),
+            bandit_args=shlex.split(args.bandit_args),
+            bandit_target=args.bandit_target,
+        )
+        if not args.no_update:
+            scanner.update_database()
+    except ScanError as exc:
+        print(f"::error::Security gate failed closed: {exc}")
+        return 2
+
+    base = ci_base(os.environ) if args.base == "auto" else _commit(args.base)
+    with tempfile.TemporaryDirectory(prefix="secgate-base-") as tmp:
+
+        def base_tree() -> Path:
+            export_tree([], base, Path(tmp))
+            env = dict(os.environ)
+            if "BUNDLE_GEMFILE" in env:
+                env["BUNDLE_GEMFILE"] = str(Path(tmp) / "Gemfile")
+            for command in args.base_prepare:
+                proc = subprocess.run(
+                    shlex.split(command), cwd=tmp, env=env, timeout=900
+                )
+                if proc.returncode != 0:
+                    raise ScanError(f"could not prepare the base tree: {command}")
+            return Path(tmp)
+
+        result = compare(scanner, head_tree, base_tree if base else None)
+
+    report(result, base, os.environ.get("GITHUB_STEP_SUMMARY"))
+    if args.report:
+        Path(args.report).write_text(json.dumps(result.to_dict(), indent=2) + "\n")
+    return {"clean": 0, "introduced": 1, "unknown": 2}[result.outcome]
+
+
+if __name__ == "__main__":
+    sys.exit(main())

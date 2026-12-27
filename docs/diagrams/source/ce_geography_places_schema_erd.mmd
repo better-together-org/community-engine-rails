@@ -96,6 +96,19 @@ erDiagram
     resolved_at datetime
   }
 
+  PLACE_VERSIONS {
+    place_id uuid
+    authority string
+    license string
+    name string
+    place_type string
+    source_sha256 string
+    source_url string
+    area_km2 decimal
+    boundary geography
+    valid_from date
+  }
+
   REGIONS {
     community_id uuid
     country_id uuid
