@@ -3,7 +3,8 @@
 module BetterTogether
   # One submission of a record's text to a scanning provider. Its id is the only reference the provider gets.
   class MonitoringScan < PlatformRecord
-    enum :status, { pending: 'pending', clean: 'clean', flagged: 'flagged', unscanned: 'unscanned' }, prefix: true
+    enum :status, { pending: 'pending', clean: 'clean', flagged: 'flagged', unscanned: 'unscanned',
+                    superseded: 'superseded' }, prefix: true
 
     belongs_to :scannable, polymorphic: true, optional: true
 

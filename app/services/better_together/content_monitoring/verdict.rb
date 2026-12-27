@@ -30,11 +30,16 @@ module BetterTogether
       private
 
       def record_and_act
-        scan.update!(status: data['verdict'], category:, severity:, completed_at: Time.current)
-        flag if scan.status_flagged? && current? && new_finding?
+        scan.update!(status: outcome, category:, severity:, completed_at: Time.current)
+        flag if scan.status_flagged? && new_finding?
       end
 
       attr_reader :scan, :data
+
+      # A finding about words since rewritten is kept apart, so it is not counted as one already acted on.
+      def outcome
+        data['verdict'] == 'flagged' && !current? ? 'superseded' : data['verdict']
+      end
 
       def category
         return unless data['verdict'] == 'flagged'
@@ -54,11 +59,20 @@ module BetterTogether
         record.present? && Digest::SHA256.hexdigest(record.monitored_text) == scan.digest
       end
 
-      # As with the local rules, finding the same thing again in edited words reopens nothing.
+      # As with the local rules, finding the same thing again in edited words reopens nothing, unless it is
+      # severe and the words were rewritten after a reviewer decided about them.
       def new_finding?
-        !BetterTogether::MonitoringScan.status_flagged
-                                       .where(scannable: scan.scannable, category: scan.category, severity: scan.severity)
-                                       .where.not(id: scan.id).exists?
+        (scan.severity == 'high' && reviewed?) || !found_before?
+      end
+
+      def found_before?
+        BetterTogether::MonitoringScan.status_flagged
+                                      .where(scannable: scan.scannable, category: scan.category, severity: scan.severity)
+                                      .where.not(id: scan.id).exists?
+      end
+
+      def reviewed?
+        BetterTogether::Report.source_monitoring.where(reportable: scan.scannable).where.not(reviewed_digest: nil).exists?
       end
 
       def flag

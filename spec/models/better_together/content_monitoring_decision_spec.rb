@@ -1,0 +1,53 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# A reviewer's decision is about the words they saw, and releasing sends what the hold kept back.
+RSpec.describe BetterTogether::ContentMonitoring do
+  let(:platform) { configure_host_platform }
+  let(:author) { create(:better_together_person) }
+  let(:reviewer) { create(:better_together_person) }
+
+  before do
+    Current.platform = platform
+    create(:better_together_monitoring_rule, platform:, value: 'gardens', severity: 'high')
+  end
+
+  after { Current.platform = nil }
+
+  def report_for(record)
+    BetterTogether::Report.source_monitoring.find_by!(reportable: record)
+  end
+
+  def release(record)
+    described_class::Review.new(report_for(record).safety_case, reviewer).release
+  end
+
+  it 'holds released words again once they are rewritten', :aggregate_failures do
+    comment = create(:comment, creator: author, platform:, content: 'gardens are lovely')
+    release(comment)
+    expect(comment.reload).not_to be_held
+
+    comment.update!(content: 'gardens, rewritten')
+
+    expect(report_for(comment).held_at).to be_present
+    expect(report_for(comment).safety_case).to be_status_submitted
+  end
+
+  it 'sends the message notice when a held message is released' do
+    conversation = create(:better_together_conversation, creator: author)
+    message = create(:better_together_message, conversation:, sender: author, content: 'gardens')
+    notices = -> { Noticed::Event.where(type: 'BetterTogether::NewMessageNotifier', record: message).count }
+
+    expect { release(message) }.to change(&notices).from(0).to(1)
+  end
+
+  it 'lets nobody decide the case about their own profile', :aggregate_failures do
+    manager = create(:better_together_user, :confirmed, :platform_manager)
+    manager.person.update!(description: 'gardens')
+    safety_case = report_for(manager.person).safety_case
+
+    expect(BetterTogether::Safety::CasePolicy.new(manager, safety_case).update?).to be(true)
+    expect(BetterTogether::Safety::CasePolicy.new(manager, safety_case).decide?).to be(false)
+  end
+end

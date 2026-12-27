@@ -46,14 +46,20 @@ module BetterTogether
         flag(matches, findings(matches, text)) if matches.any?
       end
 
-      # The record's own matches are flagged once, so editing around them does not reopen a case.
+      # The record's own matches are flagged once, so editing around them does not reopen a case. A severe one
+      # is flagged again when the words change after a reviewer's decision, which was about the earlier words.
       def flag(matches, found)
         report = automated_report
         digest = digest_of(matches)
-        return if report.monitoring_digest == digest
+        return if report.monitoring_digest == digest && !rewritten_after_decision?(report, matches)
 
         report.new_record? ? open_case(report, found, digest) : update_case(report, found, digest)
         report
+      end
+
+      def rewritten_after_decision?(report, matches)
+        report.reviewed_digest.present? && worst_of(matches).severity == 'high' &&
+          report.reviewed_digest != Digest::SHA256.hexdigest(record.monitored_text)
       end
 
       def add_provider_finding(report, found)
