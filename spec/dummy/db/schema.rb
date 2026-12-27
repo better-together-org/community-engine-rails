@@ -1054,8 +1054,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_27_121747) do
     t.integer "quorum_required"
     t.uuid "platform_id", null: false
     t.index ["agenda_page_id"], name: "index_bt_governance_meetings_on_agenda_page"
+    t.index ["body_id", "event_id"], name: "index_bt_governance_meetings_on_body_event", unique: true
+    t.index ["body_id", "kind", "held_on"], name: "index_bt_governance_meetings_on_body_kind_date", unique: true
     t.index ["body_id"], name: "index_bt_governance_meetings_on_body"
-    t.index ["event_id"], name: "index_bt_governance_meetings_on_event", unique: true
+    t.index ["event_id"], name: "index_bt_governance_meetings_on_event"
     t.index ["minutes_page_id"], name: "index_bt_governance_meetings_on_minutes_page"
     t.index ["platform_id"], name: "index_bt_governance_meetings_on_platform_id"
   end

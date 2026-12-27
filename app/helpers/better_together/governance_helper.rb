@@ -63,7 +63,10 @@ module BetterTogether
     private
 
     def governance_record_label(record)
+      # A link someone else made stays selectable without naming what the viewer may not see.
+      return t('better_together.governance.meetings.hidden') unless policy(record).show?
       return record.title if record.is_a?(BetterTogether::Page)
+      return record.name unless record.starts_at
 
       "#{record.name} (#{l(record.starts_at.to_date, format: :long)})"
     end

@@ -243,9 +243,9 @@ module BetterTogether
           natural_key by_refs: %i[body], matching: %i[kind held_on]
           attributes :kind, :held_on, :notice_sent_on, :attendance_count, :quorum_required
           reference :body, to: :community
-          reference :event, to: :event
-          reference :agenda_page, to: :page
-          reference :minutes_page, to: :page
+          reference :event, to: :event, optional: true
+          reference :agenda_page, to: :page, optional: true
+          reference :minutes_page, to: :page, optional: true
         end
       end
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:43:28Z",
+  "generated_at": "2026-12-27T12:55:36Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -29755,9 +29755,10 @@
             "PresenceValidator: platform (unless=:platform_presence_optional?)",
             "InclusionValidator: kind (in=[\"annual\", \"special\", \"board\"])",
             "PresenceValidator: held_on",
-            "PresenceValidator: event (on=:create)",
-            "UniquenessValidator: event_id (allow_nil=true)",
-            "NumericalityValidator: attendance_count, quorum_required (allow_nil=true, only_integer=true, greater_than_or_equal_to=0)"
+            "UniquenessValidator: held_on (scope=[:body_id, :kind])",
+            "PresenceValidator: event (on=:recording)",
+            "UniquenessValidator: event_id (allow_nil=true, scope=:body_id)",
+            "NumericalityValidator: attendance_count, quorum_required (allow_nil=true, only_integer=true, greater_than_or_equal_to=0, less_than_or_equal_to=1000000)"
           ],
           "belongs_to": [
             {

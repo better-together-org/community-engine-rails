@@ -1274,8 +1274,10 @@ Table "better_together_governance_meetings" {
 
   indexes {
     "agenda_page_id" [name: "index_bt_governance_meetings_on_agenda_page"]
+    ("body_id", "event_id") [unique, name: "index_bt_governance_meetings_on_body_event"]
+    ("body_id", "kind", "held_on") [unique, name: "index_bt_governance_meetings_on_body_kind_date"]
     "body_id" [name: "index_bt_governance_meetings_on_body"]
-    "event_id" [unique, name: "index_bt_governance_meetings_on_event"]
+    "event_id" [name: "index_bt_governance_meetings_on_event"]
     "minutes_page_id" [name: "index_bt_governance_meetings_on_minutes_page"]
     "platform_id" [name: "index_bt_governance_meetings_on_platform_id"]
   }

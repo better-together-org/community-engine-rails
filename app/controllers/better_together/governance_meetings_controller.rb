@@ -13,7 +13,7 @@ module BetterTogether
       meeting = @body.governance_meetings.new
       authorize meeting
 
-      save(meeting, 'recorded')
+      save(meeting, 'recorded', context: :recording)
     end
 
     def update
@@ -41,9 +41,9 @@ module BetterTogether
       @body.governance_meetings.find(params[:id])
     end
 
-    def save(meeting, outcome)
+    def save(meeting, outcome, context: nil)
       meeting.assign_attributes(meeting_attributes(meeting))
-      return back(notice: t("better_together.governance.meetings.#{outcome}")) if meeting.save
+      return back(notice: t("better_together.governance.meetings.#{outcome}")) if meeting.save(context:)
 
       back(alert: meeting.errors.full_messages.to_sentence)
     end
@@ -52,10 +52,14 @@ module BetterTogether
       redirect_to community_path(@body, anchor: 'board'), **flash, status: :see_other
     end
 
+    def submitted_attributes
+      permitted = BetterTogether::GovernanceMeeting.extra_permitted_attributes
+      params.slice(:governance_meeting).permit(governance_meeting: permitted).fetch(:governance_meeting, {})
+    end
+
     # An event or page may be newly linked only by someone who can see it; a link already there is kept as it is.
     def meeting_attributes(meeting)
-      attributes = params.fetch(:governance_meeting, {})
-                         .permit(*BetterTogether::GovernanceMeeting.extra_permitted_attributes)
+      attributes = submitted_attributes
       LINKED.each do |key, model|
         next if attributes[key].blank? || attributes[key] == meeting.public_send(key)
 

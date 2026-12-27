@@ -63,6 +63,27 @@ RSpec.describe 'Governance meetings on the Board tab', :skip_host_setup do
     expect(meetings).to be_empty
   end
 
+  it 'still shows the board when a linked event loses its start time' do
+    create(:better_together_governance_meeting, body: board, event:)
+    event.update_columns(starts_at: nil, ends_at: nil)
+    as_keeper
+
+    show_board
+
+    expect(response).to have_http_status(:ok)
+  end
+
+  it 'does not name a linked page the keeper cannot see', :aggregate_failures do
+    hidden = create(:better_together_page, platform:, privacy: 'private', title: 'Closed session notes')
+    create(:better_together_governance_meeting, body: board, event:, minutes_page: hidden)
+    as_keeper
+
+    show_board
+
+    expect(page_html.at_css('#board-meetings')).to be_present
+    expect(page_html.at_css('#board-meetings').text).not_to include('Closed session notes')
+  end
+
   it 'shows and records nothing for a member who does not keep the records', :aggregate_failures do
     create(:better_together_governance_meeting, body: board, event:, attendance_count: 7)
     member = find_or_create_test_user('member@example.test', 'SecureTest123!@#', :user)

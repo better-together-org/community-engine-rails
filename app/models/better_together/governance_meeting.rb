@@ -15,11 +15,16 @@ module BetterTogether
     before_validation :copy_date_from_event
 
     validates :kind, inclusion: { in: KINDS }
-    validates :held_on, presence: true
-    validates :event, presence: true, on: :create
-    validates :event_id, uniqueness: true, allow_nil: true
+    MAXIMUM_HEAD_COUNT = 1_000_000
+
+    # One meeting of a kind per day: that is how an imported record is recognised.
+    validates :held_on, presence: true, uniqueness: { scope: %i[body_id kind] }
+    # Someone recording a meeting names its event; a loaded history may have lost it.
+    validates :event, presence: true, on: :recording
+    validates :event_id, uniqueness: { scope: :body_id }, allow_nil: true
     validates :attendance_count, :quorum_required,
-              numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
+              numericality: { only_integer: true, greater_than_or_equal_to: 0,
+                              less_than_or_equal_to: MAXIMUM_HEAD_COUNT }, allow_nil: true
     validate :links_on_the_same_platform
 
     scope :latest_first, -> { order(held_on: :desc, created_at: :desc) }
@@ -38,7 +43,7 @@ module BetterTogether
     private
 
     def copy_date_from_event
-      return unless event&.starts_at && (new_record? || event_id_changed?)
+      return unless event&.starts_at && (held_on.blank? || (persisted? && event_id_changed?))
 
       self.held_on = event.starts_at.in_time_zone(event.timezone).to_date
     end

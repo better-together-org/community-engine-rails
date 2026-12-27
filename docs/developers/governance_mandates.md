@@ -38,7 +38,7 @@ entered with an end date in the past is stored as history and notifies nobody.
 A `BetterTogether::GovernanceMeeting` records a body's annual, special or board meeting on an event: the date notice
 was sent, a head count against quorum, and agenda and minutes pages. No individual attendance is kept. Only the
 records keepers see the list; a page's own publishing decides who reads minutes. A missed quorum is shown, not
-enforced. Agenda and minutes are pages; a file can be attached to a page.
+enforced. A body has at most one meeting of each kind on a day. Agenda and minutes are pages; a file can be attached to a page.
 
 Diagrams: [who does what](../diagrams/exports/png/governance_meetings_process.png),
 [request flow](../diagrams/exports/png/governance_meetings_request_flow.png),

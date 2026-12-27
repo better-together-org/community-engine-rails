@@ -23,8 +23,17 @@ RSpec.describe BetterTogether::GovernanceMeeting do
     expect(meeting.held_on).to eq(held_on)
   end
 
-  it 'needs an event to be recorded' do
-    expect(build(:better_together_governance_meeting, event: nil)).not_to be_valid
+  it 'needs an event when someone records it, but not when history is loaded', :aggregate_failures do
+    history = build(:better_together_governance_meeting, event: nil, held_on: Date.new(2020, 1, 1))
+
+    expect(history).to be_valid
+    expect(history.valid?(:recording)).to be(false)
+  end
+
+  it 'keeps one meeting of a kind per day for a body' do
+    again = build(:better_together_governance_meeting, body: meeting.body, event: nil, held_on: meeting.held_on)
+
+    expect(again).not_to be_valid
   end
 
   it 'refuses links to another platform' do
@@ -41,9 +50,10 @@ RSpec.describe BetterTogether::GovernanceMeeting do
     expect(meeting.quorum_outcome).to eq(:met)
   end
 
-  it 'refuses a negative head count' do
+  it 'refuses a head count that is negative or impossibly large', :aggregate_failures do
     meeting.attendance_count = -1
-
+    expect(meeting).not_to be_valid
+    meeting.attendance_count = 99_999_999_999
     expect(meeting).not_to be_valid
   end
 end

@@ -10,7 +10,7 @@ class CreateBetterTogetherGovernanceMeetings < ActiveRecord::Migration[7.2]
       t.references :body, type: :uuid, null: false, index: { name: 'index_bt_governance_meetings_on_body' },
                           foreign_key: { to_table: :better_together_communities, on_delete: :cascade }
       # The record outlives its event and pages: the date is copied from the event.
-      t.references :event, type: :uuid, index: { unique: true, name: 'index_bt_governance_meetings_on_event' },
+      t.references :event, type: :uuid, index: { name: 'index_bt_governance_meetings_on_event' },
                            foreign_key: { to_table: :better_together_events, on_delete: :nullify }
       t.references :agenda_page, type: :uuid, index: { name: 'index_bt_governance_meetings_on_agenda_page' },
                                  foreign_key: { to_table: :better_together_pages, on_delete: :nullify }
@@ -22,6 +22,8 @@ class CreateBetterTogetherGovernanceMeetings < ActiveRecord::Migration[7.2]
       t.integer :attendance_count
       t.integer :quorum_required
       t.bt_references :platform, null: false, index: { name: 'index_bt_governance_meetings_on_platform_id' }
+      t.index %i[body_id kind held_on], unique: true, name: 'index_bt_governance_meetings_on_body_kind_date'
+      t.index %i[body_id event_id], unique: true, name: 'index_bt_governance_meetings_on_body_event'
     end
   end
 
