@@ -91,6 +91,7 @@ module BetterTogether
         return render json: [], status: :unprocessable_content if resource_klass.nil?
 
         scope = policy_scope(resource_klass)
+        scope = scope.foreground if resource_klass <= BetterTogether::Community
         scope = search_scope(scope, search_term) if search_term.present?
         options = scope.limit(50).map { |record| { value: record.id, text: record.try(:picker_label) || record.to_s } }
 

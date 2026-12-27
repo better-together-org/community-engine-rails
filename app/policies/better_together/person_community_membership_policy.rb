@@ -11,11 +11,11 @@ module BetterTogether
     end
 
     def create?
-      user.present? && (can_manage_community_members? || self_service_membership_create?)
+      user.present? && (can_manage_community_members? || self_service_membership_create?) && !background_joinable?
     end
 
     def edit?
-      user.present? && can_manage_community_members?
+      user.present? && can_manage_community_members? && !background_joinable?
     end
 
     def destroy?
@@ -39,7 +39,7 @@ module BetterTogether
     end
 
     def reinstate?
-      user.present? && !me? && can_manage_community_members? && !record.current?
+      user.present? && !me? && can_manage_community_members? && !record.current? && !background_joinable?
     end
 
     def leave?
@@ -77,6 +77,11 @@ module BetterTogether
 
     def me?
       record.respond_to?(:member) && record.member == agent
+    end
+
+    # Granting access to a background community is not offered; removing access stays possible.
+    def background_joinable?
+      record.try(:joinable).try(:background?) || false
     end
 
     def can_manage_community_members?
