@@ -22,11 +22,16 @@ module BetterTogether
 
     # A failed send gives the claim back, so the retry still tells followers.
     def tell_category_followers(post)
+      told = false
       people = post.categories.flat_map { |category| post_followers(post, category) }.uniq
       notify(post, post, people, 'new_post')
-    rescue StandardError
+      told = true
+    ensure
+      release_claim(post) unless told
+    end
+
+    def release_claim(post)
       BetterTogether::Post.where(id: post.id).update_all(followers_notified_at: nil) # rubocop:disable Rails/SkipsModelValidations
-      raise
     end
 
     def announceable?(post)
@@ -65,11 +70,25 @@ module BetterTogether
     def notify(record, post, people, event)
       return if people.empty?
 
-      BetterTogether::NoticeNotifier.with(
+      notifier = BetterTogether::NoticeNotifier.with(
         record:, kind: 'followed', platform: record.platform, community: post.community, url: url_for(record, post),
         subject: texts("better_together.follows.notices.#{event}.subject", post),
         body: texts("better_together.follows.notices.#{event}.body", post)
-      ).deliver_later(people)
+      )
+      dispatch(notifier.deliver(people, enqueue_job: false))
+    end
+
+    # Notices that cannot be queued are removed, so a retry sends them once rather than twice or never.
+    def dispatch(event)
+      return unless event&.persisted?
+
+      begin
+        queued = false
+        Noticed::EventJob.perform_later(event)
+        queued = true
+      ensure
+        event.destroy! unless queued
+      end
     end
 
     def texts(key, post)

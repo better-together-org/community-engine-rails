@@ -90,7 +90,10 @@ module BetterTogether
           reference :creator, to: :person, optional: true
           viewer_scoped
           # A planted post is history: followers are not told about it, and planting it follows nothing.
-          before_save { |post, _platform| post.followers_notified_at ||= Time.current }
+          # A planted draft or scheduled post is not yet published, so it is still announced when it is.
+          before_save do |post, _platform|
+            post.followers_notified_at ||= Time.current if post.published_at&.<=(Time.current)
+          end
         end
         Registry.register(:categorization) do
           model 'BetterTogether::Categorization'

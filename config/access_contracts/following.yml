@@ -32,7 +32,7 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "No role reads what someone else follows."}
       create:
         rows:
-          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Starting needs read access to the target; muting is always allowed."}
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Following or muting something new needs read access to it; an existing follow can always be muted."}
           - {outcome: deny, rule: default_deny, reason: "Nobody subscribes or mutes on another person's behalf."}
       destroy:
         rows:

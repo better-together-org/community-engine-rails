@@ -24,6 +24,15 @@ RSpec.describe BetterTogether::BroadcastDeliveryJob, :notices do
     expect(broadcast.reload).to have_attributes(status: 'sent', recipient_count: broadcast.recipients.count)
   end
 
+  it 'can be sent again when the worker is stopped before the notices are queued', :aggregate_failures do
+    stopped = Class.new(Exception) # rubocop:disable Lint/InheritException
+    allow(Noticed::EventJob).to receive(:perform_later).and_raise(stopped)
+
+    expect { described_class.perform_now(broadcast.id) }.to raise_error(stopped)
+    expect(broadcast.reload.status).to eq('sending')
+    expect(Noticed::Event.where(record: broadcast)).to be_empty
+  end
+
   it 'leaves a draft alone' do
     broadcast.update!(status: 'draft')
     described_class.perform_now(broadcast.id)
