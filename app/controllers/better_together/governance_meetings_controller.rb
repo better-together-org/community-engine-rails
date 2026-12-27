@@ -20,7 +20,7 @@ module BetterTogether
       meeting = find_meeting
       authorize meeting
 
-      save(meeting, 'updated')
+      save(meeting, 'updated', context: :keeping)
     end
 
     def destroy
@@ -41,7 +41,7 @@ module BetterTogether
       @body.governance_meetings.find(params[:id])
     end
 
-    def save(meeting, outcome, context: nil)
+    def save(meeting, outcome, context:)
       meeting.assign_attributes(meeting_attributes(meeting))
       return back(notice: t("better_together.governance.meetings.#{outcome}")) if meeting.save(context:)
 
@@ -65,9 +65,16 @@ module BetterTogether
       LINKED.each do |key, model|
         next if attributes[key].blank? || attributes[key] == meeting.public_send(key)
 
-        attributes[key] = policy_scope(model.constantize).find(attributes[key]).id
+        attributes[key] = viewable(model.constantize, attributes[key]).id
       end
       attributes
+    end
+
+    def viewable(model, id)
+      record = policy_scope(model).find(id)
+      raise ActiveRecord::RecordNotFound unless policy(record).show?
+
+      record
     end
   end
 end

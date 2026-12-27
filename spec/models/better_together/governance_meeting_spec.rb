@@ -9,7 +9,8 @@ RSpec.describe BetterTogether::GovernanceMeeting do
     event = create(:better_together_event, starts_at: Time.utc(2026, 3, 2, 1), ends_at: Time.utc(2026, 3, 2, 3),
                                            timezone: 'America/St_Johns')
 
-    meeting.update!(event:)
+    meeting.assign_attributes(event:)
+    meeting.save!(context: :keeping)
 
     expect(meeting.held_on).to eq(Date.new(2026, 3, 1))
   end
@@ -30,12 +31,17 @@ RSpec.describe BetterTogether::GovernanceMeeting do
     expect(history.valid?(:recording)).to be(false)
   end
 
-  it 'keeps a date given with a changed event, as an import does' do
-    meeting.assign_attributes(event: create(:better_together_event, platform: meeting.platform),
-                              held_on: Date.new(2021, 6, 1))
-    meeting.valid?
+  it 'moves its date with a new event only when a keeper edits it', :aggregate_failures do
+    meeting.update!(held_on: Date.new(2021, 6, 1))
+    event = create(:better_together_event, platform: meeting.platform, starts_at: Time.utc(2022, 7, 2, 18),
+                                           ends_at: Time.utc(2022, 7, 2, 20))
 
+    meeting.assign_attributes(event:, held_on: Date.new(2021, 6, 1))
+    meeting.valid?
     expect(meeting.held_on).to eq(Date.new(2021, 6, 1))
+
+    meeting.valid?(:keeping)
+    expect(meeting.held_on).to eq(Date.new(2022, 7, 2))
   end
 
   it 'keeps one meeting of a kind per day for a body' do
