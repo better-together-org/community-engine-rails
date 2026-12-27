@@ -9,7 +9,7 @@ module BetterTogether
       # ordinary sentences do not match.
       ATTRIBUTIONS = [
         /\A[[:space:]]*(On|El|Le)[[:space:]].*(\d|@).*(wrote|escribió|a écrit)[[:space:]]*:[[:space:]]*\z/,
-        /(\d{4}|@).*(пише|написав|написала)[[:space:]]*:[[:space:]]*\z/
+        /(\d{4}|\d{1,2}\.\d{1,2}\.\d{2}|@).*(пише|написала|написав(\(-?ла\)|-ла)?)[[:space:]]*:[[:space:]]*\z/
       ].freeze
       BARE_ATTRIBUTION = /\A[[:space:]]*(On|El|Le)[[:space:]].*(wrote|escribió|a écrit)[[:space:]]*:[[:space:]]*\z/
       # Everything below one of these is the older message, marked line by line or not.
