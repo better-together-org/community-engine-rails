@@ -27,7 +27,7 @@ RSpec.describe 'API contract' do # rubocop:disable RSpec/DescribeClass
 
   it 'DOC-4 describes both ways to authenticate and requires one unless an operation is public' do
     expect(document.to_h.dig('components', 'securitySchemes').keys).to contain_exactly('bearer_auth', 'oauth2', 'inbound_email_password')
-    expect(document.to_h.dig('paths', '/api/v1/roles', 'get', 'security').flat_map(&:keys))
+    expect(document.to_h.dig('paths', '/api/v1/posts', 'get', 'security').flat_map(&:keys))
       .to contain_exactly('bearer_auth', 'oauth2')
     expect(document.to_h.dig('paths', '/api/auth/sign-in', 'post', 'security')).to eq([])
     expect(document.to_h.dig('paths', '/api/v1/membership_requests', 'post', 'security')).to include({})
@@ -78,6 +78,24 @@ RSpec.describe 'API contract' do # rubocop:disable RSpec/DescribeClass
                                                                                     security: [{ 'bearer_auth' => [] }])
 
       expect(changes.call(new)).to contain_exactly('post /a: response field name removed', 'post /a: authentication is now required')
+    end
+
+    it 'KEEP-2 reports a public operation that starts requiring sign-in' do
+      public_doc = api_doc.call({}, security: [{}, { 'bearer_auth' => [] }])
+      signed_in = api_doc.call({}, security: [{ 'bearer_auth' => [] }])
+
+      expect(described_module::BreakingChanges.new(public_doc, signed_in).list)
+        .to eq(['post /a: authentication is now required'])
+    end
+
+    it 'KEEP-2 compares the record inside a record-or-null response' do
+      wrapped = lambda do |properties|
+        data = { 'anyOf' => [{ 'properties' => properties }, { 'type' => 'null' }] }
+        api_doc.call({}, response: { 'data' => data })
+      end
+
+      expect(described_module::BreakingChanges.new(wrapped.call({ 'name' => {} }), wrapped.call({})).list)
+        .to eq(['post /a: response field data.name removed'])
     end
 
     it 'KEEP-2 accepts additions' do

@@ -12400,7 +12400,6 @@ paths:
       operationId: index_quota_balances
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: filter[period_key]
         in: query
@@ -12465,7 +12464,6 @@ paths:
       operationId: show_quota_balances
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: id
         in: path
@@ -12512,7 +12510,6 @@ paths:
       operationId: related_quota_balances_quota
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: quota_balance_id
         in: path
@@ -12556,7 +12553,6 @@ paths:
       operationId: linkage_quota_balances_quota
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: quota_balance_id
         in: path
@@ -12605,7 +12601,6 @@ paths:
       operationId: index_quota_usages
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: filter[event]
         in: query
@@ -12685,7 +12680,6 @@ paths:
       operationId: show_quota_usages
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: id
         in: path
@@ -12732,7 +12726,6 @@ paths:
       operationId: related_quota_usages_quota
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: quota_usage_id
         in: path
@@ -12776,7 +12769,6 @@ paths:
       operationId: linkage_quota_usages_quota
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: quota_usage_id
         in: path
@@ -12825,7 +12817,6 @@ paths:
       operationId: index_quotas
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: filter[owner_type]
         in: query
@@ -12895,7 +12886,6 @@ paths:
       operationId: show_quotas
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: id
         in: path
@@ -13064,7 +13054,6 @@ paths:
       operationId: index_roles
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: filter[protected]
         in: query
@@ -13134,7 +13123,6 @@ paths:
       operationId: show_roles
       security:
       - bearer_auth: []
-      - oauth2: []
       parameters:
       - name: id
         in: path
@@ -13598,6 +13586,7 @@ paths:
       - bearer_auth: []
       - oauth2:
         - admin
+      - oauth2:
         - read
       parameters:
       - name: filter[active]
@@ -13665,6 +13654,7 @@ paths:
       - bearer_auth: []
       - oauth2:
         - admin
+      - oauth2:
         - read
       parameters:
       - name: id
