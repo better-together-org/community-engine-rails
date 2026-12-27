@@ -31,4 +31,12 @@ RSpec.describe 'Board tab DOM contract', :as_platform_manager, type: :request do
     expect(page_html.at_css('#board-vacancies')).to be_present
     expect(page_html.at_css('#new-board-term-form #record-board-term-btn')).to be_present
   end
+
+  it 'names the service tab on a profile and each term row' do
+    membership = term.membership
+    get better_together.person_path(membership.member, locale: I18n.default_locale)
+
+    expect(page_html.at_css("#person-service-table ##{ActionView::RecordIdentifier.dom_id(membership, :service)}"))
+      .to be_present
+  end
 end

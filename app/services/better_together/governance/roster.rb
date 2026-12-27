@@ -34,6 +34,14 @@ module BetterTogether
         holdings(community, listed_only:).recorded.where(member_id: person.id).reorder(latest_first)
       end
 
+      # Every recorded seat and office one person has held, on any body, latest first.
+      def served_by(person)
+        BetterTogether::PersonCommunityMembership
+          .recorded.where(member_id: person.id, id: BetterTogether::GovernanceMandate.select(:membership_id))
+          .preload(:governance_mandate, { role: :string_translations }, { joinable: :string_translations })
+          .order(BetterTogether::PersonCommunityMembership.arel_table[:starts_at].desc.nulls_last, :created_at)
+      end
+
       def holdings(community, listed_only: false)
         mandates = listed_only ? BetterTogether::GovernanceMandate.listed : BetterTogether::GovernanceMandate.all
 

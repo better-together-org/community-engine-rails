@@ -79,6 +79,37 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
     ) { visit_board }
   end
 
+  def visit_service(person)
+    capybara_login_as_platform_manager
+    visit better_together.person_path(locale:, id: person.slug)
+    find('#service-tab').click
+    expect(page).to have_css('#service.active.show #person-service-table')
+    page.execute_script("document.querySelector('#profileTabs').scrollIntoView({ block: 'start' })")
+  end
+
+  def president = BetterTogether::Governance::Roster.current(board).first.member
+
+  it 'captures plain board service on a profile' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'governance_board_profile_service_plain', device: :both, metadata: metadata('profile_service_plain')
+    ) { visit_service(president) }
+  end
+
+  it 'captures board service on a profile' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'governance_board_profile_service', device: :both, metadata: metadata('profile_service'),
+                                          callouts: [{ id: 'service', selector: '#person-service-table', title: 'Board service',
+                                                       bullets: ['Each seat or office held, on which body, and when.'] }],
+                                          narrative: {
+                                            title: 'Board service on a profile',
+                                            audience: %w[community_member developer],
+                                            journey_step: 'As a platform manager, I see what a director has served as.',
+                                            callouts: [{ id: 'service', title: 'Board service', description: 'Listed terms.' }],
+                                            accessibility_notes: 'The table has column headers and a row header per term.'
+                                          }
+    ) { visit_service(president) }
+  end
+
   it 'captures the form that records a term' do
     BetterTogether::CapybaraScreenshotEngine.capture(
       'governance_board_record_term', device: :both, metadata: metadata('record_term'),

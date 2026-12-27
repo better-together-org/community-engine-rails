@@ -2303,6 +2303,9 @@ en:
         month: Month
         year: Year
       robot_author: Robot author
+      service:
+        body: Board or committee
+        tab: Board service
     host_nav:
       label: Host navigation
       toggle: Host navigation
