@@ -10,6 +10,9 @@ module BetterTogether
     MAX_FILE_SIZE = 10.megabytes
     FILE_TYPES = %w[image/png image/jpeg image/gif image/webp application/pdf text/plain].freeze
 
+    # Set while planting a seed packet, which carries from_guest as it was.
+    attr_accessor :planted
+
     encrypts :body
     has_many_attached :files
 
@@ -25,7 +28,7 @@ module BetterTogether
     # A message always sits on its request's platform.
     before_validation -> { self.platform = support_request.platform if support_request }
 
-    before_validation :mark_from_guest, on: :create
+    before_validation :mark_from_guest, on: :create, unless: :planted
 
     # Moves the request up its lists. Not `touch: true`, which would bump the lock version and
     # make two replies (or a reply and a file) collide.

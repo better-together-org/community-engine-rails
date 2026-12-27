@@ -21,6 +21,10 @@ RSpec.describe 'Support request DOM contract', :as_user, :support_platforms, typ
   it 'keeps stable ids on the form, list and thread' do
     get better_together.new_support_request_path(locale:)
     expect(page_dom.at_css('#support-request-form #submit-support-request-btn')).to be_present
+    %w[category subject].each do |field|
+      expect(page_dom.at_css("label[for='support_request_#{field}']")).to be_present
+      expect(page_dom.at_css("#support_request_#{field}")).to be_present
+    end
 
     support_request
     get better_together.support_requests_path(locale:)

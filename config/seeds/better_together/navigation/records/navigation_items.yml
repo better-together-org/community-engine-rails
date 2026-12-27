@@ -285,6 +285,22 @@ records:
     navigation_area: navigation_area:platform-host
     parent: navigation_item:host-nav
   position: 11
+- key: support-queue
+  attributes:
+    item_type: link
+    visible: true
+    route_name: support_queue_url
+    protected: true
+    privacy: private
+    visibility_strategy: permission
+    permission_identifier: manage_platform_support
+  translations:
+    en:
+      title: Support queue
+  refs:
+    navigation_area: navigation_area:platform-host
+    parent: navigation_item:host-nav
+  position: 12
 - key: better-together-nav
   attributes:
     item_type: dropdown
@@ -445,6 +461,19 @@ records:
   refs:
     navigation_area: navigation_area:platform-footer
   position: 7
+- key: get-support
+  attributes:
+    item_type: link
+    visible: true
+    route_name: support_url
+    protected: true
+    privacy: public
+  translations:
+    en:
+      title: Get support
+  refs:
+    navigation_area: navigation_area:platform-footer
+  position: 8
 - key: code-contributor-agreement
   attributes:
     item_type: link

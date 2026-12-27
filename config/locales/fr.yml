@@ -3225,6 +3225,8 @@ fr:
         resource_permissions: Permissions des ressources
         roles: Rôles
         safety_cases: Revue de sécurité
+        support: Aide et soutien
+        support_queue: File d’attente du soutien
         users: Utilisateurs
         webhook_endpoints: Points de terminaison webhook
       visibility_strategies:
@@ -5343,6 +5345,9 @@ fr:
         files_hint: 'Jusqu’à %{count} fichiers de 10 Mo : images, PDF ou texte.'
         status: État
         subject: Objet
+      nav:
+        get_support: Obtenir de l’aide
+        support_queue: File d’attente du soutien
       notices:
         assignee_unavailable: Cette personne ne peut plus être désignée. L’attribution
           n’a pas changé.

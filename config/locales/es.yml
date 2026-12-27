@@ -3203,6 +3203,8 @@ es:
         resource_permissions: Permisos de recursos
         roles: Roles
         safety_cases: Revisión de seguridad
+        support: Ayuda y soporte
+        support_queue: Cola de soporte
         users: Usuarios
         webhook_endpoints: Puntos de conexión de webhook
       visibility_strategies:
@@ -5299,6 +5301,9 @@ es:
         files_hint: 'Hasta %{count} archivos de 10 MB: imágenes, PDF o texto.'
         status: Estado
         subject: Asunto
+      nav:
+        get_support: Obtener ayuda
+        support_queue: Cola de soporte
       notices:
         assignee_unavailable: Ya no se puede asignar a esa persona. La asignación
           no ha cambiado.

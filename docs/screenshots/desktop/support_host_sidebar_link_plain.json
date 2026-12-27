@@ -1,0 +1,8 @@
+{
+  "name": "support_host_sidebar_link_plain",
+  "device": "desktop",
+  "url": "/en/host",
+  "title": "Host Dashboard | Test Host Community",
+  "flow": "support_host_sidebar_link",
+  "feature": "support"
+}

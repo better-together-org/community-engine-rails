@@ -1,0 +1,45 @@
+{
+  "name": "support_footer_link",
+  "device": "mobile",
+  "url": "/en/support",
+  "title": "Test Host Community",
+  "flow": "support_footer_link",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "footer a[href$=\"/support\"]",
+      "title": "Support footer link",
+      "bullets": [
+        "Navigation"
+      ],
+      "target": {
+        "x": 314.890625,
+        "y": 991.0,
+        "width": 111.03125,
+        "height": 38.0,
+        "right": 425.921875,
+        "bottom": 1029.0,
+        "center_x": 370.40625,
+        "center_y": 1010.0
+      },
+      "avoid": {
+        "x": 314.890625,
+        "y": 991.0,
+        "width": 111.03125,
+        "height": 38.0,
+        "right": 425.921875,
+        "bottom": 1029.0,
+        "center_x": 370.40625,
+        "center_y": 1010.0
+      },
+      "placement": {
+        "side": "above",
+        "x": 206.0,
+        "y": 833.0,
+        "width": 270.0,
+        "height": 138,
+        "score": 991.0
+      }
+    }
+  ]
+}

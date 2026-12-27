@@ -12,12 +12,12 @@
     <% end %>
 
     <div class="mb-3">
-      <%= form.label :category, t('better_together.support.fields.category'), class: 'form-label' %>
-      <%= form.select :category, BetterTogether::SupportRequest::CATEGORIES.keys.map { |key| [t("better_together.support.categories.#{key}"), key] }, { include_blank: t('.choose_category') }, class: 'form-select', required: true %>
+      <%= form.label :category, t('better_together.support.fields.category'), for: 'support_request_category', class: 'form-label' %>
+      <%= form.select :category, BetterTogether::SupportRequest::CATEGORIES.keys.map { |key| [t("better_together.support.categories.#{key}"), key] }, { include_blank: t('.choose_category') }, id: 'support_request_category', class: 'form-select', required: true %>
     </div>
     <div class="mb-3">
-      <%= form.label :subject, t('better_together.support.fields.subject'), class: 'form-label' %>
-      <%= form.text_field :subject, class: 'form-control', maxlength: 200, required: true %>
+      <%= form.label :subject, t('better_together.support.fields.subject'), for: 'support_request_subject', class: 'form-label' %>
+      <%= form.text_field :subject, id: 'support_request_subject', class: 'form-control', maxlength: 200, required: true %>
     </div>
     <div class="mb-3">
       <label class="form-label" for="support_request_body"><%= t('better_together.support.fields.body') %></label>

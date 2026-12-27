@@ -8,6 +8,9 @@ module BetterTogether
     STATUSES = %w[unconfirmed open in_progress waiting_on_requester resolved closed].index_by(&:itself).freeze
     SOURCES = %w[web public email].index_by(&:itself).freeze
 
+    # Set while planting a seed packet: history may name a person the packet does not carry.
+    attr_accessor :planted
+
     encrypts :subject
     encrypts :guest_name
     encrypts :guest_email, deterministic: true, downcase: true
@@ -29,7 +32,7 @@ module BetterTogether
 
     validates :subject, presence: true, length: { maximum: 200 }
     # Only on create: account deletion later removes the requester and keeps the thread.
-    validates :requester, presence: true, on: :create, if: -> { guest_email.blank? && !source_public? }
+    validates :requester, presence: true, on: :create, if: -> { !planted && guest_email.blank? && !source_public? }
     validates :guest_name, :guest_email, presence: true, on: :create, if: :source_public?
     validates :guest_name, length: { maximum: 100 }
     validates :guest_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
@@ -58,7 +61,8 @@ module BetterTogether
     def assign_recipient_platform
       return unless platform
 
-      self.recipient_platform = BetterTogether::Support::RecipientResolver.recipient_for(platform, requester)
+      # A planted request was answered by its own platform (the only kind a packet carries).
+      self.recipient_platform = planted ? platform : BetterTogether::Support::RecipientResolver.recipient_for(platform, requester)
     end
   end
 end

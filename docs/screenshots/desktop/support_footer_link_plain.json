@@ -1,0 +1,8 @@
+{
+  "name": "support_footer_link_plain",
+  "device": "desktop",
+  "url": "/en/support",
+  "title": "Test Host Community",
+  "flow": "support_footer_link",
+  "feature": "support"
+}

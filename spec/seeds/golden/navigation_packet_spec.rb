@@ -52,7 +52,7 @@ RSpec.describe 'Navigation seed packet' do # rubocop:disable RSpec/DescribeClass
     expect(BetterTogether::NavigationArea.where(platform:).pluck(:identifier))
       .to match_array(%w[platform-header platform-host better-together platform-footer])
     expect(BetterTogether::Page.where(platform:).count).to eq(14)
-    expect(BetterTogether::NavigationItem.where(platform:).count).to eq(32)
+    expect(BetterTogether::NavigationItem.where(platform:).count).to eq(34)
   end
 
   it 'changes nothing on a rerun' do
@@ -71,7 +71,7 @@ RSpec.describe 'Navigation seed packet' do # rubocop:disable RSpec/DescribeClass
 
     expect(BetterTogether::Page.i18n.where(platform: other_platform, slug: 'faq').count).to eq(1)
     expect(BetterTogether::Page.i18n.where(platform:, slug: 'faq').count).to eq(1)
-    expect(BetterTogether::NavigationItem.where(platform: other_platform).count).to eq(32)
+    expect(BetterTogether::NavigationItem.where(platform: other_platform).count).to eq(34)
   end
 
   it 'never rewrites a page a steward edited' do
@@ -98,7 +98,11 @@ RSpec.describe 'Navigation seed packet' do # rubocop:disable RSpec/DescribeClass
   describe 'equivalence with NavigationBuilder on the host platform' do
     let(:host) { BetterTogether::Platform.find_by!(host: true) }
 
-    before { plant }
+    before do
+      # Browser specs' cleanup keeps navigation items and deletes pages, so rebuild before comparing.
+      BetterTogether::NavigationBuilder.build(clear: true)
+      plant
+    end
 
     it 'plants the same navigation items' do
       packet_items = BetterTogether::NavigationItem.where(platform:).includes(:navigation_area, :parent, :linkable).map { |i| item_shape(i) }
