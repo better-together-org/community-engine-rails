@@ -57,3 +57,10 @@ Both show listed holders only, to everyone, and only for a body the viewer may s
 only when the viewer may open that profile.
 
 ![Governance blocks](../screenshots/desktop/governance_blocks.png)
+
+## Past boards
+
+The Board tab lists the board as it stood after each past annual meeting, newest first, using the same terms the
+viewer may already read. The meeting record stays private: only its date is used, and only when the viewer can open
+the meeting's event. A year with a private event, or with no term to show, is left out.
+

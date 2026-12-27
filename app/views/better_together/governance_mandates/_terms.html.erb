@@ -1,4 +1,6 @@
 <% endable_ids = local_assigns.fetch(:endable_ids, []) %>
+<%# A term can appear in more than one table on the tab, so later tables prefix their row ids. %>
+<% row_prefix = local_assigns.fetch(:row_prefix, nil) %>
 <% visible_ids = BetterTogether::PersonPolicy.visible_ids(current_user, terms.map(&:member)) %>
 <div class="table-responsive">
   <table class="table align-middle" id="<%= table_id %>">
@@ -16,7 +18,7 @@
     <tbody>
       <% terms.each do |term| %>
         <% mandate = term.governance_mandate %>
-        <tr id="<%= dom_id(mandate) %>">
+        <tr id="<%= dom_id(mandate, row_prefix) %>">
           <th scope="row" class="board-member-name">
             <% if visible_ids.include?(term.member_id) %>
               <%= link_to term.member.name, person_path(term.member) %>

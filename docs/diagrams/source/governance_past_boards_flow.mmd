@@ -1,0 +1,8 @@
+flowchart TD
+  A[Visitor opens the Board tab] --> B[Annual meetings held before today, newest 30]
+  B --> C{Can the viewer open the meeting's event?}
+  C -- no --> D[Meeting date is not used]
+  C -- yes --> E[Terms held on that date that the viewer may read]
+  E --> F{Any terms?}
+  F -- no --> D
+  F -- yes --> G[Show the board after that meeting]

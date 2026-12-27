@@ -2254,6 +2254,7 @@ en:
     governance:
       board:
         actions: Actions
+        after_annual_meeting: Board after the annual general meeting of %{date}
         choose_office: Choose an office
         choose_person: Choose a person
         current: Current board
@@ -2272,6 +2273,7 @@ en:
           agrees.
         name: Name
         office: Office
+        past_boards: Past boards
         person: Person
         record: Record term
         record_term: Record a term

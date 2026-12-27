@@ -163,4 +163,32 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
                        accessibility_notes: 'Each meeting has a heading and labelled details.'
                      })
   end
+
+  def visit_past_boards
+    record_meeting
+    visit_board
+    find('.board-past-year summary').click
+    page.execute_script("document.querySelector('#board-past-heading').scrollIntoView({ block: 'start' })")
+  end
+
+  def capture_past_boards(name, **)
+    BetterTogether::CapybaraScreenshotEngine.capture(name, device: :both, metadata: metadata(name), **) do
+      visit_past_boards
+    end
+  end
+
+  it('captures plain past boards') { capture_past_boards('governance_board_past_plain') }
+
+  it 'captures past boards' do
+    capture_past_boards('governance_board_past',
+                        callouts: [{ id: 'past', selector: '#board-past', title: 'Past boards',
+                                     bullets: ['Who sat on the board after each annual meeting.'] }],
+                        narrative: {
+                          title: 'Board tab, past boards',
+                          audience: %w[community_member developer],
+                          journey_step: 'As a visitor, I look up the board of an earlier year.',
+                          callouts: [{ id: 'past', title: 'Past boards', description: 'Listed holders only.' }],
+                          accessibility_notes: 'Each year is a disclosure with a labelled table.'
+                        })
+  end
 end
