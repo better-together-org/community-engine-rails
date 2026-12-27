@@ -10,6 +10,7 @@ module BetterTogether
     end
 
     include Author
+    include BackgroundCommunityOwner
     include Communicator
     include Contactable
     include CreatedRecords
@@ -372,6 +373,15 @@ module BetterTogether
       else
         cover_image.variant(:optimized_jpeg)
       end
+    end
+
+    # member_communities without the background ones, for lists (host apps still use member_communities).
+    has_many :listed_communities, -> { foreground }, through: :person_community_memberships,
+                                                     source: :joinable, class_name: 'BetterTogether::Community'
+
+    # Memberships to show on a profile: background communities (see BackgroundCommunityOwner) are left out.
+    def listed_community_memberships
+      person_community_memberships.where(joinable_id: BetterTogether::Community.foreground.select(:id))
     end
 
     def valid_event_host_ids
