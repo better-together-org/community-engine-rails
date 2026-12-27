@@ -68,6 +68,13 @@ regenerate and add the request spec.
 A resource YAML file also takes `write_only`, `restricted`, `read_only` and `types`.
 Timestamps are always read-only. A status the operation does not list fails the response check.
 
+If a resource returns only the `id` for a record the caller cannot open, name that check in `visibility_check`
+(`people.yml` does), so the generator still lists the public fields.
+
+Relationship reads (`/{resource}/{id}/{name}` and `/{resource}/{id}/relationships/{name}`) need nothing written by
+hand: they are generated from the routes and `spec/api_contract/conformance/relationship_reads_spec.rb` reads each
+one. A new source resource needs a record in that spec.
+
 An intended breaking change needs this line in the pull request body:
 
     breaking API change: <what breaks and what callers should do>

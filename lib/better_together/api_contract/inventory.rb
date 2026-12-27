@@ -4,7 +4,7 @@ module BetterTogether
   module ApiContract
     # The machine-facing operations, read from the engine's route table so the list cannot go stale.
     class Inventory
-      Operation = Struct.new(:verb, :path, :controller, :action, keyword_init: true) do
+      Operation = Struct.new(:verb, :path, :controller, :action, :relationship, :source, keyword_init: true) do
         def key
           ApiContract.key(verb, path)
         end
@@ -42,7 +42,7 @@ module BetterTogether
         path = route.path.spec.to_s.sub('(.:format)', '')
         return unless controller && path.match?(API_PATH) && !path.match?(NOT_API)
 
-        Operation.new(verb: verb_of(route), path: template(path), controller:, action: route.defaults[:action])
+        Operation.new(verb: verb_of(route), path: template(path), controller:, **route.defaults.slice(:action, :relationship, :source))
       end
 
       # Relationship updates are routed as PUT|PATCH; PATCH is the documented verb.
