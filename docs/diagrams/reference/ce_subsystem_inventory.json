@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:22:51Z",
+  "generated_at": "2026-12-27T01:33:44Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -400,6 +400,10 @@
               "string"
             ],
             [
+              "sign_in_methods",
+              "string"
+            ],
+            [
               "token",
               "string"
             ],
@@ -496,6 +500,10 @@
               "string"
             ],
             [
+              "sign_in_methods",
+              "string"
+            ],
+            [
               "token",
               "string"
             ],
@@ -506,10 +514,6 @@
             [
               "expires_in",
               "integer"
-            ],
-            [
-              "revoked_at",
-              "datetime"
             ]
           ],
           "validations": [
