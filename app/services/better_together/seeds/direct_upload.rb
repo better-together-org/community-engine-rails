@@ -64,7 +64,7 @@ module BetterTogether
       end
 
       def open_multipart!(import)
-        upload = object(import).initiate_multipart_upload(**service(import).upload_options)
+        upload = object(import).initiate_multipart_upload(**PacketStore.private_options(service(import)))
         import.update!(upload_id: upload.id)
       rescue StandardError
         upload&.abort

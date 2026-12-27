@@ -38,6 +38,24 @@ RSpec.describe BetterTogether::SeedImport do
     expect(import).to be_stalled
   end
 
+  it 'goes with its platform' do
+    import
+
+    expect { platform.destroy! }.to change { described_class.exists?(import.id) }.to(false)
+  end
+
+  it 'never stores a packet world-readable, even on a public service', :aggregate_failures do
+    client = stub_s3_storage(public: true)
+    BetterTogether::Seeds::DirectUpload.start!(platform, filename: 'packet.tar.gz', byte_size: 10, modified: 1)
+    file = Tempfile.new(['packet', '.tar.gz']).tap { |temp| temp.write('packet') && temp.flush }
+    uploaded = Rack::Test::UploadedFile.new(file.path, 'application/gzip', true)
+    BetterTogether::Seeds::PacketStore.store!(create(:better_together_platform), uploaded)
+
+    writes = client.api_requests.select { |r| %i[create_multipart_upload put_object].include?(r[:operation_name]) }
+    expect(writes.size).to eq(2)
+    expect(writes.map { |write| write[:params][:acl] }).to all(be_nil)
+  end
+
   it 'keeps a completed import completed' do
     import.update!(status: 'completed')
 

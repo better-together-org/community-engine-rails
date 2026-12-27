@@ -20,11 +20,23 @@ module BetterTogether
         service_name = DirectUpload.service_name_for(platform)
         import = SeedImport.create!(platform:, filename: uploaded.original_filename, byte_size: uploaded.size,
                                     service_name:, storage_key: "seed-import-#{SecureRandom.uuid}")
-        File.open(uploaded.tempfile.path, 'rb') { |io| service(import).upload(import.storage_key, io) }
+        upload(import, uploaded.tempfile.path)
         import
       rescue StandardError
         import&.delete # the upload failed, so there is no archive to remove
         raise
+      end
+
+      def upload(import, path)
+        storage = service(import)
+        return File.open(path, 'rb') { |io| storage.upload(import.storage_key, io) } unless storage.respond_to?(:bucket)
+
+        storage.bucket.object(import.storage_key).upload_file(path, **private_options(storage))
+      end
+
+      # A public media service marks each upload world-readable; a packet must never be.
+      def private_options(storage)
+        storage.upload_options.except(:acl)
       end
 
       # Streams the archive to a throwaway local file and yields its path.

@@ -4,10 +4,10 @@ require 'active_storage/service/s3_service'
 
 # Puts an S3 service with a stubbed client behind a storage service name, so no request leaves the process.
 module StubbedS3Storage
-  def stub_s3_storage(name = 'test')
+  def stub_s3_storage(name = 'test', **)
     service = ActiveStorage::Service::S3Service.new(
       bucket: 'packets', access_key_id: 'key', secret_access_key: 'secret', region: 'us-east-1',
-      endpoint: 'https://objects.example.test', force_path_style: true, stub_responses: true
+      endpoint: 'https://objects.example.test', force_path_style: true, stub_responses: true, **
     )
     answer_storage_name(name, service)
 
