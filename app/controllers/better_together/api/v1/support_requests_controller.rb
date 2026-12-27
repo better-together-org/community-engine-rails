@@ -15,7 +15,7 @@ module BetterTogether
         throttle_per_user :support_request_create, only: :create
 
         def index
-          page = params.dig(:page, :number)
+          page = params[:page][:number] if params[:page].is_a?(ActionController::Parameters)
           render_records(visible(BetterTogether::SupportRequest).order(updated_at: :desc).page(page).per(25))
         end
 
@@ -26,10 +26,8 @@ module BetterTogether
         end
 
         def create
-          request = BetterTogether::SupportRequest.new(new_attributes.permit(:subject, :category)
-                      .merge(platform: Current.platform, requester: current_user.person))
-          authorize request, :create?
-          @policy_used = true
+          request = build_request
+          authorize_opening(request)
           creator = BetterTogether::Support::RequestCreator.new(request:, body: new_attributes[:body])
           return render_record(request, status: :created) if creator.call
 
@@ -37,6 +35,19 @@ module BetterTogether
         end
 
         private
+
+        def build_request
+          BetterTogether::SupportRequest.new(new_attributes.permit(:subject, :category)
+                                                           .merge(platform: Current.platform,
+                                                                  requester: current_user.person))
+        end
+
+        def authorize_opening(request)
+          authorize request, :create?
+          @policy_used = true
+          # A request belongs to the whole platform, outside what a community-bound credential covers.
+          raise Pundit::NotAuthorizedError if Current.credential_community
+        end
 
         def resource_object(request)
           { id: request.id, type: 'support_requests', attributes: request.slice(*ATTRIBUTES) }

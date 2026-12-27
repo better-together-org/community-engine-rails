@@ -17,7 +17,8 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, :no_auth, :support_platfor
     BetterTogether::AccessControlBuilder.seed_data(platform: host)
     role = BetterTogether::Role.find_default('platform_steward', platform: host)
     tenant.person_platform_memberships.create!(member: member.person, status: 'active', role:)
-    create(:better_together_support_message, support_request:, author: member.person, body: 'It broke')
+    message = create(:better_together_support_message, support_request:, author: member.person, body: 'It broke')
+    message.files.attach(io: StringIO.new('log line'), filename: 'log.txt', content_type: 'text/plain')
     support_request.events.create!(action: 'created', actor: member.person)
   end
 
@@ -41,7 +42,15 @@ RSpec.describe BetterTogether::Seeds::PlatformExport, :no_auth, :support_platfor
     copy = BetterTogether::SupportRequest.where(platform: target).sole
     expect(copy.subject).to eq('Please help')
     expect(copy.messages.map(&:body)).to eq(['It broke'])
+    expect(copy.messages.sole.files.map(&:download)).to eq(['log line'])
+    expect(copy.recipient_platform).to eq(target)
     expect(copy.events.map(&:action)).to eq(['created'])
+  end
+
+  it 'keeps what was asked of another platform out of the export' do
+    create(:better_together_support_request, platform: tenant, requester: tenant_staff.person, subject: 'For operator')
+
+    expect(export.counts).to include(support_request: 1)
   end
 
   it 'leaves them out of an export made for a viewer' do

@@ -8,12 +8,21 @@ module BetterTogether
       extend ActiveSupport::Concern
 
       included do
+        before_action :require_person
+
         rescue_from Pundit::NotAuthorizedError, ActiveRecord::RecordNotFound do
           render json: { errors: [{ status: '404', title: 'Record not found' }] }, status: :not_found
         end
       end
 
       private
+
+      # A client token with no person behind it has no requests of its own.
+      def require_person
+        return if current_user&.person
+
+        render json: { errors: [{ status: '404', title: 'Record not found' }] }, status: :not_found
+      end
 
       def visible(model)
         @policy_used = true

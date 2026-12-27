@@ -61,7 +61,8 @@ module BetterTogether
     def assign_recipient_platform
       return unless platform
 
-      self.recipient_platform = BetterTogether::Support::RecipientResolver.recipient_for(platform, requester)
+      # A planted request was answered by its own platform (the only kind a packet carries).
+      self.recipient_platform = planted ? platform : BetterTogether::Support::RecipientResolver.recipient_for(platform, requester)
     end
   end
 end

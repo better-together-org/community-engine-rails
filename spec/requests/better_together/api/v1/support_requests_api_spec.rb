@@ -75,6 +75,21 @@ RSpec.describe 'BetterTogether::Api::V1::SupportRequests', :no_auth, :support_pl
     expect(response).to have_http_status(:not_found)
   end
 
+  it 'ignores a page parameter it cannot read' do
+    get "#{url}?page=2", headers: headers_for(member)
+
+    expect(response).to have_http_status(:ok)
+  end
+
+  it 'refuses a new request from a credential bound to one community' do
+    allow(Current).to receive(:credential_community).and_return(host.community)
+    attributes = { subject: 'Bound', category: 'technical', body: 'No' }
+
+    expect { post url, params: { data: { attributes: } }.to_json, headers: headers_for(member) }
+      .not_to change(BetterTogether::SupportRequest, :count)
+    expect(response).to have_http_status(:not_found)
+  end
+
   it 'requires sign-in' do
     get url, headers: { 'Accept' => 'application/vnd.api+json' }
 

@@ -32,8 +32,12 @@ module BetterTogether
           reference :assignee, to: :person, optional: true
           reference :parent, to: :support_request, optional: true
           depends_on :person_platform_membership
-          # Oldest first, so a request is planted before the escalations made from it.
-          export_scope { |platform| BetterTogether::SupportRequest.confirmed.where(platform_id: platform.id).order(:created_at) }
+          # Only requests this platform answers itself. One addressed to another platform stays behind, with
+          # its thread: the packet cannot say who would be allowed to read it where it is planted.
+          export_scope do |platform|
+            BetterTogether::SupportRequest.confirmed.where(platform_id: platform.id, recipient_platform_id: platform.id)
+                                          .order(:created_at)
+          end
           before_save { |request, _platform| request.planted = true }
           viewer_scoped { |rows, _viewer, _platform| rows.none }
         end
@@ -41,6 +45,7 @@ module BetterTogether
           model 'BetterTogether::SupportMessage'
           natural_key :created_at, within: :support_request, via_attribute: true
           attributes :body, :kind, :source, :from_guest, :created_at
+          attachment :files, many: true
           reference :support_request, to: :support_request
           reference :author, to: :person, optional: true
           before_save { |message, _platform| message.planted = true }

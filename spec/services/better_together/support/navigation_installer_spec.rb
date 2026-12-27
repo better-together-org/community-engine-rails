@@ -43,4 +43,12 @@ RSpec.describe BetterTogether::Support::NavigationInstaller, :no_auth do
 
     expect(links(footer, 'get-support').sole).to have_attributes(visible: false, title: 'Help desk')
   end
+
+  it 'does not add a second link when a steward moved the first elsewhere' do
+    described_class.call(platform)
+    elsewhere = create(:better_together_navigation_area, platform:)
+    links(footer, 'get-support').sole.update!(navigation_area: elsewhere)
+
+    expect { described_class.call(platform) }.not_to change(BetterTogether::NavigationItem, :count)
+  end
 end

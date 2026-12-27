@@ -15,7 +15,9 @@ operator. Plan: [`support_hub_plan.md`](../implementation/current_plans/support_
 ## API
 
 Same policies as the pages; a request the caller may not see answers 404. Staff reads are recorded as `viewed`.
-Files are not sent or received, and status changes stay on the pages.
+Files are not sent or received, and status changes stay on the pages. Lists of requests are 25 per page
+(`page[number]`). Credentials bound to one community cannot open or read requests. The calls are also in the
+generated `swagger/v1/swagger.yaml`.
 
 | Call | Does |
 |---|---|
@@ -27,8 +29,9 @@ Files are not sent or received, and status changes stay on the pages.
 
 ## Seeds
 
-Requests, messages and history are written only by the operator's full platform export, never by an export made
-for a viewer. Planting them notifies nobody.
+Requests, messages (with their files) and history are written only by the operator's full platform export, never
+by an export made for a viewer. Only requests the platform answers itself are carried: what a hosted platform asked
+of its operator stays behind. Planting them notifies nobody.
 
 ## Evidence
 

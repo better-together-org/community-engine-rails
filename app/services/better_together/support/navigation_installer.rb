@@ -36,7 +36,8 @@ module BetterTogether
 
       def add(area, link, parent_identifier: nil)
         return unless area
-        return if area.navigation_items.exists?(identifier: link[:identifier])
+        # Identifiers are unique across the platform, and a steward may have moved the link elsewhere.
+        return if BetterTogether::NavigationItem.exists?(platform_id: platform.id, identifier: link[:identifier])
 
         parent = area.navigation_items.find_by(identifier: parent_identifier) if parent_identifier
         return if parent_identifier && !parent
