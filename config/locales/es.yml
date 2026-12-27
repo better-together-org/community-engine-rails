@@ -5290,6 +5290,8 @@ es:
         privacy: Privacidad
         sign_in_account: Acceso y cuenta
         technical: Problema técnico
+      email_attachments_dropped: "(Los archivos adjuntos a este correo no se han guardado.)"
+      email_subject: Solicitud de ayuda por correo
       fields:
         body: "¿Con qué necesitas ayuda?"
         category: Categoría

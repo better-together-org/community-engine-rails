@@ -5277,6 +5277,8 @@ uk:
         privacy: Приватність
         sign_in_account: Вхід та обліковий запис
         technical: Технічна проблема
+      email_attachments_dropped: "(Файли, вкладені в цей лист, не збережено.)"
+      email_subject: Запит про допомогу електронною поштою
       fields:
         body: З чим вам потрібна допомога?
         category: Категорія

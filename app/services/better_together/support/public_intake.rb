@@ -2,9 +2,9 @@
 
 module BetterTogether
   module Support
-    # A request from the public form. It waits, unseen by staff, for the emailed confirmation.
-    # Past the cap for one address nothing is saved, and the answer does not change. Past the cap
-    # for the whole platform the sender is told to come back, so nobody is left waiting.
+    # A request from the public form or from email. It waits, unseen by staff, for the emailed
+    # confirmation. Past the cap for one address nothing is saved, and the answer does not change.
+    # Past the cap for the whole platform the form says to come back; mail is left unanswered.
     class PublicIntake
       PER_ADDRESS_PER_DAY = 3
       PER_PLATFORM_PER_HOUR = 200
@@ -31,7 +31,7 @@ module BetterTogether
       attr_reader :request, :creator
 
       def recent
-        BetterTogether::SupportRequest.where(platform_id: request.platform_id, source: 'public')
+        BetterTogether::SupportRequest.where(platform_id: request.platform_id, source: %w[public email])
       end
 
       def address_capped?
@@ -39,7 +39,8 @@ module BetterTogether
       end
 
       def platform_full?
-        full = recent.where(status: 'unconfirmed', created_at: 1.hour.ago..).count >= PER_PLATFORM_PER_HOUR
+        # Counted by source, so a flood of mail cannot close the form.
+        full = recent.where(source: request.source, status: 'unconfirmed', created_at: 1.hour.ago..).count >= PER_PLATFORM_PER_HOUR
         Rails.logger.warn("support: public request cap reached on platform #{request.platform_id}") if full
         full
       end

@@ -131,7 +131,7 @@ RSpec.describe 'Support without an account', :no_auth, :support_platforms do
     submit
     token = confirmation_token
     post better_together.confirm_support_guest_request_path(locale:), params: { token: }
-    create(:better_together_support_message, support_request: filed.sole, body: 'Try a reset')
+    create(:better_together_support_message, support_request: filed.sole, author: host_staff.person, body: 'Try a reset')
       .update_columns(author_id: nil)
 
     get better_together.support_guest_request_path(token:, locale:)

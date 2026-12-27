@@ -5333,6 +5333,9 @@ fr:
         privacy: Confidentialité
         sign_in_account: Connexion et compte
         technical: Problème technique
+      email_attachments_dropped: "(Les fichiers joints à ce courriel n’ont pas été
+        conservés.)"
+      email_subject: Demande d’aide par courriel
       fields:
         body: Pour quoi avez-vous besoin d’aide ?
         category: Catégorie

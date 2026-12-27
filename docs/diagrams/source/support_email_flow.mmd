@@ -1,0 +1,14 @@
+flowchart TD
+  A[Email arrives] --> S{Passes content screening?}
+  S -->|held| N[Nothing created, no reply]
+  S -->|yes| B{Address}
+  B -->|"support at the platform"| C{Automatic mail, or SPF, DKIM<br>or DMARC hard failure?}
+  C -->|yes| N
+  C -->|no| D{Over the cap?}
+  D -->|yes| N
+  D -->|no| E[Unconfirmed request;<br>one confirmation email]
+  B -->|"a reply address"| F{Token active, for this platform,<br>sent from its own address?}
+  F -->|no| N
+  F -->|yes| G{Request open and the sender<br>may still reply?}
+  G -->|no| N
+  G -->|yes| H[Reply added without quoted text;<br>token lasts 30 more days]

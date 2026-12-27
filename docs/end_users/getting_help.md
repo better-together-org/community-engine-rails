@@ -27,3 +27,13 @@ Do not forward the link: anyone who has it can read your request.
 ![Asking without an account](../diagrams/exports/png/support_public_process.png)
 
 [Diagram source](../diagrams/source/support_public_process.mmd)
+
+## By email
+
+Where your platform receives mail, you can write to `support@` its domain. You get one email asking you to confirm, as with the form. Attachments are not kept.
+
+You can answer a support email by replying to it, from the same address. This stops working when the request is closed, or 30 days after the last message.
+
+![How support email is handled](../diagrams/exports/png/support_email_flow.png)
+
+[Diagram source](../diagrams/source/support_email_flow.mmd)
