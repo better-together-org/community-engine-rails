@@ -94,7 +94,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.BTS_ROBOT_PUSH_TOKEN }}
         run: |
-          paths=(db/community-engine-db.dbml docs/diagrams)
+          paths=(db/community-engine-db.dbml docs/diagrams docs/reference/access_contracts)
           if [[ -z "${GH_TOKEN}" ]]; then
             echo "::error::Secret BTS_ROBOT_PUSH_TOKEN is not set; cannot make a verified commit."
             exit 1
