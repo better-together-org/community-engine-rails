@@ -6,6 +6,7 @@ module BetterTogether
     class Board
       # A body seats many directors, so an empty director seat is not a vacancy.
       SEAT_ROLES = %w[governing_body_director].freeze
+      PAST_BOARD_LIMIT = 30
 
       attr_reader :body, :user
 
@@ -38,7 +39,25 @@ module BetterTogether
         office_roles.reject { |role| held.include?(role.id) || SEAT_ROLES.include?(role.identifier) }
       end
 
+      # [date, terms] for the board as it stood after each past annual meeting, newest first. The meeting record
+      # stays private: only its date is used, and only when this viewer can open the meeting's event.
+      def past_boards
+        @past_boards ||= annual_meeting_dates.filter_map do |date|
+          terms = visible.held_on(date.in_time_zone.end_of_day).where.not(starts_at: nil).to_a
+
+          [date, terms] if terms.any?
+        end
+      end
+
       private
+
+      def annual_meeting_dates
+        BetterTogether::GovernanceMeeting.where(body_id: body.id, kind: 'annual', held_on: ...Date.current)
+                                         .where.not(event_id: nil).includes(:event).latest_first
+                                         .limit(PAST_BOARD_LIMIT)
+                                         .select { |meeting| Pundit.policy!(user, meeting.event).show? }
+                                         .map(&:held_on)
+      end
 
       def visible
         @mandates ||= BetterTogether::GovernanceMandatePolicy::Scope.new(user, BetterTogether::GovernanceMandate).resolve

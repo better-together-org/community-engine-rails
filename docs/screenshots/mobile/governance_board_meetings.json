@@ -1,7 +1,7 @@
 {
   "name": "governance_board_meetings",
   "device": "mobile",
-  "url": "/en/c/community-d54a2b64231420252737",
+  "url": "/en/c/community-4e312996a30c62588628",
   "title": "Board of Directors | Communities | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,31 @@
       ],
       "target": {
         "x": 29.0,
-        "y": 463.4375,
+        "y": 461.4375,
         "width": 427.0,
         "height": 330.1875,
         "right": 456.0,
-        "bottom": 793.625,
+        "bottom": 791.625,
         "center_x": 242.5,
-        "center_y": 628.53125
+        "center_y": 626.53125
       },
       "avoid": {
         "x": 29.0,
-        "y": 463.4375,
+        "y": 461.4375,
         "width": 427.0,
         "height": 330.1875,
         "right": 456.0,
-        "bottom": 793.625,
+        "bottom": 791.625,
         "center_x": 242.5,
-        "center_y": 628.53125
+        "center_y": 626.53125
       },
       "placement": {
-        "side": "above",
+        "side": "below",
         "x": 107.5,
-        "y": 285.44,
+        "y": 811.63,
         "width": 270.0,
         "height": 158,
-        "score": 463.4375
+        "score": 465.375
       }
     }
   ]

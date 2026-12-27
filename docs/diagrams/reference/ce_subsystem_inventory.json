@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:55:36Z",
+  "generated_at": "2026-12-27T13:35:10Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -2644,6 +2644,7 @@
             "BetterTogether::PersonCommunityMembership"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -2848,6 +2849,7 @@
           "capability": "Assignablepeople",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
+            "PersonCommunityMembershipsController",
             "InvitationsController"
           ]
         },
@@ -6056,6 +6058,7 @@
             "BetterTogether::Community"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ChecksRequiredAgreements",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
@@ -6350,6 +6353,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "SettingsController"
+          ]
+        },
+        {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "CommunitiesController"
           ]
         },
         {

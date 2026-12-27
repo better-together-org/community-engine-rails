@@ -26,6 +26,10 @@
                                                             table_id: 'board-former-table', may_record: false %>
   <% end %>
 
+  <% if board.past_boards.any? %>
+    <%= render 'better_together/governance_mandates/past_boards', body: community, past_boards: board.past_boards %>
+  <% end %>
+
   <% if may_record %>
     <%= render 'better_together/governance_mandates/form', body: community, board: board %>
     <%= render 'better_together/governance_meetings/meetings', body: community %>

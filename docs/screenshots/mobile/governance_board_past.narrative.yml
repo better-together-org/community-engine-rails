@@ -1,0 +1,13 @@
+---
+title: Board tab, past boards
+audience:
+- community_member
+- developer
+journey_step: As a visitor, I look up the board of an earlier year.
+callouts:
+- :id: past
+  :title: Past boards
+  :description: Listed holders only.
+accessibility_notes: Each year is a disclosure with a labelled table.
+slug: governance_board_past
+device: mobile

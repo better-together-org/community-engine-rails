@@ -43,6 +43,20 @@ RSpec.describe 'Board tab DOM contract', :as_platform_manager, type: :request do
     expect(page_html.at_css('#new_board_meeting_form #new_board_meeting_submit')).to be_present
   end
 
+  it 'names each past board by its meeting date, with row ids of its own', :aggregate_failures do
+    mandate = term(starts_at: 3.years.ago)
+    event = create(:better_together_event, platform:, privacy: 'public', starts_at: Time.utc(2025, 3, 8, 18),
+                                           ends_at: Time.utc(2025, 3, 8, 20))
+    create(:better_together_governance_meeting, body: board, event:, kind: 'annual')
+    get better_together.community_path(board, locale: I18n.default_locale)
+    row = ActionView::RecordIdentifier.dom_id(mandate, 'after_20250308')
+
+    expect(page_html.at_css('#board-past-heading')).to be_present
+    expect(page_html.at_css("#board-past #board-after-2025-03-08 #board-after-2025-03-08-table ##{row}")).to be_present
+    ids = page_html.css('#board [id]').map { |node| node['id'] }
+    expect(ids).to eq(ids.uniq)
+  end
+
   it 'names the service tab on a profile and each term row' do
     membership = term.membership
     get better_together.person_path(membership.member, locale: I18n.default_locale)

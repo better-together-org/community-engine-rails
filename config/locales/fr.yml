@@ -2286,6 +2286,7 @@ fr:
     governance:
       board:
         actions: Actions
+        after_annual_meeting: Conseil après l’assemblée générale annuelle du %{date}
         choose_office: Choisissez un poste
         choose_person: Choisissez une personne
         current: Conseil actuel
@@ -2304,6 +2305,7 @@ fr:
           leur accord.
         name: Nom
         office: Poste
+        past_boards: Conseils précédents
         person: Personne
         record: Inscrire le mandat
         record_term: Inscrire un mandat

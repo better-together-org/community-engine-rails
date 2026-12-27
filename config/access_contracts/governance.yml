@@ -1,7 +1,9 @@
 # Access contract: governance subsystem (boards, committees, their seats and offices).
 subsystem: governance
 title: Governance
-summary: Records of how seats and offices on a governing body are held, and of its meetings.
+summary: >-
+  Records of how seats and offices on a governing body are held, and of its meetings. Meeting records are for the
+  records keepers; the public Board tab uses only the date of an annual meeting whose event the viewer can open.
 
 policy_pattern: governance
 

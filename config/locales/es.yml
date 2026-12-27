@@ -2270,6 +2270,7 @@ es:
     governance:
       board:
         actions: Acciones
+        after_annual_meeting: Junta tras la asamblea general anual del %{date}
         choose_office: Elija un cargo
         choose_person: Elija una persona
         current: Junta actual
@@ -2288,6 +2289,7 @@ es:
           la persona está de acuerdo.
         name: Nombre
         office: Cargo
+        past_boards: Juntas anteriores
         person: Persona
         record: Registrar mandato
         record_term: Registrar un mandato

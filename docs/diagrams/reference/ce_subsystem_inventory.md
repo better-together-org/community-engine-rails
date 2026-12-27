@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-27T12:55:36Z`.
+Generated from live Rails reflections at `2026-12-27T13:35:10Z`.
 
 ## Identity, access, and memberships
 
@@ -51,7 +51,7 @@ People, users, identifications, invitations, roles, memberships, and privacy/exp
 | PersonAccessGrantsController | `BetterTogether::ApplicationController` | `PersonAccessGrant` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | PersonBlocksController | `BetterTogether::ApplicationController` | `PersonBlock` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`PerUserThrottling` |
 | PersonChecklistItemsController | `BetterTogether::ApplicationController` | `PersonChecklistItem` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
-| PersonCommunityMembershipsController | `BetterTogether::ApplicationController` | `PersonCommunityMembership` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MembershipLifecycleActions`<br>`MentionPrefetch` |
+| PersonCommunityMembershipsController | `BetterTogether::ApplicationController` | `PersonCommunityMembership` | `AssignablePeople`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MembershipLifecycleActions` |
 | PersonDataExportsController | `BetterTogether::ApplicationController` | `PersonDataExport` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | PersonDeletionRequestsController | `BetterTogether::ApplicationController` | `PersonDeletionRequest` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | PersonLinkedSeedsController | `BetterTogether::ApplicationController` | `PersonLinkedSeed` | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
@@ -124,7 +124,7 @@ Platforms, communities, domains, platform connections, storage, robots, routing,
 
 | Controller | Inherits from | Inferred models | Controller concerns |
 | --- | --- | --- | --- |
-| CommunitiesController | `BetterTogether::FriendlyResourceController` | `Community` | `ChecksRequiredAgreements`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenAuthorization`<br>`InvitationTokenSession`<br>`InvitationUserSetup` |
+| CommunitiesController | `BetterTogether::FriendlyResourceController` | `Community` | `AssignablePeople`<br>`ChecksRequiredAgreements`<br>`ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenAuthorization`<br>`InvitationTokenSession` |
 | CommunityWebhookEndpointsController | `BetterTogether::WebhookEndpointsController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | HostDashboardController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
 | HubController | `BetterTogether::ApplicationController` | — | `ConsentCookieSync`<br>`InvitationSessionManagement`<br>`InvitationTokenSession`<br>`InvitationUserSetup`<br>`MentionPrefetch`<br>`ThirdPartyTracking` |
