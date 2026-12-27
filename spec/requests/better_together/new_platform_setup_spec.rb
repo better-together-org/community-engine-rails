@@ -502,6 +502,27 @@ RSpec.describe 'BetterTogether::NewPlatformSetup', :as_platform_manager do
       expect { BetterTogether::Seeds::PlantJob.perform_now(import.id) }.not_to(change { import.reload.updated_at })
     end
 
+    it 'plants only the bytes that were previewed', :aggregate_failures do
+      upload.call(build_archive.call)
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+      import.reload.update!(status: 'queued', report: import.report.merge('packet_sha256' => 'another-packet'))
+
+      expect { BetterTogether::Seeds::PlantJob.perform_now(import.id) }.not_to change(BetterTogether::NavigationItem, :count)
+
+      expect(import.reload).to be_failed
+      expect(import.failure_reason).to include('not the one that was previewed')
+    end
+
+    it 'stops downloading a stored packet larger than the one uploaded', :aggregate_failures do
+      upload.call(build_archive.call)
+      import.update_columns(byte_size: 1)
+
+      BetterTogether::Seeds::PreviewJob.perform_now(import.id)
+
+      expect(import.reload).to be_failed
+      expect(import.failure_reason).to include('larger than the one uploaded')
+    end
+
     it 'says why when the stored archive is gone, and never returns silently', :aggregate_failures do
       upload.call(build_archive.call)
       BetterTogether::Seeds::PacketStore.delete(import)

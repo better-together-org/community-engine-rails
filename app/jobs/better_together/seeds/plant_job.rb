@@ -30,9 +30,16 @@ module BetterTogether
 
       def plant(import)
         PacketStore.with_local_copy(import) do |path|
+          ensure_previewed_packet!(import, path)
           Plant.call(path:, platform: import.platform, apply: true, planted_by: import.confirmer,
                      on_progress: ImportProgress.new(import))
         end
+      end
+
+      def ensure_previewed_packet!(import, path)
+        return if import.report_data[:packet_sha256] == Digest::SHA256.file(path).hexdigest
+
+        raise PacketArchive::Rejected, 'the stored packet is not the one that was previewed; check it again'
       end
 
       def record(import, report)

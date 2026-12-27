@@ -8,11 +8,12 @@ flowchart LR
   W -->|all parts stored, staged| P
   E[ExpireUploadsJob, daily] -->|abort or delete after 7 days| S
   P -->|previewing| S
-  P -->|rejected archive| X[failed, archive deleted]
-  P -->|plan stored| V[previewed]
+  P -->|rejected or larger than uploaded| X[failed, archive deleted]
+  P -->|plan and SHA-256 stored| V[previewed]
   V -->|confirm, no errors| Q[queued]
   Q --> J[PlantJob]
   J -->|planting, one transaction| D[(Platform records)]
+  J -->|not the previewed bytes, or larger| F
   J -->|record errors| F[failed, archive kept]
   J -->|done| C[completed, archive deleted]
   J -. restart .-> J

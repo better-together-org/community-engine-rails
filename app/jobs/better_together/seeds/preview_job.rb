@@ -27,8 +27,12 @@ module BetterTogether
         raise
       end
 
+      # The digest ties the plant to these exact bytes.
       def plan(import)
-        PacketStore.with_local_copy(import) { |path| Plant.call(path:, platform: import.platform, apply: false) }
+        PacketStore.with_local_copy(import) do |path|
+          Plant.call(path:, platform: import.platform, apply: false)
+               .merge(packet_sha256: Digest::SHA256.file(path).hexdigest)
+        end
       end
     end
   end

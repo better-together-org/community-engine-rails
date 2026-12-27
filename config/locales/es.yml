@@ -3100,6 +3100,8 @@ es:
       seed_import_running: Ya hay una importación en curso.
       storage_holds_files: Ya hay archivos guardados en este bucket, así que su tipo,
         dirección, nombre y región no se pueden cambiar. Sus claves sí se pueden actualizar.
+      storage_keys_required: Vuelve a introducir las dos claves para usar otro punto
+        de acceso.
       storage_not_tested: El almacenamiento de la plataforma no ha superado la prueba
         de conexión. Corrígelo primero en el paso de almacenamiento.
       success_message: Tu nueva plataforma se ha aprovisionado correctamente.
