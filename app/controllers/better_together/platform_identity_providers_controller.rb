@@ -55,7 +55,7 @@ module BetterTogether
                                                                         notice: t('.destroyed')
     end
 
-    helper_method :available_domains
+    helper_method :available_domains, :host_platform_manager?
 
     private
 

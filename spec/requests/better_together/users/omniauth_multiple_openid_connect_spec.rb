@@ -28,9 +28,11 @@ RSpec.describe 'Several OpenID Connect issuers on one platform', :no_auth, :omni
     follow_redirect! while response.redirect? && response.location.include?('/users/auth/openid_connect')
   end
 
-  def sign_in_saying(email, amr)
+  def sign_in_saying(email, amr, userinfo_amr: amr)
     mock_identity(email:)
-    OmniAuth.config.mock_auth[:openid_connect].extra = { raw_info: { 'amr' => amr } }
+    mock = OmniAuth.config.mock_auth[:openid_connect]
+    mock.credentials.id_token = JSON::JWT.new('amr' => amr).to_s
+    mock.extra = { raw_info: { 'amr' => userinfo_amr } }
     sign_in_through(one)
   end
 
@@ -105,6 +107,20 @@ RSpec.describe 'Several OpenID Connect issuers on one platform', :no_auth, :omni
       sign_in_saying(user.email, %w[pwd])
 
       expect(response.location).to include(challenge)
+    end
+
+    it 'takes no notice of userinfo, only of the ID token' do
+      one.update!(trust_mfa: true)
+      sign_in_saying(user.email, %w[pwd], userinfo_amr: %w[mfa])
+
+      expect(response.location).to include(challenge)
+    end
+
+    it 'leaves the options alone when an unmarked issuer is saved as unmarked' do
+      one.reload.trust_mfa = 'false'
+      one.valid?
+
+      expect(one.will_save_change_to_options?).to be(false)
     end
 
     it 'does not ask again when a marked issuer says it asked' do

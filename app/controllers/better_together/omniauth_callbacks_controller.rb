@@ -156,8 +156,12 @@ module BetterTogether
       request.env[BetterTogether::Oidc::METHODS_ENV] = %w[mfa]
     end
 
+    # Only the ID token counts (the strategy has verified it); raw_info also carries userinfo.
     def provider_methods
-      Array(auth&.dig('extra', 'raw_info', 'amr'))
+      token = auth&.dig('credentials', 'id_token')
+      token.present? ? Array(JSON::JWT.decode(token, :skip_verification)['amr']) : []
+    rescue JSON::JWT::Exception
+      []
     end
 
     # The platform's trusted domain covering this provider-verified email, if any (never for unverified emails)

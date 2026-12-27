@@ -5,10 +5,16 @@ class AddSignInMethodsToBetterTogetherOauthCredentials < ActiveRecord::Migration
   TABLES = %i[better_together_oauth_access_grants better_together_oauth_access_tokens].freeze
 
   def up
-    TABLES.each { |table| add_column table, :sign_in_methods, :string unless column_exists?(table, :sign_in_methods) }
+    TABLES.each do |table|
+      next unless table_exists?(table)
+
+      add_column table, :sign_in_methods, :string unless column_exists?(table, :sign_in_methods)
+    end
   end
 
   def down
-    TABLES.each { |table| remove_column table, :sign_in_methods if column_exists?(table, :sign_in_methods) }
+    TABLES.each do |table|
+      remove_column table, :sign_in_methods if table_exists?(table) && column_exists?(table, :sign_in_methods)
+    end
   end
 end

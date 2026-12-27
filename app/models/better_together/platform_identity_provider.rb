@@ -38,6 +38,7 @@ module BetterTogether
     validates :label, length: { maximum: 80 }
 
     before_validation :normalize_issuer
+    before_validation :drop_unset_trust_mfa
     before_validation :assign_provider_platform, if: :needs_provider_platform?
 
     scope :enabled, -> { where(enabled: true) }
@@ -87,6 +88,13 @@ module BetterTogether
       BetterTogether::TenancyAudit.record(action, identity_provider_id: id, owner_platform_id: platform_id,
                                                   strategy:, changed:, trust_verified_email: trust_verified_email?,
                                                   trust_mfa: trust_mfa?)
+    end
+
+    # Off is the absence of the key, so saving an older row's form does not count as changing its options.
+    def drop_unset_trust_mfa
+      return unless options&.key?('trust_mfa') && ActiveModel::Type::Boolean.new.cast(trust_mfa) != true
+
+      self.options = options.except('trust_mfa')
     end
 
     def issuer_provider?

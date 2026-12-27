@@ -4,7 +4,7 @@
 -->
 # Community Engine subsystem inventory
 
-Generated from live Rails reflections at `2026-12-27T01:33:44Z`.
+Generated from live Rails reflections at `2026-12-27T06:19:01Z`.
 
 ## Identity, access, and memberships
 
