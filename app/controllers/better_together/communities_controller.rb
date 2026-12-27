@@ -24,7 +24,7 @@ module BetterTogether
     # GET /communities
     def index
       authorize resource_class
-      @communities = policy_scope(resource_collection).includes(community_index_includes)
+      @communities = policy_scope(resource_collection).foreground.includes(community_index_includes)
     end
 
     # GET /communities/1
@@ -153,6 +153,8 @@ module BetterTogether
     end
 
     def set_membership_request_review_state
+      return @membership_request_review_allowed = false if @community.background?
+
       sample_request = BetterTogether::Joatu::MembershipRequest.new(target: @community, status: 'open')
       @membership_request_review_allowed = policy(sample_request).approve?
       return unless @membership_request_review_allowed

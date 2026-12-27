@@ -10,6 +10,12 @@ module BetterTogether
         # A community subtype (a governing body, or a host's own) is served as a community.
         def self.resource_klass_for_model(_model) = self
 
+        # Lists omit background communities; a lookup by id still works (memberships point at them).
+        def self.records(options = {})
+          visible = super
+          options.dig(:context, :community_listing) ? visible.foreground : visible
+        end
+
         # Translated attributes
         attributes :name, :description
 
