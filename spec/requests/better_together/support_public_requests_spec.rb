@@ -140,6 +140,30 @@ RSpec.describe 'Support without an account', :no_auth, :support_platforms do
     expect(names).to eq(['Pat', I18n.t('better_together.support_requests.show.unknown_author')])
   end
 
+  it 'says so, rather than dropping the request, when the platform takes no more' do
+    stub_const('BetterTogether::Support::PublicIntake::PER_PLATFORM_PER_HOUR', 1)
+    submit
+    submit(guest_email: 'sam@example.test')
+
+    expect(response).to have_http_status(:too_many_requests)
+    expect(dom.text).to include(I18n.t('better_together.support.notices.busy'))
+    expect(filed.count).to eq(1)
+  end
+
+  it 'opens a request once however often it is confirmed' do
+    staff = host_staff.person
+    submit
+    stale = BetterTogether::SupportRequest.find(filed.sole.id)
+
+    perform_enqueued_jobs do
+      BetterTogether::Support::GuestConfirmation.call(filed.sole)
+      BetterTogether::Support::GuestConfirmation.call(stale)
+    end
+
+    expect(support_notices(staff)).to eq(['BetterTogether::SupportRequestOpenedNotifier'])
+    expect(filed.sole.events.where(action: 'confirmed').count).to eq(1)
+  end
+
   it 'removes requests left unconfirmed for a week' do
     submit
     travel 8.days

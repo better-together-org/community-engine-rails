@@ -5343,6 +5343,8 @@ fr:
       notices:
         assignee_unavailable: Cette personne ne peut plus être désignée. L’attribution
           n’a pas changé.
+        busy: Nous recevons trop de demandes en ce moment, la vôtre n’a donc pas été
+          envoyée. Réessayez dans une heure.
         claimed: La demande vous est attribuée.
         closed: La demande est close.
         confirmed: Merci. L’équipe d’assistance peut maintenant voir votre demande.

@@ -24,7 +24,8 @@ module BetterTogether
       authorize @support_request, :create?
       return render_again unless human? && intake.valid?
 
-      intake.call
+      return render_busy if intake.call == :busy
+
       redirect_to support_contact_sent_path
     end
 
@@ -55,6 +56,11 @@ module BetterTogether
 
     def render_again
       render :new, status: :unprocessable_entity
+    end
+
+    def render_busy
+      @support_request.errors.add(:base, t('better_together.support.notices.busy'))
+      render :new, status: :too_many_requests
     end
 
     def build_request(attributes)

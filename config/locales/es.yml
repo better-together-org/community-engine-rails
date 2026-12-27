@@ -5300,6 +5300,8 @@ es:
       notices:
         assignee_unavailable: Ya no se puede asignar a esa persona. La asignación
           no ha cambiado.
+        busy: Estamos recibiendo demasiadas solicitudes, así que la tuya no se ha
+          enviado. Vuelve a intentarlo en una hora.
         claimed: La solicitud está asignada a ti.
         closed: La solicitud está cerrada.
         confirmed: Gracias. El equipo de soporte ya puede ver tu solicitud.

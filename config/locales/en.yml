@@ -5204,6 +5204,8 @@ en:
       notices:
         assignee_unavailable: That person can no longer be assigned. Nothing about
           the assignment changed.
+        busy: We are receiving too many requests right now, so yours was not sent.
+          Please try again in an hour.
         claimed: The request is assigned to you.
         closed: The request is closed.
         confirmed: Thank you. The support team can now see your request.
