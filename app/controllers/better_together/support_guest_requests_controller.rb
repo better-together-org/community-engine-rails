@@ -6,6 +6,9 @@ module BetterTogether
   class SupportGuestRequestsController < ApplicationController
     include SupportFileDelivery
 
+    # The emailed link is the key, on private platforms too. It is never kept for a later sign-in.
+    skip_before_action :check_platform_privacy
+    skip_before_action :store_user_location!
     before_action :disallow_robots
     before_action :keep_link_private
     before_action :set_support_request
@@ -45,7 +48,9 @@ module BetterTogether
     private
 
     def keep_link_private
-      response.headers['Referrer-Policy'] = 'no-referrer'
+      @private_link_page = true
+      # Sends the site's address only, never the link; forms still pass the origin check.
+      response.headers['Referrer-Policy'] = 'strict-origin'
       response.headers['Cache-Control'] = 'no-store'
     end
 

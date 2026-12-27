@@ -8,6 +8,8 @@ module BetterTogether
     # Host apps may set this, or override +validate_captcha_if_enabled?+, to add a captcha.
     class_attribute :captcha_validation_proc, default: nil
 
+    # People locked out of a private platform must still be able to ask for help.
+    skip_before_action :check_platform_privacy
     before_action :send_members_to_their_form, only: %i[new create]
     before_action :disallow_robots
     after_action :verify_authorized, except: :sent
@@ -22,7 +24,8 @@ module BetterTogether
       authorize @support_request, :create?
       return render_again unless human? && intake.valid?
 
-      intake.call
+      return render_busy if intake.call == :busy
+
       redirect_to support_contact_sent_path
     end
 
@@ -53,6 +56,11 @@ module BetterTogether
 
     def render_again
       render :new, status: :unprocessable_entity
+    end
+
+    def render_busy
+      @support_request.errors.add(:base, t('better_together.support.notices.busy'))
+      render :new, status: :too_many_requests
     end
 
     def build_request(attributes)

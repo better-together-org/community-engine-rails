@@ -145,17 +145,22 @@ module Rack
 
     # Throttle API login endpoint by IP (5 requests per 20 seconds)
     throttle('api_logins/ip', limit: 5, period: 20.seconds) do |req|
-      req.ip if req.path.include?('/api/auth/sign_in') && req.post?
+      req.ip if req.path.include?('/api/auth/sign-in') && req.post?
     end
 
     # Throttle API registration endpoint by IP (3 requests per minute)
     throttle('api_registrations/ip', limit: 3, period: 1.minute) do |req|
-      req.ip if req.path.include?('/api/auth/sign_up') && req.post?
+      req.ip if req.path.include?('/api/auth/sign-up') && req.post?
     end
 
     # Throttle API password reset endpoint by IP (5 requests per minute)
     throttle('api_password_resets/ip', limit: 5, period: 1.minute) do |req|
       req.ip if req.path.include?('/api/auth/password') && req.post?
+    end
+
+    # Each call sends an email to an address the caller chooses.
+    throttle('api_confirmations/ip', limit: 5, period: 1.minute) do |req|
+      req.ip if req.path.include?('/api/auth/confirmation') && req.post?
     end
 
     # Throttle public membership request submissions by IP (5 requests per minute).
@@ -167,7 +172,7 @@ module Rack
 
     # Public help requests send email to an address the sender types.
     throttle('support_public/ip', limit: 5, period: 10.minutes) do |req|
-      req.ip if req.path.end_with?('/support/contact') && req.post?
+      req.ip if req.post? && req.path.match?(%r{/support/contact(\.\w+)?/?\z})
     end
 
     throttle('support_guest/ip', limit: 10, period: 1.minute) do |req|

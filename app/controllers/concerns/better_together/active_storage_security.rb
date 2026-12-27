@@ -37,6 +37,8 @@ module BetterTogether
     # avoids downloading a potentially large file just to check its header.
     CONTENT_SIGNATURE_SNIFF_BYTES = 4096
 
+    include BetterTogether::MediaCacheHeaders
+
     included do
       before_action :verify_content_signature
       before_action :authorize_blob_access
@@ -93,7 +95,7 @@ module BetterTogether
       record = authorizable_record_for(@blob)
       return if performed?
 
-      return if publicly_accessible?(record)
+      return if note_audience(publicly_accessible?(record))
 
       unless user_signed_in?
         head :unauthorized
@@ -170,21 +172,6 @@ module BetterTogether
       platform.respond_to?(:local_hosted?) && platform.local_hosted? && platform.privacy_public?
     rescue StandardError
       false
-    end
-
-    def apply_media_cache_headers
-      return unless @blob.present?
-
-      policy = media_cache_policy_for_blob
-      response.set_header('X-BTS-Cache-Scope', policy.cache_scope)
-
-      return if policy.public?
-
-      response.headers['Cache-Control'] = BetterTogether::MediaCachePolicy::PRIVATE_CACHE_CONTROL
-    end
-
-    def media_cache_policy_for_blob
-      BetterTogether::MediaCachePolicy.for_blob(@blob)
     end
 
     # Runs the record's Pundit policy #download? check, or #show? when the policy defines no

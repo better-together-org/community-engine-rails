@@ -1,5 +1,6 @@
 # Access contract: people subsystem (pilot).
 # See communities.yml for how rows are matched.
+# A profile lists a person's pages and posts to others only where those records show their contributors.
 subsystem: people
 title: People
 summary: Person profiles, the blocks people place on each other, and the contact details attached to them.

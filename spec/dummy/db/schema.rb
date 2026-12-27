@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_25_230000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_27_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2767,6 +2767,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_230000) do
     t.text "body", null: false
     t.string "kind", null: false
     t.string "source", null: false
+    t.boolean "from_guest", default: false, null: false
     t.index ["author_id"], name: "index_better_together_support_messages_on_author_id"
     t.index ["platform_id"], name: "index_better_together_support_messages_on_platform_id"
     t.index ["support_request_id"], name: "index_better_together_support_messages_on_support_request_id"

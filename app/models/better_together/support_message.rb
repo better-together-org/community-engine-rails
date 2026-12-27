@@ -24,11 +24,17 @@ module BetterTogether
     # A message always sits on its request's platform.
     before_validation -> { self.platform = support_request.platform if support_request }
 
+    before_validation :mark_from_guest, on: :create
+
     # Moves the request up its lists. Not `touch: true`, which would bump the lock version and
     # make two replies (or a reply and a file) collide.
     after_create :mark_request_active, unless: :kind_internal_note?
 
     private
+
+    def mark_from_guest
+      self.from_guest = (author_id.nil? && kind_reply? && support_request&.from_guest?) || false
+    end
 
     def mark_request_active
       # The SQL string form leaves lock_version alone; the hash form would increment it.

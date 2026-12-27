@@ -10,7 +10,9 @@ module AccessContractProbe
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
        JoatuRequestProbe, PlatformProbe, UploadProbe, PostProbe, CommentProbe, PlatformBroadcastProbe,
        CommunityBroadcastProbe, CategoryProbe, FollowProbe,
-       PostReadStateProbe, SupportRequestProbe, SupportMessageProbe, SupportEventProbe]
+       PostReadStateProbe, SupportRequestProbe, SupportMessageProbe, SupportEventProbe,
+       SupportGuestRequestProbe,
+       OauthApplicationProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -746,6 +748,29 @@ module AccessContractProbe
       end
     end
 
+    # What the emailed link of a request made without an account allows. The controller checks the
+    # token; the policy limits what its holder can do, whoever they are.
+    class SupportGuestRequestProbe < SupportBase
+      KEY = 'support_guest_request'
+      POLICY = 'BetterTogether::SupportRequestPolicy'
+      MODEL = 'BetterTogether::SupportRequest'
+      ACTIONS = {
+        'guest_show' => %i[guest_show? subject], 'guest_confirm' => %i[guest_confirm? subject],
+        'guest_reply' => %i[guest_reply? subject]
+      }.freeze
+
+      def applicable?(persona, _state) = !%w[record_owner blocked_user].include?(persona)
+
+      private
+
+      def build_records
+        %w[unconfirmed open closed].index_with do |status|
+          create(:better_together_support_request, platform: world.host, requester: nil, source: 'public',
+                                                   guest_name: 'Pat', guest_email: 'pat@example.test', status:)
+        end
+      end
+    end
+
     class SupportMessageProbe < SupportBase
       KEY = 'support_message'
       POLICY = 'BetterTogether::SupportMessagePolicy'
@@ -775,6 +800,52 @@ module AccessContractProbe
 
       def build_records
         { 'open' => create(:better_together_support_event, support_request: support_request('open')) }
+      end
+    end
+
+    # One member's application on the host platform, with developer settings switched on and off.
+    class OauthApplicationProbe < Base
+      KEY = 'oauth_application'
+      POLICY = 'BetterTogether::OauthApplicationPolicy'
+      MODEL = 'BetterTogether::OauthApplication'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+      ROLLOUTS = { 'settings_on' => 'stable', 'settings_off' => 'off' }.freeze
+
+      def record_for(target, _state)
+        return BetterTogether::OauthApplication.new(platform: world.host) if target == :new
+
+        @application
+      end
+
+      def owner_for(_state) = @owner
+
+      def applicable?(persona, _state) = persona != 'blocked_user'
+
+      private
+
+      def policy_result(actor, spec, state)
+        with_rollout(state) { super }
+      end
+
+      def scope_result(actor, state)
+        with_rollout(state) { super }
+      end
+
+      def with_rollout(state)
+        previous = world.host.feature_gate_rollouts
+        world.host.update!(feature_gate_rollouts: previous.to_h.merge('developer_settings' => ROLLOUTS.fetch(state)))
+        ::Current.platform = world.host
+        yield
+      ensure
+        world.host.update!(feature_gate_rollouts: previous)
+      end
+
+      def build_fixtures
+        @owner = world.new_user
+        @application = create(:better_together_oauth_application, owner: @owner.person, platform: world.host)
       end
     end
   end

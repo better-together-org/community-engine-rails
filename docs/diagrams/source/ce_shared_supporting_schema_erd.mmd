@@ -334,6 +334,7 @@ erDiagram
     platform_id uuid
     recipient_id uuid
     repliable_id uuid
+    guest_email string
     notification_type string
     repliable_type string
     token string
@@ -628,6 +629,7 @@ erDiagram
     kind string
     source string
     body text
+    from_guest boolean
   }
 
   SUPPORT_REQUESTS {
@@ -638,9 +640,9 @@ erDiagram
     requester_id uuid
     category string
     guest_email string
+    guest_locale string
     source string
     status string
-    guest_name text
   }
 
   TRUSTED_DOMAIN_EVENTS {

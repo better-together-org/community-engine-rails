@@ -1,0 +1,75 @@
+# Access contract: identity subsystem (applications that act for people or themselves).
+# Rows are matched top to bottom; the first row covering a persona and state wins.
+# The probe's standing roles hold their grants on the host platform, where the sampled application lives.
+subsystem: identity
+title: Identity
+summary: Who may register, see and change OAuth applications. A secret is shown only when the application is created.
+
+policy_pattern: ^oauth_application$
+deferred_policies: {}
+
+controllers:
+  - better_together/api/oauth/applications
+  - better_together/oauth_applications
+controller_allowlist: {}
+
+decisions: {}
+
+opt_in_permissions: {}
+
+resources:
+  oauth_application:
+    model: BetterTogether::OauthApplication
+    policy: BetterTogether::OauthApplicationPolicy
+    classification: system
+    title: OAuth application
+    states: [settings_on, settings_off]
+    permissions: [manage_platform]
+    controllers: [better_together/api/oauth/applications, better_together/oauth_applications]
+    rules:
+      - {id: switched_off, question: "Are developer settings switched off on the platform?", on_yes: deny}
+      - {id: manager, question: "Does the actor hold manage_platform on the application's platform?", on_yes: allow}
+      - {id: owner, question: "Does the actor own the application?", on_yes: allow}
+      - {id: signed_in, question: "Is this listing or registering, by a signed-in person?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [settings_off], outcome: deny, rule: switched_off, reason: "Nobody manages applications while developer settings are off."}
+          - {personas: [anonymous], outcome: deny, rule: default_deny, reason: "Applications belong to signed-in people."}
+          - {outcome: allow, rule: signed_in, reason: "Signed-in people may list and register their own applications."}
+      show:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [settings_off], outcome: deny, rule: switched_off, reason: "Nobody manages applications while developer settings are off."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: manager, reason: "Platform managers look after every application on their platform."}
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Owners manage their own applications."}
+          - {outcome: deny, rule: default_deny, reason: "An application belongs to its owner."}
+      create:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [settings_off], outcome: deny, rule: switched_off, reason: "Nobody manages applications while developer settings are off."}
+          - {personas: [anonymous], outcome: deny, rule: default_deny, reason: "Applications belong to signed-in people."}
+          - {outcome: allow, rule: signed_in, reason: "Signed-in people may list and register their own applications."}
+      update:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [settings_off], outcome: deny, rule: switched_off, reason: "Nobody manages applications while developer settings are off."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: manager, reason: "Platform managers look after every application on their platform."}
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Owners manage their own applications."}
+          - {outcome: deny, rule: default_deny, reason: "An application belongs to its owner."}
+      destroy:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [settings_off], outcome: deny, rule: switched_off, reason: "Nobody manages applications while developer settings are off."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: manager, reason: "Platform managers look after every application on their platform."}
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Owners manage their own applications."}
+          - {outcome: deny, rule: default_deny, reason: "An application belongs to its owner."}
+      scope:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [settings_off], outcome: deny, rule: switched_off, reason: "Nobody manages applications while developer settings are off."}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: manager, reason: "Platform managers look after every application on their platform."}
+          - {personas: [record_owner], outcome: allow, rule: owner, reason: "Owners manage their own applications."}
+          - {outcome: deny, rule: default_deny, reason: "An application belongs to its owner."}

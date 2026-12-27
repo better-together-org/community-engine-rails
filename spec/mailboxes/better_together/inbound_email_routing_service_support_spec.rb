@@ -82,6 +82,7 @@ RSpec.describe BetterTogether::InboundEmailRoutingService, :no_auth, :support_pl
 
       bodies = support_request.messages.where(source: 'email').map(&:body)
       expect(bodies.first).to eq('It worked.')
+      expect(support_request.messages.where(source: 'email').map(&:from_guest?)).to all(be(true))
       expect(bodies.join).not_to include('token=secret')
     end
 
@@ -120,5 +121,6 @@ RSpec.describe BetterTogether::InboundEmailRoutingService, :no_auth, :support_pl
     deliver(to: mail.header['Reply-To'].to_s, from: staff_user.email, body: 'Staff answer by email')
 
     expect(support_request.messages.where(source: 'email').map(&:author_id)).to eq([staff_user.person.id])
+    expect(support_request.messages.where(source: 'email').map(&:from_guest?)).to eq([false])
   end
 end
