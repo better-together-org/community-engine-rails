@@ -3213,6 +3213,8 @@ uk:
         resource_permissions: Дозволи ресурсів
         roles: Ролі
         safety_cases: Огляд безпеки
+        support: Допомога та підтримка
+        support_queue: Черга підтримки
         users: Користувачі
         webhook_endpoints: Кінцеві точки вебхуків
       visibility_strategies:
@@ -5286,6 +5288,9 @@ uk:
         files_hint: 'До %{count} файлів по 10 МБ: зображення, PDF або текст.'
         status: Стан
         subject: Тема
+      nav:
+        get_support: Отримати допомогу
+        support_queue: Черга підтримки
       notices:
         assignee_unavailable: Цю особу більше не можна призначити. Призначення не
           змінено.

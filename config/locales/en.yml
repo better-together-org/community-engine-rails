@@ -3163,6 +3163,8 @@ en:
         resource_permissions: Resource Permissions
         roles: Roles
         safety_cases: Safety Review
+        support: Help and support
+        support_queue: Support queue
         users: Users
         webhook_endpoints: Webhook Endpoints
       visibility_strategies:
@@ -5203,6 +5205,9 @@ en:
         files_hint: 'Up to %{count} files of 10 MB each: images, PDF or plain text.'
         status: Status
         subject: Subject
+      nav:
+        get_support: Get support
+        support_queue: Support queue
       notices:
         assignee_unavailable: That person can no longer be assigned. Nothing about
           the assignment changed.
