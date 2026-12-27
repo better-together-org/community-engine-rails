@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:06:35Z",
+  "generated_at": "2026-12-26T21:52:20Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -157,6 +157,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -2538,6 +2539,7 @@
             "BetterTogether::Invitation"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -2842,6 +2844,15 @@
           ]
         },
         {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "InvitationsController"
+          ]
+        },
+        {
           "name": "BetterTogether::Author",
           "label": "Author",
           "capability": "Author",
@@ -3021,6 +3032,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Person"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GuestAccess"
           ]
         },
         {
@@ -4681,6 +4701,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
             "BetterTogether::Creatable",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Seedable"
           ],
@@ -5458,6 +5479,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -6582,6 +6604,16 @@
           "risk": "Invitation authority is privacy-sensitive and should not piggyback on broad manager roles.",
           "included_by": [
             "Community"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PlatformInvitation",
+            "CommunityInvitation"
           ]
         },
         {
@@ -36018,7 +36050,9 @@
           "concerns": [
             "BetterTogether::Api::LocaleScoping",
             "BetterTogether::Api::OauthAuthorization",
-            "BetterTogether::Api::ToManyWriteGuard"
+            "BetterTogether::Api::ToManyWriteGuard",
+            "BetterTogether::Api::V1::BroadcastRendering",
+            "BetterTogether::PerUserThrottling"
           ]
         },
         {
@@ -36514,6 +36548,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::PerUserThrottling",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36562,7 +36597,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -36574,7 +36610,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -37785,6 +37822,15 @@
           ]
         },
         {
+          "name": "BetterTogether::Api::V1::BroadcastRendering",
+          "label": "Api::V1::BroadcastRendering",
+          "capability": "Broadcastrendering",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Api::V1::BroadcastsController"
+          ]
+        },
+        {
           "name": "BetterTogether::BetterTogetherId",
           "label": "BetterTogetherId",
           "capability": "Bettertogetherid",
@@ -38378,6 +38424,16 @@
           ]
         },
         {
+          "name": "BetterTogether::MediaCacheHeaders",
+          "label": "MediaCacheHeaders",
+          "capability": "Mediacacheheaders",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "ContentSecurity::ActiveStorage::Representations::ProxyController",
+            "ContentSecurity::ActiveStorage::Blobs::ProxyController"
+          ]
+        },
+        {
           "name": "BetterTogether::MentionPrefetch",
           "label": "MentionPrefetch",
           "capability": "Mentionprefetch",
@@ -38513,7 +38569,9 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "CommentsController",
-            "Api::V1::CommentsController"
+            "BroadcastsController",
+            "Api::V1::CommentsController",
+            "Api::V1::BroadcastsController"
           ]
         },
         {

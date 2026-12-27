@@ -40,7 +40,7 @@ classDiagram
     }
     class BetterTogether__Api__V1__BroadcastsController["Api::V1::BroadcastsController"] {
       <<Controller>>
-      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard, Api::V1::BroadcastRendering +1
     }
     class BetterTogether__Api__V1__CategoriesController["Api::V1::CategoriesController"] {
       <<Controller>>
@@ -201,7 +201,7 @@ classDiagram
     class BetterTogether__BroadcastsController["BroadcastsController"] {
       <<Controller>>
       models: Broadcast
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__CommentsController["CommentsController"] {
       <<Controller>>
@@ -213,11 +213,11 @@ classDiagram
     }
     class BetterTogether__ContentSecurity__ActiveStorage__Blobs__ProxyController["ContentSecurity::ActiveStorage::Blobs::ProxyController"] {
       <<Controller>>
-      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate
+      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate, MediaCacheHeaders
     }
     class BetterTogether__ContentSecurity__ActiveStorage__Representations__ProxyController["ContentSecurity::ActiveStorage::Representations::ProxyController"] {
       <<Controller>>
-      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate
+      concerns: ActiveStorageSecurity, ActiveStorageVariantErrorHandling, ContentSecurity::ActiveStorageGate, MediaCacheHeaders
     }
     class BetterTogether__CookieConsentsController["CookieConsentsController"] {
       <<Controller>>

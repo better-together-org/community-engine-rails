@@ -26,7 +26,8 @@ module BetterTogether
     scope :oldest_first, -> { order(created_at: :asc) }
 
     # Open threads get new replies, and drop old words as soon as a reply is edited, hidden, restored or removed.
-    after_create_commit -> { BetterTogether::CommentAppendJob.perform_later(self) }
+    after_create_commit -> { BetterTogether::CommentAppendJob.perform_later(self) },
+                        unless: -> { self.class.suppressed_turbo_broadcasts? }
     after_update_commit :broadcast_replacement, if: :words_or_visibility_changed?
     after_destroy_commit -> { broadcast_remove_to commentable }
 

@@ -86,9 +86,9 @@ module BetterTogether
         private
 
         def topic_summary
-          @topic_summary ||= BetterTogether::TopicListing.new(user: context[:current_user])
-                                                         .summaries([_model], posters: false)
-                                                         .fetch(_model.id)
+          # One listing per request, so the viewer's memberships are read once rather than per post.
+          context[:topic_listing] ||= BetterTogether::TopicListing.new(user: context[:current_user])
+          @topic_summary ||= context[:topic_listing].summaries([_model], posters: false).fetch(_model.id)
         end
       end
     end
