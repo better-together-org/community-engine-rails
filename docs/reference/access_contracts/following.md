@@ -85,7 +85,7 @@ Decision tree for show. Dashed red nodes are rules the app applies that the priv
 
 <details><summary>Reasons</summary>
 
-- allow via `owner`: Starting needs read access to the target; muting is always allowed. (record_owner)
+- allow via `owner`: Following or muting something new needs read access to it; an existing follow can always be muted. (record_owner)
 - deny via `default_deny`: Nobody subscribes or mutes on another person's behalf. (anonymous, blocked_user, community_contributor, community_member, community_organizer, platform_manager, platform_steward, signed_in_non_member)
 
 </details>

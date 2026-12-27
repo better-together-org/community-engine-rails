@@ -18,14 +18,20 @@ module BetterTogether
     private
 
     # If the notices cannot be queued for delivery, the send is undone so that a retry delivers them.
+    # `ensure` rather than rescue: a worker shutting down interrupts with more than a StandardError.
     def dispatch(broadcast, event)
+      queued = false
       Noticed::EventJob.perform_later(event)
-    rescue StandardError
+      queued = true
+    ensure
+      undo(broadcast, event) unless queued
+    end
+
+    def undo(broadcast, event)
       broadcast.with_lock do
         event.destroy!
         broadcast.update!(status: 'sending', sent_at: nil, recipient_count: 0)
       end
-      raise
     end
 
     # The saved notice event, or nil when nothing was sent.

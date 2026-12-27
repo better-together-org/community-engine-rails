@@ -60,7 +60,7 @@ module BetterTogether
       authorize @broadcast, :deliver?
       return show_alert(t('better_together.broadcasts.refused.confirm')) unless params[:confirm] == '1'
 
-      sender.schedule(params[:scheduled_at].presence && Time.zone.parse(params[:scheduled_at]))
+      sender.schedule(scheduled_time)
       show_notice(:scheduled)
     end
 
@@ -77,6 +77,13 @@ module BetterTogether
     end
 
     private
+
+    # A time that cannot be read is refused like a missing one, not an error page.
+    def scheduled_time
+      params[:scheduled_at].presence && Time.zone.parse(params[:scheduled_at])
+    rescue ArgumentError
+      nil
+    end
 
     def set_broadcast
       @broadcast = BetterTogether::Broadcast.for_platform(Current.platform).find(params[:id])

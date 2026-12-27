@@ -27,10 +27,16 @@ RSpec.describe BetterTogether::FollowPolicy do
     end
   end
 
-  it 'refuses to start following what cannot be read, but always allows stopping', :aggregate_failures do
+  it 'refuses a new follow or mute on what cannot be read, but always allows stopping', :aggregate_failures do
     expect(described_class.new(owner, follow).create?).to be(false)
 
     follow.state = 'muted'
-    expect(described_class.new(owner, follow).create?).to be(true)
+    expect(described_class.new(owner, follow).create?).to be(false)
+
+    # A follow made while the post was readable can still be muted once it is not.
+    follow.state = 'following'
+    follow.save!
+    follow.state = 'muted'
+    expect(described_class.new(owner, follow).update?).to be(true)
   end
 end

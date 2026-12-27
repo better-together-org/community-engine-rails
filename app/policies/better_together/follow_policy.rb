@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module BetterTogether
-  # Follows and mutes belong to their owner alone. Starting one needs read access to the target.
+  # Follows and mutes belong to their owner alone. Making one needs read access to the target; stopping one
+  # that exists does not.
   class FollowPolicy < PlatformRecordPolicy
     def index?
       user.present?
@@ -12,7 +13,7 @@ module BetterTogether
     end
 
     def create?
-      own? && (record.muted? || target_readable?)
+      own? && (stopping? || target_readable?)
     end
 
     # Stopping is always allowed; starting again needs the target to still be readable.
@@ -34,6 +35,11 @@ module BetterTogether
     end
 
     private
+
+    # A new row must not confirm that something hidden exists, so only an existing one skips the check.
+    def stopping?
+      record.muted? && record.persisted?
+    end
 
     def own?
       user.present? && agent.present? && record.person_id == agent.id && record_on_current_platform?
