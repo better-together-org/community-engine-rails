@@ -45,6 +45,21 @@ RSpec.describe 'Board service on a profile', :skip_host_setup do
     expect(page_html.at_css('#service-tab')).to be_nil
   end
 
+  it 'names a body the holder can no longer open without linking to it', :aggregate_failures do
+    user = find_or_create_test_user('former@example.test', 'SecureTest123!@#', :user)
+    membership = create(:better_together_person_community_membership,
+                        joinable: board, member: user.person, status: 'ended',
+                        starts_at: 3.years.ago, ends_at: 1.year.ago,
+                        role: BetterTogether::Role.find_default('governing_body_director', platform:))
+    create(:better_together_governance_mandate, membership:, listed: true)
+    board.update!(privacy: 'private')
+    login('former@example.test', 'SecureTest123!@#')
+    get better_together.person_path(user.person, locale: I18n.default_locale)
+
+    expect(row(membership).text).to include(board.name)
+    expect(row(membership).at_css('.service-body-name a')).to be_nil
+  end
+
   it 'shows holders their own unlisted term', :aggregate_failures do
     user = find_or_create_test_user('holder@example.test', 'SecureTest123!@#', :user)
     membership = create(:better_together_person_community_membership,

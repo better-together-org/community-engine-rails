@@ -14,7 +14,11 @@
           <% mandate = term.governance_mandate %>
           <tr id="<%= dom_id(term, :service) %>">
             <th scope="row" class="service-body-name">
-              <%= link_to term.joinable.name, community_path(term.joinable, anchor: 'board') %>
+              <% if policy(term.joinable).show? %>
+                <%= link_to term.joinable.name, community_path(term.joinable, anchor: 'board') %>
+              <% else %>
+                <%= term.joinable.name %>
+              <% end %>
               <% unless mandate.listed? %>
                 <span class="badge text-bg-secondary service-unlisted-badge"><%= t('better_together.governance.board.unlisted') %></span>
               <% end %>

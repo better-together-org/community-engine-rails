@@ -38,8 +38,8 @@ module BetterTogether
       def served_by(person)
         BetterTogether::PersonCommunityMembership
           .recorded.where(member_id: person.id, id: BetterTogether::GovernanceMandate.select(:membership_id))
-          .preload(PRELOAD, { joinable: :string_translations })
-          .order(BetterTogether::PersonCommunityMembership.arel_table[:starts_at].desc.nulls_last)
+          .preload(:governance_mandate, { role: :string_translations }, { joinable: :string_translations })
+          .order(BetterTogether::PersonCommunityMembership.arel_table[:starts_at].desc.nulls_last, :created_at)
       end
 
       def holdings(community, listed_only: false)

@@ -222,9 +222,11 @@ module BetterTogether
 
     # Board terms this viewer may read: listed ones on bodies they can see, their own, or ones they keep.
     def service_terms
-      readable = policy_scope(BetterTogether::GovernanceMandate)
+      served = BetterTogether::Governance::Roster.served_by(@person)
+      # Most people hold no term; spare them the cost of working out what the viewer keeps.
+      return [] unless served.exists?
 
-      BetterTogether::Governance::Roster.served_by(@person).where(id: readable.select(:membership_id)).to_a
+      served.where(id: policy_scope(BetterTogether::GovernanceMandate).select(:membership_id)).to_a
     end
 
     def load_authored_pages

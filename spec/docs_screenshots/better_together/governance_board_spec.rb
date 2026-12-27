@@ -103,7 +103,7 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
                                           narrative: {
                                             title: 'Board service on a profile',
                                             audience: %w[community_member developer],
-                                            journey_step: 'As a visitor, I see what a director has served as.',
+                                            journey_step: 'As a platform manager, I see what a director has served as.',
                                             callouts: [{ id: 'service', title: 'Board service', description: 'Listed terms.' }],
                                             accessibility_notes: 'The table has column headers and a row header per term.'
                                           }
