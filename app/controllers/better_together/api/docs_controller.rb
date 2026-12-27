@@ -16,6 +16,9 @@ module BetterTogether
         'docs.css' => 'text/css'
       }.freeze
 
+      # Rendered documents by file, modification time and mount point. Per process, so a deploy starts empty.
+      RENDERED_DOCUMENTS = Concurrent::Map.new
+
       layout false
 
       protect_from_forgery with: :exception
@@ -41,10 +44,9 @@ module BetterTogether
 
       # The committed document (the host's own, when it has additions) with the server set to the platform that is serving it.
       def openapi
-        document = YAML.safe_load_file(document_path)
-        document['servers'] = [{ 'url' => server_url }]
-        prefix_oauth_urls(document)
-        render plain: document.to_yaml, content_type: 'application/yaml'
+        path = document_path
+        body = RENDERED_DOCUMENTS.compute_if_absent([path.to_s, path.mtime, server_url]) { render_document(path) }
+        render plain: body, content_type: 'application/yaml'
       end
 
       def asset
@@ -57,6 +59,13 @@ module BetterTogether
       end
 
       private
+
+      def render_document(path)
+        document = YAML.safe_load_file(path)
+        document['servers'] = [{ 'url' => server_url }]
+        prefix_oauth_urls(document)
+        document.to_yaml
+      end
 
       def document_path
         own = BetterTogether::ApiContract.document_path
