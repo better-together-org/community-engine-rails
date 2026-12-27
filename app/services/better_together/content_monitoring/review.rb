@@ -56,7 +56,8 @@ module BetterTogether
         safety_case.notes.create!(author: reviewer, visibility: 'internal_only', body:, platform: safety_case.platform)
       end
 
-      # A broadcast still goes out, followers still hear of a post or reply, and open threads get the reply.
+      # A broadcast still goes out, followers still hear of a post or reply, open threads get the reply or
+      # message, and matches are announced.
       def send_what_was_held_back
         case (record = report.reportable)
         when BetterTogether::Broadcast then BetterTogether::BroadcastDeliveryJob.perform_later(record.id)
@@ -64,7 +65,25 @@ module BetterTogether
         when BetterTogether::Comment
           BetterTogether::CommentAppendJob.perform_later(record)
           BetterTogether::FollowNoticeJob.perform_later(record)
+        when BetterTogether::Message then send_message(record)
+        when BetterTogether::Joatu::Offer, BetterTogether::Joatu::Request then send_matches(record)
         end
+      end
+
+      def send_message(message)
+        message.broadcast_append_later_to(message.conversation, target: 'conversation_messages')
+        # One delivered before an edit was held has its notice already.
+        return if Noticed::Event.exists?(type: 'BetterTogether::NewMessageNotifier', record: message)
+
+        BetterTogether::NewMessageNotifier.with(record: message, conversation_id: message.conversation_id)
+                                          .deliver_later(message.conversation.participants.where.not(id: message.sender_id))
+      end
+
+      # The match notifier itself skips anyone who still has the same notice unread.
+      def send_matches(exchange)
+        exchange.send(:notify_matches)
+        links = exchange.response_links_as_source + exchange.response_links_as_response
+        links.each { |link| link.send(:notify_match) }
       end
     end
   end
