@@ -20,6 +20,9 @@ RSpec.describe 'Public support DOM contract', :no_auth, :support_platforms, type
   it 'keeps stable ids on the form and the sent page' do
     get better_together.new_support_contact_path(locale:)
     expect_ids('#public-support-form #submit-public-support-btn', '#support-hub-link')
+    %w[guest_name guest_email category subject].each do |field|
+      expect_ids("label[for='support_request_#{field}']", "#support_request_#{field}")
+    end
 
     get better_together.support_contact_sent_path(locale:)
     expect_ids('#support-contact-sent #support-hub-link')
