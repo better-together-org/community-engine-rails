@@ -1,0 +1,6 @@
+flowchart TD
+  A[Operator staff are notified, or open<br>Support queue from the account menu] --> B[Queue shows only requests<br>addressed to the operator platform]
+  B --> C[Open the request from a hosted platform]
+  C --> D[Reply, add a note or change status]
+  D --> E[Hosted staff see replies,<br>never operator notes]
+  C -.->|the hosted platform's own thread| X[Not found]

@@ -8,12 +8,25 @@ module BetterTogether
 
       def self.call(request:, status:, actor:)
         reopened_by_requester = status == 'open' && request.status_closed? && actor.id == request.requester_id
+        finished = answered?(request, status, actor)
 
         BetterTogether::SupportRequest.transaction do
           request.update!(attributes_for(request, status))
           request.events.create!(action: 'status_changed', actor:)
         end
+        announce(request, reopened_by_requester:, finished:)
+      end
+
+      # The operator finished an escalation. A steward closing their own question is not an answer.
+      def self.answered?(request, status, actor)
+        return false unless request.parent && TIMESTAMPS.key?(status) && !TIMESTAMPS.key?(request.status)
+
+        actor.present? && actor.permitted_to?('manage_platform_support', request.recipient_platform)
+      end
+
+      def self.announce(request, reopened_by_requester:, finished:)
         BetterTogether::Support::Notifications.new(request).reopened if reopened_by_requester
+        BetterTogether::Support::EscalationNotice.new(request.parent).resolved if finished
       end
 
       # Closing a resolved request keeps when it was resolved.
@@ -22,7 +35,7 @@ module BetterTogether
         attributes[TIMESTAMPS[status]] = Time.current if TIMESTAMPS[status]
         attributes
       end
-      private_class_method :attributes_for
+      private_class_method :answered?, :announce, :attributes_for
     end
   end
 end

@@ -5,6 +5,7 @@ module BetterTogether
   class SupportMessage < PlatformRecord
     KINDS = %w[reply internal_note system].index_by(&:itself).freeze
 
+    MAX_BODY = 20_000
     MAX_FILES = 5
     MAX_FILE_SIZE = 10.megabytes
     FILE_TYPES = %w[image/png image/jpeg image/gif image/webp application/pdf text/plain].freeze
@@ -18,7 +19,7 @@ module BetterTogether
     enum :kind, KINDS, prefix: true, validate: true, default: 'reply'
     enum :source, BetterTogether::SupportRequest::SOURCES, prefix: true, validate: true, default: 'web'
 
-    validates :body, presence: true, length: { maximum: 20_000 }
+    validates :body, presence: true, length: { maximum: MAX_BODY }
     validate :files_within_limits
 
     # A message always sits on its request's platform.

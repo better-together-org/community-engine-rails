@@ -64,7 +64,7 @@ module BetterTogether
     end
 
     def load_messages
-      @messages = @support_request.messages.kind_reply.includes(:author).with_attached_files.order(:created_at)
+      @messages = @support_request.messages.where.not(kind: 'internal_note').includes(:author).with_attached_files.order(:created_at)
     end
 
     def render_rejected(message)

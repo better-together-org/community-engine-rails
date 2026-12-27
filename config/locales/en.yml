@@ -5212,12 +5212,18 @@ en:
         closed: The request is closed.
         confirmed: Thank you. The support team can now see your request.
         created: Your request has been sent.
+        escalated: The operator has been asked.
+        escalation_too_long: The copied replies make this too long. Untick some and
+          try again.
+        escalation_under_way: The operator has already been asked about this request.
         open: The request is open again.
         replied: Your reply has been sent.
         updated: The request has been updated.
       notifications:
         body: Open the request to read it.
         confirm_subject: Confirm your help request
+        escalation_resolved: The platform operator finished with your request
+        request_escalated: Your request was passed to the platform operator
         request_opened: New support request
         request_reopened: A support request was reopened
         requester_replied: New reply on a support request
@@ -5241,7 +5247,24 @@ en:
         resolved: Resolved
         unconfirmed: Waiting for confirmation
         waiting_on_requester: Waiting for your reply
+      system:
+        escalation_resolved: The platform operator has finished with your request.
+          The support team can tell you more.
+        request_escalated: The support team asked the platform operator for help with
+          your request.
       trouble_signing_in: Trouble signing in?
+    support_escalations:
+      create:
+        incomplete: Write a subject and what you need.
+      new:
+        copy_heading: Copy replies from the request (optional)
+        copy_hint: Ticked replies are quoted without names. Internal notes are never
+          copied.
+        heading: Ask the operator about this request
+        note: What do you need from the operator?
+        recipient: The support staff of %{platform} will read only what you write
+          and tick here.
+        submit: Send to the operator
     support_guest_requests:
       expired:
         ask_again: Ask again
@@ -5259,6 +5282,7 @@ en:
         view_link: Confirm your request
       guest_update:
         explanation: Use your private link to read the answer and reply.
+        notice_explanation: Use your private link to see the latest on your request.
         signature_html: "%{platform} support"
         view_link: Open your request
       update_notice:
@@ -5288,13 +5312,24 @@ en:
         mine: Assigned to me
         unassigned: Unassigned
         waiting: Waiting on us or them
+      operator:
+        ask: Ask the operator
+        empty: Nothing asked yet.
+        intro: "%{platform} looks after this platform. These are the requests your
+          support team has sent there."
+        no_operator: No operator can be reached from this installation.
       show:
         add_note: Add note
+        asked_operator: Asked the operator
         assignee: Assigned to
         claim: Take this request
+        escalate: Ask the operator about this
         note_badge: Internal note
         note_label: Internal note (the person who asked never sees it)
         save: Save
+      tabs:
+        operator: To our operator
+        received: To us
     support_requests:
       index:
         breadcrumb: Breadcrumb
@@ -5314,6 +5349,7 @@ en:
         reopen: Reopen request
         reply_label: Your reply
         send_reply: Send reply
+        system_author: Support
         unknown_author: A former member
     translations:
       errors:

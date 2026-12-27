@@ -1,0 +1,46 @@
+{
+  "name": "support_escalation_form",
+  "device": "desktop",
+  "url": "/en/support/queue/9c448097-7aa0-47fe-82be-1089d84758fb/escalate",
+  "title": "Test Host Community",
+  "flow": "support_escalation_form",
+  "role": "Support staff view",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-escalation-form",
+      "title": "Support escalation form",
+      "bullets": [
+        "Support staff view"
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 272.0,
+        "width": 1296.0,
+        "height": 439.1875,
+        "right": 1368.0,
+        "bottom": 711.1875,
+        "center_x": 720.0,
+        "center_y": 491.59375
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 272.0,
+        "width": 1296.0,
+        "height": 439.1875,
+        "right": 1368.0,
+        "bottom": 711.1875,
+        "center_x": 720.0,
+        "center_y": 491.59375
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 731.19,
+        "width": 380,
+        "height": 138,
+        "score": 745.8125
+      }
+    }
+  ]
+}

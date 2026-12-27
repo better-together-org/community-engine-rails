@@ -17,6 +17,16 @@ module BetterTogether
       @support_requests = filtered(queue).includes(names).order(updated_at: :desc).page(params[:page])
     end
 
+    # What this platform's staff have asked of its operator.
+    def operator
+      authorize BetterTogether::SupportRequest, :queue?
+      @operator = BetterTogether::Support::RecipientResolver.operator_for(Current.platform)
+      @support_requests = policy_scope(BetterTogether::SupportRequest)
+                          .confirmed.where(platform_id: Current.platform.id)
+                          .where.not(recipient_platform_id: Current.platform.id)
+                          .order(updated_at: :desc).page(params[:page])
+    end
+
     def show
       authorize @support_request, :private_record?
       @support_request.events.create!(action: 'viewed', actor: helpers.current_person)
@@ -24,6 +34,7 @@ module BetterTogether
                   .where(support_request_id: @support_request.id)
                   .includes(author: :string_translations).with_attached_files.order(:created_at)
       @assignees = assignable
+      @escalations = policy_scope(BetterTogether::SupportRequest).where(parent_id: @support_request.id).order(:created_at)
     end
 
     def claim

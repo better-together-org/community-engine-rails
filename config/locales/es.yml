@@ -5308,12 +5308,18 @@ es:
         closed: La solicitud está cerrada.
         confirmed: Gracias. El equipo de soporte ya puede ver tu solicitud.
         created: Tu solicitud se ha enviado.
+        escalated: Se ha consultado al operador.
+        escalation_too_long: Las respuestas copiadas lo hacen demasiado largo. Desmarca
+          algunas e inténtalo de nuevo.
+        escalation_under_way: Ya se ha consultado al operador sobre esta solicitud.
         open: La solicitud está abierta de nuevo.
         replied: Tu respuesta se ha enviado.
         updated: La solicitud se ha actualizado.
       notifications:
         body: Abre la solicitud para leerla.
         confirm_subject: Confirma tu solicitud de ayuda
+        escalation_resolved: El operador de la plataforma ha terminado con tu solicitud
+        request_escalated: Tu solicitud se ha trasladado al operador de la plataforma
         request_opened: Nueva solicitud de ayuda
         request_reopened: Se reabrió una solicitud de ayuda
         requester_replied: Nueva respuesta en una solicitud de ayuda
@@ -5337,7 +5343,24 @@ es:
         resolved: Resuelta
         unconfirmed: Pendiente de confirmación
         waiting_on_requester: Esperando tu respuesta
+      system:
+        escalation_resolved: El operador de la plataforma ha terminado con tu solicitud.
+          El equipo de soporte puede contarte más.
+        request_escalated: El equipo de soporte ha pedido ayuda al operador de la
+          plataforma con tu solicitud.
       trouble_signing_in: "¿Problemas para iniciar sesión?"
+    support_escalations:
+      create:
+        incomplete: Escribe un asunto y lo que necesitas.
+      new:
+        copy_heading: Copiar respuestas de la solicitud (opcional)
+        copy_hint: Las respuestas marcadas se citan sin nombres. Las notas internas
+          nunca se copian.
+        heading: Consultar al operador sobre esta solicitud
+        note: "¿Qué necesitas del operador?"
+        recipient: El equipo de soporte de %{platform} leerá solo lo que escribas
+          y marques aquí.
+        submit: Enviar al operador
     support_guest_requests:
       expired:
         ask_again: Preguntar de nuevo
@@ -5355,6 +5378,7 @@ es:
         view_link: Confirmar tu solicitud
       guest_update:
         explanation: Usa tu enlace privado para leer la respuesta y contestar.
+        notice_explanation: Usa tu enlace privado para ver las novedades de tu solicitud.
         signature_html: Soporte de %{platform}
         view_link: Abrir tu solicitud
       update_notice:
@@ -5385,13 +5409,24 @@ es:
         mine: Asignadas a mí
         unassigned: Sin asignar
         waiting: Pendientes
+      operator:
+        ask: Consultar al operador
+        empty: Todavía no se ha consultado nada.
+        intro: "%{platform} se encarga de esta plataforma. Estas son las solicitudes
+          que tu equipo de soporte le ha enviado."
+        no_operator: Desde esta instalación no se puede contactar con ningún operador.
       show:
         add_note: Añadir nota
+        asked_operator: Consultado al operador
         assignee: Asignada a
         claim: Encargarme
+        escalate: Consultar al operador sobre esto
         note_badge: Nota interna
         note_label: Nota interna (quien preguntó nunca la ve)
         save: Guardar
+      tabs:
+        operator: Para nuestro operador
+        received: Para nosotros
     support_requests:
       index:
         breadcrumb: Ruta de navegación
@@ -5411,6 +5446,7 @@ es:
         reopen: Reabrir solicitud
         reply_label: Tu respuesta
         send_reply: Enviar respuesta
+        system_author: Soporte
         unknown_author: Un antiguo miembro
     translations:
       errors:

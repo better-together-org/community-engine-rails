@@ -5352,12 +5352,19 @@ fr:
         closed: La demande est close.
         confirmed: Merci. L’équipe d’assistance peut maintenant voir votre demande.
         created: Votre demande a été envoyée.
+        escalated: L’exploitant a été sollicité.
+        escalation_too_long: Les réponses copiées rendent le message trop long. Décochez-en
+          et réessayez.
+        escalation_under_way: L’exploitant a déjà été sollicité au sujet de cette
+          demande.
         open: La demande est rouverte.
         replied: Votre réponse a été envoyée.
         updated: La demande a été mise à jour.
       notifications:
         body: Ouvrez la demande pour la lire.
         confirm_subject: Confirmez votre demande d’aide
+        escalation_resolved: L’exploitant de la plateforme a terminé avec votre demande
+        request_escalated: Votre demande a été transmise à l’exploitant de la plateforme
         request_opened: Nouvelle demande d’aide
         request_reopened: Une demande d’aide a été rouverte
         requester_replied: Nouvelle réponse sur une demande d’aide
@@ -5381,7 +5388,24 @@ fr:
         resolved: Résolue
         unconfirmed: En attente de confirmation
         waiting_on_requester: En attente de votre réponse
+      system:
+        escalation_resolved: L’exploitant de la plateforme a terminé avec votre demande.
+          L’équipe de soutien peut vous en dire plus.
+        request_escalated: L’équipe de soutien a demandé l’aide de l’exploitant de
+          la plateforme pour votre demande.
       trouble_signing_in: Un problème pour vous connecter ?
+    support_escalations:
+      create:
+        incomplete: Indiquez un objet et ce dont vous avez besoin.
+      new:
+        copy_heading: Copier des réponses de la demande (facultatif)
+        copy_hint: Les réponses cochées sont citées sans noms. Les notes internes
+          ne sont jamais copiées.
+        heading: Solliciter l’exploitant au sujet de cette demande
+        note: Qu’attendez-vous de l’exploitant ?
+        recipient: L’équipe de soutien de %{platform} ne lira que ce que vous écrivez
+          et cochez ici.
+        submit: Envoyer à l’exploitant
     support_guest_requests:
       expired:
         ask_again: Redemander
@@ -5399,6 +5423,8 @@ fr:
         view_link: Confirmer votre demande
       guest_update:
         explanation: Utilisez votre lien privé pour lire la réponse et répondre.
+        notice_explanation: Utilisez votre lien privé pour voir les nouvelles de votre
+          demande.
         signature_html: Assistance %{platform}
         view_link: Ouvrir votre demande
       update_notice:
@@ -5429,13 +5455,24 @@ fr:
         mine: Qui me sont attribuées
         unassigned: Non attribuée
         waiting: En attente
+      operator:
+        ask: Solliciter l’exploitant
+        empty: Rien n’a encore été demandé.
+        intro: "%{platform} s’occupe de cette plateforme. Voici les demandes que votre
+          équipe de soutien lui a envoyées."
+        no_operator: Aucun exploitant n’est joignable depuis cette installation.
       show:
         add_note: Ajouter la note
+        asked_operator: Exploitant sollicité
         assignee: Attribuée à
         claim: Prendre en charge
+        escalate: Solliciter l’exploitant à ce sujet
         note_badge: Note interne
         note_label: Note interne (la personne ne la voit jamais)
         save: Enregistrer
+      tabs:
+        operator: Pour notre exploitant
+        received: Pour nous
     support_requests:
       index:
         breadcrumb: Fil d’Ariane
@@ -5455,6 +5492,7 @@ fr:
         reopen: Rouvrir la demande
         reply_label: Votre réponse
         send_reply: Envoyer la réponse
+        system_author: Soutien
         unknown_author: Un ancien membre
     translations:
       errors:

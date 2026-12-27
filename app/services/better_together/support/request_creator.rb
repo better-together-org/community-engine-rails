@@ -19,14 +19,8 @@ module BetterTogether
         true
       end
 
-      private
-
-      def announce
-        return BetterTogether::Support::Notifications.new(request).request_opened unless request.status_unconfirmed?
-
-        BetterTogether::SupportMailer.with(support_request: request).confirmation.deliver_later
-      end
-
+      # Saving and announcing are public for a caller that saves inside its own transaction and
+      # must not send anything until that has committed.
       def save
         BetterTogether::SupportRequest.transaction do
           next false unless request.save
@@ -34,6 +28,12 @@ module BetterTogether
           request.events.create!(action: 'created', actor: request.requester)
           true
         end
+      end
+
+      def announce
+        return BetterTogether::Support::Notifications.new(request).request_opened unless request.status_unconfirmed?
+
+        BetterTogether::SupportMailer.with(support_request: request).confirmation.deliver_later
       end
     end
   end

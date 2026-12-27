@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Recipients can read and report what was sent to them.
 
 ### Added
+- Support staff can ask their platform's operator about a request, choosing what is copied. The person who asked is told it was passed on and when it is finished.
 - Support staff have a queue with filters, assignment, status, replies and internal notes, from the account menu.
 - People without an account can ask for help through a bot-protected, rate-limited form; the request reaches staff only after they confirm by email.
 - Mail to `support@` a platform's domain opens a request after one confirmation, and replies to support emails join the thread.

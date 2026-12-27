@@ -26,7 +26,7 @@ module BetterTogether
       @support_request = params[:support_request]
       @platform = @support_request.platform
       reply_by_email
-      mail_guest('staff_replied')
+      mail_guest(params[:title_key] || 'staff_replied')
     end
 
     private
