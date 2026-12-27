@@ -3178,6 +3178,7 @@ fr:
       event_reminder:
         body_1h: "%{event_name} starts in 1 hour at %{starts_at}"
         body_24h: "%{event_name} starts tomorrow at %{starts_at}"
+        body_24h_dated: "%{event_name} commence demain, %{starts_at}"
         body_generic: 'Reminder: %{event_name} starts at %{starts_at}'
         title: 'Reminder: %{event_name}'
       event_update:

@@ -177,8 +177,20 @@ module BetterTogether
     # recurring. See Event#refresh_next_occurrence_at!.
     # Lists show sessions, not the series that groups them (see EventSeries).
     scope :upcoming, lambda {
-      where(arel_table[:next_occurrence_at].gteq(Time.current)).where(series: false)
+      where(current_or_upcoming_condition).where(series: false)
     }
+
+    # Day and year events start at 00:00, so they stay upcoming until their last day or year is over.
+    def self.current_or_upcoming_condition(now = Time.current)
+      arel_table[:next_occurrence_at].gteq(now)
+                                     .or(arel_table[:date_precision].not_eq('time').and(arel_table[:ends_at].gteq(now)))
+    end
+
+    def self.past_occurrence_condition(now = Time.current)
+      over = arel_table[:date_precision].eq('time').or(arel_table[:ends_at].eq(nil)).or(arel_table[:ends_at].lt(now))
+
+      arel_table[:next_occurrence_at].lt(now).and(over)
+    end
 
     scope :ongoing, lambda {
       now = Time.current

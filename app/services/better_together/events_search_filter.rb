@@ -61,13 +61,9 @@ module BetterTogether
     # so a recurring event whose original starts_at is long past still shows
     # as upcoming for as long as it keeps recurring.
     def filter_by_date_range
-      next_occurrence_at = resource_class.arel_table[:next_occurrence_at]
-
-      @relation = if past_requested?
-                    @relation.where(next_occurrence_at.lt(Time.current))
-                  else
-                    @relation.where(next_occurrence_at.gteq(Time.current))
-                  end
+      @relation = @relation.where(
+        past_requested? ? resource_class.past_occurrence_condition : resource_class.current_or_upcoming_condition
+      )
     end
 
     def past_requested?

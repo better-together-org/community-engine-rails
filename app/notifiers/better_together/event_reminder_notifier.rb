@@ -72,7 +72,10 @@ module BetterTogether
     private
 
     def body_24_hours
-      I18n.t('better_together.notifications.event_reminder.body_24h',
+      # A date reads "tomorrow, October 4", not "tomorrow at October 4".
+      key = target_event.try(:timed?) == false ? 'body_24h_dated' : 'body_24h'
+
+      I18n.t("better_together.notifications.event_reminder.#{key}",
              event_name: target_event.name,
              starts_at: formatted_start_time,
              default: '%<event_name>s starts tomorrow at %<starts_at>s')
