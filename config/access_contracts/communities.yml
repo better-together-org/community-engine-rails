@@ -235,7 +235,7 @@ resources:
             fixture: deny
             reason: "Joining oneself needs a self-service community; the fixture community requires an invitation."
           - {states: [own], outcome: na}
-          - {personas: [community_organizer], outcome: allow, rule: role_permission, reason: "Organizers add members."}
+          - {personas: [community_organizer], outcome: allow, rule: role_permission, reason: "Organizers add members, choosing only from people they may see; platform managers from the platform's members."}
           - {outcome: deny, rule: default_deny, reason: "Adding someone else needs a manage permission in that community."}
       edit:
         rows:
