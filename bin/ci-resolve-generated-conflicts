@@ -95,6 +95,25 @@ regenerate_after_manual_merge() { # regenerate_after_manual_merge <cross> <head>
   output "base=${3}"
 }
 
+# GitHub can refuse a merge that git resolves (several merge bases), so a person merges locally.
+ask_for_local_merge() { # ask_for_local_merge <base>
+  local body; body="$(mktemp)"
+  {
+    echo "$NOTE_MARKER"
+    echo "The generated files now match \`${1}\`, but GitHub will not merge \`${1}\` into this branch. Pull, merge it locally (not in the GitHub editor) and push."
+    echo
+    echo "Once the merge is pushed, the generated files are regenerated and committed automatically."
+  } > "$body"
+  note_on_pr "$body"
+  rm -f "$body"
+  mark_for_regeneration
+}
+
+mark_for_regeneration() {
+  "$GH" label create "$REGEN_LABEL" --color fbca04 --description 'Regenerate generated files after the merge' >/dev/null 2>&1 || true
+  "$GH" pr edit "$PR" --add-label "$REGEN_LABEL" >/dev/null
+}
+
 merge_phase() {
   local state mergeable cross head base oid new files=() generated=() others=() f body
   state="$(pr_field state)"; mergeable="$(pr_field mergeable)"; cross="$(pr_field isCrossRepository)"
@@ -154,8 +173,7 @@ merge_phase() {
     } > "$body"
     note_on_pr "$body"
     rm -f "$body"
-    "$GH" label create "$REGEN_LABEL" --color fbca04 --description 'Regenerate generated files after the merge' >/dev/null 2>&1 || true
-    "$GH" pr edit "$PR" --add-label "$REGEN_LABEL" >/dev/null
+    mark_for_regeneration
     stop "Generated files fixed; ${#others[@]} other conflicted file(s) left for a person."
   fi
 
@@ -167,7 +185,7 @@ merge_phase() {
     progress "update-branch attempt ${attempt} refused: $(echo "$err" | tr '\n' ' ' | cut -c1-200)"
     sleep 10
   done
-  [ "$updated" = 1 ] || { echo "update-branch kept failing: the merge may still conflict. The extra commit is harmless; a person must resolve it."; output "merged=false"; exit 1; }
+  [ "$updated" = 1 ] || { ask_for_local_merge "$base"; stop "GitHub refused the merge; left for a person."; }
 
   for _ in $(seq 1 24); do
     [ "$(pr_field headRefOid)" != "$new" ] && break
