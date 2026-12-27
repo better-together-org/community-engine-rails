@@ -81,6 +81,11 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                  },
                  defaults: { format: :html, locale: I18n.locale }
 
+      devise_scope :user do
+        resource :second_factor_challenge, only: %i[show create destroy], path: 'users/second-factor',
+                                           controller: 'users/second_factor_challenges'
+      end
+
       get 'search', to: 'search#search'
 
       # Public community viewing - must be BEFORE authenticated routes

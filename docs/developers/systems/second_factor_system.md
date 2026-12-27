@@ -2,7 +2,7 @@
 
 A person may add a code app (TOTP) as a second factor, with ten backup codes. SMS is not offered.
 
-A person manages their factor at `settings/second-factor`. No sign-in step asks for it yet.
+A person manages their factor at `settings/second-factor`. Once it is on, every way of signing in asks for it.
 
 Changing the factor needs a sign-in from the last ten minutes, or the password. The policy lets a person act on their
 own account only ([access contract](../../reference/access_contracts/identity.md)).
@@ -15,8 +15,22 @@ Without Active Record encryption keys, enrolment cannot start.
 ## Code checking
 
 `BetterTogether::SecondFactorAccount` uses devise-two-factor's storage and checks, not its sign-in strategy. That
-strategy covers password sign-in only, while outside providers, password reset, confirmation and remember-me also start
-sessions. A later step asks for the factor on every one of them.
+strategy covers password sign-in only, while outside providers and password reset also start sessions.
 
 A code from the app works once. Each backup code works once. The factor is never serialized, and its parameters are
 filtered from logs.
+
+## Signing in
+
+`BetterTogether::SecondFactorGate` runs on every Warden sign-in
+([flow](../../diagrams/source/second_factor_sign_in_flow.mmd)). Someone with a factor is signed out again at once, the
+sign-in is held for five minutes and the code page at `users/second-factor` finishes it.
+
+- Not asked again: a token already issued, a restored "remember me" (turning the factor on cancels older cookies), and
+  a browser that has given the code, including through a password change.
+- The API sign-in takes `user[otp_attempt]` and answers 401 with `code: second_factor_required` without a good one.
+- Ten tries per account in fifteen minutes, shared by the page and the API. The count lives in `Rails.cache`, so an
+  app whose cache is a null store or is down does not limit tries.
+
+Limits for now: sessions and API tokens that already exist when the factor is turned on stay valid until they end
+(tokens last an hour). An outside provider's own second step is not trusted, so its users are asked again.

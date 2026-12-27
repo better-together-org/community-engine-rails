@@ -49,7 +49,10 @@ module BetterTogether
           # If password was changed and user type converted, force session refresh
           # Sign out and back in to ensure session uses correct User class
           if sign_in_after_change_password?
+            proof = session[SecondFactorGate::PASSED]
             sign_out(resource)
+            # The same person in the same browser: their second factor is not asked for again.
+            session[SecondFactorGate::PASSED] = proof if proof
             sign_in(resource, scope: resource_name)
           end
 

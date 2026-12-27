@@ -26,5 +26,27 @@ RSpec.describe 'Second factor enrolment', :accessibility, :js, :no_auth, retry: 
       expect(page).to have_css('.second-factor-code', count: 10)
       expect(page).to axe_clean.within('#second-factor-backup-codes')
     end
+
+    # MF-3, AL-1: signing in stops at the code page, which works by keyboard and passes axe.
+    it "asks for a code after the password in #{locale}" do
+      user = find_or_create_test_user('member@example.test', 'SecureTest123!@#', :user)
+      user.start_second_factor_enrolment!
+      code = user.confirm_second_factor!(ROTP::TOTP.new(user.otp_secret).at(Time.current)).first
+
+      visit better_together.new_user_session_path(locale:)
+      fill_in 'user[email]', with: user.email
+      fill_in 'user[password]', with: 'SecureTest123!@#'
+      find_field('user[password]').send_keys(:enter)
+
+      expect(page).to have_css('#second-factor-challenge-form')
+      expect(page).to axe_clean.within('#second-factor-challenge')
+
+      find_by_id('otp_attempt').send_keys('000000x', :enter)
+      expect(page).to have_css('#otp-attempt-error')
+      expect(page).to axe_clean.within('#second-factor-challenge')
+
+      find_by_id('otp_attempt').send_keys(code, :enter)
+      expect(page).to have_no_css('#second-factor-challenge')
+    end
   end
 end

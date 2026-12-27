@@ -39,9 +39,11 @@ module BetterTogether
       return redirect_to second_factor_path(locale: I18n.locale), status: :see_other unless enrolling?
 
       @codes = current_user.confirm_second_factor!(params[:otp_attempt].to_s.delete(' '))
-      return render :backup_codes if @codes
+      return refuse_code unless @codes
 
-      refuse_code
+      # This session has just shown a code, so it is not asked again.
+      session[SecondFactorGate::PASSED] = SecondFactorGate.stamp(current_user)
+      render :backup_codes
     end
 
     # POST /settings/second-factor/backup-codes

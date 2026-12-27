@@ -2,7 +2,7 @@
 
 Two-step sign-in adds a code from an app on your phone or computer. No phone number is needed.
 
-This is being built in stages. You can set it up now, but signing in does not ask for the code yet.
+Once it is on, signing in asks for a code after your password or your outside sign-in.
 
 ## Set up
 
@@ -12,6 +12,13 @@ This is being built in stages. You can set it up now, but signing in does not as
 4. Save the ten backup codes. They are shown once.
 
 ![Setup screen](../screenshots/desktop/second_factor_setup.png)
+
+## Sign in
+
+Enter the six-digit code from your app, or one of your backup codes. You have five minutes. After ten tries, wait
+fifteen minutes.
+
+![Code page](../screenshots/desktop/second_factor_challenge.png)
 
 ## Change or turn off
 

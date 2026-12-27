@@ -1,0 +1,49 @@
+{
+  "name": "second_factor_challenge_annotated",
+  "device": "mobile",
+  "url": "/en/users/second-factor",
+  "title": "Enter your code | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#second-factor-challenge-cancel [type=\"submit\"]",
+      "title": "Code or cancel",
+      "bullets": [
+        "App code or backup code above.",
+        "Cancel starts over."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 400.84375,
+        "width": 198.671875,
+        "height": 38.0,
+        "right": 210.671875,
+        "bottom": 438.84375,
+        "center_x": 111.3359375,
+        "center_y": 419.84375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 400.84375,
+        "width": 198.671875,
+        "height": 38.0,
+        "right": 210.671875,
+        "bottom": 438.84375,
+        "center_x": 111.3359375,
+        "center_y": 419.84375
+      },
+      "placement": {
+        "side": "below",
+        "x": 24,
+        "y": 458.84,
+        "width": 270.0,
+        "height": 184,
+        "score": 818.15625
+      }
+    }
+  ]
+}

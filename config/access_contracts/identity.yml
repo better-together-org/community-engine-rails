@@ -4,6 +4,8 @@
 # grant does not reach another platform's signing keys.
 # The discovery and key-set endpoints are public by design and hold public keys only; they answer 404 unless the
 # platform serving the request has turned the provider on.
+# The sign-in code page has no resource of its own: nobody is signed in there, and it acts only on the sign-in
+# the same browser is holding after giving that account's password or provider proof.
 subsystem: identity
 title: Identity provider
 summary: Who may register, see and change OAuth applications. Who may see and rotate a platform's sign-in signing keys, who may sign in to another app through it, and who may change a person's second factor. Private keys and factor secrets are never readable by others.
