@@ -32,7 +32,8 @@ separate issuer.
 
 A client that asks for `openid`, `email` or `profile` receives an ID token signed with its platform's key. Claims:
 `sub` (the user id), `email`, `email_verified`, `name` and `preferred_username`, plus `nonce` and `auth_time` in the
-token. Only a platform manager may register a client with these scopes, and never for a robot.
+token. When the sign-in method is known, the token also carries `amr` (`pwd`, `otp`, `mfa`) and `acr` (`mfa` or
+`single`); both are omitted otherwise (see `second_factor_system.md`). Only a platform manager may register a client with these scopes, and never for a robot.
 
 `BetterTogether::Oidc::Eligibility` is the one rule, applied at authorize, at the token endpoint and at userinfo:
 

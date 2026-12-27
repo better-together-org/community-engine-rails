@@ -8,7 +8,7 @@ module BetterTogether
 
     # Carries the client secret to OmniAuth; never prints it via inspect, to_s, to_h or JSON.
     Result = Struct.new(:client_id, :client_secret, :scope, :options, :provider_id, :identity_platform,
-                        :trust_verified_email, keyword_init: true) do
+                        :trust_verified_email, :trust_mfa, keyword_init: true) do
       def inspect
         secret = client_secret.present? ? IdentityProviderCredentials::REDACTED : 'nil'
         "#<#{self.class.name} client_id=#{client_id.inspect} client_secret=#{secret} scope=#{scope.inspect}>"
@@ -115,8 +115,8 @@ module BetterTogether
     def from_row(row)
       Result.new(client_id: row.client_id, client_secret: row.client_secret,
                  scope: row.scopes.presence || @provider.scope,
-                 options: (row.options || {}).except('label', 'trust_verified_email'),
-                 provider_id: row.id, trust_verified_email: row.trust_verified_email?,
+                 options: (row.options || {}).except('label', 'trust_verified_email', 'trust_mfa'),
+                 provider_id: row.id, trust_verified_email: row.trust_verified_email?, trust_mfa: row.trust_mfa?,
                  identity_platform: (row.provider_platform if @provider.requires_issuer))
     end
 

@@ -56,6 +56,15 @@
     <div class="form-text"><%= t('.trust_verified_email_hint') %></div>
   </div>
 
+  <% if host_platform_manager? && (identity_provider.new_record? || identity_provider.catalog_entry&.requires_issuer) %>
+    <div class="form-check mb-3" id="platform-identity-provider-mfa-group">
+      <%= form.check_box :trust_mfa, { id: 'platform_identity_provider_trust_mfa', class: 'form-check-input',
+                                       checked: identity_provider.trust_mfa?, aria: { describedby: 'platform-identity-provider-mfa-hint' } }, 'true', 'false' %>
+      <%= form.label :trust_mfa, t('.trust_mfa_label'), for: 'platform_identity_provider_trust_mfa', class: 'form-check-label' %>
+      <div class="form-text" id="platform-identity-provider-mfa-hint"><%= t('.trust_mfa_hint') %></div>
+    </div>
+  <% end %>
+
   <fieldset class="mb-3" id="platform-identity-provider-domains">
     <legend class="form-label fs-6"><%= t('.domains_label') %></legend>
     <div class="form-text mb-2"><%= t('.domains_hint') %></div>

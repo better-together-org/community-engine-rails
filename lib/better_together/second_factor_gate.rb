@@ -33,7 +33,7 @@ module BetterTogether
         return session[PASSED] = stamp(user) if auth.env[ENV_PASSED] == user.id || remembered?(strategy)
         return if session[PASSED] == stamp(user)
 
-        hold(user, session)
+        hold(user, auth)
         auth.logout(opts[:scope])
         throw :warden, scope: opts[:scope], message: MESSAGE
       end
@@ -76,8 +76,11 @@ module BetterTogether
         strategy.instance_of?(::Devise::Strategies::Rememberable)
       end
 
-      def hold(user, session)
-        session[PENDING] = { 'id' => user.id, 'at' => Time.current.to_i, 'remember' => remember?(user) }
+      def hold(user, auth)
+        auth.raw_session[PENDING] = {
+          'id' => user.id, 'at' => Time.current.to_i, 'remember' => remember?(user),
+          'methods' => BetterTogether::Oidc.sign_in_methods(auth)
+        }
       end
 
       def remember?(user)

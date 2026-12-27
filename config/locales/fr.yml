@@ -3884,6 +3884,9 @@ fr:
         scopes_hint: Laisser vide pour utiliser la valeur par défaut du fournisseur.
         scopes_label: Portées
         strategy_label: Fournisseur
+        trust_mfa_hint: Désactivé par défaut. Si activé, une personne que cet émetteur
+          déclare avoir utilisé un second facteur n'a pas à saisir le sien ici.
+        trust_mfa_label: Faire confiance à la seconde étape de cet émetteur
         trust_verified_email_hint: Désactivé par défaut. Si activé, une personne que
           cet émetteur déclare avoir un courriel vérifié peut se connecter au compte
           existant avec cette adresse. À activer seulement pour les émetteurs gérés

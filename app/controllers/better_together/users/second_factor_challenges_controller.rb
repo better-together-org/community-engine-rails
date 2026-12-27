@@ -34,12 +34,13 @@ module BetterTogether
         give_up(t('better_together.users.second_factor_challenges.expired')) unless @pending_user
       end
 
-      def finish_sign_in
+      def finish_sign_in # rubocop:disable Metrics/AbcSize
         SecondFactorGate.clear_attempts(@pending_user)
-        remember = session.delete(SecondFactorGate::PENDING)['remember']
+        pending = session.delete(SecondFactorGate::PENDING)
+        request.env[BetterTogether::Oidc::METHODS_ENV] = Array(pending['methods']) | %w[otp mfa]
         request.env[SecondFactorGate::ENV_PASSED] = @pending_user.id
         sign_in(:user, @pending_user, event: :authentication)
-        remember_me(@pending_user) if remember
+        remember_me(@pending_user) if pending['remember']
         redirect_to after_sign_in_path_for(@pending_user), status: :see_other, allow_other_host: false
       end
 
