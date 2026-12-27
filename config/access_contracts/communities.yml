@@ -34,11 +34,12 @@ resources:
     policy: BetterTogether::CommunityPolicy
     classification: member_private
     title: Community
-    states: [public, community, private]
+    states: [public, community, private, background]
     permissions: [manage_community_settings, manage_community_members, manage_community_roles, update_community,
                   delete_community, manage_community_events]
     controllers: [better_together/communities, better_together/api/v1/communities]
     rules:
+      - {id: background_unmanaged, question: "Is this a background community (plumbing for a person or host-app record) and a management action?", on_yes: deny}
       - {id: privacy_gate, question: "Is the community effectively public (its platform and community are public too)?", on_yes: allow}
       - {id: membership, question: "Is the actor an active member, or holder of an invitation or valid token?", on_yes: allow}
       - {id: role_permission, question: "Does the actor's community role grant manage_community_settings or manage_community_members?", on_yes: allow}
@@ -95,6 +96,7 @@ resources:
             reason: "Everyone else must accept the creation agreement first; fixtures have not."
       update:
         rows:
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "Background communities are managed through their owner, not as communities."}
           - {personas: [community_organizer, record_owner], outcome: allow, rule: role_permission,
              reason: "Organizers hold update_community and manage_community_settings."}
           - {personas: [anonymous, signed_in_non_member, blocked_user, community_member, community_contributor], outcome: deny,
@@ -108,6 +110,7 @@ resources:
             note: break-glass pending
       manage_integrations:
         rows:
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "No integrations are configured on a background community."}
           - {personas: [community_organizer, record_owner], outcome: allow, rule: role_permission, reason: "Same gate as update."}
           - {personas: [anonymous, signed_in_non_member, blocked_user, community_member, community_contributor],
              outcome: deny, rule: default_deny, reason: "Integrations are configured by organizers only."}
@@ -133,6 +136,7 @@ resources:
             note: break-glass pending
       view_members:
         rows:
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "No member list is offered for a background community."}
           - {personas: [community_member, community_contributor, community_organizer, record_owner], outcome: allow, rule: membership,
              reason: "Members see who else is in the community."}
           - {personas: [anonymous, signed_in_non_member, blocked_user], outcome: deny, rule: default_deny,
@@ -143,6 +147,7 @@ resources:
             reason: "Member lists are member private; standing roles do not disclose them."
       manage_roles:
         rows:
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "No role management is offered for a background community."}
           - {personas: [community_organizer, record_owner], outcome: allow, rule: role_permission, reason: "Organizers hold manage_community_roles."}
           - {personas: [anonymous, signed_in_non_member, blocked_user, community_member, community_contributor],
              outcome: deny, rule: default_deny, reason: "Only organizers assign roles."}
@@ -162,6 +167,7 @@ resources:
              reason: "Managers see aggregate usage of any community."}
       destroy:
         rows:
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "A background community goes when its owner record goes."}
           - {personas: [community_organizer, record_owner], outcome: allow, rule: role_permission, reason: "Organizers hold delete_community."}
           - {personas: [anonymous, signed_in_non_member, blocked_user, community_member, community_contributor],
              outcome: deny, rule: default_deny, reason: "Only organizers or platform managers delete a community."}
@@ -201,10 +207,11 @@ resources:
     policy: BetterTogether::PersonCommunityMembershipPolicy
     classification: member_private
     title: Community membership
-    states: [own, someone_elses]
+    states: [own, someone_elses, background]
     permissions: [manage_community_members, manage_community_roles]
     controllers: [better_together/person_community_memberships, better_together/api/v1/person_community_memberships]
     rules:
+      - {id: background_unmanaged, question: "Would this grant or change access to a background community?", on_yes: deny}
       - {id: own_record, question: "Is this the actor's own membership?", on_yes: allow}
       - {id: role_permission, question: "Does the actor's role in that community grant manage_community_members or manage_community_roles?", on_yes: allow}
       - {id: self_service, question: "Does the community allow direct join or membership requests, and is this the actor's own record?", on_yes: conditional}
@@ -218,6 +225,7 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Listing needs a manage permission in at least one community."}
       show:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: allow, rule: own_record, reason: "People read their own membership."}
@@ -226,6 +234,9 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "A membership is member private; standing roles do not read it."}
       create:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
+          - {personas: [blocked_user], outcome: na}
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "Access to a background community is not granted through community memberships."}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - personas: [record_owner]
@@ -239,6 +250,9 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Adding someone else needs a manage permission in that community."}
       edit:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
+          - {personas: [blocked_user], outcome: na}
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "Access to a background community is not granted through community memberships."}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: deny, rule: default_deny, reason: "People do not change their own role."}
@@ -247,6 +261,7 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Changing a membership needs a manage permission."}
       destroy:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: allow, rule: own_record,
@@ -256,6 +271,7 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Removing a member needs a manage permission."}
       scope:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: allow, rule: own_record, reason: "People list their own memberships."}
@@ -268,10 +284,11 @@ resources:
     policy: BetterTogether::CommunityInvitationPolicy
     classification: member_private
     title: Community invitation
-    states: [own, someone_elses]
+    states: [own, someone_elses, background]
     permissions: [invite_community_members, manage_community_members, manage_community_roles]
     controllers: [better_together/invitations]
     rules:
+      - {id: background_unmanaged, question: "Would this invite someone into a background community?", on_yes: deny}
       - {id: invite_permission, question: "Does the actor's own role in that community grant invite_community_members, manage_community_members or manage_community_roles?", on_yes: allow}
       - {id: own_pending, question: "Is this a pending invitation the actor sent?", on_yes: allow}
       - {id: default_deny, question: "Nothing above matched", on_yes: deny}
@@ -283,12 +300,16 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "There is no index action for invitations; listing goes through the scope."}
       show:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {states: [own], outcome: na, personas: [anonymous, signed_in_non_member, community_member, community_contributor, community_organizer, platform_manager, platform_steward]}
           - {outcome: deny, rule: default_deny, reason: "Invitations are read through the community's invitation list, not individually."}
       create:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
+          - {personas: [blocked_user], outcome: na}
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "Nobody is invited into a background community."}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: deny, rule: default_deny,
@@ -299,6 +320,7 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Inviting needs an invite or manage permission in that community. Platform roles hold none."}
       destroy:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: allow, rule: own_pending, reason: "An inviter keeps their own pending invitation."}
@@ -307,6 +329,9 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Withdrawing needs an invite or manage permission in that community."}
       resend:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
+          - {personas: [blocked_user], outcome: na}
+          - {states: [background], outcome: deny, rule: background_unmanaged, reason: "Nobody is invited into a background community."}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: allow, rule: own_pending, reason: "An inviter keeps their own pending invitation."}
@@ -315,6 +340,7 @@ resources:
           - {outcome: deny, rule: default_deny, reason: "Resending needs an invite or manage permission in that community."}
       scope:
         rows:
+          - {personas: [record_owner], states: [background], outcome: na}
           - {personas: [blocked_user], outcome: na}
           - {personas: [record_owner], states: [someone_elses], outcome: na}
           - {personas: [record_owner], outcome: allow, rule: own_pending, reason: "An inviter keeps their own pending invitation."}
