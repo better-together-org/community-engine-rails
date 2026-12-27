@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'document_shapes'
+
 module BetterTogether
   module ApiContract
     # What an existing client could rely on in the old document and no longer can in the new one. Each
