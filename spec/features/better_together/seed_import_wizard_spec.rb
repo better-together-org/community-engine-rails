@@ -2,10 +2,11 @@
 
 require 'rails_helper'
 
-# The operator's seed import journey in the new platform wizard (acceptance criteria IMP-2 to IMP-5).
+# The operator's seed import journey in the new platform wizard (acceptance criteria IMP-1 to IMP-7).
 RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibility, :js, retry: 0 do
   include BetterTogether::CapybaraFeatureHelpers
   include NewPlatformSetupDriving
+  include ContentSecurityScanningHelpers
 
   let(:locale) { I18n.default_locale }
   let(:work_dir) { Dir.mktmpdir('seed-import-feature') }
@@ -123,5 +124,49 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
     visit better_together.new_platform_setup_step_seed_import_path(platform_id: import.platform.to_param, locale:)
 
     expect(page).to have_css('#new-platform-setup-seed-import-retry-btn', wait: 10)
+  end
+
+  it "IMP-6 states the host's storage is the default, and uses a platform's own only once it passes its test",
+     :aggregate_failures do
+    connection = instance_double(BetterTogether::Storage::ConnectionTest)
+    allow(BetterTogether::Storage::ConnectionTest).to receive(:new).and_return(connection)
+    allow(connection).to receive(:call)
+      .and_return(BetterTogether::Storage::ConnectionTest::Result.new(false, 'AccessDenied'))
+    draft = drive_to_storage
+    expect(page).to have_css('#new-platform-setup-storage-default-btn')
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+
+    fill_in_bucket
+    find('#new-platform-setup-storage-submit-btn').click
+
+    expect(page).to have_css('#new-platform-setup-storage-failure', text: 'AccessDenied', wait: 10)
+    expect(draft.reload.active_storage_configuration).to be_nil
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+
+    find('#new-platform-setup-storage-default-btn').click
+    expect(page).to have_css('#seed_import_packet', wait: 10)
+    expect(draft.reload.active_storage_configuration).to be_nil
+  end
+
+  it 'IMP-7 counts and lists the imported files still waiting for a scan', :aggregate_failures do
+    allow(BetterTogether::ContentSecurity::Configuration).to receive(:enabled?).and_return(true)
+    draft = drive_to_seed_import
+    create(:better_together_seed_import, platform: draft, status: 'completed', report: { created: 2 })
+    scanned_file(draft, 'annual-report.pdf', 'pending_scan')
+    scanned_file(draft, 'poster.pdf', 'review_required')
+
+    visit better_together.new_platform_setup_step_seed_import_path(platform_id: draft.to_param, locale:)
+
+    expect(page).to have_css('#seed-import-files-waiting-count', text: '2', wait: 10)
+    expect(page).to have_css('#seed-import-files-list li', count: 2)
+    expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
+  end
+
+  def fill_in_bucket
+    find("[name='storage_configuration[service_type]'] option[value='s3_compatible']").select_option
+    { endpoint: 'https://s3.example.com', bucket: 'tenant-files', region: 'garage',
+      access_key_id: 'AKIDEXAMPLE', secret_access_key: 'not-a-real-secret' }.each do |field, value|
+      find("[name='storage_configuration[#{field}]']").set(value)
+    end
   end
 end

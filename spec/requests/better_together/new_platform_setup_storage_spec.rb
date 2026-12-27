@@ -91,6 +91,16 @@ RSpec.describe 'New platform setup: storage step', :as_platform_manager do # rub
     expect(response.body).not_to include('AKIDEXAMPLE', 'not-a-real-secret')
   end
 
+  it 'does not send the saved keys to a new endpoint', :aggregate_failures do
+    submit.call(bucket_params)
+
+    submit.call(bucket_params.merge(endpoint: 'https://elsewhere.example.com', access_key_id: '', secret_access_key: ''))
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(connection).to have_received(:call).once
+    expect(draft.reload.active_storage_configuration.endpoint).to eq('https://s3.example.com')
+  end
+
   it 'leaves a working bucket in place when a change fails its test', :aggregate_failures do
     allow(connection).to receive(:call).and_return(passing, failing)
     submit.call(bucket_params)

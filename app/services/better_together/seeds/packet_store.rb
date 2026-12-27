@@ -43,8 +43,22 @@ module BetterTogether
       def with_local_copy(import)
         Dir.mktmpdir('seed-import-') do |dir|
           path = File.join(dir, 'packet.tar.gz')
-          File.open(path, 'wb') { |file| service(import).download(import.storage_key) { |chunk| file.write(chunk) } }
+          download(import, path)
           yield path
+        end
+      end
+
+      # The stored object can be replaced after upload, so the download stops at the size that was accepted.
+      def download(import, path)
+        limit = [import.byte_size, BlobPolicy.max_archive_bytes].compact.min
+        received = 0
+        File.open(path, 'wb') do |file|
+          service(import).download(import.storage_key) do |chunk|
+            received += chunk.bytesize
+            raise PacketArchive::Rejected, 'the stored packet is larger than the one uploaded' if received > limit
+
+            file.write(chunk)
+          end
         end
       end
 

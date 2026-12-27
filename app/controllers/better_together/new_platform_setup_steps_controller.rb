@@ -320,12 +320,20 @@ module BetterTogether
     def acceptable_storage?
       if @storage_configuration.local?
         @storage_configuration.errors.add(:service_type, :inclusion)
+      elsif saved_keys_for_new_endpoint?
+        @storage_configuration.errors.add(:base, t('better_together.new_platform_setup_steps.storage_keys_required'))
       elsif @storage_configuration.location_changed? && @storage_configuration.holds_files?
         @storage_configuration.errors.add(:base, t('better_together.new_platform_setup_steps.storage_holds_files'))
       else
         return @storage_configuration.valid?
       end
       false
+    end
+
+    # Saved keys are never sent to an address they were not entered for.
+    def saved_keys_for_new_endpoint?
+      @storage_configuration.persisted? && @storage_configuration.endpoint_changed? &&
+        !(wizard_storage_params.key?(:access_key_id) && wizard_storage_params.key?(:secret_access_key))
     end
 
     def test_and_activate_storage

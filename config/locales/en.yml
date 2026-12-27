@@ -3065,6 +3065,7 @@ en:
       seed_import_running: An import is already running.
       storage_holds_files: Files are already stored in this bucket, so its type, address,
         name and region cannot change. Its keys can be updated.
+      storage_keys_required: Enter both keys again to use a different endpoint.
       storage_not_tested: The platform's storage has not passed its connection test.
         Fix it on the storage step first.
       success_message: Your new platform has been provisioned successfully.

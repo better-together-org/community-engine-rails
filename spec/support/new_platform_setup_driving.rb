@@ -1,16 +1,23 @@
 # frozen_string_literal: true
 
-# Walks the new platform wizard in a browser up to the seed import step. Specs include this where they need that step.
+# Walks the new platform wizard in a browser up to the storage or seed import step. Specs include this where they need
+# those steps.
 module NewPlatformSetupDriving
   def drive_to_seed_import(suffix: SecureRandom.hex(4))
+    draft = drive_to_storage(suffix:)
+    find('#new-platform-setup-storage-default-btn', wait: 10).click
+    find('#seed_import_packet', wait: 10)
+    draft
+  end
+
+  def drive_to_storage(suffix: SecureRandom.hex(4))
     visit better_together.new_platform_setup_path(locale: I18n.default_locale)
     find('#new-platform-setup-welcome-submit-btn', wait: 10).click
     submit_platform_identity(suffix)
     find('#new-platform-setup-domain-skip-btn', wait: 10).click
     submit_steward_account(suffix)
     find('#new-platform-setup-invite-members-skip-btn', wait: 10).click
-    find('#new-platform-setup-storage-default-btn', wait: 10).click
-    find('#seed_import_packet', wait: 10)
+    find('#new-platform-setup-storage-default-btn', wait: 10)
     BetterTogether::Platform.order(created_at: :desc).first
   end
 
