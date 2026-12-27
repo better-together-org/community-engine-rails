@@ -7,10 +7,13 @@ module BetterTogether
       AUTOMATIC_SENDERS = /\A(mailer-daemon|postmaster|no-?reply|do-?not-?reply|bounces?)\b/i
       # An attribution line carries a date or an address, or has the quote right below it, so
       # ordinary sentences do not match.
-      BARE_ATTRIBUTION = /\A[[:space:]]*(On|El|Le)[[:space:]].*(wrote|escribió|a écrit)[[:space:]]*:[[:space:]]*\z/
-      QUOTE_STARTS = [
+      ATTRIBUTIONS = [
         /\A[[:space:]]*(On|El|Le)[[:space:]].*(\d|@).*(wrote|escribió|a écrit)[[:space:]]*:[[:space:]]*\z/,
-        /(\d|@).*(пише|написав|написала)[^:]*:[[:space:]]*\z/,
+        /(\d{4}|@).*(пише|написав|написала)[[:space:]]*:[[:space:]]*\z/
+      ].freeze
+      BARE_ATTRIBUTION = /\A[[:space:]]*(On|El|Le)[[:space:]].*(wrote|escribió|a écrit)[[:space:]]*:[[:space:]]*\z/
+      # Everything below one of these is the older message, marked line by line or not.
+      SEPARATORS = [
         /\A-+[[:space:]]*(Original Message|Mensaje original|Message d.origine|Оригінальне повідомлення)[[:space:]]*-+/i,
         /\A_{10,}\z/
       ].freeze
@@ -47,18 +50,30 @@ module BetterTogether
         lines.join("\n").gsub(PRIVATE_LINK, '').strip.truncate(20_000)
       end
 
-      def quote_start?(lines, index)
-        return true if QUOTE_STARTS.any? { |pattern| lines[index].match?(pattern) }
-
-        lines[index].match?(BARE_ATTRIBUTION) && lines.drop(index + 1).find(&:present?).to_s.start_with?('>')
-      end
-
       def unquoted(lines)
-        cut = lines.each_index.find { |index| quote_start?(lines, index) }
-        # An answer written below the quote has nothing above the marker; keep what is not quoted.
-        lines = lines.first(cut) if cut && lines.first(cut).any?(&:present?)
+        cut = lines.each_index.find { |index| separator?(lines[index]) || attribution?(lines, index) }
+        lines = above_or_answer(lines, cut) if cut
         lines.reject { |line| line.start_with?('>') }
       end
+
+      # An answer written below a quote has nothing above its attribution line. It is kept only when
+      # the quote is marked line by line, so the older message cannot pass as the answer.
+      def above_or_answer(lines, cut)
+        above = lines.first(cut)
+        return above if above.any?(&:present?) || separator?(lines[cut]) || !quoted_below?(lines, cut)
+
+        lines.drop(cut + 1)
+      end
+
+      def separator?(line) = SEPARATORS.any? { |pattern| line.match?(pattern) }
+
+      def attribution?(lines, index)
+        return true if ATTRIBUTIONS.any? { |pattern| lines[index].match?(pattern) }
+
+        lines[index].match?(BARE_ATTRIBUTION) && quoted_below?(lines, index)
+      end
+
+      def quoted_below?(lines, index) = lines.drop(index + 1).find(&:present?).to_s.start_with?('>')
     end
   end
 end

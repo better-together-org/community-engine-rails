@@ -24,6 +24,19 @@ RSpec.describe BetterTogether::Support::InboundText do
     expect(described_class.written(body)).not_to include('Try a reset')
   end
 
+  it 'never passes an unmarked older message off as the reply' do
+    ["-----Original Message-----\nOlder text", "______________\nOlder text",
+     "On 3 May 2026 Support wrote:\nOlder text"].each do |body|
+      expect(described_class.written(body)).to eq('')
+    end
+  end
+
+  it 'keeps a Ukrainian sentence that mentions what was written' do
+    body = "У 2 листі я написала таке:\nпароль не працює"
+
+    expect(described_class.written(body)).to eq(body)
+  end
+
   it 'keeps forwarded text in a new request' do
     body = "--- Original Message ---\nThe error I received"
 
