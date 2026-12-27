@@ -149,6 +149,26 @@ RSpec.describe 'Resetting a lost second factor', :no_auth do
     end
   end
 
+  it 'does nothing if the person came to manage a platform during the hold', :aggregate_failures do
+    other = create(:better_together_platform)
+    role = create(:better_together_role, :platform_role, platform: host)
+    role.assign_resource_permissions(['manage_platform'])
+    tenant_manager = create(:user, :confirmed)
+    tenant_role = create(:better_together_role, :platform_role, platform: other)
+    tenant_role.assign_resource_permissions(['manage_platform'])
+    create(:better_together_person_platform_membership, member: tenant_manager.person, joinable: other,
+                                                        role: tenant_role, status: 'active')
+    create(:better_together_person_platform_membership, member: member.person, joinable: other, status: 'active')
+    record = create(:better_together_mfa_reset_request, platform: other, subject: member.person,
+                                                        requested_by: tenant_manager.person)
+    create(:better_together_person_platform_membership, member: member.person, joinable: host, role:, status: 'active')
+
+    travel(73.hours) { BetterTogether::MfaResetRequest.find(record.id).complete! }
+
+    expect(member.reload).to be_second_factor
+    expect(record.reload).to be_cancelled
+  end
+
   # Accounts are shared between platforms.
   it 'leaves a platform manager to the host platform’s managers' do
     other = create(:better_together_platform)

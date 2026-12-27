@@ -94,10 +94,13 @@ module BetterTogether
       errors.add(:base, :taken) if subject_id && self.class.pending.exists?(subject_id:)
     end
 
-    # A factor turned on after the request shows the person is not locked out.
+    # The rules are checked again, since either person's standing may have changed during the hold.
     def still_wanted?
-      user = subject.user
-      user&.second_factor? && user.otp_enabled_at <= created_at && requested_by&.platform_manager?(platform)
+      return false unless member_with_factor? && requested_by&.platform_manager?(platform)
+      return false if manages_a_platform? && !requester_manages_host?
+
+      # A factor turned on after the request shows the person is not locked out.
+      subject.user.otp_enabled_at <= created_at
     end
 
     def remove_factor
