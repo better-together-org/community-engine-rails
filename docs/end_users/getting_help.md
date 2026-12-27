@@ -1,10 +1,12 @@
 # Getting help
 
-Open your account menu and choose **Help and support**.
+Open your account menu and choose **Help and support**, or use **Get support** in the page footer.
 
 - **Ask for help:** choose a category, write a subject and a message, and add up to 5 files (images, PDF or plain text, 10 MB each).
 - **My requests:** every request you have made, with its status. Open one to read replies and answer.
 - **Close and reopen:** close a request when you are done. You can reopen it later.
+
+If the team needs the platform's operator, you are told that your request was passed on, and later that the operator has finished. You do not see what they write to each other.
 
 Only you and the support staff of the platform can read a request. Staff may keep internal notes, which are not shown to you.
 

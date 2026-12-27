@@ -98,7 +98,11 @@ RSpec.describe 'Navigation seed packet' do # rubocop:disable RSpec/DescribeClass
   describe 'equivalence with NavigationBuilder on the host platform' do
     let(:host) { BetterTogether::Platform.find_by!(host: true) }
 
-    before { plant }
+    before do
+      # Browser specs' cleanup keeps navigation items and deletes pages, so rebuild before comparing.
+      BetterTogether::NavigationBuilder.build(clear: true)
+      plant
+    end
 
     it 'plants the same navigation items' do
       packet_items = BetterTogether::NavigationItem.where(platform:).includes(:navigation_area, :parent, :linkable).map { |i| item_shape(i) }

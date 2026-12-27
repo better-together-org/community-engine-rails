@@ -18,6 +18,42 @@ module BetterTogether
         register_notices
         register_follows
         register_authorships
+        register_support
+      end
+
+      # Private correspondence: only the operator's full export carries it, and planting it tells nobody.
+      def self.register_support
+        Registry.register(:support_request) do
+          model 'BetterTogether::SupportRequest'
+          natural_key :created_at, via_attribute: true
+          attributes :subject, :category, :status, :source, :guest_name, :guest_email, :guest_locale,
+                     :confirmed_at, :resolved_at, :closed_at, :created_at
+          reference :requester, to: :person, optional: true
+          reference :assignee, to: :person, optional: true
+          reference :parent, to: :support_request, optional: true
+          depends_on :person_platform_membership
+          # Oldest first, so a request is planted before the escalations made from it.
+          export_scope { |platform| BetterTogether::SupportRequest.confirmed.where(platform_id: platform.id).order(:created_at) }
+          before_save { |request, _platform| request.planted = true }
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
+        end
+        Registry.register(:support_message) do
+          model 'BetterTogether::SupportMessage'
+          natural_key :created_at, within: :support_request, via_attribute: true
+          attributes :body, :kind, :source, :from_guest, :created_at
+          reference :support_request, to: :support_request
+          reference :author, to: :person, optional: true
+          before_save { |message, _platform| message.planted = true }
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
+        end
+        Registry.register(:support_event) do
+          model 'BetterTogether::SupportEvent'
+          natural_key :created_at, within: :support_request, via_attribute: true
+          attributes :action, :created_at
+          reference :support_request, to: :support_request
+          reference :actor, to: :person, optional: true
+          viewer_scoped { |rows, _viewer, _platform| rows.none }
+        end
       end
 
       def self.register_content

@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Support hub
+
+- Members, and people without an account (on the web or by email), can ask their platform's support staff for help.
+  Staff have a queue, internal notes and, on a hosted platform, a way to ask the operator. Guide:
+  `docs/developers/support_hub.md`.
+- Upgrading: run migrations and the RBAC seed, then `rake better_together:support:install_navigation`.
+
 ### Security
 
 - Access checks tightened in invitations, the API, OAuth applications and tokens, private member names, offers and

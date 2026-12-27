@@ -16,6 +16,8 @@ controllers:
   - better_together/support_escalations
   - better_together/support_public_requests
   - better_together/support_guest_requests
+  - better_together/api/v1/support_requests
+  - better_together/api/v1/support_messages
 controller_allowlist: {}
 
 decisions: {}

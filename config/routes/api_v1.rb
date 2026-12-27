@@ -44,6 +44,14 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
   jsonapi_resources :post_read_states, only: %i[index show]
   post 'post_read_states', to: 'post_read_states#create'
 
+  # Support requests, their threads and history
+  get 'support_requests', to: 'support_requests#index'
+  post 'support_requests', to: 'support_requests#create'
+  get 'support_requests/:id', to: 'support_requests#show'
+  get 'support_requests/:support_request_id/messages', to: 'support_messages#index'
+  post 'support_requests/:support_request_id/messages', to: 'support_messages#create'
+  get 'support_requests/:support_request_id/events', to: 'support_messages#events'
+
   # Conversations
   jsonapi_resources :conversations, only: %i[index show create update]
 
