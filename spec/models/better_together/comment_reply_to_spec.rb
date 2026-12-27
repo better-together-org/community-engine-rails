@@ -59,6 +59,26 @@ RSpec.describe BetterTogether::Comment do
       expect(safety_case.evidence.last['text']).to include('photo.png', blob.checksum)
     end
 
+    it 'leaves a released file released when the words around it change', :aggregate_failures do
+      scans = BetterTogether::ContentSecurity::Subject.where(active_storage_blob_id: blob.id)
+      scans.where(subject: reply.rich_text_rich_content.record)
+           .update_all(lifecycle_state: 'approved_private', aggregate_verdict: 'clean')
+      attachment = %(<action-text-attachment sgid="#{blob.attachable_sgid}"></action-text-attachment>)
+
+      reply.reload.update!(rich_content: "<div>Look here</div>#{attachment}")
+
+      expect(scans.map(&:subject)).to contain_exactly(reply, safety_case)
+      expect(scans.map(&:released_for_human_access?)).to all(be(true))
+      expect(scans.order(created_at: :desc).first.subject).to eq(reply)
+    end
+
+    it 'exports no empty formatting for a reply that is only a picture' do
+      attachment = %(<action-text-attachment sgid="#{blob.attachable_sgid}"></action-text-attachment>)
+      picture = create(:comment, commentable: post_record, content: nil, rich_content: "<div>#{attachment}</div>")
+
+      expect(picture.rich_content_html).to eq('')
+    end
+
     it 'keeps the file when it is edited out' do
       reply.update!(rich_content: '<div>Nothing here</div>')
 
@@ -70,6 +90,17 @@ RSpec.describe BetterTogether::Comment do
     elsewhere = create(:comment, commentable: create(:post), content: 'Elsewhere')
 
     expect(build(:comment, commentable: post_record, reply_to: elsewhere)).not_to be_valid
+  end
+
+  it 'refuses a new answer to a hidden reply but leaves earlier answers editable', :aggregate_failures do
+    author = create(:user, :confirmed)
+    earlier = create(:comment, commentable: post_record, reply_to: first, creator: author.person)
+    first.hide!(create(:person))
+
+    late = build(:comment, commentable: post_record, reply_to: first, creator: author.person)
+
+    expect(BetterTogether::CommentPolicy.new(author, late).create?).to be(false)
+    expect(BetterTogether::CommentPolicy.new(author, earlier).send(:answers_withdrawn_reply?)).to be(false)
   end
 
   it 'keeps the answer when the answered reply is destroyed' do

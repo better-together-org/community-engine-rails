@@ -13,6 +13,7 @@
 # (spec/policies/better_together/comment_moderation_policy_spec.rb).
 # Read marks are personal: each person sees and writes only their own, and only for posts they can read. They are
 # recorded only while forum_views is on for that person, and are deleted with the account.
+# A new reply cannot answer a hidden or removed one; answers written before stay editable by their authors.
 subsystem: posts
 title: Posts
 summary: Posts, and the replies (comments) people write on them.

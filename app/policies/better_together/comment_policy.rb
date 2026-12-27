@@ -16,8 +16,9 @@ module BetterTogether
     def create?
       return false unless user.present?
       return false if blocked_by_commentable_creator?
-      return false unless platform_manager? || accepted_content_publishing_agreement?
+      return false unless agreed_to_publish?
       return false unless show?
+      return false if answers_withdrawn_reply?
 
       # No manager bypass here, deliberately: platform/community managers are subject to
       # the same posting rule as everyone else. Their destroy? moderation rights over
@@ -124,6 +125,15 @@ module BetterTogether
 
     def hidden_reply_permits?
       !record.hidden? || creator_of?(record) || moderator?
+    end
+
+    def agreed_to_publish?
+      platform_manager? || accepted_content_publishing_agreement?
+    end
+
+    # Only a new answer is refused; one written before stays editable.
+    def answers_withdrawn_reply?
+      record.new_record? && (record.reply_to&.hidden? || record.reply_to&.removed?)
     end
 
     def locked?
