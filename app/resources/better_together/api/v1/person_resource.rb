@@ -33,7 +33,7 @@ module BetterTogether
         has_one :user
         # `include=` bypasses fetchable_fields and policy scopes, so these are not
         # includable; use the memberships endpoint, which scopes by viewer.
-        has_many :communities, relation_name: :member_communities, allow_include: false
+        has_many :communities, relation_name: :listed_communities, allow_include: false
         has_many :person_community_memberships, allow_include: false
         # TODO: Enable when corresponding resources are created
         # has_many :person_blocks

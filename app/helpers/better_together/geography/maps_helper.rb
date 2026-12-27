@@ -8,7 +8,7 @@ module BetterTogether
         @communities_map ||= begin
           map = CommunityCollectionMap.find_or_create_by(identifier: 'communities')
           map.loaded_collection = @communities if @communities
-          map.visible_scope = policy_scope(::BetterTogether::Community)
+          map.visible_scope = policy_scope(::BetterTogether::Community).foreground
           map
         end
       end

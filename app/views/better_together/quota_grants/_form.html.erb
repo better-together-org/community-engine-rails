@@ -52,7 +52,9 @@
       <%
         # Community#name is Mobility-translated, not a real column - .order(:name) would
         # fail at the SQL level, so sort in-memory instead.
-        sorted_communities = BetterTogether::Community.all.sort_by { |community| community.name.to_s }
+        sorted_communities = BetterTogether::Community.foreground
+                                                      .or(BetterTogether::Community.where(id: quota_grant.owner_id))
+                                                      .sort_by { |community| community.name.to_s }
       %>
       <%= select_tag 'quota_grant[owner_id]',
                      options_from_collection_for_select(sorted_communities, :id, :name, quota_grant.owner.is_a?(::BetterTogether::Community) ? quota_grant.owner_id : nil),

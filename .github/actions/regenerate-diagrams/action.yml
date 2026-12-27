@@ -41,6 +41,7 @@ runs:
         cd spec/dummy
         bundle exec rails runner export_subsystem_diagrams.rb
         bundle exec rails runner export_localized_attributes.rb
+        bundle exec rails better_together:access:docs
         cd ../..
         chmod +x bin/render_diagrams
         ./bin/render_diagrams
