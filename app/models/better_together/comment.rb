@@ -45,9 +45,12 @@ module BetterTogether
     def broadcast_appended(streamable, target)
       return super unless BetterTogether::PersonIdentity.protection_on?(platform)
 
-      ::Current.set(platform:) do
-        broadcast_append_to streamable, target:, html: rendered_for(members_view: false)
-        broadcast_append_to streamable, :members, target:, html: rendered_for(members_view: true)
+      # The comment is already saved, so a failure here is reported and not raised to its author.
+      Rails.error.handle do
+        ::Current.set(platform:) do
+          broadcast_append_to streamable, target:, html: rendered_for(members_view: false)
+          broadcast_append_to streamable, :members, target:, html: rendered_for(members_view: true)
+        end
       end
     end
 
