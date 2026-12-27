@@ -8,11 +8,11 @@ An access contract records what access we decided each persona should have to ea
 
 | Measure | Count |
 | --- | --- |
-| subsystems | 10 |
-| resources | 20 |
+| subsystems | 6 |
+| resources | 11 |
 | personas | 12 |
-| cells | 3240 |
-| known deviations | 1 |
+| cells | 2124 |
+| known deviations | 0 |
 | undecided | 0 |
 
 ## Persona by classification heatmaps
@@ -27,18 +27,18 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 
 | Persona | member_private public rows | member_private non-public rows | personal public rows | personal non-public rows | platform_shared public rows | platform_shared non-public rows | system public rows | system non-public rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `anonymous` | mixed | deny | mixed | mixed | allow | deny | mixed | deny |
-| `signed_in_non_member` | mixed | deny | mixed | mixed | allow | mixed | mixed | deny |
-| `community_member` | mixed | mixed | mixed | mixed | allow | mixed | mixed | mixed |
-| `community_contributor` | mixed | mixed | mixed | mixed | allow | mixed | mixed | mixed |
-| `community_organizer` | mixed | mixed | mixed | mixed | allow | mixed | mixed | mixed |
+| `anonymous` | mixed | deny | mixed | mixed | allow | deny | allow | deny |
+| `signed_in_non_member` | mixed | deny | mixed | mixed | allow | mixed | allow | deny |
+| `community_member` | mixed | mixed | mixed | mixed | allow | mixed | allow | mixed |
+| `community_contributor` | mixed | mixed | mixed | mixed | allow | mixed | allow | mixed |
+| `community_organizer` | mixed | mixed | mixed | mixed | allow | mixed | allow | mixed |
 | `platform_manager` | mixed | deny | mixed | mixed | allow | mixed | allow | mixed |
 | `platform_steward` | mixed | deny | mixed | mixed | allow | mixed | allow | mixed |
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
-| `record_owner` | allow | mixed | mixed | mixed | allow | mixed | n/a | mixed |
-| `blocked_user` | mixed | deny | mixed | mixed | mixed | deny | n/a | n/a |
+| `record_owner` | allow | mixed | mixed | mixed | allow | allow | n/a | mixed |
+| `blocked_user` | mixed | deny | mixed | mixed | deny | deny | n/a | n/a |
 
 ### Actual (the probe snapshot)
 
@@ -48,18 +48,18 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 
 | Persona | member_private public rows | member_private non-public rows | personal public rows | personal non-public rows | platform_shared public rows | platform_shared non-public rows | system public rows | system non-public rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `anonymous` | mixed | deny | mixed | mixed | allow | deny | mixed | deny |
-| `signed_in_non_member` | mixed | deny | mixed | mixed | allow | mixed | mixed | deny |
-| `community_member` | mixed | mixed | mixed | mixed | allow | mixed | mixed | mixed |
-| `community_contributor` | mixed | mixed | mixed | mixed | allow | mixed | mixed | mixed |
-| `community_organizer` | mixed | mixed | mixed | mixed | allow | mixed | mixed | mixed |
+| `anonymous` | mixed | deny | mixed | mixed | allow | deny | allow | deny |
+| `signed_in_non_member` | mixed | deny | mixed | mixed | allow | mixed | allow | deny |
+| `community_member` | mixed | mixed | mixed | mixed | allow | mixed | allow | mixed |
+| `community_contributor` | mixed | mixed | mixed | mixed | allow | mixed | allow | mixed |
+| `community_organizer` | mixed | mixed | mixed | mixed | allow | mixed | allow | mixed |
 | `platform_manager` | mixed | deny | mixed | mixed | allow | mixed | allow | mixed |
 | `platform_steward` | mixed | deny | mixed | mixed | allow | mixed | allow | mixed |
 | `safety_reviewer` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `remote_operator` | pending | pending | pending | pending | pending | pending | pending | pending |
 | `support_grantee` | pending | pending | pending | pending | pending | pending | pending | pending |
-| `record_owner` | allow | mixed | mixed | mixed | allow | mixed | n/a | mixed |
-| `blocked_user` | mixed | deny | mixed | mixed | mixed | deny | n/a | n/a |
+| `record_owner` | allow | mixed | mixed | mixed | allow | allow | n/a | mixed |
+| `blocked_user` | mixed | deny | mixed | mixed | deny | deny | n/a | n/a |
 
 ## Pages
 
@@ -99,7 +99,7 @@ Each cell summarizes the show and scope checks of every pilot resource with that
 | --- | --- | --- |
 | `public` | yes | Content published for anyone, including signed-out visitors. |
 | `member_private` | no | Content shared inside a community or kept private to it (community records, memberships, invitations). |
-| `platform_shared` | yes | Posts shared with every signed-in member of the platform at public or community level. A private post is visible to its creator only; that state is tracked as a deviation until managers stop reading it. Published publication records at public or community level follow the same rule for platform managers; their drafts and private records do not. |
+| `platform_shared` | yes | Posts shared with every signed-in member of the platform at public or community level. A private post is visible to its creator only; that state is tracked as a deviation until managers stop reading it. |
 | `personal` | no | Data about one person (profile, contact details, blocks). |
 | `safety_sensitive` | no | Reports, disclosures and safety case data. Reviewed only through a logged safety review path. |
 | `system` | yes | Platform configuration and structure. |

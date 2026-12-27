@@ -1,0 +1,48 @@
+{
+  "name": "posts_author_filter_visibility",
+  "device": "desktop",
+  "url": "/en/posts",
+  "title": "Posts | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "filter_option_visibility",
+  "flow": "visitor",
+  "source_spec": "./spec/docs_screenshots/better_together/filter_option_visibility_spec.rb",
+  "callouts": [
+    {
+      "selector": ".ss-content",
+      "title": "Author filter",
+      "bullets": [
+        "Lists authors of posts you can see."
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 327.0,
+        "width": 306.0,
+        "height": 120.0,
+        "right": 370.5,
+        "bottom": 447.0,
+        "center_x": 217.5,
+        "center_y": 387.0
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 327.0,
+        "width": 306.0,
+        "height": 120.0,
+        "right": 370.5,
+        "bottom": 447.0,
+        "center_x": 217.5,
+        "center_y": 387.0
+      },
+      "placement": {
+        "side": "right",
+        "x": 390.5,
+        "y": 321.0,
+        "width": 380,
+        "height": 132,
+        "score": 1069.5
+      }
+    }
+  ]
+}

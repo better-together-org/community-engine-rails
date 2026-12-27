@@ -31,7 +31,7 @@ module BetterTogether
           people_block_collection(block)
         when BetterTogether::Content::CommunitiesBlock
           resource_block_collection(block, BetterTogether::Community,
-                                    extra_scope: ->(s) { s.order(created_at: :desc) })
+                                    extra_scope: ->(s) { s.foreground.order(created_at: :desc) })
         end
       end
 

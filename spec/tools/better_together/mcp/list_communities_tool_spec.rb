@@ -25,6 +25,13 @@ RSpec.describe BetterTogether::Mcp::ListCommunitiesTool, type: :model do
   end
 
   describe '#call' do
+    it "leaves out a person's background community" do
+      tool = described_class.new
+      names = JSON.parse(tool.call).map { |c| c['id'] }
+
+      expect(names).not_to include(user.person.community_id)
+    end
+
     context 'when user is not authenticated' do
       before do
         public_community

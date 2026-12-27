@@ -15,6 +15,16 @@ module BetterTogether
         has_one :joinable, class_name: 'Community', foreign_key: :joinable_id
         has_one :role
 
+        # Runs after the Pundit create check: the actor may only add a person they could pick.
+        before_save :require_assignable_member, if: -> { @model.new_record? }
+
+        def require_assignable_member
+          people = BetterTogether::PersonPolicy::AssignableScope.new(context[:current_user], BetterTogether::Person)
+          return if people.resolve.exists?(id: @model.member_id)
+
+          raise Pundit::NotAuthorizedError, query: :create?, record: @model
+        end
+
         # Filters
         filter :status
         filter :member_id

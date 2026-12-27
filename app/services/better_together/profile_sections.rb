@@ -89,7 +89,7 @@ module BetterTogether
         person_section :platforms, -> { BetterTogether::Platform.model_name.human.pluralize },
                        ->(p) { p.person_platform_memberships.size.positive? && instance_exec(p, &OWN_OR_MANAGED) }
         person_section :communities, -> { BetterTogether::Community.model_name.human.pluralize },
-                       ->(p) { p.person_community_memberships.size.positive? && instance_exec(p, &OWN_OR_MANAGED) }
+                       ->(p) { p.listed_community_memberships.exists? && instance_exec(p, &OWN_OR_MANAGED) }
         person_section :permissions, -> { BetterTogether::ResourcePermission.model_name.human.pluralize },
                        ->(p) { p.role_resource_permissions.size.positive? && instance_exec(p, &OWN_OR_MANAGED) }
         person_section :agreements, -> { BetterTogether::Agreement.model_name.human.pluralize },
