@@ -24,6 +24,13 @@ module BetterTogether
         def create
           super
         end
+
+        private
+
+        # Related people resolve by identity here, not by profile visibility.
+        def context
+          super.merge(conversation_identity: true)
+        end
       end
     end
   end

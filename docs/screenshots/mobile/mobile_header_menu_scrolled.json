@@ -1,0 +1,11 @@
+{
+  "name": "mobile_header_menu_scrolled",
+  "device": "mobile",
+  "url": "/en",
+  "title": "Home | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "mobile_header_menu",
+  "flow": "menu_scroll",
+  "source_spec": "./spec/docs_screenshots/better_together/mobile_header_menu_scroll_spec.rb"
+}

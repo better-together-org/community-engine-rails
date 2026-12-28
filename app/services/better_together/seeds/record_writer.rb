@@ -33,8 +33,26 @@ module BetterTogether
         entry.translations.each do |locale, fields|
           Mobility.with_locale(locale) { fields.each { |name, value| record.public_send("#{name}=", value) } }
         end
-        record.public_send("#{definition.position_column}=", entry.position) if definition.position_column && !entry.position.nil?
+        assign_position(record, definition, entry.position)
         record
+      end
+
+      # An install seeded from an older packet may already use the listed position. The record then keeps the
+      # position it has, or a new one takes the next free one, so upgrades never collide on the unique index.
+      def assign_position(record, definition, position)
+        column = definition.position_column
+        return if column.nil? || position.nil? || position_taken?(record, column, position)
+
+        record.public_send("#{column}=", position)
+      end
+
+      def position_taken?(record, column, position)
+        # position_scope is private on some models.
+        scope_columns = record.respond_to?(:position_scope, true) ? Array(record.send(:position_scope)) : []
+        return false if scope_columns.empty?
+
+        conditions = scope_columns.index_with { |name| record[name] }.merge(column => position)
+        record.class.unscoped.where(conditions).where.not(id: record.id).exists?
       end
 
       def assign_refs(record, entry, targets)

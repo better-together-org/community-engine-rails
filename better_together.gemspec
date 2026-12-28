@@ -59,7 +59,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'mobility-actiontext', '~> 1.1'
   spec.add_dependency 'noticed'
   spec.add_dependency 'octokit'
-  spec.add_dependency 'omniauth', '>= 2.2.0' # host header injection fix (GHSA-m27g-v28p-f9fx)
+  spec.add_dependency 'omniauth', '>= 2.4.3' # GHSA-hrv3-7rwv-g99h DoS fix; also covers GHSA-m27g-v28p-f9fx
   spec.add_dependency 'omniauth-facebook', '~> 11.0'
   spec.add_dependency 'omniauth-github', '~> 2.0.0'
   spec.add_dependency 'omniauth-google-oauth2', '~> 1.2'
@@ -72,7 +72,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'pundit-resources'
   spec.add_dependency 'rack-attack'
   spec.add_dependency 'rack-cors', '>= 1.1.1', '< 3.1.0'
-  spec.add_dependency 'rack-mini-profiler'
+  spec.add_dependency 'rack-mini-profiler', '>= 5.0.2' # GHSA-vpwq-mhp7-6mvh XSS fix
   spec.add_dependency 'rails', '>= 7.2', '< 8.2'
   spec.add_dependency 'redcarpet', '~> 3.6'
   spec.add_dependency 'reform-rails', '>= 0.2', '< 0.4'

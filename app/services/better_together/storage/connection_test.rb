@@ -18,6 +18,9 @@ module BetterTogether
       end
 
       def call
+        # Checked again here: a name can have been pointed inward since the row was saved.
+        return Result.new(false, 'private_endpoint') if configuration.internal_endpoint_refused?
+
         key = "better-together-connection-test/#{SecureRandom.uuid}"
         service = build_service
         Timeout.timeout(TIMEOUT) { probe(service, key) }

@@ -1,0 +1,48 @@
+{
+  "name": "new_platform_setup_publishing_agreement",
+  "device": "mobile",
+  "url": "/en/w/new_platform_setup/new-platform-28dc7bbacc0c/platform_identity",
+  "title": "Platform Identity | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "new_platform_setup",
+  "flow": "publishing_agreement",
+  "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
+  "callouts": [
+    {
+      "selector": "#new-platform-publishing-agreement",
+      "title": "Publishing agreement",
+      "bullets": [
+        "Accept it here before choosing public or community privacy."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 416.546875,
+        "width": 461.0,
+        "height": 145.0,
+        "right": 473.0,
+        "bottom": 561.546875,
+        "center_x": 242.5,
+        "center_y": 489.046875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 416.546875,
+        "width": 461.0,
+        "height": 145.0,
+        "right": 473.0,
+        "bottom": 561.546875,
+        "center_x": 242.5,
+        "center_y": 489.046875
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 581.55,
+        "width": 270.0,
+        "height": 216,
+        "score": 695.453125
+      }
+    }
+  ]
+}
