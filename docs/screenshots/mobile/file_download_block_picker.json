@@ -1,0 +1,48 @@
+{
+  "name": "file_download_block_picker",
+  "device": "mobile",
+  "url": "/en/host/content/blocks/fbcf4af5-f416-4957-91d1-b9eba556bb66/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "file_download_block",
+  "flow": "picker",
+  "source_spec": "./spec/docs_screenshots/better_together/file_download_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".file-download-block-upload-field",
+      "title": "File picker",
+      "bullets": [
+        "Your own files, and the platform public files for its managers."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 188.78125,
+        "width": 461.0,
+        "height": 70.0,
+        "right": 473.0,
+        "bottom": 258.78125,
+        "center_x": 242.5,
+        "center_y": 223.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 188.78125,
+        "width": 461.0,
+        "height": 70.0,
+        "right": 473.0,
+        "bottom": 258.78125,
+        "center_x": 242.5,
+        "center_y": 223.78125
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 278.78,
+        "width": 270.0,
+        "height": 184,
+        "score": 998.21875
+      }
+    }
+  ]
+}

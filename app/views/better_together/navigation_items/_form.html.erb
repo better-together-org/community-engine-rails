@@ -53,7 +53,7 @@
     <!-- Control field for linkable_id -->
     <div id="nav-item-linkable" class="bt-mb-3" data-better_together--dependent-fields-target="dependentField" data-dependent-fields-control="navigation_item_route_name" data-show-if-control_navigation_item_route_name="*not_present*">
       <%= form.label :linkable_id, t('better_together.navigation_items.form.link_to_page') %>
-      <%= form.collection_select :linkable_id, @pages, :id, :select_option_title, { include_blank: true }, { id: 'navigation_item_linkable_id', class: ('form-select' + (@navigation_item.errors[:linkable_id].any? ? ' is-invalid' : '')), data: { controller: "better_together--slim-select" }, 'data-better_together--dependent-fields-target' => "controlField" } %>
+      <%= form.collection_select :linkable_id, page_picker_options(@pages, @navigation_item.linkable_id), :id, :select_option_title, { include_blank: true }, { id: 'navigation_item_linkable_id', class: ('form-select' + (@navigation_item.errors[:linkable_id].any? ? ' is-invalid' : '')), data: { controller: "better_together--slim-select" }, 'data-better_together--dependent-fields-target' => "controlField" } %>
       <% if @navigation_item.errors[:linkable_id].any? %>
         <div class="invalid-feedback">
           <%= @navigation_item.errors[:linkable_id].join(", ") %>
@@ -107,9 +107,8 @@
                           id: 'navigation_item_privacy',
                           class: (@navigation_item.errors[:privacy].any? ? 'is-invalid' : nil),
                           data: {
-                            controller: 'better_together--slim-select',
-                            'better_together--dependent-fields-target' => 'controlField'
-                          }
+                            controller: 'better_together--slim-select' },
+                          'data-better_together--dependent-fields-target': 'controlField'
                         }) %>
       <%= privacy_ceiling_notice(@navigation_item) %>
       <% if @navigation_item.errors[:privacy].any? %>
@@ -133,9 +132,8 @@
                         id: 'navigation_item_visibility_strategy',
                         class: 'form-select' + (@navigation_item.errors[:visibility_strategy].any? ? ' is-invalid' : ''),
                         data: {
-                          controller: 'better_together--slim-select',
-                          'better_together--dependent-fields-target' => 'controlField'
-                        }
+                          controller: 'better_together--slim-select' },
+                        'data-better_together--dependent-fields-target': 'controlField'
                       } %>
       <small class="form-text text-muted mt-2"><%= t('better_together.navigation_items.form.visibility_strategy_hint') %></small>
       <% if @navigation_item.errors[:visibility_strategy].any? %>

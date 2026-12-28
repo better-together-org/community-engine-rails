@@ -123,6 +123,23 @@ module BetterTogether
       end
     end
 
+    describe '#download_allowed?' do
+      it 'refuses when the policy answers nil' do
+        # A verdict of nil is a refusal, not "no opinion".
+        policy = Struct.new(:owner) do
+          def show?
+            owner && owner == :viewer
+          end
+        end.new
+
+        expect(controller.send(:download_allowed?, policy, 'file')).to be_falsey
+      end
+
+      it 'allows when the policy has no verdict method' do
+        expect(controller.send(:download_allowed?, Object.new, 'file')).to be true
+      end
+    end
+
     describe '#publicly_accessible?' do
       context 'when the record is nil' do
         it 'returns false' do
@@ -440,7 +457,8 @@ module BetterTogether
         controller.instance_variable_set(:@blob, blob)
       end
 
-      it 'marks public blobs as public cacheable' do
+      it 'marks public blobs a signed-out visitor may read as public cacheable' do
+        controller.instance_variable_set(:@anonymously_readable, true)
         allow(BetterTogether::MediaCachePolicy).to receive(:for_blob)
           .with(blob)
           .and_return(instance_double(BetterTogether::MediaCachePolicy,
@@ -450,6 +468,16 @@ module BetterTogether
         controller.send(:apply_media_cache_headers)
 
         expect(controller.response.headers['X-BTS-Cache-Scope']).to eq('public')
+      end
+
+      it 'keeps a blob private when only signed-in viewers may read its record' do
+        controller.instance_variable_set(:@anonymously_readable, false)
+        allow(BetterTogether::MediaCachePolicy).to receive(:for_blob)
+          .with(blob).and_return(instance_double(BetterTogether::MediaCachePolicy, public?: true))
+
+        controller.send(:apply_media_cache_headers)
+
+        expect(controller.response.headers['Cache-Control']).to eq('private, no-store')
       end
 
       it 'marks non-public blobs as private and no-store' do

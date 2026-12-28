@@ -33,6 +33,19 @@ RSpec.describe BetterTogether::Seeds::Plant, '.redirects' do
     expect(BetterTogether::Redirect.where(platform:, from_path: '/about_us.html').count).to eq(1)
   end
 
+  context 'when the path is percent encoded, so it is stored decoded' do
+    let(:records) do
+      { redirect: [{ 'key' => 'r2', 'attributes' => { 'from_path' => '/files/Issue%20(2).pdf/', 'to_path' => '/en/about',
+                                                      'status' => 301, 'source' => 'seed' } }] }
+    end
+
+    it 'finds it again on a rerun', :aggregate_failures do
+      expect(plant).to include(created: 1, errors: [])
+      expect(plant).to include(created: 0, errors: [])
+      expect(BetterTogether::Redirect.where(platform:).pluck(:from_path)).to eq(['/files/Issue (2).pdf'])
+    end
+  end
+
   it 'keeps the same from_path separate on two platforms' do
     plant
     plant(other_platform)

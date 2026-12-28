@@ -48,6 +48,8 @@ module BetterTogether
     end
 
     def notify_member_of_activation
+      return if skip_notifications
+
       MembershipNotificationService.new(self).notify_activation
     end
 
@@ -56,6 +58,8 @@ module BetterTogether
     end
 
     def notify_member_of_role_update
+      return if skip_notifications
+
       MembershipNotificationService.new(self).notify_role_update(@old_role_for_notification)
     end
 

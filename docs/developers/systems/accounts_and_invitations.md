@@ -106,3 +106,9 @@ Platform and community member cards now show each membership's status (current, 
 - `destroy` still hard-deletes and is unchanged.
 
 Screenshots: `docs/screenshots/{desktop,mobile}/membership_lifecycle_current.png` and `membership_lifecycle_suspended.png`.
+
+## Successive terms and upgrades
+
+A person can hold the same role again in a later term. Terms of one role may not overlap, and the unique key is (joinable, member, role, starts_at) over rows that are not `ended`. A host that already had its own `starts_at` keeps its open-ended starts as they are. The creator backfill seeds the Organizer role first on installs that predate it.
+
+Before any host app moves to a newer Community Engine version, migrate a local copy of its production database with that version. Empty-database and CI runs cannot show data collisions like these.

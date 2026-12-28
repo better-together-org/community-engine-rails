@@ -42,6 +42,11 @@ module BetterTogether
       path.length > 1 ? path.chomp('/') : path
     end
 
+    # How a seed lookup must write from_path to match the stored row.
+    def self.stored_natural_key(_column, value)
+      normalize_path(value)
+    end
+
     def self.cache_key_for(platform_id)
       "bt:redirects:#{platform_id}"
     end
