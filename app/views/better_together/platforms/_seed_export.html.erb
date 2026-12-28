@@ -1,0 +1,33 @@
+<% state = BetterTogether::Seeds::ExportJob.state(platform) %>
+<% status = state&.dig(:status) %>
+<div id="seed-export" class="card border-0 bg-body-tertiary mt-4">
+  <div class="card-body">
+    <h2 class="h5 mb-1"><%= t('platforms.seed_export.title') %></h2>
+    <p class="text-muted mb-3"><%= t('platforms.seed_export.description') %></p>
+
+    <% if %w[queued running].include?(status) %>
+      <div id="seed-export-progress" class="alert alert-info" role="status">
+        <%= t("platforms.seed_export.status.#{status}") %>
+        <%= link_to t('platforms.seed_export.refresh'), platform_path(platform, anchor: 'seed-export'), id: 'seed-export-refresh-btn', class: 'alert-link ms-2' %>
+      </div>
+    <% elsif status == 'failed' %>
+      <div id="seed-export-failed" class="alert alert-danger" role="status"><%= t('platforms.seed_export.status.failed') %></div>
+    <% elsif status == 'completed' %>
+      <div id="seed-export-ready" class="alert alert-success" role="status">
+        <p class="mb-1"><%= t('platforms.seed_export.status.completed', time: l(Time.zone.parse(state[:at]), format: :short)) %></p>
+        <% (state[:counts] || {}).first(12).each do |type, count| %>
+          <span class="badge text-bg-secondary me-1"><%= type %> <%= count %></span>
+        <% end %>
+        <% Array(state[:warnings]).first(5).each do |warning| %>
+          <p class="small text-warning mb-0"><%= warning %></p>
+        <% end %>
+      </div>
+      <%= link_to t('platforms.seed_export.download'), seed_download_platform_path(platform), id: 'seed-export-download-btn', class: 'btn btn-primary btn-sm me-2' %>
+    <% end %>
+
+    <% unless %w[queued running].include?(status) %>
+      <%= button_to t('platforms.seed_export.start'), seed_export_platform_path(platform), method: :post,
+                    id: 'seed-export-start-btn', class: 'btn btn-outline-primary btn-sm d-inline-block' %>
+    <% end %>
+  </div>
+</div>

@@ -187,6 +187,43 @@ module BetterTogether # :nodoc:
         end
       end
 
+      describe 'link_url' do
+        subject(:block) { build(:better_together_content_image) }
+
+        it 'accepts an http(s) address' do
+          block.link_url = 'https://example.org/page'
+          expect(block).to be_valid
+        end
+
+        it 'accepts a path on this site' do
+          block.link_url = '/en/past-forays'
+          expect(block).to be_valid
+        end
+
+        it 'accepts a blank value' do
+          block.link_url = ''
+          expect(block).to be_valid
+        end
+
+        it 'rejects an unsafe value in a locale other than the first present one' do
+          block.link_url_en = 'https://example.org/page'
+          block.link_url_fr = 'javascript:alert(1)'
+          expect(block).not_to be_valid
+          expect(block.errors[:link_url_fr]).to be_present
+        end
+
+        ['javascript:alert(1)', '//evil.example/x', 'data:text/html,hi', 'ftp://example.org/x'].each do |bad|
+          it "rejects #{bad}" do
+            block.link_url = bad
+            expect(block).not_to be_valid
+          end
+        end
+
+        it 'is a permitted attribute' do
+          expect(described_class.extra_permitted_attributes).to include(:link_url)
+        end
+      end
+
       describe 'Class Methods' do
         describe '.content_addable?' do
           it 'returns true' do

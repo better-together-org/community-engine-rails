@@ -85,9 +85,10 @@ module BetterTogether
              dependent: :destroy
 
     joinable joinable_type: 'community',
-             member_type: 'person'
+             member_type: 'person',
+             dependent: :destroy
 
-    slugged :name
+    slugged :name, slug_uniqueness: false
 
     translates :name, type: :string
     translates :description, backend: :action_text
@@ -165,6 +166,7 @@ module BetterTogether
     before_save :purge_cover_image, if: -> { remove_cover_image == '1' }
     before_save :purge_logo, if: -> { remove_logo == '1' }
     after_create :create_default_calendar
+    after_create :grant_creator_organizer_membership
     after_commit :clear_host_community_cache, if: -> { saved_change_to_attribute?(:host) }
 
     validates :name, presence: true
@@ -176,9 +178,42 @@ module BetterTogether
       super + %i[requires_invitation allow_membership_requests contributors_display_visibility]
     end
 
+    # Communities that stand behind a BackgroundCommunityOwner record. A host or platform community is never one,
+    # even if a record points at it.
+    def self.background
+      owned = owned_by_background_owners
+      return BetterTogether::Community.unscoped.none unless owned
+
+      owned.where(host: [false, nil])
+           .where.not(id: BetterTogether::Platform.unscoped.where.not(community_id: nil).select(:community_id))
+    end
+
+    def self.owned_by_background_owners
+      base = BetterTogether::Community.unscoped
+      relations = BetterTogether::BackgroundCommunityOwner.included_in_models.map do |owner|
+        base.where(id: owner.unscoped.where.not(community_id: nil).select(:community_id))
+      end
+      relations.reduce(:or)
+    end
+    private_class_method :owned_by_background_owners
+
+    # For every list, picker and directory of communities. Access checks must not use it.
+    def self.foreground
+      where.not(id: background.select(:id))
+    end
+
+    def background?
+      persisted? && self.class.background.exists?(id)
+    end
+
+    # Nobody joins a background community by themselves.
+    def supports_self_service_membership?
+      super && !background?
+    end
+
     # Communities the sitemap indexes for a platform. Host apps narrow this to keep communities out of it.
     def self.sitemap_listable(platform)
-      for_platform(platform).privacy_public
+      for_platform(platform).privacy_public.within_privacy_ceiling.foreground
     end
 
     def self.host_community
@@ -199,7 +234,8 @@ module BetterTogether
 
     def membership_requests_enabled?(platform: primary_platform || ::BetterTogether::Platform.find_by(host: true))
       ActiveModel::Type::Boolean.new.cast(self[:allow_membership_requests]) &&
-        ActiveModel::Type::Boolean.new.cast(platform&.allow_membership_requests?)
+        ActiveModel::Type::Boolean.new.cast(platform&.allow_membership_requests?) &&
+        !background?
     end
 
     # Resize the cover image to specific dimensions
@@ -274,6 +310,20 @@ module BetterTogether
                  message: "must match the host platform privacy ('#{platform.privacy}')")
     end
 
+    # The creator holds an explicit, visible Organizer membership, so access follows the role and can be
+    # handed off or revoked like anyone else's. Idempotent; skipped when the role set is not seeded yet.
+    def grant_creator_organizer_membership
+      return if creator.blank?
+
+      role = Role.find_default('community_organizer', platform: platform)
+      return if role.blank?
+
+      person_community_memberships.find_or_create_by!(member: creator, role:) do |membership|
+        membership.status = 'active'
+        membership.skip_notifications = true
+      end
+    end
+
     def create_default_calendar
       calendar_identifier = "default-#{identifier}"
       calendar = build_default_calendar(calendar_identifier)
@@ -285,8 +335,9 @@ module BetterTogether
 
     def build_default_calendar(calendar_identifier)
       calendars.find_or_initialize_by(identifier: calendar_identifier).tap do |calendar|
-        # Calendar slugs are globally unique, so the default calendar also needs
-        # a deterministic unique slug rather than the shared "default" slug.
+        # Same platform as the community, so its identifier is unique per platform; the slug
+        # is deterministic rather than the shared "default" slug.
+        calendar.platform_id ||= platform_id
         calendar.slug = calendar_identifier if calendar.slug.blank?
         calendar.name = 'Default' if calendar.name.blank?
         calendar.description = I18n.t(

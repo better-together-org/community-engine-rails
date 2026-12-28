@@ -105,7 +105,12 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
     end
 
     context 'when authenticated as platform manager' do
-      before { post url, params: payload, headers: manager_headers }
+      before do
+        # Platform managers pick from the platform's members.
+        create(:better_together_person_platform_membership,
+               member: target_person, joinable: BetterTogether::Platform.find_by!(host: true), status: 'active')
+        post url, params: payload, headers: manager_headers
+      end
 
       it 'returns created status' do
         expect(response).to have_http_status(:created)
@@ -118,12 +123,58 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
       end
     end
 
+    context 'when an organizer adds a person they may not see' do
+      let(:target_person) { create(:better_together_person) }
+      let!(:community_manager_membership) { make_community_organizer(regular_user, community) }
+
+      it 'creates nothing' do
+        expect { post url, params: payload, headers: regular_headers }
+          .not_to change(BetterTogether::PersonCommunityMembership, :count)
+      end
+    end
+
+    context 'when an organizer adds a person they may see' do
+      let(:target_person) { create(:better_together_person, privacy: 'public') }
+      let!(:community_manager_membership) { make_community_organizer(regular_user, community) }
+
+      it 'creates the membership' do
+        post url, params: payload, headers: regular_headers
+
+        expect(response).to have_http_status(:created)
+      end
+    end
+
     context 'when not authenticated' do
       before { post url, params: payload, headers: jsonapi_headers }
 
       it 'returns unauthorized status' do
         expect(response).to have_http_status(:unauthorized)
       end
+    end
+  end
+
+  describe 'what a community organizer can read' do
+    let(:organizer_user) { create(:better_together_user, :confirmed) }
+    let(:organizer_headers) { api_auth_headers(organizer_user, token: api_sign_in_and_get_token(organizer_user)) }
+    let!(:managed_membership) do
+      create(:better_together_person_community_membership, member: target_person, joinable: community, role: role)
+    end
+    let!(:unrelated_membership) { create(:better_together_person_community_membership) }
+
+    before { make_community_organizer(organizer_user, community) }
+
+    it 'lists the memberships of the communities they manage and no others', :aggregate_failures do
+      get '/api/v1/person_community_memberships', headers: organizer_headers
+
+      ids = JSON.parse(response.body).fetch('data').pluck('id')
+      expect(ids).to include(managed_membership.id)
+      expect(ids).not_to include(unrelated_membership.id)
+    end
+
+    it 'does not show a membership from a community they do not manage' do
+      get "/api/v1/person_community_memberships/#{unrelated_membership.id}", headers: organizer_headers
+
+      expect(response).to have_http_status(:not_found)
     end
   end
 
@@ -135,7 +186,7 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
     let(:url) { "/api/v1/people/#{target_person.id}/relationships/communities" }
 
     context 'when authenticated' do
-      before { get url, headers: manager_headers }
+      before { get url, headers: regular_headers }
 
       it 'returns success status' do
         expect(response).to have_http_status(:ok)
@@ -168,6 +219,26 @@ RSpec.describe 'BetterTogether::Api::V1::PersonCommunityMemberships', :no_auth d
         ids = Array(json['data']).map { |d| d['id'] }
         expect(ids).to include(target_person.id)
       end
+    end
+  end
+
+  describe BetterTogether::Api::V1::PersonCommunityMembershipResource do
+    let(:user) { create(:better_together_user, :confirmed, :platform_manager) }
+    let(:platform) { configure_host_platform }
+    let(:community) { create(:better_together_community, platform:) }
+    let(:other_community) { create(:better_together_community, platform:) }
+    let(:role) { BetterTogether::Role.find_by(identifier: 'community_member') || create(:better_together_role) }
+
+    it 'scopes records to the nested community without filtering on a nonexistent joinable_type column' do
+      inside = create(:better_together_person_community_membership, joinable: community, role:)
+      outside = create(:better_together_person_community_membership, joinable: other_community, role:)
+      Current.platform = platform
+      context = { current_user: user, current_person: user.person, community_id: community.id.to_s }
+
+      records = described_class.records(context:)
+
+      expect(records.to_a).to include(inside)
+      expect(records.to_a).not_to include(outside)
     end
   end
 end

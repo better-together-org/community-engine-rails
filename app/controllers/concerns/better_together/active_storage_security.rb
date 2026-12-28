@@ -37,6 +37,8 @@ module BetterTogether
     # avoids downloading a potentially large file just to check its header.
     CONTENT_SIGNATURE_SNIFF_BYTES = 4096
 
+    include BetterTogether::MediaCacheHeaders
+
     included do
       before_action :verify_content_signature
       before_action :authorize_blob_access
@@ -80,15 +82,20 @@ module BetterTogether
       Rails.logger.warn(
         "[BetterTogether::ActiveStorageSecurity] content signature sniff failed for blob #{blob.id}: #{e.class}: #{e.message}"
       )
+      # Failing open is deliberate, but a storage backend that always fails the
+      # read silently disables this check, so surface it to error reporting.
+      BetterTogether.report_error(e, context: { blob_id: blob.id, check: 'content_signature_sniff' })
       nil
     end
 
     def authorize_blob_access
       return unless @blob.present?
+      return head :not_found unless blob_belongs_to_current_platform?
 
-      record = resolve_authorizable_record(attachment_record_for(@blob))
+      record = authorizable_record_for(@blob)
+      return if performed?
 
-      return if publicly_accessible?(record)
+      return if note_audience(publicly_accessible?(record))
 
       unless user_signed_in?
         head :unauthorized
@@ -98,14 +105,30 @@ module BetterTogether
       enforce_download_policy!(record) if record
     end
 
-    # Returns the first attachment's record, or nil on any error.
+    # Resolves the record a viewer is really reading. A lookup error must not turn into "no record",
+    # because no record means any signed-in viewer passes; fail closed instead.
+    def authorizable_record_for(blob)
+      resolve_authorizable_record(attachment_record_for(blob))
+    rescue StandardError => e
+      Rails.logger.warn("[BetterTogether::ActiveStorageSecurity] record lookup failed for blob #{blob.id}: #{e.class}")
+      BetterTogether.report_error(e, context: { blob_id: blob.id, check: 'blob_record_lookup' })
+      head :forbidden
+      nil
+    end
+
+    # A blob stored on one platform's own service is served only on that platform, so a shared
+    # URL or a mirrored attachment cannot expose it elsewhere. Default-service blobs are unaffected.
+    def blob_belongs_to_current_platform?
+      owner_id = BetterTogether::Storage::TenantService.owner_platform_id(@blob.service_name)
+      owner_id.nil? || ::Current.platform.nil? || owner_id == ::Current.platform.id
+    end
+
+    # Returns the first attachment's record, or nil when the blob has no attachment.
     # A blob may be attached to many records (e.g. via mirror/shared uploads);
     # we check the first one. All attachments of a shared blob should have the
     # same privacy model in practice.
     def attachment_record_for(blob)
       blob.attachments.first&.record
-    rescue StandardError
-      nil
     end
 
     # An inline Trix/rich-text image embed attaches to the ActionText::RichText join
@@ -130,7 +153,7 @@ module BetterTogether
       # policy (evaluated as an anonymous viewer) so markup and media agree.
       return BetterTogether::Content::BlockPolicy.new(nil, record).show? if record.is_a?(BetterTogether::Content::Block)
 
-      record.privacy_public?
+      record.respond_to?(:effective_privacy_public?) ? record.effective_privacy_public? : record.privacy_public?
     end
 
     # The host platform and host community are the site's brand (logo, cover, profile image). They must
@@ -151,32 +174,24 @@ module BetterTogether
       false
     end
 
-    def apply_media_cache_headers
-      return unless @blob.present?
-
-      policy = media_cache_policy_for_blob
-      response.set_header('X-BTS-Cache-Scope', policy.cache_scope)
-
-      return if policy.public?
-
-      response.headers['Cache-Control'] = BetterTogether::MediaCachePolicy::PRIVATE_CACHE_CONTROL
-    end
-
-    def media_cache_policy_for_blob
-      BetterTogether::MediaCachePolicy.for_blob(@blob)
-    end
-
-    # Runs the record's Pundit policy #download? check if it exists.
-    # Renders 403 on denial; silently passes if the policy has no download? method
-    # (other controllers are responsible for those resource types).
-    def enforce_download_policy!(record)
+    # Runs the record's Pundit policy #download? check, or #show? when the policy defines no
+    # download?, so a viewer who may not see a record cannot fetch its media. A record with no
+    # policy at all is left to the controller that owns that resource type.
+    def enforce_download_policy!(record, attachment_name = @blob.try(:attachments)&.first&.name)
       policy = Pundit.policy(current_user, record)
-      return unless policy.respond_to?(:download?)
-      return if policy.download?
+      return if download_allowed?(policy, attachment_name)
 
       head :forbidden
     rescue Pundit::NotAuthorizedError
       head :forbidden
+    end
+
+    # Asks the policy, per attachment if it can; allows only when it defines no check at all.
+    def download_allowed?(policy, attachment_name)
+      return policy.download_attachment?(attachment_name) if policy.class.method_defined?(:download_attachment?)
+
+      action = %i[download? show?].find { |name| policy.respond_to?(name) }
+      action.nil? || policy.public_send(action)
     end
   end
 end

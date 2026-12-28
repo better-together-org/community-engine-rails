@@ -27,6 +27,9 @@ module BetterTogether
         # an event in no series, +series_identifier+ to read it back.
         attributes :series, :session_of, :series_identifier
 
+        # The settlement the event is located at, read and write (Locatable::SettlementLocation)
+        attribute :settlement_identifier
+
         # Virtual attributes for computed fields
         attribute :local_starts_at
         attribute :local_ends_at
@@ -141,7 +144,7 @@ module BetterTogether
         def may_host?(value)
           person = context[:current_user]&.person
           return false unless person
-          return true if person.permitted_to?('manage_platform')
+          return true if person.platform_manager?
 
           allowed = person.valid_event_host_ids.map(&:to_s)
           parsed_host_ids(value).all? { |id| allowed.include?(id) }

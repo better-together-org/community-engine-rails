@@ -9,7 +9,7 @@ module BetterTogether
     end
 
     def show?
-      public_or_member_scoped_community?(record) || can_manage_platform_settings?
+      public_or_member_scoped_community?(record) || can_manage_platform_settings? || host_operator?
     end
 
     # Gate for the record's attached media (ActiveStorageSecurity#enforce_download_policy!): the same
@@ -30,7 +30,7 @@ module BetterTogether
       host_platform = ::BetterTogether::Platform.find_by(host: true)
       return false unless host_platform
 
-      if record.external?
+      if record.remote?
         user.permitted_to?('manage_network_connections', host_platform) ||
           user.permitted_to?('create_platform', host_platform)
       else
@@ -52,6 +52,13 @@ module BetterTogether
 
     def destroy?
       user.present? && can_manage_platform_settings? && !record.protected? && !record.host?
+    end
+
+    # A full export carries the platform's content and its people, so it is limited to those who manage
+    # this platform and to whoever runs the host it lives on. It is never a standing read of private records
+    # for anyone else, and the archive is only produced on request, not kept in the background.
+    def export_seed?
+      user.present? && (can_manage_platform_settings? || host_operator?)
     end
 
     def available_people?
@@ -102,7 +109,20 @@ module BetterTogether
 
     private
 
+    # Whoever runs the host platform provisions and fleet-manages every tenant (the same audience
+    # as Scope#resolve), so they can open the platform they just created even while it is private.
+    def host_operator?
+      return false unless user.present?
+
+      host_platform = ::BetterTogether::Platform.find_by(host: true)
+      return false unless host_platform && !record.host?
+
+      user.permitted_to?('manage_platform_settings', host_platform) || user.permitted_to?('manage_platform', host_platform)
+    end
+
     def can_manage_platform_settings?(target = record)
+      return false unless user.present?
+
       user.permitted_to?('manage_platform_settings', target) || user.permitted_to?('manage_platform', target)
     end
   end

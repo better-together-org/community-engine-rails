@@ -19,7 +19,7 @@ module BetterTogether
 
         return can_manage_network_connections? if connection_request_agreement?
 
-        participant? || can_manage_joatu?
+        sides_visible? && (participant? || can_manage_joatu?)
       end
 
       def update?
@@ -69,7 +69,7 @@ module BetterTogether
           return platform_scoped if can_manage_joatu?
           return platform_scoped if can_manage_network_connections? && connection_request_agreement_scope?
 
-          public_records = platform_scoped.where(privacy: 'public')
+          public_records = platform_scoped.where(privacy: 'public').within_privacy_ceiling
 
           # Agreements where the agent is either the offer or request creator
           offers = BetterTogether::Joatu::Offer.arel_table
@@ -102,6 +102,13 @@ module BetterTogether
       end
 
       private
+
+      # Agreeing to an offer or request discloses it, so each one named must already be open to the person.
+      def sides_visible?
+        return true unless record.try(:new_record?)
+
+        [record.try(:offer), record.try(:request)].compact.all? { |side| Pundit.policy!(user, side).show? }
+      end
 
       def connection_request_agreement?
         record.request.is_a?(BetterTogether::Joatu::ConnectionRequest)

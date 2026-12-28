@@ -1,18 +1,6 @@
 
 <%- scope = local_assigns[:scope] ? local_assigns[:scope] : BetterTogether::Content::Block.block_name %>
-<% library_uploads = if current_person
-    BetterTogether::Upload
-      .with_creator(current_person)
-      .joins(file_attachment: :blob)
-      .where('active_storage_blobs.content_type LIKE ?', 'image/%')
-      .includes(:content_security_subjects, file_attachment: :blob)
-      .select do |upload|
-        subject = upload.content_security_subjects.detect { |s| s.attachment_name == 'file' }
-        subject.nil? || subject.released_for_human_access?
-      end
-  else
-    []
-  end %>
+<% library_images = BetterTogether::Content::MediaLibrary.new(person: current_person, platform: Current.platform).entries %>
 <div class="image-fields" data-controller="better_together--image-preview better_together--image-library">
   <%= label_tag do %>
     <%= block.class.human_attribute_name('media') %>
@@ -52,22 +40,22 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <% if library_uploads.any? %>
+          <% if library_images.any? %>
             <p class="text-muted small">
               <%= t('better_together.content.blocks.fields.image.library.scope_hint',
-                    default: 'Only your reviewed image uploads are available here.') %>
+                    default: 'Your reviewed image uploads and the public images already used on this platform.') %>
             </p>
             <div class="row g-2">
-              <% library_uploads.each do |upload| %>
+              <% library_images.each do |entry| %>
               <div class="col-3">
-                <% upload_url = storage_proxy_url_for(upload.file) %>
+                <% upload_url = storage_proxy_url_for(entry.blob) %>
                 <button type="button"
                         class="p-0 border-0 bg-transparent w-100"
                         data-action="better_together--image-library#select"
-                        data-signed-id="<%= upload.file.blob.signed_id %>"
+                        data-signed-id="<%= entry.blob.signed_id %>"
                         data-url="<%= upload_url %>"
-                        aria-label="<%= upload.name %>">
-                  <%= image_tag upload_url, class: 'img-fluid', alt: upload.name %>
+                        aria-label="<%= entry.label %>">
+                  <%= image_tag upload_url, class: 'img-fluid', alt: entry.label %>
                 </button>
               </div>
             <% end %>
@@ -107,6 +95,9 @@
     </div>
     <div class="col mb-3 pb-3 border-bottom">
       <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field', locals: { model: block, attribute: 'attribution_url', scope:, help_text: 'Link to image source (https://...)' } %>
+    </div>
+    <div class="col mb-3 pb-3 border-bottom image-link-url-field">
+      <%= render partial: 'better_together/content/blocks/fields/shared/translatable_string_field', locals: { model: block, attribute: 'link_url', scope:, help_text: t('better_together.content.blocks.fields.image.link_url_help') } %>
     </div>
   </div>
 </div>

@@ -17,6 +17,17 @@ A record is in a place when:
 The scope is built with Arel in `Geography::LocationQueries`. It only narrows a relation, so privacy still comes from
 the policy scope you start from; apply `located_in` to a policy scope, never to `Model.all` for a viewer.
 
+## Setting a record's settlement
+
+Events and communities (and any model that includes `Geography::Locatable::AddressData`) have
+`settlement_identifier`, also a JSON:API attribute on their resources:
+
+- reading it returns the identifier when the location is a settlement, else `null` (a street address reads `null`);
+- writing an identifier locates the record there; an unknown one is a validation error and nothing is created;
+- writing blank or `null` clears a settlement location only (`address_data: null` clears any location), so sending
+  back the `null` read for a street address changes nothing;
+- `settlement_identifier` and `address_data` may be sent together, in either order: the one with a value wins.
+
 ## Inheriting a place
 
 `inherit_location_from(:association)` makes a record with no location row of its own count through the record it

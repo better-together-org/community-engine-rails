@@ -48,10 +48,17 @@ module BetterTogether
         message: 'Steward account created! You can invite the first members now, or skip this step.'
       },
       {
+        name: 'Seed Import',
+        description: 'Optionally import a seed packet, such as an export from another host.',
+        identifier: 'seed_import',
+        step_number: 6,
+        message: 'Members step done! You can import a seed packet now, or skip this step.'
+      },
+      {
         name: 'Review & Launch',
         description: 'Review everything you\'ve set up, then launch the new platform.',
         identifier: 'review_and_launch',
-        step_number: 6,
+        step_number: 7,
         message: 'Almost there! Review your new platform\'s details below, then launch it.'
       }
     ].freeze

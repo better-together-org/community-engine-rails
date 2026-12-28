@@ -64,7 +64,7 @@
           <div class="input-group">
             <%= f.password_field :password, required: true, minlength: min_password_length,
                   class: "form-control#{' is-invalid' if @form.errors[:password].any?}",
-                  data: { action: 'blur->better_together--form-validation#checkValidity', 'better_together--form-validation-min-length-value': min_password_length, target: 'better_together--password-toggle.field' } %>
+                  data: { action: 'blur->better_together--form-validation#checkValidity', target: 'better_together--password-toggle.field' }, 'data-better_together--form-validation-min-length-value': min_password_length %>
             <button type="button" data-action="click->better_together--password-toggle#password" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="<%= t('devise.sessions.new.password.toggle') %>">
               <i class="password-field-icon-1 far fa-eye-slash" data-target="better_together--password-toggle.icon"></i>
             </button>
@@ -83,7 +83,7 @@
           <div class="input-group">
             <%= f.password_field :password_confirmation, required: true, minlength: min_password_length,
                   class: "form-control#{' is-invalid' if @form.errors[:password_confirmation].any?}",
-                  data: { action: 'blur->better_together--form-validation#checkValidity', 'better_together--form-validation-min-length-value': min_password_length, target: 'better_together--password-toggle.field' } %>
+                  data: { action: 'blur->better_together--form-validation#checkValidity', target: 'better_together--password-toggle.field' }, 'data-better_together--form-validation-min-length-value': min_password_length %>
             <button type="button" data-action="click->better_together--password-toggle#password" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="<%= t('devise.sessions.new.password.toggle') %>">
               <i class="password-field-icon-1 far fa-eye-slash" data-target="better_together--password-toggle.icon"></i>
             </button>
@@ -124,9 +124,9 @@
             <%= person_form.text_field :identifier, required: true,
                   class: "form-control#{' is-invalid' if @form.errors[:identifier].any?}",
                   data: { 
-                    better_together__profile_url_preview_target: 'input',
                     action: 'input->better_together--profile-url-preview#updatePreview'
-                  } %>
+                  },
+                  'data-better_together--profile-url-preview-target': 'input' %>
             <small class="form-text text-muted">
               <%= t('.fields.identifier.help') %>
             </small>

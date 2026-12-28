@@ -73,10 +73,10 @@ module BetterTogether
       end
 
       def perform(geocodable)
-        coords = geocodable.geocode
-        return unless coords
+        resolution = Geocoding::Resolver.call(geocodable)
+        return unless resolution.coordinates
 
-        stash_raw_geocode_result(geocodable)
+        stash_raw_geocode_result(geocodable, resolution)
         geocodable.save
 
         geocodable.resolve_geographic_hierarchy! if geocodable.respond_to?(:resolve_geographic_hierarchy!)
@@ -87,16 +87,15 @@ module BetterTogether
 
       private
 
-      # Geocoder's #geocode only returns coordinates, not the full raw provider result. This
-      # re-queries (a cache hit, per config/initializers/geocoder.rb's Rails.cache-backed
-      # cache store) to capture ISO country_code/etc. for HierarchyResolutionJob's fallback.
-      def stash_raw_geocode_result(geocodable)
+      # The resolver returns the raw provider result (ISO country_code etc.) that
+      # HierarchyResolutionJob falls back on, plus which geocoder answered.
+      def stash_raw_geocode_result(geocodable, resolution)
         return unless geocodable.respond_to?(:geocoding_string) && geocodable.respond_to?(:space)
+        return unless resolution.result
 
-        result = Geocoder.search(geocodable.geocoding_string).first
-        return unless result
-
-        geocodable.space.metadata = geocodable.space.metadata.merge('geocode' => result.data)
+        stored = resolution.result
+        stored = stored.merge('geocode_source' => resolution.geocoder) unless resolution.geocoder == Geocoding::Resolver::DEFAULT_LABEL
+        geocodable.space.metadata = geocodable.space.metadata.merge('geocode' => stored)
       end
     end
   end

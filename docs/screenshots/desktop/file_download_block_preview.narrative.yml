@@ -1,0 +1,13 @@
+---
+title: File download block with preview
+audience:
+- visitor
+- editor
+journey_step: As a visitor, I see what the document looks like.
+callouts:
+- :id: preview
+  :title: First page preview
+  :description: Shown instead of the file icon.
+accessibility_notes: Decorative image with empty alt text; the title is the link.
+slug: file_download_block_preview
+device: desktop

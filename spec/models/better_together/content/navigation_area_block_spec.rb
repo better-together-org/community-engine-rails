@@ -38,6 +38,17 @@ module BetterTogether
           block.navigation_area_id = SecureRandom.uuid
           expect(block.navigation_area).to be_nil
         end
+
+        it "finds only areas of the block's own platform", :aggregate_failures do
+          area = create(:better_together_navigation_area)
+          block.navigation_area_id = area.id
+
+          block.platform = area.platform
+          expect(block.navigation_area).to eq(area)
+
+          block.platform = create(:better_together_platform)
+          expect(block.navigation_area).to be_nil
+        end
       end
     end
   end

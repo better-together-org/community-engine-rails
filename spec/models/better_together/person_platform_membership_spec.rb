@@ -28,7 +28,7 @@ RSpec.describe BetterTogether::PersonPlatformMembership do
     it 'defines status enum with correct values and defaults' do
       expect(person_platform_membership)
         .to define_enum_for(:status)
-        .with_values(pending: 'pending', active: 'active')
+        .with_values(pending: 'pending', active: 'active', suspended: 'suspended', ended: 'ended')
         .backed_by_column_of_type(:string)
         .with_default('pending')
     end
@@ -235,6 +235,24 @@ RSpec.describe BetterTogether::PersonPlatformMembership do
       membership.update!(updated_at: 1.day.from_now)
 
       expect(Noticed::Notification.count).to eq(initial_count)
+    end
+  end
+
+  describe 'role platform', :strict_role_platform do
+    it 'rejects a role that belongs to a different platform' do
+      platform = create(:better_together_platform)
+      other_role = create(:better_together_role, :platform_role, platform: create(:better_together_platform))
+      membership = build(:better_together_person_platform_membership, joinable: platform, role: other_role)
+
+      expect(membership).not_to be_valid
+      expect(membership.errors[:role]).to be_present
+    end
+
+    it 'accepts a role from the membership platform' do
+      platform = create(:better_together_platform)
+      role = create(:better_together_role, :platform_role, platform:)
+
+      expect(build(:better_together_person_platform_membership, joinable: platform, role:)).to be_valid
     end
   end
 end

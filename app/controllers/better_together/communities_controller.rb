@@ -2,6 +2,7 @@
 
 module BetterTogether
   class CommunitiesController < FriendlyResourceController # rubocop:todo Style/Documentation, Metrics/ClassLength
+    include AssignablePeople
     include InvitationTokenAuthorization
     include NotificationReadable
     include ChecksRequiredAgreements
@@ -10,9 +11,8 @@ module BetterTogether
 
     # Prepend resource instance setting for privacy check
     # rubocop:todo Metrics/ClassLength
-    # rubocop:todo Lint/CopDirectiveSyntax
+    # rubocop:todo-next Lint/CopDirectiveSyntax
     prepend_before_action :set_resource_instance, only: %i[show edit update destroy]
-    # rubocop:enable Lint/CopDirectiveSyntax
     # rubocop:enable Metrics/ClassLength
     prepend_before_action :set_community_for_privacy_check, only: [:show]
     prepend_before_action :process_community_invitation_token, only: %i[show]
@@ -24,7 +24,7 @@ module BetterTogether
     # GET /communities
     def index
       authorize resource_class
-      @communities = policy_scope(resource_collection).includes(community_index_includes)
+      @communities = policy_scope(resource_collection).foreground.includes(community_index_includes)
     end
 
     # GET /communities/1
@@ -153,6 +153,8 @@ module BetterTogether
     end
 
     def set_membership_request_review_state
+      return @membership_request_review_allowed = false if @community.background?
+
       sample_request = BetterTogether::Joatu::MembershipRequest.new(target: @community, status: 'open')
       @membership_request_review_allowed = policy(sample_request).approve?
       return unless @membership_request_review_allowed
@@ -164,6 +166,12 @@ module BetterTogether
 
     def resource_class
       ::BetterTogether::Community
+    end
+
+    # Two platforms can share a community slug: this platform's community wins. A slug that only
+    # another platform owns still resolves, as it did before.
+    def find_by_translatable(**)
+      super(**, collection: resource_collection.in_current_platform) || super
     end
 
     def resource_collection
@@ -211,7 +219,7 @@ module BetterTogether
     end
 
     def find_community_invitation(token)
-      BetterTogether::CommunityInvitation.pending.not_expired.find_by(token: token)
+      BetterTogether::CommunityInvitation.redeemable_on(Current.platform).pending.not_expired.find_by(token: token)
     end
 
     def store_valid_community_invitation(token, invitation)
@@ -264,7 +272,7 @@ module BetterTogether
     end
 
     def handle_valid_invitation_token(token)
-      invitation = ::BetterTogether::CommunityInvitation.pending.not_expired.find_by(token: token)
+      invitation = ::BetterTogether::CommunityInvitation.redeemable_on(Current.platform).pending.not_expired.find_by(token: token)
       unless invitation&.invitable.present?
         render_not_found
         return true # Return true to stop further processing
@@ -282,7 +290,7 @@ module BetterTogether
     end
 
     def load_community_safely
-      @community || resource_class.friendly.find(params[:id])
+      @community || resource_class.friendly_find_in_platform(params[:id])
     rescue ActiveRecord::RecordNotFound
       nil
     end
@@ -306,6 +314,7 @@ module BetterTogether
 
     def load_community_roles_data
       @community_roles = BetterTogether::Role
+                         .for_platform(@community.platform)
                          .where(resource_type: 'BetterTogether::Community')
                          .includes(:string_translations, :resource_permissions)
                          .order(:position)
@@ -329,13 +338,21 @@ module BetterTogether
       @community_quotas = @community.quotas.includes(:quota_balances)
     end
 
+    # Ended and suspended memberships are history, shown only to people who manage members.
+    def visible_community_memberships
+      memberships = @community.person_community_memberships
+      return memberships if policy(BetterTogether::PersonCommunityMembership.new(joinable: @community)).edit?
+
+      memberships.current
+    end
+
     def load_community_memberships
-      @community_memberships = @community.person_community_memberships
-                                         .includes(
-                                           :joinable,
-                                           { role: [:string_translations] },
-                                           community_role_member_includes
-                                         )
+      @community_memberships = visible_community_memberships
+                               .includes(
+                                 :joinable,
+                                 { role: [:string_translations] },
+                                 community_role_member_includes
+                               )
     end
 
     def community_role_member_includes

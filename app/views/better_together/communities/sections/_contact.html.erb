@@ -1,0 +1,3 @@
+<div id="contact" class="tab-pane fade" role="tabpanel" aria-labelledby="contact-tab">
+  <%= render partial: 'better_together/contact_details/about_section', locals: { contactable: @resource, include_heading: false, include_private: policy(@resource).update? } %>
+</div>

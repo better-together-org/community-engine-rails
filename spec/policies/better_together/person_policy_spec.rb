@@ -7,12 +7,12 @@ RSpec.describe BetterTogether::PersonPolicy do
     user = create(:better_together_user, :confirmed)
     BetterTogether::PersonPlatformMembership.create!(
       joinable: platform, member: user.person,
-      role: BetterTogether::Role.find_by(identifier: 'platform_steward'), status: 'active'
+      role: BetterTogether::Role.find_default('platform_steward', platform:), status: 'active'
     )
     user
   end
 
-  # rubocop:disable Metrics/AbcSize
+  # rubocop:disable-next Metrics/AbcSize
   def grant_platform_permission(user, permission_identifier)
     BetterTogether::AccessControlBuilder.seed_data
 
@@ -27,7 +27,6 @@ RSpec.describe BetterTogether::PersonPolicy do
     membership.save!
     user.person.touch
   end
-  # rubocop:enable Metrics/AbcSize
 
   let(:platform_manager) { create(:better_together_user, :confirmed, :platform_manager) }
   let(:people_reviewer) { create(:better_together_user, :confirmed) }
@@ -57,8 +56,8 @@ RSpec.describe BetterTogether::PersonPolicy do
   end
 
   describe '#create?' do
-    it 'allows platform managers' do
-      expect(described_class.new(platform_manager, BetterTogether::Person).create?).to be true
+    it 'denies platform managers without the opt-in create_person grant (PD-2)' do
+      expect(described_class.new(platform_manager, BetterTogether::Person).create?).to be false
     end
 
     it 'allows an explicit create_person permission holder' do
@@ -154,6 +153,46 @@ RSpec.describe BetterTogether::PersonPolicy do
         expect(resolved).not_to include(blocked_person, blocker_person)
         expect(resolved).to include(public_person, private_person)
       end
+    end
+  end
+
+  describe 'AssignableScope' do
+    let(:host_platform) { BetterTogether::Platform.find_by(host: true) }
+    let(:private_member) { create(:better_together_person, privacy: 'private', platform: host_platform) }
+
+    let(:assignable_for) { ->(user) { described_class::AssignableScope.new(user, BetterTogether::Person).resolve } }
+
+    before do
+      BetterTogether::PersonPlatformMembership.create!(
+        joinable: host_platform, member: private_member,
+        role: BetterTogether::Role.find_default('platform_steward', platform: host_platform), status: 'active'
+      )
+    end
+
+    it 'offers the platform members to a manager of that platform' do
+      expect(assignable_for.call(steward_of(host_platform))).to include(private_member)
+    end
+
+    it 'does not count a management role held on another platform' do
+      expect(assignable_for.call(steward_of(create(:better_together_platform)))).not_to include(private_member)
+    end
+
+    it 'builds picker labels in the same number of queries however many people there are' do
+      viewer = create(:better_together_user, :confirmed)
+      queries = lambda do
+        count = 0
+        counter = ->(*, payload) { count += 1 unless %w[SCHEMA TRANSACTION].include?(payload[:name]) || payload[:cached] }
+        ActiveSupport::Notifications.subscribed(counter, 'sql.active_record') do
+          assignable_for.call(viewer).map(&:select_option_title)
+        end
+        count
+      end
+      create(:better_together_person, privacy: 'public')
+      queries.call
+      few = queries.call
+      create_list(:better_together_person, 3, privacy: 'public')
+
+      expect(queries.call).to eq(few)
     end
   end
 

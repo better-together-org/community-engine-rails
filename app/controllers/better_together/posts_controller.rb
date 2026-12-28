@@ -2,7 +2,7 @@
 
 module BetterTogether
   # CRUD for BetterTogether::Post
-  # rubocop:disable Metrics/ClassLength
+  # rubocop:disable-next Metrics/ClassLength
   class PostsController < FriendlyResourceController
     include PostsIndexPreload
     include ChecksRequiredAgreements
@@ -91,6 +91,7 @@ module BetterTogether
       author_ids = ::BetterTogether::Authorship
                    .where(
                      authorable_type: resource_class.name,
+                     authorable_id: credited_post_ids,
                      author_type: 'BetterTogether::Person',
                      role: ::BetterTogether::Authorship::AUTHOR_ROLE
                    )
@@ -102,6 +103,15 @@ module BetterTogether
                  .i18n
                  .includes(:string_translations, profile_image_attachment: :blob)
                  .order(:name)
+    end
+
+    # The author filter names people, so it draws only on posts the viewer may see and that show their contributors.
+    def credited_post_ids
+      policy_scoped_resources.except(:includes, :preload, :eager_load, :order)
+                             .preload(:community, platform: :community)
+                             .to_a
+                             .select(&:contributors_display_visible?)
+                             .map(&:id)
     end
 
     # NOTE: intentionally NOT built on resource_class.permitted_attributes —
@@ -133,7 +143,7 @@ module BetterTogether
       community_id = params[:community_id].presence
       return if community_id.blank?
 
-      BetterTogether::Community.friendly.find(community_id)
+      BetterTogether::Community.friendly_find_in_platform(community_id)
     rescue ActiveRecord::RecordNotFound
       nil
     end
@@ -151,5 +161,4 @@ module BetterTogether
       community_context ? [community_context.id] : []
     end
   end
-  # rubocop:enable Metrics/ClassLength
 end

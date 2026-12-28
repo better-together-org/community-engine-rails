@@ -1,0 +1,83 @@
+{
+  "name": "platform_seed_export",
+  "device": "desktop",
+  "url": "/en/platforms/platform-020261a6fc3f50ab0b9e",
+  "title": "Zboncak Group 77fc2c | Platforms | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "platform_seed_export",
+  "flow": "platform_seed_export",
+  "source_spec": "./spec/docs_screenshots/better_together/platform_seed_export_spec.rb",
+  "callouts": [
+    {
+      "selector": "#seed-export-download-btn",
+      "title": "Download",
+      "bullets": [
+        "The packet can be imported when provisioning a platform on another host."
+      ],
+      "target": {
+        "x": 96.5,
+        "y": 1176.0,
+        "width": 138.921875,
+        "height": 31.0,
+        "right": 235.421875,
+        "bottom": 1207.0,
+        "center_x": 165.9609375,
+        "center_y": 1191.5
+      },
+      "avoid": {
+        "x": 96.5,
+        "y": 1176.0,
+        "width": 138.921875,
+        "height": 31.0,
+        "right": 235.421875,
+        "bottom": 1207.0,
+        "center_x": 165.9609375,
+        "center_y": 1191.5
+      },
+      "placement": {
+        "side": "right",
+        "x": 255.42,
+        "y": 1112.5,
+        "width": 380,
+        "height": 158,
+        "score": 1204.578125
+      }
+    },
+    {
+      "selector": "#seed-export-start-btn",
+      "title": "Prepare export",
+      "bullets": [
+        "Builds a fresh packet. Only the newest one is kept."
+      ],
+      "target": {
+        "x": 96.5,
+        "y": 1207.0,
+        "width": 121.59375,
+        "height": 31.0,
+        "right": 218.09375,
+        "bottom": 1238.0,
+        "center_x": 157.296875,
+        "center_y": 1222.5
+      },
+      "avoid": {
+        "x": 96.5,
+        "y": 1207.0,
+        "width": 121.59375,
+        "height": 31.0,
+        "right": 218.09375,
+        "bottom": 1238.0,
+        "center_x": 157.296875,
+        "center_y": 1222.5
+      },
+      "placement": {
+        "side": "right",
+        "x": 238.09,
+        "y": 24,
+        "width": 380,
+        "height": 132,
+        "score": 0
+      }
+    }
+  ]
+}

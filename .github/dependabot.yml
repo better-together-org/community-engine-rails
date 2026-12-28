@@ -1,6 +1,9 @@
 version: 2
 updates:
   - package-ecosystem: bundler
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     directory: "/"
     schedule:
       interval: daily
@@ -12,6 +15,9 @@ updates:
         - "*"
     target-branch: main
   - package-ecosystem: bundler
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     directory: "/"
     schedule:
       interval: weekly
@@ -26,6 +32,9 @@ updates:
       versions:
       - ">= 8.1.0"
   - package-ecosystem: bundler
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     directory: "/"
     schedule:
       interval: weekly
@@ -36,6 +45,9 @@ updates:
         - patch
     target-branch: compat/rails-8.0
   - package-ecosystem: bundler
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     directory: "/"
     schedule:
       interval: weekly
@@ -46,6 +58,8 @@ updates:
         - patch
     target-branch: compat/rails-8.1
   - package-ecosystem: github-actions
+    cooldown:
+      default-days: 7
     directory: "/"
     schedule:
       interval: weekly

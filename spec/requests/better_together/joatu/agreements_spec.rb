@@ -6,7 +6,7 @@ require 'rails_helper'
 RSpec.describe 'BetterTogether::Joatu::Agreements', :as_user do
   let(:user) { find_or_create_test_user('user@example.test', 'SecureTest123!@#', :user) }
   let(:person) { user.person }
-  let(:offer) { create(:joatu_offer) }
+  let(:offer) { create(:joatu_offer, privacy: 'public') }
   let(:request_record) { create(:joatu_request, creator: person) }
   let(:valid_attributes) { { offer_id: offer.id, request_id: request_record.id, terms: 'terms', value: 'value' } }
   let(:agreement) { create(:joatu_agreement, offer: offer, request: request_record) }

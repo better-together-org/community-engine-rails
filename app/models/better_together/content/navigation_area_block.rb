@@ -16,10 +16,18 @@ module BetterTogether
         super + %i[navigation_area_id]
       end
 
+      def self.seed_references
+        { navigation_area: { to: :navigation_area, many: false } }
+      end
+
+      def navigation_area=(record)
+        self.navigation_area_id = record&.id.to_s
+      end
+
       def navigation_area
         return nil if navigation_area_id.blank?
 
-        BetterTogether::NavigationArea.find_by(id: navigation_area_id)
+        platform_records(BetterTogether::NavigationArea).find_by(id: navigation_area_id)
       end
     end
   end

@@ -73,7 +73,9 @@ module BetterTogether
     end
 
     def visible_records_for(model_class, records)
-      visible_ids = stripped_policy_scope(model_class).where(id: records.map(&:id)).pluck(:id)
+      scope = stripped_policy_scope(model_class)
+      scope = scope.foreground if model_class <= BetterTogether::Community
+      visible_ids = scope.where(id: records.map(&:id)).pluck(:id)
       records.select { |record| visible_ids.include?(record.id) }
     rescue ActiveRecord::EagerLoadPolymorphicError, Pundit::Error, NoMethodError
       records.select { |record| search_record_visible?(record) }
@@ -86,11 +88,11 @@ module BetterTogether
       scoped_records
     end
 
+    # Used only when the policy check itself errors. A record that cannot say it is public is hidden.
     def public_search_record?(record)
-      privacy_visible = !record.respond_to?(:privacy_public?) || record.privacy_public?
-      publish_visible = !record.respond_to?(:published?) || record.published?
+      return false unless record.respond_to?(:effective_privacy_public?) && record.effective_privacy_public?
 
-      privacy_visible && publish_visible
+      !record.respond_to?(:published?) || record.published?
     end
   end
 end

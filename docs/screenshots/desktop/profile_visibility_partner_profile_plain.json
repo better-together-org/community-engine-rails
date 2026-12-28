@@ -1,0 +1,11 @@
+{
+  "name": "profile_visibility_partner_profile_plain",
+  "device": "desktop",
+  "url": "/en/p/person-97f8a6b8ce27a6c2ff54",
+  "title": "404 - Page Not Found | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_conversation_spec.rb"
+}

@@ -22,6 +22,8 @@ module BetterTogether
       before_action :authenticate_api_user!, unless: :oauth2_authenticated?
       prepend_before_action :enforce_agent_credential, if: :oauth2_authenticated?
       around_action :with_current_agent_context
+      include BetterTogether::Api::ToManyWriteGuard
+      include BetterTogether::Api::IdentityLinkGuard
 
       # Override JSONAPI's handle_exceptions to convert Pundit errors to 404
       def handle_exceptions(exception)
@@ -45,7 +47,8 @@ module BetterTogether
       # Check if the current request is authenticated via OAuth2 token
       # @return [Boolean]
       def oauth2_authenticated?
-        doorkeeper_token.present? && doorkeeper_token.accessible?
+        doorkeeper_token.present? && doorkeeper_token.accessible? &&
+          doorkeeper_token.application&.usable_on?(Current.platform) == true
       rescue StandardError
         false
       end
