@@ -1,0 +1,11 @@
+{
+  "name": "profile_sections_community_plain",
+  "device": "desktop",
+  "url": "/en/c/community-cfe41017aad11e079e6e",
+  "title": "Harbour Arts Collective | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "profile_sections",
+  "flow": "profile_sections_community_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_section_tabs_spec.rb"
+}

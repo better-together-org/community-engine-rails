@@ -1,0 +1,46 @@
+{
+  "name": "joatu_match_list",
+  "device": "mobile",
+  "url": "/en/exchange/offers/lend-a-ladder",
+  "title": "Lend a ladder | Offers | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "joatu_match_privacy",
+  "flow": "joatu_match_list",
+  "source_spec": "./spec/docs_screenshots/better_together/joatu_match_privacy_spec.rb",
+  "callouts": [
+    {
+      "selector": "#joatu-match-list",
+      "title": "Only matches the viewer can open",
+      "bullets": [],
+      "target": {
+        "x": 0.0,
+        "y": 512.390625,
+        "width": 500.0,
+        "height": 124.0,
+        "right": 500.0,
+        "bottom": 636.390625,
+        "center_x": 250.0,
+        "center_y": 574.390625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 512.390625,
+        "width": 500.0,
+        "height": 124.0,
+        "right": 500.0,
+        "bottom": 636.390625,
+        "center_x": 250.0,
+        "center_y": 574.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 656.39,
+        "width": 270.0,
+        "height": 112,
+        "score": 620.609375
+      }
+    }
+  ]
+}

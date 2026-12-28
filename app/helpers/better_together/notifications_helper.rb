@@ -95,7 +95,9 @@ module BetterTogether
     # Check if a notification should use fragment caching
     def should_cache_notification?(notification)
       # Only cache if the notification and its record are present and have cache keys
+      # Match notifications check the viewer's access on every render.
       notification.present? &&
+        !notification.event.is_a?(BetterTogether::Joatu::MatchNotifier) &&
         notification.event&.record.present? &&
         notification.respond_to?(:cache_key_with_version)
     end

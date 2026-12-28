@@ -52,6 +52,12 @@ personas:
 
 # `na` marks a persona and state pair that cannot exist (a record owner viewing someone else's record).
 states:
+  settings_on:
+    label: Developer settings on
+    description: The platform has developer settings switched on.
+  settings_off:
+    label: Developer settings off
+    description: The platform has developer settings switched off.
   public:
     label: Public
     description: Privacy is public.
@@ -67,6 +73,12 @@ states:
   claimed:
     label: Claimed
     description: A person with a confirmed linked user (see Person#claimed?). The probe fixture is a public profile; only the person edits it, never a standing role.
+  background:
+    label: Background
+    description: A community that is only plumbing for a person or host-app record (see BackgroundCommunityOwner). The probe fixture is a person's own community.
+  unowned:
+    label: No recorded owner
+    description: A private record with no creator, for example a file brought in by a seed or migration.
   hidden:
     label: Hidden
     description: Soft-hidden or suspended by moderation. No pilot resource has this state yet.

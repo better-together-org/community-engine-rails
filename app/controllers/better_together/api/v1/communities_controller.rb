@@ -6,6 +6,10 @@ module BetterTogether
       # JSONAPI resource for communities
       # Provides API equivalent functionality to BetterTogether::CommunitiesController
       class CommunitiesController < BetterTogether::Api::ApplicationController
+        def context
+          super.merge(community_listing: action_name == 'index')
+        end
+
         # GET /api/v1/communities
         # Equivalent to HTML index action
         # Shows all communities - policy scope filters by privacy and permissions

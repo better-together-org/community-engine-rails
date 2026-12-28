@@ -1,0 +1,11 @@
+{
+  "name": "joatu_match_notifications_plain",
+  "device": "desktop",
+  "url": "/en/notifications",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "joatu_match_privacy",
+  "flow": "joatu_match_notifications",
+  "source_spec": "./spec/docs_screenshots/better_together/joatu_match_privacy_spec.rb"
+}

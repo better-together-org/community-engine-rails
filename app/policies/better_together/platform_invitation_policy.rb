@@ -10,7 +10,7 @@ module BetterTogether
     end
 
     def create?
-      user.present? && can_manage_platform_members?
+      user.present? && can_manage_platform_members? && record.role_within?(agent)
     end
 
     def destroy?
@@ -18,7 +18,8 @@ module BetterTogether
     end
 
     def resend?
-      user.present? && record.status_pending? && (record.inviter.id == agent.id || can_manage_platform_members?)
+      user.present? && record.status_pending? && (record.inviter.id == agent.id || can_manage_platform_members?) &&
+        record.role_within?(agent)
     end
 
     private

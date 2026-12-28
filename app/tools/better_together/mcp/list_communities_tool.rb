@@ -29,6 +29,7 @@ module BetterTogether
           # - User permissions (platform manager sees all)
           # - Community membership (members see their communities)
           communities = policy_scope(BetterTogether::Community)
+                        .foreground
                         .includes(:person_community_memberships)
 
           # Apply optional privacy filter

@@ -1,7 +1,11 @@
 <%# Shared form fields for resource collection blocks.
     locals: (block:, scope:, temp_id:, resource_class:) -%>
-<%- available_communities = policy_scope(BetterTogether::Community).includes(:string_translations)
-                                                               .sort_by { |community| community.name.to_s.downcase } %>
+<%# A community already chosen stays selectable, so saving the block does not silently drop it. -%>
+<%- visible_communities = policy_scope(BetterTogether::Community)
+    available_communities = visible_communities.foreground
+                                               .or(visible_communities.where(id: block.community_scope_id.presence))
+                                               .includes(:string_translations)
+                                               .sort_by { |community| community.name.to_s.downcase } %>
 
 <div class="resource-block-fields">
   <div class="row row-cols-1 row-cols-sm-2 mb-3">
@@ -18,7 +22,7 @@
 
     <div class="col mb-3">
       <%= label_tag "#{scope}[item_limit]", BetterTogether::Content::Block.human_attribute_name('item_limit', default: 'Max Items'), class: 'form-label' %>
-      <%= number_field_tag "#{scope}[item_limit]", block.item_limit, class: 'form-control', min: 1, max: 50 %>
+      <%= number_field_tag "#{scope}[item_limit]", block.item_limit, class: 'form-control', min: 1, max: block.class.max_item_limit %>
     </div>
   </div>
 

@@ -23,6 +23,11 @@ RSpec.describe 'Community media access', :no_auth do
     Rails.application.routes.url_helpers.rails_storage_proxy_path(record.logo, only_path: true)
   end
 
+  def attached_path(record, name)
+    record.public_send(name).attach(io: StringIO.new(png), filename: "#{name}.png", content_type: 'image/png')
+    Rails.application.routes.url_helpers.rails_storage_proxy_path(record.public_send(name), only_path: true)
+  end
+
   def community_with_privacy(privacy)
     create(:better_together_community, privacy:)
   end
@@ -66,6 +71,27 @@ RSpec.describe 'Community media access', :no_auth do
 
     it 'still serves the host community logo to an anonymous visitor' do
       expect(status_for(media_path(host_platform.community))).to eq(200)
+    end
+  end
+
+  context 'with a private conversation partner (identity only)' do
+    let(:viewer) { create(:better_together_user, :confirmed) }
+    let(:partner) { create(:better_together_person, privacy: 'private') }
+
+    before { create(:better_together_conversation, creator: partner, participants: [partner, viewer.person]) }
+
+    it 'serves the profile picture to the partner but not the cover image' do
+      login_as(viewer, scope: :user)
+
+      expect(status_for(attached_path(partner, :profile_image))).to eq(200)
+      login_as(viewer, scope: :user)
+      expect(status_for(attached_path(partner, :cover_image))).to eq(403)
+    end
+
+    it 'refuses the picture to someone outside the conversation' do
+      login_as(create(:better_together_user, :confirmed), scope: :user)
+
+      expect(status_for(attached_path(partner, :profile_image))).to eq(403)
     end
   end
 end

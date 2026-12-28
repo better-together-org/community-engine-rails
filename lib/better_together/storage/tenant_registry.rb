@@ -48,7 +48,7 @@ module BetterTogether
         return missing(name, &) unless config
 
         stamp = [config.id, config.updated_at.to_f]
-        if entry && entry.stamp == stamp
+        if reusable?(entry, stamp, config)
           entry.checked_at = Time.current
           return entry.service
         end
@@ -56,6 +56,11 @@ module BetterTogether
         service = build_service(name, config)
         @tenant_entries[name] = Entry.new(service, stamp, Time.current)
         service
+      end
+
+      # A name can be repointed without the row changing; a refused endpoint is rebuilt, which raises.
+      def reusable?(entry, stamp, config)
+        entry && entry.stamp == stamp && !config.internal_endpoint_refused?
       end
 
       def build_service(name, config)
