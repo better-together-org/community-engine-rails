@@ -1,0 +1,48 @@
+{
+  "name": "calendar_event_visibility",
+  "device": "mobile",
+  "url": "/en/calendars/3b425fcc-d159-494d-a061-29304490d0bf",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "filter_option_visibility",
+  "flow": "member",
+  "source_spec": "./spec/docs_screenshots/better_together/filter_option_visibility_spec.rb",
+  "callouts": [
+    {
+      "selector": "#calendar-upcoming-events",
+      "title": "Upcoming events",
+      "bullets": [
+        "Lists events you can open."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 723.046875,
+        "width": 485.0,
+        "height": 72.0,
+        "right": 485.0,
+        "bottom": 795.046875,
+        "center_x": 242.5,
+        "center_y": 759.046875
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 723.046875,
+        "width": 485.0,
+        "height": 72.0,
+        "right": 485.0,
+        "bottom": 795.046875,
+        "center_x": 242.5,
+        "center_y": 759.046875
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 571.05,
+        "width": 270.0,
+        "height": 132,
+        "score": 723.046875
+      }
+    }
+  ]
+}

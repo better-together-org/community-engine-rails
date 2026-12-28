@@ -20,6 +20,7 @@ module BetterTogether
       # The communities located here, through the viewer's policy scope so visibility never widens.
       def show
         @located_communities = policy_scope(::BetterTogether::Community)
+                               .foreground
                                .located_in(@geography_settlement)
                                .with_translations
                                .order(:identifier)
@@ -93,8 +94,11 @@ module BetterTogether
 
       private
 
+      # nil when weather is off or this settlement has no active location, which hides the tab.
       def weather_location_for(settlement)
-        ::BetterTogether::Weather::Location.enabled.includes(:source, :current_condition)
+        return unless ::BetterTogether::Weather.feature_enabled?
+
+        ::BetterTogether::Weather::Location.active.includes(:source, :current_condition)
                                            .find_by(settlement: settlement)
       end
 

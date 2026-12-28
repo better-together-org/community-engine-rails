@@ -3,6 +3,9 @@
 module BetterTogether
   # Handles managing conversations
   class ConversationsController < ApplicationController # rubocop:todo Metrics/ClassLength
+    include BetterTogether::MentionPrefetch
+
+    skip_third_party_tracking
     include PerUserThrottling
 
     throttle_per_user :conversation_create, only: :create
@@ -175,6 +178,7 @@ module BetterTogether
 
     def show # rubocop:todo Metrics/MethodLength, Metrics/AbcSize
       authorize @conversation
+      prefetch_mention_visibility(@conversation.participants)
 
       @messages = @conversation.messages.with_all_rich_text.includes(sender: [:string_translations]).order(:created_at)
       @message = @conversation.messages.build

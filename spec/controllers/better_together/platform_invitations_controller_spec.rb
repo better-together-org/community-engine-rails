@@ -150,11 +150,14 @@ RSpec.describe BetterTogether::PlatformInvitationsController, :as_platform_manag
   end
 
   describe 'POST #create' do
+    # A platform manager without manage_community_roles may offer only the member role.
+    let(:member_role) { BetterTogether::Role.find_by!(identifier: 'community_member') }
+
     let(:valid_attributes) do
       {
         invitee_email: 'newuser@example.com',
         message: 'Welcome to our platform!',
-        community_role_id: create(:better_together_role, :community_role).id,
+        community_role_id: member_role.id,
         platform_role_id: create(:better_together_role, :platform_role).id,
         type: 'BetterTogether::PlatformInvitation'
       }
@@ -194,7 +197,7 @@ RSpec.describe BetterTogether::PlatformInvitationsController, :as_platform_manag
       let(:invalid_attributes) do
         {
           invitee_email: '',
-          community_role_id: create(:better_together_role, :community_role).id,
+          community_role_id: member_role.id,
           platform_role_id: create(:better_together_role, :platform_role).id,
           type: 'BetterTogether::PlatformInvitation'
         }
@@ -227,8 +230,9 @@ RSpec.describe BetterTogether::PlatformInvitationsController, :as_platform_manag
     let!(:invitation) { create(:better_together_platform_invitation, invitable: platform, status: 'pending') }
 
     it 'queues the mailer job' do
-      expect(BetterTogether::PlatformInvitationMailerJob).to receive(:perform_later).with(invitation.id)
-      patch :resend, params: { locale: locale, platform_id: platform_slug, id: invitation.id }
+      expect do
+        patch :resend, params: { locale: locale, platform_id: platform_slug, id: invitation.id }
+      end.to have_enqueued_job(BetterTogether::PlatformInvitationMailerJob).with(invitation.id)
     end
 
     it 'redirects to platform invitations index' do

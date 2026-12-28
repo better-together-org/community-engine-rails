@@ -1,0 +1,48 @@
+{
+  "name": "pdf_reader_block",
+  "device": "desktop",
+  "url": "/en/spring-newsletter",
+  "title": "Spring newsletter | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "pdf_reader_block",
+  "flow": "pdf_reader_block",
+  "source_spec": "./spec/docs_screenshots/better_together/pdf_reader_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".pdf-reader-block__actions",
+      "title": "PDF reader",
+      "bullets": [
+        "Read on the page, download, or go full screen."
+      ],
+      "target": {
+        "x": 76.5,
+        "y": 60.0,
+        "width": 1272.0,
+        "height": 38.0,
+        "right": 1348.5,
+        "bottom": 98.0,
+        "center_x": 712.5,
+        "center_y": 79.0
+      },
+      "avoid": {
+        "x": 76.5,
+        "y": 60.0,
+        "width": 1272.0,
+        "height": 38.0,
+        "right": 1348.5,
+        "bottom": 98.0,
+        "center_x": 712.5,
+        "center_y": 79.0
+      },
+      "placement": {
+        "side": "below",
+        "x": 522.5,
+        "y": 118.0,
+        "width": 380,
+        "height": 132,
+        "score": 1359.0
+      }
+    }
+  ]
+}

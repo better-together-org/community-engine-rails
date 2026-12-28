@@ -1,5 +1,5 @@
 <%
-  quota_type_options = BetterTogether::Quotas::Type.keys.map { |key| [key.titleize, key] }
+  quota_type_options = (BetterTogether::Quotas::Type.available_keys(platform) | [quota_grant.quota_type].compact).map { |key| [quota_type_label(key), key] }
 %>
 
 <%= form_with model: [platform, quota_grant], local: true do |form| %>
@@ -34,8 +34,8 @@
                      prompt: t('better_together.quota_grants.form.person_prompt', default: 'Search for a person'),
                      class: 'form-select mb-2',
                      data: {
-                       controller: 'better_together--slim-select',
-                       'better_together--slim-select-options-value': {
+                       controller: 'better_together--slim-select' },
+                     'data-better_together--slim-select-options-value': {
                          ajax: { url: available_people_platform_path(platform) },
                          settings: {
                            searchPlaceholder: t('better_together.quota_grants.form.person_prompt', default: 'Search for a person'),
@@ -44,8 +44,7 @@
                            allowDeselect: true,
                            openPosition: 'down'
                          }
-                       }.to_json
-                     } %>
+                       }.to_json %>
 
       <%= form.label :owner_id,
                      t('better_together.quota_grants.form.community', default: 'Community (if owner type is Community)'),
@@ -53,7 +52,9 @@
       <%
         # Community#name is Mobility-translated, not a real column - .order(:name) would
         # fail at the SQL level, so sort in-memory instead.
-        sorted_communities = BetterTogether::Community.all.sort_by { |community| community.name.to_s }
+        sorted_communities = BetterTogether::Community.foreground
+                                                      .or(BetterTogether::Community.where(id: quota_grant.owner_id))
+                                                      .sort_by { |community| community.name.to_s }
       %>
       <%= select_tag 'quota_grant[owner_id]',
                      options_from_collection_for_select(sorted_communities, :id, :name, quota_grant.owner.is_a?(::BetterTogether::Community) ? quota_grant.owner_id : nil),

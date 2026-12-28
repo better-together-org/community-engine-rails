@@ -5,7 +5,7 @@ module BetterTogether
   # These helpers build UI elements for locale tabs, translation dropdowns
   # and translation indicators used across the admin forms.
   module TranslatableFieldsHelper # rubocop:disable Metrics/ModuleLength
-    # rubocop:disable Metrics/MethodLength, Metrics/AbcSize, Metrics/ParameterLists
+    # rubocop:disable-next Metrics/MethodLength, Metrics/AbcSize, Metrics/ParameterLists
     def translatable_text_field_config(model:, scope:, temp_id:, attribute:, rows:, help_text:, input_options: {})
       resolved_temp_id = temp_id_for(model, temp_id:)
       input_options ||= {}
@@ -37,7 +37,6 @@ module BetterTogether
         data_attributes: data_attributes
       }
     end
-    # rubocop:enable Metrics/MethodLength, Metrics/AbcSize, Metrics/ParameterLists
 
     def translatable_text_field_options(config, locale_attribute)
       options = config[:base_options].deep_dup
@@ -125,13 +124,13 @@ module BetterTogether
           link_to "AI Translate from #{I18n.t("locales.#{available_locale}")}", '#ai-translate',
                   class: 'dropdown-item',
                   data: {
-                    'better_together--translation-target' => 'aiTranslate',
                     action: 'click->better_together--translation#aiTranslateAttribute',
                     'field-id' => "#{unique_locale_attribute}-field",
                     'source-locale' => available_locale,
                     'target-locale' => locale,
                     'base-url' => base_url # Pass the base URL
-                  }
+                  },
+                  'data-better_together--translation-target': 'aiTranslate'
         end
       end
 

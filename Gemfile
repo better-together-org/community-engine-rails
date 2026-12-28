@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.4.12'
+ruby '3.4.13'
 
 gemspec
 
@@ -30,7 +30,7 @@ gem 'pundit-resources', '~> 1.1.4', github: 'better-together-org/pundit-resource
 gem 'rack-protection'
 
 # SSRF protection for outbound HTTP requests
-gem 'rails', ENV.fetch('RAILS_VERSION', '8.1.4')
+gem 'rails', "~> #{ENV.fetch('RAILS_VERSION', '8.1.4')}"
 gem 'ssrf_filter', '~> 1.1'
 
 # Redis for ActionCable and background jobs.
@@ -118,7 +118,7 @@ group :test do
   # WebMock for stubbing external HTTP requests in specs
   gem 'webmock'
   # Coveralls for test coverage reporting
-  gem 'coveralls_reborn', require: false
+  gem 'coveralls_reborn', '>= 1.0', require: false
   # Database cleaner for test database cleaning
   gem 'database_cleaner'
   gem 'database_cleaner-active_record'
@@ -147,5 +147,5 @@ group :test do
   # Shoulda Matchers for simplifying model tests
   gem 'shoulda-matchers'
   # SimpleCov for test coverage analysis
-  gem 'simplecov', require: false
+  gem 'simplecov', '>= 1.3.3', require: false
 end

@@ -4,15 +4,15 @@ module BetterTogether
   # Unified polymorphic controller for managing invitations across all invitable types
   # Handles both authenticated invitation management and token-based invitation acceptance
   class InvitationsController < ApplicationController # rubocop:todo Style/Documentation, Metrics/ClassLength
+    include AssignablePeople
     include PerUserThrottling
 
     throttle_per_user :invitation_create, only: :create
 
     # Token-based invitation handling (public access)
     # rubocop:todo Metrics/ClassLength
-    # rubocop:todo Lint/CopDirectiveSyntax
+    # rubocop:todo-next Lint/CopDirectiveSyntax
     prepend_before_action :find_invitation_by_token, only: %i[show accept decline]
-    # rubocop:enable Lint/CopDirectiveSyntax
     # rubocop:enable Metrics/ClassLength
     skip_before_action :check_platform_privacy, if: -> { @invitation.present? }, only: %i[show accept decline]
 
@@ -71,8 +71,6 @@ module BetterTogether
     end
 
     def available_people
-      skip_policy_scope if can_manage_platform_people?
-
       invited_ids = invited_person_ids
       people = build_available_people_query(invited_ids)
       people = apply_search_filter(people) if params[:search].present?
@@ -130,6 +128,8 @@ module BetterTogether
       existing_invitation = find_existing_invitation
       return unless existing_invitation&.status_declined? && force_resend?
 
+      # The row being reopened is the one that will be sent, so it is the one to authorize.
+      authorize existing_invitation, :resend?
       handle_declined_invitation_resend(existing_invitation)
     end
 
@@ -164,7 +164,9 @@ module BetterTogether
         error_class: NameError
       )
 
-      @invitable_resource = if invitable_class.respond_to?(:friendly)
+      @invitable_resource = if invitable_class.respond_to?(:friendly_find_in_platform)
+                              invitable_class.friendly_find_in_platform(invitable_id)
+                            elsif invitable_class.respond_to?(:friendly)
                               invitable_class.friendly.find(invitable_id)
                             else
                               invitable_class.find(invitable_id)
@@ -219,12 +221,13 @@ module BetterTogether
       invitation_params_hash
     end
 
+    # Only a person the inviter could have picked may be invited by id; anyone else reads as not found.
     def handle_invitee_assignment(invitation_params_hash)
       return unless invitation_params_hash[:invitee_id].present?
 
-      person = BetterTogether::Person.find(invitation_params_hash[:invitee_id])
+      person = assignable_people_scope.find(invitation_params_hash[:invitee_id])
       invitation_params_hash[:invitee] = person
-      invitation_params_hash[:invitee_email] = person.email if person
+      invitation_params_hash[:invitee_email] = person.email
       invitation_params_hash[:locale] = person.locale || invitation_params_hash[:locale]
       invitation_params_hash.delete(:invitee_id)
     end
@@ -268,7 +271,8 @@ module BetterTogether
       respond_to do |format|
         format.html { redirect_to @invitable_resource, notice: success_message(invitation), status: :see_other }
         format.turbo_stream { render_success_turbo_stream(status) }
-        format.json { render json: invitation, status: }
+        # The token accepts the invitation, so it goes only to the invitee.
+        format.json { render json: invitation.as_json(except: 'token'), status: }
       end
     end
 
@@ -385,7 +389,7 @@ module BetterTogether
     def build_available_people_query(invited_ids)
       excluded_ids = @invitation_config.additional_exclusions(@invitable_resource, invited_ids)
 
-      available_people_scope
+      assignable_people_scope
         .joins(:user)
         .where.not(id: excluded_ids)
         .where.not(better_together_users: { email: nil })
@@ -406,44 +410,11 @@ module BetterTogether
             )
     end
 
-    def available_people_scope
-      return current_platform_people_scope if can_manage_platform_people?
-
-      policy_scope(BetterTogether::Person)
-    end
-
-    def can_manage_platform_people?
-      return false unless helpers.current_person
-
-      %w[manage_platform manage_platform_members manage_platform_roles manage_platform_settings].any? do |permission|
-        helpers.current_person.permitted_to?(permission)
-      end
-    end
-
-    def current_platform_people_scope
-      platform = Current.platform || BetterTogether::Platform.find_by(host: true)
-      return BetterTogether::Person.none unless platform
-
-      person_ids = BetterTogether::PersonPlatformMembership
-                   .active
-                   .where(joinable: platform)
-                   .pluck(:member_id)
-
-      if platform.host? && platform.community.present?
-        person_ids |= BetterTogether::PersonCommunityMembership
-                      .active
-                      .where(joinable: platform.community)
-                      .pluck(:member_id)
-      end
-
-      BetterTogether::Person.where(id: person_ids).includes(:string_translations)
-    end
-
     # === Token-based Invitation Access Helpers ===
 
     def find_invitation_by_token
       token = params[:invitation_token].presence || params[:token].presence
-      @invitation = BetterTogether::Invitation.pending.not_expired.find_by(token: token)
+      @invitation = BetterTogether::Invitation.redeemable_on(Current.platform).pending.not_expired.find_by(token: token)
       render_not_found unless @invitation
     end
 

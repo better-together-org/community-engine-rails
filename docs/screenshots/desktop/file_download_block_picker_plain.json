@@ -1,0 +1,11 @@
+{
+  "name": "file_download_block_picker_plain",
+  "device": "desktop",
+  "url": "/en/host/content/blocks/87ce3a46-c447-43da-bfff-4a225578804b/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "file_download_block",
+  "flow": "picker_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/file_download_block_spec.rb"
+}

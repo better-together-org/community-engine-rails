@@ -7,6 +7,12 @@ module BetterTogether
       class CommunityResource < ::BetterTogether::Api::ApplicationResource
         model_name '::BetterTogether::Community'
 
+        # Lists omit background communities; a lookup by id still works (memberships point at them).
+        def self.records(options = {})
+          visible = super
+          options.dig(:context, :community_listing) ? visible.foreground : visible
+        end
+
         # Translated attributes
         attributes :name, :description
 
@@ -25,6 +31,9 @@ module BetterTogether
           address_data contact_data
         ].freeze
         attributes(*WRITE_ONLY)
+
+        # The settlement the community is located at, read and write (Locatable::SettlementLocation)
+        attribute :settlement_identifier
 
         def fetchable_fields
           super - WRITE_ONLY

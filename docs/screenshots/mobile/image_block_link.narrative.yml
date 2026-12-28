@@ -1,0 +1,16 @@
+---
+title: 'Image block: a picture that links to a page'
+audience:
+- member
+- content_editor
+journey_step: As a reader, I click a picture and arrive at the page or address its
+  editor chose.
+callouts:
+- :id: linked_image
+  :title: Image block link
+  :description: The editor sets Link URL on the block; the caption and credit stay
+    as they were.
+accessibility_notes: The picture keeps its alt text, which names the link target for
+  screen readers.
+slug: image_block_link
+device: mobile

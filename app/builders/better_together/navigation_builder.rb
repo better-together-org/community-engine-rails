@@ -30,19 +30,18 @@ module BetterTogether
         end
       end
 
-      # rubocop:todo Metrics/AbcSize
+      # rubocop:todo-next Metrics/AbcSize
       def build_better_together # rubocop:todo Metrics/MethodLength, Metrics/AbcSize, Metrics/BlockLength
-        # rubocop:todo Metrics/BlockLength
+        # rubocop:todo-next Metrics/BlockLength
         with_navigation_touch_suppressed do
           I18n.with_locale(:en) do # rubocop:todo Metrics/BlockLength
             # Create Better Together Nav Area
-            better_together_pages = ::BetterTogether::Page.create!(
+            better_together_pages = seed_platform.pages.create!(
               [
                 {
                   title_en: 'What is Better Together?',
                   slug_en: 'better-together',
                   privacy: 'public',
-                  seed_privacy_ceiling_exempt: true,
                   published_at: Time.zone.now,
                   protected: true,
                   show_title: false,
@@ -51,7 +50,6 @@ module BetterTogether
                       block_attributes: {
                         type: 'BetterTogether::Content::Template',
                         privacy: 'public',
-                        seed_privacy_ceiling_exempt: true,
                         template_path: 'better_together/static_pages/better_together',
                         css_settings: { container_class: '', css_classes: 'my-4' }
                       }
@@ -62,7 +60,6 @@ module BetterTogether
                   title_en: 'About the Community Engine',
                   slug_en: 'better-together/community-engine',
                   privacy: 'public',
-                  seed_privacy_ceiling_exempt: true,
                   published_at: Time.zone.now,
                   protected: true,
                   show_title: false,
@@ -72,7 +69,6 @@ module BetterTogether
                       block_attributes: {
                         type: 'BetterTogether::Content::Template',
                         privacy: 'public',
-                        seed_privacy_ceiling_exempt: true,
                         template_path: 'better_together/static_pages/community_engine',
                         css_settings: { container_class: '', css_classes: 'my-4' }
                       }
@@ -110,16 +106,14 @@ module BetterTogether
             area.reload.save!
           end
         end
-        # rubocop:enable Metrics/BlockLength
       end
-      # rubocop:enable Metrics/AbcSize
 
       FOOTER_PAGE_SLUGS = %w[
         faq privacy-policy terms-of-service code-of-conduct accessibility cookie-policy contact
       ].freeze
 
       def build_footer # rubocop:todo Metrics/MethodLength, Metrics/AbcSize, Metrics/BlockLength
-        # rubocop:todo Metrics/BlockLength
+        # rubocop:todo-next Metrics/BlockLength
         with_navigation_touch_suppressed do
           I18n.with_locale(:en) do # rubocop:todo Metrics/BlockLength
             footer_page_attrs = [
@@ -127,7 +121,6 @@ module BetterTogether
                 title_en: 'FAQ',
                 slug_en: 'faq',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 show_title: false,
@@ -136,7 +129,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/faq',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -147,7 +139,6 @@ module BetterTogether
                 title_en: 'Privacy Policy',
                 slug_en: 'privacy-policy',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 show_title: false,
@@ -156,7 +147,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/privacy',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -167,7 +157,6 @@ module BetterTogether
                 title_en: 'Terms of Service',
                 slug_en: 'terms-of-service',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 show_title: false,
@@ -176,7 +165,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/terms_of_service',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -187,7 +175,6 @@ module BetterTogether
                 title_en: 'Code of Conduct',
                 slug_en: 'code-of-conduct',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 show_title: false,
@@ -196,7 +183,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/code_of_conduct',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -207,7 +193,6 @@ module BetterTogether
                 title_en: 'Accessibility',
                 slug_en: 'accessibility',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 show_title: false,
@@ -216,7 +201,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/accessibility',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -227,7 +211,6 @@ module BetterTogether
                 title_en: 'Cookie Policy',
                 slug_en: 'cookie-policy',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 show_title: false,
@@ -236,7 +219,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/cookie_consent',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -247,7 +229,6 @@ module BetterTogether
                 title_en: 'Contact Us',
                 slug_en: 'contact',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 page_blocks_attributes: [
@@ -255,19 +236,16 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::RichText',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
-                      # rubocop:todo Lint/CopDirectiveSyntax
+                      # rubocop:todo-next Lint/CopDirectiveSyntax
                       content_en: <<-HTML
                           <p>This is a default contact page for your platform. Be sure to write a real one!</p>
                       HTML
-                      # rubocop:enable Lint/CopDirectiveSyntax
                     }
                   },
                   {
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/content/blocks/template/host_community_contact_details',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -284,9 +262,9 @@ module BetterTogether
             # instead of re-creating it, and only create the ones that are missing —
             # this also correctly handles a partial state (some footer pages already
             # seeded, others not yet).
-            existing_footer_pages = ::BetterTogether::Page.i18n.where(slug: FOOTER_PAGE_SLUGS).index_by(&:slug)
+            existing_footer_pages = seed_platform.pages.i18n.where(slug: FOOTER_PAGE_SLUGS).index_by(&:slug)
             footer_pages = footer_page_attrs.map do |attrs|
-              existing_footer_pages[attrs[:slug_en]] || ::BetterTogether::Page.create!(attrs)
+              existing_footer_pages[attrs[:slug_en]] || seed_platform.pages.create!(attrs)
             end
 
             # Create contributor agreement pages separately for nested navigation
@@ -346,21 +324,19 @@ module BetterTogether
             area.save!
           end
         end
-        # rubocop:enable Metrics/BlockLength
       end
 
       def build_header # rubocop:todo Metrics/MethodLength, Metrics/AbcSize, Metrics/BlockLength
-        # rubocop:todo Metrics/BlockLength
+        # rubocop:todo-next Metrics/BlockLength
         with_navigation_touch_suppressed do
           I18n.with_locale(:en) do # rubocop:todo Metrics/BlockLength
             # Create platform header pages
-            header_pages = ::BetterTogether::Page.create(
+            header_pages = seed_platform.pages.create(
               [
                 {
                   title_en: 'About',
                   slug_en: 'about',
                   privacy: 'public',
-                  seed_privacy_ceiling_exempt: true,
                   published_at: Time.zone.now,
                   protected: true,
                   page_blocks_attributes: [
@@ -368,7 +344,6 @@ module BetterTogether
                       block_attributes: {
                         type: 'BetterTogether::Content::RichText',
                         privacy: 'public',
-                        seed_privacy_ceiling_exempt: true,
                         content_en: <<-HTML
                           <p>This is a default about page. Be sure to write a real one!</p>
                         HTML
@@ -470,12 +445,11 @@ module BetterTogether
             area.save!
           end
         end
-        # rubocop:enable Metrics/BlockLength
       end
 
-      # rubocop:todo Metrics/MethodLength
+      # rubocop:todo-next Metrics/MethodLength
       def build_host # rubocop:todo Metrics/MethodLength, Metrics/AbcSize, Lint/CopDirectiveSyntax, Metrics/BlockLength
-        # rubocop:todo Metrics/BlockLength
+        # rubocop:todo-next Metrics/BlockLength
         with_navigation_touch_suppressed do
           I18n.with_locale(:en) do # rubocop:todo Metrics/BlockLength
             # Create Platform Header Host Navigation Area and its Navigation Items
@@ -648,9 +622,7 @@ module BetterTogether
             area.reload.save!
           end
         end
-        # rubocop:enable Metrics/BlockLength
       end
-      # rubocop:enable Metrics/MethodLength
 
       # Clear existing data - Use with caution!
       def clear_existing
@@ -715,6 +687,13 @@ module BetterTogether
         puts "Navigation area '#{slug}' reset complete!"
       end
 
+      # The platform the seed run is building navigation and pages for. Records are created through it so
+      # each carries its platform from the start; a record with no platform is checked for identifier
+      # clashes against every platform's records.
+      def seed_platform
+        Current.platform
+      end
+
       def with_seed_platform_context(platform: nil)
         previous_platform = Current.platform
         Current.platform = platform || ensure_host_platform_for_seeds
@@ -738,13 +717,13 @@ module BetterTogether
           community.protected = true
         end
 
-        ::BetterTogether::Platform.find_or_create_by!(host: true) do |platform|
+        ::BetterTogether::OperatorPlatform.find_or_create_by!(host: true) do |platform|
           platform.name = host_community.name
           platform.identifier = host_community.identifier
           platform.description = host_community.description
           platform.community = host_community
           platform.host_url = seed_host_url
-          platform.external = false
+          platform.locality = 'local'
           platform.privacy = 'public'
           platform.protected = true
           platform.time_zone = ENV.fetch('PLATFORM_TIME_ZONE', 'UTC')
@@ -760,13 +739,12 @@ module BetterTogether
       def create_unassociated_pages # rubocop:todo Metrics/MethodLength
         I18n.with_locale(:en) do # rubocop:todo Metrics/BlockLength
           # Create Pages not associated with a navigation area
-          ::BetterTogether::Page.create!(
+          seed_platform.pages.create!(
             [
               {
                 title_en: 'Home',
                 slug_en: 'home',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 layout: 'layouts/better_together/full_width_page',
@@ -776,7 +754,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/community_engine',
                       css_settings: { container_class: '' }
                     }
@@ -787,7 +764,6 @@ module BetterTogether
                 title_en: 'Subprocessors',
                 slug_en: 'subprocessors',
                 privacy: 'public',
-                seed_privacy_ceiling_exempt: true,
                 published_at: Time.zone.now,
                 protected: true,
                 page_blocks_attributes: [
@@ -795,7 +771,6 @@ module BetterTogether
                     block_attributes: {
                       type: 'BetterTogether::Content::Template',
                       privacy: 'public',
-                      seed_privacy_ceiling_exempt: true,
                       template_path: 'better_together/static_pages/subprocessors',
                       css_settings: { container_class: '', css_classes: 'my-4' }
                     }
@@ -814,7 +789,7 @@ module BetterTogether
 
         # New static pages seed public; an existing page keeps whatever privacy a
         # host set (build_* is designed to be re-run idempotently).
-        page ||= ::BetterTogether::Page.new(identifier:, privacy: 'public', seed_privacy_ceiling_exempt: true)
+        page ||= ::BetterTogether::Page.new(identifier:, privacy: 'public')
         page.assign_attributes(
           platform: Current.platform || ::BetterTogether::Platform.find_by(host: true) || ::BetterTogether::Platform.first,
           title_en: title,
@@ -832,7 +807,6 @@ module BetterTogether
           block: ::BetterTogether::Content::Template.create!(
             template_path:,
             privacy: 'public',
-            seed_privacy_ceiling_exempt: true,
             css_settings: { container_class: '', css_classes: 'my-4' }
           )
         )
