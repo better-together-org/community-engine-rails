@@ -17,7 +17,11 @@ FactoryBot.define do
     # Associations
     association :invitable, factory: :platform
     association :inviter, factory: :person # Assumes a factory for Person exists
-    association :community_role, factory: %i[role community_role] # Role with community resource type
+    # The default member role, which is what every invitation form sends
+    community_role do
+      BetterTogether::Role.find_by(identifier: 'community_member', resource_type: 'BetterTogether::Community') ||
+        association(:role, :community_role, identifier: 'community_member')
+    end
     association :platform_role, factory: %i[role platform_role] # Role with platform resource type
     invitee_id { nil } # Set to nil by default
 

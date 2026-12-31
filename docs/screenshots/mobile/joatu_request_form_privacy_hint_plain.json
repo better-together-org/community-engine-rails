@@ -1,0 +1,11 @@
+{
+  "name": "joatu_request_form_privacy_hint_plain",
+  "device": "mobile",
+  "url": "/en/exchange/requests/new",
+  "title": "New Request | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "joatu_match_privacy",
+  "flow": "joatu_request_form_privacy_hint",
+  "source_spec": "./spec/docs_screenshots/better_together/joatu_match_privacy_spec.rb"
+}

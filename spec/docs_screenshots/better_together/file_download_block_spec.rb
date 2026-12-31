@@ -61,6 +61,14 @@ RSpec.describe 'Documentation screenshots for the file download block', # ruboco
       source_spec: self.class.metadata[:file_path] }
   end
 
+  def visit_picker
+    capybara_login_as_platform_manager
+    visit better_together.edit_content_block_path(block, locale:)
+    expect(page).to have_css('.file-download-block-fields .ss-main, .file-download-block-fields select', visible: :all)
+    scroll_to(find('.file-download-block-fields'), align: :top)
+    sleep 1
+  end
+
   def visit_block
     visit better_together.render_page_path(path: 'board-documents', locale:)
     expect(page).to have_css('.file-download-block')
@@ -114,5 +122,26 @@ RSpec.describe 'Documentation screenshots for the file download block', # ruboco
       visit_block
       expect(page).to have_css('img.file-download-block__preview')
     end
+  end
+
+  it 'captures the file picker on the block editor' do # rubocop:disable RSpec/NoExpectationExample
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'file_download_block_picker', device: :both, metadata: metadata('picker').merge(role: 'platform_manager'),
+                                    callouts: [{ id: 'picker', selector: '.file-download-block-upload-field',
+                                                 title: 'File picker',
+                                                 bullets: ['Your own files, and the platform public files for its managers.'] }],
+                                    narrative: { title: 'Choosing a file for a download block', audience: %w[content_editor],
+                                                 journey_step: 'As a steward, I swap the document a page offers.',
+                                                 callouts: [{ id: 'picker', title: 'File picker',
+                                                              description: 'The placed file stays selected.' }],
+                                                 accessibility_notes: 'The list has a visible label.' }
+    ) { visit_picker }
+  end
+
+  it 'captures the unannotated file picker' do # rubocop:disable RSpec/NoExpectationExample
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'file_download_block_picker_plain', device: :both,
+                                          metadata: metadata('picker_plain').merge(role: 'platform_manager')
+    ) { visit_picker }
   end
 end

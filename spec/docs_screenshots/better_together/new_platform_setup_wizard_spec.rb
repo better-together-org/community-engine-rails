@@ -93,6 +93,37 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
     expect(page).to have_current_path(%r{/review_and_launch\z}, wait: 10)
   end
 
+  it 'captures the publishing agreement offer on the identity step' do
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'new_platform_setup_publishing_agreement',
+      device: :both,
+      metadata: screenshot_metadata(flow: 'publishing_agreement', role: 'platform_manager'),
+      callouts: [
+        {
+          id: 'publishing_agreement',
+          selector: '#new-platform-publishing-agreement',
+          title: 'Publishing agreement',
+          bullets: ['Accept it here before choosing public or community privacy.']
+        }
+      ]
+    ) do
+      manager
+      capybara_login_as_platform_manager
+      visit better_together.new_platform_setup_path(locale: I18n.default_locale)
+      advance_past_welcome
+      expect(page).to have_css('#new-platform-publishing-agreement .agreement-modal-link', wait: 10)
+    end
+  end
+
+  it 'opens the publishing agreement from the identity step' do
+    manager
+    capybara_login_as_platform_manager
+    visit better_together.new_platform_setup_path(locale: I18n.default_locale)
+    advance_past_welcome
+    find('#new-platform-publishing-agreement .agreement-modal-link').click
+    expect(page).to have_css('.modal.show #agreement_modal_frame', wait: 10)
+  end
+
   # ---------------------------------------------------------------------------
   # Entry point — platforms#index "Provision New Platform" button
   # ---------------------------------------------------------------------------

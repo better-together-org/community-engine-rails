@@ -11,11 +11,11 @@ module BetterTogether
     end
 
     def create?
-      user.present? && (can_manage_community_members? || self_service_membership_create?)
+      user.present? && (can_manage_community_members? || self_service_membership_create?) && !background_joinable?
     end
 
     def edit?
-      user.present? && can_manage_community_members?
+      user.present? && can_manage_community_members? && !background_joinable?
     end
 
     def destroy?
@@ -39,7 +39,7 @@ module BetterTogether
     end
 
     def reinstate?
-      user.present? && !me? && can_manage_community_members? && !record.current?
+      user.present? && !me? && can_manage_community_members? && !record.current? && !background_joinable?
     end
 
     def leave?
@@ -79,6 +79,11 @@ module BetterTogether
       record.respond_to?(:member) && record.member == agent
     end
 
+    # Granting access to a background community is not offered; removing access stays possible.
+    def background_joinable?
+      record.try(:joinable).try(:background?) || false
+    end
+
     def can_manage_community_members?
       community = record.try(:joinable)
       return false unless community
@@ -92,7 +97,18 @@ module BetterTogether
       return false unless record.joinable.respond_to?(:supports_self_service_membership?)
 
       joinable = record.joinable
-      joinable.supports_self_service_membership? && (joinable.allows_direct_join? || joinable.membership_requests_enabled?)
+      return false unless joinable.supports_self_service_membership? &&
+                          (joinable.allows_direct_join? || joinable.membership_requests_enabled?)
+
+      record.persisted? || self_service_terms?(joinable)
+    end
+
+    # Joining yourself grants the default role, no further than the community's self-service status,
+    # and never while suspended there.
+    def self_service_terms?(joinable)
+      record.role == joinable.default_member_role &&
+        [joinable.self_service_membership_status, 'pending'].include?(record.status) &&
+        !BetterTogether::PersonCommunityMembership.exists?(member: agent, joinable:, status: 'suspended')
     end
 
     # A member may leave, except the only organizer, who would leave the community unmanaged.

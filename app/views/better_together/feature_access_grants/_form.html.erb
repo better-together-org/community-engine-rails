@@ -26,8 +26,8 @@
                         class: 'form-select',
                         required: true,
                         data: {
-                          controller: 'better_together--slim-select',
-                          'better_together--slim-select-options-value': {
+                          controller: 'better_together--slim-select' },
+                        'data-better_together--slim-select-options-value': {
                             ajax: {
                               url: available_people_platform_path(platform)
                             },
@@ -40,7 +40,6 @@
                               openPosition: 'down'
                             }
                           }.to_json
-                        }
                       } %>
     </div>
   <% end %>

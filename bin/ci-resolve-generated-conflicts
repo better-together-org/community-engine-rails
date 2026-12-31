@@ -23,8 +23,10 @@ REMOTE="${REMOTE:-origin}"
 # shellcheck disable=SC2034 # read by the sourced lib
 ALLOWLIST="${ALLOWLIST:-.github/generated-conflict-paths}"
 PR=""; PHASE=""; APPLY=0
-REGENERATED_PATHS=(db/community-engine-db.dbml docs/diagrams)
+REGENERATED_PATHS=(db/community-engine-db.dbml docs/diagrams docs/reference/access_contracts)
 NOTE_MARKER="<!-- pr-conflict-resolver -->"
+# Set on a mixed conflict, so the files are regenerated once a person has merged the rest.
+REGEN_LABEL="needs-regeneration"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -80,11 +82,47 @@ note_on_pr() { # note_on_pr <body-file>
   fi
 }
 
+# A person merged the base after a mixed conflict: leave the checkout on the PR head for regeneration.
+regenerate_after_manual_merge() { # regenerate_after_manual_merge <cross> <head> <base> <oid>
+  [ "$1" = "false" ] || stop "PR #${PR} is from a fork; the robot cannot push to it."
+  [ "$APPLY" = 1 ] || stop "[dry run] would regenerate the generated files on ${2} and commit the difference."
+  git fetch -q "$REMOTE" "$2"
+  git checkout -q -B "$2" "refs/remotes/${REMOTE}/${2}"
+  require_tip "$2" "$4"
+  output "merged=true"
+  output "regenerate_only=true"
+  output "head=${2}"
+  output "base=${3}"
+}
+
+# GitHub can refuse a merge that git resolves (several merge bases), so a person merges locally.
+ask_for_local_merge() { # ask_for_local_merge <base>
+  local body; body="$(mktemp)"
+  {
+    echo "$NOTE_MARKER"
+    echo "The generated files now match \`${1}\`, but GitHub will not merge \`${1}\` into this branch. Pull, merge it locally (not in the GitHub editor) and push."
+    echo
+    echo "Once the merge is pushed, the generated files are regenerated and committed automatically."
+  } > "$body"
+  note_on_pr "$body"
+  rm -f "$body"
+  mark_for_regeneration
+}
+
+mark_for_regeneration() {
+  "$GH" label create "$REGEN_LABEL" --color fbca04 --description 'Regenerate generated files after the merge' >/dev/null 2>&1 || true
+  "$GH" pr edit "$PR" --add-label "$REGEN_LABEL" >/dev/null
+}
+
 merge_phase() {
   local state mergeable cross head base oid new files=() generated=() others=() f body
   state="$(pr_field state)"; mergeable="$(pr_field mergeable)"; cross="$(pr_field isCrossRepository)"
   head="$(pr_field headRefName)"; base="$(pr_field baseRefName)"; oid="$(pr_field headRefOid)"
   [ "$state" = "OPEN" ] || stop "PR #${PR} is ${state}; nothing to do."
+  if [ "$mergeable" = "MERGEABLE" ] && "$GH" pr view "$PR" --json labels --jq '.labels[].name' | grep -x "$REGEN_LABEL" >/dev/null; then
+    regenerate_after_manual_merge "$cross" "$head" "$base" "$oid"
+    return 0
+  fi
   [ "$mergeable" = "CONFLICTING" ] || stop "PR #${PR} is ${mergeable}, not conflicting; nothing to do."
   [ "$cross" = "false" ] || stop "PR #${PR} is from a fork; the robot cannot push to it."
 
@@ -131,10 +169,11 @@ merge_phase() {
       # shellcheck disable=SC2016 # backticks here are Markdown, not a command
       printf -- '- `%s`\n' "${others[@]}"
       echo
-      echo "Once the merge is done the diagrams are regenerated automatically if their checks fail."
+      echo "Once the merge is pushed, the generated files are regenerated and committed automatically."
     } > "$body"
     note_on_pr "$body"
     rm -f "$body"
+    mark_for_regeneration
     stop "Generated files fixed; ${#others[@]} other conflicted file(s) left for a person."
   fi
 
@@ -146,7 +185,7 @@ merge_phase() {
     progress "update-branch attempt ${attempt} refused: $(echo "$err" | tr '\n' ' ' | cut -c1-200)"
     sleep 10
   done
-  [ "$updated" = 1 ] || { echo "update-branch kept failing: the merge may still conflict. The extra commit is harmless; a person must resolve it."; output "merged=false"; exit 1; }
+  [ "$updated" = 1 ] || { ask_for_local_merge "$base"; stop "GitHub refused the merge; left for a person."; }
 
   for _ in $(seq 1 24); do
     [ "$(pr_field headRefOid)" != "$new" ] && break
@@ -167,11 +206,13 @@ commit_phase() {
   head="$(pr_field headRefName)"; base="$(pr_field baseRefName)"
   if [ -z "$(git status --porcelain -- "${REGENERATED_PATHS[@]}")" ]; then
     echo "Regeneration changed nothing; the merge already left the diagrams current."
+    "$GH" pr edit "$PR" --remove-label "$REGEN_LABEL" >/dev/null 2>&1 || true
     return 0
   fi
   git status --short -- "${REGENERATED_PATHS[@]}" | head -50
   progress "committing the regenerated files"
   BRANCH="$head" timeout 600 "$(dirname "$0")/ci-signed-commit" "chore(diagrams): regenerate after merging ${base}" "${REGENERATED_PATHS[@]}"
+  "$GH" pr edit "$PR" --remove-label "$REGEN_LABEL" >/dev/null 2>&1 || true
 }
 
 case "$PHASE" in

@@ -127,9 +127,7 @@ module BetterTogether
     end
 
     def set_pages
-      @pages = ::BetterTogether::Page.all.includes(
-        :string_translations
-      )
+      @pages = policy_scope(::BetterTogether::Page)
     end
 
     def navigation_area
@@ -151,7 +149,11 @@ module BetterTogether
     end
 
     def navigation_item_params
-      params.require(:navigation_item).permit(*resource_class.permitted_attributes)
+      permitted = params.require(:navigation_item).permit(*resource_class.permitted_attributes)
+      return permitted unless permitted[:privacy] == 'public'
+
+      # The form hides and disables the permission fields for a public item, so clear what was stored.
+      permitted.merge(permission_identifier: nil, visibility_strategy: 'authenticated')
     end
 
     def resource_class

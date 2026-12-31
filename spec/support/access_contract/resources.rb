@@ -8,7 +8,8 @@ module AccessContractProbe
   module Resources
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe]
+       JoatuRequestProbe, PlatformProbe, UploadProbe,
+       OauthApplicationProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -34,12 +35,24 @@ module AccessContractProbe
 
         actor = actor_for(persona, state)
         spec = actions.fetch(action)
-        spec == :scope ? scope_result(actor, state) : policy_result(actor, spec, state)
+        case spec
+        when :scope then scope_result(actor, state)
+        when :match then match_result(actor, state)
+        else policy_result(actor, spec, state)
+        end
       rescue StandardError => e
         "error:#{e.class.name.demodulize}"
       end
 
       private
+
+      # A person's own community: it gets the community personas and its person holds the Organizer role.
+      def background_community(owner)
+        community = owner.person.community
+        world.join(community, owner.person, 'community_organizer')
+        world.join_personas(community)
+        community
+      end
 
       def policy_class = self.class::POLICY.constantize
       def model_class = self.class::MODEL.constantize
@@ -105,6 +118,7 @@ module AccessContractProbe
           world.join_personas(community)
           [privacy, community]
         end
+        @communities['background'] = background_community(@owner)
       end
     end
 
@@ -118,10 +132,12 @@ module AccessContractProbe
         'edit' => %i[edit? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
       }.freeze
 
-      def record_for(target, _state)
-        return @membership unless target == :new
+      def record_for(target, state)
+        membership = state == 'background' ? @background_membership : @membership
+        return membership unless target == :new
 
-        BetterTogether::PersonCommunityMembership.new(joinable: @community, member: @target.person, role: @membership.role)
+        BetterTogether::PersonCommunityMembership.new(joinable: membership.joinable, member: @target.person,
+                                                      role: membership.role)
       end
 
       def owner_for(_state) = @target
@@ -133,6 +149,7 @@ module AccessContractProbe
         world.join_personas(@community)
         @target = world.new_user
         @membership = world.join(@community, @target.person, 'community_member')
+        @background_membership = world.join(background_community(world.new_user), @target.person, 'community_member')
       end
 
       def applicable?(persona, state)
@@ -154,7 +171,7 @@ module AccessContractProbe
         'destroy' => %i[destroy? subject], 'resend' => %i[resend? subject], 'scope' => :scope
       }.freeze
 
-      def record_for(_target, _state) = @invitation
+      def record_for(_target, state) = state == 'background' ? @background_invitation : @invitation
       def owner_for(_state) = @inviter
 
       private
@@ -165,6 +182,9 @@ module AccessContractProbe
         @inviter = world.new_user
         @invitation = create(:better_together_community_invitation, invitable: @community, inviter: @inviter.person,
                                                                     status: 'pending')
+        @background_invitation = create(:better_together_community_invitation,
+                                        invitable: background_community(world.new_user), inviter: @inviter.person,
+                                        status: 'pending')
       end
 
       def applicable?(persona, state)
@@ -184,6 +204,7 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'download' => %i[download? subject],
+        'show_identity' => %i[show_identity? subject],
         'suspend' => %i[suspend? subject], 'restore' => %i[restore? subject], 'scope' => :scope
       }.freeze
 
@@ -270,6 +291,10 @@ module AccessContractProbe
 
       private
 
+      def match_result(actor, state)
+        BetterTogether::Joatu::Matchmaker.visible_to?(@records.fetch(state), actor) ? 'allow' : 'deny'
+      end
+
       def build_fixtures
         @owner = world.new_user
         BetterTogether::PersonBlock.create!(blocker: @owner.person, blocked: world.user_for('blocked_user').person,
@@ -289,7 +314,8 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
-        'respond_with_request' => %i[respond_with_request? subject], 'scope' => :scope
+        'respond_with_request' => %i[respond_with_request? subject], 'scope' => :scope,
+        'see_match' => :match
       }.freeze
     end
 
@@ -301,7 +327,7 @@ module AccessContractProbe
       ACTIONS = {
         'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
         'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
-        'respond_with_offer' => %i[respond_with_offer? subject], 'scope' => :scope
+        'respond_with_offer' => %i[respond_with_offer? subject], 'scope' => :scope, 'see_match' => :match
       }.freeze
     end
 
@@ -356,6 +382,65 @@ module AccessContractProbe
       end
     end
 
+    # One file in each privacy state from the same uploader, and one private file with no uploader.
+    class UploadProbe < Base
+      KEY = 'upload'
+      POLICY = 'BetterTogether::UploadPolicy'
+      MODEL = 'BetterTogether::Upload'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject],
+        'download' => %i[download? subject], 'scope' => :scope, 'selectable' => :selectable
+      }.freeze
+
+      def record_for(target, state)
+        return BetterTogether::Upload.new if target == :new
+
+        @uploads.fetch(state).reload
+      end
+
+      # A private host or host community caps every file below public, so both are public while files are probed.
+      def evaluate(action, persona, state)
+        wrappers = [world.host, world.host.community]
+        was = wrappers.map(&:privacy)
+        wrappers.each { |wrapper| wrapper.update_columns(privacy: 'public') }
+        super
+      ensure
+        wrappers.zip(was).each { |wrapper, privacy| wrapper.update_columns(privacy:) }
+      end
+
+      def owner_for(_state) = @owner
+
+      def applicable?(persona, state)
+        return false if state == 'unowned' && persona == 'record_owner'
+
+        super
+      end
+
+      private
+
+      def policy_result(actor, spec, state)
+        return super unless spec == :selectable
+
+        resolved = policy_class::SelectableScope.new(actor, model_class).resolve
+        resolved.where(id: record_for(:subject, state).id).exists? ? 'allow' : 'deny'
+      end
+
+      def build_fixtures
+        @owner = world.new_user
+        @uploads = %w[public community private].to_h { |privacy| [privacy, upload_for(@owner.person, privacy)] }
+        @uploads['unowned'] = upload_for(nil, 'private')
+      end
+
+      def upload_for(creator, privacy)
+        upload = build(:better_together_upload, creator:, privacy: 'private')
+        upload.file.attach(io: StringIO.new('file body'), filename: 'file.txt', content_type: 'text/plain')
+        upload.save!
+        BetterTogether::Upload.where(id: upload.id).update_all(privacy:)
+        upload.reload
+      end
+    end
+
     # The contact detail of a public person and of a private person.
     class ContactDetailProbe < Base
       KEY = 'contact_detail'
@@ -391,6 +476,52 @@ module AccessContractProbe
         @details = @owners.transform_values { |user| user.person.contact_detail }
         unclaimed = make_privacy(create(:better_together_person), 'public')
         @details['unclaimed'] = unclaimed.contact_detail.reload
+      end
+    end
+
+    # One member's application on the host platform, with developer settings switched on and off.
+    class OauthApplicationProbe < Base
+      KEY = 'oauth_application'
+      POLICY = 'BetterTogether::OauthApplicationPolicy'
+      MODEL = 'BetterTogether::OauthApplication'
+      ACTIONS = {
+        'index' => %i[index? class], 'show' => %i[show? subject], 'create' => %i[create? new],
+        'update' => %i[update? subject], 'destroy' => %i[destroy? subject], 'scope' => :scope
+      }.freeze
+      ROLLOUTS = { 'settings_on' => 'stable', 'settings_off' => 'off' }.freeze
+
+      def record_for(target, _state)
+        return BetterTogether::OauthApplication.new(platform: world.host) if target == :new
+
+        @application
+      end
+
+      def owner_for(_state) = @owner
+
+      def applicable?(persona, _state) = persona != 'blocked_user'
+
+      private
+
+      def policy_result(actor, spec, state)
+        with_rollout(state) { super }
+      end
+
+      def scope_result(actor, state)
+        with_rollout(state) { super }
+      end
+
+      def with_rollout(state)
+        previous = world.host.feature_gate_rollouts
+        world.host.update!(feature_gate_rollouts: previous.to_h.merge('developer_settings' => ROLLOUTS.fetch(state)))
+        ::Current.platform = world.host
+        yield
+      ensure
+        world.host.update!(feature_gate_rollouts: previous)
+      end
+
+      def build_fixtures
+        @owner = world.new_user
+        @application = create(:better_together_oauth_application, owner: @owner.person, platform: world.host)
       end
     end
   end
