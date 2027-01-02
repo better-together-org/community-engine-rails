@@ -29,6 +29,11 @@ module BetterTogether
 
       private
 
+      # Never the page to come back to: sign-in would redirect to it, and it would redirect to sign-in.
+      def storable_location?
+        false
+      end
+
       def require_pending_sign_in
         @pending_user = SecondFactorGate.pending_user(session)
         give_up(t('better_together.users.second_factor_challenges.expired')) unless @pending_user

@@ -1,4 +1,5 @@
 <%= form_with(model: oauth_application,
+                url: oauth_application.persisted? ? application_path(oauth_application) : applications_path,
                 class: 'form',
                 id: dom_id(oauth_application, 'form'),
                 data: { controller: "better-together--form-validation" }) do |form| %>
@@ -6,7 +7,7 @@
     <div class="btn-toolbar mb-3" role="toolbar" aria-label="<%= t('helpers.toolbar.aria_label', default: 'Form actions') %>">
       <div class="btn-group me-2" role="group">
         <%= link_to t('better_together.oauth_applications.back_to_list', default: 'Back to Applications'),
-                    oauth_applications_path,
+                    applications_path,
                     class: 'btn btn-secondary' %>
       </div>
       <div class="btn-group me-2" role="group">
@@ -16,7 +17,7 @@
       <% if oauth_application.persisted? %>
         <div class="btn-group me-2" role="group">
           <%= link_to t('better_together.oauth_applications.view', default: 'View Application'),
-                      oauth_application,
+                      application_path(oauth_application),
                       class: 'btn btn-info' %>
         </div>
       <% end %>
@@ -62,7 +63,7 @@
     </p>
     <%= hidden_field_tag 'oauth_application[scopes][]', '', id: nil %>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-2">
-      <% available_scopes = BetterTogether::OauthApplication.available_scopes %>
+      <% available_scopes = offered_scopes(oauth_application) %>
       <% current_scopes = oauth_application.scopes.to_a %>
       <% available_scopes.each do |scope| %>
         <div class="col">

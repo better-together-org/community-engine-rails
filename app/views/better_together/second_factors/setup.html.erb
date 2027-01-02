@@ -20,7 +20,7 @@
     <div class="mb-3" style="max-width: 20rem;">
       <%= label_tag :otp_attempt, t('.code'), class: 'form-label' %>
       <%= text_field_tag :otp_attempt, nil, class: ['form-control', ('is-invalid' if @code_refused)], inputmode: 'numeric',
-                                            autocomplete: 'one-time-code', required: true,
+                                            autocomplete: 'one-time-code', required: true, autofocus: @code_refused,
                                             aria: { describedby: ('otp-attempt-error' if @code_refused) } %>
       <% if @code_refused %>
         <div class="invalid-feedback d-block" id="otp-attempt-error" role="alert"><%= t('.code_refused') %></div>

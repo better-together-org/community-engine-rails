@@ -26,3 +26,9 @@
 // Block picker tiles: a tile and glyph pair that inverts with the mode and keeps AA contrast.
 .bt-picker-tile { color: var(--bs-tertiary-bg); }
 .bt-picker-glyph { color: var(--bs-body-color); }
+
+// Bootstrap's outline-danger red is the same in both modes and fails AA on a dark card.
+[data-bs-theme='dark'] #second-factor-off {
+  --bs-btn-color: var(--bs-danger-text-emphasis);
+  --bs-btn-border-color: var(--bs-danger-text-emphasis);
+}

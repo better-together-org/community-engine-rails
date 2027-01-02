@@ -32,12 +32,12 @@ module BetterTogether
       respond_to do |format|
         if @resource.save
           format.html do
-            redirect_to url_for(@resource.becomes(resource_class)),
+            redirect_to created_resource_url,
                         notice: "#{resource_class.model_name.human} was successfully created."
           end
           format.turbo_stream do
             flash.now[:notice] = "#{resource_class.model_name.human} was successfully created."
-            redirect_to url_for(@resource.becomes(resource_class))
+            redirect_to created_resource_url
           end
         else
           format.turbo_stream do
@@ -62,7 +62,7 @@ module BetterTogether
       respond_to do |format| # rubocop:todo Metrics/BlockLength
         if @resource.update(resource_params)
           format.html do
-            redirect_to url_for([:edit, @resource.becomes(resource_class)]),
+            redirect_to updated_resource_url,
                         notice: "#{resource_class.model_name.human} was successfully updated."
           end
           format.turbo_stream do
@@ -98,7 +98,7 @@ module BetterTogether
       resource_string = resource_instance.to_s
 
       if resource_instance.destroy
-        redirect_to url_for(resource_class),
+        redirect_to destroyed_resource_url,
                     notice: "#{resource_class.model_name.human} #{resource_string} was successfully removed."
       else
         render :show, status: :unprocessable_entity
@@ -106,6 +106,19 @@ module BetterTogether
     end
 
     protected
+
+    # Where to go after a change; override when a controller is reached through more than one route.
+    def created_resource_url
+      url_for(@resource.becomes(resource_class))
+    end
+
+    def updated_resource_url
+      url_for([:edit, @resource.becomes(resource_class)])
+    end
+
+    def destroyed_resource_url
+      url_for(resource_class)
+    end
 
     def authorize_resource
       authorize resource_instance
