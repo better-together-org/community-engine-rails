@@ -37,7 +37,8 @@ module BetterTogether
     def offered_scopes(application)
       platform = application.platform || ::Current.platform
       owner_manages = application.owner&.platform_manager?(platform)
-      refused = owner_manages ? [] : resource_class::TRUSTED_ONLY_SCOPES
+      # Saved trusted scopes stay listed, so saving shows the model's refusal instead of dropping them.
+      refused = owner_manages ? [] : resource_class::TRUSTED_ONLY_SCOPES - saved_scopes(application)
       refused += refused_identity_scopes(application) unless identity_scopes_allowed?(application, platform)
       resource_class.available_scopes.map(&:to_s) - refused
     end
@@ -50,7 +51,11 @@ module BetterTogether
 
     # Identity scopes already saved may be kept, so that renaming does not drop them.
     def refused_identity_scopes(application)
-      resource_class::IDENTITY_SCOPES - application.attribute_in_database(:scopes).to_s.split
+      resource_class::IDENTITY_SCOPES - saved_scopes(application)
+    end
+
+    def saved_scopes(application)
+      application.attribute_in_database(:scopes).to_s.split
     end
 
     protected
