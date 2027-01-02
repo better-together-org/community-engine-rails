@@ -60,6 +60,7 @@
     <p class="form-text mt-0 mb-2">
       <%= t('better_together.oauth_applications.scopes_help', default: 'Select the permissions this application should have.') %>
     </p>
+    <%= hidden_field_tag 'oauth_application[scopes][]', '', id: nil %>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-2">
       <% available_scopes = BetterTogether::OauthApplication.available_scopes %>
       <% current_scopes = oauth_application.scopes.to_a %>
@@ -77,6 +78,31 @@
       <% end %>
     </div>
   </fieldset>
+
+  <% if platform_manager? %>
+    <fieldset class="mb-3" id="oauth-application-sign-in">
+      <legend class="h6"><%= t('better_together.oauth_applications.sign_in_legend') %></legend>
+      <div class="mb-3">
+        <%= form.label :community_id, t('better_together.oauth_applications.community_label'), class: 'form-label',
+                                                                                           for: 'oauth_application_community_id' %>
+        <%= form.select :community_id,
+                        sign_in_communities.map { |community| [community.name, community.id] },
+                        { include_blank: t('better_together.oauth_applications.community_anyone') },
+                        class: 'form-select', id: 'oauth_application_community_id',
+                        'aria-describedby': 'app-community-help' %>
+        <div id="app-community-help" class="form-text"><%= t('better_together.oauth_applications.community_help') %></div>
+      </div>
+      <div>
+        <%= form.label :post_logout_redirect_uris, t('better_together.oauth_applications.post_logout_label'),
+                       class: 'form-label', for: 'oauth_application_post_logout_redirect_uris' %>
+        <%= form.text_area :post_logout_redirect_uris, value: oauth_application.post_logout_redirect_uris.join("\n"),
+                                                       class: 'form-control font-monospace', rows: 2,
+                                                       id: 'oauth_application_post_logout_redirect_uris',
+                                                       'aria-describedby': 'app-post-logout-help' %>
+        <div id="app-post-logout-help" class="form-text"><%= t('better_together.oauth_applications.post_logout_help') %></div>
+      </div>
+    </fieldset>
+  <% end %>
 
   <div class="form-check form-switch mb-3">
     <%= form.check_box :confidential,
@@ -102,22 +128,7 @@
 
           <% if oauth_application.confidential? %>
             <dt class="col-sm-3"><%= t('better_together.oauth_applications.field_secret', default: 'Client Secret') %></dt>
-            <dd class="col-sm-9">
-              <div class="input-group input-group-sm" style="max-width: 450px;"
-                   data-controller="better-together--secret-toggle">
-                <input type="password"
-                       value="<%= oauth_application.secret %>"
-                       class="form-control form-control-sm font-monospace"
-                       readonly
-                       aria-label="<%= t('better_together.oauth_applications.secret_aria', default: 'Client secret value') %>"
-                       data-better-together--secret-toggle-target="field">
-                <button class="btn btn-outline-secondary" type="button"
-                        data-action="better-together--secret-toggle#toggle"
-                        aria-label="<%= t('better_together.oauth_applications.toggle_secret', default: 'Toggle secret visibility') %>">
-                  <i class="fas fa-eye" aria-hidden="true" data-better-together--secret-toggle-target="icon"></i>
-                </button>
-              </div>
-            </dd>
+            <dd class="col-sm-9 text-body-secondary"><%= t('better_together.oauth_applications.secret_hidden') %></dd>
           <% end %>
         </dl>
       </div>

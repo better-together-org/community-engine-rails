@@ -1,0 +1,14 @@
+---
+title: Sign-out confirmation
+journey_step: An app asked to sign the person out; nothing happens until they agree.
+audience:
+- end_user
+- platform_manager
+- developer
+callouts:
+- :id: oidc_end_session
+  :title: Sign-out confirmation
+  :description: An app asked to sign the person out; nothing happens until they agree.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: oidc_end_session
+device: desktop

@@ -1,0 +1,12 @@
+<div class="container my-4" id="oidc-signed-out">
+  <div class="card mx-auto" style="max-width: 36rem;">
+    <div class="card-body">
+      <h1 class="h3 card-title"><%= t('better_together.oidc.end_session.signed_out_title') %></h1>
+      <p id="oidc-signed-out-message">
+        <%= t('better_together.oidc.end_session.signed_out_message', platform: ::Current.platform.name) %>
+      </p>
+      <%= link_to t('better_together.oidc.end_session.home'), better_together.home_page_path(locale: I18n.locale),
+                  id: 'oidc-signed-out-home', class: 'btn btn-outline-secondary' %>
+    </div>
+  </div>
+</div>

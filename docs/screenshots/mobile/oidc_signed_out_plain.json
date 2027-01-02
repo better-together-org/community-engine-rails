@@ -1,0 +1,11 @@
+{
+  "name": "oidc_signed_out_plain",
+  "device": "mobile",
+  "url": "/api/oauth/end_session?locale=en",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_signed_out",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_out_and_clients_spec.rb"
+}

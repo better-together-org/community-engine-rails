@@ -57,7 +57,11 @@ RSpec.describe 'OAuth Applications API', :no_auth, type: :request do
             properties: {
               name: { type: :string, description: 'Application name' },
               redirect_uri: { type: :string, description: 'Redirect URI for OAuth flow' },
-              scopes: { type: :string, description: 'Space-separated list of scopes', example: 'read write mcp_access' }
+              scopes: { type: :string, description: 'Space-separated list of scopes', example: 'read write mcp_access' },
+              community_id: { type: :string, format: :uuid,
+                              description: 'Platform managers only: who may sign in through the application' },
+              post_logout_redirect_uris: { type: :array, items: { type: :string },
+                                           description: 'Platform managers only: where sign-out may return to' }
             },
             required: %w[name redirect_uri]
           }

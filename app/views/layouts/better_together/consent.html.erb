@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<%# A page with CE's styling and no navigation, for deciding whether another app may sign you in. %>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title><%= t('better_together.oidc.authorize.title') %></title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag 'better_together/application', media: 'all' %>
+    <%= render 'layouts/better_together/custom_stylesheets' %>
+  </head>
+  <body>
+    <%= yield %>
+  </body>
+</html>

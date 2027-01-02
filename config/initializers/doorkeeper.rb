@@ -21,6 +21,9 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
   access_grant_class 'BetterTogether::OauthAccessGrant'
   application_class 'BetterTogether::OauthApplication'
 
+  # Set by the server from the session (never from the client); see AuthorizationsController.
+  custom_access_token_attributes [:auth_time]
+
   # Resource owner authentication
   # For authorization_code flow: redirect unauthenticated users to sign in
   resource_owner_authenticator do
@@ -84,7 +87,11 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
     :read_metrics,
     :write_metrics,
     # MCP-specific scope
-    :mcp_access
+    :mcp_access,
+    # OpenID Connect identity scopes
+    :openid,
+    :email,
+    :profile
   )
 
   # Grant flows enabled
@@ -96,9 +103,10 @@ Doorkeeper.configure do # rubocop:disable Metrics/BlockLength
     caller.present? && token&.application_id == caller.id
   end
 
-  # Skip authorization screen for trusted applications
+  # Skip authorization screen for trusted applications, unless the app asks who the person is.
+  # Runs inside the authorize controller, so the requested scopes are at hand.
   skip_authorization do |_resource_owner, client|
-    client.application.trusted?
+    client.application.trusted? && !pre_auth.scopes.to_a.intersect?(BetterTogether::OauthApplication::IDENTITY_SCOPES)
   end
 
   # Enforce configured scopes (reject tokens with unknown scopes)

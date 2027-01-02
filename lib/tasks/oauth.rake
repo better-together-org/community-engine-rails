@@ -70,7 +70,7 @@ def create_n8n_application(owner)
     app.save!
     puts "  Created: #{app.name}"
     puts "    Client ID:     #{app.uid}"
-    puts "    Client Secret: #{app.secret}"
+    puts "    Client Secret: #{app.plaintext_secret}"
     puts "    Scopes:        #{app.scopes}"
   else
     puts "  Exists:  #{app.name} (#{app.uid})"
@@ -92,7 +92,7 @@ def create_management_tool_application(owner)
     app.save!
     puts "  Created: #{app.name}"
     puts "    Client ID:     #{app.uid}"
-    puts "    Client Secret: #{app.secret}"
+    puts "    Client Secret: #{app.plaintext_secret}"
     puts "    Scopes:        #{app.scopes}"
   else
     puts "  Exists:  #{app.name} (#{app.uid})"
@@ -114,7 +114,7 @@ def create_webhook_application(owner)
     app.save!
     puts "  Created: #{app.name}"
     puts "    Client ID:     #{app.uid}"
-    puts "    Client Secret: #{app.secret}"
+    puts "    Client Secret: #{app.plaintext_secret}"
   else
     puts "  Exists:  #{app.name} (#{app.uid})"
   end

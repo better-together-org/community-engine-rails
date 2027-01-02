@@ -1,0 +1,48 @@
+{
+  "name": "oidc_provider_switch",
+  "device": "mobile",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_provider_switch",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_identity_provider_spec.rb",
+  "callouts": [
+    {
+      "selector": "#identity_provider_platform_29f287d4-af98-4cb4-998a-095e21d7a10f",
+      "title": "Sign-in for other apps",
+      "bullets": [
+        "Off by default. Shows the address apps use as their provider."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 607.390625,
+        "width": 461.0,
+        "height": 157.859375,
+        "right": 473.0,
+        "bottom": 765.25,
+        "center_x": 242.5,
+        "center_y": 686.3203125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 607.390625,
+        "width": 461.0,
+        "height": 157.859375,
+        "right": 473.0,
+        "bottom": 765.25,
+        "center_x": 242.5,
+        "center_y": 686.3203125
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 371.39,
+        "width": 270.0,
+        "height": 216,
+        "score": 607.390625
+      }
+    }
+  ]
+}

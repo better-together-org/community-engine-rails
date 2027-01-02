@@ -31,6 +31,14 @@ RSpec.describe BetterTogether::PlatformIdentityProvider, '#issuer' do
     expect(build_oidc('http://idp.example.org')).not_to be_valid
   end
 
+  it 'refuses a listed private issuer on another port when it is saved, not at sign-in' do
+    allow(ENV).to receive(:fetch).and_call_original
+    allow(ENV).to receive(:fetch).with(BetterTogether::SafeOutboundHost::ALLOWLIST_ENV, '').and_return('internal.example.org')
+
+    expect(build_oidc('https://internal.example.org')).to be_valid
+    expect(build_oidc('https://internal.example.org:8443')).not_to be_valid
+  end
+
   it 'rejects an issuer on a private address' do
     expect(build_oidc('https://10.0.0.5')).not_to be_valid
   end

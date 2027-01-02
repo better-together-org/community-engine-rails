@@ -1,0 +1,14 @@
+---
+title: Sign-in consent
+journey_step: As a member, I decide whether an app may use my account.
+audience:
+- end_user
+- platform_manager
+- developer
+callouts:
+- :id: permissions
+  :title: What is shared
+  :description: The person sees what the other app will get before agreeing.
+accessibility_notes: Allow and deny are labelled buttons.
+slug: oidc_consent
+device: desktop

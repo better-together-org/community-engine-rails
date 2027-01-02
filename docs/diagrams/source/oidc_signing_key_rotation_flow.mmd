@@ -1,0 +1,10 @@
+flowchart TD
+    A[Daily job or a manager presses Rotate] --> B{Provider on for the platform?}
+    B -- no --> Z[No new key]
+    B -- yes --> C[Active key becomes retiring]
+    C --> D[New active key]
+    D --> E[Key set publishes both]
+    C --> F{Superseded 7 days ago or more?}
+    F -- no --> E
+    F -- yes --> G[Key retired, private half erased]
+    G --> H[Key set publishes only the newer key]

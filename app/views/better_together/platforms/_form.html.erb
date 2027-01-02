@@ -193,6 +193,9 @@
       <div class="nav-tab-pane tab-pane fade<%= ' show active' if active_tab == 'domains' %>" id="platform-domains" role="tabpanel" aria-labelledby="platform-domains-tab">
         <div id="<%= dom_id(platform, 'domains_and_sign_in') %>" class="mb-3">
           <p class="form-text text-muted"><%= t('better_together.platforms.form.domains_hint') %></p>
+          <% if platform.persisted? && platform.local_hosted? %>
+            <%= render 'better_together/platforms/identity_provider_fields', form: form, platform: platform %>
+          <% end %>
           <% if platform.persisted? %>
             <ul class="list-unstyled">
               <% if policy(platform.platform_domains.build).index? %>

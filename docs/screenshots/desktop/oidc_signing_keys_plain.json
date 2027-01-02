@@ -1,0 +1,11 @@
+{
+  "name": "oidc_signing_keys_plain",
+  "device": "desktop",
+  "url": "/en/host/platforms/test-host-community/signing_keys",
+  "title": "Signing keys | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "identity_provider",
+  "flow": "oidc_signing_keys",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_identity_provider_spec.rb"
+}

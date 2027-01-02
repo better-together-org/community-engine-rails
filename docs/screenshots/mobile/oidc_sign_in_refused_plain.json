@@ -1,0 +1,11 @@
+{
+  "name": "oidc_sign_in_refused_plain",
+  "device": "mobile",
+  "url": "/en/sign-in-refused?reason=not_a_member",
+  "title": "Sign-in not possible | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "identity_provider",
+  "flow": "oidc_sign_in_refused",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_in_refused_spec.rb"
+}

@@ -11,20 +11,16 @@ RSpec.describe 'Secret Toggle Stimulus Controller', :as_platform_manager, :js, r
   end
 
   describe 'OAuth Application show page' do
-    let!(:oauth_application) do
-      create(:better_together_oauth_application,
-             owner: platform_manager_user.person,
-             confidential: true)
-    end
-
+    # The secret is only shown straight after the application is created.
     before do
-      visit better_together.oauth_application_path(oauth_application, locale: I18n.default_locale)
-
-      # Retry login if redirected to sign-in
-      if page.has_field?('user[email]', disabled: false) # rubocop:disable Style/GuardClause
-        capybara_login_as_platform_manager
-        visit better_together.oauth_application_path(oauth_application, locale: I18n.default_locale)
-      end
+      visit better_together.new_oauth_application_path(locale: I18n.default_locale)
+      fill_in 'oauth_application[name]', with: 'Toggle test app'
+      fill_in 'oauth_application[redirect_uri]', with: 'https://client.example.test/callback'
+      click_button 'Save Application', match: :first
+      # The redirect after saving names the test host, which the browser cannot follow, so open the page by path.
+      application = nil
+      20.times { (application = BetterTogether::OauthApplication.find_by(name: 'Toggle test app')) ? break : sleep(0.25) }
+      visit better_together.oauth_application_path(application, locale: I18n.default_locale)
     end
 
     it 'renders the secret field as a password input initially' do

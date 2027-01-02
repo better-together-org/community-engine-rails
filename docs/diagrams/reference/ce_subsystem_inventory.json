@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T15:57:29Z",
+  "generated_at": "2026-12-26T17:56:21Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -407,6 +407,10 @@
               "text"
             ],
             [
+              "auth_time",
+              "integer"
+            ],
+            [
               "expires_in",
               "integer"
             ],
@@ -493,6 +497,10 @@
             [
               "token",
               "string"
+            ],
+            [
+              "auth_time",
+              "integer"
             ],
             [
               "expires_in",
@@ -587,12 +595,12 @@
               "string"
             ],
             [
-              "redirect_uri",
+              "post_logout_redirect_uris",
               "text"
             ],
             [
-              "confidential",
-              "boolean"
+              "redirect_uri",
+              "text"
             ]
           ],
           "validations": [
@@ -1431,6 +1439,7 @@
             "BetterTogether::Membership",
             "BetterTogether::MembershipLifecycle",
             "BetterTogether::PlatformScoped",
+            "BetterTogether::RevokesSignInTokens",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -2019,6 +2028,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Membership",
             "BetterTogether::MembershipLifecycle",
+            "BetterTogether::RevokesSignInTokens",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -3289,6 +3299,16 @@
           ]
         },
         {
+          "name": "BetterTogether::RevokesSignInTokens",
+          "label": "RevokesSignInTokens",
+          "capability": "Revokessignintokens",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PersonPlatformMembership",
+            "PersonCommunityMembership"
+          ]
+        },
+        {
           "name": "BetterTogether::Seedable",
           "label": "Seedable",
           "capability": "Adds seed/import/export helper behavior for reusable content and onboarding flows.",
@@ -4103,6 +4123,12 @@
           "from": "BetterTogether::PlatformAssociation",
           "to": "BetterTogether::Person",
           "label": "status_changed_by (status_changed_by_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::OauthOpenidRequest",
+          "to": "BetterTogether::OauthAccessGrant",
+          "label": "access_grant (access_grant_id)",
           "source_subsystem": "shared_supporting"
         },
         {
@@ -5130,6 +5156,7 @@
             "BetterTogether::PlatformCssBlockManagement",
             "BetterTogether::PlatformFederationStatus",
             "BetterTogether::PlatformHost",
+            "BetterTogether::PlatformIdentityProvision",
             "BetterTogether::PlatformMembershipDisplay",
             "BetterTogether::PlatformRegistryDefaults",
             "BetterTogether::PlatformThemeSettings",
@@ -6778,6 +6805,15 @@
           ]
         },
         {
+          "name": "BetterTogether::PlatformIdentityProvision",
+          "label": "PlatformIdentityProvision",
+          "capability": "Platformidentityprovision",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Platform"
+          ]
+        },
+        {
           "name": "BetterTogether::PlatformMembershipDisplay",
           "label": "PlatformMembershipDisplay",
           "capability": "Platformmembershipdisplay",
@@ -8261,6 +8297,12 @@
         },
         {
           "from": "BetterTogether::PersonMessagingGrant",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::OidcSigningKey",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -12934,6 +12976,7 @@
           ],
           "translated_attributes": [
             "content",
+            "seo_title",
             "slug",
             "title"
           ],
@@ -28923,6 +28966,7 @@
             "BetterTogether::PlatformCssBlockManagement",
             "BetterTogether::PlatformFederationStatus",
             "BetterTogether::PlatformHost",
+            "BetterTogether::PlatformIdentityProvision",
             "BetterTogether::PlatformMembershipDisplay",
             "BetterTogether::PlatformRegistryDefaults",
             "BetterTogether::PlatformSubtype",
@@ -29356,6 +29400,7 @@
             "BetterTogether::PlatformCssBlockManagement",
             "BetterTogether::PlatformFederationStatus",
             "BetterTogether::PlatformHost",
+            "BetterTogether::PlatformIdentityProvision",
             "BetterTogether::PlatformMembershipDisplay",
             "BetterTogether::PlatformRegistryDefaults",
             "BetterTogether::PlatformSubtype",
@@ -31479,6 +31524,56 @@
           "shared_table_group_size": 22
         },
         {
+          "name": "BetterTogether::OauthOpenidRequest",
+          "label": "OauthOpenidRequest",
+          "source_path": "app/models/better_together/oauth_openid_request.rb",
+          "table_name": "better_together_oauth_openid_requests",
+          "columns": [
+            [
+              "access_grant_id",
+              "uuid FK"
+            ],
+            [
+              "nonce",
+              "string"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: access_grant_id, nonce"
+          ],
+          "belongs_to": [
+            {
+              "name": "access_grant",
+              "foreign_key": "access_grant_id",
+              "target": "BetterTogether::OauthAccessGrant",
+              "optional": false
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "access_grant",
+              "foreign_key": "access_grant_id",
+              "target": "BetterTogether::OauthAccessGrant",
+              "optional": false,
+              "target_subsystem": "identity_access"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::OauthPlatform",
           "label": "OauthPlatform",
           "source_path": "app/models/better_together/oauth_platform.rb",
@@ -31671,6 +31766,7 @@
             "BetterTogether::PlatformCssBlockManagement",
             "BetterTogether::PlatformFederationStatus",
             "BetterTogether::PlatformHost",
+            "BetterTogether::PlatformIdentityProvision",
             "BetterTogether::PlatformMembershipDisplay",
             "BetterTogether::PlatformRegistryDefaults",
             "BetterTogether::PlatformSubtype",
@@ -31714,6 +31810,85 @@
           "shared_table_reference": "FederatedPlatform",
           "shared_table_reference_name": "BetterTogether::FederatedPlatform",
           "shared_table_group_size": 4
+        },
+        {
+          "name": "BetterTogether::OidcSigningKey",
+          "label": "OidcSigningKey",
+          "source_path": "app/models/better_together/oidc_signing_key.rb",
+          "table_name": "better_together_oidc_signing_keys",
+          "columns": [
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "algorithm",
+              "string"
+            ],
+            [
+              "kid",
+              "string"
+            ],
+            [
+              "status",
+              "string"
+            ],
+            [
+              "private_key",
+              "text"
+            ],
+            [
+              "activated_at",
+              "datetime"
+            ],
+            [
+              "superseded_at",
+              "datetime"
+            ],
+            [
+              "public_key",
+              "jsonb"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "PresenceValidator: kid",
+            "UniquenessValidator: kid",
+            "InclusionValidator: algorithm (in=[\"RS256\"])",
+            "PresenceValidator: private_key (unless=:retired?)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            }
+          ]
         },
         {
           "name": "BetterTogether::OperatorPlatform",
@@ -31908,6 +32083,7 @@
             "BetterTogether::PlatformCssBlockManagement",
             "BetterTogether::PlatformFederationStatus",
             "BetterTogether::PlatformHost",
+            "BetterTogether::PlatformIdentityProvision",
             "BetterTogether::PlatformMembershipDisplay",
             "BetterTogether::PlatformRegistryDefaults",
             "BetterTogether::PlatformSubtype",
@@ -35231,7 +35407,9 @@
           "source_path": "app/controllers/better_together/api/doorkeeper/authorizations_controller.rb",
           "superclass": "Doorkeeper::AuthorizationsController",
           "inferred_models": [],
-          "concerns": []
+          "concerns": [
+            "BetterTogether::Oidc::SignedOutPrompt"
+          ]
         },
         {
           "name": "BetterTogether::Api::Oauth::ApplicationsController",
@@ -36337,6 +36515,53 @@
           ]
         },
         {
+          "name": "BetterTogether::Oidc::EndSessionsController",
+          "label": "Oidc::EndSessionsController",
+          "source_path": "app/controllers/better_together/oidc/end_sessions_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::Oidc::RefusalsController",
+          "label": "Oidc::RefusalsController",
+          "source_path": "app/controllers/better_together/oidc/refusals_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::OidcSigningKeysController",
+          "label": "OidcSigningKeysController",
+          "source_path": "app/controllers/better_together/oidc_signing_keys_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [
+            "BetterTogether::OidcSigningKey"
+          ],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
           "name": "BetterTogether::OmniauthCallbacksController",
           "label": "OmniauthCallbacksController",
           "source_path": "app/controllers/better_together/omniauth_callbacks_controller.rb",
@@ -36912,6 +37137,7 @@
             "PlatformIdentityProvider",
             "PlatformDeletionRequest",
             "PlatformAssociation",
+            "OauthOpenidRequest",
             "MembershipEvent",
             "FederationContentGrant",
             "EventSeriesSession",
@@ -36939,6 +37165,7 @@
             "Quota",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "OidcSigningKey",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -36988,6 +37215,8 @@
             "Api::Oauth::ApplicationsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
+            "Oidc::RefusalsController",
+            "Oidc::EndSessionsController",
             "Metrics::UserAccountReportsController",
             "Metrics::SharesController",
             "Metrics::SearchQueriesController",
@@ -37017,6 +37246,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "OidcSigningKeysController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37222,6 +37452,8 @@
             "Api::Oauth::ApplicationsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
+            "Oidc::RefusalsController",
+            "Oidc::EndSessionsController",
             "Metrics::UserAccountReportsController",
             "Metrics::SharesController",
             "Metrics::SearchQueriesController",
@@ -37251,6 +37483,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "OidcSigningKeysController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37297,6 +37530,8 @@
             "Api::Oauth::ApplicationsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
+            "Oidc::RefusalsController",
+            "Oidc::EndSessionsController",
             "Metrics::UserAccountReportsController",
             "Metrics::SharesController",
             "Metrics::SearchQueriesController",
@@ -37326,6 +37561,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "OidcSigningKeysController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37372,6 +37608,8 @@
             "Api::Oauth::ApplicationsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
+            "Oidc::RefusalsController",
+            "Oidc::EndSessionsController",
             "Metrics::UserAccountReportsController",
             "Metrics::SharesController",
             "Metrics::SearchQueriesController",
@@ -37401,6 +37639,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "OidcSigningKeysController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37470,6 +37709,8 @@
             "Api::Oauth::ApplicationsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
+            "Oidc::RefusalsController",
+            "Oidc::EndSessionsController",
             "Metrics::UserAccountReportsController",
             "Metrics::SharesController",
             "Metrics::SearchQueriesController",
@@ -37499,6 +37740,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "OidcSigningKeysController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -37582,6 +37824,15 @@
           "included_by": [
             "Joatu::JoatuController",
             "Joatu::ResponseLinksController"
+          ]
+        },
+        {
+          "name": "BetterTogether::Oidc::SignedOutPrompt",
+          "label": "Oidc::SignedOutPrompt",
+          "capability": "Signedoutprompt",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Api::Doorkeeper::AuthorizationsController"
           ]
         },
         {
@@ -37684,6 +37935,18 @@
           ]
         },
         {
+          "name": "BetterTogether::PlatformIdentityProvision",
+          "label": "PlatformIdentityProvision",
+          "capability": "Platformidentityprovision",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "OperatorPlatform",
+            "OauthPlatform",
+            "HostedPlatform",
+            "FederatedPlatform"
+          ]
+        },
+        {
           "name": "BetterTogether::PlatformMembershipDisplay",
           "label": "PlatformMembershipDisplay",
           "capability": "Platformmembershipdisplay",
@@ -37730,6 +37993,7 @@
             "Quota",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "OidcSigningKey",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -37909,6 +38173,7 @@
             "PlatformIdentityProvider",
             "PlatformDeletionRequest",
             "PlatformAssociation",
+            "OauthOpenidRequest",
             "MembershipEvent",
             "FederationContentGrant",
             "EventSeriesSession",
@@ -37936,6 +38201,7 @@
             "Quota",
             "PhoneNumber",
             "PersonMessagingGrant",
+            "OidcSigningKey",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -37955,6 +38221,8 @@
             "Api::Oauth::ApplicationsController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
+            "Oidc::RefusalsController",
+            "Oidc::EndSessionsController",
             "Metrics::UserAccountReportsController",
             "Metrics::SharesController",
             "Metrics::SearchQueriesController",
@@ -37984,6 +38252,7 @@
             "PlatformIdentityProvidersController",
             "PlatformDomainsController",
             "PlatformDeletionRequestsController",
+            "OidcSigningKeysController",
             "NewPlatformSetupController",
             "MessageRequestsController",
             "LocationsController",
@@ -38438,6 +38707,12 @@
           "target_subsystem": "platform_network"
         },
         {
+          "from": "BetterTogether::OauthOpenidRequest",
+          "to": "BetterTogether::OauthAccessGrant",
+          "label": "access_grant (access_grant_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
           "from": "BetterTogether::OauthPlatform",
           "to": "BetterTogether::Community",
           "label": "community (community_id)",
@@ -38453,6 +38728,12 @@
           "from": "BetterTogether::OauthPlatform",
           "to": "BetterTogether::StorageConfiguration",
           "label": "active_storage_configuration (storage_configuration_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::OidcSigningKey",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
           "target_subsystem": "platform_network"
         },
         {

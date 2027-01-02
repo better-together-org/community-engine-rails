@@ -38,7 +38,7 @@
         </div>
       </div>
 
-      <%= form_tag agreements_status_path(locale: I18n.locale), method: :post, class: 'needs-validation', novalidate: true, data: { controller: 'better_together--form-validation' } do %>
+      <%= form_tag agreements_status_path(locale: I18n.locale), method: :post, class: 'needs-validation', novalidate: true, data: { controller: 'better_together--form-validation', turbo: (false if params[:return_to].present?) }.compact do %>
         <%= hidden_field_tag :return_to, params[:return_to] if params[:return_to].present? %>
 
         <div class="card mb-4">

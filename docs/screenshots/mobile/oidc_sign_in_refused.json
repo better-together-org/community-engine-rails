@@ -1,0 +1,48 @@
+{
+  "name": "oidc_sign_in_refused",
+  "device": "mobile",
+  "url": "/en/sign-in-refused?reason=not_a_member",
+  "title": "Sign-in not possible | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "identity_provider",
+  "flow": "oidc_sign_in_refused",
+  "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_in_refused_spec.rb",
+  "callouts": [
+    {
+      "selector": "#oidc-sign-in-refused .oidc-refusal-reason",
+      "title": "Why",
+      "bullets": [
+        "A plain reason. No code is issued to the other app."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 173.390625,
+        "width": 476.0,
+        "height": 82.0,
+        "right": 488.0,
+        "bottom": 255.390625,
+        "center_x": 250.0,
+        "center_y": 214.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 173.390625,
+        "width": 476.0,
+        "height": 82.0,
+        "right": 488.0,
+        "bottom": 255.390625,
+        "center_x": 250.0,
+        "center_y": 214.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 275.39,
+        "width": 270.0,
+        "height": 158,
+        "score": 1001.609375
+      }
+    }
+  ]
+}

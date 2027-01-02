@@ -233,6 +233,7 @@ module BetterTogether
         redirect_secondary_domains
         allow_membership_requests
         allow_user_themes
+        identity_provider_enabled
         contributors_display_visibility
         software_variant
         network_visibility
