@@ -5015,6 +5015,7 @@ en:
         table_aria: Storage configurations
         test_btn: Test connection
         title: Storage Configurations
+      keys_required: Enter both keys again to use a different endpoint.
       name_hint: A human-readable label for this storage backend.
       name_placeholder: e.g., Primary S3, Local Dev, Edge Archive
       new:
