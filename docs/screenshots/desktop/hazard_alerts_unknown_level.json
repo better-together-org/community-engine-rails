@@ -1,7 +1,7 @@
 {
   "name": "hazard_alerts_unknown_level",
   "device": "desktop",
-  "url": "/en/g/settlements/settlement-4",
+  "url": "/en/g/settlements/settlement-7",
   "title": "Test Host Community",
   "locale": "en",
   "role": "visitor",
@@ -10,36 +10,41 @@
   "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb",
   "callouts": [
     {
-      "selector": "#hazard-alerts-sources",
+      "selector": ".hazard-alert",
       "title": "A level we do not recognise is still shown.",
       "bullets": [],
       "target": {
         "x": 72.0,
-        "y": 693.1875,
+        "y": 580.0,
         "width": 1296.0,
-        "height": 21.0,
+        "height": 118.1875,
         "right": 1368.0,
-        "bottom": 714.1875,
+        "bottom": 698.1875,
         "center_x": 720.0,
-        "center_y": 703.6875
+        "center_y": 639.09375
       },
       "avoid": {
-        "x": 72.0,
-        "y": 510.0,
-        "width": 1296.0,
-        "height": 204.1875,
-        "right": 1368.0,
-        "bottom": 714.1875,
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1440.0,
+        "height": 698.1875,
+        "right": 1440.0,
+        "bottom": 698.1875,
         "center_x": 720.0,
-        "center_y": 612.09375
+        "center_y": 349.09375
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 734.19,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 144,
-        "score": 742.8125
+        "height": 70,
+        "title_lines": [
+          "A level we do not",
+          "recognise is still shown."
+        ],
+        "body_lines": []
       }
     }
   ]

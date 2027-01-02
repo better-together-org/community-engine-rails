@@ -10,36 +10,42 @@
   "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb",
   "callouts": [
     {
-      "selector": "#hazard-alerts-sources",
+      "selector": "#hazard-alerts-map-figure",
       "title": "Alert areas in their level colours, with a legend and a list.",
       "bullets": [],
       "target": {
         "x": 12.0,
-        "y": 1117.59375,
-        "width": 461.0,
-        "height": 42.0,
-        "right": 473.0,
-        "bottom": 1159.59375,
-        "center_x": 242.5,
-        "center_y": 1138.59375
+        "y": 154.84375,
+        "width": 476.0,
+        "height": 345.0,
+        "right": 488.0,
+        "bottom": 499.84375,
+        "center_x": 250.0,
+        "center_y": 327.34375
       },
       "avoid": {
-        "x": 12.0,
-        "y": 1117.59375,
-        "width": 461.0,
-        "height": 42.0,
-        "right": 473.0,
-        "bottom": 1159.59375,
-        "center_x": 242.5,
-        "center_y": 1138.59375
+        "x": 0.0,
+        "y": 0.0,
+        "width": 500.0,
+        "height": 499.84375,
+        "right": 500.0,
+        "bottom": 499.84375,
+        "center_x": 250.0,
+        "center_y": 249.921875
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 921.59,
-        "width": 270.0,
-        "height": 176,
-        "score": 1117.59375
+        "side": "below",
+        "x": 20,
+        "y": 1703,
+        "width": 460,
+        "height": 100,
+        "title_lines": [
+          "Alert areas in their level",
+          "colours, with a legend and a",
+          "list."
+        ],
+        "body_lines": []
       }
     }
   ]

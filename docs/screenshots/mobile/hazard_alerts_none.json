@@ -1,7 +1,7 @@
 {
   "name": "hazard_alerts_none",
   "device": "mobile",
-  "url": "/en/g/settlements/settlement-7",
+  "url": "/en/g/settlements/settlement-10",
   "title": "Test Host Community",
   "locale": "en",
   "role": "visitor",
@@ -10,36 +10,41 @@
   "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb",
   "callouts": [
     {
-      "selector": "#hazard-alerts-sources",
+      "selector": "#hazard-alerts-clear",
       "title": "No alerts in effect, with the time of the last check.",
       "bullets": [],
       "target": {
         "x": 12.0,
-        "y": 646.390625,
+        "y": 569.390625,
         "width": 476.0,
-        "height": 42.0,
+        "height": 24.0,
         "right": 488.0,
-        "bottom": 688.390625,
+        "bottom": 593.390625,
         "center_x": 250.0,
-        "center_y": 667.390625
+        "center_y": 581.390625
       },
       "avoid": {
-        "x": 12.0,
-        "y": 537.390625,
-        "width": 476.0,
-        "height": 151.0,
-        "right": 488.0,
-        "bottom": 688.390625,
+        "x": 0.0,
+        "y": 0.0,
+        "width": 500.0,
+        "height": 593.390625,
+        "right": 500.0,
+        "bottom": 593.390625,
         "center_x": 250.0,
-        "center_y": 612.890625
+        "center_y": 296.6953125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 708.39,
-        "width": 270.0,
-        "height": 176,
-        "score": 568.609375
+        "x": 20,
+        "y": 1382,
+        "width": 460,
+        "height": 70,
+        "title_lines": [
+          "No alerts in effect, with the",
+          "time of the last check."
+        ],
+        "body_lines": []
       }
     }
   ]
