@@ -2249,6 +2249,7 @@ en:
         yellow: Yellow
       page:
         all_heading: Official alerts in this region
+        by_community: Alerts by community
         clear: No alerts in effect. Last checked %{time}.
         full_text: Read the full alert
         heading: Official alerts
@@ -6207,6 +6208,7 @@ en:
       infrastructure: Infrastructure
       page_title: Host Dashboard
       title: Host Dashboard
+      weather_link: Manage weather and hazard alerts
     jobs:
       description: Live counts from the job queue and the Sidekiq dashboard for this
         installation.
@@ -6708,6 +6710,7 @@ en:
       default: You are not authorized to perform this action on this %{resource}.
       destroy: You are not authorized to delete this %{resource}.
       edit: You are not authorized to edit this %{resource}.
+      headless: You do not have permission to view this page or make this change.
       index: You are not authorized to view the list of %{resource}.
       leave_conversation: You are the final conversation participant and cannot leave
       new: You are not authorized to create a new %{resource}.

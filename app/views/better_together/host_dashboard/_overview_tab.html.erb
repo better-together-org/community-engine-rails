@@ -1,5 +1,11 @@
 <h1><%= t('host_dashboard.index.title') %></h1>
 
+<%# Weather and hazard alert switches: host stewards only, the same rule as the page itself. %>
+<% if policy([:better_together, :weather]).index? %>
+  <%= link_to t('host_dashboard.index.weather_link'), host_dashboard_weather_path,
+              id: 'host-dashboard-weather-link', class: 'btn btn-outline-primary btn-sm mb-3' %>
+<% end %>
+
 <%# Background jobs summary (manage_platform_jobs only). %>
 <%= render partial: 'better_together/host_jobs/summary_panel', locals: { context: 'overview' } if host_jobs_visible? %>
 

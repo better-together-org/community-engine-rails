@@ -2282,6 +2282,7 @@ fr:
         yellow: Jaune
       page:
         all_heading: Alertes officielles dans la région
+        by_community: Alertes par collectivité
         clear: 'Aucune alerte en vigueur. Dernière vérification : %{time}.'
         full_text: Lire l'alerte au complet
         heading: Alertes officielles
@@ -6384,6 +6385,7 @@ fr:
       infrastructure: Infrastructure
       page_title: Tableau de bord de l'hôte
       title: Tableau de bord de l'hôte
+      weather_link: Gérer la météo et les alertes de danger
     jobs:
       description: Compteurs en direct de la file de tâches et tableau de bord Sidekiq
         de cette installation.
@@ -6897,6 +6899,8 @@ fr:
       default: Vous n'êtes pas autorisé à effectuer cette action sur ce %{resource}.
       destroy: Vous n'êtes pas autorisé à supprimer ce %{resource}.
       edit: Vous n'êtes pas autorisé à modifier ce %{resource}.
+      headless: Vous n'avez pas la permission de consulter cette page ni de faire
+        ce changement.
       index: Vous n'êtes pas autorisé à consulter la liste des %{resource}.
       leave_conversation: You are the final conversation participant and cannot leave
       new: Vous n'êtes pas autorisé à créer un nouveau %{resource}.

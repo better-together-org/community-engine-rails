@@ -2265,6 +2265,7 @@ es:
         yellow: Amarillo
       page:
         all_heading: Alertas oficiales en esta región
+        by_community: Alertas por comunidad
         clear: 'No hay alertas vigentes. Última consulta: %{time}.'
         full_text: Leer la alerta completa
         heading: Alertas oficiales
@@ -6329,6 +6330,7 @@ es:
       infrastructure: Infraestructura
       page_title: Panel de control del anfitrión
       title: Panel de control del anfitrión
+      weather_link: Gestionar el clima y las alertas de peligro
     jobs:
       description: Recuentos en vivo de la cola de trabajos y el panel de Sidekiq
         de esta instalación.
@@ -6845,6 +6847,7 @@ es:
       default: No está autorizado para realizar esta acción en este %{resource}.
       destroy: No está autorizado para eliminar este %{resource}.
       edit: No está autorizado para editar este %{resource}.
+      headless: No tiene permiso para ver esta página ni para hacer este cambio.
       index: No está autorizado para ver la lista de %{resource}.
       leave_conversation: You are the final conversation participant and cannot leave
       new: No está autorizado para crear un nuevo %{resource}.

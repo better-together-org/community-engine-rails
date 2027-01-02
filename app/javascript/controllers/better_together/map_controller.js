@@ -274,8 +274,37 @@ export default class extends Controller {
   levelOptions() {
     return {
       style: (feature) => ({ color: feature.properties.colour, weight: 2, fillOpacity: 0.3 }),
-      onEachFeature: (feature, layer) => layer.bindPopup(this.featurePopup(feature.properties))
+      onEachFeature: (feature, layer) => {
+        layer.bindPopup(this.featurePopup(feature.properties))
+        layer.on('add', () => this.makeFocusable(layer, feature.properties))
+        // Leaflet opens the popup on Enter; a button also answers to Space.
+        layer.on('keypress', ({ originalEvent }) => {
+          if (originalEvent.key !== ' ') return
+          originalEvent.preventDefault()
+          layer.openPopup()
+        })
+      }
     }
+  }
+
+  // Lets the keyboard reach a shape and gives it the name its popup shows.
+  makeFocusable(layer, { title, area, level }) {
+    const shape = layer.getElement && layer.getElement()
+    if (!shape) return
+
+    shape.setAttribute('tabindex', '0')
+    shape.setAttribute('role', 'button')
+    shape.setAttribute('aria-label', [title, level, area].filter(Boolean).join(', '))
+  }
+
+  // Keeps fitted areas, and an open popup, in view when the map changes size (a phone turned, a window resized).
+  fitLayer(geoLayer) {
+    const fit = (options) => this.map.fitBounds(geoLayer.getBounds(), { padding: [20, 20], ...options })
+    fit()
+    this.map.on('resize', () => {
+      fit({ animate: false }) // the popup pans from where the map ends up, not from mid zoom
+      geoLayer.eachLayer((layer) => { if (layer.isPopupOpen()) layer.getPopup().update() })
+    })
   }
 
   // Built with textContent: names come from an outside feed.
@@ -297,7 +326,7 @@ export default class extends Controller {
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
       .then((data) => {
         geoLayer.addData(data)
-        if (fit && geoLayer.getLayers().length) this.map.fitBounds(geoLayer.getBounds(), { padding: [20, 20] })
+        if (fit && geoLayer.getLayers().length) this.fitLayer(geoLayer)
       })
       .catch(() => this.element.dispatchEvent(new CustomEvent('map:layererror', { bubbles: true, detail: { url } })))
   }
