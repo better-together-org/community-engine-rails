@@ -259,7 +259,7 @@ element lacks one, add it to the view first.
   - For model/association changes: update Mermaid diagrams (e.g., `docs/diagrams/source/*_diagram.mmd` or add a new one).
 - Keep diagrams in Mermaid (`.mmd`) format in `docs/diagrams/source/` and render to exports for convenience.
   - Preferred: run `bin/render_diagrams` to regenerate images for all `docs/diagrams/source/*.mmd` files.
-  - After any migration or `schema.rb` change, run `bin/export_schema_diagrams` (regenerates the DBML, the full-schema ERD and the subsystem ERDs); the `Schema Diagrams` workflow fails PRs that skip it.
+  - After any migration or `schema.rb` change, run `bin/export_schema_diagrams` (regenerates the DBML, the full-schema ERD and the subsystem ERDs); the `Schema Diagrams` workflow fails PRs that skip it. The pre-commit hook runs `bin/check_diagrams --fix` automatically when a staged file feeds a diagram, regenerating against a scratch database loaded from `schema.rb` (as CI does) and staging the output; it needs `git config core.hooksPath bin/git-hooks`.
   - Fallback: `npx -y @mermaid-js/mermaid-cli -i docs/diagrams/source/your_diagram.mmd -o docs/diagrams/exports/png/your_diagram.png`.
 - PRs that add/modify models, associations, or flows must include corresponding docs and diagrams.
 - When notifications, policies, or routes change, ensure affected docs and diagrams are updated to match behavior.
@@ -408,6 +408,10 @@ For every implementation plan, create acceptance criteria covering relevant stak
 - **Platform Organizers**: Elected staff managing comprehensive platform operations and host community/platform
 - **Content Moderators**: Community volunteers reviewing reports and supporting platform safety
 - **Additional roles**: Include other stakeholders as relevant to specific features (Support Staff, Legal/Compliance, etc.)
+
+## Stakeholder Journeys
+New or changed user-facing behaviour or access rules need numbered criteria and journey specs in `spec/journeys`. See [docs/development/stakeholder_journeys.md](docs/development/stakeholder_journeys.md).
+- **Every new browser spec** reaches its view by clicking visible links, never by `visit`ing a deep link (enforced by `spec/lint/better_together/direct_visit_contract_spec.rb`).
 
 ## Mandatory Test Generation
 - **Every code change must include RSpec tests** covering the new or modified functionality.

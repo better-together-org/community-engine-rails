@@ -44,12 +44,26 @@ module BetterTogether
     validate :endpoint_host_safe, unless: -> { platform&.host? }
     validate :bucket_not_used_by_another_platform, if: :s3_service?
     validates :health_status, inclusion: { in: HEALTH_STATUSES }, allow_nil: true
+    # Saved keys must never be sent to an address they were not entered for.
+    validate :keys_reentered_for_new_endpoint, on: :update
+    after_save { @entered_keys = nil }
 
     scope :s3_services, -> { where.not(service_type: 'local') }
     scope :for_platform, ->(platform) { where(platform:) }
 
     def self.service_type_options
       SERVICE_TYPES.map { |t| [I18n.t("better_together.storage.service_types.#{t}"), t] }
+    end
+
+    # Dirty tracking cannot tell a re-entered, unchanged key from a kept one, so record each assignment.
+    def access_key_id=(value)
+      record_entered_key(:access_key_id, value)
+      super
+    end
+
+    def secret_access_key=(value)
+      record_entered_key(:secret_access_key, value)
+      super
     end
 
     def local?
@@ -114,6 +128,22 @@ module BetterTogether
     end
 
     private
+
+    def record_entered_key(name, value)
+      @entered_keys ||= {}
+      @entered_keys[name] = value.present?
+    end
+
+    def both_keys_entered?
+      @entered_keys&.values_at(:access_key_id, :secret_access_key)&.all?
+    end
+
+    def keys_reentered_for_new_endpoint
+      return if endpoint.to_s == endpoint_in_database.to_s || both_keys_entered?
+      return unless s3_service? || access_key_id_in_database.present? || secret_access_key_in_database.present?
+
+      errors.add(:base, :keys_required, message: I18n.t('better_together.storage_configurations.keys_required'))
+    end
 
     def persist_rotation(candidate) # rubocop:disable Naming/PredicateMethod
       update!(candidate.slice(:access_key_id, :secret_access_key)

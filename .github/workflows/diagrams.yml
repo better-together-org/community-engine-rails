@@ -25,19 +25,35 @@ jobs:
           node-version: '20'
 
       # Sources are skipped when their recorded content hash matches (docs/diagrams/exports/.hashes/<source>.hash).
-      # The renderer or this workflow changing can alter every export, so those changes re-render everything.
+      # The renderer or this workflow changing can break any diagram, so those changes re-render everything.
       - name: Render Mermaid diagrams
+        id: render
+        env:
+          # The runner blocks Chromium's sandbox; the input is this repository's own diagram sources.
+          MERMAID_PUPPETEER_CONFIG: ${{ runner.temp }}/puppeteer.json
+          # Ubuntu blocks the sandbox of Puppeteer's downloaded Chromium; the runner's own Chrome is allowed to use it.
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: |
+          echo '{"args":["--no-sandbox"]}' > "$MERMAID_PUPPETEER_CONFIG"
           chmod +x bin/render_diagrams || true
           FORCE_ARG=""
           if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qE '^(bin/render_diagrams|\.github/workflows/diagrams\.yml)$'; then
             FORCE_ARG="--force"
+            echo "forced=true" >> "$GITHUB_OUTPUT"
           fi
           ./bin/render_diagrams $FORCE_ARG
         shell: bash
 
+      # Rendered bytes differ between machines, so after a forced run every export looks modified. There, only
+      # stale or orphaned source hashes and exports that were never committed count.
       - name: Verify rendered PNGs are up to date
+        env:
+          FORCED: ${{ steps.render.outputs.forced }}
         run: |
+          if [ "$FORCED" = "true" ]; then
+            git diff --name-only -z --diff-filter=M -- docs/diagrams/exports/png docs/diagrams/exports/svg |
+              xargs -0 -r git checkout --
+          fi
           CHANGED=$(git status --porcelain -- docs/diagrams/exports | wc -l)
           if [ "$CHANGED" -gt 0 ]; then
             echo "Diagram exports are out of date. Please run bin/render_diagrams and commit the updated files." >&2
