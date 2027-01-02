@@ -28,12 +28,15 @@ RSpec.describe 'direct visits in browser specs' do # rubocop:disable RSpec/Descr
     MESSAGE
   end
 
-  it 'counts deep links, not the home page or the :visit symbol' do
+  it 'counts deep links, not the home page, the :visit symbol or a variable named visit' do
     source = <<~RUBY
       visit better_together.home_page_path(locale:)
       respond_to?(:visit)
       page.visit posts_path
       visit '/en/events'
+      visit = build(:visit)
+      expect(visit).to be_valid
+      visit.save!
     RUBY
 
     expect(JourneySpecContract.direct_visits(source)).to eq([3, 4])

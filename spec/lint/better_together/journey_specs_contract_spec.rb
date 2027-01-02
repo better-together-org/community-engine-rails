@@ -9,6 +9,8 @@ module JourneySpecContract
   # The only allowed forms: the home page, the host dashboard, or a link read from a captured email
   # by a method whose name starts with email_link.
   ALLOWED_VISIT = /\Avisit[ (]\s*(?:(?:better_together\.)?(?:home_page_path|host_dashboard_path)\b|email_link\w*\b)/
+  # `visit` followed by an argument; a local variable of the same name is not a call.
+  VISIT_CALL = /\Avisit(?:\(|[ \t]+(?=['"a-zA-Z_@]))/
   TOP_LEVEL_GROUP = /^(?:RSpec\.)?(?:describe|feature)\b.*?\bdo\b/m
 
   class << self
@@ -22,9 +24,8 @@ module JourneySpecContract
       Ripper.lex(source).filter_map do |(line, column), type, token|
         next unless type == :on_ident && token == 'visit'
 
-        next if lines[line - 1].byteslice(0, column).end_with?(':') # the symbol :visit
-
-        line unless lines[line - 1].byteslice(column..).match?(ALLOWED_VISIT)
+        rest = lines[line - 1].byteslice(column..)
+        line if rest.match?(VISIT_CALL) && !rest.match?(ALLOWED_VISIT)
       end
     end
 

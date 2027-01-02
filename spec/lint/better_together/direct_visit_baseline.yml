@@ -184,8 +184,6 @@ spec/features/openid_connect_integration_spec.rb: 4
 spec/features/setup_wizard_spec.rb: 2
 spec/features/stimulus/data_attributes_spec.rb: 3
 spec/features/uploads/gallery_spec.rb: 6
-spec/jobs/better_together/metrics/track_short_link_visit_job_spec.rb: 3
-spec/models/better_together/metrics/short_link_visit_spec.rb: 6
 spec/support/automatic_test_configuration.rb: 1
 spec/support/better_together/address_geography_helpers.rb: 1
 spec/support/better_together/capybara_feature_helpers.rb: 2
