@@ -10,39 +10,85 @@
   "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
   "callouts": [
     {
-      "selector": "#second-factor-challenge-cancel [type=\"submit\"]",
-      "title": "Code or cancel",
+      "selector": "#second-factor-challenge-form",
+      "title": "Enter a code",
       "bullets": [
-        "App code or backup code above.",
+        "App code or backup code."
+      ],
+      "target": {
+        "x": 402.0,
+        "y": 202.390625,
+        "width": 636.0,
+        "height": 158.0,
+        "right": 1038.0,
+        "bottom": 360.390625,
+        "center_x": 720.0,
+        "center_y": 281.390625
+      },
+      "avoid": {
+        "x": 402.0,
+        "y": 202.390625,
+        "width": 636.0,
+        "height": 158.0,
+        "right": 1038.0,
+        "bottom": 360.390625,
+        "center_x": 720.0,
+        "center_y": 281.390625
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 66,
+        "title_lines": [
+          "Enter a code"
+        ],
+        "body_lines": [
+          "• App code or backup code."
+        ]
+      }
+    },
+    {
+      "selector": "#second-factor-challenge-cancel [type=\"submit\"]",
+      "title": "Or cancel",
+      "bullets": [
         "Cancel starts over."
       ],
       "target": {
         "x": 402.0,
-        "y": 406.390625,
+        "y": 368.390625,
         "width": 198.671875,
         "height": 38.0,
         "right": 600.671875,
-        "bottom": 444.390625,
+        "bottom": 406.390625,
         "center_x": 501.3359375,
-        "center_y": 425.390625
+        "center_y": 387.390625
       },
       "avoid": {
         "x": 402.0,
-        "y": 406.390625,
+        "y": 368.390625,
         "width": 198.671875,
         "height": 38.0,
         "right": 600.671875,
-        "bottom": 444.390625,
+        "bottom": 406.390625,
         "center_x": 501.3359375,
-        "center_y": 425.390625
+        "center_y": 387.390625
       },
+      "number": 2,
       "placement": {
-        "side": "below",
-        "x": 311.34,
-        "y": 464.39,
+        "side": "right",
+        "x": 1460,
+        "y": 114,
         "width": 380,
-        "height": 158,
-        "score": 1012.609375
+        "height": 66,
+        "title_lines": [
+          "Or cancel"
+        ],
+        "body_lines": [
+          "• Cancel starts over."
+        ]
       }
     }
   ]

@@ -17,7 +17,10 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
   end
 
   # The host platform outlives each example, so put the setting back.
-  after { BetterTogether::Platform.find_by(host: true)&.update!(require_manager_second_factor: false) }
+  after do
+    BetterTogether::Platform.find_by(host: true)&.update!(require_manager_second_factor: false)
+    restore_docs_windows if ENV['RUN_DOCS_SCREENSHOTS'] == '1'
+  end
 
   def capture(name, annotated, callout, &)
     full_name = "#{name}#{'_annotated' if annotated}"
@@ -25,7 +28,7 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
       full_name, device: :both,
                  metadata: { locale:, role: 'member', feature_set: 'sso', flow: 'second_factor',
                              source_spec: self.class.metadata[:file_path] },
-                 callouts: annotated ? [callout] : [], &
+                 callouts: annotated ? [callout].flatten : [], &
     )
     expect(result[:desktop]).to end_with("docs/screenshots/desktop/#{full_name}.png")
   end
@@ -55,8 +58,10 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
   [false, true].each do |annotated|
     it "captures the sign-in code page#{' annotated' if annotated}" do
       capture('second_factor_challenge', annotated,
-              { selector: '#second-factor-challenge-cancel [type="submit"]', title: 'Code or cancel', position: 'below',
-                bullets: ['App code or backup code above.', 'Cancel starts over.'] }) do
+              [{ selector: '#second-factor-challenge-form', title: 'Enter a code',
+                 bullets: ['App code or backup code.'] },
+               { selector: '#second-factor-challenge-cancel [type="submit"]', title: 'Or cancel',
+                 bullets: ['Cancel starts over.'] }]) do
         open_challenge
         expect(page).to have_css('#otp_attempt')
       end
@@ -69,7 +74,8 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
       end
 
       capture('second_factor_setup', annotated,
-              { selector: '#second-factor-qr', title: 'Scan', position: 'below', bullets: ['Or type the key.'] }) do
+              [{ selector: '#second-factor-qr', title: 'Scan', bullets: ['Add the account with an app.'] },
+               { selector: '#second-factor-secret', title: 'Or type the key', bullets: ['For apps that cannot scan.'] }]) do
         open_second_factor
         click_button(id: 'second-factor-start')
         expect(page).to have_css('#second-factor-qr svg')
@@ -88,26 +94,30 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
     it "captures the require-for-managers switch#{' annotated' if annotated}" do
       platform = BetterTogether::Platform.find_by(host: true)
       field = "##{ActionView::RecordIdentifier.dom_id(platform)}_require_manager_second_factor"
+      group = '#platform-require-manager-second-factor-group'
 
       capture('second_factor_required_switch', annotated,
-              { selector: field, title: 'Require it',
-                avoid_container_selector: '#platform-require-manager-second-factor-group', bullets: ['Off by default.'] }) do
+              { selector: group, title: 'Require it', bullets: ['Off by default.'] }) do
         capybara_login_as_platform_manager unless page.has_css?('#platform-access-tab', wait: 0)
         visit better_together.edit_platform_path(platform, locale:)
         find_by_id('platform-access-tab').click
         expect(page).to have_css(field, wait: 10)
-        find(field).scroll_to(:center)
+        fit_window_to_page
       end
     end
 
     it "captures what a manager without one is shown#{' annotated' if annotated}" do
+      notice = '#flash_messages .alert'
+
       capture('second_factor_required_notice', annotated,
-              { selector: '#second-factor-start', title: 'Set up to continue', position: 'below',
-                bullets: ['Other pages lead here.'] }) do
+              { selector: notice, title: 'Set up to continue', bullets: ['Other pages lead here.'] }) do
         capybara_login_as_platform_manager unless page.has_css?('#second-factor', wait: 0)
         BetterTogether::Platform.find_by(host: true).update!(require_manager_second_factor: true)
         visit better_together.host_dashboard_path(locale:)
         expect(page).to have_css('#second-factor-start', wait: 10)
+        expect(page).to have_css(notice, text: I18n.t('better_together.second_factors.required_for_managers'))
+        # The capture engine hides fixed elements, which the flash is. Absolute keeps it in the same place.
+        execute_script("document.getElementById('flash_messages').style.position = 'absolute'")
       end
     end
   end

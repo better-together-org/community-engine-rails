@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 214.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 275.39,
-        "width": 270.0,
-        "height": 158,
-        "score": 1001.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Why"
+        ],
+        "body_lines": [
+          "• A plain reason. No code is issued to",
+          "the other app."
+        ]
       }
     }
   ]

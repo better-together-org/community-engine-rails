@@ -10,38 +10,46 @@
   "source_spec": "./spec/docs_screenshots/better_together/oidc_sign_out_and_clients_spec.rb",
   "callouts": [
     {
-      "selector": "#oidc-signed-out-message",
+      "selector": "#oidc-signed-out",
       "title": "Signed out",
       "bullets": [
         "Shown when the app gave no registered address to return to."
       ],
       "target": {
-        "x": 449.0,
-        "y": 142.59375,
-        "width": 542.0,
-        "height": 24.0,
-        "right": 991.0,
-        "bottom": 166.59375,
+        "x": 60.0,
+        "y": 84.0,
+        "width": 1320.0,
+        "height": 153.59375,
+        "right": 1380.0,
+        "bottom": 237.59375,
         "center_x": 720.0,
-        "center_y": 154.59375
+        "center_y": 160.796875
       },
       "avoid": {
-        "x": 449.0,
-        "y": 142.59375,
-        "width": 542.0,
-        "height": 24.0,
-        "right": 991.0,
-        "bottom": 166.59375,
+        "x": 60.0,
+        "y": 84.0,
+        "width": 1320.0,
+        "height": 153.59375,
+        "right": 1380.0,
+        "bottom": 237.59375,
         "center_x": 720.0,
-        "center_y": 154.59375
+        "center_y": 160.796875
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 186.59,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 1290.40625
+        "height": 118,
+        "title_lines": [
+          "Signed out"
+        ],
+        "body_lines": [
+          "• Shown when the app gave no",
+          "registered address to return",
+          "to."
+        ]
       }
     }
   ]
