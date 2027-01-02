@@ -1,0 +1,11 @@
+{
+  "name": "broadcast_host_link_before",
+  "device": "desktop",
+  "url": "/en/host",
+  "title": "Host Dashboard | Test Host Community",
+  "locale": "en",
+  "role": "organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_host_link_before",
+  "source_spec": "spec/docs_screenshots/better_together/broadcasts_spec.rb"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "support_queue",
+  "device": "desktop",
+  "url": "/en/support/queue",
+  "title": "Test Host Community",
+  "flow": "support_queue",
+  "role": "steward",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-queue-list",
+      "title": "Requests waiting",
+      "bullets": [
+        "Each row shows who asked, the category, the status and who has it."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 328.0,
+        "width": 1296.0,
+        "height": 63.0,
+        "right": 1368.0,
+        "bottom": 391.0,
+        "center_x": 720.0,
+        "center_y": 359.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 328.0,
+        "width": 1296.0,
+        "height": 63.0,
+        "right": 1368.0,
+        "bottom": 391.0,
+        "center_x": 720.0,
+        "center_y": 359.5
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 118,
+        "title_lines": [
+          "Requests waiting"
+        ],
+        "body_lines": [
+          "• Each row shows who asked, the",
+          "category, the status and who",
+          "has it."
+        ]
+      }
+    }
+  ]
+}

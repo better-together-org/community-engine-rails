@@ -1,4 +1,4 @@
-<%# locals: (authors:, flex_layout: 'flex-row', flex_align_items: 'center') %>
+<%# locals: (authors:, flex_layout: 'flex-row', flex_align_items: 'center', id_prefix: :mention) %>
 <% return unless authors.present? %>
 
 <div class="authors-list">
@@ -7,7 +7,7 @@
     <% authors.each do |author| %>
       <% partial = author.is_a?(BetterTogether::Robot) ? 'better_together/robots/mention' : 'better_together/people/mention' %>
       <% as = author.is_a?(BetterTogether::Robot) ? :robot : :person %>
-      <%= render partial:, locals: { as => author, flex_layout: (defined?(flex_layout) ? flex_layout : 'flex-row'), flex_align_items: (defined?(flex_align_items) ? flex_align_items : 'center') } %>
+      <%= render partial:, locals: { as => author, flex_layout: (defined?(flex_layout) ? flex_layout : 'flex-row'), flex_align_items: (defined?(flex_align_items) ? flex_align_items : 'center'), id_prefix: } %>
     <% end %>
   </div>
 </div>

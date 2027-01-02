@@ -1,0 +1,53 @@
+{
+  "name": "support_escalation_button",
+  "device": "mobile",
+  "url": "/en/support/queue/7bde4bac-e423-4333-b06d-6e13c104dfd4",
+  "title": "Test Host Community",
+  "flow": "support_escalation_button",
+  "role": "Support staff view",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#escalate-support-request-btn",
+      "title": "Ask the operator",
+      "bullets": [
+        "Passes a problem to the people who run the platform."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 616.78125,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 654.78125,
+        "center_x": 242.5,
+        "center_y": 635.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 616.78125,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 654.78125,
+        "center_x": 242.5,
+        "center_y": 635.78125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Ask the operator"
+        ],
+        "body_lines": [
+          "• Passes a problem to the people who",
+          "run the platform."
+        ]
+      }
+    }
+  ]
+}

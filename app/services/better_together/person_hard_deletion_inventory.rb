@@ -11,6 +11,14 @@ module BetterTogether
       'BetterTogether::PersonPlatformMembership'
     ].freeze
 
+    # Working on someone else's support request must not delete it: a purge leaves these rows to the
+    # database, which empties the reference when the person goes.
+    DATABASE_NULLIFIED_KEYS = [
+      'BetterTogether::SupportRequest#assignee',
+      'BetterTogether::SupportMessage#author',
+      'BetterTogether::SupportEvent#actor'
+    ].freeze
+
     class << self
       def call(person:)
         new(person:).call
@@ -48,7 +56,7 @@ module BetterTogether
     end
 
     def transform_explicit_entries(entries)
-      entries.map do |entry|
+      entries.reject { |entry| DATABASE_NULLIFIED_KEYS.include?(entry.fetch(:key)) }.map do |entry|
         entry.merge(
           action: hard_delete_action_for_model(entry.fetch(:model)),
           original_action: entry.fetch(:action)

@@ -9,7 +9,8 @@ module BetterTogether
       commentable = record.commentable
       return false unless commentable
 
-      commentable_visible_to_agent?(commentable) && commentable_visibility_permits?(commentable)
+      commentable_visible_to_agent?(commentable) && commentable_visibility_permits?(commentable) &&
+        hidden_reply_permits?
     end
 
     def create?
@@ -21,12 +22,31 @@ module BetterTogether
       # No manager bypass here, deliberately: platform/community managers are subject to
       # the same posting rule as everyone else. Their destroy? moderation rights over
       # other people's comments are unaffected.
-      commentable_accepts_new_comments?(record.commentable)
+      !locked? && commentable_accepts_new_comments?(record.commentable)
     end
     alias new? create?
 
+    # Only the author, only while the words are still theirs to change, and only where they could still post:
+    # otherwise an old reply would be a way to keep writing after being blocked or shut out.
+    def update?
+      creator_of?(record) && !record.hidden? && !record.removed? && create?
+    end
+    alias edit? update?
+
     def destroy?
-      creator_of?(record) || community_content_manager? || platform_manager?
+      !record.removed? && (creator_of?(record) || community_content_manager? || platform_manager?)
+    end
+
+    def hide?
+      !record.removed? && moderator?
+    end
+    alias restore? hide?
+
+    # Manages the post's community, or the platform, and can read the post.
+    def moderator?
+      return false unless user.present? && record.commentable
+
+      (platform_manager? || post_community_manager?) && commentable_visible_to_agent?(record.commentable)
     end
 
     # Scope for resolving visible comments
@@ -36,7 +56,8 @@ module BetterTogether
         # the people/mention partial, which needs the creator's translated slug (for
         # person_path) and profile image — same shape as ConversationPolicy::Scope's
         # participant eager-loading, to avoid an N+1 per comment on both fronts.
-        base = platform_scoped.oldest_first.includes(creator: [:string_translations, { profile_image_attachment: :blob }])
+        base = platform_scoped.oldest_first.includes(:rich_text_rich_content,
+                                                     creator: [:string_translations, { profile_image_attachment: :blob }])
         base = base.excluding_blocked_for(agent) if agent
         restrict_to_visible_and_permitted(base)
       end
@@ -56,6 +77,16 @@ module BetterTogether
         return relation.none if allowed_pairs.empty?
 
         relation.where(allowed_pairs_condition(relation, allowed_pairs))
+                .where(unhidden_condition(relation, allowed_pairs))
+      end
+
+      # Hidden replies are listed only to their author and to the moderators of the commented record.
+      def unhidden_condition(relation, pairs)
+        table = relation.arel_table
+        condition = table[:hidden_at].eq(nil)
+        condition = condition.or(table[:creator_id].eq(agent.id)) if agent
+        moderated = pairs.select { |type, id| pair_policy(type, id)&.moderator? }
+        moderated.empty? ? condition : condition.or(allowed_pairs_condition(relation, moderated))
       end
 
       def allowed_pairs_condition(relation, allowed_pairs)
@@ -66,13 +97,16 @@ module BetterTogether
       end
 
       def commentable_pair_permitted?(type, id)
-        klass = type.safe_constantize
-        return false unless klass
+        pair_policy(type, id)&.show? || false
+      end
 
-        commentable = klass.find_by(id: id)
-        return false unless commentable
-
-        CommentPolicy.new(user, BetterTogether::Comment.new(commentable:)).show?
+      def pair_policy(type, id)
+        @pair_policies ||= {}
+        @pair_policies.fetch([type, id]) do
+          commentable = type.safe_constantize&.find_by(id: id)
+          policy = commentable && CommentPolicy.new(user, BetterTogether::Comment.new(commentable:))
+          @pair_policies[[type, id]] = policy
+        end
       end
     end
 
@@ -83,6 +117,19 @@ module BetterTogether
       return false unless target_community
 
       permitted_to?('manage_community_content', target_community)
+    end
+
+    def hidden_reply_permits?
+      !record.hidden? || creator_of?(record) || moderator?
+    end
+
+    def locked?
+      record.commentable.try(:locked_at).present?
+    end
+
+    def post_community_manager?
+      community = record.commentable.try(:community) || record.commentable.try(:platform)&.community
+      community.present? && permitted_to?('manage_community_content', community)
     end
 
     def blocked_by_commentable_creator?

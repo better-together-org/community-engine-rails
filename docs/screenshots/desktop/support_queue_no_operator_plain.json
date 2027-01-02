@@ -1,0 +1,9 @@
+{
+  "name": "support_queue_no_operator_plain",
+  "device": "desktop",
+  "url": "/en/support/queue/operator",
+  "title": "Test Host Community",
+  "flow": "support_queue_no_operator",
+  "role": "Support staff view",
+  "feature": "support"
+}

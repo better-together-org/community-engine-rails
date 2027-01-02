@@ -50,6 +50,8 @@ module BetterTogether
       resource_permissions: 'resource_permissions_url',
       roles: 'roles_url',
       safety_cases: 'safety_cases_url',
+      support: 'support_url',
+      support_queue: 'support_queue_url',
       users: 'users_url',
       webhook_endpoints: 'webhook_endpoints_url'
     }

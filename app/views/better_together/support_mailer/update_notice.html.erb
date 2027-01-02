@@ -1,0 +1,7 @@
+<p><%= t('.greeting', recipient_name: @recipient.name) %></p>
+
+<p><%= t("better_together.support.notifications.#{@title_key}") %></p>
+
+<p><%= link_to t('.view_link'), better_together.support_request_url(@support_request, locale: I18n.locale) %></p>
+
+<p><%= t('.signature_html', platform: @platform.name) %></p>

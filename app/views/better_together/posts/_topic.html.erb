@@ -1,0 +1,50 @@
+<% topic = @topic_summaries.fetch(post.id) %>
+<% mark = @unread_marks.fetch(post.id, BetterTogether::UnreadMarks::NONE) %>
+<li id="<%= dom_id(post, :topic) %>" class="list-group-item topic-row">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <div class="flex-grow-1">
+      <h3 class="h6 mb-1">
+        <% if post.pinned_at %>
+          <span class="badge text-bg-secondary me-1 topic-pinned">
+            <i class="fas fa-thumbtack" aria-hidden="true"></i> <%= t('better_together.posts.topic.pinned') %>
+          </span>
+        <% end %>
+        <%= link_to post.title, post, class: 'topic-title', data: { turbo_frame: '_top' } %>
+        <% if mark.new_topic %>
+          <span class="badge text-bg-primary ms-1 topic-new"><%= t('better_together.posts.topic.new') %></span>
+        <% elsif mark.unread.positive? %>
+          <%= link_to t('better_together.posts.topic.unread', count: mark.unread),
+                      post_path(post, anchor: ActionView::RecordIdentifier.dom_id(BetterTogether::Comment.new(id: mark.first_unread_id))),
+                      class: 'badge text-bg-primary ms-1 topic-unread', data: { turbo_frame: '_top', turbo_prefetch: false },
+                      title: t('better_together.posts.topic.jump_to_unread') %>
+        <% end %>
+      </h3>
+      <div class="topic-categories"><%= categories_badge(post) %></div>
+    </div>
+    <dl class="d-flex flex-wrap align-items-center gap-3 mb-0 small topic-activity">
+      <div>
+        <dt class="visually-hidden"><%= t('better_together.posts.topic.posters') %></dt>
+        <dd class="d-flex flex-wrap gap-2 mb-0 topic-posters">
+          <% if contributor_display_visible_for?(post) && post.agent_authors.any? %>
+            <%= render 'better_together/shared/agent_authors', authors: post.agent_authors,
+                                                               flex_layout: 'flex-row', flex_align_items: 'center',
+                                                               id_prefix: dom_id(post, :mention) %>
+          <% end %>
+          <% topic.posters.each do |person| %>
+            <%= render 'better_together/people/mention', person: person, id_prefix: dom_id(post, :mention) %>
+          <% end %>
+        </dd>
+      </div>
+      <div>
+        <dt class="visually-hidden"><%= t('better_together.posts.index.table_headers.replies') %></dt>
+        <dd class="mb-0 topic-replies"><%= t('better_together.posts.topic.replies', count: topic.replies) %></dd>
+      </div>
+      <div>
+        <dt class="d-inline text-body-secondary"><%= t('better_together.posts.topic.last_activity') %></dt>
+        <dd class="d-inline mb-0 ms-1 topic-last-activity">
+          <%= time_tag topic.last_activity_at, l(topic.last_activity_at, format: :short) %>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</li>

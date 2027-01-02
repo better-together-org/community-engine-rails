@@ -323,6 +323,7 @@ module BetterTogether
 
             area.save!
           end
+          ::BetterTogether::Support::NavigationInstaller.call(Current.platform)
         end
       end
 
@@ -618,6 +619,7 @@ module BetterTogether
             host_nav_children.each do |child_attrs|
               host_nav.children.create!(child_attrs.merge(visible: true, protected: true, navigation_area: area))
             end
+            ::BetterTogether::Support::NavigationInstaller.call(Current.platform)
 
             area.reload.save!
           end

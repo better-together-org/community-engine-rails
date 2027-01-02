@@ -1,0 +1,9 @@
+{
+  "name": "support_request_thread_plain",
+  "device": "desktop",
+  "url": "/en/support/requests/07362920-6eb4-4226-82e1-146d363960e7",
+  "title": "Test Host Community",
+  "flow": "support_request_thread",
+  "role": "member",
+  "feature": "support"
+}

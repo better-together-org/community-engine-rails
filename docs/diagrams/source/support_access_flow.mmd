@@ -1,0 +1,12 @@
+flowchart TD
+  A[Someone asks to read a request<br>from the platform being served] --> B{Signed in?}
+  B -->|no| X[Refused; guests use a private link]
+  B -->|yes| C{Requester, on the platform<br>the request came from?}
+  C -->|yes| R[Request and replies,<br>never internal notes]
+  C -->|no| D{Holds manage_platform_support here,<br>and the request is confirmed?}
+  D -->|no| Y[Refused]
+  D -->|yes| E{Addressed to this platform?}
+  E -->|yes| F[Request, replies, internal notes and history]
+  E -->|no| G{Sent from this platform<br>to its operator?}
+  G -->|yes| H[Request and replies,<br>not the operator's notes]
+  G -->|no| Y

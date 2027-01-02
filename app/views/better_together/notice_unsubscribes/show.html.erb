@@ -1,0 +1,10 @@
+<% content_for :page_title, t('.title') %>
+<% kind = t("better_together.notice_kinds.#{@claim.kind}") %>
+
+<div class="container my-5" id="notice-unsubscribe">
+  <h1 class="h3"><%= t('.title') %></h1>
+  <p id="notice-unsubscribe-question"><%= t('.question', kind:, platform: @claim.platform.name) %></p>
+  <p class="text-body-secondary"><%= t('.effect') %></p>
+  <%= button_to t('.confirm'), better_together.notice_unsubscribe_path(token: params[:token]),
+                class: 'btn btn-primary', form: { id: 'notice-unsubscribe-form', data: { turbo: false } } %>
+</div>

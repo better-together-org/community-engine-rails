@@ -1,0 +1,53 @@
+{
+  "name": "support_queue_manage",
+  "device": "mobile",
+  "url": "/en/support/queue/5e772ca5-2d35-4c11-9c01-4388ae719b1d",
+  "title": "Test Host Community",
+  "flow": "support_queue_manage",
+  "role": "steward",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-request-staff-actions",
+      "title": "Manage the request",
+      "bullets": [
+        "Take it, change its status or assign it."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 670.78125,
+        "width": 485.0,
+        "height": 264.0,
+        "right": 485.0,
+        "bottom": 934.78125,
+        "center_x": 242.5,
+        "center_y": 802.78125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 670.78125,
+        "width": 485.0,
+        "height": 264.0,
+        "right": 485.0,
+        "bottom": 934.78125,
+        "center_x": 242.5,
+        "center_y": 802.78125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Manage the request"
+        ],
+        "body_lines": [
+          "• Take it, change its status or assign",
+          "it."
+        ]
+      }
+    }
+  ]
+}

@@ -169,15 +169,29 @@ RSpec.describe BetterTogether::Comment do
   end
 
   describe 'broadcasts' do
+    include ActiveJob::TestHelper
+
     let(:post) { create(:post) }
 
-    # Real-time delivery over the turbo_stream_from(post) subscription is exercised
-    # end-to-end by spec/features/better_together/comments_spec.rb; here we only
-    # confirm the callbacks are wired to the right target/streamable.
-    it 'appends to the commentable stream on create' do
-      comment = build(:comment, commentable: post)
-      expect(comment).to receive(:broadcast_append_later_to).with(post, target: comment.comments_stream_target)
-      comment.save!
+    let(:stream) { post.to_gid_param }
+
+    it 'appends a rendered reply to the commentable stream on create', :aggregate_failures do
+      comment = create(:comment, commentable: post, content: 'Fresh words')
+      perform_enqueued_jobs
+
+      expect(ActionCable.server.pubsub.broadcasts(stream).join).to include(comment.anchor_id).and include('Fresh words').and include('append')
+    end
+
+    it 'replaces the words of an edited or hidden reply without showing hidden ones', :aggregate_failures do
+      comment = create(:comment, commentable: post, content: 'First words')
+      clear_enqueued_jobs
+      perform_enqueued_jobs { comment.update!(content: 'Edited words') }
+      expect(ActionCable.server.pubsub.broadcasts(stream).join).to include('Edited words')
+
+      ActionCable.server.pubsub.clear
+      perform_enqueued_jobs { comment.hide!(create(:better_together_person)) }
+      expect(ActionCable.server.pubsub.broadcasts(stream).join).to include('comment-hidden')
+      expect(ActionCable.server.pubsub.broadcasts(stream).join).not_to include('Edited words')
     end
 
     it 'removes from the commentable stream on destroy' do

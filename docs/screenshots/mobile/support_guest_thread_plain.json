@@ -1,0 +1,9 @@
+{
+  "name": "support_guest_thread_plain",
+  "device": "mobile",
+  "url": "/en/support/guest?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMGtpS1RVd05qRXpOakF6TFRJNFlXRXROR1l4WkMxaE5ETXdMVGhrWmpZeU9EQmhOMkkyWmdZNkJrVkdTU0pGTldGaE9HUm1PVFJoTkdReU5XWXhObVE0TVRReE56QXdaakl5TldObE4yUXpNamcwWTJVellUWXpZak5rWTJRelpHUTVPREUzTVRBNVlUZ3hNVFl4WkFZN0FFWT0iLCJleHAiOiIyMDI3LTAyLTAxVDE0OjE4OjIzLjY1NloiLCJwdXIiOiJCZXR0ZXJUb2dldGhlcjo6U3VwcG9ydFJlcXVlc3Rcbmd1ZXN0X2FjY2Vzc1xuMjU5MjAwMCJ9fQ%3D%3D--5281d7813b770a1510929b7f2c2cee127eac97df",
+  "title": "Test Host Community",
+  "flow": "support_guest_thread",
+  "role": "public",
+  "feature": "support"
+}

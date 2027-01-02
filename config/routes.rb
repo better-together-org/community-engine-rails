@@ -78,6 +78,10 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
       get 'search', to: 'search#search'
 
+      # Signed unsubscribe links from notice emails work without signing in.
+      get 'notices/unsubscribe/:token', to: 'notice_unsubscribes#show', as: :notice_unsubscribe
+      post 'notices/unsubscribe/:token', to: 'notice_unsubscribes#create'
+
       # Public community viewing - must be BEFORE authenticated routes
       resources :communities, only: %i[index]
       resources :communities, only: %i[show], path: 'c', as: 'community' do
@@ -153,6 +157,39 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
       end
 
       # These routes are only exposed for logged-in users
+      get 'support', to: 'support#show', as: :support
+      scope 'support/contact', controller: 'support_public_requests' do
+        get '/', action: :new, as: :new_support_contact
+        post '/', action: :create, as: :support_contact
+        get 'sent', action: :sent, as: :support_contact_sent
+      end
+      scope 'support/guest', controller: 'support_guest_requests' do
+        get '/', action: :show, as: :support_guest_request
+        post 'confirm', action: :confirm, as: :confirm_support_guest_request
+        post 'messages', action: :reply, as: :reply_support_guest_request
+        post 'close', action: :close, as: :close_support_guest_request
+        get 'messages/:message_id/files/:file_id', action: :file, as: :file_support_guest_request
+      end
+      scope 'support/queue', controller: 'support_queue' do
+        get '/', action: :index, as: :support_queue
+        get 'operator', action: :operator, as: :operator_support_queue
+        get ':id/escalate', controller: 'support_escalations', action: :new, as: :new_escalate_support_queue_item
+        post ':id/escalate', controller: 'support_escalations', action: :create, as: :escalate_support_queue_item
+        get ':id', action: :show, as: :support_queue_item
+        post ':id/claim', action: :claim, as: :claim_support_queue_item
+        patch ':id', action: :update, as: :update_support_queue_item
+      end
+      # Outside the signed-in block so an email link leads to sign-in, not a missing page.
+      resources :support_requests, path: 'support/requests', only: %i[index show new create] do
+        member do
+          post :close
+          post :reopen
+        end
+        resources :messages, only: :create, controller: 'support_messages' do
+          get 'files/:file_id', action: :download, on: :member, as: :file
+        end
+      end
+
       authenticated :user do # rubocop:todo Metrics/BlockLength
         resources :short_links
 
@@ -260,6 +297,15 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           end
         end
 
+        resources :broadcasts, only: %i[index show new create edit update] do
+          member do
+            post :deliver
+            post :schedule
+            post :cancel
+            post :test_send
+          end
+        end
+
         resources :reports, only: %i[index show new create] do
           resource :followup, only: :create, controller: 'report_followups'
         end
@@ -350,9 +396,22 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
 
         resources :person_platform_integrations
 
-        resources :posts
+        resources :posts do
+          member do
+            post :read, to: 'post_read_states#create'
+            %w[lock unlock pin unpin].each do |change|
+              patch change, to: "post_moderation##{change}"
+            end
+          end
+        end
 
-        resources :comments, only: %i[create destroy]
+        resources :comments, only: %i[create edit update destroy] do
+          member do
+            patch :hide
+            patch :restore
+          end
+        end
+        resources :follows, only: :create
         # Pages: open to any authenticated user at the routing layer, same as
         # events/posts/communities above — PagePolicy already does the
         # fine-grained per-action authorization (platform/community content

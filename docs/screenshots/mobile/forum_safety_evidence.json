@@ -1,0 +1,55 @@
+{
+  "name": "forum_safety_evidence",
+  "device": "mobile",
+  "url": "/en/host/safety/cases/58b8d2d8-804a-4760-bfc9-77a100b9591c",
+  "title": "Safety case | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "forum_moderation",
+  "flow": "forum_safety_evidence",
+  "source_spec": "./spec/docs_screenshots/better_together/forum_moderation_spec.rb",
+  "callouts": [
+    {
+      "selector": "#safety-case-evidence",
+      "title": "Earlier versions",
+      "bullets": [
+        "The words as reported are kept after an edit."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 530.0,
+        "width": 461.0,
+        "height": 197.0,
+        "right": 473.0,
+        "bottom": 727.0,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 530.0,
+        "width": 461.0,
+        "height": 197.0,
+        "right": 473.0,
+        "bottom": 727.0,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Earlier versions"
+        ],
+        "body_lines": [
+          "• The words as reported are kept after",
+          "an edit."
+        ]
+      }
+    }
+  ]
+}

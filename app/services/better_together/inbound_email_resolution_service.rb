@@ -6,6 +6,7 @@ module BetterTogether
     Resolution = Struct.new(:route_kind, :target, :platform, :recipient_address, :recipient_local_part, :recipient_domain)
 
     ROUTE_PATTERNS = {
+      'support' => /\A(support)\z/,
       'community' => /\Acommunity\+(.+)\z/,
       'agent' => /\Aagent\+(.+)\z/,
       'membership_request' => /\Arequests\+(.+)\z/,
@@ -67,6 +68,7 @@ module BetterTogether
     end
 
     def target_for(route_kind, identifier, platform)
+      return platform if route_kind == 'support'
       return membership_request_target(identifier, platform) if route_kind == 'membership_request'
       return community_by_slug(identifier, platform) if route_kind == 'community'
       return reply_token_target(identifier, platform) if route_kind == 'reply'
@@ -80,7 +82,7 @@ module BetterTogether
     # the primary security boundary the way it is for agent+.
     def reply_token_target(token_value, platform)
       token = BetterTogether::InboundEmailReplyToken.active.find_by(token: token_value)
-      return nil unless token && token.platform_id == platform.id && sender_matches_person?(token.recipient)
+      return nil unless token && token.platform_id == platform.id && sender_matches_token?(token)
 
       token
     end
@@ -134,6 +136,12 @@ module BetterTogether
     # result (most domains don't publish them) does NOT count as a failure here.
     def sender_matches_person?(person)
       address_matches_person?(person) && !authentication.hard_fail?
+    end
+
+    def sender_matches_token?(token)
+      return sender_matches_person?(token.recipient) if token.recipient
+
+      token.guest_email.present? && token.guest_email.casecmp?(@sender&.address.to_s) && !authentication.hard_fail?
     end
 
     def address_matches_person?(person)

@@ -1,0 +1,53 @@
+{
+  "name": "support_escalation_member",
+  "device": "mobile",
+  "url": "/en/support/requests/417b9159-ee8d-4e67-993c-aae6928fa6a4",
+  "title": "Test Host Community",
+  "flow": "support_escalation_member",
+  "role": "Member view",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-thread",
+      "title": "What the member is told",
+      "bullets": [
+        "Automatic messages report the operator request."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 296.78125,
+        "width": 461.0,
+        "height": 389.0,
+        "right": 473.0,
+        "bottom": 685.78125,
+        "center_x": 242.5,
+        "center_y": 491.28125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 296.78125,
+        "width": 461.0,
+        "height": 389.0,
+        "right": 473.0,
+        "bottom": 685.78125,
+        "center_x": 242.5,
+        "center_y": 491.28125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "What the member is told"
+        ],
+        "body_lines": [
+          "• Automatic messages report the",
+          "operator request."
+        ]
+      }
+    }
+  ]
+}

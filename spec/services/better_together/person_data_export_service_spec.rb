@@ -32,4 +32,17 @@ RSpec.describe BetterTogether::PersonDataExportService do
       expect(result.seed_record.creator_id).to eq(person.id)
     end
   end
+
+  describe 'support requests', :support_platforms do
+    it 'includes what the person asked, without staff notes' do
+      request = create(:better_together_support_request, platform: host, requester: member.person, subject: 'Locked out')
+      create(:better_together_support_message, support_request: request, author: member.person, body: 'My words')
+      create(:better_together_support_message, support_request: request, kind: 'internal_note', body: 'Staff only')
+
+      exported = described_class.new(person: member.person).call.account_data[:support_requests]
+
+      expect(exported.first['subject']).to eq('Locked out')
+      expect(exported.first[:messages].pluck(:body)).to eq(['My words'])
+    end
+  end
 end

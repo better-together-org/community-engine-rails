@@ -1,0 +1,9 @@
+{
+  "name": "support_escalation_button_plain",
+  "device": "desktop",
+  "url": "/en/support/queue/7bde4bac-e423-4333-b06d-6e13c104dfd4",
+  "title": "Test Host Community",
+  "flow": "support_escalation_button",
+  "role": "Support staff view",
+  "feature": "support"
+}

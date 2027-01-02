@@ -1,0 +1,11 @@
+{
+  "name": "category_chip_post_plain",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-1",
+  "title": "Sample Post 1 | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "category_color",
+  "flow": "category_chip",
+  "source_spec": "./spec/docs_screenshots/better_together/category_color_spec.rb"
+}

@@ -43,6 +43,22 @@
           hint: t('helpers.hint.person.notify_on_comments')) %>
   </div>
 
+  <!-- Notices -->
+  <section class="mb-4 pb-3 border-bottom" id="notice-preferences" aria-labelledby="notice-preferences-title">
+    <h5 class="mb-3" id="notice-preferences-title">
+      <i class="fa-solid fa-bullhorn me-2" aria-hidden="true"></i>
+      <%= t('better_together.people.preferences.notices.title') %>
+    </h5>
+    <p class="text-muted small mb-3"><%= t('better_together.people.preferences.notices.description') %></p>
+
+    <% BetterTogether::NoticePreferences::ATTRIBUTES.each do |attribute| %>
+      <%= preference_field(person, attribute,
+            field_type: :toggle,
+            label: t("activerecord.attributes.better_together/person.#{attribute}"),
+            hint: t("helpers.hint.person.#{attribute}")) %>
+    <% end %>
+  </section>
+
   <!-- Messaging and Federation Preferences -->
   <div class="mb-4">
     <h5 class="mb-3">

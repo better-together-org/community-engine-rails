@@ -1,0 +1,9 @@
+{
+  "name": "support_escalation_form_plain",
+  "device": "desktop",
+  "url": "/en/support/queue/a87a8f61-8d3b-4cde-988d-d5253d43e738/escalate",
+  "title": "Test Host Community",
+  "flow": "support_escalation_form",
+  "role": "Support staff view",
+  "feature": "support"
+}

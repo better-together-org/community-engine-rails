@@ -1,0 +1,53 @@
+{
+  "name": "support_queue",
+  "device": "mobile",
+  "url": "/en/support/queue",
+  "title": "Test Host Community",
+  "flow": "support_queue",
+  "role": "steward",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-queue-list",
+      "title": "Requests waiting",
+      "bullets": [
+        "Each row shows who asked, the category, the status and who has it."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 475.390625,
+        "width": 476.0,
+        "height": 95.0,
+        "right": 488.0,
+        "bottom": 570.390625,
+        "center_x": 250.0,
+        "center_y": 522.890625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 475.390625,
+        "width": 476.0,
+        "height": 95.0,
+        "right": 488.0,
+        "bottom": 570.390625,
+        "center_x": 250.0,
+        "center_y": 522.890625
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Requests waiting"
+        ],
+        "body_lines": [
+          "• Each row shows who asked, the",
+          "category, the status and who has it."
+        ]
+      }
+    }
+  ]
+}

@@ -14,11 +14,14 @@ module BetterTogether
 
     has_secure_token :token
 
-    belongs_to :recipient, class_name: 'BetterTogether::Person'
+    encrypts :guest_email, deterministic: true, downcase: true
+
+    belongs_to :recipient, class_name: 'BetterTogether::Person', optional: true
     belongs_to :repliable, polymorphic: true
     belongs_to :platform, class_name: 'BetterTogether::Platform', optional: true
 
     validates :notification_type, presence: true
+    validates :recipient, presence: true, if: -> { guest_email.blank? }
 
     scope :active, lambda {
       where(consumed_at: nil).where(arel_table[:expires_at].eq(nil).or(arel_table[:expires_at].gt(Time.current)))
@@ -38,6 +41,21 @@ module BetterTogether
         platform:,
         expires_at: DEFAULT_LIFETIME.from_now
       )
+    end
+
+    # A support thread's address is reused until the request closes, and lasts 30 days past
+    # the latest message sent or received. One per request and person (or guest address).
+    def self.for_support!(request, platform:, recipient: nil)
+      guest_email = request.guest_email unless recipient
+      token = active.find_by(repliable: request, recipient:, guest_email:, platform:, notification_type: 'support')
+      return token.tap(&:extend_lifetime!) if token
+
+      create!(repliable: request, recipient:, guest_email:, platform:, notification_type: 'support',
+              expires_at: DEFAULT_LIFETIME.from_now)
+    end
+
+    def extend_lifetime!
+      update!(expires_at: DEFAULT_LIFETIME.from_now)
     end
 
     def consumed?

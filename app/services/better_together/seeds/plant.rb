@@ -26,7 +26,8 @@ module BetterTogether
         raise ArgumentError, 'a target platform is required' unless @platform
 
         source = @restrict_sources ? PacketSources.resolve!(@path) : Pathname.new(@path.to_s).expand_path
-        with_root(source) { |root| run(root) }
+        # Planting sends nothing, live page updates for replies included.
+        BetterTogether::Comment.suppressing_turbo_broadcasts { with_root(source) { |root| run(root) } }
       end
 
       private

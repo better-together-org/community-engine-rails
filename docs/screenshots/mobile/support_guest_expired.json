@@ -1,0 +1,53 @@
+{
+  "name": "support_guest_expired",
+  "device": "mobile",
+  "url": "/en/support/guest?token=x",
+  "title": "Test Host Community",
+  "flow": "support_guest_expired",
+  "role": "public",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#support-link-expired",
+      "title": "Link no longer works",
+      "bullets": [
+        "A new request can be started from here."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 124.0,
+        "width": 500.0,
+        "height": 121.390625,
+        "right": 500.0,
+        "bottom": 245.390625,
+        "center_x": 250.0,
+        "center_y": 184.6953125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 124.0,
+        "width": 500.0,
+        "height": 121.390625,
+        "right": 500.0,
+        "bottom": 245.390625,
+        "center_x": 250.0,
+        "center_y": 184.6953125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Link no longer works"
+        ],
+        "body_lines": [
+          "• A new request can be started from",
+          "here."
+        ]
+      }
+    }
+  ]
+}

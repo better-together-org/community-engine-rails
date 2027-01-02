@@ -1,0 +1,52 @@
+{
+  "name": "support_host_sidebar_link",
+  "device": "mobile",
+  "url": "/en/host",
+  "title": "Host Dashboard | Test Host Community",
+  "flow": "support_host_sidebar_link",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#hostNavSidebar a[href$=\"/support/queue\"]",
+      "title": "Support queue",
+      "bullets": [
+        "Host staff open the queue from the sidebar."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 609.0,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 647.0,
+        "center_x": 242.5,
+        "center_y": 628.0
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 609.0,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 647.0,
+        "center_x": 242.5,
+        "center_y": 628.0
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Support queue"
+        ],
+        "body_lines": [
+          "• Host staff open the queue from the",
+          "sidebar."
+        ]
+      }
+    }
+  ]
+}

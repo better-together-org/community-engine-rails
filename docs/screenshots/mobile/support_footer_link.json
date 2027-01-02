@@ -1,0 +1,51 @@
+{
+  "name": "support_footer_link",
+  "device": "mobile",
+  "url": "/en/support",
+  "title": "Test Host Community",
+  "flow": "support_footer_link",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "footer a[href$=\"/support\"]",
+      "title": "Get support",
+      "bullets": [
+        "The footer link opens the help page."
+      ],
+      "target": {
+        "x": 309.328125,
+        "y": 991.0,
+        "width": 111.03125,
+        "height": 38.0,
+        "right": 420.359375,
+        "bottom": 1029.0,
+        "center_x": 364.84375,
+        "center_y": 1010.0
+      },
+      "avoid": {
+        "x": 309.328125,
+        "y": 991.0,
+        "width": 111.03125,
+        "height": 38.0,
+        "right": 420.359375,
+        "bottom": 1029.0,
+        "center_x": 364.84375,
+        "center_y": 1010.0
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Get support"
+        ],
+        "body_lines": [
+          "• The footer link opens the help page."
+        ]
+      }
+    }
+  ]
+}

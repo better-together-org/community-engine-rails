@@ -405,6 +405,108 @@ paths:
                 properties:
                   error:
                     type: string
+  "/api/v1/comments":
+    get:
+      summary: List replies
+      tags:
+      - Comments
+      description: Replies the signed-in person may read.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: filter[commentable_id]
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: replies listed
+    post:
+      summary: Create a reply
+      tags:
+      - Comments
+      description: Reply under the same rules as the reply form. Agent credentials
+        are refused.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '201':
+          description: reply created
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                      example: comments
+                    attributes:
+                      type: object
+                      properties:
+                        content:
+                          type: string
+                        commentable_type:
+                          type: string
+                        commentable_id:
+                          type: string
+  "/api/v1/comments/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Read a reply
+      tags:
+      - Comments
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: reply found
+    delete:
+      summary: Remove a reply
+      tags:
+      - Comments
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: reply removed
   "/api/v1/communities":
     get:
       summary: List all communities
@@ -1269,6 +1371,173 @@ paths:
                 - data
         '401':
           description: unauthorized
+  "/api/v1/support_requests":
+    get:
+      summary: List support requests
+      tags:
+      - Support
+      description: Your own requests, and those your support role answers. 25 per
+        page.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: page[number]
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: requests listed
+    post:
+      summary: Open a support request
+      tags:
+      - Support
+      description: In your own name, to your platform. Community-bound credentials
+        are refused.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '201':
+          description: request opened
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                      example: support_requests
+                    attributes:
+                      type: object
+                      properties:
+                        subject:
+                          type: string
+                        category:
+                          type: string
+                        body:
+                          type: string
+  "/api/v1/support_requests/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Read a support request
+      tags:
+      - Support
+      description: Not found unless the request is yours or your support role covers
+        it.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: request found
+  "/api/v1/support_requests/{support_request_id}/messages":
+    parameters:
+    - name: support_request_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: List messages
+      tags:
+      - Support
+      description: The thread. Internal notes are listed for support staff only.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: messages listed
+    post:
+      summary: Add a message
+      tags:
+      - Support
+      description: A reply, or with kind internal_note a note that only support staff
+        may write.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '201':
+          description: message added
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                      example: support_messages
+                    attributes:
+                      type: object
+                      properties:
+                        body:
+                          type: string
+                        kind:
+                          type: string
+  "/api/v1/support_requests/{support_request_id}/events":
+    parameters:
+    - name: support_request_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: List the history of a request
+      tags:
+      - Support
+      description: For the support staff who answer the request.
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: history listed
 servers:
 - url: http://localhost:3000
   description: Test server

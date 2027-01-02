@@ -1,0 +1,58 @@
+{
+  "name": "forum_topics",
+  "device": "mobile",
+  "url": "/en/posts?community_id=community-8a63272901ff2bf94a3a",
+  "title": "Posts | Test Host Community",
+  "locale": "en",
+  "role": "community_member",
+  "feature_set": "forum_topics",
+  "flow": "forum_topics",
+  "source_spec": "./spec/docs_screenshots/better_together/forum_topics_spec.rb",
+  "callouts": [
+    {
+      "selector": "#topics-list",
+      "title": "Topics",
+      "bullets": [
+        "Pinned topics first, then the latest reply.",
+        "Counts cover only replies this member can read."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 329.390625,
+        "width": 476.0,
+        "height": 591.125,
+        "right": 488.0,
+        "bottom": 920.515625,
+        "center_x": 250.0,
+        "center_y": 624.953125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 329.390625,
+        "width": 476.0,
+        "height": 591.125,
+        "right": 488.0,
+        "bottom": 920.515625,
+        "center_x": 250.0,
+        "center_y": 624.953125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 144,
+        "title_lines": [
+          "Topics"
+        ],
+        "body_lines": [
+          "• Pinned topics first, then the latest",
+          "reply.",
+          "• Counts cover only replies this member",
+          "can read."
+        ]
+      }
+    }
+  ]
+}

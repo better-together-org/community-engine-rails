@@ -1,0 +1,14 @@
+flowchart TD
+  A[Person without an account opens<br>Help, or Trouble signing in] --> B[Fills in name, email,<br>category, subject, message]
+  B -->|fails bot check or invalid| B
+  B --> C{Over the cap for this<br>address or platform?}
+  C -->|yes| S[Check your email page<br>nothing saved or sent]
+  C -->|no| D[Saved as unconfirmed;<br>confirmation email, no typed text]
+  D --> S2[Check your email page]
+  D --> E{Link used?}
+  E -->|not within 7 days| P[Request deleted]
+  E -->|opens link| F[Private page shows the request]
+  F -->|presses Send to the support team| G[Open: staff are notified]
+  G --> H[Staff reply: email with a new private link]
+  H --> I[Read, reply or close]
+  F -.->|altered or expired link| X[Link no longer works]

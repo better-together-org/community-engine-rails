@@ -1,0 +1,29 @@
+<% policy = policy(@support_request) %>
+<div class="container my-4" id="<%= dom_id(@support_request) %>">
+  <nav aria-label="<%= t('.breadcrumb') %>">
+    <% if @support_request.sent_to_operator? && !policy.requester? %>
+      <%= link_to t('better_together.support_queue.tabs.operator'), better_together.operator_support_queue_path, id: 'support-operator-link' %>
+    <% else %>
+      <%= link_to t('better_together.support_requests.index.heading'), better_together.support_requests_path, id: 'support-requests-link' %>
+    <% end %>
+  </nav>
+  <h1 class="my-3 text-break" id="<%= dom_id(@support_request, :subject) %>"><%= @support_request.subject %></h1>
+  <p>
+    <%= render 'better_together/support_requests/status_badge', support_request: @support_request %>
+    <span class="ms-2"><%= t("better_together.support.categories.#{@support_request.category}") %></span>
+  </p>
+
+  <%= render 'better_together/support_requests/thread', support_request: @support_request, messages: @messages %>
+
+  <% if policy.reply? %>
+    <%= render 'better_together/support_requests/reply_form', support_request: @support_request %>
+  <% end %>
+
+  <div class="mt-3" id="support-request-actions">
+    <% if policy.close? %>
+      <%= button_to t('.close'), better_together.close_support_request_path(@support_request), id: 'close-support-request-btn', class: 'btn btn-outline-secondary', form: { data: { turbo_confirm: t('.close_confirm') } } %>
+    <% elsif policy.reopen? %>
+      <%= button_to t('.reopen'), better_together.reopen_support_request_path(@support_request), id: 'reopen-support-request-btn', class: 'btn btn-outline-primary' %>
+    <% end %>
+  </div>
+</div>

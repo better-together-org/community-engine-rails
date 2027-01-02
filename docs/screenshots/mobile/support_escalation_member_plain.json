@@ -1,0 +1,9 @@
+{
+  "name": "support_escalation_member_plain",
+  "device": "mobile",
+  "url": "/en/support/requests/417b9159-ee8d-4e67-993c-aae6928fa6a4",
+  "title": "Test Host Community",
+  "flow": "support_escalation_member",
+  "role": "Member view",
+  "feature": "support"
+}

@@ -20,14 +20,22 @@ module BetterTogether
           screening_result = screen_message!(message, resolution:, sender:, body_plain:)
           next message unless screening_result.allow_routing?
 
-          routed_record = route_to_target(resolution, sender:, body_plain:)
-          message.update!(routed_record:, status: 'routed') if routed_record.present?
-          message
+          record_outcome(message, resolution, route_to_target(resolution, sender:, body_plain:))
         end
       end
     end
 
     private
+
+    # A reply or help request that was refused leaves no record, so its message is marked rejected.
+    def record_outcome(message, resolution, routed_record)
+      if routed_record.present?
+        message.update!(routed_record:, status: 'routed')
+      elsif %w[reply support].include?(resolution.route_kind)
+        message.update!(status: 'rejected')
+      end
+      message
+    end
 
     def message_attributes_for(resolution, sender:, body_plain:)
       route_attributes_for(resolution).merge(
@@ -91,6 +99,8 @@ module BetterTogether
         create_membership_request!(resolution.target, sender:, body_plain:)
       when 'reply'
         create_reply!(resolution.target, body_plain:)
+      when 'support'
+        BetterTogether::Support::EmailIntake.new(platform: resolution.platform, mail: @mail, sender:).call(body_plain)
       end
     end
 
@@ -110,10 +120,18 @@ module BetterTogether
     # always a Commentable, matching CommentMailer#added) -- a future notification type that
     # wants to support replies would need its own branch here, not a generic dispatch, since
     # "what does a reply create" is inherently notification-type-specific.
+    # Refused wherever the reply form would refuse; the token then stays unused and nothing is created.
     def create_reply!(token, body_plain:)
-      comment = token.repliable.comments.create!(creator: token.recipient, content: body_plain)
+      return BetterTogether::Support::EmailReply.new(token:, mail: @mail).call(body_plain) if token.repliable.is_a?(BetterTogether::SupportRequest)
+
+      reply = ReplyCreator.new(commentable: token.repliable, user: token.recipient.user, content: body_plain)
+      comment = reply.call
+      return unless comment.persisted?
+
       token.consume!
       comment
+    rescue Pundit::NotAuthorizedError
+      nil
     end
 
     def primary_sender = mail_address_from(:from, 'missing sender address')
@@ -127,7 +145,14 @@ module BetterTogether
       Mail::Address.new(address)
     end
 
-    def extract_body_plain = @mail.multipart? ? multipart_body_plain : @mail.body.decoded.to_s.strip
+    def extract_body_plain = utf8(@mail.multipart? ? multipart_body_plain : @mail.decoded).strip
+
+    # A part with no declared charset decodes as bytes; views need valid UTF-8.
+    def utf8(text)
+      text = text.to_s.dup
+      text.force_encoding(Encoding::UTF_8) if text.encoding == Encoding::BINARY
+      text.scrub.encode(Encoding::UTF_8)
+    end
 
     def multipart_body_plain
       text_part = @mail.text_part&.decoded.to_s.strip

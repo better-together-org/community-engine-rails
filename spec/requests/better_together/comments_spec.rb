@@ -141,7 +141,8 @@ RSpec.describe 'BetterTogether comments' do
 
       expect do
         delete better_together.comment_path(comment, locale:)
-      end.to change(BetterTogether::Comment, :count).by(-1)
+      end.not_to change(BetterTogether::Comment, :count)
+      expect(comment.reload).to have_attributes(content: '', removed_at: be_present)
     end
 
     it 'denies deletion for a different regular user' do
@@ -169,7 +170,8 @@ RSpec.describe 'BetterTogether comments' do
       # before authorize ever got a chance to permit it via platform_manager?.
       expect do
         delete better_together.comment_path(comment, locale:)
-      end.to change(BetterTogether::Comment, :count).by(-1)
+      end.not_to change(BetterTogether::Comment, :count)
+      expect(comment.reload).to have_attributes(content: '', removed_at: be_present)
     end
   end
 end

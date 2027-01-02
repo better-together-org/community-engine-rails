@@ -144,3 +144,14 @@ trix-toolbar .trix-input--dialog {
 .ss-content.form-select {
   overflow-y: auto;
 }
+
+// The chosen colour swatch: a check mark and an outline, so it does not rely on colour alone.
+.color-swatch[aria-pressed="true"] {
+  outline: 3px solid var(--bs-body-color);
+  outline-offset: 2px;
+
+  &::before {
+    content: "\2713\00a0";
+    font-weight: 700;
+  }
+}

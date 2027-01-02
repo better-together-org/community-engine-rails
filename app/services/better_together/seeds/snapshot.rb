@@ -13,7 +13,7 @@ module BetterTogether
       def keys_for(entry)
         keys = entry.attributes.reject { |_, v| Sentinel.now?(v) }.keys.map { |a| "attr:#{a}" }
         entry.translations.each { |locale, fields| fields.each_key { |f| keys << "tr:#{locale}:#{f}" } }
-        keys.concat(entry.refs.keys.map { |slot| "ref:#{slot}" })
+        keys.concat(comparable_refs(entry).keys.map { |slot| "ref:#{slot}" })
         keys << 'position' unless entry.position.nil?
         keys
       end
@@ -27,8 +27,16 @@ module BetterTogether
       def proposed(scratch, definition, entry)
         RecordWriter.assign_fields(scratch, definition, entry)
         values = read(scratch, definition, keys_for(entry).grep_v(/\Aref:/))
-        entry.refs.each { |slot, ref| values["ref:#{slot}"] = ref.is_a?(Array) ? ref.map { |item| proposed_ref(item) } : proposed_ref(ref) }
+        comparable_refs(entry).each { |slot, ref| values["ref:#{slot}"] = ref.is_a?(Array) ? ref.map { |item| proposed_ref(item) } : proposed_ref(ref) }
         values
+      end
+
+      # A record keyed by when it was written (a reply) cannot be compared by its packet key. Which reply
+      # is answered is set when the reply is created and never changes.
+      def comparable_refs(entry)
+        entry.refs.reject do |_, ref|
+          !ref.is_a?(Array) && Registry.fetch(ref['type']).natural_key_columns == [:created_at]
+        end
       end
 
       def proposed_ref(ref)

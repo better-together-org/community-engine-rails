@@ -1,0 +1,33 @@
+erDiagram
+  PLATFORM ||--o{ SUPPORT_REQUEST : "came from"
+  PLATFORM ||--o{ SUPPORT_REQUEST : "answered by"
+  PERSON |o--o{ SUPPORT_REQUEST : "requested or assigned"
+  SUPPORT_REQUEST |o--o{ SUPPORT_REQUEST : "escalated as"
+  SUPPORT_REQUEST ||--o{ SUPPORT_MESSAGE : has
+  SUPPORT_REQUEST ||--o{ SUPPORT_EVENT : records
+
+  SUPPORT_REQUEST {
+    uuid platform_id
+    uuid recipient_platform_id
+    uuid requester_id "optional"
+    uuid assignee_id "optional"
+    uuid parent_id "optional"
+    text subject "encrypted"
+    text guest_name "encrypted"
+    string guest_email "encrypted"
+    string category
+    string status
+    string source
+  }
+  SUPPORT_MESSAGE {
+    uuid support_request_id
+    uuid author_id "optional"
+    text body "encrypted"
+    string kind "reply, internal_note, system"
+    string source
+  }
+  SUPPORT_EVENT {
+    uuid support_request_id
+    uuid actor_id "optional"
+    string action
+  }

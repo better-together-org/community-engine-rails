@@ -1,0 +1,8 @@
+<ul class="nav nav-tabs mb-3" id="support-queue-tabs">
+  <li class="nav-item">
+    <%= link_to t('better_together.support_queue.tabs.received'), better_together.support_queue_path, id: 'support-queue-received-tab', class: "nav-link #{'active' if current == :received}", 'aria-current': ('page' if current == :received) %>
+  </li>
+  <li class="nav-item">
+    <%= link_to t('better_together.support_queue.tabs.operator'), better_together.operator_support_queue_path, id: 'support-queue-operator-tab', class: "nav-link #{'active' if current == :operator}", 'aria-current': ('page' if current == :operator) %>
+  </li>
+</ul>

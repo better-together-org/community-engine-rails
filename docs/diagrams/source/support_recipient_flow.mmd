@@ -1,0 +1,8 @@
+flowchart TD
+  A[A request is created on a platform] --> B{Is the requester support staff<br>of that platform?}
+  B -->|no: member or guest| C[Recipient: the same platform]
+  B -->|yes| D{Active local association<br>granting support scope?}
+  D -->|yes| E[Recipient: that operator<br>direct before delegated, then oldest]
+  D -->|no| F{Is the platform the host?}
+  F -->|no| G[Recipient: the host platform]
+  F -->|yes| H[Recipient: the same platform<br>no operator is reachable]

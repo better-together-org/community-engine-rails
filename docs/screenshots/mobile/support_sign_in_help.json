@@ -1,0 +1,53 @@
+{
+  "name": "support_sign_in_help",
+  "device": "mobile",
+  "url": "/en/users/sign-in",
+  "title": "Sign In | Test Host Community",
+  "flow": "support_sign_in_help",
+  "role": "public",
+  "feature": "support",
+  "callouts": [
+    {
+      "selector": "#trouble-signing-in-link",
+      "title": "Help when sign-in fails",
+      "bullets": [
+        "Opens the request form for people who cannot sign in."
+      ],
+      "target": {
+        "x": 175.453125,
+        "y": 711.84375,
+        "width": 149.09375,
+        "height": 19.0,
+        "right": 324.546875,
+        "bottom": 730.84375,
+        "center_x": 250.0,
+        "center_y": 721.34375
+      },
+      "avoid": {
+        "x": 175.453125,
+        "y": 711.84375,
+        "width": 149.09375,
+        "height": 19.0,
+        "right": 324.546875,
+        "bottom": 730.84375,
+        "center_x": 250.0,
+        "center_y": 721.34375
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Help when sign-in fails"
+        ],
+        "body_lines": [
+          "• Opens the request form for people who",
+          "cannot sign in."
+        ]
+      }
+    }
+  ]
+}
