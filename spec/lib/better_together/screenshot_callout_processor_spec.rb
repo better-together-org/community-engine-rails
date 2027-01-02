@@ -26,6 +26,7 @@ module BetterTogether # :nodoc:
         expect(image.width).to eq(1200 + described_class::SIDE_PANEL_WIDTH)
         expect(processed.first[:placement]).to include(side: 'right', x: a_value >= 1200)
         expect(image.getpoint(290, 270)).to eq(white)
+        expect(image.getpoint(142, 212)).to eq(white) # the badge stays off the target
         expect(File.stat(image_path).mode & 0o777).to eq(0o644)
       end
 

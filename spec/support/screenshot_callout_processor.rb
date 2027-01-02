@@ -18,7 +18,7 @@ module BetterTogether # :nodoc:
     NARROW_WIDTH = 900
     SIDE_PANEL_WIDTH = 420
     PADDING = 20
-    BADGE_RADIUS = 18
+    BADGE_RADIUS = 15
     OUTLINE_GAP = 4
     TITLE_FONT_SIZE = 24
     BODY_FONT_SIZE = 19
@@ -176,7 +176,17 @@ module BetterTogether # :nodoc:
 
       "<rect x=\"#{outline[:x]}\" y=\"#{outline[:y]}\" width=\"#{outline[:width]}\" " \
       "height=\"#{outline[:height]}\" rx=\"8\" fill=\"none\" stroke=\"#{ACCENT}\" stroke-width=\"4\" />" +
-        badge_svg(callout[:number], [outline[:x], BADGE_RADIUS].max, [outline[:y], BADGE_RADIUS].max)
+        badge_svg(callout[:number], *badge_center(outline))
+    end
+
+    # The badge sits beside the outline, never on it, so it hides none of the target:
+    # to the left when there is room, otherwise above, otherwise below.
+    def badge_center(outline)
+      size = BADGE_RADIUS * 2
+      return [outline[:x] - BADGE_RADIUS, outline[:y] + BADGE_RADIUS] if outline[:x] >= size
+
+      center_y = outline[:y] >= size ? outline[:y] - BADGE_RADIUS : outline[:y] + outline[:height] + BADGE_RADIUS
+      [[outline[:x], BADGE_RADIUS].max + BADGE_RADIUS, center_y]
     end
 
     def outline_rect(target)
