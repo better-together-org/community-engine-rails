@@ -60,6 +60,17 @@ fr:
         recipient: :activerecord.models.recipient
         recipient_type: Type de destinataire
         seen_at: Vu à
+      better_together/broadcast:
+        body: Message
+        body_en: Message (EN)
+        body_es: Message (ES)
+        body_fr: Message (FR)
+        body_uk: Message (UK)
+        subject: Objet
+        subject_en: Objet (EN)
+        subject_es: Objet (ES)
+        subject_fr: Objet (FR)
+        subject_uk: Objet (UK)
       better_together/community:
         creator: :activerecord.models.creator
         host: Hôte
@@ -665,6 +676,9 @@ fr:
       active_storage/variant_record: Enregistrement de stockage/variante actif
       application_notifier: Notificateur de candidature
       application_notifier/notification: notification de candidature
+      better_together/broadcast:
+        one: Diffusion
+        other: Diffusions
       better_together/category: Catégorie
       better_together/checklist: Liste de Contrôle
       better_together/community: Communauté
@@ -991,6 +1005,8 @@ fr:
         title: Diffusions
       manage:
         cancel: Annuler l’envoi programmé
+        cancel_confirm: Annuler cet envoi programmé ? Vous ne pourrez plus modifier
+          ni envoyer cette diffusion.
         confirm: J’ai vérifié le message et le nombre de destinataires
         edit: Modifier la diffusion
         footer_address: 'Les courriels indiqueront cette adresse postale : %{address}'
@@ -1004,6 +1020,9 @@ fr:
         send_heading: Envoyer maintenant
         send_now: Envoyer maintenant
         status: État
+        stop: Arrêter l’envoi
+        stop_confirm: Arrêter cet envoi ? Vous ne pourrez plus modifier ni envoyer
+          cette diffusion.
         test: M’envoyer une copie d’essai
         time_zone: 'Fuseau horaire : %{zone}'
       nav: Diffusions

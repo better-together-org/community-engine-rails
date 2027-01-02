@@ -64,7 +64,7 @@ classDiagram
     }
     class BetterTogether__Api__V1__FollowsController["Api::V1::FollowsController"] {
       <<Controller>>
-      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard, RetriesLostRace
     }
     class BetterTogether__Api__V1__GeographyContinentsController["Api::V1::GeographyContinentsController"] {
       <<Controller>>
@@ -256,7 +256,7 @@ classDiagram
     class BetterTogether__FollowsController["FollowsController"] {
       <<Controller>>
       models: Follow
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__FriendlyResourceController["FriendlyResourceController"] {
       <<Controller>>

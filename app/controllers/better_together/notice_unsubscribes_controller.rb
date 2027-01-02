@@ -10,7 +10,15 @@ module BetterTogether
     skip_forgery_protection only: :create
     skip_third_party_tracking
 
-    before_action :set_claim
+    before_action :set_claim, except: :preferences
+
+    # The settings route does not exist for signed-out visitors, so sign them in first and bring them back.
+    def preferences
+      return redirect_to settings_path(locale: I18n.locale) if user_signed_in?
+
+      store_location_for(:user, settings_path(locale: I18n.locale))
+      redirect_to new_user_session_path(locale: I18n.locale)
+    end
 
     def show; end
 

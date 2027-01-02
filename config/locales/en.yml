@@ -60,6 +60,17 @@ en:
         recipient: :activerecord.models.recipient
         recipient_type: Recipient type
         seen_at: Seen at
+      better_together/broadcast:
+        body: Message
+        body_en: Message (EN)
+        body_es: Message (ES)
+        body_fr: Message (FR)
+        body_uk: Message (UK)
+        subject: Subject
+        subject_en: Subject (EN)
+        subject_es: Subject (ES)
+        subject_fr: Subject (FR)
+        subject_uk: Subject (UK)
       better_together/community:
         creator: :activerecord.models.creator
         host: Host
@@ -674,6 +685,9 @@ en:
       active_storage/variant_record: Variant Record
       application_notifier: Application Notifier
       application_notifier/notification: Notification
+      better_together/broadcast:
+        one: Broadcast
+        other: Broadcasts
       better_together/category: Category
       better_together/checklist: Checklist
       better_together/community: Community
@@ -991,6 +1005,8 @@ en:
         title: Broadcasts
       manage:
         cancel: Cancel scheduled send
+        cancel_confirm: Cancel this scheduled send? You cannot edit or send this broadcast
+          afterwards.
         confirm: I have checked the message and the number of recipients
         edit: Edit broadcast
         footer_address: 'Emails will show this mailing address: %{address}'
@@ -1004,6 +1020,8 @@ en:
         send_heading: Send now
         send_now: Send now
         status: Status
+        stop: Stop sending
+        stop_confirm: Stop this send? You cannot edit or send this broadcast afterwards.
         test: Send me a test copy
         time_zone: 'Time zone: %{zone}'
       nav: Broadcasts

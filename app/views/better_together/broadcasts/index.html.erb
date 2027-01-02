@@ -14,7 +14,7 @@
         <li class="list-group-item" id="<%= dom_id(broadcast) %>">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
-              <%= link_to broadcast.subject, broadcast_path(broadcast, locale: I18n.locale), class: 'fw-semibold' %>
+              <%= link_to broadcast.subject, broadcast_path(broadcast, locale: I18n.locale), class: 'fw-semibold text-break' %>
               <div class="small text-body-secondary">
                 <%= t("better_together.notice_kinds.#{broadcast.kind}").upcase_first %> &middot;
                 <%= broadcast.community&.name || broadcast.platform.name %>

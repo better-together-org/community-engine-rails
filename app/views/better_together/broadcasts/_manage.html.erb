@@ -16,8 +16,9 @@
 </dl>
 
 <% if broadcast.sending? %>
-  <%= button_to t('better_together.broadcasts.manage.cancel'), cancel_broadcast_path(broadcast, locale: I18n.locale),
-                class: 'btn btn-outline-danger mb-3', id: 'broadcast-cancel', form: { data: { turbo: false } } %>
+  <%= button_to t('better_together.broadcasts.manage.stop'), cancel_broadcast_path(broadcast, locale: I18n.locale),
+                class: 'btn btn-outline-danger mb-3', id: 'broadcast-cancel',
+                form: { data: { turbo_confirm: t('better_together.broadcasts.manage.stop_confirm') } } %>
 <% end %>
 
 <h2 class="h5"><%= t('better_together.broadcasts.manage.preview') %></h2>
@@ -25,8 +26,8 @@
   <% broadcast.localized_texts(:subject).each do |locale, subject| %>
     <article class="card mb-3" id="broadcast-preview-<%= locale %>">
       <div class="card-header"><%= t("locales.#{locale}", default: locale.upcase) %></div>
-      <div class="card-body" lang="<%= locale %>">
-        <h3 class="h6 card-title"><%= subject %></h3>
+      <div class="card-body text-break" lang="<%= locale %>">
+        <h3 class="h6 card-title text-break"><%= subject %></h3>
         <%= simple_format(h(broadcast.localized_texts(:body)[locale].presence || broadcast.body)) %>
       </div>
     </article>
@@ -53,7 +54,8 @@
                   class: 'btn btn-outline-secondary', id: 'broadcast-test', form: { data: { turbo: false } } %>
     <% if broadcast.scheduled? %>
       <%= button_to t('better_together.broadcasts.manage.cancel'), cancel_broadcast_path(broadcast, locale: I18n.locale),
-                    class: 'btn btn-outline-danger', id: 'broadcast-cancel', form: { data: { turbo: false } } %>
+                    class: 'btn btn-outline-danger', id: 'broadcast-cancel',
+                    form: { data: { turbo_confirm: t('better_together.broadcasts.manage.cancel_confirm') } } %>
     <% end %>
   </div>
 
