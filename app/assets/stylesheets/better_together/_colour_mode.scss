@@ -46,3 +46,9 @@
     color: var(--bs-danger-text-emphasis) !important;
   }
 }
+
+// Translated-field tabs keep the light-mode link and success colours, which fail AA on a dark page.
+[data-bs-theme='dark'] .localized-fields .nav-tabs .nav-link {
+  &:not(.active) { color: var(--bs-body-color); }
+  &.text-success { color: var(--bs-success-text-emphasis) !important; }
+}

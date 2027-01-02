@@ -7,4 +7,7 @@
   <p class="text-body-secondary"><%= t('.effect') %></p>
   <%= button_to t('.confirm'), better_together.notice_unsubscribe_path(token: params[:token]),
                 class: 'btn btn-primary', form: { id: 'notice-unsubscribe-form', data: { turbo: false } } %>
+  <p class="mt-3">
+    <%= link_to t('.keep'), better_together.home_page_path(locale: I18n.locale), id: 'notice-unsubscribe-keep' %>
+  </p>
 </div>

@@ -988,6 +988,7 @@ en:
         title: Edit broadcast
       form:
         audience: Recipients
+        cancel: Cancel
         communities: Only these communities
         community_audience_hint: Leave empty to reach every member of this community.
         kind: Kind of notice
@@ -1004,6 +1005,9 @@ en:
         new: New broadcast
         title: Broadcasts
       manage:
+        add_address: Add a mailing address on the Contact Details tab
+        body_fallback: There is no message text in this language yet. The text below
+          comes from another language.
         cancel: Cancel scheduled send
         cancel_confirm: Cancel this scheduled send? You cannot edit or send this broadcast
           afterwards.
@@ -1174,6 +1178,7 @@ en:
         community_required: Only community members can comment on this post.
         disabled: Comments are disabled for this post.
         locked: This discussion is locked. No new replies.
+        sign_in_required: Sign in to join the conversation.
       edit: Edit reply
       edited: Edited
       form:
@@ -3231,6 +3236,7 @@ en:
       show:
         confirm: Unsubscribe
         effect: This stops them by email and in the app. Other notices are not changed.
+        keep: Keep these notices
         question: Stop receiving %{kind} from %{platform}?
         title: Unsubscribe
     notifications:
@@ -4918,6 +4924,8 @@ en:
           deletion:
             actions: Actions
             cancel: Cancel request
+            confirm: Request deletion of your account? You can cancel while the request
+              is pending.
             description: Deletion requests are queued for human review so safety,
               legal, and community obligations can be handled carefully.
             reason: Reason for deletion request

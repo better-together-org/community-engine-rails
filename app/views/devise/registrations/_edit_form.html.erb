@@ -83,7 +83,8 @@
                                             rows: 3,
                                             class: 'form-control' %>
               </div>
-              <%= deletion_form.submit t("better_together.settings.index.my_data.deletion.submit"), id: "submit-person-deletion-request-btn", class: "btn btn-outline-danger" %>
+              <%= deletion_form.submit t("better_together.settings.index.my_data.deletion.submit"), id: "submit-person-deletion-request-btn", class: "btn btn-outline-danger",
+                                        data: { turbo_confirm: t('better_together.settings.index.my_data.deletion.confirm') } %>
             <% end %>
           <% end %>
 

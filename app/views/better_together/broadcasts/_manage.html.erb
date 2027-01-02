@@ -28,7 +28,13 @@
       <div class="card-header"><%= t("locales.#{locale}", default: locale.upcase) %></div>
       <div class="card-body text-break" lang="<%= locale %>">
         <h3 class="h6 card-title text-break"><%= subject %></h3>
-        <%= simple_format(h(broadcast.localized_texts(:body)[locale].presence || broadcast.body)) %>
+        <% text = broadcast.localized_texts(:body)[locale] %>
+        <% unless text %>
+          <p class="small text-body-secondary fst-italic broadcast-body-fallback" lang="<%= I18n.locale %>">
+            <%= t('better_together.broadcasts.manage.body_fallback') %>
+          </p>
+        <% end %>
+        <%= simple_format(h(text || broadcast.body)) %>
       </div>
     </article>
   <% end %>
@@ -42,6 +48,11 @@
   <% else %>
     <div class="alert alert-warning" id="broadcast-missing-address">
       <%= t('better_together.broadcasts.refused.mailing_address') %>
+      <% address_community = broadcast.community || broadcast.platform.primary_community %>
+      <% if address_community && policy(address_community).update? %>
+        <%= link_to t('better_together.broadcasts.manage.add_address'),
+                    edit_community_path(address_community, locale: I18n.locale), class: 'alert-link' %>
+      <% end %>
     </div>
   <% end %>
 

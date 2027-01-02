@@ -97,8 +97,9 @@
           <div class="mb-3">
             <%= form.label :body,
                            t('better_together.reports.show.followup_label', default: 'Additional evidence or appeal note'),
-                           class: 'form-label' %>
+                           class: 'form-label', for: 'report_followup_body' %>
             <%= form.text_area :body,
+                               id: 'report_followup_body',
                                rows: 5,
                                class: 'form-control',
                                aria: {

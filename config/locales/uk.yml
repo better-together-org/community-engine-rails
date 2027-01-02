@@ -562,16 +562,16 @@ uk:
         translatable_type: Translatable type
         value: Value
       noticed/event:
-        notifications: Notifications
-        params: Params
+        notifications: Сповіщення
+        params: Параметри
         record: :activerecord.models.record
-        record_type: Record type
+        record_type: Тип запису
       noticed/notification:
         event: :activerecord.models.event
-        read_at: Read at
+        read_at: Прочитано
         recipient: :activerecord.models.recipient
-        recipient_type: Recipient type
-        seen_at: Seen at
+        recipient_type: Тип отримувача
+        seen_at: Переглянуто
     errors:
       messages:
         file_not_found: файл не існує
@@ -971,6 +971,7 @@ uk:
         title: Редагувати розсилку
       form:
         audience: Отримувачі
+        cancel: Скасувати
         communities: Лише ці спільноти
         community_audience_hint: Залиште порожнім, щоб охопити всіх учасників цієї
           спільноти.
@@ -989,6 +990,9 @@ uk:
         new: Нова розсилка
         title: Розсилки
       manage:
+        add_address: Додати поштову адресу на вкладці контактних даних
+        body_fallback: Тексту повідомлення цією мовою ще немає. Нижче показано текст
+          іншою мовою.
         cancel: Скасувати заплановане надсилання
         cancel_confirm: Скасувати заплановане надсилання? Після цього цю розсилку
           не можна буде редагувати чи надіслати.
@@ -1162,6 +1166,7 @@ uk:
         community_required: Тільки члени спільноти можуть коментувати цю публікацію.
         disabled: Коментарі вимкнені для цієї публікації.
         locked: Це обговорення заблоковано. Нові відповіді неможливі.
+        sign_in_required: Увійдіть, щоб долучитися до обговорення.
       edit: Редагувати відповідь
       edited: Відредаговано
       form:
@@ -3234,8 +3239,8 @@ uk:
         authenticated: Авторизовані користувачі
         permission: Користувачі з дозволом
     new_message_notifier:
-      from_html: 'From: %{sender}'
-      new_message: New Message
+      from_html: 'Від: %{sender}'
+      new_message: Нове повідомлення
     new_platform_setup_steps:
       already_completed: Цю платформу вже налаштовано.
       confirm_seed_import:
@@ -3285,6 +3290,7 @@ uk:
         confirm: Відписатися
         effect: Вони більше не надходитимуть поштою та в застосунку. Інші сповіщення
           не зміняться.
+        keep: Залишити ці сповіщення
         question: Припинити отримувати %{kind} від %{platform}?
         title: Відписатися
     notifications:
@@ -3293,86 +3299,84 @@ uk:
         body: "%{content}"
         title: "%{commenter_name} прокоментував(ла) ваш контент"
       event_invitation:
-        body: Invitation to %{event_name}
-        title: You have been invited to an event
+        body: Запрошення на %{event_name}
+        title: Вас запросили на подію
       event_reminder:
-        body_1h: "%{event_name} starts in 1 hour at %{starts_at}"
-        body_24h: "%{event_name} starts tomorrow at %{starts_at}"
-        body_generic: 'Reminder: %{event_name} starts at %{starts_at}'
-        title: 'Reminder: %{event_name}'
+        body_1h: "%{event_name} почнеться за 1 годину, о %{starts_at}"
+        body_24h: "%{event_name} почнеться завтра о %{starts_at}"
+        body_generic: 'Нагадування: %{event_name} почнеться о %{starts_at}'
+        title: 'Нагадування: %{event_name}'
       event_update:
-        body: "%{event_name} has been updated: %{changes}"
-        title: 'Event updated: %{event_name}'
+        body: 'Подію %{event_name} оновлено: %{changes}'
+        title: 'Подію оновлено: %{event_name}'
       federation_visibility_status:
         body: "«%{title}» тепер має значення %{current_visibility}"
         title: 'Налаштування федерації оновлено: %{current_visibility}'
       index:
-        no_notifications: You have no notifications.
-        notifications: Notifications
+        no_notifications: У вас немає сповіщень.
+        notifications: Сповіщення
       joatu:
         agreement_created:
-          content: An agreement between "%{offer}" and "%{request}" has been created.
-          title: Agreement created
+          content: Створено угоду між «%{offer}» та «%{request}».
+          title: Угоду створено
         agreement_status_changed:
           body: Угоду між "%{offer}" та "%{request}" переведено до статусу %{status}.
           title: Угода %{status}
-      mark_all_as_read: Mark all as read
-      mark_as_read: Mark as read
+      mark_all_as_read: Позначити все як прочитане
+      mark_as_read: Позначити як прочитане
       membership_created:
         body: Вас додано як %{role_name} до %{joinable_name}
         default_role_name: учасник
-        removed_membership: This membership is no longer available.
+        removed_membership: Це членство більше не доступне.
         title: 'Нова участь: %{role_name} у %{joinable_name}'
-        title_fallback: Membership notification
+        title_fallback: Сповіщення про членство
       membership_removed:
-        body: Your %{role_name} membership in %{joinable_name} has been removed
-        title: 'Membership removed: %{role_name} in %{joinable_name}'
+        body: Вашу роль %{role_name} у %{joinable_name} скасовано
+        title: 'Членство скасовано: %{role_name} у %{joinable_name}'
       membership_request_declined:
         body: Ваш запит на приєднання до %{community_name} відхилено
         title: Запит на членство в %{community_name} відхилено
       membership_request_digest:
-        body: "%{requestors} submitted %{count} membership requests for %{community_name}"
-        requestor_summary: "%{first_requestor} and %{additional_count} others"
-        title: "%{count} membership requests need review for %{community_name}"
-        unknown_requestors: New applicants
+        body: 'Заявки на членство у %{community_name}: %{count}. Подали: %{requestors}'
+        requestor_summary: "%{first_requestor} та ще %{additional_count}"
+        title: 'Заявки на членство у %{community_name}, що потребують розгляду: %{count}'
+        unknown_requestors: Нові заявники
       membership_request_submitted:
         body: "%{requestor_name} попросив(ла) приєднатися до %{community_name}"
         title: Новий запит на членство в %{community_name}
       membership_updated:
-        body: Your role has been changed from %{old_role_name} to %{new_role_name}
-          in %{joinable_name}
-        role_change_detail: Your role was changed from %{old_role_name} to %{new_role_name}
-        title: 'Membership updated: %{old_role_name} → %{new_role_name} in %{joinable_name}'
-        unknown_role: unknown
-      new: New
+        body: Вашу роль у %{joinable_name} змінено з %{old_role_name} на %{new_role_name}
+        role_change_detail: Вашу роль змінено з %{old_role_name} на %{new_role_name}
+        title: 'Членство оновлено: %{old_role_name} → %{new_role_name} у %{joinable_name}'
+        unknown_role: невідома
+      new: Нове
       new_message:
         content: "%{content}"
         title: "%{sender}: %{conversation}"
-      no_notifications: No notifications
+      no_notifications: Немає сповіщень
       person_platform_integration_created:
         body: Нову інтеграцію облікового запису %{provider} підключено %{created_at}
         message: Нову інтеграцію %{provider} підключено %{created_at}
         title: Підключено нову інтеграцію %{provider}
       platform_connection_digest:
-        body: "%{count} pending platform connections were added to the federation
-          review queue"
-        title: "%{count} federation connections need review"
+        body: 'До черги перегляду федерації додано очікувані з’єднання платформ: %{count}'
+        title: 'З’єднання федерації, що потребують перегляду: %{count}'
       platform_connection_status:
-        body: "%{source_name} and %{target_name} moved from %{previous_status} to
-          %{current_status}"
-        title: Federation connection %{current_status}
+        body: Статус з’єднання %{source_name} та %{target_name} змінено з %{previous_status}
+          на %{current_status}
+        title: 'З’єднання федерації: %{current_status}'
       platform_connection_submitted:
-        body: "%{source_name} requested a federation connection with %{target_name}"
-        title: New federation connection requires review
+        body: "%{source_name} надсилає запит на з’єднання федерації з %{target_name}"
+        title: Новий запит на з’єднання федерації потребує перегляду
       safety_report_digest:
-        body: "%{urgent_count} urgent reports and %{retaliation_risk_count} retaliation-risk
-          reports were added to the review queue"
-        title: "%{count} safety reports need review"
+        body: До черги перегляду додано термінові звіти (%{urgent_count}) та звіти
+          з ризиком помсти (%{retaliation_risk_count})
+        title: 'Звіти щодо безпеки, що потребують перегляду: %{count}'
       safety_report_submitted:
-        body: A %{harm_level}-priority report about %{reportable_type} is waiting
-          in the safety review queue
-        title: New safety report requires review
-      time_ago: "%{time} ago"
+        body: Звіт про %{reportable_type} з пріоритетом %{harm_level} очікує в черзі
+          перегляду безпеки
+        title: Новий звіт щодо безпеки потребує перегляду
+      time_ago: "%{time} тому"
       trusted_domain_grant:
         granted:
           body: "%{person} приєднався(-лась) як %{role} через %{domain}"
@@ -3442,10 +3446,10 @@ uk:
       trusted_yes: Так
       view: Переглянути додаток
     page_authorship_notifier:
-      added: You were added as an author on %{page_title}
-      added_by: "%{actor_name} added you as an author on %{page_title}"
-      removed: You were removed as an author on %{page_title}
-      removed_by: "%{actor_name} removed you as an author on %{page_title}"
+      added: Вас додано як автора сторінки %{page_title}
+      added_by: "%{actor_name} додає вас як автора сторінки %{page_title}"
+      removed: Вас вилучено з авторів сторінки %{page_title}
+      removed_by: "%{actor_name} вилучає вас з авторів сторінки %{page_title}"
     pages:
       form:
         create_page_before_adding_content: Create page before adding content
@@ -3475,13 +3479,13 @@ uk:
         camera: Camera
         location: Location
         microphone: Microphone
-        notifications: Notifications
+        notifications: Сповіщення
         permissions_group_label: Permissions group label
       federate_content: Дозволити цій платформі включати ваші публічні дописи, сторінки
         та події до схвалених федеративних стрічок.
       index:
         new_person: New person
-      notification_preferences: Message notification preferences
+      notification_preferences: Налаштування сповіщень про повідомлення
       preferences:
         appearance:
           color_mode:
@@ -5001,6 +5005,8 @@ uk:
           deletion:
             actions: Actions
             cancel: Cancel request
+            confirm: Надіслати запит на видалення облікового запису? Його можна скасувати,
+              доки він очікує розгляду.
             description: Deletion requests are queued for human review so safety,
               legal, and community obligations can be handled carefully.
             reason: Reason for deletion request
