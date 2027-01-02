@@ -1,7 +1,11 @@
 <%# Shared form fields for resource collection blocks.
     locals: (block:, scope:, temp_id:, resource_class:) -%>
-<%- available_communities = policy_scope(BetterTogether::Community).includes(:string_translations)
-                                                               .sort_by { |community| community.name.to_s.downcase } %>
+<%# A community already chosen stays selectable, so saving the block does not silently drop it. -%>
+<%- visible_communities = policy_scope(BetterTogether::Community)
+    available_communities = visible_communities.foreground
+                                               .or(visible_communities.where(id: block.community_scope_id.presence))
+                                               .includes(:string_translations)
+                                               .sort_by { |community| community.name.to_s.downcase } %>
 
 <div class="resource-block-fields">
   <div class="row row-cols-1 row-cols-sm-2 mb-3">

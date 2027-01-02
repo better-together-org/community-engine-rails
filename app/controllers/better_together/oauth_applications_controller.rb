@@ -56,7 +56,7 @@ module BetterTogether
     def sign_in_communities
       communities = BetterTogether::Community.where(platform_id: ::Current.platform.id)
                                              .or(BetterTogether::Community.where(id: ::Current.platform.community_id))
-      communities.i18n.order(:name)
+      communities.includes(:string_translations).i18n.order(:name)
     end
 
     # Auto-assign the current user's person as the application owner on create

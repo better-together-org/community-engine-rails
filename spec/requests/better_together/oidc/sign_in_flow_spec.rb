@@ -83,6 +83,22 @@ RSpec.describe 'Signing in to another app', :no_auth do
     end
   end
 
+  it "asks for consent even when a manager's own app wants to know who the person is", :aggregate_failures do
+    expect(client).to be_trusted
+    expect { get "#{api}/authorize", params: authorize_params }
+      .not_to change(BetterTogether::OauthAccessGrant, :count)
+
+    expect(response).to have_http_status(:ok)
+  end
+
+  it "does not ask a manager's own app for consent when it wants no identity scope", :aggregate_failures do
+    client.update!(scopes: 'read')
+
+    get "#{api}/authorize", params: authorize_params.merge(scope: 'read')
+
+    expect(response.location).to start_with(redirect_uri)
+  end
+
   it 'refuses when the platform has not turned the provider on' do
     platform.update!(identity_provider_enabled: false)
 
@@ -130,9 +146,10 @@ RSpec.describe 'Signing in to another app', :no_auth do
   it 'refuses a client that did not register for sign-in' do
     client.update_columns(scopes: '') # rubocop:disable Rails/SkipsModelValidations
 
-    # With no scopes of its own a client holds only the default ones, so `openid` is refused outright.
-    expect { get "#{api}/authorize", params: authorize_params }
-      .to raise_error(Doorkeeper::Errors::InvalidScope)
+    # With no scopes of its own a client holds only the default ones.
+    get "#{api}/authorize", params: authorize_params
+
+    expect(response.location).to include('reason=not_registered')
     expect(BetterTogether::OauthAccessGrant.where(application_id: client.id)).to be_empty
   end
 
@@ -289,6 +306,15 @@ RSpec.describe 'Signing in to another app', :no_auth do
     expect(client.reload.update(name: 'Renamed')).to be(true)
     expect(client.update(scopes: 'openid')).to be(false)
     expect(client.reload.update(redirect_uri: 'https://elsewhere.example.test/cb')).to be(false)
+  end
+
+  it 'withdraws the tokens of an app with no platform when the host membership ends' do
+    membership
+    token = exchange(approve).fetch('access_token')
+    client.update_columns(platform_id: nil) # rubocop:disable Rails/SkipsModelValidations
+    membership.destroy!
+
+    expect(BetterTogether::OauthAccessToken.by_token(token)).to be_revoked
   end
 
   it 'withdraws tokens when a membership is given an end date in the past' do
