@@ -60,6 +60,12 @@ fr:
         recipient: :activerecord.models.recipient
         recipient_type: Type de destinataire
         seen_at: Vu à
+      better_together/category:
+        color: Couleur
+        icon: Icône
+        identifier: Identifiant
+        position: Position
+        type: Type
       better_together/community:
         creator: :activerecord.models.creator
         host: Hôte
@@ -407,6 +413,8 @@ fr:
         from_path: Ancien chemin
         status: Réponse
         to_path: Nouveau chemin
+      better_together/report:
+        reason: Résumé court
       better_together/resource_permission:
         action: Action
         identifier: Identifiant
@@ -991,9 +999,10 @@ fr:
         time-and-place: Date et lieu
       view_call_for_interest: Voir l'appel d'intérêt
     categories:
-      back_to_categories: Retour aux catégories aucune couleur.'
+      back_to_categories: Retour aux catégories
       index:
         new_btn_text: Nouvelle catégorie
+      plural_title: Catégories
       save_category: Enregistrer la catégorie
       view_category: Voir la catégorie
     checklist_item:
@@ -1035,6 +1044,8 @@ fr:
     color_field:
       help: 'Code hexadécimal à six chiffres, comme #0072B2. Laisser vide pour aucune
         couleur.'
+      invalid: 'Saisissez une couleur : # suivi de six lettres ou chiffres, comme
+        #0072B2.'
       picker: Choisir une couleur
       preview: 'Aperçu :'
       preview_name: Nom de la catégorie
@@ -1137,6 +1148,7 @@ fr:
       new:
         title: Nouvelle communauté
       none-yet: Aucune communauté pour l'instant
+      plural_title: Communautés
       quota_usage_tab:
         description: La quantité de l'allocation de stockage de cette communauté actuellement
           utilisée.
@@ -4358,6 +4370,8 @@ fr:
       new_post: Nouvelle publication
       none_body: Il n'y a pas de publications à afficher pour le moment.
       none_title: Pas encore de publications
+      plural_title: Publications
+      posting_in: Publication dans %{community}
       published_on: Publié %{date}
       robot_authors: Auteurs robots
       save_post: Enregistrer la publication
@@ -4826,6 +4840,8 @@ fr:
         intake: Réception du signalement
         manage: Gestion du dossier
         notes: Notes internes
+        record_id: Identifiant de l’élément
+        reported_record: Élément signalé
         title: Dossier de sécurité
         update_agreement: Mettre à jour l'accord
         update_case: Mettre à jour le dossier
@@ -5101,6 +5117,9 @@ fr:
         short_url: URL courte
         status: Statut
         target_url: URL cible
+    slim_select:
+      placeholder: Sélectionnez une valeur
+      search: Rechercher...
     social_media_accounts:
       add: Ajouter un compte de réseaux sociaux
       handle: Pseudonyme
@@ -6813,6 +6832,8 @@ fr:
         identifiants de connexion ne sont jamais inclus. Vous pouvez importer le paquet
         lors de la mise en place d’une plateforme sur un autre serveur.'
       download: Télécharger le paquet
+      omitted: "%{type} : %{number} non inclus, car un élément dont ils dépendent
+        ne figure pas dans le paquet."
       refresh: Actualiser
       start: Préparer l’exportation
       started: Exportation lancée. Cela peut prendre quelques minutes.

@@ -32,12 +32,12 @@
     <div class="mb-2">
       <%# Explicit id/for: this app's form_with config doesn't auto-generate field ids. %>
       <% if rich_replies? %>
-        <span class="visually-hidden" id="comment_rich_content_label"><%= t('better_together.comments.form.label') %></span>
+        <span class="form-label d-block" id="comment_rich_content_label"><%= t('better_together.comments.form.label') %></span>
         <%= form.rich_text_area :rich_content, id: 'comment_rich_content', class: 'form-control trix-content',
                                 aria: { labelledby: 'comment_rich_content_label' } %>
       <% else %>
         <%= form.label :content, t('better_together.comments.form.label', default: 'Add a comment'),
-                        for: 'comment_content', class: 'visually-hidden' %>
+                        for: 'comment_content', class: 'form-label' %>
         <%= form.text_area :content, id: 'comment_content',
                             class: "form-control#{' is-invalid' if comment.errors[:content].present?}", rows: 2,
                             required: true,

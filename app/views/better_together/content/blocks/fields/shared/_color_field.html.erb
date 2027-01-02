@@ -22,7 +22,7 @@
     </div>
   <% end %>
 
-  <div class="input-group">
+  <div class="input-group <%= 'has-validation' if hex_entry %>">
     <div class="input-group-text form-switch">
       <input type="checkbox" id="<%= field_id %>_enabled" class="form-check-input ms-0" aria-label="<%= t('better_together.color_field.use_color') %>"
              data-action="better_together--color-picker#toggle" data-better_together--color-picker-target="toggle" <%= 'checked' if value.present? %>>
@@ -36,8 +36,10 @@
     <% if hex_entry %>
       <%= text_field_tag "#{scope}[#{attribute}]", value, id: field_id, class: 'form-control', placeholder: '#0072B2',
                          maxlength: 7, pattern: '#[0-9A-Fa-f]{6}', autocomplete: 'off', 'aria-describedby': "#{field_id}_help",
+                         'aria-errormessage': "#{field_id}_error",
                          data: { action: 'input->better_together--color-picker#typed' },
                          'data-better_together--color-picker-target' => 'hiddenInput' %>
+      <div id="<%= field_id %>_error" class="invalid-feedback"><%= t('better_together.color_field.invalid') %></div>
     <% else %>
       <%= hidden_field_tag "#{scope}[#{attribute}]", value, 'data-better_together--color-picker-target' => 'hiddenInput' %>
     <% end %>

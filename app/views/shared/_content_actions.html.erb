@@ -15,7 +15,7 @@
 
 <details class="<%= ['bt-content-actions', container_classes].compact.join(' ') %>"
          data-controller="better_together--content-actions"
-         data-action="toggle->better_together--content-actions#sync keydown->better_together--content-actions#handleKeydown">
+         data-action="toggle->better_together--content-actions#sync keydown->better_together--content-actions#handleKeydown click->better_together--content-actions#closeAfterChoice">
   <summary class="<%= summary_classes %>"
            data-better_together--content-actions-target="summary"
            aria-haspopup="menu"

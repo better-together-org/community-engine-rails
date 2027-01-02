@@ -37,7 +37,12 @@
       </p>
     <% else %>
       <p class="text-muted small" id="comments-<%= denial_reason.to_s.dasherize %>">
-        <%= t("better_together.comments.denial_reasons.#{denial_reason}") %>
+        <% message = t("better_together.comments.denial_reasons.#{denial_reason}") %>
+        <% if denial_reason == :sign_in_required && !current_user %>
+          <%= link_to message, new_user_session_path(locale: I18n.locale), data: { turbo: false } %>
+        <% else %>
+          <%= message %>
+        <% end %>
       </p>
     <% end %>
   </section>

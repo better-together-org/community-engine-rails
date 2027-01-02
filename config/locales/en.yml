@@ -60,6 +60,12 @@ en:
         recipient: :activerecord.models.recipient
         recipient_type: Recipient type
         seen_at: Seen at
+      better_together/category:
+        color: Color
+        icon: Icon
+        identifier: Identifier
+        position: Position
+        type: Type
       better_together/community:
         creator: :activerecord.models.creator
         host: Host
@@ -407,6 +413,8 @@ en:
         from_path: Old path
         status: Response
         to_path: New path
+      better_together/report:
+        reason: Short summary
       better_together/resource_permission:
         action: Action
         identifier: Identifier
@@ -996,6 +1004,7 @@ en:
       back_to_categories: Back to Categories
       index:
         new_btn_text: New Category
+      plural_title: Categories
       save_category: Save Category
       view_category: View Category
     checklist_item:
@@ -1035,6 +1044,7 @@ en:
         no_items: No items to display
     color_field:
       help: 'Six-digit hex code such as #0072B2. Leave empty for no colour.'
+      invalid: 'Enter a colour as # followed by six letters or digits, such as #0072B2.'
       picker: Pick a colour
       preview: 'Preview:'
       preview_name: Category name
@@ -1137,6 +1147,7 @@ en:
       new:
         title: Communities
       none-yet: None-yet
+      plural_title: Communities
       quota_usage_tab:
         description: How much of this community's storage allowance is currently in
           use.
@@ -4247,6 +4258,8 @@ en:
       new_post: New Post
       none_body: There are no posts to show right now.
       none_title: No posts yet
+      plural_title: Posts
+      posting_in: Posting in %{community}
       published_on: Published %{date}
       robot_authors: Robot Authors
       save_post: Save Post
@@ -4699,6 +4712,8 @@ en:
         intake: Report intake
         manage: Case management
         notes: Internal notes
+        record_id: Record ID
+        reported_record: Reported record
         title: Safety case
         update_agreement: Update agreement
         update_case: Update case
@@ -4969,6 +4984,9 @@ en:
         short_url: Short URL
         status: Status
         target_url: Target URL
+    slim_select:
+      placeholder: Select a value
+      search: Search...
     social_media_accounts:
       add: Add Social Media Account
       handle: Handle
@@ -6625,6 +6643,8 @@ en:
         a full export. Sign-in credentials are never included. You can import the
         packet when provisioning a platform on another host.'
       download: Download packet
+      omitted: "%{type}: %{number} left out because something they belong to is not
+        in the packet."
       refresh: Refresh
       start: Prepare export
       started: Export started. This can take a few minutes.

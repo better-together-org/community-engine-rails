@@ -112,7 +112,8 @@ export default class extends Controller {
     const defaultOptions = {
       settings: {
         allowDeselect: true,
-        searchPlaceholder: 'Search...',
+        searchPlaceholder: document.querySelector('meta[name="slim-select-search"]')?.content || 'Search...',
+        placeholderText: document.querySelector('meta[name="slim-select-placeholder"]')?.content || 'Select a value',
         searchHighlight: true,
         closeOnSelect: true,
         openPosition: 'down',

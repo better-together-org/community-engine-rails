@@ -27,7 +27,7 @@ module BetterTogether
         @viewer_id = viewer_id
         record('running')
         result = as_viewer(viewer_id) { build }
-        record('completed', file: result[:file], counts: result[:counts], warnings: result[:warnings].first(20))
+        record('completed', file: result[:file], counts: result[:counts], warnings: result[:warnings].first(20), omitted: result[:omitted])
       rescue StandardError => e
         record('failed', error: e.message) if @platform
         raise
@@ -54,7 +54,7 @@ module BetterTogether
         file = "#{@platform.identifier}-#{Time.current.utc.strftime('%Y%m%d%H%M%S')}.tar.gz"
         PacketArchive.create(packet, root.join(file))
         FileUtils.rm_rf(packet)
-        { file:, counts: result.counts, warnings: result.warnings }
+        { file:, counts: result.counts, warnings: result.other_warnings, omitted: result.omitted }
       end
 
       def record(status, extra = {})

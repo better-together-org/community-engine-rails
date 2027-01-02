@@ -60,6 +60,12 @@ es:
         recipient: :activerecord.models.recipient
         recipient_type: Tipo de destinatario
         seen_at: Visto en
+      better_together/category:
+        color: Color
+        icon: Icono
+        identifier: Identificador
+        position: Posición
+        type: Tipo
       better_together/community:
         creator: :activerecord.models.creator
         host: Anfitrión
@@ -407,6 +413,8 @@ es:
         from_path: Ruta antigua
         status: Respuesta
         to_path: Ruta nueva
+      better_together/report:
+        reason: Resumen breve
       better_together/resource_permission:
         action: Acción
         identifier: Identificador
@@ -987,9 +995,10 @@ es:
         time-and-place: Hora y lugar
       view_call_for_interest: Ver convocatoria de interés
     categories:
-      back_to_categories: Volver a categorías para no usar color.'
+      back_to_categories: Volver a categorías
       index:
         new_btn_text: Nueva categoría
+      plural_title: Categorías
       save_category: Guardar categoría
       view_category: Ver categoría
     checklist_item:
@@ -1030,6 +1039,7 @@ es:
     color_field:
       help: 'Código hexadecimal de seis dígitos, como #0072B2. Déjalo vacío para no
         usar color.'
+      invalid: 'Escribe un color con # seguido de seis letras o dígitos, como #0072B2.'
       picker: Elegir un color
       preview: 'Vista previa:'
       preview_name: Nombre de la categoría
@@ -1135,6 +1145,7 @@ es:
       new:
         title: Comunidades
       none-yet: None-yet
+      plural_title: Comunidades
       quota_usage_tab:
         description: La cantidad de almacenamiento asignado a esta comunidad que está
           actualmente en uso.
@@ -4322,6 +4333,8 @@ es:
       new_post: Nueva publicación
       none_body: No hay publicaciones para mostrar en este momento.
       none_title: Aún no hay publicaciones
+      plural_title: Publicaciones
+      posting_in: Publicando en %{community}
       published_on: Publicado %{date}
       robot_authors: Autores robot
       save_post: Guardar publicación
@@ -4786,6 +4799,8 @@ es:
         intake: Recepción del reporte
         manage: Gestión del caso
         notes: Notas internas
+        record_id: ID del registro
+        reported_record: Registro reportado
         title: Caso de seguridad
         update_agreement: Actualizar acuerdo
         update_case: Actualizar caso
@@ -5059,6 +5074,9 @@ es:
         short_url: URL corta
         status: Estado
         target_url: URL de destino
+    slim_select:
+      placeholder: Selecciona un valor
+      search: Buscar...
     social_media_accounts:
       add: Agregar Cuenta de Redes Sociales
       handle: Nombre de usuario
@@ -6763,6 +6781,8 @@ es:
         hacer una exportación completa. Nunca se incluyen las credenciales de acceso.
         Puedes importar el paquete al crear una plataforma en otro servidor.'
       download: Descargar paquete
+      omitted: "%{type}: se omitieron %{number} porque algo a lo que pertenecen no
+        está en el paquete."
       refresh: Actualizar
       start: Preparar exportación
       started: Exportación iniciada. Esto puede tardar unos minutos.

@@ -64,6 +64,9 @@ module BetterTogether
     # from using the same identifier.
     slugged :title, slug_uniqueness: false
 
+    # A refused new post must not come back with its internal id filled in as the slug.
+    after_validation { self.slug = nil if new_record? && errors.any? && slug.present? && slug == id }
+
     searchable pg_search: {
       against: [:identifier],
       using: {
