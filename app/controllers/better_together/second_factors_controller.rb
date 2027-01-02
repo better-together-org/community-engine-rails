@@ -58,6 +58,7 @@ module BetterTogether
     # DELETE /settings/second-factor
     def destroy
       current_user.remove_second_factor!
+      forget_code_sign_in
       redirect_to second_factor_path(locale: I18n.locale), status: :see_other, notice: t('.removed')
     end
 
@@ -93,6 +94,13 @@ module BetterTogether
 
     def recent?(time)
       time.present? && Time.at(time.to_i) > RECENT_SIGN_IN.ago
+    end
+
+    # The session no longer counts as having passed a second step with the factor just removed.
+    def forget_code_sign_in
+      session.delete(SecondFactorGate::PASSED)
+      methods = Array(session[BetterTogether::Oidc::METHODS])
+      session[BetterTogether::Oidc::METHODS] = methods - %w[otp mfa] if methods.include?('otp')
     end
 
     def enrolling?
