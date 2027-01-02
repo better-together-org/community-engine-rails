@@ -5,12 +5,15 @@ module BetterTogether
   module ColorContrast
     LIGHT = '#ffffff'
     DARK = '#111111'
+    BLACK = '#000000'
 
     module_function
 
-    # Whichever of white or near-black has the higher contrast on the background (always at least 4.5:1).
+    # Whichever of white or near-black has the higher contrast on the background. Some mid greys (#777777)
+    # reach 4.5:1 with neither, so those get pure black, which does.
     def text_color_for(background)
-      contrast_ratio(background, LIGHT) >= contrast_ratio(background, DARK) ? LIGHT : DARK
+      best = [LIGHT, DARK].max_by { |text| contrast_ratio(background, text) }
+      contrast_ratio(background, best) >= 4.5 ? best : BLACK
     end
 
     def contrast_ratio(first, second)

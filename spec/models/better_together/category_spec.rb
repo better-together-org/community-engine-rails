@@ -42,7 +42,7 @@ module BetterTogether # :nodoc:
       end
 
       it 'gives readable text for any background' do
-        %w[#ffffff #000000 #0072B2 #E69F00 #6b6b6b].each do |value|
+        %w[#ffffff #000000 #0072B2 #E69F00 #6b6b6b #777777 #7a7a7a].each do |value|
           text = build(:category, color: value).color_text
           expect(ColorContrast.contrast_ratio(value, text)).to be >= 4.5
         end
