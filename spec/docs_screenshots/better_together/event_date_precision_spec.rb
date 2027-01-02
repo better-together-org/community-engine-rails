@@ -39,12 +39,15 @@ RSpec.describe 'Documentation screenshots for date-only and year-only events', #
     expect(page).to have_css('#event-time-and-place.show.active #event_date_precision')
     page.execute_script("document.getElementById('event-time-and-place').classList.remove('fade')")
     scroll_to(find('#event-date-precision', visible: :all), align: :center)
+    expect(page).to have_select('event_date_precision', selected: 'Date only')
   end
 
   def open_event
     capybara_sign_in_user(organizer.email, 'SecureTest123!@#')
     visit better_together.event_path(event, locale: I18n.default_locale)
-    expect(page).to have_text('October 2-4, 2026')
+    dates = find('.event-info-container .event-datetime')
+    expect(dates).to have_text('October 2-4, 2026')
+    expect(dates).to have_no_text(/\d:\d\d|GMT/)
   end
 
   def shoot(name, flow, selector, title, text, &)
@@ -65,7 +68,7 @@ RSpec.describe 'Documentation screenshots for date-only and year-only events', #
   end
 
   it 'captures a date-only event' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('event_date_precision_show', 'day_event', 'h1', 'A date-only event',
+    shoot('event_date_precision_show', 'day_event', '.event-info-container .event-datetime', 'A date-only event',
           'The dates appear without clock times or a time zone.') { open_event }
   end
 end

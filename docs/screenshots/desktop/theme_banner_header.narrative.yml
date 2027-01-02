@@ -5,9 +5,12 @@ audience:
 - developer
 journey_step: Uploaded banner centred, with the community social links.
 callouts:
-- :id: theme_banner_header
-  :title: Banner header
-  :description: Uploaded banner centred, with the community social links.
+- :id: theme_banner_header_1
+  :title: Banner
+  :description: The uploaded image, centred. It links home.
+- :id: theme_banner_header_2
+  :title: Social links
+  :description: The community accounts.
 accessibility_notes: The banner is a named home link; social links are named and keyboard
   focusable.
 slug: theme_banner_header

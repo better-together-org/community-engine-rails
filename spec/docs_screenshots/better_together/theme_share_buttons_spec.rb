@@ -34,10 +34,12 @@ RSpec.describe 'Documentation screenshots for themed share buttons', # rubocop:d
 
   after { Current.platform = nil }
 
-  def open_page
+  def open_page # rubocop:disable Metrics/AbcSize
     visit better_together.render_page_path(page_record.slug, locale: I18n.default_locale)
     expect(page).to have_css('.social-share-buttons a.share-button')
     scroll_to(find('.social-share-buttons'), align: :center)
+    colour = "getComputedStyle(document.querySelector('.social-share-buttons a.share-button i.bg')).color"
+    expect(page.evaluate_script(colour)).to eq('rgb(36, 53, 66)')
   end
 
   def open_settings # rubocop:disable Metrics/AbcSize
@@ -47,28 +49,39 @@ RSpec.describe 'Documentation screenshots for themed share buttons', # rubocop:d
     expect(page).to have_css('#platform-appearance.show.active')
     page.execute_script("document.getElementById('platform-appearance').classList.remove('fade')")
     scroll_to(find('#platform_theme_secondary', visible: :all), align: :center)
+    expect(page).to have_field('platform_theme_secondary', with: '#243542')
+    expect(page).to have_field('platform_theme_secondary_text', with: '#ffffff')
   end
 
-  def shoot(name, selector, title, text, &)
+  # The label and the control of one theme setting.
+  def color_field(key)
+    "#platform-theme-colors div:has(> .input-group > #platform_theme_#{key})"
+  end
+
+  def shoot(name, targets, title, text, &)
+    callouts = targets.each_with_index.map do |(selector, label, note), index|
+      { id: "#{name}_#{index + 1}", selector:, title: label, bullets: [note] }
+    end
     metadata = { locale: I18n.default_locale, role: 'platform_organizer', feature_set: 'theme_share_buttons',
                  flow: name, source_spec: self.class.metadata[:file_path] }
     BetterTogether::CapybaraScreenshotEngine.capture(
-      name, device: :both, metadata:, callouts: [{ id: name, selector:, title:, bullets: [text] }],
+      name, device: :both, metadata:, callouts:,
             narrative: { title:, audience: %w[organizer developer], journey_step: text,
-                         callouts: [{ id: name, title:, description: text }],
+                         callouts: callouts.map { |c| { id: c[:id], title: c[:title], description: c[:bullets].first } },
                          accessibility_notes: 'Each share button is a named link with a visible focus ring.' }, &
     )
     BetterTogether::CapybaraScreenshotEngine.capture("#{name}_plain", device: :both, metadata:, &)
   end
 
   it 'captures share buttons in the theme colours' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('theme_share_buttons', '.social-share-buttons', 'Share buttons',
+    shoot('theme_share_buttons', [['.social-share-buttons', 'Share buttons', 'Circles use the theme secondary colour.']], 'Share buttons',
           'Circles use the theme secondary colour.') { open_page }
   end
 
   it 'captures the secondary colour fields' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('theme_secondary_fields', '#platform_theme_secondary', 'Secondary colours',
-          'Optional colour and text colour, with a contrast check.') { open_settings }
+    targets = [[color_field('secondary'), 'Secondary colour', 'Optional. Fills the share button circles.'],
+               [color_field('secondary_text'), 'Text on that colour', 'Optional. Colours the icons on the circles.']]
+    shoot('theme_secondary_fields', targets, 'Secondary colours', 'Optional colour and text colour.') { open_settings }
   end
 
   it 'has no accessibility violations in the share buttons' do

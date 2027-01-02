@@ -51,9 +51,24 @@ RSpec.describe 'Documentation screenshots for event main pages and card options'
                               filename: 'poster.png', content_type: 'image/png')
   end
 
+  # Pictures that load late move the page under the outline, so wait for them.
+  def wait_for_pictures(scope)
+    page.evaluate_async_script(<<~JS, "#{scope} img")
+      const done = arguments[arguments.length - 1];
+      const images = Array.from(document.querySelectorAll(arguments[0]));
+      images.forEach((image) => { image.loading = 'eager'; });
+      Promise.all(images.map((image) => image.decode().catch(() => null))).then(() => done(true));
+    JS
+    loaded = "Array.from(document.querySelectorAll('#{scope} img')).every((i) => i.complete && i.naturalWidth > 0)"
+    expect(page.evaluate_script(loaded)).to be(true)
+  end
+
   def open_cards
     visit better_together.render_page_path(page_with_cards.slug, locale: I18n.default_locale)
-    scroll_to(find('.events-block-collection'), align: :top)
+    expect(page).to have_css(".events-block-collection .event-card a[href$='#{report.slug}']", count: 2)
+    wait_for_pictures('.events-block-collection')
+    # The theme scrolls smoothly, which would still be moving when the outline is measured.
+    page.execute_script("document.querySelector('.events-block-collection').scrollIntoView({block: 'start', behavior: 'instant'})")
   end
 
   def open_form
@@ -81,7 +96,7 @@ RSpec.describe 'Documentation screenshots for event main pages and card options'
   end
 
   it 'captures the cards' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('event_card_options_cards', '.events-block-collection .card-title', 'Card opens the main page',
+    shoot('event_card_options_cards', '.events-block-collection .event-card', 'Card opens the main page',
           'The title and picture lead to the page that tells the story.') { open_cards }
   end
 

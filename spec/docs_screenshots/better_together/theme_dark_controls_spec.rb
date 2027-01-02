@@ -42,12 +42,23 @@ RSpec.describe 'Documentation screenshots for themed controls in dark mode', # r
       document.documentElement.setAttribute('data-bs-theme', 'dark');
       document.querySelector('#main-content').innerHTML = #{controls.to_json};
     JS
+    expect(page).to have_css('html[data-bs-theme="dark"] #theme-controls .btn', count: 2)
+    sleep 1 # let the colour transition finish
   end
 
   it 'captures the controls' do # rubocop:disable RSpec/NoExpectationExample
     metadata = { locale: I18n.default_locale, role: 'visitor', feature_set: 'platform_theme',
                  flow: 'dark_controls', source_spec: self.class.metadata[:file_path] }
-    BetterTogether::CapybaraScreenshotEngine.capture('theme_dark_controls', device: :both, metadata:) do
+    title = 'Controls in dark mode'
+    text = 'Outline buttons and badges stay readable with a dark theme secondary colour.'
+    BetterTogether::CapybaraScreenshotEngine.capture(
+      'theme_dark_controls', device: :both, metadata:,
+                             callouts: [{ id: 'dark_controls', selector: '#theme-controls', title:, bullets: [text] }],
+                             narrative: { title:, audience: %w[organizer developer], journey_step: text,
+                                          callouts: [{ id: 'dark_controls', title:, description: text }],
+                                          accessibility_notes: 'Control text meets WCAG AA contrast.' }
+    ) { show_controls_in_dark_mode }
+    BetterTogether::CapybaraScreenshotEngine.capture('theme_dark_controls_plain', device: :both, metadata:) do
       show_controls_in_dark_mode
     end
   end

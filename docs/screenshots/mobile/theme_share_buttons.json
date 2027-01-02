@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 274.5859375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 329.78,
-        "width": 270.0,
-        "height": 158,
-        "score": 947.21875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Share buttons"
+        ],
+        "body_lines": [
+          "• Circles use the theme secondary",
+          "colour."
+        ]
       }
     }
   ]

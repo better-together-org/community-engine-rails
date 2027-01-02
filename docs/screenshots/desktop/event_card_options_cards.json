@@ -10,38 +10,45 @@
   "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb",
   "callouts": [
     {
-      "selector": ".events-block-collection .card-title",
+      "selector": ".events-block-collection .event-card",
       "title": "Card opens the main page",
       "bullets": [
         "The title and picture lead to the page that tells the story."
       ],
       "target": {
-        "x": 100.0,
-        "y": 740.0,
-        "width": 376.0,
-        "height": 24.0,
-        "right": 476.0,
-        "bottom": 764.0,
+        "x": 84.0,
+        "y": 234.0,
+        "width": 408.0,
+        "height": 756.0,
+        "right": 492.0,
+        "bottom": 990.0,
         "center_x": 288.0,
-        "center_y": 752.0
+        "center_y": 612.0
       },
       "avoid": {
-        "x": 100.0,
-        "y": 740.0,
-        "width": 376.0,
-        "height": 24.0,
-        "right": 476.0,
-        "bottom": 764.0,
+        "x": 84.0,
+        "y": 234.0,
+        "width": 408.0,
+        "height": 756.0,
+        "right": 492.0,
+        "bottom": 990.0,
         "center_x": 288.0,
-        "center_y": 752.0
+        "center_y": 612.0
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 496.0,
-        "y": 657.0,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 190,
-        "score": 964.0
+        "height": 92,
+        "title_lines": [
+          "Card opens the main page"
+        ],
+        "body_lines": [
+          "• The title and picture lead to",
+          "the page that tells the story."
+        ]
       }
     }
   ]

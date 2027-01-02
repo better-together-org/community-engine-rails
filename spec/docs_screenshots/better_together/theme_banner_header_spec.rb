@@ -60,28 +60,38 @@ RSpec.describe 'Documentation screenshots for the banner header', # rubocop:disa
     expect(page).to have_css('#platform-appearance.show.active')
     page.execute_script("document.getElementById('platform-appearance').classList.remove('fade')")
     scroll_to(find('#platform_theme_header_layout', visible: :all), align: :center)
+    expect(page).to have_select('platform_theme_content_width', selected: 'Narrow')
+    expect(page).to have_select('platform_theme_header_layout', selected: 'Centred banner with social links')
   end
 
-  def shoot(name, selector, title, text, &)
+  def shoot(name, targets, title, text, device: :both, &)
+    callouts = targets.each_with_index.map do |(selector, label, note), index|
+      { id: "#{name}_#{index + 1}", selector:, title: label, bullets: [note] }
+    end
     metadata = { locale: I18n.default_locale, role: 'platform_organizer', feature_set: 'theme_banner_header',
                  flow: name, source_spec: self.class.metadata[:file_path] }
     BetterTogether::CapybaraScreenshotEngine.capture(
-      name, device: :both, metadata:, callouts: [{ id: name, selector:, title:, bullets: [text] }],
+      name, device:, metadata:, callouts:,
             narrative: { title:, audience: %w[organizer developer], journey_step: text,
-                         callouts: [{ id: name, title:, description: text }],
+                         callouts: callouts.map { |c| { id: c[:id], title: c[:title], description: c[:bullets].first } },
                          accessibility_notes: 'The banner is a named home link; social links are named and keyboard focusable.' }, &
     )
-    BetterTogether::CapybaraScreenshotEngine.capture("#{name}_plain", device: :both, metadata:, &)
+    BetterTogether::CapybaraScreenshotEngine.capture("#{name}_plain", device:, metadata:, &)
   end
 
   it 'captures the banner header' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('theme_banner_header', '#header-banner', 'Banner header',
-          'Uploaded banner centred, with the community social links.') { open_page }
+    # Small screens move the social links from beside the banner to the menu bar.
+    { desktop: '#header-banner-social', mobile: '#social-media-icons' }.each do |device, social|
+      targets = [['#header-banner-home', 'Banner', 'The uploaded image, centred. It links home.'],
+                 [social, 'Social links', 'The community accounts.']]
+      shoot('theme_banner_header', targets, 'Banner header', 'Uploaded banner centred, with the community social links.', device:) { open_page }
+    end
   end
 
   it 'captures the layout settings' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('theme_layout_fields', '#platform_theme_header_layout', 'Width and header layout',
-          'Two optional choices.') { open_settings }
+    targets = [['div:has(> #platform_theme_content_width)', 'Content width', 'How wide page content runs.'],
+               ['div:has(> #platform_theme_header_layout)', 'Header layout', 'Default, or a banner with social links.']]
+    shoot('theme_layout_fields', targets, 'Width and header layout', 'Two optional choices.') { open_settings }
   end
 
   it 'puts the account controls on the menu row on wide screens' do

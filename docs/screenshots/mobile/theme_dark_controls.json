@@ -2,10 +2,55 @@
   "name": "theme_dark_controls",
   "device": "mobile",
   "url": "/en",
-  "title": "Home | Test Host Community",
+  "title": "Test Host Community",
   "locale": "en",
   "role": "visitor",
   "feature_set": "platform_theme",
   "flow": "dark_controls",
-  "source_spec": "./spec/docs_screenshots/better_together/theme_dark_controls_spec.rb"
+  "source_spec": "./spec/docs_screenshots/better_together/theme_dark_controls_spec.rb",
+  "callouts": [
+    {
+      "selector": "#theme-controls",
+      "title": "Controls in dark mode",
+      "bullets": [
+        "Outline buttons and badges stay readable with a dark theme secondary colour."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 100.0,
+        "width": 500.0,
+        "height": 122.375,
+        "right": 500.0,
+        "bottom": 222.375,
+        "center_x": 250.0,
+        "center_y": 161.1875
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 100.0,
+        "width": 500.0,
+        "height": 122.375,
+        "right": 500.0,
+        "bottom": 222.375,
+        "center_x": 250.0,
+        "center_y": 161.1875
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 118,
+        "title_lines": [
+          "Controls in dark mode"
+        ],
+        "body_lines": [
+          "• Outline buttons and badges stay",
+          "readable with a dark theme secondary",
+          "colour."
+        ]
+      }
+    }
+  ]
 }

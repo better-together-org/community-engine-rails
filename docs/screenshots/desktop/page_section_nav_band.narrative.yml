@@ -5,8 +5,8 @@ audience:
 - developer
 journey_step: The section name comes first, above the breadcrumbs.
 callouts:
-- :id: page_section_nav_band
-  :title: Section menu band
+- :id: page_section_nav_band_1
+  :title: Section menu
   :description: The section name comes first, above the breadcrumbs.
 accessibility_notes: The band is a named navigation landmark; the current page is
   marked.

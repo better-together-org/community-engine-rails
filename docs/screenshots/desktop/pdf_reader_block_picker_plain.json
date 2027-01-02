@@ -1,0 +1,11 @@
+{
+  "name": "pdf_reader_block_picker_plain",
+  "device": "desktop",
+  "url": "/en/host/content/blocks/90a95583-13ff-4d68-8d22-aff8935b644c/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "pdf_reader_block",
+  "flow": "pdf_reader_block_picker_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/pdf_reader_block_spec.rb"
+}

@@ -1,9 +1,9 @@
 ---
-title: PDF reader block
+title: PDF reader
 audience:
 - community_member
 - platform_organizer
-journey_step: Read a PDF
+journey_step: Read on the page, download, or go full screen.
 callouts:
 - :id: actions
   :title: PDF reader

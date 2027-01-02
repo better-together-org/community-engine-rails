@@ -11,37 +11,44 @@
   "callouts": [
     {
       "selector": "#page-section-nav",
-      "title": "Section menu band",
+      "title": "Section menu",
       "bullets": [
         "The section name comes first, above the breadcrumbs."
       ],
       "target": {
         "x": 0.0,
-        "y": 60.0,
+        "y": 98.0,
         "width": 1440.0,
         "height": 55.0,
         "right": 1440.0,
-        "bottom": 115.0,
+        "bottom": 153.0,
         "center_x": 720.0,
-        "center_y": 87.5
+        "center_y": 125.5
       },
       "avoid": {
         "x": 0.0,
-        "y": 60.0,
+        "y": 98.0,
         "width": 1440.0,
         "height": 55.0,
         "right": 1440.0,
-        "bottom": 115.0,
+        "bottom": 153.0,
         "center_x": 720.0,
-        "center_y": 87.5
+        "center_y": 125.5
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 135.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1342.0
+        "height": 92,
+        "title_lines": [
+          "Section menu"
+        ],
+        "body_lines": [
+          "• The section name comes first,",
+          "above the breadcrumbs."
+        ]
       }
     }
   ]
