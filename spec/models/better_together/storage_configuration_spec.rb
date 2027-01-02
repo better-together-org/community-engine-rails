@@ -9,6 +9,48 @@ RSpec.describe BetterTogether::StorageConfiguration do
     end
   end
 
+  describe 'changing the endpoint of a saved configuration' do
+    let(:config) do
+      described_class.find(create(:better_together_storage_configuration, :s3_compatible).id)
+    end
+    let(:message) { I18n.t('better_together.storage_configurations.keys_required') }
+    let(:new_endpoint) { 'http://other.example.test:3900' }
+    let(:keys) { { access_key_id: config.access_key_id, secret_access_key: config.secret_access_key } }
+
+    it 'is refused while the saved keys are kept', :aggregate_failures do
+      expect(config.update(endpoint: new_endpoint)).to be false
+      expect(config.errors[:base]).to include(message)
+    end
+
+    it 'is refused when only one key is re-entered' do
+      expect(config.update(endpoint: new_endpoint, secret_access_key: 'another-secret')).to be false
+    end
+
+    it 'is allowed when both keys are re-entered, even unchanged' do
+      expect(config.update(keys.merge(endpoint: new_endpoint))).to be true
+    end
+
+    it 'does not count keys entered for an earlier save' do
+      config.update!(keys)
+
+      expect(config.update(endpoint: new_endpoint)).to be false
+    end
+
+    it 'is refused when switching to local storage at the same time' do
+      expect(config.update(service_type: 'local', endpoint: new_endpoint)).to be false
+    end
+
+    it 'allows other changes without the keys' do
+      expect(config.update(name: 'Renamed')).to be true
+    end
+
+    it 'treats a blank endpoint the same as none' do
+      amazon = described_class.find(create(:better_together_storage_configuration, :amazon).id)
+
+      expect(amazon.update(endpoint: '')).to be true
+    end
+  end
+
   describe 'validations' do
     context 'with local service type' do
       subject(:config) { build(:better_together_storage_configuration) }
