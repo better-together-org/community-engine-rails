@@ -1,7 +1,7 @@
 {
   "name": "unread_replies",
   "device": "desktop",
-  "url": "/en/posts/sample-post-1",
+  "url": "/en/posts/sample-post-9",
   "title": "Spring seed swap | Posts | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -18,31 +18,41 @@
       ],
       "target": {
         "x": 64.5,
-        "y": 828.984375,
+        "y": 796.984375,
         "width": 249.375,
         "height": 16.0,
         "right": 313.875,
-        "bottom": 844.984375,
+        "bottom": 812.984375,
         "center_x": 189.1875,
-        "center_y": 836.984375
+        "center_y": 804.984375
       },
       "avoid": {
         "x": 64.5,
-        "y": 828.984375,
+        "y": 796.984375,
         "width": 249.375,
         "height": 16.0,
         "right": 313.875,
-        "bottom": 844.984375,
+        "bottom": 812.984375,
         "center_x": 189.1875,
-        "center_y": 836.984375
+        "center_y": 804.984375
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 333.88,
-        "y": 728.98,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 216,
-        "score": 1126.125
+        "height": 174,
+        "title_lines": [
+          "Picking up where you left",
+          "off"
+        ],
+        "body_lines": [
+          "• A link jumps to the first",
+          "unread reply",
+          "• Replies since your last visit",
+          "are marked"
+        ]
       }
     }
   ]
