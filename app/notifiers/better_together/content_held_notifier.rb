@@ -39,7 +39,9 @@ module BetterTogether
     # A reply or message is read on the page around it; an upload has none.
     def held_page
       case (item = record.reportable)
-      when BetterTogether::Comment then item.commentable
+      when BetterTogether::Comment
+        # An occurrence has no page of its own; its comments are read on the event's.
+        item.commentable.is_a?(BetterTogether::EventOccurrence) ? item.commentable.event : item.commentable
       when BetterTogether::Message then item.conversation
       when BetterTogether::Upload then nil
       else item

@@ -31,7 +31,8 @@ module BetterTogether
 
       def uphold
         report.transaction do
-          report.update!(reviewed_digest: reviewed_words)
+          words = reviewed_words
+          report.update!(reviewed_digest: words, upheld_digest: words)
           close('resolved', 'upheld')
         end
       end

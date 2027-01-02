@@ -43,6 +43,41 @@ RSpec.describe BetterTogether::ContentMonitoring do
     expect(comment.reload).to be_held
   end
 
+  it 'keeps a visible upheld item upheld when the case status changes', :aggregate_failures do
+    create(:better_together_monitoring_rule, platform:, value: 'meadows', severity: 'low')
+    comment = create(:comment, creator: author, platform:, content: 'meadows are lovely')
+    report = report_for(comment)
+    described_class::Review.new(report.safety_case, reviewer).uphold
+    report.safety_case.update!(status: 'triaged')
+
+    expect(report.reload.held_at).to be_nil
+    expect(report).to be_upheld
+    expect(release(comment)).to be(false)
+  end
+
+  it 'does not treat released words as upheld when they come back', :aggregate_failures do
+    comment = create(:comment, creator: author, platform:, content: 'gardens are lovely')
+    release(comment)
+    comment.update!(content: 'gardens, rewritten')
+    comment.update!(content: 'gardens are lovely')
+
+    expect(report_for(comment).held_at).to be_present
+    expect(report_for(comment)).not_to be_upheld
+    expect(release(comment)).to be(true)
+  end
+
+  it 'links the held notice for an occurrence comment to its event' do
+    writer = create(:better_together_user, :confirmed)
+    event = create(:better_together_event, :upcoming, platform:, privacy: 'public')
+    recurrence = create(:recurrence, :weekly, schedulable: event)
+    date = recurrence.occurrences_between(Time.current, 1.year.from_now).first.to_date
+    occurrence = event.event_occurrences.create!(occurrence_date: date)
+    comment = create(:comment, commentable: occurrence, creator: writer.person, platform:, content: 'gardens')
+    notifier = BetterTogether::ContentHeldNotifier.with(record: report_for(comment))
+
+    expect(notifier.url_for(writer.person)).to end_with("/events/#{event.slug}")
+  end
+
   it 'links the held notice to the item only for someone who may open it', :aggregate_failures do
     writer = create(:better_together_user, :confirmed)
     post = create(:better_together_post, creator: writer.person, author: writer.person, platform:, title: 'gardens')
