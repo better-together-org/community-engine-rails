@@ -381,11 +381,16 @@ RSpec.configure do |config|
 
   # run retry only on features; CI_BROWSER_RETRIES=0 exposes first-attempt failures the retries hide
   browser_retries = Integer(ENV.fetch('CI_BROWSER_RETRIES', 3))
+  # Journeys (spec/journeys) are never retried: a journey that only passes sometimes is a finding.
+  retries_for = ->(ex) { ex.metadata[:journey] ? 0 : browser_retries }
   config.around :each, type: :feature do |ex|
-    ex.run_with_retry retry: browser_retries
+    ex.run_with_retry retry: retries_for.call(ex)
   end
   config.around :each, :js do |ex|
-    ex.run_with_retry retry: browser_retries
+    ex.run_with_retry retry: retries_for.call(ex)
+  end
+  config.around :each, :journey do |ex|
+    Timeout.timeout(120) { ex.run }
   end
 
   # Cap each attempt (inside the retries above). A stalled database call or browser otherwise holds a
