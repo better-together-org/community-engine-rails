@@ -1,6 +1,6 @@
 <%# locals: (tabs:) %>
 <%- base = "block-tabs-#{tabs.values.first.first.id}" %>
-<div id="<%= base %>" class="page-block-tabs my-3">
+<div id="<%= base %>" class="page-block-tabs my-3" data-controller="better_together--tabs">
   <div class="container">
     <ul class="nav nav-tabs page-block-tabs__list" role="tablist" aria-label="<%= t('better_together.pages.block_tabs.label') %>">
       <% tabs.keys.each_with_index do |label, index| %>

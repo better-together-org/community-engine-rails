@@ -14,4 +14,8 @@ RSpec.describe BetterTogether::Content::HeadingAnchorsHelper do
   it 'keeps an id already there and leaves empty or small headings alone' do
     expect(ids('<h2 id="mine">A</h2><h2> </h2><h4>B</h4>')).to eq(['mine', nil, nil])
   end
+
+  it 'numbers repeats across the blocks of one page' do
+    expect(ids('<h2>A</h2>') + ids('<h2>A</h2><h2>A 2</h2>')).to eq(%w[section-a section-a-2 section-a-2-2])
+  end
 end

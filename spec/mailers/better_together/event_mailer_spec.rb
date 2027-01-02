@@ -105,6 +105,26 @@ RSpec.describe BetterTogether::EventMailer do
     end
   end
 
+  describe 'date-only events' do
+    let(:event) do
+      create(:event, :with_simple_location, date_precision: 'day', duration_minutes: nil,
+                                            starts_at: 3.days.from_now, ends_at: 5.days.from_now)
+    end
+
+    it 'prints no duration in the reminder or the update' do
+      reminder = described_class.with(person:, event:, reminder_type: '24_hours').event_reminder
+      update = described_class.with(person:, event:, changed_attributes: ['name']).event_update
+
+      [reminder, update].each { |mail| expect(mail.body.decoded).not_to include('Duration') }
+    end
+
+    it 'lets the message table shrink on narrow screens' do
+      mail = described_class.with(person:, event:, reminder_type: '24_hours').event_reminder
+
+      expect(mail.body.decoded).to include('max-width: 600px')
+    end
+  end
+
   describe 'delivery methods' do
     it 'delivers event reminder mail' do
       expect do

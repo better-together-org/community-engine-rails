@@ -9,19 +9,25 @@ module BetterTogether
 
       def with_heading_anchors(content)
         fragment = Nokogiri::HTML5.fragment(content.to_s)
-        seen = Hash.new(0)
-        fragment.css('h1, h2, h3').each { |heading| anchor_heading(heading, seen) }
+        # Kept for the whole view, so ids stay unique across all the blocks on a page.
+        @heading_anchor_ids ||= Set.new
+        @heading_anchor_ids.merge(fragment.css('[id]').map { |node| node['id'] })
+        fragment.css('h1, h2, h3').each { |heading| anchor_heading(heading) }
         fragment.to_html.html_safe # rubocop:disable Rails/OutputSafety -- parsed from already sanitized output
       end
 
       private
 
-      def anchor_heading(heading, seen)
+      def anchor_heading(heading)
         slug = heading.text.parameterize
         return if heading['id'] || slug.blank?
 
-        count = (seen[slug] += 1)
-        heading['id'] = [PREFIX, slug, (count if count > 1)].compact.join('-')
+        base = [PREFIX, slug].join('-')
+        id = base
+        count = 1
+        id = "#{base}-#{count += 1}" while @heading_anchor_ids.include?(id)
+        @heading_anchor_ids << id
+        heading['id'] = id
       end
     end
   end

@@ -9,6 +9,7 @@
     rich_text_area_tag "#{scope}[#{locale_attribute}]", model.public_send(locale_attribute),
     class: "form-control#{' is-invalid' if model.errors[locale_attribute].any?}",
     'data-better_together--translation-target' => 'trix',
+    'aria-label': "#{model.class.human_attribute_name(attribute)} (#{locale_attribute.split('_').last.upcase})",
     id: "#{dom_id(model)}-#{locale_attribute}"
   %>
 

@@ -12,6 +12,14 @@ export default class extends Controller {
     this.activateTabFromHash();
     this.resetAnchorScroll();
     this.setupTabChangeListener();
+
+    // A link elsewhere on the page may point into a pane that is not showing.
+    this.onHashChange = () => this.activateTabFromHash();
+    window.addEventListener("hashchange", this.onHashChange);
+  }
+
+  disconnect() {
+    window.removeEventListener("hashchange", this.onHashChange);
   }
 
   // A hash naming a pane (/c/rac#events) selects its tab; the browser must not also scroll down to the pane.
@@ -45,6 +53,9 @@ export default class extends Controller {
       if (paneTab && !paneTab.closest('.localized-fields')) {
         const tabInstance = new bootstrap.Tab(paneTab);
         tabInstance.show();
+        // The browser could not scroll to it while its pane was hidden.
+        const id = decodeURIComponent(hash.slice(1));
+        if (id !== pane.id) document.getElementById(id)?.scrollIntoView();
       }
     }
   }
@@ -114,8 +125,8 @@ export default class extends Controller {
   }
 
   findPaneForHash(hash) {
-    const element = this.element.querySelector(hash);
-    if (!element) return null;
+    const element = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!element || !this.element.contains(element)) return null;
 
     let pane = element.closest(".tab-pane");
     while (pane) {
