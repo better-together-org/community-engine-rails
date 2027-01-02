@@ -30,7 +30,14 @@ module BetterTogether
         end
       end
 
+      # Email intake saves inside a transaction; nothing may be sent before it commits.
       def announce
+        ActiveRecord.after_all_transactions_commit { deliver_announcement }
+      end
+
+      private
+
+      def deliver_announcement
         return BetterTogether::Support::Notifications.new(request).request_opened unless request.status_unconfirmed?
 
         BetterTogether::SupportMailer.with(support_request: request).confirmation.deliver_later

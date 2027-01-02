@@ -17,6 +17,7 @@
       <textarea class="form-control mb-3" id="support_message_body" name="support_message[body]" rows="4" maxlength="20000" required><%= @reply_body %></textarea>
       <button type="submit" class="btn btn-primary" id="send-support-reply-btn"><%= t('better_together.support_requests.show.send_reply') %></button>
     <% end %>
-    <%= button_to t('.close'), better_together.close_support_guest_request_path, params: { token: @token }, id: 'close-support-request-btn', class: 'btn btn-outline-secondary mt-3' %>
+    <%= button_to t('.close'), better_together.close_support_guest_request_path, params: { token: @token }, id: 'close-support-request-btn', class: 'btn btn-outline-secondary mt-3',
+          form: { data: { turbo_confirm: t('better_together.support_requests.show.close_confirm') } } %>
   <% end %>
 </div>

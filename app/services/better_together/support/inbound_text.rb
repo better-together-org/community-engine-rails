@@ -38,16 +38,17 @@ module BetterTogether
       # forwarded text. Private links never enter a thread that staff can read. Mail attachments
       # are not kept, and the thread says so.
       def message_body(body, mail, reply:)
-        text = written(body, reply:)
-        return text unless mail.attachments.any?
+        note = I18n.t('better_together.support.email_attachments_dropped') if mail.attachments.any?
+        # The note is part of the message, so it counts toward the longest one that can be saved.
+        limit = BetterTogether::SupportMessage::MAX_BODY - (note ? note.length + 2 : 0)
 
-        [text.presence, I18n.t('better_together.support.email_attachments_dropped')].compact.join("\n\n")
+        [written(body, reply:, limit:).presence, note].compact.join("\n\n")
       end
 
-      def written(body, reply: true)
+      def written(body, reply: true, limit: BetterTogether::SupportMessage::MAX_BODY)
         lines = body.to_s.lines.map(&:chomp)
         lines = unquoted(lines) if reply
-        lines.join("\n").gsub(PRIVATE_LINK, '').strip.truncate(20_000)
+        lines.join("\n").gsub(PRIVATE_LINK, '').strip.truncate(limit)
       end
 
       def unquoted(lines)

@@ -101,7 +101,9 @@ RSpec.describe 'Broadcasts', :accessibility, :js, :no_auth, :notices, retry: 0 d
     find('#broadcast-schedule').click
 
     expect(page).to have_css('#broadcast-status', text: 'Scheduled')
-    find('#broadcast-cancel').click
+    accept_confirm { find('#broadcast-cancel').click }
+    # Turbo swaps the page in place, so wait for the notice before reading the status.
+    expect(page).to have_text('The scheduled send was cancelled.')
     expect(page).to have_css('#broadcast-status', text: 'Cancelled')
     travel_to(3.days.from_now) { drain_jobs }
     expect(broadcast_mails(member.email, broadcast.subject)).to be_empty

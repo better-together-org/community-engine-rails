@@ -9,7 +9,7 @@
             <span class="badge text-bg-warning support-message-note-label"><%= t('better_together.support_queue.show.note_badge') %></span>
           <% end %>
         </p>
-        <div class="support-message-body text-break"><%= simple_format(message.body) %></div>
+        <div class="support-message-body text-break"><%= simple_format(h(message.body)) %></div>
         <% if message.files.attached? %>
           <ul class="list-inline support-message-files mb-0">
             <% message.files.each do |file| %>

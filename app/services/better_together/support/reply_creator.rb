@@ -17,7 +17,10 @@ module BetterTogether
       def call
         return false unless save
 
-        BetterTogether::Support::Notifications.new(request).replied(message) if message.kind_reply?
+        # Reply by email saves inside a transaction; nothing may be sent before it commits.
+        if message.kind_reply?
+          ActiveRecord.after_all_transactions_commit { BetterTogether::Support::Notifications.new(request).replied(message) }
+        end
         true
       end
 

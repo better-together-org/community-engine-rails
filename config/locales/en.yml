@@ -997,6 +997,7 @@ en:
         title: Broadcasts
       manage:
         cancel: Cancel scheduled send
+        cancel_confirm: Cancel this scheduled send?
         confirm: I have checked the message and the number of recipients
         edit: Edit broadcast
         footer_address: 'Emails will show this mailing address: %{address}'

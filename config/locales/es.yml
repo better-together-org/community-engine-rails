@@ -993,6 +993,7 @@ es:
         title: Difusiones
       manage:
         cancel: Cancelar el envío programado
+        cancel_confirm: "¿Cancelar este envío programado?"
         confirm: He revisado el mensaje y el número de destinatarios
         edit: Editar difusión
         footer_address: 'Los correos mostrarán esta dirección postal: %{address}'
