@@ -84,6 +84,8 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
       devise_scope :user do
         resource :second_factor_challenge, only: %i[show create destroy], path: 'users/second-factor',
                                            controller: 'users/second_factor_challenges'
+        resource :second_factor_reset_cancellation, only: %i[show create], path: 'users/second-factor-reset',
+                                                    controller: 'users/second_factor_reset_cancellations'
       end
 
       get 'search', to: 'search#search'
@@ -609,6 +611,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                 post :rotate, on: :collection
               end
               resources :platform_trusted_domains, except: %i[show], path: 'trusted_domains'
+              resources :second_factor_resets, only: %i[index create destroy]
             end
 
             resources :users

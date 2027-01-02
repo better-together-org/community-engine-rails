@@ -9,7 +9,8 @@ module AccessContractProbe
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe,
        JoatuOfferProbe, JoatuRequestProbe, PlatformProbe, SigningKeyProbe, UploadProbe, SignInProbe,
-       SecondFactorProbe, OauthApplicationProbe]
+       SecondFactorProbe, OauthApplicationProbe,
+       MfaResetRequestProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -570,6 +571,30 @@ module AccessContractProbe
         return false if persona == 'blocked_user'
 
         (persona == 'record_owner') == (state == 'own')
+      end
+    end
+
+    # A request to reset one member's factor, on the host platform and on another one.
+    class MfaResetRequestProbe < Base
+      KEY = 'mfa_reset_request'
+      POLICY = 'BetterTogether::MfaResetRequestPolicy'
+      MODEL = 'BetterTogether::MfaResetRequest'
+      ACTIONS = { 'index' => %i[index? subject], 'create' => %i[create? subject], 'cancel' => %i[cancel? subject] }.freeze
+
+      def record_for(_target, state) = @requests.fetch(state)
+
+      def owner_for(_state) = @owner
+
+      def applicable?(persona, _state) = persona != 'blocked_user'
+
+      private
+
+      def build_fixtures
+        @owner = world.new_user
+        other = create(:better_together_platform)
+        @requests = { 'host_platform' => world.host, 'other_platform' => other }.transform_values do |platform|
+          BetterTogether::MfaResetRequest.new(platform:, subject: @owner.person)
+        end
       end
     end
 

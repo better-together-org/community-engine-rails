@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:56:21Z",
+  "generated_at": "2027-01-02T05:32:37Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -157,6 +157,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -399,6 +400,10 @@
               "string"
             ],
             [
+              "sign_in_methods",
+              "string"
+            ],
+            [
               "token",
               "string"
             ],
@@ -495,6 +500,10 @@
               "string"
             ],
             [
+              "sign_in_methods",
+              "string"
+            ],
+            [
               "token",
               "string"
             ],
@@ -505,10 +514,6 @@
             [
               "expires_in",
               "integer"
-            ],
-            [
-              "revoked_at",
-              "datetime"
             ]
           ],
           "validations": [
@@ -708,19 +713,19 @@
               "string"
             ],
             [
+              "otp_backup_codes",
+              "string"
+            ],
+            [
+              "otp_secret",
+              "string"
+            ],
+            [
               "reset_password_token",
               "string"
             ],
             [
               "type",
-              "string"
-            ],
-            [
-              "unconfirmed_email",
-              "string"
-            ],
-            [
-              "unlock_token",
               "string"
             ]
           ],
@@ -776,6 +781,7 @@
             "BetterTogether::DeviseUser",
             "BetterTogether::FriendlySlug",
             "BetterTogether::PlatformScoped",
+            "BetterTogether::SecondFactorAccount",
             "BetterTogether::Seedable",
             "BetterTogether::Translatable"
           ],
@@ -1040,6 +1046,7 @@
           "concerns": [
             "BetterTogether::Agentic",
             "BetterTogether::Author",
+            "BetterTogether::BackgroundCommunityOwner",
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Communicator",
             "BetterTogether::Contactable",
@@ -2446,19 +2453,19 @@
               "string"
             ],
             [
+              "otp_backup_codes",
+              "string"
+            ],
+            [
+              "otp_secret",
+              "string"
+            ],
+            [
               "reset_password_token",
               "string"
             ],
             [
               "type",
-              "string"
-            ],
-            [
-              "unconfirmed_email",
-              "string"
-            ],
-            [
-              "unlock_token",
               "string"
             ]
           ],
@@ -2514,6 +2521,7 @@
             "BetterTogether::DeviseUser",
             "BetterTogether::FriendlySlug",
             "BetterTogether::PlatformScoped",
+            "BetterTogether::SecondFactorAccount",
             "BetterTogether::Seedable",
             "BetterTogether::Translatable"
           ],
@@ -2547,12 +2555,14 @@
             "BetterTogether::Invitation"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2570,6 +2580,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2588,6 +2599,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2605,6 +2617,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2623,6 +2636,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2640,6 +2654,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2652,12 +2667,14 @@
             "BetterTogether::PersonCommunityMembership"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MembershipLifecycleActions",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2675,6 +2692,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2692,6 +2710,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2709,6 +2728,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2726,6 +2746,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2743,6 +2764,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2761,6 +2783,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MembershipLifecycleActions",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2776,6 +2799,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2793,6 +2817,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2810,6 +2835,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -2827,6 +2853,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         }
@@ -2851,9 +2878,28 @@
           ]
         },
         {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PersonCommunityMembershipsController",
+            "InvitationsController"
+          ]
+        },
+        {
           "name": "BetterTogether::Author",
           "label": "Author",
           "capability": "Author",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Person"
+          ]
+        },
+        {
+          "name": "BetterTogether::BackgroundCommunityOwner",
+          "label": "BackgroundCommunityOwner",
+          "capability": "Backgroundcommunityowner",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Person"
@@ -3030,6 +3076,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Person"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GuestAccess"
           ]
         },
         {
@@ -3289,6 +3344,31 @@
           ]
         },
         {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PersonSeedsController",
+            "PersonPlatformMembershipsController",
+            "PersonPlatformIntegrationsController",
+            "PersonLinksController",
+            "PersonLinkedSeedsController",
+            "PersonDeletionRequestsController",
+            "PersonDataExportsController",
+            "PersonCommunityMembershipsController",
+            "PersonChecklistItemsController",
+            "PersonBlocksController",
+            "PersonAccessGrantsController",
+            "InvitationsController",
+            "OauthApplicationsController",
+            "UsersController",
+            "RolesController",
+            "ResourcePermissionsController",
+            "PeopleController"
+          ]
+        },
+        {
           "name": "BetterTogether::Resourceful",
           "label": "Resourceful",
           "capability": "Resourceful",
@@ -3306,6 +3386,16 @@
           "included_by": [
             "PersonPlatformMembership",
             "PersonCommunityMembership"
+          ]
+        },
+        {
+          "name": "BetterTogether::SecondFactorAccount",
+          "label": "SecondFactorAccount",
+          "capability": "Secondfactoraccount",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "User",
+            "OauthUser"
           ]
         },
         {
@@ -4216,6 +4306,24 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::MfaResetRequest",
+          "to": "BetterTogether::Person",
+          "label": "subject (subject_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::MfaResetRequest",
+          "to": "BetterTogether::Person",
+          "label": "requested_by (requested_by_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::MfaResetRequest",
+          "to": "BetterTogether::Person",
+          "label": "cancelled_by (cancelled_by_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::MessageRequest",
           "to": "BetterTogether::Person",
           "label": "sender (sender_id)",
@@ -4660,6 +4768,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
             "BetterTogether::Creatable",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Seedable"
           ],
@@ -5438,6 +5547,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -6037,6 +6147,7 @@
             "BetterTogether::Community"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ChecksRequiredAgreements",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
@@ -6045,6 +6156,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6060,6 +6172,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6075,6 +6188,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6090,6 +6204,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6106,6 +6221,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6123,6 +6239,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6140,6 +6257,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6157,6 +6275,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6175,6 +6294,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6192,6 +6312,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6208,6 +6329,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6223,6 +6345,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking",
             "BetterTogether::WizardMethods"
           ]
@@ -6239,6 +6362,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking",
             "BetterTogether::WizardMethods"
           ]
@@ -6257,6 +6381,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6274,6 +6399,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -6291,6 +6417,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking",
             "BetterTogether::WizardMethods"
           ]
@@ -6309,6 +6436,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking",
             "BetterTogether::WizardMethods"
           ]
@@ -6331,6 +6459,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "SettingsController"
+          ]
+        },
+        {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "CommunitiesController"
           ]
         },
         {
@@ -6553,6 +6690,16 @@
           "risk": "Invitation authority is privacy-sensitive and should not piggyback on broad manager roles.",
           "included_by": [
             "Community"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PlatformInvitation",
+            "CommunityInvitation"
           ]
         },
         {
@@ -6954,6 +7101,31 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Community"
+          ]
+        },
+        {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "StorageConfigurationsController",
+            "SitemapsController",
+            "WizardsController",
+            "SettingsController",
+            "PlatformInvitationsController",
+            "WizardStepsController",
+            "MembershipRequestsController",
+            "HubController",
+            "HostDashboardController",
+            "SetupWizardController",
+            "SetupWizardStepsController",
+            "PlatformConnectionsController",
+            "CommunityWebhookEndpointsController",
+            "PlatformsController",
+            "NavigationItemsController",
+            "NavigationAreasController",
+            "CommunitiesController"
           ]
         },
         {
@@ -8303,6 +8475,12 @@
         },
         {
           "from": "BetterTogether::OidcSigningKey",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::MfaResetRequest",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -13522,6 +13700,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -13539,6 +13718,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -13556,6 +13736,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -13575,6 +13756,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PageBlockVisibility",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -13596,6 +13778,7 @@
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PlaceScopedIndex",
             "BetterTogether::PostsIndexPreload",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -13611,6 +13794,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -13626,6 +13810,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -13644,6 +13829,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking",
             "BetterTogether::UploadStreaming"
           ]
@@ -14364,6 +14550,22 @@
             "Content::CallToActionBlock",
             "Content::AlertBlock",
             "Content::AccordionBlock"
+          ]
+        },
+        {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "TranslationsController",
+            "StaticPagesController",
+            "Content::BlocksController",
+            "UploadsController",
+            "PostsController",
+            "PagesController",
+            "CategoriesController",
+            "CallsForInterestController"
           ]
         },
         {
@@ -19060,6 +19262,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -19083,6 +19286,7 @@
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
             "BetterTogether::PlaceScopedIndex",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         }
@@ -19487,6 +19691,16 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Event"
+          ]
+        },
+        {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "EventsController",
+            "CalendarsController"
           ]
         },
         {
@@ -20489,6 +20703,7 @@
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -20507,6 +20722,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -20526,6 +20742,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -20543,6 +20760,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -20560,6 +20778,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         }
@@ -20707,6 +20926,19 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Message"
+          ]
+        },
+        {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Safety::NotesController",
+            "Safety::CasesController",
+            "ReportsController",
+            "MessagesController",
+            "ConversationsController"
           ]
         },
         {
@@ -24285,6 +24517,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PageBlockVisibility",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -24300,6 +24533,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -24317,6 +24551,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -24334,6 +24569,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -24352,6 +24588,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -24370,6 +24607,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -24388,6 +24626,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -24405,6 +24644,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         }
@@ -24792,6 +25032,22 @@
             "Joatu::PersonAccessGrantRequest",
             "Joatu::MembershipRequest",
             "Joatu::ConnectionRequest"
+          ]
+        },
+        {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "SeedsController",
+            "AgreementsStatusController",
+            "ChecklistsController",
+            "ChecklistItemsController",
+            "AgreementsController",
+            "Joatu::RequestsController",
+            "Joatu::OffersController",
+            "Joatu::AgreementsController"
           ]
         },
         {
@@ -26224,6 +26480,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -26240,6 +26497,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -26258,6 +26516,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -26273,6 +26532,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         }
@@ -26421,6 +26681,18 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Metrics::RichTextLink"
+          ]
+        },
+        {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "ViewPreferencesController",
+            "SearchController",
+            "NotificationsController",
+            "HelpPreferencesController"
           ]
         },
         {
@@ -26830,6 +27102,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         }
@@ -26927,6 +27200,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "WebhookEndpoint"
+          ]
+        },
+        {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "WebhookEndpointsController"
           ]
         },
         {
@@ -31403,6 +31685,123 @@
           ]
         },
         {
+          "name": "BetterTogether::MfaResetRequest",
+          "label": "MfaResetRequest",
+          "source_path": "app/models/better_together/mfa_reset_request.rb",
+          "table_name": "better_together_mfa_reset_requests",
+          "columns": [
+            [
+              "cancelled_by_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "requested_by_id",
+              "uuid FK"
+            ],
+            [
+              "subject_id",
+              "uuid FK"
+            ],
+            [
+              "status",
+              "string"
+            ],
+            [
+              "identity_check",
+              "text"
+            ],
+            [
+              "execute_after",
+              "datetime"
+            ],
+            [
+              "resolved_at",
+              "datetime"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "InclusionValidator: status (in=[\"pending\", \"cancelled\", \"completed\"])",
+            "PresenceValidator: identity_check",
+            "PresenceValidator: requested_by (on=:create)"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "subject",
+              "foreign_key": "subject_id",
+              "target": "BetterTogether::Person",
+              "optional": false
+            },
+            {
+              "name": "requested_by",
+              "foreign_key": "requested_by_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            },
+            {
+              "name": "cancelled_by",
+              "foreign_key": "cancelled_by_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "subject",
+              "foreign_key": "subject_id",
+              "target": "BetterTogether::Person",
+              "optional": false,
+              "target_subsystem": "identity_access"
+            },
+            {
+              "name": "requested_by",
+              "foreign_key": "requested_by_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            },
+            {
+              "name": "cancelled_by",
+              "foreign_key": "cancelled_by_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::NewMessageNotifier",
           "label": "NewMessageNotifier",
           "source_path": "app/notifiers/better_together/new_message_notifier.rb",
@@ -35348,6 +35747,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35364,6 +35764,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35382,6 +35783,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35398,6 +35800,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35408,7 +35811,8 @@
           "superclass": "Doorkeeper::AuthorizationsController",
           "inferred_models": [],
           "concerns": [
-            "BetterTogether::Oidc::SignedOutPrompt"
+            "BetterTogether::Oidc::SignedOutPrompt",
+            "BetterTogether::RequiresSecondFactorEnrolment"
           ]
         },
         {
@@ -35423,6 +35827,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35860,6 +36265,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35877,6 +36283,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35896,6 +36303,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::PerUserThrottling",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35913,6 +36321,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35925,7 +36334,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -35937,7 +36347,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -35952,6 +36363,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35970,6 +36382,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -35987,6 +36400,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36002,6 +36416,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36017,6 +36432,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36032,6 +36448,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36047,6 +36464,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36064,6 +36482,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36079,6 +36498,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36096,6 +36516,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36113,6 +36534,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36130,6 +36552,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36147,6 +36570,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36164,6 +36588,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36181,6 +36606,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36198,6 +36624,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36213,6 +36640,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36238,6 +36666,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36253,6 +36682,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36269,6 +36699,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36287,6 +36718,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::NotificationReadable",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36302,6 +36734,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36319,6 +36752,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36337,6 +36771,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36355,6 +36790,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36373,6 +36809,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36391,6 +36828,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36409,6 +36847,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36426,6 +36865,7 @@
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::DatetimeFilterable",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36444,6 +36884,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36462,6 +36903,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36480,6 +36922,7 @@
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
             "BetterTogether::Metrics::PlatformContext",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36495,6 +36938,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36510,6 +36954,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking",
             "BetterTogether::WizardMethods"
           ]
@@ -36526,6 +36971,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36541,6 +36987,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36558,6 +37005,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36573,6 +37021,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36590,6 +37039,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36607,6 +37057,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36624,6 +37075,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36641,6 +37093,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36658,6 +37111,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36675,6 +37129,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36692,6 +37147,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36707,6 +37163,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36722,6 +37179,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36739,6 +37197,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36754,6 +37213,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36771,6 +37231,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36788,6 +37249,39 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::SecondFactorResetsController",
+          "label": "SecondFactorResetsController",
+          "source_path": "app/controllers/better_together/second_factor_resets_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::SecondFactorsController",
+          "label": "SecondFactorsController",
+          "source_path": "app/controllers/better_together/second_factors_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36805,6 +37299,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36820,6 +37315,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36837,6 +37333,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36853,6 +37350,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36869,6 +37367,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36885,6 +37384,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36902,6 +37402,41 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::Users::SecondFactorChallengesController",
+          "label": "Users::SecondFactorChallengesController",
+          "source_path": "app/controllers/better_together/users/second_factor_challenges_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::DeviseLocales",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
+            "BetterTogether::ThirdPartyTracking"
+          ]
+        },
+        {
+          "name": "BetterTogether::Users::SecondFactorResetCancellationsController",
+          "label": "Users::SecondFactorResetCancellationsController",
+          "source_path": "app/controllers/better_together/users/second_factor_reset_cancellations_controller.rb",
+          "superclass": "BetterTogether::ApplicationController",
+          "inferred_models": [],
+          "concerns": [
+            "BetterTogether::ConsentCookieSync",
+            "BetterTogether::DeviseLocales",
+            "BetterTogether::InvitationSessionManagement",
+            "BetterTogether::InvitationTokenSession",
+            "BetterTogether::InvitationUserSetup",
+            "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36918,6 +37453,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36934,6 +37470,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         },
@@ -36949,6 +37486,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::RequiresSecondFactorEnrolment",
             "BetterTogether::ThirdPartyTracking"
           ]
         }
@@ -37166,6 +37704,7 @@
             "PhoneNumber",
             "PersonMessagingGrant",
             "OidcSigningKey",
+            "MfaResetRequest",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -37213,6 +37752,8 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Oidc::RefusalsController",
@@ -37236,6 +37777,8 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "SecondFactorsController",
+            "SecondFactorResetsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -37326,6 +37869,8 @@
           "capability": "Deviselocales",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
             "Users::UnlocksController",
             "Users::SessionsController",
             "Api::Auth::SessionsController",
@@ -37450,6 +37995,8 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Oidc::RefusalsController",
@@ -37473,6 +38020,8 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "SecondFactorsController",
+            "SecondFactorResetsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -37528,6 +38077,8 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Oidc::RefusalsController",
@@ -37551,6 +38102,8 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "SecondFactorsController",
+            "SecondFactorResetsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -37606,6 +38159,8 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Oidc::RefusalsController",
@@ -37629,6 +38184,8 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "SecondFactorsController",
+            "SecondFactorResetsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -37700,6 +38257,16 @@
           ]
         },
         {
+          "name": "BetterTogether::MediaCacheHeaders",
+          "label": "MediaCacheHeaders",
+          "capability": "Mediacacheheaders",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "ContentSecurity::ActiveStorage::Representations::ProxyController",
+            "ContentSecurity::ActiveStorage::Blobs::ProxyController"
+          ]
+        },
+        {
           "name": "BetterTogether::MentionPrefetch",
           "label": "MentionPrefetch",
           "capability": "Mentionprefetch",
@@ -37707,6 +38274,8 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Oidc::RefusalsController",
@@ -37730,6 +38299,8 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "SecondFactorsController",
+            "SecondFactorResetsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -37994,6 +38565,7 @@
             "PhoneNumber",
             "PersonMessagingGrant",
             "OidcSigningKey",
+            "MfaResetRequest",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -38152,6 +38724,89 @@
           ]
         },
         {
+          "name": "BetterTogether::RequiresSecondFactorEnrolment",
+          "label": "RequiresSecondFactorEnrolment",
+          "capability": "Requiressecondfactorenrolment",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "ApplicationController",
+            "Api::Doorkeeper::AuthorizationsController",
+            "Api::Oauth::ApplicationsController",
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
+            "Safety::AgreementsController",
+            "Safety::ActionsController",
+            "Oidc::RefusalsController",
+            "Oidc::EndSessionsController",
+            "Metrics::UserAccountReportsController",
+            "Metrics::SharesController",
+            "Metrics::SearchQueriesController",
+            "Metrics::ReportsController",
+            "Metrics::PageViewsController",
+            "Metrics::PageViewReportsController",
+            "Metrics::LinkClicksController",
+            "Metrics::LinkClickReportsController",
+            "Metrics::LinkCheckerReportsController",
+            "Joatu::HubController",
+            "Geography::StatesController",
+            "Geography::RegionSettlementsController",
+            "Geography::ContinentsController",
+            "Federation::ApiController",
+            "Content::PageBlocksController",
+            "BotDefense::ChallengesController",
+            "WeatherManagementController",
+            "ShortLinkRedirectsController",
+            "SeedCatalogController",
+            "SecondFactorsController",
+            "SecondFactorResetsController",
+            "RobotsTxtController",
+            "RobotsController",
+            "ReportFollowupsController",
+            "RedirectsController",
+            "QuotaGrantsController",
+            "PlatformTrustedDomainsController",
+            "PlatformSnippetsController",
+            "PlatformIdentityProvidersController",
+            "PlatformDomainsController",
+            "PlatformDeletionRequestsController",
+            "OidcSigningKeysController",
+            "NewPlatformSetupController",
+            "MessageRequestsController",
+            "LocationsController",
+            "HostJobsController",
+            "FederationHubController",
+            "FeatureAccessGrantsController",
+            "EventOccurrencesController",
+            "CookieConsentsController",
+            "CommentsController",
+            "ResourceController",
+            "Federation::OauthTokensController",
+            "Federation::LinkedSeedsController",
+            "Federation::ContentFeedController",
+            "Users::UnlocksController",
+            "Users::SessionsController",
+            "Api::Auth::SessionsController",
+            "Users::RegistrationsController",
+            "Api::Auth::RegistrationsController",
+            "Users::PasswordsController",
+            "Api::Auth::PasswordsController",
+            "Users::ConfirmationsController",
+            "Api::Auth::ConfirmationsController",
+            "OmniauthCallbacksController",
+            "Users::OmniauthCallbacksController",
+            "NewPlatformSetupStepsController",
+            "ShortLinksController",
+            "FriendlyResourceController",
+            "Joatu::JoatuController",
+            "Geography::SettlementsController",
+            "Geography::RegionsController",
+            "Geography::MapsController",
+            "Geography::CountriesController",
+            "Joatu::ResponseLinksController",
+            "Joatu::CategoriesController"
+          ]
+        },
+        {
           "name": "BetterTogether::Seedable",
           "label": "Seedable",
           "capability": "Adds seed/import/export helper behavior for reusable content and onboarding flows.",
@@ -38202,6 +38857,7 @@
             "PhoneNumber",
             "PersonMessagingGrant",
             "OidcSigningKey",
+            "MfaResetRequest",
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
@@ -38219,6 +38875,8 @@
           "included_by": [
             "ApplicationController",
             "Api::Oauth::ApplicationsController",
+            "Users::SecondFactorResetCancellationsController",
+            "Users::SecondFactorChallengesController",
             "Safety::AgreementsController",
             "Safety::ActionsController",
             "Oidc::RefusalsController",
@@ -38242,6 +38900,8 @@
             "WeatherManagementController",
             "ShortLinkRedirectsController",
             "SeedCatalogController",
+            "SecondFactorsController",
+            "SecondFactorResetsController",
             "RobotsTxtController",
             "RobotsController",
             "ReportFollowupsController",
@@ -38696,6 +39356,30 @@
         },
         {
           "from": "BetterTogether::MessageRequest",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::MfaResetRequest",
+          "to": "BetterTogether::Person",
+          "label": "cancelled_by (cancelled_by_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::MfaResetRequest",
+          "to": "BetterTogether::Person",
+          "label": "requested_by (requested_by_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::MfaResetRequest",
+          "to": "BetterTogether::Person",
+          "label": "subject (subject_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::MfaResetRequest",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

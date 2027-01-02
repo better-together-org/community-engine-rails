@@ -1,0 +1,7 @@
+<h2><%= t('.greeting', name: @person.name) %></h2>
+
+<p><%= t('.body', platform: @platform.name, time: l(@request.execute_after, format: :long)) %></p>
+
+<p><%= t('.not_you') %></p>
+
+<p><%= link_to t('.cancel'), @cancel_url %></p>

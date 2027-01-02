@@ -52,6 +52,26 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
     expect(page).to have_css('#second-factor-challenge-form', wait: 10)
   end
 
+  def join_and_enrol(member, platform)
+    BetterTogether::PersonPlatformMembership.find_or_create_by!(member: member.person, joinable: platform) do |membership|
+      membership.role = BetterTogether::Role.find_by!(identifier: 'platform_member')
+      membership.status = 'active'
+    end
+    member.remove_second_factor!
+    member.start_second_factor_enrolment!
+    member.confirm_second_factor!(ROTP::TOTP.new(member.otp_secret).at(Time.current))
+  end
+
+  def create_waiting_reset(platform)
+    member = find_or_create_test_user('member@example.test', 'SecureTest123!@#', :user)
+    existing = BetterTogether::MfaResetRequest.pending.find_by(subject: member.person)
+    return existing if existing
+
+    join_and_enrol(member, platform)
+    manager = find_or_create_test_user('manager@example.test', 'SecureTest123!@#', :platform_manager)
+    create(:better_together_mfa_reset_request, platform:, subject: member.person, requested_by: manager.person)
+  end
+
   [false, true].each do |annotated|
     it "captures the sign-in code page#{' annotated' if annotated}" do
       capture('second_factor_challenge', annotated,
@@ -108,6 +128,32 @@ RSpec.describe 'Documentation screenshots for the second factor', # rubocop:disa
         BetterTogether::Platform.find_by(host: true).update!(require_manager_second_factor: true)
         visit better_together.host_dashboard_path(locale:)
         expect(page).to have_css('#second-factor-start', wait: 10)
+      end
+    end
+
+    it "captures the lost-factor reset page#{' annotated' if annotated}" do
+      platform = BetterTogether::Platform.find_by(host: true)
+
+      capture('second_factor_resets', annotated,
+              { selector: '#request-second-factor-reset-btn', title: 'Request', position: 'below',
+                bullets: ['Waits 72 hours.'] }) do
+        create_waiting_reset(platform)
+        capybara_login_as_platform_manager unless page.has_css?('#second-factor-resets-table', wait: 0)
+        visit better_together.platform_second_factor_resets_path(platform, locale:)
+        expect(page).to have_css('#second-factor-resets-table', wait: 10)
+      end
+    end
+
+    it "captures the cancel page from the email#{' annotated' if annotated}" do
+      platform = BetterTogether::Platform.find_by(host: true)
+
+      capture('second_factor_reset_cancel', annotated,
+              { selector: '#cancel-second-factor-reset-btn', title: 'Stop it', position: 'below',
+                bullets: ['No sign-in needed.'] }) do
+        record = create_waiting_reset(platform)
+        Capybara.reset_session!
+        visit better_together.second_factor_reset_cancellation_path(locale:, token: record.cancel_token)
+        expect(page).to have_css('#cancel-second-factor-reset-btn', wait: 10)
       end
     end
   end

@@ -1,0 +1,9 @@
+flowchart TD
+  A[Manager enters email and identity check] --> B{Eligible?}
+  B -- no --> C[One plain refusal]
+  B -- yes --> D[Request waits 72 hours, person emailed]
+  D --> E{Cancelled by the person or a manager?}
+  E -- yes --> F[Factor stays on]
+  E -- no --> G{Still locked out, requester still a manager?}
+  G -- no --> F
+  G -- yes --> H[Factor turned off, remembered browsers forgotten, person emailed]

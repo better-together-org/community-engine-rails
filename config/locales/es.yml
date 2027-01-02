@@ -584,6 +584,15 @@ es:
                 activa
             target:
               must_be_person: debe ser una persona
+        better_together/mfa_reset_request:
+          attributes:
+            base:
+              manages_a_platform: Solo un administrador de la plataforma anfitriona
+                puede restablecer el de otro administrador.
+              not_eligible: Ningún miembro con ese correo tiene activado el acceso
+                en dos pasos.
+              own_account: No puedes restablecer tu propio acceso en dos pasos.
+              taken: Ya hay un restablecimiento en espera para esta persona.
         better_together/navigation_item:
           attributes:
             permission_identifier:
@@ -730,6 +739,9 @@ es:
       better_together/joatu/request: Solicitud
       better_together/jwt_denylist: Lista de Denegados JWT
       better_together/message: Mensaje
+      better_together/mfa_reset_request:
+        one: Restablecimiento en dos pasos
+        other: Restablecimientos del acceso en dos pasos
       better_together/navigation_area: Área de Navegación
       better_together/navigation_item: Elemento de Navegación
       better_together/new_message_notifier: Notificador de mensajes nuevos
@@ -3023,6 +3035,24 @@ es:
         title: User Account Report
         total_accounts_confirmed: Total Accounts Confirmed
         total_accounts_created: Total Accounts Created
+    mfa_reset_mailer:
+      cancelled:
+        body: El restablecimiento solicitado en %{platform} se canceló. No ha cambiado
+          tu acceso en dos pasos.
+        greeting: 'Hola %{name}:'
+        subject: Se canceló el restablecimiento de tu acceso en dos pasos en %{platform}
+      completed:
+        body: Tu acceso en dos pasos se desactivó tras un restablecimiento solicitado
+          en %{platform}. Inicia sesión con tu contraseña y vuelve a configurarlo.
+        greeting: 'Hola %{name}:'
+        subject: Se desactivó tu acceso en dos pasos en %{platform}
+      requested:
+        body: Un administrador de %{platform} pidió desactivar tu acceso en dos pasos.
+          Ocurrirá el %{time}.
+        cancel: Cancelar el restablecimiento
+        greeting: 'Hola %{name}:'
+        not_you: Si no lo pediste, cancélalo ahora y cambia tu contraseña.
+        subject: Tu acceso en dos pasos en %{platform} se desactivará
     mobile_bar:
       conversations: Conversaciones
       navigation: Navegación
@@ -4204,6 +4234,7 @@ es:
           de la plataforma
         require_manager_second_factor_hint: A quienes no la tengan se les pedirá configurarla
           antes de hacer cualquier otra cosa.
+        second_factor_resets: Ayudar a alguien que perdió su segundo paso
         trusted_domains:
           after_save: Guarde primero la plataforma y luego agregue aquí los dominios
             de correo de confianza.
@@ -4875,6 +4906,34 @@ es:
     search:
       all: Todo
       page_title: Resultados de búsqueda para "%{query}"
+    second_factor_resets:
+      create:
+        requested: Restablecimiento solicitado. Se envió un correo a la persona.
+      destroy:
+        cancelled: El restablecimiento se canceló.
+      index:
+        back_to_platform: Volver a la plataforma
+        cancel_btn: Cancelar
+        email: Correo electrónico del miembro
+        header_actions: Acciones
+        header_person: Persona
+        header_requested_by: Solicitado por
+        header_status: Estado
+        header_takes_effect: Entra en vigor
+        identity_check: Cómo verificaste su identidad
+        identity_check_hint: Por ejemplo, una videollamada o un encuentro en persona.
+          Se guarda como registro.
+        none: No se ha solicitado ningún restablecimiento.
+        request_btn: Solicitar el restablecimiento
+        status:
+          cancelled: Cancelado
+          completed: Hecho
+          pending: En espera
+        subtitle: Para miembros de %{platform_name} que ya no pueden obtener un código.
+          El restablecimiento espera 72 horas; la persona recibe un correo y puede
+          cancelarlo.
+        table_aria: Solicitudes de restablecimiento
+        title: Restablecimientos del acceso en dos pasos
     second_factors:
       backup_codes:
         done: Ya los guardé
@@ -4914,6 +4973,8 @@ es:
         new_codes_help: Cree un juego nuevo si los usó o los perdió. Los anteriores
           dejan de funcionar.
         new_codes_title: Códigos de respaldo
+        reset_cancel: Cancelarlo
+        reset_pending: Hay un restablecimiento de tu acceso en dos pasos en espera.
         start: Configurar
         status_off: El inicio de sesión en dos pasos está desactivado.
         status_on: El inicio de sesión en dos pasos está activado desde el %{date}.
@@ -5332,6 +5393,15 @@ es:
           help: Abre tu aplicación de códigos e introduce el código de 6 dígitos de
             este sitio. También puedes usar uno de tus códigos de respaldo.
           title: Introduce tu código
+      second_factor_reset_cancellations:
+        create:
+          cancelled: El acceso en dos pasos sigue activo.
+        expired: Este enlace ya no es válido.
+        show:
+          body: Tu acceso en dos pasos se desactivará el %{time}. Cancela para mantenerlo
+            activo.
+          confirm: Mantener el acceso en dos pasos
+          title: Cancelar el restablecimiento de tu acceso en dos pasos
     validators:
       safe_federation_url:
         credentials_in_url: no debe incluir credenciales (usuario:contraseña@)

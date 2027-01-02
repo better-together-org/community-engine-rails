@@ -151,6 +151,8 @@ module BetterTogether
     has_many :redirects, class_name: '::BetterTogether::Redirect', dependent: :destroy
     has_many :pages, class_name: '::BetterTogether::Page', inverse_of: :platform
     has_many :navigation_areas, class_name: '::BetterTogether::NavigationArea', inverse_of: :platform
+    has_many :mfa_reset_requests, class_name: '::BetterTogether::MfaResetRequest', dependent: :destroy,
+                                  inverse_of: :platform
     has_many :platform_identity_providers, class_name: '::BetterTogether::PlatformIdentityProvider',
                                            dependent: :destroy
     has_many :platform_trusted_domains, class_name: '::BetterTogether::PlatformTrustedDomain',

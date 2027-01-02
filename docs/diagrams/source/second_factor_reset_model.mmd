@@ -1,0 +1,16 @@
+erDiagram
+  PLATFORM ||--o{ MFA_RESET_REQUEST : "asked on"
+  PERSON ||--o{ MFA_RESET_REQUEST : "is the subject of"
+  PERSON ||--o{ MFA_RESET_REQUEST : "requests"
+  PERSON |o--o{ MFA_RESET_REQUEST : "cancels"
+  PERSON ||--o| USER : "signs in as"
+  MFA_RESET_REQUEST {
+    uuid platform_id
+    uuid subject_id
+    uuid requested_by_id
+    uuid cancelled_by_id
+    string status "pending, cancelled or completed"
+    text identity_check
+    datetime execute_after
+    datetime resolved_at
+  }

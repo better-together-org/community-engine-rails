@@ -583,6 +583,15 @@ uk:
                 особи, цільової особи та активного підключення платформи
             target:
               must_be_person: повинна бути особою
+        better_together/mfa_reset_request:
+          attributes:
+            base:
+              manages_a_platform: Лише керівник головної платформи може скинути вхід
+                іншого керівника.
+              not_eligible: Жоден учасник із такою адресою не має увімкненого двоетапного
+                входу.
+              own_account: Не можна скинути власний двоетапний вхід.
+              taken: Для цієї людини вже очікує скидання.
         better_together/oauth_application:
           attributes:
             community:
@@ -719,6 +728,11 @@ uk:
       better_together/joatu/request: Запит
       better_together/jwt_denylist: JWT чорний список
       better_together/message: Повідомлення
+      better_together/mfa_reset_request:
+        few: Скидання двоетапного входу
+        many: Скидань двоетапного входу
+        one: Скидання двоетапного входу
+        other: Скидання двоетапного входу
       better_together/navigation_area: Область навігації
       better_together/navigation_item: Елемент навігації
       better_together/new_message_notifier: Сповіщувач Нових Повідомлень
@@ -3037,6 +3051,24 @@ uk:
         title: User Account Report
         total_accounts_confirmed: Total Accounts Confirmed
         total_accounts_created: Total Accounts Created
+    mfa_reset_mailer:
+      cancelled:
+        body: Скидання, запитане на %{platform}, скасовано. Ваш двоетапний вхід через
+          нього не змінився.
+        greeting: Вітаємо, %{name}!
+        subject: Скидання вашого двоетапного входу на %{platform} скасовано
+      completed:
+        body: Ваш двоетапний вхід вимкнено після запиту на %{platform}. Увійдіть із
+          паролем і налаштуйте його знову.
+        greeting: Вітаємо, %{name}!
+        subject: Ваш двоетапний вхід на %{platform} вимкнено
+      requested:
+        body: Керівник %{platform} попросив вимкнути ваш двоетапний вхід. Це станеться
+          %{time}.
+        cancel: Скасувати скидання
+        greeting: Вітаємо, %{name}!
+        not_you: Якщо ви про це не просили, скасуйте зараз і змініть пароль.
+        subject: Ваш двоетапний вхід на %{platform} буде вимкнено
     mobile_bar:
       conversations: Conversations
       navigation: Navigation
@@ -4196,6 +4228,7 @@ uk:
         require_manager_second_factor: Вимагати двоетапний вхід для керівників платформи
         require_manager_second_factor_hint: Керівникам без нього буде запропоновано
           налаштувати його, перш ніж робити будь-що інше.
+        second_factor_resets: Допомогти тому, хто втратив другий крок
         trusted_domains:
           after_save: Спершу збережіть платформу, потім додайте тут довірені поштові
             домени.
@@ -4857,6 +4890,32 @@ uk:
     search:
       all: Все
       page_title: Результати пошуку для "%{query}"
+    second_factor_resets:
+      create:
+        requested: Скидання запитано. Людині надіслано лист.
+      destroy:
+        cancelled: Скидання скасовано.
+      index:
+        back_to_platform: Назад до платформи
+        cancel_btn: Скасувати
+        email: Електронна адреса учасника
+        header_actions: Дії
+        header_person: Особа
+        header_requested_by: Хто запросив
+        header_status: Стан
+        header_takes_effect: Набуває чинності
+        identity_check: Як ви перевірили особу
+        identity_check_hint: Наприклад, відеодзвінок або особиста зустріч. Запис зберігається.
+        none: Скидання ще не запитували.
+        request_btn: Запросити скидання
+        status:
+          cancelled: Скасовано
+          completed: Виконано
+          pending: Очікує
+        subtitle: Для учасників %{platform_name}, які більше не можуть отримати код.
+          Скидання чекає 72 години; людина отримує лист і може його скасувати.
+        table_aria: Запити на скидання
+        title: Скидання двоетапного входу
     second_factors:
       backup_codes:
         done: Я їх зберіг
@@ -4895,6 +4954,8 @@ uk:
         new_codes_help: Створіть новий набір, якщо ви використали або загубили коди.
           Старі перестануть діяти.
         new_codes_title: Резервні коди
+        reset_cancel: Скасувати його
+        reset_pending: Очікує скидання вашого двоетапного входу.
         start: Налаштувати
         status_off: Двоетапний вхід вимкнено.
         status_on: Двоетапний вхід увімкнено з %{date}.
@@ -5308,6 +5369,15 @@ uk:
           help: Відкрийте застосунок кодів і введіть 6-значний код для цього сайту.
             Можна також скористатися одним із резервних кодів.
           title: Введіть свій код
+      second_factor_reset_cancellations:
+        create:
+          cancelled: Двоетапний вхід залишається увімкненим.
+        expired: Це посилання більше не дійсне.
+        show:
+          body: Ваш двоетапний вхід буде вимкнено %{time}. Скасуйте, щоб залишити
+            його увімкненим.
+          confirm: Залишити двоетапний вхід
+          title: Скасувати скидання вашого двоетапного входу
     validators:
       safe_federation_url:
         credentials_in_url: не повинен містити облікові дані (користувач:пароль@)

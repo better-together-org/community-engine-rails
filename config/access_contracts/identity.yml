@@ -8,9 +8,9 @@
 # the same browser is holding after giving that account's password or provider proof.
 subsystem: identity
 title: Identity provider
-summary: Who may register, see and change OAuth applications. Who may see and rotate a platform's sign-in signing keys, who may sign in to another app through it, and who may change a person's second factor. Private keys and factor secrets are never readable by others.
+summary: Who may register, see and change OAuth applications. Who may see and rotate a platform's sign-in signing keys, who may sign in to another app through it, who may change a person's second factor, and who may reset one that is lost. Private keys and factor secrets are never readable by others.
 
-policy_pattern: ^((oidc_(signing_key|sign_in)|second_factor)|oauth_application)$
+policy_pattern: ^((oidc_(signing_key|sign_in)|second_factor|mfa_reset_request)|oauth_application)$
 deferred_policies: {}
 
 controllers:
@@ -146,3 +146,35 @@ resources:
           - {states: [someone_elses], personas: [record_owner], outcome: na}
           - {states: [own], outcome: na}
           - {outcome: deny, rule: default_deny, reason: "No role reads or changes another person's factor."}
+  mfa_reset_request:
+    model: BetterTogether::MfaResetRequest
+    policy: BetterTogether::MfaResetRequestPolicy
+    classification: system
+    title: Lost second factor reset
+    states: [host_platform, other_platform]
+    permissions: [manage_platform]
+    controllers: [better_together/second_factor_resets]
+    rules:
+      - {id: own_platform, question: "Does the actor hold manage_platform on the request's own platform?", on_yes: allow}
+      - {id: concerned, question: "Is the request to reset the actor's own factor, and the action cancelling it?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [host_platform], personas: [platform_manager, platform_steward], outcome: allow, rule: own_platform,
+             reason: "A platform's managers see the resets asked for on it."}
+          - {outcome: deny, rule: default_deny, reason: "Reset records are a security log for that platform's managers."}
+      create:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [host_platform], personas: [platform_manager, platform_steward], outcome: allow, rule: own_platform,
+             reason: "A platform's managers ask for a reset. The model refuses their own account and most other managers."}
+          - {outcome: deny, rule: default_deny, reason: "Only the platform's managers ask for a reset."}
+      cancel:
+        rows:
+          - {personas: [blocked_user], outcome: na}
+          - {states: [host_platform], personas: [platform_manager, platform_steward], outcome: allow, rule: own_platform,
+             reason: "A platform's managers can stop a waiting reset."}
+          - {personas: [record_owner], outcome: allow, rule: concerned, reason: "The person concerned can always stop it."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else stops a reset."}

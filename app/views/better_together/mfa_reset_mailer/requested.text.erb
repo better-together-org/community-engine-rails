@@ -1,0 +1,7 @@
+<%= t('.greeting', name: @person.name) %>
+
+<%= t('.body', platform: @platform.name, time: l(@request.execute_after, format: :long)) %>
+
+<%= t('.not_you') %>
+
+<%= t('.cancel') %>: <%= @cancel_url %>

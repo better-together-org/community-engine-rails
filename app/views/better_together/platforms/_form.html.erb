@@ -178,6 +178,11 @@
             <div class="form-text" id="platform-require-manager-second-factor-hint">
               <%= t('better_together.platforms.form.require_manager_second_factor_hint') %>
             </div>
+            <% if platform.persisted? && policy(platform.mfa_reset_requests.build).index? %>
+              <%= link_to t('better_together.platforms.form.second_factor_resets'),
+                          platform_second_factor_resets_path(platform),
+                          id: "#{dom_id(platform)}_second_factor_resets_link" %>
+            <% end %>
           </div>
         <% end %>
 

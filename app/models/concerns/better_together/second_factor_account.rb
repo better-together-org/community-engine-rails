@@ -11,6 +11,8 @@ module BetterTogether
     included do
       include ::Devise::Models::TwoFactorAuthenticatable
       include ::Devise::Models::TwoFactorBackupable
+
+      after_update_commit :cancel_pending_mfa_resets, if: :saved_change_to_encrypted_password?
     end
 
     def self.available?
@@ -58,12 +60,10 @@ module BetterTogether
       code = code.to_s.gsub(/[\s-]+/, '').downcase
       return if code.blank?
 
-      with_lock do
-        next unless second_factor?
-        next :totp if validate_and_consume_otp!(code)
-
-        :backup_code if backup_code_shaped?(code) && invalidate_otp_backup_code!(code)
-      end
+      used = consume_second_factor_code!(code)
+      # Outside the lock: completing a reset locks the request first, then the account.
+      cancel_pending_mfa_resets if used
+      used
     end
 
     def replace_backup_codes!
@@ -93,6 +93,22 @@ module BetterTogether
     end
 
     private
+
+    def consume_second_factor_code!(code)
+      with_lock do
+        next unless second_factor?
+        next :totp if validate_and_consume_otp!(code)
+
+        :backup_code if backup_code_shaped?(code) && invalidate_otp_backup_code!(code)
+      end
+    end
+
+    # Someone who can use their factor or change their password is not locked out.
+    def cancel_pending_mfa_resets
+      return unless person
+
+      person.mfa_reset_requests.pending.each { |reset| reset.cancel!(by: person) }
+    end
 
     # Ten slow hashes, made before the row is locked. The lock needs an unchanged record.
     def new_backup_codes
