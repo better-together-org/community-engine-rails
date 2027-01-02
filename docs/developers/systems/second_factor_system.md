@@ -71,7 +71,9 @@ Safeguards:
 - only for an active member of the platform who has a factor on. One error covers every other case;
 - accounts are shared between platforms, so only a host platform manager can reset someone who manages a platform;
 - the manager records how identity was checked;
-- the person is emailed a link that cancels the reset without signing in (opening it changes nothing);
+- the person is emailed a link that cancels the reset without signing in (opening it changes nothing), for as long as
+  the reset is waiting;
+- giving a good code from the factor, or changing the password (also by emailed reset), cancels a waiting reset;
 - nothing happens for 72 hours, and a lost background job leaves the factor on;
 - the reset cancels itself if the person turns the factor off or sets one up again, or the requester stops being a
   manager;

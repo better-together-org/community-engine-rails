@@ -78,6 +78,36 @@ RSpec.describe 'Resetting a lost second factor', :no_auth do
       expect(reset.reload).to be_cancelled
     end
 
+    it 'is cancelled when the person gives a code from their factor', :aggregate_failures do
+      ask_for_reset
+
+      travel(1.hour) { member.reload.verify_second_factor!(ROTP::TOTP.new(member.otp_secret).at(Time.current)) }
+
+      expect(reset.reload).to have_attributes(status: 'cancelled', cancelled_by: member.person)
+    end
+
+    it 'keeps waiting after a wrong code' do
+      ask_for_reset
+
+      member.reload.verify_second_factor!('not-a-code')
+
+      expect(reset.reload).to be_pending
+    end
+
+    it 'is cancelled when the person changes their password', :aggregate_failures do
+      ask_for_reset
+
+      member.reload.update!(password: 'AnotherSecure456!@#', password_confirmation: 'AnotherSecure456!@#')
+
+      expect(reset.reload).to have_attributes(status: 'cancelled', cancelled_by: member.person)
+    end
+
+    it 'does not find an account that belongs to another platform' do
+      member.update_columns(platform_id: create(:better_together_platform).id)
+
+      expect { ask_for_reset }.not_to change(BetterTogether::MfaResetRequest, :count)
+    end
+
     it 'needs a note of how identity was checked' do
       expect { ask_for_reset(identity_check: '') }.not_to change(BetterTogether::MfaResetRequest, :count)
     end
@@ -141,6 +171,14 @@ RSpec.describe 'Resetting a lost second factor', :no_auth do
       expect(request_record.reload).to have_attributes(status: 'cancelled', cancelled_by: member.person)
     end
 
+    it 'still works when the job is late', :aggregate_failures do
+      token = request_record.cancel_token
+
+      travel(30.days) { post page_path, params: { token: } }
+
+      expect(request_record.reload).to be_cancelled
+    end
+
     it 'refuses a token that was altered', :aggregate_failures do
       post page_path, params: { token: "#{request_record.cancel_token}x" }
 
@@ -167,6 +205,18 @@ RSpec.describe 'Resetting a lost second factor', :no_auth do
 
     expect(member.reload).to be_second_factor
     expect(record.reload).to be_cancelled
+  end
+
+  it 'says nothing about a reset waiting on another platform', :aggregate_failures do
+    create(:better_together_mfa_reset_request, platform: host, subject: member.person, requested_by: manager.person)
+    other = create(:better_together_platform)
+    attributes = { platform: other, subject: member.person, requested_by: manager.person, identity_check: 'Call.' }
+
+    outsider = BetterTogether::MfaResetRequest.new(attributes).tap(&:validate)
+    create(:better_together_person_platform_membership, member: member.person, joinable: other, status: 'active')
+    shared = BetterTogether::MfaResetRequest.new(attributes).tap(&:validate)
+
+    [outsider, shared].each { |record| expect(record.errors.map(&:type)).to eq([:not_eligible]) }
   end
 
   # Accounts are shared between platforms.

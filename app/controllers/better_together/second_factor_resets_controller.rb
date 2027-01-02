@@ -52,7 +52,7 @@ module BetterTogether
     end
 
     def person_for(email)
-      BetterTogether::User.find_by(email: email.downcase)&.person
+      BetterTogether::User.for_platform(@platform).find_by(email: email.downcase)&.person
     end
 
     def load_resets

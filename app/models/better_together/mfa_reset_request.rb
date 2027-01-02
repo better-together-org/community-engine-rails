@@ -30,7 +30,8 @@ module BetterTogether
     end
 
     def cancel_token
-      signed_id(purpose: CANCEL_PURPOSE, expires_at: execute_after)
+      # No expiry: the link works for as long as the request is pending, however late the job runs.
+      signed_id(purpose: CANCEL_PURPOSE)
     end
 
     def cancel!(by:)
@@ -91,7 +92,14 @@ module BetterTogether
     end
 
     def single_pending_request
-      errors.add(:base, :taken) if subject_id && self.class.pending.exists?(subject_id:)
+      # Only once the person is known to be eligible here, so nothing is said about anyone else.
+      return unless subject_id && errors.empty?
+
+      pending = self.class.pending.where(subject_id:)
+      return unless pending.exists?
+
+      # A reset waiting on another platform gets the same answer as any other refusal.
+      errors.add(:base, pending.for_platform(platform).exists? ? :taken : :not_eligible)
     end
 
     # The rules are checked again, since either person's standing may have changed during the hold.
