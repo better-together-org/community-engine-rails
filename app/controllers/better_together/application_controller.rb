@@ -30,6 +30,8 @@ module BetterTogether
 
     before_action :set_platform_invitation
     before_action :check_platform_privacy
+    include BetterTogether::RequiresSecondFactorEnrolment
+
     before_action :sync_consent_cookie
     # The callback which stores the current location must be added before you authenticate the user
     # as `authenticate_user!` (or whatever your resource is) will halt the filter chain and redirect

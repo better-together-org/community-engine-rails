@@ -52,6 +52,8 @@ module BetterTogether
 
     store_attributes :settings do
       requires_invitation Boolean, default: true
+      # Managers of this platform must set up a second sign-in step before doing anything else.
+      require_manager_second_factor Boolean, default: false
       # Visitors on a secondary domain are sent to the primary domain (SecondaryDomainRedirectMiddleware).
       redirect_secondary_domains Boolean, default: true
       allow_membership_requests Boolean, default: false
@@ -120,7 +122,7 @@ module BetterTogether
         :csp_script_src_text, :csp_connect_src_text,
         :logo, :remove_logo, :header_banner, :remove_header_banner, :favicon, :remove_favicon, :dark_logo, :remove_dark_logo,
         { theme: BetterTogether::PlatformThemeConfig::KEYS,
-          settings: %i[requires_invitation allow_membership_requests allow_user_themes identity_provider_enabled
+          settings: %i[requires_invitation require_manager_second_factor allow_membership_requests allow_user_themes identity_provider_enabled
                        software_variant network_visibility connection_bootstrap_state
                        federation_protocol oauth_issuer_url search_query_analytics_enabled
                        search_query_analytics_mode contributors_display_visibility

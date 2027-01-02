@@ -4122,6 +4122,9 @@ en:
           ai_translation_tokens: AI LLM usage tokens per month
           media_storage: Storage
         quota_use_default: Use default (%{size})
+        require_manager_second_factor: Require two-step sign-in for platform managers
+        require_manager_second_factor_hint: Managers without it are asked to set it
+          up before they can do anything else.
         trusted_domains:
           after_save: Save the platform first, then add trusted email domains here.
           heading: Trusted email domains
@@ -4788,6 +4791,8 @@ en:
         removed: Two-step sign-in is off.
       password_help: Needed because you signed in a while ago. If you have no password
         here, sign out and sign in again.
+      required_for_managers: Set up two-step sign-in to continue. This platform requires
+        it of its managers.
       settings_link: Two-step sign-in
       setup:
         cancel: Cancel

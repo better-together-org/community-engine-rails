@@ -47,6 +47,15 @@ module BetterTogether
         user if user&.second_factor? && user.active_for_authentication?
       end
 
+      # A manager of any platform that asks managers for a second factor still owes one, whichever
+      # domain serves the request. So does anyone acting on a record (a platform) that asks for it.
+      def enrolment_due?(user, methods = nil, record: nil)
+        return false unless user && !user.try(:second_factor?) && BetterTogether::SecondFactorAccount.available?
+        return false if provider_second_factor?(methods)
+
+        record.try(:require_manager_second_factor) || manages_asking_platform?(user)
+      end
+
       # One count per account, whichever way the code arrives.
       def attempt_allowed?(user)
         count = Rails.cache.increment(attempts_key(user), 1, expires_in: ATTEMPTS_WINDOW)
@@ -63,6 +72,25 @@ module BetterTogether
       end
 
       private
+
+      # A trusted provider has already asked. 'otp' marks a code checked here, which no longer counts
+      # once the factor it came from is gone.
+      def provider_second_factor?(methods)
+        methods = Array(methods)
+        methods.include?('mfa') && !methods.include?('otp')
+      end
+
+      def manages_asking_platform?(user)
+        person = user.person
+        return false unless person
+
+        memberships = BetterTogether::PersonPlatformMembership.where(member_id: person.id)
+        platforms = BetterTogether::Platform.arel_table
+        asks = Arel::Nodes::InfixOperation.new('@>', platforms[:settings],
+                                               Arel::Nodes.build_quoted({ require_manager_second_factor: true }.to_json))
+        BetterTogether::Platform.where(id: memberships.select(:joinable_id)).where(asks)
+                                .any? { |platform| person.platform_manager?(platform) }
+      end
 
       # A token strategy stores no session, and its token was only issued after a code was given.
       def authenticating_strategy(auth, opts)

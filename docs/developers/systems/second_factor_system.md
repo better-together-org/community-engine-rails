@@ -43,3 +43,19 @@ certain, such as a restored "remember me".
 
 A host platform manager may mark an OpenID Connect issuer to **trust its second sign-in step**. When that issuer's ID
 token lists `mfa` in `amr`, the local factor is not asked for. It is off by default.
+
+## Requiring it of managers
+
+Each platform has a **Require two-step sign-in for platform managers** setting, off by default. When it is on,
+someone who manages that platform (or the host platform, when the host requires it) and has no factor is sent to set
+one up:
+
+- every screen redirects to the two-step settings page (sign-in pages excepted);
+- the API answers `403` with `second_factor_enrolment_required`;
+- MCP tools and resources treat them as a guest;
+- approving another app is held until then, and a silent request is answered `interaction_required`;
+- the background-jobs routes do not match.
+
+A sign-in where a trusted provider already asked for a second step counts. Nothing is enforced where encryption keys
+are missing, since no factor could be stored. Tokens issued to other apps before the switch was turned on stay valid
+until they expire.

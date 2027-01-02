@@ -17,6 +17,7 @@ module BetterTogether
         # Doorkeeper's controller does not run CE's locale handling.
         prepend_around_action :with_request_locale
         before_action :refuse_ineligible_identity_request, only: %i[new create]
+        include BetterTogether::RequiresSecondFactorEnrolment
 
         AUTHORIZE_PARAMS = %i[client_id redirect_uri response_type response_mode scope state nonce code_challenge
                               code_challenge_method prompt max_age].freeze
@@ -67,6 +68,7 @@ module BetterTogether
 
         # prompt=consent renders inside authentication, so eligibility is decided before the prompt is.
         def handle_oidc_prompt_param!(owner)
+          refuse_silent_request_owing_a_factor(owner)
           reason = owner && identity_request? && identity_refusal(owner)
           return super unless reason
 
@@ -74,6 +76,13 @@ module BetterTogether
           raise ::Doorkeeper::OpenidConnect::Errors::InteractionRequired if params[:prompt].to_s == 'none'
 
           redirect_refused(reason)
+        end
+
+        # A silent request cannot be sent to the setup page.
+        def refuse_silent_request_owing_a_factor(owner)
+          return unless owner && params[:prompt].to_s == 'none' && second_factor_enrolment_due?
+
+          raise ::Doorkeeper::OpenidConnect::Errors::InteractionRequired
         end
 
         def identity_refusal(user)

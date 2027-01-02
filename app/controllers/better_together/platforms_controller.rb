@@ -8,6 +8,8 @@ module BetterTogether
     before_action :set_platform, only: %i[show edit update destroy available_people theme_dark seed_export seed_download]
     before_action :authorize_platform, only: %i[show edit update destroy available_people]
     before_action :authorize_seed_export, only: %i[seed_export seed_download]
+    before_action -> { require_second_factor_enrolment(@platform) },
+                  only: %i[edit update destroy seed_export seed_download]
     after_action :verify_authorized, except: :index
 
     # GET /platforms
@@ -230,6 +232,7 @@ module BetterTogether
     def scalar_settings_attributes # rubocop:disable Metrics/MethodLength
       %i[
         requires_invitation
+        require_manager_second_factor
         redirect_secondary_domains
         allow_membership_requests
         allow_user_themes
