@@ -70,7 +70,7 @@ module BetterTogether
 
     # rubocop:disable Metrics/ParameterLists
     def render_field_container(person, field_name, field_type, label_text, hint_text, icon_class, field_options)
-      content_tag(:div, class: 'd-flex align-items-center gap-3') do
+      content_tag(:div, class: 'd-flex flex-column flex-sm-row align-items-sm-center gap-3') do
         concat(render_field_input(person, field_name, field_type, label_text, hint_text, icon_class, field_options))
         concat(render_field_toolbar)
       end

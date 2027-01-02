@@ -1,0 +1,11 @@
+{
+  "name": "monitoring_flagged_plain",
+  "device": "desktop",
+  "url": "/en/host/safety/cases/24126266-f48a-40cb-8d09-d53b7202b45c",
+  "title": "Safety case | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "content_monitoring",
+  "flow": "monitoring_flagged_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/monitoring_rules_spec.rb"
+}

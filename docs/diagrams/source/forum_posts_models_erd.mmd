@@ -1,0 +1,39 @@
+erDiagram
+  PLATFORM ||--o{ POST : owns
+  POST ||--o| COMMENT_CONFIG : configures
+  POST ||--o{ COMMENT : "has replies"
+  COMMENT |o--o{ COMMENT : "reply to"
+  POST ||--o{ CATEGORIZATION : has
+  CATEGORY ||--o{ CATEGORIZATION : has
+  POST ||--o{ POST_READ_STATE : "read by"
+  PERSON ||--o{ POST_READ_STATE : has
+  PERSON ||--o{ COMMENT : writes
+  PERSON |o--o{ COMMENT : hides
+  REPORT ||--o| SAFETY_CASE : opens
+  COMMENT ||--o{ REPORT : "reported as"
+  POST ||--o{ REPORT : "reported as"
+  CATEGORY {
+    uuid platform_id
+    string color
+  }
+  POST {
+    uuid platform_id
+    datetime pinned_at
+    datetime locked_at
+  }
+  COMMENT {
+    uuid platform_id
+    uuid reply_to_id
+    datetime edited_at
+    datetime hidden_at
+    datetime removed_at
+    uuid hidden_by_id
+  }
+  COMMENT_CONFIG {
+    uuid platform_id
+    string permission
+    string visibility
+  }
+  SAFETY_CASE {
+    jsonb evidence "earlier words of reported content"
+  }

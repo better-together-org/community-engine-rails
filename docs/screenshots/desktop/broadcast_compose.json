@@ -1,0 +1,58 @@
+{
+  "name": "broadcast_compose",
+  "device": "desktop",
+  "url": "/en/broadcasts/new?community_id=17a57ee6-84fc-46e4-a4af-878b9aa17faa",
+  "title": "New announcement | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_compose",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#broadcast-form",
+      "title": "Compose",
+      "bullets": [
+        "Write in one or more languages.",
+        "Leave the lists empty to reach every member."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 209.59375,
+        "width": 1296.0,
+        "height": 773.1875,
+        "right": 1368.0,
+        "bottom": 982.78125,
+        "center_x": 720.0,
+        "center_y": 596.1875
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 209.59375,
+        "width": 1296.0,
+        "height": 773.1875,
+        "right": 1368.0,
+        "bottom": 982.78125,
+        "center_x": 720.0,
+        "center_y": 596.1875
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 144,
+        "title_lines": [
+          "Compose"
+        ],
+        "body_lines": [
+          "• Write in one or more",
+          "languages.",
+          "• Leave the lists empty to",
+          "reach every member."
+        ]
+      }
+    }
+  ]
+}

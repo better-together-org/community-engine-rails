@@ -1,0 +1,12 @@
+---
+title: The notice email
+audience:
+- end_user
+journey_step: The notice email
+callouts:
+- :id: main
+  :title: The notice email
+  :description: Sender, mailing address and unsubscribe link close every notice.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: notice_email
+device: mobile

@@ -1,0 +1,8 @@
+flowchart TD
+  O[Signed-in person opens a discussion] --> G{forum_views on, post published, not a preload?}
+  G -- no --> N[Nothing recorded]
+  G -- yes --> R[Remember now, keep the earlier time]
+  R --> M[Mark replies written since that time, readable and not their own]
+  T[Topics view] --> S{Read before?}
+  S -- never, published in the last 30 days --> NEW[New]
+  S -- yes --> C[Count readable replies since, link the first]

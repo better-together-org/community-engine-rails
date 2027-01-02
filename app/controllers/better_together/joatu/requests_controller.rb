@@ -93,6 +93,8 @@ module BetterTogether
           return unless source_klass
 
           @source = source_klass&.with_translations&.includes(:categories, :address, creator: :string_translations)&.find_by(id: source_id) # rubocop:disable Layout/LineLength,Style/SafeNavigationChainLength
+          return render_not_found if @source.try(:withheld_from?, helpers.current_person)
+
           begin
             authorize @source, :show? if @source
           rescue Pundit::NotAuthorizedError
@@ -125,7 +127,7 @@ module BetterTogether
         return unless source_type == 'BetterTogether::Joatu::Offer' && source_id.present?
 
         source = visible_exchange(source_type, source_id)
-        return unless source
+        return unless source && !source.withheld_from?(helpers.current_person)
         # Do not build nested response_link if source is not respondable
         return unless source.respond_to?(:status) ? %w[open matched].include?(source.status) : true
 

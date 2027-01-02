@@ -16,6 +16,11 @@ module BetterTogether
         safety_reviewer?
       end
 
+      # Releasing or upholding a finding is never a decision about one's own words or profile.
+      def decide?
+        update? && !own?(record.report.reportable)
+      end
+
       # Limits case visibility to platform managers.
       class Scope < PlatformRecordPolicy::Scope
         def resolve
@@ -26,6 +31,12 @@ module BetterTogether
       end
 
       private
+
+      def own?(subject)
+        return false unless subject && agent
+
+        subject == agent || subject.try(:written_by?, agent) || subject.try(:creator_id) == agent.id
+      end
 
       def safety_reviewer?
         platform = (record.respond_to?(:platform) ? record.platform : nil) || current_platform

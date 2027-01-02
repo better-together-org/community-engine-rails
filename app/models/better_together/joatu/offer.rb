@@ -8,6 +8,10 @@ module BetterTogether
       include Exchange
       include Metrics::Viewable
       include Reportable
+      include Monitorable
+      include Holdable
+
+      monitors :name, :description
       include ResponseLinkable
       include Searchable
 

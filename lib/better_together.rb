@@ -103,6 +103,7 @@ module BetterTogether # rubocop:disable Metrics/ModuleLength
     translation
     mapping
     federation
+    content_monitoring
   ].freeze
 
   class << self # rubocop:disable Metrics/ClassLength

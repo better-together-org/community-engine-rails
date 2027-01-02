@@ -37,12 +37,42 @@ RSpec.describe 'Agent credentials on the REST API', :no_auth do
     JSON.parse(response.body)['data'].map { |row| row['id'] }
   end
 
+  it 'does not let an agent write or send a broadcast', :aggregate_failures do
+    body = { data: { type: 'broadcasts', attributes: { subject: 'Terms', body: 'Read them.' } } }.to_json
+    headers = agent_headers.merge('Content-Type' => 'application/vnd.api+json')
+
+    post '/api/v1/broadcasts', params: body, headers: headers
+    expect(response).to have_http_status(:forbidden)
+
+    post "/api/v1/broadcasts/#{SecureRandom.uuid}/send", params: { meta: { confirm: true } }.to_json, headers: headers
+    expect(response).to have_http_status(:forbidden)
+    expect(BetterTogether::Broadcast.count).to eq(0)
+  end
+
   describe 'platform-wide agent' do
     it 'acts with the operator permissions' do
       get '/api/v1/webhook_endpoints', headers: agent_headers
 
       expect(response).to have_http_status(:ok)
       expect(listed_ids).to include(endpoint_a.id, endpoint_b.id)
+    end
+  end
+
+  describe 'replies' do
+    let(:grant_scopes) { %w[read write admin] }
+    let(:app_scopes) { 'read write admin' }
+
+    it "cannot rewrite the operator's reply", :aggregate_failures do
+      topic = create(:better_together_post, platform:, privacy: 'public', published_at: 1.day.ago)
+      reply = create(:comment, commentable: topic, creator: operator, platform:, content: 'My words')
+      grant_content_publishing_agreement(operator)
+
+      patch "/api/v1/comments/#{reply.id}",
+            params: { data: { type: 'comments', id: reply.id, attributes: { content: 'Agent words' } } }.to_json,
+            headers: agent_headers(scope: 'read write admin')
+
+      expect(response).to have_http_status(:forbidden)
+      expect(reply.reload.content).to eq('My words')
     end
   end
 

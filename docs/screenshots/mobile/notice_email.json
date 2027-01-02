@@ -1,0 +1,55 @@
+{
+  "name": "notice_email",
+  "device": "mobile",
+  "url": "/en/notices/unsubscribe/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ild5SmpNRGhpTVRabU5TMDVOalU0TFRSak9HSXRPR0ZqTlMxaVpqVTBabVF3Tm1GbFpEQWlMQ0p2ZFhSaFoyVWlMQ0l5WW1FNVl6ZzRaQzAzTW1ZMkxUUm1OREF0WVdWbU1DMHlOR0kwTkRsaU0yTTFaak1pWFE9PSIsImV4cCI6IjIwMjgtMDEtMDJUMTM6NTc6NTMuNTQ1WiIsInB1ciI6ImJldHRlcl90b2dldGhlci9ub3RpY2VfdW5zdWJzY3JpYmUifX0--0998525238f14703a69556039602eedd57f94551",
+  "title": "",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "notices",
+  "flow": "notice_email",
+  "source_spec": "./spec/docs_screenshots/better_together/notice_preferences_spec.rb",
+  "callouts": [
+    {
+      "selector": "#notice-footer",
+      "title": "The notice email",
+      "bullets": [
+        "Sender, mailing address and unsubscribe link close every notice."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 285.0,
+        "width": 500.0,
+        "height": 74.0,
+        "right": 500.0,
+        "bottom": 359.0,
+        "center_x": 250.0,
+        "center_y": 322.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 285.0,
+        "width": 500.0,
+        "height": 74.0,
+        "right": 500.0,
+        "bottom": 359.0,
+        "center_x": 250.0,
+        "center_y": 322.0
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "The notice email"
+        ],
+        "body_lines": [
+          "• Sender, mailing address and",
+          "unsubscribe link close every notice."
+        ]
+      }
+    }
+  ]
+}

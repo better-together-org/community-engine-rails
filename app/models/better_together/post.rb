@@ -5,6 +5,7 @@ require 'storext'
 module BetterTogether
   # Represents a blog post
   class Post < PlatformRecord # rubocop:todo Metrics/ClassLength
+    include AnnouncesToFollowers
     include Attachments::Images
     include Authorable
     include BlockFilterable
@@ -14,11 +15,16 @@ module BetterTogether
     include Creatable
     include Federatable
     include Identifier
+    include KeepsEvidence
     include Metrics::Shareable
     include Metrics::Viewable
     include Privacy
     include Publishable
     include Reportable
+    include Monitorable
+    include Holdable
+
+    monitors :title, :content
     include Searchable
     include Seedable
     include Shortlinkable
@@ -121,6 +127,17 @@ module BetterTogether
 
     def to_s
       title
+    end
+
+    def locked?
+      locked_at.present?
+    end
+
+    # Title and body in every language, for safety evidence.
+    def evidence_text
+      I18n.available_locales.filter_map do |locale|
+        Mobility.with_locale(locale) { [title, content&.to_plain_text].compact_blank.join("\n\n").presence }
+      end.uniq.join("\n\n")
     end
 
     def mirrored?

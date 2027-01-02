@@ -8,7 +8,7 @@ module BetterTogether
     end
 
     def show?
-      user.present? && (record.reporter == agent || can_review_safety_disclosures?(record.platform || current_platform))
+      user.present? && (own? || can_review_safety_disclosures?(record.platform || current_platform))
     end
 
     def new?
@@ -16,11 +16,12 @@ module BetterTogether
     end
 
     def create?
-      user.present? && record.reportable.present? && record.reporter == agent && !self_report?
+      user.present? && record.reportable.present? && own? && !self_report? &&
+        reportable_readable?
     end
 
     def add_followup?
-      user.present? && record.reporter == agent && record.safety_case.present?
+      user.present? && own? && record.safety_case.present?
     end
 
     # Restricts report visibility to the reporting person and platform managers.
@@ -34,6 +35,18 @@ module BetterTogether
     end
 
     private
+
+    # A report nobody filed is nobody's own.
+    def own?
+      agent.present? && record.reporter == agent
+    end
+
+    # A broadcast can be reported only by someone it can be shown to.
+    def reportable_readable?
+      return true unless record.reportable.is_a?(BetterTogether::Broadcast)
+
+      BroadcastPolicy.new(user, record.reportable).show?
+    end
 
     def self_report?
       return true if record.reporter == record.reportable

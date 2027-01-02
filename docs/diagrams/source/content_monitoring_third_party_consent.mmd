@@ -1,0 +1,14 @@
+flowchart TD
+  S[A member saves text while a third-party provider is chosen] --> W{The writer's own save of a post, reply, offer or request?}
+  W -- no --> N[Stays inside the platform]
+  W -- yes --> SH{Shared with others, outside any private community, not held or hidden?}
+  SH -- no --> N
+  SH -- yes --> C{Writer has agreed to this provider and not withdrawn?}
+  C -- no --> N
+  C -- yes --> F{Scheduled for later?}
+  F -- yes --> L[Queued for the publication time]
+  F -- no --> Q[Queued now]
+  L --> R{Still shared and still agreed when the job runs?}
+  Q --> R
+  R -- no --> N
+  R -- yes --> P[Provider receives the words and a random reference, signed]

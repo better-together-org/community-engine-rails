@@ -1,8 +1,8 @@
 {
   "name": "platform_seed_export",
   "device": "desktop",
-  "url": "/en/platforms/platform-020261a6fc3f50ab0b9e",
-  "title": "Zboncak Group 77fc2c | Platforms | Test Host Community",
+  "url": "/en/platforms/platform-b2d3585bd2c40c7f686f",
+  "title": "Waelchi, Goldner and Upton 91d1fe | Platforms | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "platform_seed_export",
@@ -10,73 +10,50 @@
   "source_spec": "./spec/docs_screenshots/better_together/platform_seed_export_spec.rb",
   "callouts": [
     {
-      "selector": "#seed-export-download-btn",
-      "title": "Download",
+      "selector": "#seed-export",
+      "title": "Prepare and download",
       "bullets": [
-        "The packet can be imported when provisioning a platform on another host."
+        "Download the packet to import it when provisioning a platform on another host.",
+        "Prepare export builds a fresh packet. Only the newest one is kept."
       ],
       "target": {
-        "x": 96.5,
-        "y": 1176.0,
-        "width": 138.921875,
-        "height": 31.0,
-        "right": 235.421875,
-        "bottom": 1207.0,
-        "center_x": 165.9609375,
-        "center_y": 1191.5
+        "x": 80.5,
+        "y": 966.0,
+        "width": 1264.0,
+        "height": 312.0,
+        "right": 1344.5,
+        "bottom": 1278.0,
+        "center_x": 712.5,
+        "center_y": 1122.0
       },
       "avoid": {
-        "x": 96.5,
-        "y": 1176.0,
-        "width": 138.921875,
-        "height": 31.0,
-        "right": 235.421875,
-        "bottom": 1207.0,
-        "center_x": 165.9609375,
-        "center_y": 1191.5
+        "x": 80.5,
+        "y": 966.0,
+        "width": 1264.0,
+        "height": 312.0,
+        "right": 1344.5,
+        "bottom": 1278.0,
+        "center_x": 712.5,
+        "center_y": 1122.0
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 255.42,
-        "y": 1112.5,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 1204.578125
-      }
-    },
-    {
-      "selector": "#seed-export-start-btn",
-      "title": "Prepare export",
-      "bullets": [
-        "Builds a fresh packet. Only the newest one is kept."
-      ],
-      "target": {
-        "x": 96.5,
-        "y": 1207.0,
-        "width": 121.59375,
-        "height": 31.0,
-        "right": 218.09375,
-        "bottom": 1238.0,
-        "center_x": 157.296875,
-        "center_y": 1222.5
-      },
-      "avoid": {
-        "x": 96.5,
-        "y": 1207.0,
-        "width": 121.59375,
-        "height": 31.0,
-        "right": 218.09375,
-        "bottom": 1238.0,
-        "center_x": 157.296875,
-        "center_y": 1222.5
-      },
-      "placement": {
-        "side": "right",
-        "x": 238.09,
-        "y": 24,
-        "width": 380,
-        "height": 132,
-        "score": 0
+        "height": 196,
+        "title_lines": [
+          "Prepare and download"
+        ],
+        "body_lines": [
+          "• Download the packet to import",
+          "it when provisioning a platform",
+          "on another host.",
+          "• Prepare export builds a fresh",
+          "packet. Only the newest one is",
+          "kept."
+        ]
       }
     }
   ]

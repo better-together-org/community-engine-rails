@@ -1,0 +1,11 @@
+{
+  "name": "forum_safety_evidence_plain",
+  "device": "mobile",
+  "url": "/en/host/safety/cases/6c382866-3258-416c-af8d-fcd7d138ce3e",
+  "title": "Safety case | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "forum_moderation",
+  "flow": "forum_safety_evidence_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/forum_moderation_spec.rb"
+}

@@ -18,6 +18,8 @@ module BetterTogether
     def call
       purge_attachments!
       destroy_contact_detail!
+      person.follows.destroy_all
+      person.post_read_states.destroy_all
 
       person.update!(anonymized_attributes)
     end
@@ -69,7 +71,7 @@ module BetterTogether
         'notify_by_email' => false,
         'show_conversation_details' => false,
         'notify_on_comments' => false
-      }
+      }.merge(BetterTogether::NoticePreferences::ATTRIBUTES.to_h { |attribute| [attribute.to_s, false] })
     end
   end
 end

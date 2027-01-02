@@ -27,12 +27,12 @@ module BetterTogether
     private
 
     def reviewer_recipients
-      return [] unless host_platform
+      return [] unless review_platform
 
       BetterTogether::PersonPlatformMembership
         .includes(:member)
         .active
-        .where(joinable: host_platform)
+        .where(joinable: review_platform)
         .map(&:member)
         .compact
         .uniq(&:id)
@@ -40,8 +40,9 @@ module BetterTogether
         .reject { |person| person.id == report.reporter_id }
     end
 
-    def host_platform
-      @host_platform ||= BetterTogether::Platform.find_by(host: true)
+    # An automated report goes to the reviewers of the platform whose rules raised it.
+    def review_platform
+      @review_platform ||= (report.platform if report.source_monitoring?) || BetterTogether::Platform.find_by(host: true)
     end
 
     def digest_reports_for(_reviewer)
@@ -60,7 +61,7 @@ module BetterTogether
         record: report,
         report:,
         report_id: report.id,
-        platform_id: host_platform&.id
+        platform_id: review_platform&.id
       ).deliver_later(reviewer)
     end
 
@@ -88,7 +89,7 @@ module BetterTogether
                                  .order(created_at: :desc)
                                  .detect do |notification|
         notification.event.type == 'BetterTogether::SafetyReportDigestNotifier' &&
-          notification_matches_platform?(notification, host_platform)
+          notification_matches_platform?(notification, review_platform)
       end
 
       last_digest_notification.present? &&
@@ -98,7 +99,7 @@ module BetterTogether
     def remove_submission_notifications(reviewer)
       notification_ids = unread_notifications_for(reviewer).filter_map do |notification|
         notification.id if notification.event.type == 'BetterTogether::SafetyReportSubmittedNotifier' &&
-                           notification_matches_platform?(notification, host_platform)
+                           notification_matches_platform?(notification, review_platform)
       end
 
       Noticed::Notification.where(id: notification_ids).destroy_all if notification_ids.any?
@@ -107,7 +108,7 @@ module BetterTogether
     def remove_digest_notifications(reviewer)
       notification_ids = unread_notifications_for(reviewer).filter_map do |notification|
         notification.id if notification.event.type == 'BetterTogether::SafetyReportDigestNotifier' &&
-                           notification_matches_platform?(notification, host_platform)
+                           notification_matches_platform?(notification, review_platform)
       end
 
       Noticed::Notification.where(id: notification_ids).destroy_all if notification_ids.any?
@@ -130,16 +131,16 @@ module BetterTogether
     end
 
     def review_url
-      return unless host_platform&.persisted?
+      return unless review_platform&.persisted?
 
       BetterTogether::Engine.routes.url_helpers.safety_cases_url(locale: I18n.locale)
     end
 
     def digest_notifier_params(recent_reports)
       {
-        record: host_platform,
-        platform: host_platform,
-        platform_id: host_platform&.id,
+        record: review_platform,
+        platform: review_platform,
+        platform_id: review_platform&.id,
         report_ids: recent_reports.map(&:id),
         report_count: recent_reports.size,
         urgent_count: recent_reports.count { |item| item.harm_level == 'urgent' },

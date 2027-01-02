@@ -8,6 +8,9 @@ module BetterTogether
     # - create? is open to the public (unauthenticated visitors can submit requests)
     # - manage actions are restricted to platform/community managers
     class MembershipRequestPolicy < RequestPolicy
+      # Its own show? and Scope do not call up to RequestPolicy, so holds are applied here too.
+      prepend BetterTogether::HeldContentPolicy
+
       # Anyone may submit a membership request — including unauthenticated visitors.
       def create?
         target_community&.membership_requests_enabled? || false
@@ -48,6 +51,8 @@ module BetterTogether
       end
 
       class Scope < RequestPolicy::Scope # rubocop:todo Style/Documentation
+        prepend BetterTogether::HeldContentScope
+
         def resolve
           membership_request_scope = scope.where(type: 'BetterTogether::Joatu::MembershipRequest')
           return membership_request_scope if permitted_to?('manage_platform', current_platform)

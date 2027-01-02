@@ -1,0 +1,6 @@
+<%# locals: (record:) %>
+<% if record.held? %>
+  <div class="container mt-3">
+    <div class="alert alert-warning mb-0 held-notice" role="status"><%= t('better_together.monitoring_rules.held') %></div>
+  </div>
+<% end %>

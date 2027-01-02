@@ -1,0 +1,15 @@
+---
+title: Compose
+audience:
+- community_organizer
+- platform_organizer
+- end_user
+journey_step: Compose
+callouts:
+- :id: main
+  :title: Compose
+  :description: Write in one or more languages. Leave the lists empty to reach every
+    member.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: broadcast_compose
+device: mobile

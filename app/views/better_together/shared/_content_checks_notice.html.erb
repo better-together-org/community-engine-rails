@@ -1,0 +1,13 @@
+<% platform = ::Current.platform || ::Current.host_platform %>
+<% provider = BetterTogether::ContentMonitoring.providers.find { |known| known.name == platform&.content_monitoring_provider } %>
+<ul class="content-checks-notice">
+  <li><%= t('better_together.content_checks.notice.watch_list') %></li>
+  <% if provider.nil? %>
+    <li><%= t('better_together.content_checks.notice.no_service') %></li>
+  <% elsif provider.self_hosted? %>
+    <li><%= t('better_together.content_checks.notice.self_hosted', name: provider.label) %></li>
+  <% else %>
+    <li><%= t('better_together.content_checks.notice.third_party', name: provider.label) %></li>
+  <% end %>
+  <li><%= t('better_together.content_checks.notice.reviewers') %></li>
+</ul>

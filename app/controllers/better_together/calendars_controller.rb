@@ -54,7 +54,8 @@ module BetterTogether
         authorize @calendar
       end
 
-      events = feed_events.includes(:creator, :recurrence).order(:starts_at)
+      # A feed is read by calendar applications, so nothing held goes into it.
+      events = BetterTogether::Event.without_held(feed_events).includes(:creator, :recurrence).order(:starts_at)
 
       # HTTP caching for improved performance
       # Calendar apps typically poll feeds every 15-60 minutes
@@ -136,11 +137,11 @@ module BetterTogether
       params[:token].present? ? @calendar.events : visible_calendar_events
     end
 
-    # Being able to open a calendar does not open its draft or private events.
+    # Being able to open a calendar does not open its draft or private events, nor others' held ones.
     def visible_calendar_events
       visible = policy_scope(BetterTogether::Event).except(:includes, :preload, :eager_load, :order)
                                                    .reselect(BetterTogether::Event.arel_table[:id])
-      @calendar.events.where(id: visible)
+      BetterTogether::Event.without_held(@calendar.events.where(id: visible), except_author: helpers.current_person)
     end
 
     # simple_calendar's month/week/day grids all read the same params[:start_date]

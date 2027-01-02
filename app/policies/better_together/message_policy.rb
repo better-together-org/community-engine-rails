@@ -3,6 +3,8 @@
 module BetterTogether
   # Access control for conversation messages.
   class MessagePolicy < PlatformRecordPolicy
+    prepend BetterTogether::HeldContentPolicy
+
     def show?
       user.present? && participant?
     end
@@ -22,6 +24,8 @@ module BetterTogether
 
     # Pundit scope for Message visibility within conversations.
     class Scope < PlatformRecordPolicy::Scope
+      prepend BetterTogether::HeldContentScope
+
       def resolve
         return scope.none unless user.present? && agent
 

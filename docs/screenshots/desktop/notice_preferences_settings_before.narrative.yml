@@ -1,0 +1,12 @@
+---
+title: Notification settings before
+audience:
+- end_user
+journey_step: Notification settings before
+callouts:
+- :id: main
+  :title: Notification settings before
+  :description: No switches for platform or community notices.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: notice_preferences_settings_before
+device: desktop

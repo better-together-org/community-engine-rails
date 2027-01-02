@@ -20,14 +20,22 @@ module BetterTogether
           screening_result = screen_message!(message, resolution:, sender:, body_plain:)
           next message unless screening_result.allow_routing?
 
-          routed_record = route_to_target(resolution, sender:, body_plain:)
-          message.update!(routed_record:, status: 'routed') if routed_record.present?
-          message
+          record_outcome(message, resolution, route_to_target(resolution, sender:, body_plain:))
         end
       end
     end
 
     private
+
+    # A reply that was refused leaves no record, so its message is marked rejected.
+    def record_outcome(message, resolution, routed_record)
+      if routed_record.present?
+        message.update!(routed_record:, status: 'routed')
+      elsif resolution.route_kind == 'reply'
+        message.update!(status: 'rejected')
+      end
+      message
+    end
 
     def message_attributes_for(resolution, sender:, body_plain:)
       route_attributes_for(resolution).merge(
@@ -110,10 +118,16 @@ module BetterTogether
     # always a Commentable, matching CommentMailer#added) -- a future notification type that
     # wants to support replies would need its own branch here, not a generic dispatch, since
     # "what does a reply create" is inherently notification-type-specific.
+    # Refused wherever the reply form would refuse; the token then stays unused and nothing is created.
     def create_reply!(token, body_plain:)
-      comment = token.repliable.comments.create!(creator: token.recipient, content: body_plain)
+      reply = ReplyCreator.new(commentable: token.repliable, user: token.recipient.user, content: body_plain)
+      comment = reply.call
+      return unless comment.persisted?
+
       token.consume!
       comment
+    rescue Pundit::NotAuthorizedError
+      nil
     end
 
     def primary_sender = mail_address_from(:from, 'missing sender address')

@@ -18,7 +18,8 @@ RSpec.describe 'Documentation screenshots for platform seed export',
     skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
 
     Current.platform = host_platform
-    BetterTogether::Seeds::ExportJob.perform_now(tenant.id)
+    manager = BetterTogether.user_class.find_by!(email: 'manager@example.test')
+    BetterTogether::Seeds::ExportJob.perform_now(tenant.id, manager.id)
   end
 
   after do
@@ -32,15 +33,16 @@ RSpec.describe 'Documentation screenshots for platform seed export',
       flow: 'platform_seed_export',
       role: 'platform_manager',
       callouts: [
-        { selector: '#seed-export-download-btn', title: 'Download',
-          bullets: ['The packet can be imported when provisioning a platform on another host.'] },
-        { selector: '#seed-export-start-btn', title: 'Prepare export', bullets: ['Builds a fresh packet. Only the newest one is kept.'] }
+        { selector: '#seed-export', title: 'Prepare and download',
+          bullets: ['Download the packet to import it when provisioning a platform on another host.',
+                    'Prepare export builds a fresh packet. Only the newest one is kept.'] }
       ]
     ) do
       capybara_login_as_platform_manager
       visit platform_path(tenant, locale:)
       find('#seed-export').scroll_to(:center)
       expect(page).to have_css('#seed-export-download-btn', wait: 10)
+      expect(page).to have_css('#seed-export-start-btn')
     end
 
     expect(result[:desktop]).to end_with('docs/screenshots/desktop/platform_seed_export.png')

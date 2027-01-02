@@ -1,0 +1,21 @@
+flowchart TD
+  A[Sender writes broadcast] --> B{Policy allows this audience?}
+  B -- no --> X[Refused]
+  B -- "a pick outside the reach" --> X
+  B -- yes --> C[Preview, test to self, recipient count]
+  C --> D{Mailing address set?}
+  D -- no --> X
+  D -- yes --> E{Confirmed once?}
+  E -- no --> C
+  E -- yes --> F{Scheduled?}
+  F -- yes --> G[Wait, can be cancelled]
+  F -- no --> H[Send job claims the broadcast]
+  G --> H
+  H --> R{Sender may still send and address still set?}
+  R -- no --> S[Cancelled]
+  R -- yes --> I[Active members of the audience, narrowed by any picks]
+  I --> J{Kind toggle on?}
+  J -- no --> K[No notice]
+  J -- yes --> L[In-app notice]
+  L --> M{notify_by_email on?}
+  M -- yes --> N[Email with unsubscribe link]

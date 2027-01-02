@@ -16,7 +16,7 @@ module BetterTogether
       system: 'system'
     }, validate: true
 
-    scope :accepted, -> { where.not(accepted_at: nil) }
+    scope :accepted, -> { where.not(accepted_at: nil).where(withdrawn_at: nil) }
     scope :for_participant, lambda { |participant|
       return none unless participant.present?
 
@@ -33,7 +33,7 @@ module BetterTogether
               :agreement_content_digest, presence: true
 
     def current_for_agreement?
-      return false unless accepted_at.present?
+      return false unless accepted_at.present? && withdrawn_at.blank?
       return true unless agreement&.requires_reacceptance?
 
       agreement_content_digest == agreement.acceptance_content_digest

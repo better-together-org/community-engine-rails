@@ -1,0 +1,13 @@
+---
+title: Choose your notices
+audience:
+- end_user
+journey_step: Choose your notices
+callouts:
+- :id: main
+  :title: Choose your notices
+  :description: One switch for each kind of notice. Off stops it in the app and by
+    email.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: notice_preferences_settings
+device: mobile

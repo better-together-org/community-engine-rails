@@ -9,7 +9,7 @@ erDiagram
   CONVERSATIONS ||--o{ MESSAGES : "conversation / conversation_id"
   EXT_PERSON ||--o{ MESSAGES : "sender / sender_id"
   EXT_PLATFORM o|--o{ REPORTS : "platform / platform_id"
-  EXT_PERSON ||--o{ REPORTS : "reporter / reporter_id"
+  EXT_PERSON o|--o{ REPORTS : "reporter / reporter_id"
   EXT_PLATFORM o|--o{ SAFETY_ACTIONS : "platform / platform_id"
   SAFETY_CASES ||--o{ SAFETY_ACTIONS : "safety_case / safety_case_id"
   EXT_PERSON ||--o{ SAFETY_ACTIONS : "actor / actor_id"
@@ -49,11 +49,11 @@ erDiagram
     reporter_id uuid
     category string
     harm_level string
+    monitoring_digest string
     reportable_type string
     requested_outcome string
-    private_details text
-    reason text
-    consent_to_contact boolean
+    reviewed_digest string
+    source string
   }
 
   SAFETY_ACTIONS {

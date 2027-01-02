@@ -23,6 +23,7 @@ module BetterTogether
 
       agreement_participant.assign_attributes(
         accepted_at:,
+        withdrawn_at: nil,
         acceptance_method:,
         audit_context: normalized_audit_context
       )

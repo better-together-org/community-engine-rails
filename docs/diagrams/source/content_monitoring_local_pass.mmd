@@ -1,0 +1,22 @@
+flowchart TD
+  S[Member text is saved] --> P{Provider chosen: self-hosted, or shared content with consent?}
+  P -- yes --> J[Job sends the words and a random reference, signed]
+  J -- service down --> UN[Marked unscanned and retried; nothing held]
+  J -- verdict, at once or by signed callback --> ONCE{First verdict, and words unchanged?}
+  ONCE -- flagged --> R
+  ONCE -- clean or repeat --> N
+  S --> K{Planting, or no active rule on the platform?}
+  K -- yes --> N[Nothing happens]
+  K -- no --> M[Match words, phrases, link domains and spam signals, in every language]
+  M -- no match --> N
+  M -- match --> D{Same matches already flagged?}
+  D -- yes --> N
+  D -- no --> R[One report for the record, no reporter, no copy of the words]
+  R --> C[Safety case, reopened if closed]
+  C --> V[Reviewers notified as for any report]
+  R --> H{Severe match on a post, reply, message, event, page, offer, request, upload or broadcast?}
+  H -- yes --> W[Held: only the writer can read it, no notices or live updates, writer told]
+  H -- no --> Q[Stays visible, queued]
+  W --> L[Reviewer asks to read the flagged text; the reading is noted on the case]
+  L -- release --> P[Visible again, case closed with no action]
+  L -- uphold --> U[Stays held, case resolved]

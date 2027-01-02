@@ -1,0 +1,11 @@
+{
+  "name": "broadcast_compose_plain",
+  "device": "desktop",
+  "url": "/en/broadcasts/new?community_id=17a57ee6-84fc-46e4-a4af-878b9aa17faa",
+  "title": "New announcement | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_compose",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb"
+}

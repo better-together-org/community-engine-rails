@@ -47,6 +47,7 @@ module BetterTogether
     end
 
     def broadcast_to_recipients(message, recipients)
+      recipients = recipients.select { |recipient| recipient == message.sender } if message.held?
       recipients.each do |recipient|
         html = ApplicationController.render(
           partial: 'better_together/messages/message',

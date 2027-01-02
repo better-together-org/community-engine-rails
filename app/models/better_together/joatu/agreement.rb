@@ -9,6 +9,9 @@ module BetterTogether
       include BetterTogether::Privacy
       include Metrics::Viewable
       include BetterTogether::Reportable
+      include Monitorable
+
+      monitors :terms, :value
 
       STATUS_VALUES = {
         pending: 'pending',

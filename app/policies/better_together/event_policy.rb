@@ -3,6 +3,8 @@
 module BetterTogether
   # Access control for calendars
   class EventPolicy < PlatformRecordPolicy
+    prepend BetterTogether::HeldContentPolicy
+
     include SelfServicePublishablePolicy
     include EventHostAuthorizable
 
@@ -82,6 +84,8 @@ module BetterTogether
 
     # Filtering and sorting for calendars according to permissions and context
     class Scope < PlatformRecordPolicy::Scope
+      prepend BetterTogether::HeldContentScope
+
       include PlatformEditorialContent
 
       def resolve

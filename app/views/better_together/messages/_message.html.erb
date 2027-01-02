@@ -22,6 +22,9 @@
 			<div class="message-bubble p-3 rounded" data-controller="better-together--message_visibility"
 				data-message-id="<%= message.id %>" data-read-status="<%= read_status %>">
 				<%= message.content %>
+				<% if message.held? %>
+					<p class="small fst-italic mb-0 message-held"><%= t('better_together.monitoring_rules.held') %></p>
+				<% end %>
 			</div>
 		</div>
 	</div>
