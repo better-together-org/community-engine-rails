@@ -14,6 +14,25 @@
                    data: { controller: 'better_together--slim-select' } %>
   </div>
 
+  <fieldset class="events-block-card-options mb-3">
+    <legend class="fs-6"><%= t('better_together.content.blocks.events_block.card_options') %></legend>
+    <%= label_tag "#{scope}[card_image_shape]", t('better_together.content.blocks.events_block.card_image_shape'), class: 'form-label' %>
+    <%= select_tag "#{scope}[card_image_shape]",
+                   options_for_select(BetterTogether::Content::EventsBlock::CARD_IMAGE_SHAPES.map { |shape|
+                     [t("better_together.content.blocks.events_block.shapes.#{shape}"), shape]
+                   }, block.card_image_shape),
+                   class: 'form-select mb-2' %>
+    <% BetterTogether::Content::EventsBlock::CARD_TOGGLES.each_key do |name| %>
+      <div class="form-check">
+        <%= hidden_field_tag "#{scope}[#{name}]", 'false', id: nil %>
+        <%= check_box_tag "#{scope}[#{name}]", 'true', block.public_send(name) == 'true',
+                          class: 'form-check-input', id: "#{temp_id}_#{name}" %>
+        <%= label_tag "#{temp_id}_#{name}", t("better_together.content.blocks.events_block.#{name}"),
+                      class: 'form-check-label' %>
+      </div>
+    <% end %>
+  </fieldset>
+
   <%= render partial: 'better_together/content/blocks/fields/shared/resource_block_fields',
              locals: { block:, scope:, temp_id:, resource_class: BetterTogether::Event } %>
 </div>

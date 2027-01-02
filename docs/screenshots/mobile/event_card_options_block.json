@@ -1,0 +1,55 @@
+{
+  "name": "event_card_options_block",
+  "device": "mobile",
+  "url": "/en/host/content/blocks/3adf84b5-b862-404b-b9e7-ce3646f8eefd/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_card_options",
+  "flow": "event_card_options_block",
+  "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb",
+  "callouts": [
+    {
+      "selector": ".events-block-card-options",
+      "title": "Event card settings",
+      "bullets": [
+        "Choose the picture shape and what each card shows."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 521.78125,
+        "width": 461.0,
+        "height": 214.0,
+        "right": 473.0,
+        "bottom": 735.78125,
+        "center_x": 242.5,
+        "center_y": 628.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 521.78125,
+        "width": 461.0,
+        "height": 214.0,
+        "right": 473.0,
+        "bottom": 735.78125,
+        "center_x": 242.5,
+        "center_y": 628.78125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Event card settings"
+        ],
+        "body_lines": [
+          "• Choose the picture shape and what",
+          "each card shows."
+        ]
+      }
+    }
+  ]
+}

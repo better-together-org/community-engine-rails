@@ -1,0 +1,55 @@
+{
+  "name": "event_date_precision_form",
+  "device": "desktop",
+  "url": "/en/events/7eb9a9d8-8105-406c-962e-b4f85c4e68b7/edit",
+  "title": "Edit Autumn gathering | Events | Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_date_precision",
+  "flow": "date_choice",
+  "source_spec": "./spec/docs_screenshots/better_together/event_date_precision_spec.rb",
+  "callouts": [
+    {
+      "selector": "#event-date-precision",
+      "title": "How the date is shown",
+      "bullets": [
+        "Choose date and time, date only, or year only."
+      ],
+      "target": {
+        "x": 390.0,
+        "y": 405.0,
+        "width": 990.0,
+        "height": 111.0,
+        "right": 1380.0,
+        "bottom": 516.0,
+        "center_x": 885.0,
+        "center_y": 460.5
+      },
+      "avoid": {
+        "x": 390.0,
+        "y": 405.0,
+        "width": 990.0,
+        "height": 111.0,
+        "right": 1380.0,
+        "bottom": 516.0,
+        "center_x": 885.0,
+        "center_y": 460.5
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 92,
+        "title_lines": [
+          "How the date is shown"
+        ],
+        "body_lines": [
+          "• Choose date and time, date",
+          "only, or year only."
+        ]
+      }
+    }
+  ]
+}

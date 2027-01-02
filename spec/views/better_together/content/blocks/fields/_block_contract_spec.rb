@@ -22,7 +22,9 @@ RSpec.describe 'better_together/content/blocks/fields/_block.html.erb' do
     }.freeze
   end
   let(:internal_localized_fields) do
-    { 'BetterTogether::Content::NavigationAreaBlock' => %w[view_more_url] }.freeze
+    { 'BetterTogether::Content::NavigationAreaBlock' => %w[view_more_url],
+      # Renders only a style element, so it cannot be a page tab (Block#tab_capable?).
+      'BetterTogether::Content::Css' => %w[tab_label] }.freeze
   end
 
   before do

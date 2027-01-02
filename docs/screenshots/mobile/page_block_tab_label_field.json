@@ -1,0 +1,55 @@
+{
+  "name": "page_block_tab_label_field",
+  "device": "mobile",
+  "url": "/en/host/content/blocks/624627f7-1238-48a4-9eea-fe0c833ea069/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "page_block_tabs",
+  "flow": "page_block_tab_label_field",
+  "source_spec": "./spec/docs_screenshots/better_together/page_block_tabs_spec.rb",
+  "callouts": [
+    {
+      "selector": ".block-tab-label-field",
+      "title": "Tab label",
+      "bullets": [
+        "Neighbouring labelled blocks become tabs."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 516.78125,
+        "width": 461.0,
+        "height": 223.0,
+        "right": 473.0,
+        "bottom": 739.78125,
+        "center_x": 242.5,
+        "center_y": 628.28125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 516.78125,
+        "width": 461.0,
+        "height": 223.0,
+        "right": 473.0,
+        "bottom": 739.78125,
+        "center_x": 242.5,
+        "center_y": 628.28125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Tab label"
+        ],
+        "body_lines": [
+          "• Neighbouring labelled blocks become",
+          "tabs."
+        ]
+      }
+    }
+  ]
+}

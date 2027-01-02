@@ -1,7 +1,7 @@
 <%# locals: (pdf_reader_block:) -%>
 <% upload = pdf_reader_block.upload %>
 <%= render layout: 'better_together/content/blocks/block', locals: { block: pdf_reader_block } do %>
-  <% if upload.nil? || !upload.attached? || !policy(upload).download? %>
+  <% if upload.nil? || !upload.attached? || !policy(upload).download? || !upload.content_security_releasable? %>
     <p class="pdf-reader-block__empty text-muted">
       <%= t('better_together.content.blocks.pdf_reader_block.empty') %>
     </p>

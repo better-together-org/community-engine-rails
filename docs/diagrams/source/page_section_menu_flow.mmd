@@ -1,0 +1,6 @@
+flowchart TD
+  page["A page is shown"] --> nav{"Does it have a section menu?"}
+  nav -->|No| plain["Breadcrumbs, title, content"]
+  nav -->|Yes| place{"Section menu position"}
+  place -->|Beside the page| side["Breadcrumbs, title, then content with a side column"]
+  place -->|Band| band["Band: section name and visible items, then breadcrumbs, title, content"]

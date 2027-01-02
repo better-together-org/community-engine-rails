@@ -466,3 +466,38 @@
   margin-right: auto;
   max-width: 360px;
 }
+
+// Cards: picture above the words, or beside them from the sm breakpoint.
+.bt-card__picture {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 1rem 1rem 0;
+}
+
+@media (min-width: 576px) {
+  .bt-card--start,
+  .bt-card--end {
+    align-items: flex-start;
+    flex-direction: row;
+
+    > .bt-card__picture { padding: 1rem; width: 9rem; }
+  }
+
+  .bt-card--end { flex-direction: row-reverse; }
+}
+
+.page-card-grid .content-block { height: 100%; }
+
+// A picture set beside the words after it. Narrow screens keep it full width.
+@media (min-width: 768px) {
+  .content-block.bt-picture-beside {
+    margin-bottom: 1rem;
+    max-width: 40%;
+    width: 20rem;
+  }
+
+  .content-block.bt-picture-beside--start { float: inline-start; margin-inline-end: 1.5rem; }
+  .content-block.bt-picture-beside--end { float: inline-end; margin-inline-start: 1.5rem; }
+}

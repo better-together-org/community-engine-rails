@@ -122,7 +122,7 @@ module BetterTogether
         'YouTube' => 'fab fa-youtube',
         'TikTok' => 'fab fa-tiktok',
         'Reddit' => 'fab fa-reddit-alien',
-        'WhatsApp' => 'fab fa-whatsapp'
+        'WhatsApp' => 'fab fa-whatsapp', 'Flickr' => 'fab fa-flickr'
       }
       icon_classes[platform]
     end

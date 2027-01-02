@@ -1,0 +1,15 @@
+---
+title: Controls in dark mode
+audience:
+- organizer
+- developer
+journey_step: Outline buttons and badges stay readable with a dark theme secondary
+  colour.
+callouts:
+- :id: dark_controls
+  :title: Controls in dark mode
+  :description: Outline buttons and badges stay readable with a dark theme secondary
+    colour.
+accessibility_notes: Control text meets WCAG AA contrast.
+slug: theme_dark_controls
+device: desktop

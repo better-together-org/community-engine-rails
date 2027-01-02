@@ -9,6 +9,8 @@ module BetterTogether
     include BlockAttachments
     include Categorizable
     include Creatable
+    include EventDatePrecision
+    include EventMainPage
     include EventHosting
     include EventSeries
     include Federatable
@@ -67,7 +69,7 @@ module BetterTogether
     # past, or cancelled AND upcoming. Prefixed accessors (status_draft?,
     # Event.status_confirmed, ...) avoid colliding with the timing-based
     # `draft` scope and `#draft?` predicate that other callers rely on.
-    STATUS_VALUES = { draft: 'draft', confirmed: 'confirmed', cancelled: 'cancelled' }.freeze
+    STATUS_VALUES = { draft: 'draft', confirmed: 'confirmed', cancelled: 'cancelled', not_held: 'not_held' }.freeze
     enum :status, STATUS_VALUES, prefix: :status
 
     searchable pg_search: {
@@ -113,6 +115,11 @@ module BetterTogether
     before_validation :sync_time_duration_relationship
 
     accepts_nested_attributes_for :event_hosts, allow_destroy: true, reject_if: :all_blank
+
+    # Cancelled or never held: the event does not take place either way.
+    def off?
+      status_cancelled? || status_not_held?
+    end
 
     # Timezone helper methods
 
@@ -170,8 +177,20 @@ module BetterTogether
     # recurring. See Event#refresh_next_occurrence_at!.
     # Lists show sessions, not the series that groups them (see EventSeries).
     scope :upcoming, lambda {
-      where(arel_table[:next_occurrence_at].gteq(Time.current)).where(series: false)
+      where(current_or_upcoming_condition).where(series: false)
     }
+
+    # Day and year events start at 00:00, so they stay upcoming until their last day or year is over.
+    def self.current_or_upcoming_condition(now = Time.current)
+      arel_table[:next_occurrence_at].gteq(now)
+                                     .or(arel_table[:date_precision].not_eq('time').and(arel_table[:ends_at].gteq(now)))
+    end
+
+    def self.past_occurrence_condition(now = Time.current)
+      over = arel_table[:date_precision].eq('time').or(arel_table[:ends_at].eq(nil)).or(arel_table[:ends_at].lt(now))
+
+      arel_table[:next_occurrence_at].lt(now).and(over)
+    end
 
     scope :ongoing, lambda {
       now = Time.current
@@ -235,7 +254,7 @@ module BetterTogether
 
     def self.permitted_attributes(id: false, destroy: false)
       super + %i[
-        starts_at ends_at duration_minutes registration_url timezone status end_condition_error
+        starts_at ends_at date_precision main_page_id duration_minutes registration_url timezone status end_condition_error
         exception_dates_error
       ] + [
         {
@@ -346,7 +365,7 @@ module BetterTogether
 
     # Check if event requires reminder scheduling
     def requires_reminder_scheduling?
-      starts_at.present? && attendees.reload.any?
+      starts_at.present? && !dated_to_year? && attendees.reload.any?
     end
 
     # Get significant changes for notifications
@@ -532,7 +551,7 @@ module BetterTogether
 
     # Check if we should schedule reminders after commit (for creates with attendees)
     def should_schedule_reminders_after_commit?
-      starts_at.present? && attendees.reload.any?
+      starts_at.present? && !dated_to_year? && attendees.reload.any?
     end
 
     def ends_at_after_starts_at

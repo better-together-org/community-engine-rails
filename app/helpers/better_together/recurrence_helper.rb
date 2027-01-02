@@ -127,13 +127,16 @@ module BetterTogether
       occurrences = schedulable.occurrences_between(Time.current, 1.year.from_now).take(count)
 
       content_tag(:ul, class: 'list-unstyled', id: 'event-upcoming-sessions') do
-        occurrences.map { |occurrence| occurrence_list_item(occurrence) }.join.html_safe
+        occurrences.map { |occurrence| occurrence_list_item(occurrence, schedulable) }.join.html_safe
       end
     end
 
-    def occurrence_list_item(occurrence)
+    def occurrence_list_item(occurrence, schedulable)
       content_tag(:li, id: "event-session-#{occurrence.date.iso8601}", class: 'event-session-item') do
-        parts = [l(occurrence.starts_at, format: :long)]
+        # A date-only event has no clock time to show.
+        date_only = schedulable.try(:timed?) == false
+        day = occurrence.starts_at
+        parts = [date_only ? schedulable.dates_label(starts: day, ends: day) : l(day, format: :long)]
         if occurrence.cancelled?
           parts << content_tag(:span, t('better_together.events.occurrences.cancelled_badge'),
                                class: 'badge text-bg-secondary event-session-cancelled-badge ms-2')

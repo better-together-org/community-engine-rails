@@ -37,11 +37,14 @@ a {
 
   /* Icon Styling */
   &.share-button i.icon {
-    color: white;
+    color: var(--bts-secondary-text, #fff);
   }
   &.share-button i.bg {
     color: var(--bs-secondary);
   }
+
+  &.share-button:hover i.icon,
+  &.share-button:focus i.icon { color: var(--bts-share-hover-icon, #fff); }
 
   /* Hover and Focus Effects */
   &.share-button:hover, &.share-button:focus {
@@ -52,28 +55,28 @@ a {
 
   /* Focus Outline for accessibility */
   &.share-button:focus {
-    outline: 2px solid #000;
+    outline: 2px solid var(--bts-accent, var(--bs-body-color));
     outline-offset: 2px;
   }
 
-  /* Colors for each platform */
+  /* Brand colours, unless the theme sets one hover colour for all */
   &.share-facebook:hover i.bg,
-  &.share-facebook:focus i.bg { color: #3b5998; }
+  &.share-facebook:focus i.bg { color: var(--bts-share-hover, #3b5998); }
 
   &.share-bluesky:hover i.bg,
-  &.share-bluesky:focus i.bg { color: #1185fe; }
+  &.share-bluesky:focus i.bg { color: var(--bts-share-hover, #1185fe); }
 
   &.share-linkedin:hover i.bg,
-  &.share-linkedin:focus i.bg { color: #0077b5; }
+  &.share-linkedin:focus i.bg { color: var(--bts-share-hover, #0077b5); }
 
   &.share-pinterest:hover i.bg,
-  &.share-pinterest:focus i.bg { color: #bd081c; }
+  &.share-pinterest:focus i.bg { color: var(--bts-share-hover, #bd081c); }
 
   &.share-reddit:hover i.bg,
-  &.share-reddit:focus i.bg { color: #ff4500; }
+  &.share-reddit:focus i.bg { color: var(--bts-share-hover, #ff4500); }
 
   &.share-whatsapp:hover i.bg,
-  &.share-whatsapp:focus i.bg { color: #25d366; }
+  &.share-whatsapp:focus i.bg { color: var(--bts-share-hover, #25d366); }
 
 
   /* Responsive design for smaller screens */
@@ -102,10 +105,13 @@ button {
     text-decoration: none;
     transition: background-color 0.3s ease-in-out, transform 0.3s;
 
-    &:focus { outline: 2px solid #000; outline-offset: 2px; }
+    &:focus { outline: 2px solid var(--bts-accent, var(--bs-body-color)); outline-offset: 2px; }
   }
 
-  &.share-button i.icon { color: white; }
+  &.share-button i.icon { color: var(--bts-secondary-text, #fff); }
+
+  &.share-button:hover i.icon,
+  &.share-button:focus i.icon { color: var(--bts-share-hover-icon, #fff); }
   &.share-button i.bg { color: var(--bs-secondary); }
 
   &.share-button:hover,
@@ -115,5 +121,5 @@ button {
   }
 
   &.share-short-link:hover i.bg,
-  &.share-short-link:focus i.bg { color: var(--bs-primary); }
+  &.share-short-link:focus i.bg { color: var(--bts-share-hover, var(--bs-primary)); }
 }

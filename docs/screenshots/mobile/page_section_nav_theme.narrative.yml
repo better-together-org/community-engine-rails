@@ -1,0 +1,20 @@
+---
+title: Section menu colours
+audience:
+- organizer
+- developer
+journey_step: Three optional theme colours.
+callouts:
+- :id: page_section_nav_theme_1
+  :title: Background
+  :description: Fills the band.
+- :id: page_section_nav_theme_2
+  :title: Text
+  :description: Colours the section name and links.
+- :id: page_section_nav_theme_3
+  :title: Border
+  :description: Draws the line under the band.
+accessibility_notes: The band is a named navigation landmark; the current page is
+  marked.
+slug: page_section_nav_theme
+device: mobile

@@ -1,0 +1,97 @@
+{
+  "name": "theme_secondary_fields",
+  "device": "mobile",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_share_buttons",
+  "flow": "theme_secondary_fields",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_share_buttons_spec.rb",
+  "callouts": [
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_secondary)",
+      "title": "Secondary colour",
+      "bullets": [
+        "Optional. Fills the share button circles."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 577.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 647.578125,
+        "center_x": 242.5,
+        "center_y": 612.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 577.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 647.578125,
+        "center_x": 242.5,
+        "center_y": 612.578125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Secondary colour"
+        ],
+        "body_lines": [
+          "• Optional. Fills the share button",
+          "circles."
+        ]
+      }
+    },
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_secondary_text)",
+      "title": "Text on that colour",
+      "bullets": [
+        "Optional. Colours the icons on the circles."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 663.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 733.578125,
+        "center_x": 242.5,
+        "center_y": 698.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 663.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 733.578125,
+        "center_x": 242.5,
+        "center_y": 698.578125
+      },
+      "number": 2,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1397,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Text on that colour"
+        ],
+        "body_lines": [
+          "• Optional. Colours the icons on the",
+          "circles."
+        ]
+      }
+    }
+  ]
+}

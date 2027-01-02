@@ -88,16 +88,25 @@ module BetterTogether
         by_id = entries.index_by(&:id)
         deps = entries.to_h { |e| [e.id, e.refs.values.flatten.map { |r| "#{r['type']}:#{r['key']}" }.select { |id| by_id.key?(id) && id != e.id }] }
         sorted = entries.sort_by { |e| [type_rank.fetch(e.type.to_sym, 999), e.position || 0, e.index] }
+        take_in_dependency_order(sorted, deps)
+      end
+
+      # A set of placed ids keeps each readiness check cheap: packets run to thousands of records.
+      def take_in_dependency_order(pending, deps)
         result = []
-        pending = sorted.dup
+        placed = Set.new
         until pending.empty?
-          ready = pending.find { |e| (deps[e.id] - result.map(&:id)).empty? }
-          unless ready
-            plan.add_error(record: pending.first.id, message: "reference cycle among #{pending.map(&:id).first(5).join(', ')}")
-            break
-          end
-          result << pending.delete(ready)
+          index = pending.index { |e| deps[e.id].all? { |id| placed.include?(id) } }
+          return report_cycle(pending, result) unless index
+
+          result << pending.delete_at(index)
+          placed << result.last.id
         end
+        result
+      end
+
+      def report_cycle(pending, result)
+        plan.add_error(record: pending.first.id, message: "reference cycle among #{pending.map(&:id).first(5).join(', ')}")
         result
       end
 

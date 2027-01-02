@@ -26,6 +26,8 @@ module BetterTogether # :nodoc:
           instance_variable_get("@#{attr}")
         end
 
+        def dates_label = I18n.l(starts_at, format: :long)
+
         def present?
           true
         end

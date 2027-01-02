@@ -1,0 +1,137 @@
+{
+  "name": "theme_accents_page",
+  "device": "mobile",
+  "url": "/en/our-story",
+  "title": "Our story | Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_accents",
+  "flow": "theme_accents_page",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_accents_spec.rb",
+  "callouts": [
+    {
+      "selector": "#main-nav a.nav-link[aria-current=\"page\"]",
+      "title": "Current menu item",
+      "bullets": [
+        "Highlighted in the theme colours."
+      ],
+      "target": {
+        "x": 199.78125,
+        "y": 92.0,
+        "width": 100.4375,
+        "height": 38.0,
+        "right": 300.21875,
+        "bottom": 130.0,
+        "center_x": 250.0,
+        "center_y": 111.0
+      },
+      "avoid": {
+        "x": 199.78125,
+        "y": 92.0,
+        "width": 100.4375,
+        "height": 38.0,
+        "right": 300.21875,
+        "bottom": 130.0,
+        "center_x": 250.0,
+        "center_y": 111.0
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Current menu item"
+        ],
+        "body_lines": [
+          "• Highlighted in the theme colours."
+        ]
+      }
+    },
+    {
+      "selector": "h1",
+      "title": "Heading",
+      "bullets": [
+        "Uses the theme heading colour and size."
+      ],
+      "target": {
+        "x": 24.0,
+        "y": 202.0,
+        "width": 452.0,
+        "height": 38.390625,
+        "right": 476.0,
+        "bottom": 240.390625,
+        "center_x": 250.0,
+        "center_y": 221.1953125
+      },
+      "avoid": {
+        "x": 24.0,
+        "y": 202.0,
+        "width": 452.0,
+        "height": 38.390625,
+        "right": 476.0,
+        "bottom": 240.390625,
+        "center_x": 250.0,
+        "center_y": 221.1953125
+      },
+      "number": 2,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1371,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Heading"
+        ],
+        "body_lines": [
+          "• Uses the theme heading colour and",
+          "size."
+        ]
+      }
+    },
+    {
+      "selector": "#app-footer",
+      "title": "Footer",
+      "bullets": [
+        "Its top border uses the theme colour."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 1039.0,
+        "width": 500.0,
+        "height": 218.0,
+        "right": 500.0,
+        "bottom": 1257.0,
+        "center_x": 250.0,
+        "center_y": 1148.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 1039.0,
+        "width": 500.0,
+        "height": 218.0,
+        "right": 500.0,
+        "bottom": 1257.0,
+        "center_x": 250.0,
+        "center_y": 1148.0
+      },
+      "number": 3,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1491,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Footer"
+        ],
+        "body_lines": [
+          "• Its top border uses the theme colour."
+        ]
+      }
+    }
+  ]
+}

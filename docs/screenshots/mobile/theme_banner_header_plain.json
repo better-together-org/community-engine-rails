@@ -1,0 +1,11 @@
+{
+  "name": "theme_banner_header_plain",
+  "device": "mobile",
+  "url": "/en/users/sign-in",
+  "title": "Sign In | Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_banner_header",
+  "flow": "theme_banner_header",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_banner_header_spec.rb"
+}

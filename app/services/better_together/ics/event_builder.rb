@@ -23,8 +23,7 @@ module BetterTogether
       # @param cal_event [Icalendar::Event] The icalendar event object to populate
       # rubocop:disable-next Metrics/AbcSize
       def build_icalendar_event(cal_event)
-        cal_event.dtstart = icalendar_datetime(schedulable.starts_at)
-        cal_event.dtend = icalendar_datetime(schedulable.ends_at) if schedulable.ends_at
+        add_times(cal_event)
         cal_event.summary = schedulable.name
         cal_event.uid = event_uid
         cal_event.dtstamp = Icalendar::Values::DateTime.new(Time.current.utc)
@@ -45,6 +44,23 @@ module BetterTogether
       private
 
       attr_reader :schedulable
+
+      # All-day events use DATE values; DTEND is the day after the last one.
+      def add_times(cal_event)
+        return add_dates(cal_event) if schedulable.try(:dated_to_day?)
+
+        cal_event.dtstart = icalendar_datetime(schedulable.starts_at)
+        cal_event.dtend = icalendar_datetime(schedulable.ends_at) if schedulable.ends_at
+      end
+
+      def add_dates(cal_event)
+        cal_event.dtstart = icalendar_date(schedulable.starts_at)
+        cal_event.dtend = icalendar_date(schedulable.ends_at || schedulable.starts_at, days_after: 1)
+      end
+
+      def icalendar_date(datetime, days_after: 0)
+        Icalendar::Values::Date.new(datetime.in_time_zone(schedulable.timezone).to_date + days_after)
+      end
 
       # Basic event information: timestamp, UID, and summary
       def basic_event_info

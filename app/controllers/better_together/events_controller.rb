@@ -559,10 +559,22 @@ module BetterTogether
     # for the (normally unreachable) case where starts_at wasn't submitted.
     def recurrence_start_time
       submitted = params.dig(:event, :starts_at)
-      return submitted.is_a?(String) ? Time.zone.parse(submitted) : submitted if submitted.present?
+      return whole_day_anchor(submitted) if submitted.present?
       return @resource.starts_at if @resource&.starts_at
 
       Time.current
+    end
+
+    # A date-only event is stored from the start of its day, so its repeats must start there too.
+    def whole_day_anchor(submitted)
+      time = submitted.is_a?(String) ? Time.zone.parse(submitted) : submitted
+      return time unless submitted_or_current(:date_precision) == 'day'
+
+      time.in_time_zone(ActiveSupport::TimeZone[submitted_or_current(:timezone).to_s] || Time.zone).beginning_of_day
+    end
+
+    def submitted_or_current(attribute)
+      params.dig(:event, attribute).presence || @resource&.public_send(attribute)
     end
 
     def safe_parse_date(value)

@@ -29,6 +29,20 @@ module BetterTogether
                   message: 'must be a valid URL starting with "http" or "https"'
                 }
 
+      # Where the picture sits against the words after it: across the width, or beside them.
+      PLACEMENTS = %w[full start end].freeze
+
+      store_attributes :content_data do
+        placement String, default: 'full'
+      end
+
+      validates :placement, inclusion: { in: PLACEMENTS }
+
+      def inline_classes
+        beside = "bt-picture-beside bt-picture-beside--#{placement}" unless placement == 'full'
+        [super, beside].compact.join(' ')
+      end
+
       # Where the picture leads when clicked: a full http(s) address or a path on this site (`/en/about`).
       # Checked in every locale: a page rendered in French uses the French value, not the first one present.
       LINK_URL_FORMAT = %r{\A(https?://[a-zA-Z0-9\-.]+\.[a-z]{2,}(/\S*)?|/(?!/)\S*)\z}

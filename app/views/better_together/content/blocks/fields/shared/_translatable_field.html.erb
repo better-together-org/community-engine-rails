@@ -22,7 +22,7 @@
         data-locale="<%= locale %>"
         data-better_together--translation-target="tabContent">
 
-        <%= label_tag "#{scope}[#{locale_attribute}]",
+        <%= label_tag "#{dom_id(model)}-#{locale_attribute}",
                       model.class.human_attribute_name(locale_attribute) %>
 
         <%= yield locale_attribute %>

@@ -1,0 +1,17 @@
+---
+title: Width and header layout
+audience:
+- organizer
+- developer
+journey_step: Two optional choices.
+callouts:
+- :id: theme_layout_fields_1
+  :title: Content width
+  :description: How wide page content runs.
+- :id: theme_layout_fields_2
+  :title: Header layout
+  :description: Default, or a banner with social links.
+accessibility_notes: The banner is a named home link; social links are named and keyboard
+  focusable.
+slug: theme_layout_fields
+device: desktop

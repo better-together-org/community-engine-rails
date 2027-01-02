@@ -1,0 +1,11 @@
+{
+  "name": "page_block_tabs_plain",
+  "device": "desktop",
+  "url": "/en/spring-issue",
+  "title": "Spring issue | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "page_block_tabs",
+  "flow": "page_block_tabs_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/page_block_tabs_spec.rb"
+}

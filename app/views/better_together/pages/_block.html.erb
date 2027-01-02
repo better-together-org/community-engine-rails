@@ -1,0 +1,7 @@
+<%# locals: (content_block:) %>
+<% if @viewer_is_page_editor && !content_block.privacy_public? %>
+  <div class="bt-content-block-privacy-badge container my-2">
+    <%= privacy_badge(content_block) %>
+  </div>
+<% end %>
+<%= render content_block %>

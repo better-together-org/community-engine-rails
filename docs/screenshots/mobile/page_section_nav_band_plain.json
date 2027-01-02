@@ -1,0 +1,11 @@
+{
+  "name": "page_section_nav_band_plain",
+  "device": "mobile",
+  "url": "/en/our-story",
+  "title": "Our story | Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "page_section_nav",
+  "flow": "page_section_nav_band",
+  "source_spec": "./spec/docs_screenshots/better_together/page_section_nav_spec.rb"
+}

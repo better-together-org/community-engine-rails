@@ -168,4 +168,15 @@ RSpec.describe BetterTogether::EventSeries do
       expect(found.to_a & [series, session]).to eq([session])
     end
   end
+
+  it 'asks what happens to the sessions when a series is marked not held', :aggregate_failures do
+    session = create(:better_together_event, creator:, session_of: series.identifier, starts_at: first_start,
+                                             ends_at: first_start + 1.hour)
+    series.reload
+
+    expect(series.update(status: 'not_held')).to be(false)
+    series.session_disposition = 'cancel'
+    expect(series.update(status: 'not_held')).to be(true)
+    expect(session.reload).to be_status_not_held
+  end
 end

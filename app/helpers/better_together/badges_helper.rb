@@ -86,7 +86,8 @@ module BetterTogether
       # Map event status values to Bootstrap text-bg-* styles. Consumers can override by passing `style:`.
       event_status_style_map = {
         'draft' => 'warning',
-        'cancelled' => 'danger'
+        'cancelled' => 'danger',
+        'not_held' => 'secondary'
       }
 
       chosen_style = style || event_status_style_map[event_status_key] || 'primary'

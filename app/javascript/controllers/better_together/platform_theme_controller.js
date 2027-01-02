@@ -1,7 +1,9 @@
 import { Controller } from "@hotwired/stimulus"
 
 const COLOR_KEYS = ["primary", "primary_text", "accent", "accent_dark", "page_bg", "band", "body_text", "link",
-                    "navbar_bg", "navbar_link", "footer_bg", "footer_link"]
+                    "navbar_bg", "navbar_link", "footer_bg", "footer_link", "section_nav_bg", "section_nav_text", "section_nav_border",
+                    "secondary", "secondary_text",
+                    "nav_active_bg", "nav_active_text", "footer_border", "heading"]
 const FONTS = {
   system: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   tahoma: "Tahoma, Verdana, Segoe, sans-serif",
@@ -10,10 +12,12 @@ const FONTS = {
 }
 const RADII = { none: "0", small: "0.25rem", medium: "0.5rem", large: "1rem" }
 // Only mode settings, not theme content: Apply, Clear and the "custom" status leave these alone.
+// Layout choices are not part of a colour preset, so applying one leaves them alone.
+const LAYOUT_KEYS = ["heading_size", "email_link_icon", "content_width", "header_layout"]
 const MODE_KEYS = ["dark_mode", "default_mode"]
 // Pairs checked in the contrast list: foreground, background, minimum ratio.
 const PAIRS = [["primary_text", "primary", 4.5], ["navbar_link", "navbar_bg", 4.5], ["footer_link", "footer_bg", 4.5],
-               ["body_text", "page_bg", 4.5], ["body_text", "band", 4.5], ["link", "page_bg", 4.5], ["link", "band", 4.5],
+               ["body_text", "page_bg", 4.5], ["body_text", "band", 4.5], ["section_nav_text", "section_nav_bg", 4.5], ["secondary_text", "secondary", 4.5], ["nav_active_text", "nav_active_bg", 4.5], ["heading", "page_bg", 4.5], ["link", "page_bg", 4.5], ["link", "band", 4.5],
                ["accent_dark", "page_bg", 4.5], ["accent", "page_bg", 3]]
 // Backdrop for the dark preview when a token is unset (Bootstrap 5.3 dark surfaces).
 const DARK_FALLBACK = { page_bg: "#212529", band: "#2b3035", body_text: "#dee2e6", link: "#6ea8fe", navbar_bg: "#212529",
@@ -230,7 +234,7 @@ export default class extends Controller {
     const { id, name, tokens } = this.previewing
     this.inputTargets.forEach((input) => {
       const key = input.dataset.key
-      if (MODE_KEYS.includes(key)) return
+      if (MODE_KEYS.includes(key) || (LAYOUT_KEYS.includes(key) && !tokens[key])) return
       if (key === "dark_source") input.value = tokens.dark_source || "derive"
       else input.value = key === "preset" ? id : (tokens[key] || "")
     })

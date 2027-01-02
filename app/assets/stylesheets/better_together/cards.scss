@@ -89,3 +89,9 @@
     text-align: start;
   }
 }
+
+// A poster or book cover: tall, and shown whole.
+.card-img-top.card-img-portrait {
+  aspect-ratio: 17 / 22;
+  object-fit: contain;
+}

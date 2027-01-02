@@ -2,6 +2,28 @@
 
 module BetterTogether
   module SidebarNavHelper # rubocop:todo Style/Documentation
+    # Top-level items the viewer may see, each with its visible children.
+    def section_nav_items(nav)
+      items = nav.navigation_items.positioned.includes(:string_translations, linkable: %i[string_translations])
+                 .select { |item| navigation_item_visible_for?(item, platform: nav.platform) }
+      children = items.group_by(&:parent_id)
+      items.reject(&:parent_id).map { |item| [item, children[item.id] || []] }
+    end
+
+    def section_nav_target?(item)
+      item.linkable.present? || item.route_name.present? || item[:url].present?
+    end
+
+    def section_nav_active?(item, children, current_page)
+      [item, *children].any? { |entry| entry.linkable == current_page }
+    end
+
+    def section_nav_link(item, current_page, **)
+      target = item.linkable.is_a?(BetterTogether::Page) ? render_page_path(item.linkable.slug) : item.url
+      current = item.linkable == current_page
+      link_to(item.title, target, **, 'aria-current': ('page' if current))
+    end
+
     # rubocop:todo-next Metrics/MethodLength
     def render_sidebar_nav(nav:, current_page:) # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
       # Generate a unique cache key for the navigation

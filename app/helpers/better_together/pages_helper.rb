@@ -60,6 +60,47 @@ module BetterTogether
       ]
     end
 
+    # A run of neighbouring blocks with a tab label becomes [:tabs, { label => blocks }] when it holds at least two
+    # labels; every other block stays [:block, block]. Blocks sharing a label share its tab.
+    def page_block_groups(blocks)
+      blocks.chunk_while { |a, b| same_group?(a, b) }.flat_map { |run| tab_group(run) }
+    end
+
+    def same_group?(first, second)
+      keys = [tab_key(first), tab_key(second)]
+      keys.all?(&:present?) || (keys.none?(&:present?) && card?(first) && card?(second))
+    end
+
+    def tab_group(run)
+      tabs = run.group_by { |block| tab_key(block) }
+      return card_groups(run) unless tabs.keys.compact.size > 1
+
+      # Two labels can translate to one title; they then share a tab rather than one dropping out.
+      titled = tabs.each_with_object({}) { |(key, grouped), all| (all[tab_title(grouped, key)] ||= []).concat(grouped) }
+      [[:tabs, titled]]
+    end
+
+    # Two or more neighbouring cards become [:cards, blocks], shown as a grid.
+    def card_groups(blocks)
+      blocks.chunk_while { |a, b| card?(a) && card?(b) }
+            .flat_map { |run| run.size > 1 ? [[:cards, run]] : run.map { |block| [:block, block] } }
+    end
+
+    def card?(block)
+      block.is_a?(BetterTogether::Content::CardBlock)
+    end
+
+    # Group on the default language's label, so a partly translated page keeps the same tabs in every language.
+    def tab_key(block)
+      return unless block.tab_capable?
+
+      block.tab_label(locale: I18n.default_locale).presence || block.tab_label.presence
+    end
+
+    def tab_title(blocks, key)
+      blocks.filter_map { |block| block.tab_label(fallback: false).presence }.first || key
+    end
+
     def page_show_cache_key(page)
       [
         'page-show',
@@ -68,13 +109,24 @@ module BetterTogether
         page.page_blocks.maximum(:updated_at),
         page.blocks.maximum(:updated_at),
         page.contributions.maximum(:updated_at),
-        [page_dynamic_cache_stamp(page), media_url_cache_context],
+        page_content_stamp(page),
         page.sidebar_nav&.cache_key_with_version,
         (breadcrumb_trail_cache_key(page) if respond_to?(:breadcrumb_trail_cache_key, true)),
         page_visibility_cache_context,
         I18n.locale,
-        'v8'
+        'v10'
       ]
+    end
+
+    def page_content_stamp(page)
+      [page_dynamic_cache_stamp(page), media_url_cache_context, page_tab_stamp(page)]
+    end
+
+    # Tab labels are translations, so editing one changes no block timestamp.
+    def page_tab_stamp(page)
+      page.content_blocks.map do |block|
+        [block.id, block.try(:tab_label), block.try(:tab_label, locale: I18n.default_locale)]
+      end
     end
 
     # What the page's record-listing blocks (posts, events, people, communities) hold right now for this viewer,

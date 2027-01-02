@@ -58,8 +58,8 @@ module BetterTogether # :nodoc:
         expect(described_class.new.status).to eq('draft')
       end
 
-      it 'exposes draft, confirmed, and cancelled values' do
-        expect(described_class.statuses.values).to contain_exactly('draft', 'confirmed', 'cancelled')
+      it 'exposes draft, confirmed, cancelled and not held values' do
+        expect(described_class.statuses.values).to contain_exactly('draft', 'confirmed', 'cancelled', 'not_held')
       end
 
       it 'uses prefixed accessors so the timing-derived draft scope is preserved' do

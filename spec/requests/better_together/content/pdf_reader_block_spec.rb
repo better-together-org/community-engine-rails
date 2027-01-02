@@ -36,6 +36,15 @@ RSpec.describe 'PDF reader block' do
       expect(html).to have_css("a.pdf-reader-block__download[href^='/f/#{upload.id}/download']")
     end
 
+    context 'when the malware scan holds the file' do
+      before { allow(BetterTogether::ContentSecurity::BlobAccessPolicy).to receive(:download_allowed_for_record?).and_return(false) }
+
+      it 'offers no link to it', :aggregate_failures do
+        expect(html).to have_css('.pdf-reader-block__empty')
+        expect(html).to have_no_css('a.pdf-reader-block__open, a.pdf-reader-block__download')
+      end
+    end
+
     context 'when the file is private' do
       let(:privacy) { 'private' }
 

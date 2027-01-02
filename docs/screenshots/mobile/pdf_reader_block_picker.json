@@ -1,0 +1,55 @@
+{
+  "name": "pdf_reader_block_picker",
+  "device": "mobile",
+  "url": "/en/host/content/blocks/90a95583-13ff-4d68-8d22-aff8935b644c/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "pdf_reader_block",
+  "flow": "pdf_reader_block_picker",
+  "source_spec": "./spec/docs_screenshots/better_together/pdf_reader_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".ss-content[class*=\"ss-open\"]",
+      "title": "Choose a PDF",
+      "bullets": [
+        "Pick an uploaded or imported PDF from the list."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 694.78125,
+        "width": 461.0,
+        "height": 164.0,
+        "right": 473.0,
+        "bottom": 858.78125,
+        "center_x": 242.5,
+        "center_y": 776.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 694.78125,
+        "width": 461.0,
+        "height": 164.0,
+        "right": 473.0,
+        "bottom": 858.78125,
+        "center_x": 242.5,
+        "center_y": 776.78125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Choose a PDF"
+        ],
+        "body_lines": [
+          "• Pick an uploaded or imported PDF from",
+          "the list."
+        ]
+      }
+    }
+  ]
+}

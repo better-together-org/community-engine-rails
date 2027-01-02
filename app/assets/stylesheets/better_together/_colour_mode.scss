@@ -26,3 +26,20 @@
 // Block picker tiles: a tile and glyph pair that inverts with the mode and keeps AA contrast.
 .bt-picker-tile { color: var(--bs-tertiary-bg); }
 .bt-picker-glyph { color: var(--bs-body-color); }
+
+// Bootstrap keeps the same blue and grey for these in dark mode, which fails AA on dark surfaces.
+// :where() adds no specificity, so a platform theme's own button colours still win.
+:where([data-bs-theme='dark']) .btn-outline-primary {
+  --bs-btn-color: var(--bs-primary-text-emphasis);
+  --bs-btn-border-color: var(--bs-primary-text-emphasis);
+  --bs-btn-disabled-color: var(--bs-primary-text-emphasis);
+}
+
+:where([data-bs-theme='dark']) .btn-outline-secondary {
+  --bs-btn-color: var(--bs-secondary-text-emphasis);
+  --bs-btn-border-color: var(--bs-secondary-text-emphasis);
+}
+
+[data-bs-theme='dark'] .card-title .text-primary {
+  color: var(--bs-link-color) !important;
+}

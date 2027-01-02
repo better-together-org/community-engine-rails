@@ -1,0 +1,11 @@
+{
+  "name": "theme_accents_page_plain",
+  "device": "desktop",
+  "url": "/en/our-story",
+  "title": "Our story | Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "theme_accents",
+  "flow": "theme_accents_page",
+  "source_spec": "./spec/docs_screenshots/better_together/theme_accents_spec.rb"
+}

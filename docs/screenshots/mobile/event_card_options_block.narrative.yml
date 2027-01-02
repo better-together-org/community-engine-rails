@@ -1,0 +1,13 @@
+---
+title: Event card settings
+audience:
+- organizer
+- developer
+journey_step: Choose the picture shape and what each card shows.
+callouts:
+- :id: event_card_options_block
+  :title: Event card settings
+  :description: Choose the picture shape and what each card shows.
+accessibility_notes: Links stay keyboard reachable; choices are labelled controls.
+slug: event_card_options_block
+device: mobile

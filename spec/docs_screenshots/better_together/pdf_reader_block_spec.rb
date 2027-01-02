@@ -10,6 +10,8 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
                :skip_host_setup,
                retry: 0,
                type: :feature do
+  include BetterTogether::CapybaraFeatureHelpers
+
   let(:locale) { I18n.default_locale }
   let(:host_platform) do
     configure_host_platform.tap { |platform| platform.update!(privacy: 'public', host_url: 'http://www.example.com') }
@@ -23,6 +25,14 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
   let(:page_record) do
     create(:better_together_page, title: 'Spring newsletter', privacy: 'public', published_at: 1.day.ago).tap do |page|
       page.page_blocks.create!(block: create(:content_pdf_reader_block, upload:, label_en: 'Spring newsletter'))
+    end
+  end
+
+  # An imported file has no uploader, so it is offered only to those who manage the platform.
+  let(:imported) do
+    create(:better_together_upload, creator: nil, privacy: 'public', platform: host_platform,
+                                    name: 'Imported newsletter, issue 1').tap do |record|
+      record.file.attach(io: StringIO.new(sample_pdf), filename: 'issue-1.pdf', content_type: 'application/pdf')
     end
   end
 
@@ -61,11 +71,14 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
     objects.each_with_index.map { |o, i| pdf.bytesize.tap { pdf << "#{i + 1} 0 obj\n#{o}\nendobj\n" } }
   end
 
-  # Narrow screens follow the link to the full-window viewer, so only wide ones open it on the page.
+  # Narrow screens follow the link to the full-window viewer; wide ones open it on the page.
   def show
     visit "/#{locale}/#{page_record.slug}"
     expect(page).to have_css('.pdf-reader-block[data-ready]', wait: 10)
-    open_reader if page.evaluate_script('window.innerWidth') > 700
+    return open_reader if page.evaluate_script('window.innerWidth') > 700
+
+    click_link 'Read online'
+    expect(page).to have_css('#viewerContainer .textLayer span', text: 'Spring newsletter', wait: 20)
   end
 
   def open_reader
@@ -75,27 +88,54 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
     page.execute_script("window.scrollBy({top: -60, behavior: 'instant'})")
   end
 
-  def capture(name, **, &)
+  def visit_picker
+    imported
+    capybara_login_as_platform_manager
+    visit better_together.edit_content_block_path(page_record.blocks.first, locale:)
+    expect(page).to have_css('.pdf-reader-block-fields .ss-main', wait: 10)
+    scroll_to(find('.pdf-reader-block-fields'), align: :top)
+    open_picker
+  end
+
+  def open_picker
+    find('.pdf-reader-block-fields .ss-main').click
+    expect(page).to have_css('.ss-content[class*="ss-open"] .ss-option', text: 'Imported newsletter, issue 1')
+    sleep 1
+  end
+
+  def capture(name, device: :both, **, &)
     BetterTogether::CapybaraScreenshotEngine.capture(
-      name, device: :both,
+      name, device:,
             metadata: { locale:, role: 'guest', feature_set: 'pdf_reader_block', flow: name,
                         source_spec: self.class.metadata[:file_path] },
             **, &
     )
   end
 
+  def annotation(id, selector, title, text)
+    { callouts: [{ id:, selector:, title:, bullets: [text] }],
+      narrative: { title:, audience: %w[community_member platform_organizer], journey_step: text,
+                   callouts: [{ id:, title:, description: text }],
+                   accessibility_notes: 'The button reports whether the reader is open and the frame is titled.' } }
+  end
+
   it 'captures the reader' do # rubocop:disable RSpec/NoExpectationExample
-    bullet = 'Read on the page, download, or go full screen.'
-    capture('pdf_reader_block',
-            callouts: [{ id: 'actions', selector: '.pdf-reader-block__actions', title: 'PDF reader', bullets: [bullet] }],
-            narrative: { title: 'PDF reader block', audience: %w[community_member platform_organizer],
-                         journey_step: 'Read a PDF', callouts: [{ id: 'actions', title: 'PDF reader', description: bullet }],
-                         accessibility_notes: 'The button reports whether the reader is open and the frame is titled.' }) do
-      show
-    end
+    capture('pdf_reader_block', device: :desktop,
+                                **annotation('actions', '.pdf-reader-block__actions', 'PDF reader',
+                                             'Read on the page, download, or go full screen.')) { show }
+    capture('pdf_reader_block', device: :mobile,
+                                **annotation('viewer', '#viewerContainer', 'PDF reader on small screens',
+                                             'Read online opens the file in the full-window viewer.')) { show }
   end
 
   it 'captures the plain reader' do # rubocop:disable RSpec/NoExpectationExample
     capture('pdf_reader_block_plain') { show }
+  end
+
+  it 'captures the file picker on the block editor' do # rubocop:disable RSpec/NoExpectationExample
+    capture(ENV.fetch('PICKER_SHOT', 'pdf_reader_block_picker'),
+            **annotation('picker', '.ss-content[class*="ss-open"]', 'Choose a PDF',
+                         'Pick an uploaded or imported PDF from the list.')) { visit_picker }
+    capture('pdf_reader_block_picker_plain') { visit_picker }
   end
 end

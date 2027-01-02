@@ -2,7 +2,7 @@
 <%- scope = local_assigns[:scope] ? local_assigns[:scope] : BetterTogether::Content::Block.block_name %>
 <% library_images = BetterTogether::Content::MediaLibrary.new(person: current_person, platform: Current.platform).entries %>
 <div class="image-fields" data-controller="better_together--image-preview better_together--image-library">
-  <%= label_tag do %>
+  <%= label_tag "#{scope}[media]" do %>
     <%= block.class.human_attribute_name('media') %>
     <% if block.media.attached? %>
       : <%= block.media.filename %>
@@ -81,6 +81,15 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="mb-3 image-placement-field">
+    <%= label_tag "#{scope}[placement]", t('better_together.content.blocks.fields.image.placement'), class: 'form-label' %>
+    <%= select_tag "#{scope}[placement]",
+                   options_for_select(BetterTogether::Content::Image::PLACEMENTS.map { |value| [t("better_together.content.blocks.fields.image.placements.#{value}"), value] },
+                                      block.placement),
+                   class: 'form-select' %>
+    <small class="form-text text-muted"><%= t('better_together.content.blocks.fields.image.placement_help') %></small>
   </div>
 
   <div class="row row-cols-1 row-cols-sm-2 align-items-end">

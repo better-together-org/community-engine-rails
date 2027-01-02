@@ -1,0 +1,25 @@
+---
+title: Menu, footer and heading
+audience:
+- organizer
+- developer
+journey_step: Optional colours and choices.
+callouts:
+- :id: theme_accents_fields_1
+  :title: Menu highlight
+  :description: Behind the current menu item.
+- :id: theme_accents_fields_2
+  :title: Menu highlight text
+  :description: Text of the current menu item.
+- :id: theme_accents_fields_3
+  :title: Footer border
+  :description: Line along the top of the footer.
+- :id: theme_accents_fields_4
+  :title: Heading colour
+  :description: Colour of page headings.
+- :id: theme_accents_fields_5
+  :title: Heading size
+  :description: Default or compact headings.
+accessibility_notes: The current menu item is marked by aria-current and by colour.
+slug: theme_accents_fields
+device: mobile

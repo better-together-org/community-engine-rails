@@ -148,6 +148,13 @@
           <%= page.errors[:sidebar_nav_id].join(", ") %>
         </div>
       <% end %>
+
+      <div id="page-section-nav-placement" class="mt-3">
+        <%= form.label :section_nav_placement, t('better_together.pages.section_nav.placement_label'), class: 'form-label', for: 'page_section_nav_placement' %>
+        <%= form.select :section_nav_placement,
+              BetterTogether::Page.section_nav_placements.keys.map { |value| [t("better_together.pages.section_nav.placements.#{value}"), value] },
+              {}, class: 'form-select', id: 'page_section_nav_placement' %>
+      </div>
     </div>
   </div>
 

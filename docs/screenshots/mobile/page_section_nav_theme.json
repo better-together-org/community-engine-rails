@@ -1,0 +1,136 @@
+{
+  "name": "page_section_nav_theme",
+  "device": "mobile",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "platform_organizer",
+  "feature_set": "page_section_nav",
+  "flow": "page_section_nav_theme",
+  "source_spec": "./spec/docs_screenshots/better_together/page_section_nav_spec.rb",
+  "callouts": [
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_section_nav_bg)",
+      "title": "Background",
+      "bullets": [
+        "Fills the band."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 577.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 647.578125,
+        "center_x": 242.5,
+        "center_y": 612.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 577.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 647.578125,
+        "center_x": 242.5,
+        "center_y": 612.578125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Background"
+        ],
+        "body_lines": [
+          "• Fills the band."
+        ]
+      }
+    },
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_section_nav_text)",
+      "title": "Text",
+      "bullets": [
+        "Colours the section name and links."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 663.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 733.578125,
+        "center_x": 242.5,
+        "center_y": 698.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 663.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 733.578125,
+        "center_x": 242.5,
+        "center_y": 698.578125
+      },
+      "number": 2,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1371,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Text"
+        ],
+        "body_lines": [
+          "• Colours the section name and links."
+        ]
+      }
+    },
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_section_nav_border)",
+      "title": "Border",
+      "bullets": [
+        "Draws the line under the band."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 749.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 819.578125,
+        "center_x": 242.5,
+        "center_y": 784.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 749.578125,
+        "width": 485.0,
+        "height": 70.0,
+        "right": 485.0,
+        "bottom": 819.578125,
+        "center_x": 242.5,
+        "center_y": 784.578125
+      },
+      "number": 3,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1465,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Border"
+        ],
+        "body_lines": [
+          "• Draws the line under the band."
+        ]
+      }
+    }
+  ]
+}

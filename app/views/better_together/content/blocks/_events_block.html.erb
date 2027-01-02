@@ -6,7 +6,8 @@
 <%= render layout: 'better_together/content/blocks/block', locals: { block: events_block } do %>
   <%= cache cache_key do %>
     <div class="events-block-collection row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
-      <%= render(events) || content_tag(:p, t('better_together.content.blocks.events_block.empty',
+      <%= render(partial: 'better_together/events/event', collection: events,
+                 locals: { card_options: events_block.card_options }) || content_tag(:p, t('better_together.content.blocks.events_block.empty',
                                              default: 'No events to display.')) %>
     </div>
 

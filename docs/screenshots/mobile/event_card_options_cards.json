@@ -1,0 +1,55 @@
+{
+  "name": "event_card_options_cards",
+  "device": "mobile",
+  "url": "/en/past-gatherings",
+  "title": "Past gatherings | Test Host Community",
+  "locale": "en",
+  "role": "event_organizer",
+  "feature_set": "event_card_options",
+  "flow": "event_card_options_cards",
+  "source_spec": "./spec/docs_screenshots/better_together/event_card_options_spec.rb",
+  "callouts": [
+    {
+      "selector": ".events-block-collection .event-card",
+      "title": "Card opens the main page",
+      "bullets": [
+        "The title and picture lead to the page that tells the story."
+      ],
+      "target": {
+        "x": 24.0,
+        "y": 107.390625,
+        "width": 437.0,
+        "height": 769.515625,
+        "right": 461.0,
+        "bottom": 876.90625,
+        "center_x": 242.5,
+        "center_y": 492.1484375
+      },
+      "avoid": {
+        "x": 24.0,
+        "y": 107.390625,
+        "width": 437.0,
+        "height": 769.515625,
+        "right": 461.0,
+        "bottom": 876.90625,
+        "center_x": 242.5,
+        "center_y": 492.1484375
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Card opens the main page"
+        ],
+        "body_lines": [
+          "• The title and picture lead to the",
+          "page that tells the story."
+        ]
+      }
+    }
+  ]
+}

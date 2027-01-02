@@ -32,8 +32,8 @@ module BetterTogether
         '@context': 'https://schema.org',
         '@type': 'Event',
         name: event.name,
-        startDate: event.starts_at&.iso8601,
-        endDate: event.ends_at&.iso8601,
+        startDate: event.machine_date(event.starts_at),
+        endDate: event.machine_date(event.ends_at),
         url: (event_url(event) if routable_record?(event)),
         description: event_structured_description(event),
         location: event_structured_location(event)

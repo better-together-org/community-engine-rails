@@ -1,12 +1,16 @@
 <%# Template Dependency: better_together/shared/card %>
-<%# locals: (event:, show_series: true) %>
+<%# locals: (event:, show_series: true, card_options: {}) %>
 
 <%# See EventsHelper#event_card_cache_key: it adds next_occurrence_at (refreshed without touching %>
 <%# updated_at) and the hosts' versions (the card shows their names and avatars). %>
-<%= cache event_card_cache_key(event, show_series:) do %>
+<%# card_options: see EventsBlock#card_options. %>
+<%= cache event_card_cache_key(event, show_series:, options: card_options) do %>
 	<% if policy(event).show? %>
-		<%= render 'better_together/shared/card', entity: event, card_classes: 'hover-effect event-card' do %>
-			<%= event_hosts_display(event) %>
+		<% card_link = { link_target: event_card_target(event),
+		                  show_privacy: card_options.fetch(:show_privacy, true),
+		                  image_shape: card_options.fetch(:image_shape, 'landscape') } %>
+		<%= render 'better_together/shared/card', entity: event, card_classes: 'hover-effect event-card', **card_link do %>
+			<%= event_hosts_display(event) if card_options.fetch(:show_hosts, true) %>
 			<% card_start_time = event.recurring? ? (event.next_occurrence_at || event.starts_at) : event.starts_at %>
 			<%# For a recurring event, the original ends_at doesn't shift with next_occurrence_at — %>
 			<%# derive the displayed end from duration_minutes instead of the stale absolute ends_at. %>
@@ -22,9 +26,14 @@
 					<%= event_timezone_badge event %>
 				</div>
 			<% end %>
-			<% if event.location&.name&.present? %>
+			<% if card_options.fetch(:show_location, true) && event.location&.name.present? %>
 				<div class="event-location card-text text-muted mt-2">
 				<i class="fas fa-map-marker-alt me-2 icon-above-stretched-link" aria-hidden="true" data-bs-toggle="tooltip" title="<%= t('better_together.events.location') %>"></i> <%= event.location %>
+				</div>
+			<% end %>
+			<% if card_options[:show_summary] && event.description.present? %>
+				<div class="event-summary card-text mt-2 icon-above-stretched-link">
+					<%= event.description %>
 				</div>
 			<% end %>
 			<%= render 'better_together/events/series_mention', event: event if show_series && event.session? %>

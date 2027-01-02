@@ -1,0 +1,13 @@
+---
+title: Tab label
+audience:
+- visitor
+- content_editor
+journey_step: Neighbouring labelled blocks become tabs.
+callouts:
+- :id: field
+  :title: Tab label
+  :description: Neighbouring labelled blocks become tabs.
+accessibility_notes: Keyboard operable tabs.
+slug: page_block_tab_label_field
+device: mobile

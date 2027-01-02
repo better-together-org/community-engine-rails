@@ -34,20 +34,20 @@ module BetterTogether
     private
 
     def cancelling_a_series_needs_a_choice
-      return unless series? && status_cancelled? && will_save_change_to_status? && live_sessions.any?
+      return unless series? && off? && will_save_change_to_status? && live_sessions.any?
       return if CANCEL_CHOICES.include?(session_disposition.to_s)
 
       errors.add(:session_disposition, 'must be cancel or promote: say what happens to the sessions')
     end
 
     def series_cancelled_now?
-      series? && saved_change_to_status? && status_cancelled?
+      series? && saved_change_to_status? && off?
     end
 
     def dispose_sessions_after_cancel
       affected = live_sessions.reject { |session| session.starts_at&.past? }
       case session_disposition.to_s
-      when 'cancel' then affected.each { |session| session.update!(status: 'cancelled') }
+      when 'cancel' then affected.each { |session| session.update!(status:) }
       when 'promote' then promote_sessions
       end
       log_disposition('cancel', affected)
