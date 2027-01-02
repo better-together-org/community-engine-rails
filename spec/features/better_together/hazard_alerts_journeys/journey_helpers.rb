@@ -240,7 +240,7 @@ module HazardWalkHelpers
   end
 
   def missing_translations(label)
-    found = page.all('.translation_missing', visible: :all).map(&:text)
+    found = page.all('.translation_missing', visible: :all, wait: 0).map(&:text)
     found += page.text.scan(/[Tt]ranslation missing:[^\n]*/)
     note("i18n #{label}: missing translations #{found.uniq.first(3).join('; ')}") if found.any?
   end
@@ -256,6 +256,9 @@ end
 
 RSpec.configure do |config|
   config.include HazardWalkHelpers, :hazard_walk
+  # Clicks here are Turbo visits that keep the old page up until the response arrives, which on a
+  # busy host takes longer than Capybara's 2s default; the next step then ran against the old page.
+  config.around(:each, :hazard_walk) { |example| Capybara.using_wait_time(20) { example.run } }
   # The host platform row outlives examples and runs, so start each journey with alerts on.
   config.append_before(:each, :hazard_walk) do
     BetterTogether::Platform.where(host: true).find_each do |platform|

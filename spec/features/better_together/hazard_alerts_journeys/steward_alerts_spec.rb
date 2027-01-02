@@ -42,7 +42,7 @@ RSpec.describe 'Hazard alerts walk: what host stewards do', :hazard_pages, :haza
     sleep 1
     check("#{id} #{label} is refused") do
       expect(page).to have_no_css('#hazard-alerts-management')
-      expect(page).to have_no_text('eccc-nl')
+      expect(page).to have_no_text('Environment and Climate Change Canada (NL)')
     end
     state(id, "refused_#{label}", sizes: ['desktop'], audit: false)
     refused_confirm_step(id, label) if id == 'AC11'
@@ -82,7 +82,7 @@ RSpec.describe 'Hazard alerts walk: what host stewards do', :hazard_pages, :haza
     reach_weather('AC10')
     check('AC10 rows') do
       within("#better_together_hazard_alerts_source_#{source.id}, ##{ActionView::RecordIdentifier.dom_id(source)}") do
-        expect(page).to have_text('eccc-nl')
+        expect(page).to have_text(source.display_name)
         expect(page).to have_css('.hazard-alerts-source-settlements', text: /Corner Brook.*Deer Lake/m)
         expect(page).to have_css('.hazard-alerts-source-error', text: 'did not answer')
         expect(page).to have_css('td', minimum: 5)
@@ -140,7 +140,7 @@ RSpec.describe 'Hazard alerts walk: what host stewards do', :hazard_pages, :haza
       missing_translations('AC11 confirm fr')
       state('AC11', 'confirm_source_fr')
       switch_locale('en')
-      expect(page).to have_text('Turn off eccc-nl?')
+      expect(page).to have_text("Turn off #{source.display_name}?")
     end
     visit '/en/host/weather' # DIRECT: recover from the language switch
     within(row) { find('.hazard-alerts-source-toggle-btn').click }
@@ -153,7 +153,7 @@ RSpec.describe 'Hazard alerts walk: what host stewards do', :hazard_pages, :haza
     keyboard('AC11 confirm button', '#weather-confirm-btn')
     press(:enter)
     check('AC11 source off') do
-      expect(page).to have_text('eccc-nl is off.')
+      expect(page).to have_text("#{source.display_name} is off.")
       expect(source.reload.enabled).to be(false)
       expect(page).to have_css('#weather-audit-table .weather-audit-row', text: 'eccc-nl')
       expect(poll.call).to eq(0)
@@ -174,19 +174,20 @@ RSpec.describe 'Hazard alerts walk: what host stewards do', :hazard_pages, :haza
 
     visit '/en/host/weather' # DIRECT
     within(row) { find('.hazard-alerts-source-toggle-btn').click }
-    check('AC11 enable confirm') { expect(page).to have_text('Turn on eccc-nl?') }
+    check('AC11 enable confirm') { expect(page).to have_text("Turn on #{source.display_name}?") }
     state('AC11', 'confirm_source_on')
     switch_locale('uk')
     check('AC11 enable confirm stays an enable after switching language') do
+      name = I18n.with_locale(:uk) { source.display_name }
       expect(find('#weather-confirm-effect').text)
-        .to eq(I18n.t('host_dashboard.hazard_alerts.confirm.source.enable_effect', locale: :uk, name: 'eccc-nl'))
+        .to eq(I18n.t('host_dashboard.hazard_alerts.confirm.source.enable_effect', locale: :uk, name:))
     end
     state('AC11', 'confirm_source_on_uk', audit: false)
     visit '/en/host/weather' # DIRECT
     within(row) { find('.hazard-alerts-source-toggle-btn').click }
     find('#weather-confirm-btn').click
     check('AC11 source on again') do
-      expect(page).to have_text('eccc-nl is on.')
+      expect(page).to have_text("#{source.display_name} is on.")
       expect(source.reload.enabled).to be(true)
     end
 

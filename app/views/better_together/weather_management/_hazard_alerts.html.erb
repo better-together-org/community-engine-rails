@@ -21,7 +21,8 @@
     <% if overview.sources.empty? %>
       <p id="hazard-alerts-sources-empty" class="text-muted mt-3 mb-0"><%= t('host_dashboard.hazard_alerts.empty') %></p>
     <% else %>
-      <div class="table-responsive mt-3" tabindex="0" role="region" aria-labelledby="hazard-alerts-management-heading">
+      <%# Rows stack below xl, each value under its column name, so nothing scrolls sideways. %>
+      <div id="hazard-alerts-sources-region" class="mt-3">
         <table id="hazard-alerts-sources-table" class="table align-middle mb-0">
           <caption class="visually-hidden"><%= t('host_dashboard.hazard_alerts.caption') %></caption>
           <thead>
@@ -31,18 +32,20 @@
               <% end %>
             </tr>
           </thead>
+          <% column_label = ->(column) { tag.span(t("host_dashboard.hazard_alerts.columns.#{column}"), class: 'd-block d-xl-none small fw-semibold text-muted') } %>
           <tbody>
             <% overview.sources.each do |source| %>
               <tr id="<%= dom_id(source) %>" class="hazard-alerts-source-row">
                 <th scope="row">
-                  <div class="fw-semibold"><%= source.identifier %></div>
-                  <div class="text-muted small"><%= t('host_dashboard.weather.sources.adapter', adapter: source.provider_key) %></div>
+                  <span class="fw-semibold text-break"><%= source.display_name %></span>
                 </th>
                 <td>
+                  <%= column_label.call('status') %>
                   <%= render 'better_together/weather_management/status_badges', enabled: source.enabled?,
                              stale: source.enabled? && !source.fresh?(now: overview.now) %>
                 </td>
                 <td class="hazard-alerts-source-settlements">
+                  <%= column_label.call('settlements') %>
                   <%= overview.settlement_names(source).to_sentence.presence || t('host_dashboard.hazard_alerts.none') %>
                   <% unplaceable = overview.unplaceable_names(source) %>
                   <% if unplaceable.any? %>
@@ -51,8 +54,12 @@
                     </div>
                   <% end %>
                 </td>
-                <td><%= render 'better_together/weather_management/time', time: source.last_success_at %></td>
+                <td>
+                  <%= column_label.call('last_success') %>
+                  <%= render 'better_together/weather_management/time', time: source.last_success_at %>
+                </td>
                 <td class="hazard-alerts-source-error">
+                  <%= column_label.call('last_error') %>
                   <% if source.last_error %>
                     <%= render 'better_together/weather_management/time', time: source.last_error_at %>
                     <div class="small text-break" lang="en"><%= source.last_error.truncate(200) %></div>
@@ -61,7 +68,7 @@
                   <% end %>
                 </td>
                 <td>
-                  <%= render 'better_together/weather_management/toggle_link', enabled: source.enabled?, name: source.identifier,
+                  <%= render 'better_together/weather_management/toggle_link', enabled: source.enabled?, name: source.display_name,
                              css_class: 'hazard-alerts-source-toggle-btn',
                              url: confirm_host_dashboard_hazard_alerts_source_path(source, enabled: !source.enabled?) %>
                 </td>

@@ -30,6 +30,13 @@ module BetterTogether
         Registry.build(provider_key, config)
       end
 
+      # What stewards read instead of the seed identifier.
+      def display_name
+        return identifier unless Registry.registered?(provider_key)
+
+        provider.display_name.presence || identifier
+      end
+
       def fresh?(now: Time.current)
         last_success_at.present? && last_success_at > now - STALE_AFTER
       end

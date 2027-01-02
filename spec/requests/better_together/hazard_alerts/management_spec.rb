@@ -19,7 +19,7 @@ RSpec.describe 'Host dashboard hazard alert management', :hazard_pages, :skip_ho
       get better_together.host_dashboard_weather_path(locale:)
 
       row = page_html.at_css('#hazard-alerts-sources-table tbody tr')
-      expect(row.text).to include('eccc-nl', 'Corner Brook', 'feed unavailable')
+      expect(row.text).to include(source.display_name, 'Corner Brook', 'feed unavailable')
     end
 
     it 'switches a source off after a confirm step, and records it' do

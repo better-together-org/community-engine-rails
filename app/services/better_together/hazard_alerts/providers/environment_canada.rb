@@ -44,6 +44,12 @@ module BetterTogether
           e.message
         end
 
+        def display_name
+          name = I18n.t('better_together.hazard_alerts.provider_names.environment_canada')
+          code = config[:province].to_s.upcase
+          PROVINCES.include?(code) ? "#{name} (#{code})" : name
+        end
+
         def attribution = I18n.t('better_together.hazard_alerts.attribution.environment_canada')
         def licence_url = LICENCE_URL
 

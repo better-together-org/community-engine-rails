@@ -2263,6 +2263,8 @@ en:
         unconfirmed: We cannot confirm which alerts apply to this place. Check the
           official source directly.
         view_all: See all alerts in this region
+      provider_names:
+        environment_canada: Environment and Climate Change Canada
       types:
         advisory: Advisory
         statement: Special statement
