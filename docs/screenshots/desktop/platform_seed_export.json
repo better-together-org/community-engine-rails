@@ -1,8 +1,8 @@
 {
   "name": "platform_seed_export",
   "device": "desktop",
-  "url": "/en/platforms/platform-53364a756f0ff94487d7",
-  "title": "Watsica-Yost e57e15 | Platforms | Test Host Community",
+  "url": "/en/platforms/platform-be63af8c1fbe0395b446",
+  "title": "Orn Group a87a00 | Platforms | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "platform_seed_export",
@@ -35,13 +35,21 @@
         "center_x": 165.9609375,
         "center_y": 1215.5
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 255.42,
-        "y": 1136.5,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 1204.578125
+        "height": 118,
+        "title_lines": [
+          "Download"
+        ],
+        "body_lines": [
+          "• The packet can be imported",
+          "when provisioning a platform on",
+          "another host."
+        ]
       }
     },
     {
@@ -70,13 +78,20 @@
         "center_x": 157.296875,
         "center_y": 1246.5
       },
+      "number": 2,
       "placement": {
         "side": "right",
-        "x": 238.09,
-        "y": 24,
+        "x": 1460,
+        "y": 166,
         "width": 380,
-        "height": 132,
-        "score": 0
+        "height": 92,
+        "title_lines": [
+          "Prepare export"
+        ],
+        "body_lines": [
+          "• Builds a fresh packet. Only",
+          "the newest one is kept."
+        ]
       }
     }
   ]
