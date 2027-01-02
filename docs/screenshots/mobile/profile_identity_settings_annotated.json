@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 628.03125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 660.03,
-        "width": 270.0,
-        "height": 184,
-        "score": 616.96875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Your pseudonym"
+        ],
+        "body_lines": [
+          "• What people who are not signed in see",
+          "until you choose to be named."
+        ]
       }
     }
   ]

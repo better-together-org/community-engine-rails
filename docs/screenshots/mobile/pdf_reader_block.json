@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 256.890625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 310.39,
-        "width": 270.0,
-        "height": 158,
-        "score": 966.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "PDF reader"
+        ],
+        "body_lines": [
+          "• Read on the page, download, or go",
+          "full screen."
+        ]
       }
     }
   ]

@@ -35,13 +35,20 @@
         "center_x": 358.25,
         "center_y": 759.59375
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 732.5,
-        "y": 680.59,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 727.5
+        "height": 92,
+        "title_lines": [
+          "Contributor"
+        ],
+        "body_lines": [
+          "• Search for a person, choose a",
+          "role and, if useful, the pages."
+        ]
       }
     }
   ]

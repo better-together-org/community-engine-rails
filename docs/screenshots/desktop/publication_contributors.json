@@ -35,13 +35,20 @@
         "center_x": 262.6875,
         "center_y": 609.0
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 364.05,
-        "y": 543.0,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1095.953125
+        "height": 92,
+        "title_lines": [
+          "Publications"
+        ],
+        "body_lines": [
+          "• Who worked on each page, with",
+          "a picture of the page."
+        ]
       }
     }
   ]

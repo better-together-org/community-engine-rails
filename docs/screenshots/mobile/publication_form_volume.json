@@ -35,13 +35,19 @@
         "center_x": 242.5,
         "center_y": 1062.390625
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 891.39,
-        "width": 270.0,
-        "height": 132,
-        "score": 1043.390625
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Publications"
+        ],
+        "body_lines": [
+          "• The next number is filled in."
+        ]
       }
     }
   ]

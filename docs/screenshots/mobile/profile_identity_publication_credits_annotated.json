@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 233.890625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 296.39,
-        "width": 270.0,
-        "height": 132,
-        "score": 980.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Credit opt-out"
+        ],
+        "body_lines": [
+          "• Editors are named unless they opt",
+          "out."
+        ]
       }
     }
   ]

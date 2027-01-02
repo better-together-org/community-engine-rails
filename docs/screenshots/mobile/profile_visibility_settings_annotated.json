@@ -35,12 +35,20 @@
         "center_x": 242.5,
         "center_y": 628.9375
       },
+      "number": 1,
       "placement": {
-        "side": "floating",
-        "x": 24.0,
-        "y": 44,
-        "width": 270.0,
-        "height": 216
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Who can see your profile"
+        ],
+        "body_lines": [
+          "• Each choice says what it means;",
+          "opening up asks for your agreement."
+        ]
       }
     }
   ]

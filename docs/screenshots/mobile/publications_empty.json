@@ -35,13 +35,19 @@
         "center_x": 250.0,
         "center_y": 195.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 227.39,
-        "width": 270.0,
-        "height": 132,
-        "score": 1049.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Publications"
+        ],
+        "body_lines": [
+          "• Shown when there is nothing to read."
+        ]
       }
     }
   ]

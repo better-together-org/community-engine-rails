@@ -17,31 +17,38 @@
       ],
       "target": {
         "x": 29.0,
-        "y": 618.5,
+        "y": 618.75,
         "width": 111.03125,
         "height": 19.84375,
         "right": 140.03125,
-        "bottom": 638.34375,
+        "bottom": 638.59375,
         "center_x": 84.515625,
-        "center_y": 628.421875
+        "center_y": 628.671875
       },
       "avoid": {
         "x": 29.0,
-        "y": 618.5,
+        "y": 618.75,
         "width": 111.03125,
         "height": 19.84375,
         "right": 140.03125,
-        "bottom": 638.34375,
+        "bottom": 638.59375,
         "center_x": 84.515625,
-        "center_y": 628.421875
+        "center_y": 628.671875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 24,
-        "y": 658.34,
-        "width": 270.0,
-        "height": 158,
-        "score": 618.65625
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Category"
+        ],
+        "body_lines": [
+          "• The name sits on the category colour,",
+          "in readable text."
+        ]
       }
     }
   ]

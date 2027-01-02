@@ -35,13 +35,19 @@
         "center_x": 75.625,
         "center_y": 679.234375
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 24,
-        "y": 443.23,
-        "width": 270.0,
-        "height": 132,
-        "score": 595.234375
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Publications"
+        ],
+        "body_lines": [
+          "• The new block among the others."
+        ]
       }
     }
   ]
