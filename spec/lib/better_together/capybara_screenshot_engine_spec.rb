@@ -72,7 +72,7 @@ module BetterTogether # :nodoc:
             )
           )
           expect(metadata['callouts'].first['selector']).to eq('select[name="conversation[participant_ids][]"]')
-          expect(metadata['callouts'].first['placement']['side']).to be_in(%w[right left above below floating])
+          expect(metadata['callouts'].first['placement']['side']).to be_in(%w[right below])
           expect(File.stat(File.join(dir, 'desktop', 'conversation_scope.png')).mode & 0o777).to eq(0o644)
           expect(File.stat(File.join(dir, 'desktop', 'conversation_scope.json')).mode & 0o777).to eq(0o644)
         end

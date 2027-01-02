@@ -10,31 +10,42 @@ rescue LoadError
 end
 
 module BetterTogether # :nodoc:
+  # Annotates documentation screenshots without covering them: each target gets an outline and a number, and the
+  # matching text goes in a panel added beside the screenshot (below it when the screenshot is narrow).
   module ScreenshotCalloutProcessor # :nodoc:
     extend self
 
-    BOX_MARGIN = 24
-    TARGET_GAP = 20
-    BOX_PADDING = 18
-    TITLE_FONT_SIZE = 26
-    BODY_FONT_SIZE = 20
-    TITLE_LINE_HEIGHT = 32
+    NARROW_WIDTH = 900
+    SIDE_PANEL_WIDTH = 420
+    PADDING = 20
+    BADGE_RADIUS = 18
+    OUTLINE_GAP = 4
+    TITLE_FONT_SIZE = 24
+    BODY_FONT_SIZE = 19
+    TITLE_LINE_HEIGHT = 30
     BODY_LINE_HEIGHT = 26
-    MAX_BOX_WIDTH = 380
-    MIN_BOX_WIDTH = 220
+    ENTRY_GAP = 28
+    ACCENT = '#0d6efd'
+    PANEL_COLOUR = [238, 244, 255, 255].freeze
 
     def process(image_path, callouts:)
-      prepared = prepare_callouts(callouts, image_path:)
+      base = Vips::Image.new_from_file(image_path.to_s, access: :sequential)
+      prepared = prepare_callouts(callouts, base.width, base.height)
       return [] if prepared.empty?
 
-      base = Vips::Image.new_from_file(image_path.to_s, access: :sequential)
-      base = base.bandjoin(255) unless base.has_alpha?
-      overlay = with_svg_load_allowed { Vips::Image.svgload_buffer(build_overlay_svg(base.width, base.height, prepared)) }
-      write_processed_image(base.composite2(overlay, :over), image_path)
+      write_processed_image(draw(base, prepared), image_path)
       prepared
     end
 
     private
+
+    def draw(base, callouts)
+      base = base.bandjoin(255) unless base.has_alpha?
+      canvas = extend_canvas(base, callouts)
+      svg = build_overlay_svg(canvas.width, canvas.height, callouts)
+      overlay = with_svg_load_allowed { Vips::Image.svgload_buffer(svg) }
+      canvas.composite2(overlay, :over)
+    end
 
     # The image_processing gem calls Vips.block_untrusted(true) as a security default
     # whenever ActiveStorage's :vips variant processor loads (guarding against malicious
@@ -51,34 +62,70 @@ module BetterTogether # :nodoc:
       ::Vips.block_untrusted(true) if defined?(::Vips) && ::Vips.respond_to?(:block_untrusted)
     end
 
-    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
-    def prepare_callouts(callouts, image_path:)
-      image = Vips::Image.new_from_file(image_path.to_s, access: :sequential)
-      placed_boxes = []
-      placed_targets = []
-      Array(callouts).filter_map do |callout|
-        normalized = normalize_callout(callout)
-        target = clip_rect(normalized[:target], image.width, image.height)
-        next unless target
+    # Numbers the callouts whose targets are on screen and lays their text out in the panel.
+    def prepare_callouts(callouts, image_width, image_height)
+      narrow = image_width < NARROW_WIDTH
+      panel = { x: narrow ? 0 : image_width, y: narrow ? image_height : 0,
+                width: narrow ? image_width : SIDE_PANEL_WIDTH }
+      next_y = panel[:y] + PADDING
 
-        avoid = clip_rect(normalized[:avoid], image.width, image.height) || target
-        placement = best_placement(target, avoid, image.width, image.height, normalized[:title], normalized[:bullets],
-                                   placed_boxes, placed_targets)
-        placed_boxes << { x: placement[:x], y: placement[:y], width: placement[:width], height: placement[:height] }
-        placed_targets << target
-        normalized.merge(target:, avoid:, placement:)
+      visible_callouts(callouts, image_width, image_height).map.with_index(1) do |callout, number|
+        placement = place_entry(callout, panel, next_y, narrow ? 'below' : 'right')
+        next_y += placement[:height] + ENTRY_GAP
+        callout.merge(number:, placement:)
       end
     end
 
+    def visible_callouts(callouts, image_width, image_height)
+      Array(callouts).filter_map do |callout|
+        normalized = normalize_callout(callout)
+        target = clip_rect(normalized[:target], image_width, image_height)
+        next unless target
+
+        avoid = clip_rect(normalized[:avoid], image_width, image_height) || target
+        normalized.merge(target:, avoid:)
+      end
+    end
+
+    def place_entry(callout, panel, top, side)
+      width = panel[:width] - (PADDING * 2)
+      lines = entry_text(callout, width - text_indent)
+
+      { side:, x: panel[:x] + PADDING, y: top, width:, height: entry_height(lines), **lines }
+    end
+
+    def entry_text(callout, width)
+      { title_lines: wrap_text(callout[:title].to_s, chars_per_line(width, TITLE_FONT_SIZE)),
+        body_lines: bullet_lines(callout[:bullets], chars_per_line(width, BODY_FONT_SIZE)) }
+    end
+
+    def entry_height(lines)
+      (lines[:title_lines].size * TITLE_LINE_HEIGHT) + 10 + (lines[:body_lines].size * BODY_LINE_HEIGHT)
+    end
+
+    def bullet_lines(bullets, max_chars)
+      bullets.flat_map { |bullet| wrap_text("• #{bullet}", max_chars) }
+    end
+
+    # Room for the number badge to the left of an entry's text.
+    def text_indent
+      (BADGE_RADIUS * 2) + 12
+    end
+
+    def extend_canvas(base, callouts)
+      last = callouts.last[:placement]
+      bottom = last[:y] + last[:height] + PADDING
+      width = last[:side] == 'right' ? base.width + SIDE_PANEL_WIDTH : base.width
+      base.embed(0, 0, width, [base.height, bottom].max, extend: :background, background: PANEL_COLOUR)
+    end
+
     def normalize_callout(callout)
-      target = symbolize_hash(callout[:target] || callout['target'])
-      avoid = symbolize_hash(callout[:avoid] || callout['avoid'])
       {
         selector: callout[:selector] || callout['selector'],
         title: callout[:title] || callout['title'],
         bullets: Array(callout[:bullets] || callout['bullets']).map(&:to_s),
-        target:,
-        avoid:
+        target: symbolize_hash(callout[:target] || callout['target']),
+        avoid: symbolize_hash(callout[:avoid] || callout['avoid'])
       }
     end
 
@@ -96,178 +143,12 @@ module BetterTogether # :nodoc:
       height = [rect[:height].to_f, image_height - y].min
       return if width <= 0 || height <= 0
 
-      {
-        x:,
-        y:,
-        width:,
-        height:,
-        right: x + width,
-        bottom: y + height,
-        center_x: x + (width / 2.0),
-        center_y: y + (height / 2.0)
-      }
+      { x:, y:, width:, height:, right: x + width, bottom: y + height,
+        center_x: x + (width / 2.0), center_y: y + (height / 2.0) }
     end
 
-    # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    # rubocop:disable-next Metrics/ParameterLists
-    def best_placement(target, avoid, image_width, image_height, title, bullets, placed_boxes = [], placed_targets = [])
-      box_width = (image_width * (image_width < 700 ? 0.54 : 0.28)).clamp(MIN_BOX_WIDTH, MAX_BOX_WIDTH)
-      box_height = estimate_box_height(box_width, title, bullets)
-
-      candidates = [
-        placement_candidate(
-          side: :right,
-          position: { x: avoid[:right] + TARGET_GAP, y: target[:center_y] - (box_height / 2.0) },
-          box: { width: box_width, height: box_height },
-          image: { width: image_width, height: image_height },
-          avoid:,
-          free_space: image_width - avoid[:right],
-          placed_boxes:,
-          placed_targets:
-        ),
-        placement_candidate(
-          side: :left,
-          position: { x: avoid[:x] - box_width - TARGET_GAP, y: target[:center_y] - (box_height / 2.0) },
-          box: { width: box_width, height: box_height },
-          image: { width: image_width, height: image_height },
-          avoid:,
-          free_space: avoid[:x],
-          placed_boxes:,
-          placed_targets:
-        ),
-        placement_candidate(
-          side: :below,
-          position: { x: avoid[:center_x] - (box_width / 2.0), y: avoid[:bottom] + TARGET_GAP },
-          box: { width: box_width, height: box_height },
-          image: { width: image_width, height: image_height },
-          avoid:,
-          free_space: image_height - avoid[:bottom],
-          placed_boxes:,
-          placed_targets:
-        ),
-        placement_candidate(
-          side: :above,
-          position: { x: avoid[:center_x] - (box_width / 2.0), y: avoid[:y] - box_height - TARGET_GAP },
-          box: { width: box_width, height: box_height },
-          image: { width: image_width, height: image_height },
-          avoid:,
-          free_space: avoid[:y],
-          placed_boxes:,
-          placed_targets:
-        )
-      ].compact
-
-      candidates.max_by { |candidate| candidate[:score] } ||
-        fallback_placement(box_width, box_height, image_width, image_height, target, avoid, placed_boxes, placed_targets)
-    end
-    # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
-
-    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength, Metrics/ParameterLists
-    def placement_candidate(side:, position:, box:, image:, avoid:, free_space:, placed_boxes: [], placed_targets: [])
-      clamped_x = clamp(position[:x], BOX_MARGIN, image[:width] - box[:width] - BOX_MARGIN)
-      clamped_y = clamp(position[:y], BOX_MARGIN, image[:height] - box[:height] - BOX_MARGIN)
-      overlap = rect_overlap?(
-        { x: clamped_x, y: clamped_y, width: box[:width], height: box[:height] },
-        { x: avoid[:x] - 8, y: avoid[:y] - 8, width: avoid[:width] + 16, height: avoid[:height] + 16 }
-      )
-      return if overlap
-
-      candidate_rect = { x: clamped_x, y: clamped_y, width: box[:width], height: box[:height] }
-      return if placed_boxes.any? do |placed|
-        rect_overlap?(candidate_rect,
-                      { x: placed[:x] - 12, y: placed[:y] - 12,
-                        width: placed[:width] + 24, height: placed[:height] + 24 })
-      end
-
-      return if placed_targets.any? { |t| rect_overlap?(candidate_rect, t) }
-
-      {
-        side: side.to_s,
-        x: clamped_x.round(2),
-        y: clamped_y.round(2),
-        width: box[:width].round(2),
-        height: box[:height].round(2),
-        score: free_space
-      }
-    end
-
-    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength, Metrics/ParameterLists
-    def fallback_placement(width, height, image_width, image_height, target, avoid, placed_boxes = [], placed_targets = [])
-      placements = [
-        { side: 'right', x: avoid[:right] + TARGET_GAP, y: BOX_MARGIN },
-        { side: 'left', x: avoid[:x] - width - TARGET_GAP, y: BOX_MARGIN },
-        { side: 'below', x: BOX_MARGIN, y: avoid[:bottom] + TARGET_GAP },
-        { side: 'above', x: BOX_MARGIN, y: avoid[:y] - height - TARGET_GAP },
-        { side: 'floating', x: target[:right] + TARGET_GAP, y: target[:bottom] + TARGET_GAP }
-      ]
-
-      placements.each do |placement|
-        candidate = placement_candidate(
-          side: placement[:side],
-          position: { x: placement[:x], y: placement[:y] },
-          box: { width:, height: },
-          image: { width: image_width, height: image_height },
-          avoid:,
-          free_space: 0,
-          placed_boxes:,
-          placed_targets:
-        )
-        return candidate if candidate
-      end
-
-      grid_scan_placement(width, height, image_width, image_height, avoid, placed_boxes, placed_targets) ||
-        stack_placement(width, height, image_height, placed_boxes)
-    end
-
-    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength, Metrics/ParameterLists
-    def grid_scan_placement(width, height, image_width, image_height, avoid, placed_boxes, placed_targets = [])
-      x_anchors = [
-        BOX_MARGIN,
-        ((image_width - width) / 2.0).round,
-        image_width - width - BOX_MARGIN
-      ].uniq
-      step = [(height / 2.0).round, 30].max
-      (BOX_MARGIN.to_i..(image_height - height - BOX_MARGIN).to_i).step(step) do |y|
-        x_anchors.each do |x|
-          candidate = placement_candidate(
-            side: 'floating', position: { x:, y: },
-            box: { width:, height: },
-            image: { width: image_width, height: image_height },
-            avoid:, free_space: 0, placed_boxes:, placed_targets:
-          )
-          return candidate if candidate
-        end
-      end
-      nil
-    end
-
-    def stack_placement(width, height, image_height, placed_boxes)
-      stack_y = (placed_boxes.map { |b| b[:y] + b[:height] }.max || BOX_MARGIN) + 20
-      {
-        side: 'floating',
-        x: BOX_MARGIN.to_f.round(2),
-        y: stack_y.clamp(BOX_MARGIN, image_height - height - BOX_MARGIN).round(2),
-        width: width.round(2),
-        height: height.round(2)
-      }
-    end
-
-    # rubocop:disable-next Metrics/AbcSize
-    def rect_overlap?(source_rect, target_rect)
-      source_rect[:x] < (target_rect[:x] + target_rect[:width]) &&
-        (source_rect[:x] + source_rect[:width]) > target_rect[:x] &&
-        source_rect[:y] < (target_rect[:y] + target_rect[:height]) &&
-        (source_rect[:y] + source_rect[:height]) > target_rect[:y]
-    end
-
-    def estimate_box_height(box_width, title, bullets)
-      title_lines = wrap_text(title.to_s, chars_per_line(box_width, TITLE_FONT_SIZE)).size
-      bullet_lines = bullets.flat_map { |bullet| wrap_text("• #{bullet}", chars_per_line(box_width, BODY_FONT_SIZE)) }.size
-      (BOX_PADDING * 2) + (title_lines * TITLE_LINE_HEIGHT) + 12 + (bullet_lines * BODY_LINE_HEIGHT)
-    end
-
-    def chars_per_line(box_width, font_size)
-      [((box_width - (BOX_PADDING * 2)) / (font_size * 0.58)).floor, 18].max
+    def chars_per_line(width, font_size)
+      [(width / (font_size * 0.56)).floor, 18].max
     end
 
     def wrap_text(text, max_chars)
@@ -283,95 +164,55 @@ module BetterTogether # :nodoc:
       end
     end
 
-    def build_overlay_svg(image_width, image_height, callouts)
-      groups = callouts.each_with_index.map { |c, i| callout_group_svg(c, i) }.join("\n")
-      <<~SVG
-        <svg xmlns="http://www.w3.org/2000/svg" width="#{image_width}" height="#{image_height}" viewBox="0 0 #{image_width} #{image_height}">
-          <g class="docs-callout-decorations">
-            #{callouts.map { |c| target_highlight_svg(c) }.join("\n")}
-            #{callouts.map { |c| connector_svg(c) }.join("\n")}
-          </g>
-          #{groups}
-        </svg>
-      SVG
+    def build_overlay_svg(width, height, callouts)
+      parts = callouts.map { |callout| target_svg(callout) } + callouts.map { |callout| entry_svg(callout) }
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"#{width}\" height=\"#{height}\" " \
+        "viewBox=\"0 0 #{width} #{height}\">#{parts.join("\n")}</svg>"
     end
 
-    def callout_group_svg(callout, index)
-      "<g class=\"docs-callout-group-#{index}\">\n" \
-        "#{callout_box_svg(callout)}\n" \
-        "#{callout_text_svg(callout)}\n" \
-        '</g>'
+    # The outline sits just outside the target, with its number on the top left corner.
+    def target_svg(callout)
+      outline = outline_rect(callout[:target])
+
+      "<rect x=\"#{outline[:x]}\" y=\"#{outline[:y]}\" width=\"#{outline[:width]}\" " \
+      "height=\"#{outline[:height]}\" rx=\"8\" fill=\"none\" stroke=\"#{ACCENT}\" stroke-width=\"4\" />" +
+        badge_svg(callout[:number], [outline[:x], BADGE_RADIUS].max, [outline[:y], BADGE_RADIUS].max)
     end
 
-    def target_highlight_svg(callout)
-      t = callout[:target]
-      attrs = "x=\"#{t[:x]}\" y=\"#{t[:y]}\" width=\"#{t[:width]}\" height=\"#{t[:height]}\""
-      "<rect #{attrs} rx=\"12\" fill=\"rgba(13, 110, 253, 0.12)\" stroke=\"#0d6efd\" stroke-width=\"4\" />"
+    def outline_rect(target)
+      left, top = target.values_at(:x, :y).map { |edge| [edge - OUTLINE_GAP, 2].max }
+
+      { x: left, y: top, width: target[:right] + OUTLINE_GAP - left, height: target[:bottom] + OUTLINE_GAP - top }
     end
 
-    def connector_svg(callout)
-      sp, ep = connector_points(callout[:target], callout[:placement])
-      path = "<path d=\"M #{sp[:x]} #{sp[:y]} L #{ep[:x]} #{ep[:y]}\" " \
-             'stroke="#0d6efd" stroke-width="4" stroke-linecap="round" fill="none" />'
-      dot  = "<circle cx=\"#{sp[:x]}\" cy=\"#{sp[:y]}\" r=\"6\" fill=\"#0d6efd\" />"
-      "#{path}\n#{dot}"
+    def badge_svg(number, center_x, center_y)
+      "<circle cx=\"#{center_x}\" cy=\"#{center_y}\" r=\"#{BADGE_RADIUS}\" fill=\"#{ACCENT}\" />" \
+        "<text x=\"#{center_x}\" y=\"#{center_y + 7}\" fill=\"#ffffff\" font-family=\"Inter, Arial, sans-serif\" " \
+        "font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">#{number}</text>"
     end
 
-    def callout_box_svg(callout)
-      p = callout[:placement]
-      attrs = "x=\"#{p[:x]}\" y=\"#{p[:y]}\" width=\"#{p[:width]}\" height=\"#{p[:height]}\""
-      "<rect #{attrs} rx=\"18\" fill=\"rgba(248, 251, 255, 0.96)\" stroke=\"#0d6efd\" stroke-width=\"4\" />"
-    end
-
-    # rubocop:disable-next Metrics/AbcSize
-    def connector_points(target, placement)
-      case placement[:side]
-      when 'right'
-        [{ x: target[:right], y: target[:center_y] }, { x: placement[:x], y: placement[:y] + (placement[:height] / 2.0) }]
-      when 'left'
-        [{ x: target[:x], y: target[:center_y] }, { x: placement[:x] + placement[:width], y: placement[:y] + (placement[:height] / 2.0) }]
-      when 'above'
-        [{ x: target[:center_x], y: target[:y] }, { x: placement[:x] + (placement[:width] / 2.0), y: placement[:y] + placement[:height] }]
-      else
-        [{ x: target[:center_x], y: target[:bottom] }, { x: placement[:x] + (placement[:width] / 2.0), y: placement[:y] }]
-      end
-    end
-
-    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
-    def callout_text_svg(callout)
+    def entry_svg(callout)
       placement = callout[:placement]
-      x = placement[:x] + BOX_PADDING
-      y = placement[:y] + BOX_PADDING + TITLE_FONT_SIZE
-      title_lines = wrap_text(callout[:title], chars_per_line(placement[:width], TITLE_FONT_SIZE))
-      body_lines = callout[:bullets].flat_map { |bullet| wrap_text("• #{bullet}", chars_per_line(placement[:width], BODY_FONT_SIZE)) }
 
-      lines = []
-      title_lines.each_with_index do |line, index|
-        lines << %(
-          <tspan x="#{x}" y="#{y + (index * TITLE_LINE_HEIGHT)}" font-size="#{TITLE_FONT_SIZE}" font-weight="700">
-            #{escape_text(line)}
-          </tspan>
-        ).squish
-      end
-
-      body_start_y = y + (title_lines.size * TITLE_LINE_HEIGHT) + 12
-      body_lines.each_with_index do |line, index|
-        lines << %(
-          <tspan x="#{x}" y="#{body_start_y + (index * BODY_LINE_HEIGHT)}" font-size="#{BODY_FONT_SIZE}" font-weight="500">
-            #{escape_text(line)}
-          </tspan>
-        ).squish
-      end
-
-      %(<text fill="#082c61" font-family="Inter, Arial, sans-serif">#{lines.join}</text>)
+      badge_svg(callout[:number], placement[:x] + BADGE_RADIUS, placement[:y] + BADGE_RADIUS) +
+        "<text fill=\"#082c61\" font-family=\"Inter, Arial, sans-serif\">#{entry_lines(placement).join}</text>"
     end
 
-    def escape_text(text)
-      ERB::Util.html_escape(text.to_s)
+    def entry_lines(placement)
+      left = placement[:x] + text_indent
+      title_top = placement[:y] + TITLE_FONT_SIZE
+      body_top = title_top + (placement[:title_lines].size * TITLE_LINE_HEIGHT) + 10
+
+      text_lines(placement[:title_lines], left, title_top, TITLE_LINE_HEIGHT, TITLE_FONT_SIZE, 700) +
+        text_lines(placement[:body_lines], left, body_top, BODY_LINE_HEIGHT, BODY_FONT_SIZE, 500)
     end
 
-    def clamp(value, min, max)
-      value.clamp(min, max)
+    # rubocop:disable-next Metrics/ParameterLists
+    def text_lines(lines, x_position, top, line_height, font_size, weight)
+      lines.each_with_index.map do |line, index|
+        "<tspan x=\"#{x_position}\" y=\"#{top + (index * line_height)}\" font-size=\"#{font_size}\" " \
+          "font-weight=\"#{weight}\">#{ERB::Util.html_escape(line)}</tspan>"
+      end
     end
 
     def write_processed_image(image, image_path)
