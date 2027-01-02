@@ -39,3 +39,9 @@
   --bs-btn-border-color: var(--bs-secondary-color);
   --bs-btn-disabled-color: var(--bs-secondary-color);
 }
+
+// The same grey outline button on the profile visibility card.
+[data-bs-theme='dark'] #profile-visibility-make-private {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-secondary-color);
+}

@@ -15,6 +15,9 @@
       <%= t("levels.#{BetterTogether::ProfileVisibility.wording_for(current)}.description", scope:) %>
     </p>
     <p class="text-muted"><%= t('names_note', scope:) %></p>
+    <% if BetterTogether::PersonIdentity.protection_on? %>
+      <p class="text-muted" id="profile-visibility-credits-note"><%= t('credits_note', scope:) %></p>
+    <% end %>
     <% unless choices.include?(current) %>
       <p class="text-muted" id="profile-visibility-not-offered"><%= t('not_offered', scope:, level: t("levels.#{current}.name", scope:)) %></p>
     <% end %>
