@@ -11,7 +11,7 @@
   "callouts": [
     {
       "selector": "#page-section-nav",
-      "title": "Section menu band",
+      "title": "Section menu",
       "bullets": [
         "The section name comes first, above the breadcrumbs."
       ],
@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 127.5
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 175.0,
-        "width": 270.0,
-        "height": 158,
-        "score": 1102.0
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Section menu"
+        ],
+        "body_lines": [
+          "• The section name comes first, above",
+          "the breadcrumbs."
+        ]
       }
     }
   ]

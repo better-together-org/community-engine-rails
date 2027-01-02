@@ -10,38 +10,86 @@
   "source_spec": "./spec/docs_screenshots/better_together/theme_banner_header_spec.rb",
   "callouts": [
     {
-      "selector": "#platform_theme_header_layout",
-      "title": "Width and header layout",
+      "selector": "div:has(> #platform_theme_content_width)",
+      "title": "Content width",
       "bullets": [
-        "Two optional choices."
+        "How wide page content runs."
       ],
       "target": {
-        "x": 832.0,
-        "y": 709.1875,
-        "width": 298.5,
-        "height": 38.0,
-        "right": 1130.5,
+        "x": 497.5,
+        "y": 677.1875,
+        "width": 322.5,
+        "height": 70.0,
+        "right": 820.0,
         "bottom": 747.1875,
-        "center_x": 981.25,
-        "center_y": 728.1875
+        "center_x": 658.75,
+        "center_y": 712.1875
       },
       "avoid": {
-        "x": 832.0,
-        "y": 709.1875,
-        "width": 298.5,
-        "height": 38.0,
-        "right": 1130.5,
+        "x": 497.5,
+        "y": 677.1875,
+        "width": 322.5,
+        "height": 70.0,
+        "right": 820.0,
+        "bottom": 747.1875,
+        "center_x": 658.75,
+        "center_y": 712.1875
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 66,
+        "title_lines": [
+          "Content width"
+        ],
+        "body_lines": [
+          "• How wide page content runs."
+        ]
+      }
+    },
+    {
+      "selector": "div:has(> #platform_theme_header_layout)",
+      "title": "Header layout",
+      "bullets": [
+        "Default, or a banner with social links."
+      ],
+      "target": {
+        "x": 820.0,
+        "y": 677.1875,
+        "width": 322.5,
+        "height": 70.0,
+        "right": 1142.5,
         "bottom": 747.1875,
         "center_x": 981.25,
-        "center_y": 728.1875
+        "center_y": 712.1875
       },
+      "avoid": {
+        "x": 820.0,
+        "y": 677.1875,
+        "width": 322.5,
+        "height": 70.0,
+        "right": 1142.5,
+        "bottom": 747.1875,
+        "center_x": 981.25,
+        "center_y": 712.1875
+      },
+      "number": 2,
       "placement": {
-        "side": "left",
-        "x": 432.0,
-        "y": 659.19,
+        "side": "right",
+        "x": 1460,
+        "y": 114,
         "width": 380,
-        "height": 138,
-        "score": 832.0
+        "height": 92,
+        "title_lines": [
+          "Header layout"
+        ],
+        "body_lines": [
+          "• Default, or a banner with",
+          "social links."
+        ]
       }
     }
   ]

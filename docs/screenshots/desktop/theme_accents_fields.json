@@ -10,38 +10,210 @@
   "source_spec": "./spec/docs_screenshots/better_together/theme_accents_spec.rb",
   "callouts": [
     {
-      "selector": "#platform_theme_nav_active_bg",
-      "title": "Menu, footer and heading",
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_nav_active_bg)",
+      "title": "Menu highlight",
       "bullets": [
-        "Optional colours and choices, with contrast checks."
+        "Behind the current menu item."
       ],
       "target": {
-        "x": 1091.5,
-        "y": 709.578125,
-        "width": 269.0,
-        "height": 38.0,
-        "right": 1360.5,
+        "x": 1042.5,
+        "y": 677.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 1372.5,
         "bottom": 747.578125,
-        "center_x": 1226.0,
-        "center_y": 728.578125
+        "center_x": 1207.5,
+        "center_y": 712.578125
       },
       "avoid": {
-        "x": 1091.5,
-        "y": 709.578125,
-        "width": 269.0,
-        "height": 38.0,
-        "right": 1360.5,
+        "x": 1042.5,
+        "y": 677.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 1372.5,
         "bottom": 747.578125,
-        "center_x": 1226.0,
-        "center_y": 728.578125
+        "center_x": 1207.5,
+        "center_y": 712.578125
       },
+      "number": 1,
       "placement": {
-        "side": "left",
-        "x": 691.5,
-        "y": 633.58,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 190,
-        "score": 1091.5
+        "height": 66,
+        "title_lines": [
+          "Menu highlight"
+        ],
+        "body_lines": [
+          "• Behind the current menu item."
+        ]
+      }
+    },
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_nav_active_text)",
+      "title": "Menu highlight text",
+      "bullets": [
+        "Text of the current menu item."
+      ],
+      "target": {
+        "x": 382.5,
+        "y": 763.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 712.5,
+        "bottom": 833.578125,
+        "center_x": 547.5,
+        "center_y": 798.578125
+      },
+      "avoid": {
+        "x": 382.5,
+        "y": 763.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 712.5,
+        "bottom": 833.578125,
+        "center_x": 547.5,
+        "center_y": 798.578125
+      },
+      "number": 2,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 114,
+        "width": 380,
+        "height": 92,
+        "title_lines": [
+          "Menu highlight text"
+        ],
+        "body_lines": [
+          "• Text of the current menu",
+          "item."
+        ]
+      }
+    },
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_footer_border)",
+      "title": "Footer border",
+      "bullets": [
+        "Line along the top of the footer."
+      ],
+      "target": {
+        "x": 712.5,
+        "y": 763.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 1042.5,
+        "bottom": 833.578125,
+        "center_x": 877.5,
+        "center_y": 798.578125
+      },
+      "avoid": {
+        "x": 712.5,
+        "y": 763.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 1042.5,
+        "bottom": 833.578125,
+        "center_x": 877.5,
+        "center_y": 798.578125
+      },
+      "number": 3,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 234,
+        "width": 380,
+        "height": 92,
+        "title_lines": [
+          "Footer border"
+        ],
+        "body_lines": [
+          "• Line along the top of the",
+          "footer."
+        ]
+      }
+    },
+    {
+      "selector": "#platform-theme-colors div:has(> .input-group > #platform_theme_heading)",
+      "title": "Heading colour",
+      "bullets": [
+        "Colour of page headings."
+      ],
+      "target": {
+        "x": 1042.5,
+        "y": 763.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 1372.5,
+        "bottom": 833.578125,
+        "center_x": 1207.5,
+        "center_y": 798.578125
+      },
+      "avoid": {
+        "x": 1042.5,
+        "y": 763.578125,
+        "width": 330.0,
+        "height": 70.0,
+        "right": 1372.5,
+        "bottom": 833.578125,
+        "center_x": 1207.5,
+        "center_y": 798.578125
+      },
+      "number": 4,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 354,
+        "width": 380,
+        "height": 66,
+        "title_lines": [
+          "Heading colour"
+        ],
+        "body_lines": [
+          "• Colour of page headings."
+        ]
+      }
+    },
+    {
+      "selector": "div:has(> #platform_theme_heading_size)",
+      "title": "Heading size",
+      "bullets": [
+        "Default or compact headings."
+      ],
+      "target": {
+        "x": 382.5,
+        "y": 935.578125,
+        "width": 495.0,
+        "height": 70.0,
+        "right": 877.5,
+        "bottom": 1005.578125,
+        "center_x": 630.0,
+        "center_y": 970.578125
+      },
+      "avoid": {
+        "x": 382.5,
+        "y": 935.578125,
+        "width": 495.0,
+        "height": 70.0,
+        "right": 877.5,
+        "bottom": 1005.578125,
+        "center_x": 630.0,
+        "center_y": 970.578125
+      },
+      "number": 5,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 448,
+        "width": 380,
+        "height": 66,
+        "title_lines": [
+          "Heading size"
+        ],
+        "body_lines": [
+          "• Default or compact headings."
+        ]
       }
     }
   ]

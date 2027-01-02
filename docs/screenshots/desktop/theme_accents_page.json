@@ -10,10 +10,94 @@
   "source_spec": "./spec/docs_screenshots/better_together/theme_accents_spec.rb",
   "callouts": [
     {
-      "selector": "#app-footer",
-      "title": "Theme accents",
+      "selector": "#main-nav a.nav-link[aria-current=\"page\"]",
+      "title": "Current menu item",
       "bullets": [
-        "Current menu item, heading and footer border come from the theme."
+        "Highlighted in the theme colours."
+      ],
+      "target": {
+        "x": 669.78125,
+        "y": 52.0,
+        "width": 100.4375,
+        "height": 38.0,
+        "right": 770.21875,
+        "bottom": 90.0,
+        "center_x": 720.0,
+        "center_y": 71.0
+      },
+      "avoid": {
+        "x": 669.78125,
+        "y": 52.0,
+        "width": 100.4375,
+        "height": 38.0,
+        "right": 770.21875,
+        "bottom": 90.0,
+        "center_x": 720.0,
+        "center_y": 71.0
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 92,
+        "title_lines": [
+          "Current menu item"
+        ],
+        "body_lines": [
+          "• Highlighted in the theme",
+          "colours."
+        ]
+      }
+    },
+    {
+      "selector": "h1",
+      "title": "Heading",
+      "bullets": [
+        "Uses the theme heading colour and size."
+      ],
+      "target": {
+        "x": 84.0,
+        "y": 162.0,
+        "width": 1272.0,
+        "height": 38.390625,
+        "right": 1356.0,
+        "bottom": 200.390625,
+        "center_x": 720.0,
+        "center_y": 181.1953125
+      },
+      "avoid": {
+        "x": 84.0,
+        "y": 162.0,
+        "width": 1272.0,
+        "height": 38.390625,
+        "right": 1356.0,
+        "bottom": 200.390625,
+        "center_x": 720.0,
+        "center_y": 181.1953125
+      },
+      "number": 2,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 140,
+        "width": 380,
+        "height": 92,
+        "title_lines": [
+          "Heading"
+        ],
+        "body_lines": [
+          "• Uses the theme heading colour",
+          "and size."
+        ]
+      }
+    },
+    {
+      "selector": "#app-footer",
+      "title": "Footer",
+      "bullets": [
+        "Its top border uses the theme colour."
       ],
       "target": {
         "x": 0.0,
@@ -35,13 +119,20 @@
         "center_x": 720.0,
         "center_y": 1368.0
       },
+      "number": 3,
       "placement": {
-        "side": "above",
-        "x": 530.0,
-        "y": 1101.0,
+        "side": "right",
+        "x": 1460,
+        "y": 260,
         "width": 380,
-        "height": 158,
-        "score": 1279.0
+        "height": 92,
+        "title_lines": [
+          "Footer"
+        ],
+        "body_lines": [
+          "• Its top border uses the theme",
+          "colour."
+        ]
       }
     }
   ]

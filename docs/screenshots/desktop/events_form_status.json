@@ -1,7 +1,7 @@
 {
   "name": "events_form_status",
   "device": "desktop",
-  "url": "/en/events/be056e44-b1f2-43c8-b547-fbd27cbf0055/edit",
+  "url": "/en/events/a9c3a006-f610-4e46-9758-5aa41c3d8714/edit",
   "title": "Edit Draft Winter Market Planning | Events | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -18,32 +18,48 @@
         "SlimSelect-enhanced, same pattern as the categories field."
       ],
       "target": {
-        "x": 820.0,
-        "y": 937.0,
-        "width": 322.5,
-        "height": 183.0,
-        "right": 1142.5,
-        "bottom": 1120.0,
-        "center_x": 981.25,
-        "center_y": 1028.5
+        "x": 877.5,
+        "y": 719.0,
+        "width": 495.0,
+        "height": 159.0,
+        "right": 1372.5,
+        "bottom": 878.0,
+        "center_x": 1125.0,
+        "center_y": 798.5
       },
       "avoid": {
-        "x": 820.0,
-        "y": 937.0,
-        "width": 322.5,
-        "height": 183.0,
-        "right": 1142.5,
-        "bottom": 1120.0,
-        "center_x": 981.25,
-        "center_y": 1028.5
+        "x": 877.5,
+        "y": 719.0,
+        "width": 495.0,
+        "height": 159.0,
+        "right": 1372.5,
+        "bottom": 878.0,
+        "center_x": 1125.0,
+        "center_y": 798.5
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 791.25,
-        "y": 525.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 392,
-        "score": 937.0
+        "height": 326,
+        "title_lines": [
+          "Event status"
+        ],
+        "body_lines": [
+          "• New events start as Draft —",
+          "visible only to the creator,",
+          "co-hosts, and platform",
+          "managers.",
+          "• Selecting Confirmed publishes",
+          "the event to the events list;",
+          "Cancelled or Not held marks it",
+          "as not taking place.",
+          "• SlimSelect-enhanced, same",
+          "pattern as the categories",
+          "field."
+        ]
       }
     }
   ]

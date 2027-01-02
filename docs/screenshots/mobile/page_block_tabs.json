@@ -35,13 +35,19 @@
         "center_x": 250.0,
         "center_y": 244.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 285.39,
-        "width": 270.0,
-        "height": 106,
-        "score": 991.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Page tabs"
+        ],
+        "body_lines": [
+          "• One tab per label."
+        ]
       }
     }
   ]

@@ -5,9 +5,15 @@ audience:
 - developer
 journey_step: Current menu item, heading and footer border come from the theme.
 callouts:
-- :id: theme_accents_page
-  :title: Theme accents
-  :description: Current menu item, heading and footer border come from the theme.
+- :id: theme_accents_page_1
+  :title: Current menu item
+  :description: Highlighted in the theme colours.
+- :id: theme_accents_page_2
+  :title: Heading
+  :description: Uses the theme heading colour and size.
+- :id: theme_accents_page_3
+  :title: Footer
+  :description: Its top border uses the theme colour.
 accessibility_notes: The current menu item is marked by aria-current and by colour.
 slug: theme_accents_page
 device: mobile

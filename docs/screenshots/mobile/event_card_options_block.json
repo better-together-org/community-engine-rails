@@ -1,7 +1,7 @@
 {
   "name": "event_card_options_block",
   "device": "mobile",
-  "url": "/en/host/content/blocks/e2bc22eb-0856-4957-9817-6bf5650e64a5/edit",
+  "url": "/en/host/content/blocks/3adf84b5-b862-404b-b9e7-ce3646f8eefd/edit",
   "title": "Test Host Community",
   "locale": "en",
   "role": "event_organizer",
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 628.78125
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 311.78,
-        "width": 270.0,
-        "height": 190,
-        "score": 521.78125
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Event card settings"
+        ],
+        "body_lines": [
+          "• Choose the picture shape and what",
+          "each card shows."
+        ]
       }
     }
   ]

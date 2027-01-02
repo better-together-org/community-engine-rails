@@ -58,28 +58,42 @@ RSpec.describe 'Documentation screenshots for the section menu band', # rubocop:
     expect(page).to have_css('#platform-appearance.show.active')
     page.execute_script("document.getElementById('platform-appearance').classList.remove('fade')")
     scroll_to(find('#platform_theme_section_nav_bg', visible: :all), align: :center)
+    expect(page).to have_field('platform_theme_section_nav_bg', with: '#fde2bd')
+    expect(page).to have_field('platform_theme_section_nav_text', with: '#3b2a20')
+    expect(page).to have_field('platform_theme_section_nav_border', with: '#ee722a')
   end
 
-  def shoot(name, selector, title, text, &)
+  # The label and the control of one theme setting.
+  def color_field(key)
+    "#platform-theme-colors div:has(> .input-group > #platform_theme_#{key})"
+  end
+
+  def shoot(name, targets, title, text, &)
+    callouts = targets.each_with_index.map do |(selector, label, note), index|
+      { id: "#{name}_#{index + 1}", selector:, title: label, bullets: [note] }
+    end
     metadata = { locale: I18n.default_locale, role: 'platform_organizer', feature_set: 'page_section_nav', flow: name,
                  source_spec: self.class.metadata[:file_path] }
     BetterTogether::CapybaraScreenshotEngine.capture(
-      name, device: :both, metadata:, callouts: [{ id: name, selector:, title:, bullets: [text] }],
+      name, device: :both, metadata:, callouts:,
             narrative: { title:, audience: %w[organizer developer], journey_step: text,
-                         callouts: [{ id: name, title:, description: text }],
+                         callouts: callouts.map { |c| { id: c[:id], title: c[:title], description: c[:bullets].first } },
                          accessibility_notes: 'The band is a named navigation landmark; the current page is marked.' }, &
     )
     BetterTogether::CapybaraScreenshotEngine.capture("#{name}_plain", device: :both, metadata:, &)
   end
 
   it 'captures the band' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('page_section_nav_band', '#page-section-nav', 'Section menu band',
+    targets = [['#page-section-nav', 'Section menu', 'The section name comes first, above the breadcrumbs.']]
+    shoot('page_section_nav_band', targets, 'Section menu band',
           'The section name comes first, above the breadcrumbs.') { open_band }
   end
 
   it 'captures the theme colours' do # rubocop:disable RSpec/NoExpectationExample
-    shoot('page_section_nav_theme', '#platform_theme_section_nav_bg', 'Section menu colours',
-          'Three optional theme colours, with contrast checks.') { open_settings }
+    targets = [[color_field('section_nav_bg'), 'Background', 'Fills the band.'],
+               [color_field('section_nav_text'), 'Text', 'Colours the section name and links.'],
+               [color_field('section_nav_border'), 'Border', 'Draws the line under the band.']]
+    shoot('page_section_nav_theme', targets, 'Section menu colours', 'Three optional theme colours.') { open_settings }
   end
 
   it 'has no accessibility violations in the band' do

@@ -31,10 +31,23 @@ RSpec.describe 'Documentation screenshots for the card block', # rubocop:disable
 
   after { Current.platform = nil }
 
+  # Pictures that load late move the page under the outline, so wait for them.
+  def wait_for_pictures(scope)
+    page.evaluate_async_script(<<~JS, "#{scope} img")
+      const done = arguments[arguments.length - 1];
+      const images = Array.from(document.querySelectorAll(arguments[0]));
+      images.forEach((image) => { image.loading = 'eager'; });
+      Promise.all(images.map((image) => image.decode().catch(() => null))).then(() => done(true));
+    JS
+    loaded = "Array.from(document.querySelectorAll('#{scope} img')).every((i) => i.complete && i.naturalWidth > 0)"
+    expect(page.evaluate_script(loaded)).to be(true)
+  end
+
   def open_page
     visit better_together.render_page_path(path: page_record.slug, locale: I18n.default_locale)
     expect(page).to have_css('.page-card-grid .bt-card', count: 4)
     expect(page).to have_css('.bt-card__picture')
+    wait_for_pictures('.page-card-grid')
     page.execute_script("document.querySelector('.page-card-grid').scrollIntoView({block: 'center'})")
   end
 

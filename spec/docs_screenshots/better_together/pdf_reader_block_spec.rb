@@ -71,11 +71,14 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
     objects.each_with_index.map { |o, i| pdf.bytesize.tap { pdf << "#{i + 1} 0 obj\n#{o}\nendobj\n" } }
   end
 
-  # Narrow screens follow the link to the full-window viewer, so only wide ones open it on the page.
+  # Narrow screens follow the link to the full-window viewer; wide ones open it on the page.
   def show
     visit "/#{locale}/#{page_record.slug}"
     expect(page).to have_css('.pdf-reader-block[data-ready]', wait: 10)
-    open_reader if page.evaluate_script('window.innerWidth') > 700
+    return open_reader if page.evaluate_script('window.innerWidth') > 700
+
+    click_link 'Read online'
+    expect(page).to have_css('#viewerContainer .textLayer span', text: 'Spring newsletter', wait: 20)
   end
 
   def open_reader
@@ -96,27 +99,33 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
 
   def open_picker
     find('.pdf-reader-block-fields .ss-main').click
+    expect(page).to have_css('.ss-content[class*="ss-open"] .ss-option', text: 'Imported newsletter, issue 1')
     sleep 1
   end
 
-  def capture(name, **, &)
+  def capture(name, device: :both, **, &)
     BetterTogether::CapybaraScreenshotEngine.capture(
-      name, device: :both,
+      name, device:,
             metadata: { locale:, role: 'guest', feature_set: 'pdf_reader_block', flow: name,
                         source_spec: self.class.metadata[:file_path] },
             **, &
     )
   end
 
+  def annotation(id, selector, title, text)
+    { callouts: [{ id:, selector:, title:, bullets: [text] }],
+      narrative: { title:, audience: %w[community_member platform_organizer], journey_step: text,
+                   callouts: [{ id:, title:, description: text }],
+                   accessibility_notes: 'The button reports whether the reader is open and the frame is titled.' } }
+  end
+
   it 'captures the reader' do # rubocop:disable RSpec/NoExpectationExample
-    bullet = 'Read on the page, download, or go full screen.'
-    capture('pdf_reader_block',
-            callouts: [{ id: 'actions', selector: '.pdf-reader-block__actions', title: 'PDF reader', bullets: [bullet] }],
-            narrative: { title: 'PDF reader block', audience: %w[community_member platform_organizer],
-                         journey_step: 'Read a PDF', callouts: [{ id: 'actions', title: 'PDF reader', description: bullet }],
-                         accessibility_notes: 'The button reports whether the reader is open and the frame is titled.' }) do
-      show
-    end
+    capture('pdf_reader_block', device: :desktop,
+                                **annotation('actions', '.pdf-reader-block__actions', 'PDF reader',
+                                             'Read on the page, download, or go full screen.')) { show }
+    capture('pdf_reader_block', device: :mobile,
+                                **annotation('viewer', '#viewerContainer', 'PDF reader on small screens',
+                                             'Read online opens the file in the full-window viewer.')) { show }
   end
 
   it 'captures the plain reader' do # rubocop:disable RSpec/NoExpectationExample
@@ -124,6 +133,9 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
   end
 
   it 'captures the file picker on the block editor' do # rubocop:disable RSpec/NoExpectationExample
-    capture(ENV.fetch('PICKER_SHOT', 'pdf_reader_block_picker')) { visit_picker }
+    capture(ENV.fetch('PICKER_SHOT', 'pdf_reader_block_picker'),
+            **annotation('picker', '.ss-content[class*="ss-open"]', 'Choose a PDF',
+                         'Pick an uploaded or imported PDF from the list.')) { visit_picker }
+    capture('pdf_reader_block_picker_plain') { visit_picker }
   end
 end

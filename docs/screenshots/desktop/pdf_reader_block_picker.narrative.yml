@@ -1,0 +1,14 @@
+---
+title: Choose a PDF
+audience:
+- community_member
+- platform_organizer
+journey_step: Pick an uploaded or imported PDF from the list.
+callouts:
+- :id: picker
+  :title: Choose a PDF
+  :description: Pick an uploaded or imported PDF from the list.
+accessibility_notes: The button reports whether the reader is open and the frame is
+  titled.
+slug: pdf_reader_block_picker
+device: desktop
