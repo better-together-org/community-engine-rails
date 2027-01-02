@@ -1,7 +1,7 @@
 {
   "name": "broadcast_preview",
   "device": "mobile",
-  "url": "/en/broadcasts/f30bb916-d3ae-40ad-98bf-559b89955acd",
+  "url": "/en/broadcasts/fc39a660-c801-4c01-8f95-c3ffc3e99c5f",
   "title": "Spring clean-up on Saturday | Test Host Community",
   "locale": "en",
   "role": "community_organizer",
@@ -17,31 +17,38 @@
       ],
       "target": {
         "x": 0.0,
-        "y": 202.546875,
+        "y": 242.546875,
         "width": 485.0,
         "height": 158.0,
         "right": 485.0,
-        "bottom": 360.546875,
+        "bottom": 400.546875,
         "center_x": 242.5,
-        "center_y": 281.546875
+        "center_y": 321.546875
       },
       "avoid": {
         "x": 0.0,
-        "y": 202.546875,
+        "y": 242.546875,
         "width": 485.0,
         "height": 158.0,
         "right": 485.0,
-        "bottom": 360.546875,
+        "bottom": 400.546875,
         "center_x": 242.5,
-        "center_y": 281.546875
+        "center_y": 321.546875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 380.55,
-        "width": 270.0,
-        "height": 216,
-        "score": 896.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Check before sending"
+        ],
+        "body_lines": [
+          "• Status and number of recipients, then",
+          "a preview for each language."
+        ]
       }
     }
   ]
