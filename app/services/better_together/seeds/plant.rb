@@ -12,7 +12,7 @@ module BetterTogether
         new(...).call
       end
 
-      def initialize(path:, platform:, apply: false, planted_by: nil, attach_files: nil, restrict_sources: false, require_signature: false)
+      def initialize(path:, platform:, apply: false, planted_by: nil, attach_files: nil, restrict_sources: false, require_signature: false, on_progress: nil)
         @require_signature = require_signature
         @path = path
         @restrict_sources = restrict_sources
@@ -20,6 +20,7 @@ module BetterTogether
         @apply = apply
         @planted_by = planted_by
         @attach_files = attach_files
+        @on_progress = on_progress
       end
 
       def call
@@ -86,7 +87,7 @@ module BetterTogether
           raise ActiveRecord::Rollback unless acquire_lock(packet)
 
           Current.set(platform: @platform) do
-            outcome = Applier.new(plan:, platform: @platform, attach_files: @attach_files).call
+            outcome = Applier.new(plan:, platform: @platform, attach_files: @attach_files, on_progress: @on_progress).call
           end
           raise ActiveRecord::Rollback if outcome.errors.any?
 

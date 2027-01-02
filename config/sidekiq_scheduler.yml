@@ -69,3 +69,9 @@
   class: "BetterTogether::Weather::PurgeJob"
   queue: "maintenance"
   description: "Apply weather retention windows to observations and superseded forecasts"
+
+"better_together:seeds:expire_uploads_daily":
+  cron: "30 3 * * *" # daily at 03:30 UTC
+  class: "BetterTogether::Seeds::ExpireUploadsJob"
+  queue: "maintenance"
+  description: "Delete seed packet archives and unfinished uploads older than seven days"

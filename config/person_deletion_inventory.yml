@@ -47,6 +47,15 @@ entries:
     foreign_key: user_id
     action: destroy
 
+  - key: BetterTogether::SeedImport#confirmer
+    kind: model_reference
+    owner: person
+    model: BetterTogether::SeedImport
+    association: confirmer
+    foreign_key: confirmer_id
+    action: anonymize
+    reverse_association: confirmed_seed_imports
+
   - key: BetterTogether::AgreementParticipant#person
     kind: model_reference
     owner: person

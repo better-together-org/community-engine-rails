@@ -57,6 +57,7 @@
       <%= render partial: 'better_together/content/blocks/css', locals: { css: host_platform.css_block } if host_platform.css_block %>
     <% end %>
 
+    <%= yield(:head) if content_for?(:head) %>
     <%= javascript_importmap_tags %>
     <%= render_platform_snippets(:head_end) %>
   </head>

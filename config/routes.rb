@@ -751,6 +751,12 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           post 'invite_members', to: 'new_platform_setup_steps#create_invite_members',
                                  defaults: { wizard_step_definition_id: :invite_members },
                                  as: :new_platform_setup_step_create_invite_members
+          get 'storage', to: 'new_platform_setup_steps#storage',
+                         defaults: { wizard_step_definition_id: :storage },
+                         as: :new_platform_setup_step_storage
+          post 'storage', to: 'new_platform_setup_steps#create_storage',
+                          defaults: { wizard_step_definition_id: :storage },
+                          as: :new_platform_setup_step_create_storage
           get 'seed_import', to: 'new_platform_setup_steps#seed_import',
                              defaults: { wizard_step_definition_id: :seed_import },
                              as: :new_platform_setup_step_seed_import
@@ -760,6 +766,15 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
           post 'seed_import/confirm', to: 'new_platform_setup_steps#confirm_seed_import',
                                       defaults: { wizard_step_definition_id: :seed_import },
                                       as: :new_platform_setup_step_confirm_seed_import
+          post 'seed_import/retry', to: 'new_platform_setup_steps#retry_seed_import',
+                                    defaults: { wizard_step_definition_id: :seed_import },
+                                    as: :new_platform_setup_step_retry_seed_import
+          { start_seed_upload: 'upload', sign_seed_upload_part: 'upload/part',
+            complete_seed_upload: 'upload/complete' }.each do |action, path|
+            post "seed_import/#{path}", to: "new_platform_setup_steps##{action}",
+                                        defaults: { wizard_step_definition_id: :seed_import },
+                                        as: :"new_platform_setup_step_#{action}"
+          end
           get 'review_and_launch', to: 'new_platform_setup_steps#review_and_launch',
                                    defaults: { wizard_step_definition_id: :review_and_launch },
                                    as: :new_platform_setup_step_review_and_launch

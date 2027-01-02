@@ -112,6 +112,11 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
 
   def skip_invite_members_step
     find('button[name="skip_step"]').click
+    expect(page).to have_current_path(%r{/storage\z}, wait: 10)
+  end
+
+  def keep_default_storage_step
+    find('#new-platform-setup-storage-default-btn').click
     expect(page).to have_current_path(%r{/seed_import\z}, wait: 10)
   end
 
@@ -127,6 +132,7 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
     skip_domain_step
     fill_in_steward_account_and_submit(suffix:)
     skip_invite_members_step
+    keep_default_storage_step
     skip_seed_import_step
   end
 
@@ -152,6 +158,9 @@ RSpec.describe 'New platform setup wizard accessibility', :accessibility, :as_pl
 
     check_step_accessibility('invite_members', locale)
     skip_invite_members_step
+
+    check_step_accessibility('storage', locale)
+    keep_default_storage_step
 
     check_step_accessibility('seed_import', locale)
     skip_seed_import_step

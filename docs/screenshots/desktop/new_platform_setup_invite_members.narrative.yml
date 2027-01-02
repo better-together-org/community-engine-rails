@@ -8,10 +8,10 @@ journey_step: As a platform manager, I optionally send initial member invitation
   one at a time, seeing the running list of sent invitations below the form.
 callouts:
 - :id: invitee_email_field
-  :title: Invitee email
+  :title: Email address
   :description: Reuses the PlatformInvitation model.
-- :id: skip_btn
-  :title: Continue
+- :id: invite_buttons
+  :title: Send or continue
   :description: Same "advance without creating" pattern as domain.
 accessibility_notes: The sent-invitations list has an aria-label matching the section
   heading.

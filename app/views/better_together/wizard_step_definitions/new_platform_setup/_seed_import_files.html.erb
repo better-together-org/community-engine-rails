@@ -1,0 +1,27 @@
+<%# locals: (import:) %>
+<% waiting = BetterTogether::Seeds::FilesAwaitingScan.call(import.platform) %>
+<% total = waiting.size %>
+<section id="seed-import-files" class="card mb-3" aria-labelledby="seed-import-files-heading">
+  <div class="card-body">
+    <h2 class="h5" id="seed-import-files-heading"><%= t('.heading') %></h2>
+    <% if total.zero? %>
+      <p id="seed-import-files-clear" class="mb-0"><%= t('.clear') %></p>
+    <% else %>
+      <p id="seed-import-files-waiting-count"><%= t('.waiting', number: total) %></p>
+      <ul id="seed-import-files-list" class="list-unstyled small">
+        <% blobs = ActiveStorage::Blob.where(id: waiting.keys.first(20)).index_by(&:id) %>
+        <% waiting.first(20).each do |blob_id, kind| %>
+          <li class="d-flex justify-content-between gap-2 border-top py-1">
+            <span class="text-break"><%= blobs[blob_id]&.filename %></span>
+            <span class="text-nowrap text-muted"><%= t(".#{kind}") %></span>
+          </li>
+        <% end %>
+      </ul>
+      <% if total > 20 %>
+        <p class="small text-muted"><%= t('.more', number: total - 20) %></p>
+      <% end %>
+      <%= link_to t('.check_again'), new_platform_setup_step_seed_import_path(platform_id: import.platform.to_param),
+                  id: 'seed-import-files-check-btn', class: 'btn btn-outline-secondary btn-sm' %>
+    <% end %>
+  </div>
+</section>

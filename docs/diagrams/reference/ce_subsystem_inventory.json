@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T15:57:29Z",
+  "generated_at": "2026-12-27T15:02:22Z",
   "subsystems": [
     {
       "key": "identity_access",
@@ -157,6 +157,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -1032,6 +1033,7 @@
           "concerns": [
             "BetterTogether::Agentic",
             "BetterTogether::Author",
+            "BetterTogether::BackgroundCommunityOwner",
             "BetterTogether::BetterTogetherId",
             "BetterTogether::Communicator",
             "BetterTogether::Contactable",
@@ -2537,6 +2539,7 @@
             "BetterTogether::Invitation"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -2642,6 +2645,7 @@
             "BetterTogether::PersonCommunityMembership"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
             "BetterTogether::InvitationTokenSession",
@@ -2841,9 +2845,28 @@
           ]
         },
         {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PersonCommunityMembershipsController",
+            "InvitationsController"
+          ]
+        },
+        {
           "name": "BetterTogether::Author",
           "label": "Author",
           "capability": "Author",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "Person"
+          ]
+        },
+        {
+          "name": "BetterTogether::BackgroundCommunityOwner",
+          "label": "BackgroundCommunityOwner",
+          "capability": "Backgroundcommunityowner",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Person"
@@ -2863,20 +2886,20 @@
             "PersonPlatformMembership",
             "GuestAccess",
             "RoleResourcePermission",
-            "Role",
             "ResourcePermission",
             "PersonDeletionRequest",
             "PersonDataExport",
             "PersonChecklistItem",
-            "PersonBlock",
-            "OauthApplication",
-            "OauthAccessToken",
-            "OauthAccessGrant",
-            "Identification",
             "Invitation",
             "PersonCommunityMembership",
-            "Person",
             "User",
+            "Role",
+            "PersonBlock",
+            "Person",
+            "OauthAccessGrant",
+            "OauthAccessToken",
+            "OauthApplication",
+            "Identification",
             "OauthUser"
           ]
         },
@@ -2968,10 +2991,10 @@
           "capability": "Adds translated/human-friendly slugs for routes and lookup.",
           "risk": "Slug uniqueness and routing ambiguity become cross-domain concerns when federation is involved.",
           "included_by": [
-            "Role",
             "ResourcePermission",
-            "Person",
             "User",
+            "Role",
+            "Person",
             "OauthUser"
           ]
         },
@@ -2999,8 +3022,8 @@
           "capability": "Adds canonical identifiers and slug/lookup helpers used across APIs and UI.",
           "risk": "Identifier reuse across platforms or mirrors can blur provenance without explicit platform context.",
           "included_by": [
-            "Role",
             "ResourcePermission",
+            "Role",
             "Person"
           ]
         },
@@ -3020,6 +3043,15 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Person"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "GuestAccess"
           ]
         },
         {
@@ -3187,20 +3219,20 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "RoleResourcePermission",
-            "Role",
             "ResourcePermission",
             "PersonDeletionRequest",
             "PersonDataExport",
             "PersonChecklistItem",
-            "PersonBlock",
-            "OauthApplication",
-            "OauthAccessToken",
-            "OauthAccessGrant",
-            "Identification",
             "Invitation",
             "PersonCommunityMembership",
-            "Person",
             "User",
+            "Role",
+            "PersonBlock",
+            "Person",
+            "OauthAccessGrant",
+            "OauthAccessToken",
+            "OauthApplication",
+            "Identification",
             "OauthUser"
           ]
         },
@@ -3210,8 +3242,8 @@
           "capability": "Positioned",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Role",
-            "ResourcePermission"
+            "ResourcePermission",
+            "Role"
           ]
         },
         {
@@ -3247,8 +3279,8 @@
           "capability": "Adds protected-record safeguards for records that should resist accidental mutation/deletion.",
           "risk": "Protected status can be mistaken for an authorization model when it is only a lifecycle safeguard.",
           "included_by": [
-            "Role",
-            "ResourcePermission"
+            "ResourcePermission",
+            "Role"
           ]
         },
         {
@@ -3284,8 +3316,8 @@
           "capability": "Resourceful",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Role",
-            "ResourcePermission"
+            "ResourcePermission",
+            "Role"
           ]
         },
         {
@@ -3302,20 +3334,20 @@
             "PersonPlatformMembership",
             "GuestAccess",
             "RoleResourcePermission",
-            "Role",
             "ResourcePermission",
             "PersonDeletionRequest",
             "PersonDataExport",
             "PersonChecklistItem",
-            "PersonBlock",
-            "OauthApplication",
-            "OauthAccessToken",
-            "OauthAccessGrant",
-            "Identification",
             "Invitation",
             "PersonCommunityMembership",
-            "Person",
             "User",
+            "Role",
+            "PersonBlock",
+            "Person",
+            "OauthAccessGrant",
+            "OauthAccessToken",
+            "OauthApplication",
+            "Identification",
             "OauthUser"
           ]
         },
@@ -3359,10 +3391,10 @@
           "capability": "Translatable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Role",
             "ResourcePermission",
-            "Person",
             "User",
+            "Role",
+            "Person",
             "OauthUser"
           ]
         },
@@ -3626,12 +3658,6 @@
           "source_subsystem": "content_publishing"
         },
         {
-          "from": "BetterTogether::Post",
-          "to": "BetterTogether::Person",
-          "label": "creator (creator_id)",
-          "source_subsystem": "content_publishing"
-        },
-        {
           "from": "BetterTogether::Page",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
@@ -3639,6 +3665,12 @@
         },
         {
           "from": "BetterTogether::Content::Block",
+          "to": "BetterTogether::Person",
+          "label": "creator (creator_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Post",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
           "source_subsystem": "content_publishing"
@@ -3902,12 +3934,6 @@
           "source_subsystem": "conversations_safety"
         },
         {
-          "from": "BetterTogether::Report",
-          "to": "BetterTogether::Person",
-          "label": "reporter (reporter_id)",
-          "source_subsystem": "conversations_safety"
-        },
-        {
           "from": "BetterTogether::Message",
           "to": "BetterTogether::Person",
           "label": "sender (sender_id)",
@@ -3923,6 +3949,12 @@
           "from": "BetterTogether::Conversation",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
+          "source_subsystem": "conversations_safety"
+        },
+        {
+          "from": "BetterTogether::Report",
+          "to": "BetterTogether::Person",
+          "label": "reporter (reporter_id)",
           "source_subsystem": "conversations_safety"
         },
         {
@@ -4175,6 +4207,12 @@
           "from": "BetterTogether::ShortLink",
           "to": "BetterTogether::Person",
           "label": "creator (creator_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::SeedImport",
+          "to": "BetterTogether::Person",
+          "label": "confirmer (confirmer_id)",
           "source_subsystem": "shared_supporting"
         },
         {
@@ -4634,6 +4672,7 @@
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
             "BetterTogether::Creatable",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::PlatformScoped",
             "BetterTogether::Seedable"
           ],
@@ -5411,6 +5450,7 @@
           "concerns": [
             "BetterTogether::BetterTogetherId",
             "BetterTogether::BlockAwareInvitation",
+            "BetterTogether::InvitationRoleLimit",
             "BetterTogether::Seedable"
           ],
           "concern_notes": [],
@@ -6010,6 +6050,7 @@
             "BetterTogether::Community"
           ],
           "concerns": [
+            "BetterTogether::AssignablePeople",
             "BetterTogether::ChecksRequiredAgreements",
             "BetterTogether::ConsentCookieSync",
             "BetterTogether::InvitationSessionManagement",
@@ -6307,6 +6348,15 @@
           ]
         },
         {
+          "name": "BetterTogether::AssignablePeople",
+          "label": "AssignablePeople",
+          "capability": "Assignablepeople",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "CommunitiesController"
+          ]
+        },
+        {
           "name": "BetterTogether::Author",
           "label": "Author",
           "capability": "Author",
@@ -6526,6 +6576,16 @@
           "risk": "Invitation authority is privacy-sensitive and should not piggyback on broad manager roles.",
           "included_by": [
             "Community"
+          ]
+        },
+        {
+          "name": "BetterTogether::InvitationRoleLimit",
+          "label": "InvitationRoleLimit",
+          "capability": "Invitationrolelimit",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "PlatformInvitation",
+            "CommunityInvitation"
           ]
         },
         {
@@ -7306,18 +7366,6 @@
           "source_subsystem": "content_publishing"
         },
         {
-          "from": "BetterTogether::Post",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "content_publishing"
-        },
-        {
-          "from": "BetterTogether::Post",
-          "to": "BetterTogether::Community",
-          "label": "community (community_id)",
-          "source_subsystem": "content_publishing"
-        },
-        {
           "from": "BetterTogether::Page",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -7339,6 +7387,18 @@
           "from": "BetterTogether::Content::Block",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Post",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "content_publishing"
+        },
+        {
+          "from": "BetterTogether::Post",
+          "to": "BetterTogether::Community",
+          "label": "community (community_id)",
           "source_subsystem": "content_publishing"
         },
         {
@@ -7642,12 +7702,6 @@
           "source_subsystem": "conversations_safety"
         },
         {
-          "from": "BetterTogether::Report",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "conversations_safety"
-        },
-        {
           "from": "BetterTogether::Message",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -7661,6 +7715,12 @@
         },
         {
           "from": "BetterTogether::Conversation",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "conversations_safety"
+        },
+        {
+          "from": "BetterTogether::Report",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "conversations_safety"
@@ -8224,19 +8284,13 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::SeedImport",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::QuotaReservation",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
-          "from": "BetterTogether::QuotaUsage",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
-          "from": "BetterTogether::QuotaGrant",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -8284,6 +8338,24 @@
           "source_subsystem": "shared_supporting"
         },
         {
+          "from": "BetterTogether::JwtDenylist",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::QuotaUsage",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
+          "from": "BetterTogether::QuotaGrant",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "source_subsystem": "shared_supporting"
+        },
+        {
           "from": "BetterTogether::FeatureAccessGrant",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
@@ -8297,12 +8369,6 @@
         },
         {
           "from": "BetterTogether::ContactDetail",
-          "to": "BetterTogether::Platform",
-          "label": "platform (platform_id)",
-          "source_subsystem": "shared_supporting"
-        },
-        {
-          "from": "BetterTogether::JwtDenylist",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "source_subsystem": "shared_supporting"
@@ -12934,6 +13000,7 @@
           ],
           "translated_attributes": [
             "content",
+            "seo_title",
             "slug",
             "title"
           ],
@@ -13614,8 +13681,8 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Category",
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -13624,8 +13691,8 @@
           "capability": "Adds author/authorship associations and creator-aware authorship workflow.",
           "risk": "Author visibility and blocked-author behavior must stay aligned with policy scopes.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -13634,8 +13701,8 @@
           "capability": "Base64imageinput",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Post",
             "Page",
+            "Post",
             "Content::Hero",
             "Content::Image"
           ]
@@ -13654,9 +13721,9 @@
             "Category",
             "Categorization",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -13718,8 +13785,8 @@
           "capability": "Adds category join models and category-aware filtering.",
           "risk": "Cross-subsystem joins can become noisy when categories span multiple content families.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -13728,8 +13795,8 @@
           "capability": "Categoryidentifiers",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -13757,8 +13824,8 @@
           "capability": "Communityassignable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -13852,9 +13919,9 @@
             "Upload",
             "Comment",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -13888,8 +13955,8 @@
           "capability": "Federatable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -13910,8 +13977,8 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -13932,8 +13999,8 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14015,8 +14082,8 @@
           "capability": "Shareable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14026,8 +14093,8 @@
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
             "Category",
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14077,9 +14144,9 @@
             "Category",
             "Categorization",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -14136,9 +14203,9 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14174,9 +14241,9 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14244,8 +14311,8 @@
           "capability": "Adds publication timing/state helpers for user-facing publishing flows.",
           "risk": "Publish state can leak intent or draft timing if query scopes ignore privacy.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14257,9 +14324,9 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14294,9 +14361,9 @@
           "included_by": [
             "Upload",
             "Comment",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14330,8 +14397,8 @@
           "risk": "Search can become a visibility bypass if model scopes and indexed payloads drift.",
           "included_by": [
             "CallForInterest",
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14348,9 +14415,9 @@
             "Category",
             "Categorization",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Authorship",
             "Content::VideoBlock",
             "Content::Template",
@@ -14384,8 +14451,8 @@
           "capability": "Shortlinkable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14394,8 +14461,8 @@
           "capability": "Sitemaprefreshable",
           "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14420,8 +14487,8 @@
           "capability": "Adds PublicActivity hooks and activity-feed integration.",
           "risk": "Activity streams can reveal private operations if trackable scoping is too broad.",
           "included_by": [
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -14433,9 +14500,9 @@
             "Upload",
             "Category",
             "CallForInterest",
-            "Post",
             "Page",
             "Content::Block",
+            "Post",
             "Content::VideoBlock",
             "Content::Template",
             "Content::StatisticsBlock",
@@ -14478,8 +14545,8 @@
           "risk": "View analytics and cache helpers can become privacy-sensitive telemetry surfaces.",
           "included_by": [
             "Category",
-            "Post",
-            "Page"
+            "Page",
+            "Post"
           ]
         },
         {
@@ -20532,10 +20599,10 @@
             "Safety::Case",
             "Safety::Agreement",
             "Safety::Action",
-            "Report",
             "Message",
             "ConversationParticipant",
-            "Conversation"
+            "Conversation",
+            "Report"
           ]
         },
         {
@@ -20651,10 +20718,10 @@
             "Safety::Case",
             "Safety::Agreement",
             "Safety::Action",
-            "Report",
             "Message",
             "ConversationParticipant",
-            "Conversation"
+            "Conversation",
+            "Report"
           ]
         },
         {
@@ -20676,10 +20743,10 @@
             "Safety::Case",
             "Safety::Agreement",
             "Safety::Action",
-            "Report",
             "Message",
             "ConversationParticipant",
-            "Conversation"
+            "Conversation",
+            "Report"
           ]
         },
         {
@@ -34217,6 +34284,103 @@
           "shared_table_group_size": 22
         },
         {
+          "name": "BetterTogether::SeedImport",
+          "label": "SeedImport",
+          "source_path": "app/models/better_together/seed_import.rb",
+          "table_name": "better_together_seed_imports",
+          "columns": [
+            [
+              "upload_id",
+              "string FK"
+            ],
+            [
+              "confirmer_id",
+              "uuid FK"
+            ],
+            [
+              "platform_id",
+              "uuid FK"
+            ],
+            [
+              "filename",
+              "string"
+            ],
+            [
+              "service_name",
+              "string"
+            ],
+            [
+              "status",
+              "string"
+            ],
+            [
+              "storage_key",
+              "string"
+            ],
+            [
+              "failure_reason",
+              "text"
+            ],
+            [
+              "byte_size",
+              "integer"
+            ],
+            [
+              "report",
+              "jsonb"
+            ]
+          ],
+          "validations": [
+            "PresenceValidator: platform (unless=:platform_presence_optional?)",
+            "InclusionValidator: status (in=[\"uploading\", \"staged\", \"previewing\", \"previewed\", \"queued\", \"planting\", \"completed\", \"failed\", \"cancelled\"])"
+          ],
+          "belongs_to": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true
+            },
+            {
+              "name": "confirmer",
+              "foreign_key": "confirmer_id",
+              "target": "BetterTogether::Person",
+              "optional": true
+            }
+          ],
+          "polymorphic": [
+            {
+              "direction": "has_many",
+              "name": "seeds",
+              "as": "seedable",
+              "note": "Acts as a polymorphic owner surface; dependent classes point back through an interface column pair."
+            }
+          ],
+          "translated_attributes": [],
+          "concerns": [
+            "BetterTogether::BetterTogetherId",
+            "BetterTogether::PlatformScoped",
+            "BetterTogether::Seedable"
+          ],
+          "concern_notes": [],
+          "cross_subsystem_targets": [
+            {
+              "name": "platform",
+              "foreign_key": "platform_id",
+              "target": "BetterTogether::Platform",
+              "optional": true,
+              "target_subsystem": "platform_network"
+            },
+            {
+              "name": "confirmer",
+              "foreign_key": "confirmer_id",
+              "target": "BetterTogether::Person",
+              "optional": true,
+              "target_subsystem": "identity_access"
+            }
+          ]
+        },
+        {
           "name": "BetterTogether::SeedProvenance",
           "label": "SeedProvenance",
           "source_path": "app/models/better_together/seed_provenance.rb",
@@ -35747,7 +35911,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -35759,7 +35924,8 @@
           "concerns": [
             "BetterTogether::ActiveStorageSecurity",
             "BetterTogether::ActiveStorageVariantErrorHandling",
-            "BetterTogether::ContentSecurity::ActiveStorageGate"
+            "BetterTogether::ContentSecurity::ActiveStorageGate",
+            "BetterTogether::MediaCacheHeaders"
           ]
         },
         {
@@ -36332,6 +36498,7 @@
             "BetterTogether::InvitationTokenSession",
             "BetterTogether::InvitationUserSetup",
             "BetterTogether::MentionPrefetch",
+            "BetterTogether::SeedUploadActions",
             "BetterTogether::ThirdPartyTracking",
             "BetterTogether::WizardMethods"
           ]
@@ -36932,9 +37099,8 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "ShortLink",
+            "SeedImport",
             "QuotaReservation",
-            "QuotaUsage",
-            "QuotaGrant",
             "QuotaBalance",
             "Quota",
             "PhoneNumber",
@@ -36942,10 +37108,12 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "JwtDenylist",
+            "QuotaUsage",
+            "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
-            "ContactDetail",
-            "JwtDenylist"
+            "ContactDetail"
           ]
         },
         {
@@ -37461,6 +37629,16 @@
           ]
         },
         {
+          "name": "BetterTogether::MediaCacheHeaders",
+          "label": "MediaCacheHeaders",
+          "capability": "Mediacacheheaders",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "ContentSecurity::ActiveStorage::Representations::ProxyController",
+            "ContentSecurity::ActiveStorage::Blobs::ProxyController"
+          ]
+        },
+        {
           "name": "BetterTogether::MentionPrefetch",
           "label": "MentionPrefetch",
           "capability": "Mentionprefetch",
@@ -37723,9 +37901,8 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "ShortLink",
+            "SeedImport",
             "QuotaReservation",
-            "QuotaUsage",
-            "QuotaGrant",
             "QuotaBalance",
             "Quota",
             "PhoneNumber",
@@ -37733,10 +37910,12 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "JwtDenylist",
+            "QuotaUsage",
+            "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
             "ContactDetail",
-            "JwtDenylist",
             "Activity"
           ]
         },
@@ -37888,6 +38067,15 @@
           ]
         },
         {
+          "name": "BetterTogether::SeedUploadActions",
+          "label": "SeedUploadActions",
+          "capability": "Seeduploadactions",
+          "risk": "Review the concern source for configuration-specific coupling or visibility implications.",
+          "included_by": [
+            "NewPlatformSetupStepsController"
+          ]
+        },
+        {
           "name": "BetterTogether::Seedable",
           "label": "Seedable",
           "capability": "Adds seed/import/export helper behavior for reusable content and onboarding flows.",
@@ -37929,9 +38117,8 @@
             "WebsiteLink",
             "SocialMediaAccount",
             "ShortLink",
+            "SeedImport",
             "QuotaReservation",
-            "QuotaUsage",
-            "QuotaGrant",
             "QuotaBalance",
             "Quota",
             "PhoneNumber",
@@ -37939,10 +38126,12 @@
             "MessageRequest",
             "InboundEmailReplyToken",
             "InboundEmailMessage",
+            "JwtDenylist",
+            "QuotaUsage",
+            "QuotaGrant",
             "FeatureAccessGrant",
             "EmailAddress",
-            "ContactDetail",
-            "JwtDenylist"
+            "ContactDetail"
           ]
         },
         {
@@ -38673,6 +38862,18 @@
         },
         {
           "from": "BetterTogether::SafetyReportSubmittedNotifier::Notification",
+          "to": "BetterTogether::Platform",
+          "label": "platform (platform_id)",
+          "target_subsystem": "platform_network"
+        },
+        {
+          "from": "BetterTogether::SeedImport",
+          "to": "BetterTogether::Person",
+          "label": "confirmer (confirmer_id)",
+          "target_subsystem": "identity_access"
+        },
+        {
+          "from": "BetterTogether::SeedImport",
           "to": "BetterTogether::Platform",
           "label": "platform (platform_id)",
           "target_subsystem": "platform_network"

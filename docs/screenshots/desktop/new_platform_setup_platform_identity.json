@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_platform_identity",
   "device": "desktop",
-  "url": "/en/w/new_platform_setup/new-platform-a68a7ed0d574/platform_identity",
+  "url": "/en/w/new_platform_setup/new-platform-c1b9eade60a0/platform_identity",
   "title": "Platform Identity | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -13,140 +13,168 @@
       "selector": "#new_platform_platform_name",
       "title": "Name",
       "bullets": [
-        "Replaces the draft platform's placeholder name."
+        "The name people will see for this platform."
       ],
       "target": {
         "x": 394.5,
-        "y": 588.59375,
+        "y": 596.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 626.59375,
+        "bottom": 634.59375,
         "center_x": 712.5,
-        "center_y": 607.59375
+        "center_y": 615.59375
       },
       "avoid": {
         "x": 394.5,
-        "y": 588.59375,
+        "y": 596.59375,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 626.59375,
+        "bottom": 634.59375,
         "center_x": 712.5,
-        "center_y": 607.59375
+        "center_y": 615.59375
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 522.5,
-        "y": 646.59,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 830.40625
+        "height": 92,
+        "title_lines": [
+          "Name"
+        ],
+        "body_lines": [
+          "• The name people will see for",
+          "this platform."
+        ]
       }
     },
     {
       "selector": "#new_platform_platform_host_url",
-      "title": "Host URL",
+      "title": "Web address",
       "bullets": [
-        "Replaces the draft platform's placeholder pending.invalid host URL."
+        "Replace the temporary address with the real one."
       ],
       "target": {
         "x": 394.5,
-        "y": 903.1875,
+        "y": 911.1875,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 941.1875,
+        "bottom": 949.1875,
         "center_x": 712.5,
-        "center_y": 922.1875
+        "center_y": 930.1875
       },
       "avoid": {
         "x": 394.5,
-        "y": 903.1875,
+        "y": 911.1875,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 941.1875,
+        "bottom": 949.1875,
         "center_x": 712.5,
-        "center_y": 922.1875
+        "center_y": 930.1875
       },
+      "number": 2,
       "placement": {
-        "side": "below",
-        "x": 522.5,
-        "y": 961.19,
+        "side": "right",
+        "x": 1460,
+        "y": 140,
         "width": 380,
-        "height": 158,
-        "score": 515.8125
+        "height": 92,
+        "title_lines": [
+          "Web address"
+        ],
+        "body_lines": [
+          "• Replace the temporary address",
+          "with the real one."
+        ]
       }
     },
     {
       "selector": "#new_platform_platform_privacy",
       "title": "Privacy",
       "bullets": [
-        "Public or private — controls default visibility for the new platform."
+        "Choose who can visit the new platform."
       ],
       "target": {
         "x": 394.5,
-        "y": 1037.1875,
+        "y": 1045.1875,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 1075.1875,
+        "bottom": 1083.1875,
         "center_x": 712.5,
-        "center_y": 1056.1875
+        "center_y": 1064.1875
       },
       "avoid": {
         "x": 394.5,
-        "y": 1037.1875,
+        "y": 1045.1875,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 1075.1875,
+        "bottom": 1083.1875,
         "center_x": 712.5,
-        "center_y": 1056.1875
+        "center_y": 1064.1875
       },
+      "number": 3,
       "placement": {
         "side": "right",
-        "x": 1036,
-        "y": 24,
+        "x": 1460,
+        "y": 260,
         "width": 380,
-        "height": 158,
-        "score": 0
+        "height": 92,
+        "title_lines": [
+          "Privacy"
+        ],
+        "body_lines": [
+          "• Choose who can visit the new",
+          "platform."
+        ]
       }
     },
     {
       "selector": "#new_platform_platform_time_zone",
       "title": "Time zone",
       "bullets": [
-        "Pre-selects Etc/UTC — the IANA identifier the select actually renders as an option."
+        "Starts as UTC. Pick the time zone this community uses."
       ],
       "target": {
         "x": 394.5,
-        "y": 1147.1875,
+        "y": 1155.1875,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 1185.1875,
+        "bottom": 1193.1875,
         "center_x": 712.5,
-        "center_y": 1166.1875
+        "center_y": 1174.1875
       },
       "avoid": {
         "x": 394.5,
-        "y": 1147.1875,
+        "y": 1155.1875,
         "width": 636.0,
         "height": 38.0,
         "right": 1030.5,
-        "bottom": 1185.1875,
+        "bottom": 1193.1875,
         "center_x": 712.5,
-        "center_y": 1166.1875
+        "center_y": 1174.1875
       },
+      "number": 4,
       "placement": {
-        "side": "below",
-        "x": 522.5,
-        "y": 1205.19,
+        "side": "right",
+        "x": 1460,
+        "y": 380,
         "width": 380,
-        "height": 184,
-        "score": 271.8125
+        "height": 92,
+        "title_lines": [
+          "Time zone"
+        ],
+        "body_lines": [
+          "• Starts as UTC. Pick the time",
+          "zone this community uses."
+        ]
       }
     }
   ]

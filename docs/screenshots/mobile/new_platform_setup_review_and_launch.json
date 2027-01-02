@@ -1,8 +1,8 @@
 {
   "name": "new_platform_setup_review_and_launch",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/new-platform-d6b2e9ce4ec8/review_and_launch",
-  "title": "Review &amp; Launch | Test Host Community",
+  "url": "/en/w/new_platform_setup/tenant-platform-e3943ab9/review_and_launch",
+  "title": "Review & Launch | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "new_platform_setup",
@@ -10,108 +10,129 @@
   "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
   "callouts": [
     {
-      "selector": "#review-platform-identity-heading",
-      "title": "Platform Identity recap",
+      "selector": "section[aria-labelledby=\"review-platform-identity-heading\"]",
+      "title": "Platform details",
       "bullets": [
-        "Each section has its own distinct \"Edit <section>\" link — never a bare \"Edit\"."
+        "Check what you entered. Each section has its own edit link."
       ],
       "target": {
         "x": 12.0,
-        "y": 424.546875,
-        "width": 167.359375,
-        "height": 24.0,
-        "right": 179.359375,
-        "bottom": 448.546875,
-        "center_x": 95.6796875,
-        "center_y": 436.546875
+        "y": 432.546875,
+        "width": 461.0,
+        "height": 282.0,
+        "right": 473.0,
+        "bottom": 714.546875,
+        "center_x": 242.5,
+        "center_y": 573.546875
       },
       "avoid": {
         "x": 12.0,
-        "y": 424.546875,
-        "width": 167.359375,
-        "height": 24.0,
-        "right": 179.359375,
-        "bottom": 448.546875,
-        "center_x": 95.6796875,
-        "center_y": 436.546875
+        "y": 432.546875,
+        "width": 461.0,
+        "height": 282.0,
+        "right": 473.0,
+        "bottom": 714.546875,
+        "center_x": 242.5,
+        "center_y": 573.546875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 24,
-        "y": 468.55,
-        "width": 270.0,
-        "height": 242,
-        "score": 808.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Platform details"
+        ],
+        "body_lines": [
+          "• Check what you entered. Each section",
+          "has its own edit link."
+        ]
       }
     },
     {
-      "selector": "#review-steward-account-heading",
-      "title": "Steward Account recap",
+      "selector": "section[aria-labelledby=\"review-steward-account-heading\"]",
+      "title": "Steward account",
       "bullets": [
-        "Shows the steward's name and email."
+        "The name and email of the person in charge."
       ],
       "target": {
         "x": 12.0,
-        "y": 807.546875,
-        "width": 169.140625,
-        "height": 24.0,
-        "right": 181.140625,
-        "bottom": 831.546875,
-        "center_x": 96.5703125,
-        "center_y": 819.546875
+        "y": 815.546875,
+        "width": 461.0,
+        "height": 53.0,
+        "right": 473.0,
+        "bottom": 868.546875,
+        "center_x": 242.5,
+        "center_y": 842.046875
       },
       "avoid": {
         "x": 12.0,
-        "y": 807.546875,
-        "width": 169.140625,
-        "height": 24.0,
-        "right": 181.140625,
-        "bottom": 831.546875,
-        "center_x": 96.5703125,
-        "center_y": 819.546875
+        "y": 815.546875,
+        "width": 461.0,
+        "height": 53.0,
+        "right": 473.0,
+        "bottom": 868.546875,
+        "center_x": 242.5,
+        "center_y": 842.046875
       },
+      "number": 2,
       "placement": {
         "side": "below",
-        "x": 24,
-        "y": 851.55,
-        "width": 270.0,
-        "height": 190,
-        "score": 425.453125
+        "x": 20,
+        "y": 1397,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Steward account"
+        ],
+        "body_lines": [
+          "• The name and email of the person in",
+          "charge."
+        ]
       }
     },
     {
       "selector": "#new-platform-setup-launch-btn",
       "title": "Launch",
       "bullets": [
-        "Final confirmation — marks the wizard/platform as launched."
+        "Finishes setup and launches the platform."
       ],
       "target": {
         "x": 12.0,
-        "y": 961.546875,
+        "y": 969.546875,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 999.546875,
+        "bottom": 1007.546875,
         "center_x": 242.5,
-        "center_y": 980.546875
+        "center_y": 988.546875
       },
       "avoid": {
         "x": 12.0,
-        "y": 961.546875,
+        "y": 969.546875,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 999.546875,
+        "bottom": 1007.546875,
         "center_x": 242.5,
-        "center_y": 980.546875
+        "center_y": 988.546875
       },
+      "number": 3,
       "placement": {
-        "side": "right",
-        "x": 206.0,
-        "y": 24,
-        "width": 270.0,
-        "height": 184,
-        "score": 0
+        "side": "below",
+        "x": 20,
+        "y": 1517,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Launch"
+        ],
+        "body_lines": [
+          "• Finishes setup and launches the",
+          "platform."
+        ]
       }
     }
   ]

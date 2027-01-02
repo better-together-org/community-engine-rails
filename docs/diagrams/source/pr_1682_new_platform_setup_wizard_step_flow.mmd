@@ -9,7 +9,10 @@ flowchart TD
   F -->|Invalid: re-render with errors| F
   F -->|Valid — User + Person created, platform_steward + governance_council granted| G[Step 5 — invite_members — optional]
   G -->|Send invite — loops back to same step, running list grows| G
-  G -->|Continue| H[Step 6 — review_and_launch]
+  G -->|Continue| S[Step 6 — storage — optional]
+  S -->|Connect a bucket: test fails, re-render with the reason| S
+  S -->|Keep the host storage, or a bucket that passes its test| T[Step 7 — seed_import — optional]
+  T -->|Import finished, or Skip| H[Step 8 — review_and_launch]
   H -->|Edit any section| D
   H -->|Edit domain| E
   H -->|Edit steward account| F
@@ -19,6 +22,6 @@ flowchart TD
   classDef optional fill:#fff8e1,stroke:#8a6d00,color:#5f4b00;
   classDef required fill:#e8f0fe,stroke:#1a56db,color:#1e3a8a;
   classDef terminal fill:#e6f4ea,stroke:#137333,color:#0d652d;
-  class E,G optional;
+  class E,G,S,T optional;
   class C,D,F,H required;
   class B,I terminal;
