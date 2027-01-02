@@ -44,6 +44,8 @@ RSpec.describe 'Documentation screenshots for the governance blocks', # rubocop:
 
     Current.platform = host_platform
     BetterTogether::AccessControlBuilder.seed_data(platform: host_platform)
+    # Communities survive the database cleanup, so earlier examples' boards would fill the footer.
+    BetterTogether::GoverningBody.destroy_all
     seat('Ada Penney', 'governing_body_president')
     seat('Ben Osmond', 'governing_body_treasurer')
     seat('Cleo Hynes', 'governing_body_director')
@@ -71,6 +73,10 @@ RSpec.describe 'Documentation screenshots for the governance blocks', # rubocop:
       page.document.synchronize(10, errors: [Capybara::ExpectationNotMet]) do
         loaded = page.evaluate_script("[...document.querySelectorAll('.governance-holder-photo')].every(i => i.complete && i.naturalWidth > 0)")
         raise Capybara::ExpectationNotMet, 'photos still loading' unless loaded
+      end
+      expect(page).to have_css('#footer-governing-bodies li', count: 1)
+      page.document.synchronize(10, errors: [Capybara::ExpectationNotMet]) do
+        raise Capybara::ExpectationNotMet, 'still fading' unless page.evaluate_script('document.getAnimations().length === 0')
       end
     end
   end

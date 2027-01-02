@@ -1,7 +1,7 @@
 {
   "name": "governance_board_past",
   "device": "mobile",
-  "url": "/en/c/community-bfdeed1b06e843b435df",
+  "url": "/en/c/community-54757ec32e424312a12e",
   "title": "Board of Directors | Communities | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,38 @@
       ],
       "target": {
         "x": 29.0,
-        "y": 602.4375,
+        "y": 32.4375,
         "width": 427.0,
         "height": 324.0,
         "right": 456.0,
-        "bottom": 926.4375,
+        "bottom": 356.4375,
         "center_x": 242.5,
-        "center_y": 764.4375
+        "center_y": 194.4375
       },
       "avoid": {
         "x": 29.0,
-        "y": 602.4375,
+        "y": 32.4375,
         "width": 427.0,
         "height": 324.0,
         "right": 456.0,
-        "bottom": 926.4375,
+        "bottom": 356.4375,
         "center_x": 242.5,
-        "center_y": 764.4375
+        "center_y": 194.4375
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 424.44,
-        "width": 270.0,
-        "height": 158,
-        "score": 602.4375
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Past boards"
+        ],
+        "body_lines": [
+          "• Who sat on the board after each",
+          "annual meeting."
+        ]
       }
     }
   ]
