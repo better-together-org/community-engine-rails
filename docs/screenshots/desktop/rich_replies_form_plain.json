@@ -1,0 +1,11 @@
+{
+  "name": "rich_replies_form_plain",
+  "device": "desktop",
+  "url": "/en/posts/sample-post-9?reply_to=0799a454-67f5-4990-9dc7-a8614672c33d",
+  "title": "Spring seed swap | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "rich_replies",
+  "flow": "rich_replies_form_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/rich_replies_spec.rb"
+}

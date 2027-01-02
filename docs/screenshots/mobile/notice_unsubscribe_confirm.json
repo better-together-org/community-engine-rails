@@ -1,0 +1,54 @@
+{
+  "name": "notice_unsubscribe_confirm",
+  "device": "mobile",
+  "url": "/en/notices/unsubscribe/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ild5SmpaVEExT1RRME15MWpObU5sTFRRM1ltWXRPV1ppTkMxbU56Rm1ZelF6TkRneU1ETWlMQ0p2ZFhSaFoyVWlMQ0psT0RRNFl6WXpNeTB6WlRjNUxUUTJOalV0T1RWa1lpMW1NRFkwTXpsak5qYzRNbVFpWFE9PSIsImV4cCI6IjIwMjgtMDEtMDJUMTM6MjI6MDUuMjc1WiIsInB1ciI6ImJldHRlcl90b2dldGhlci9ub3RpY2VfdW5zdWJzY3JpYmUifX0--f24390a61b98b804b3eb6db0f2540e40b6fc6737",
+  "title": "Unsubscribe | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "notices",
+  "flow": "notice_unsubscribe_confirm",
+  "source_spec": "./spec/docs_screenshots/better_together/notice_preferences_spec.rb",
+  "callouts": [
+    {
+      "selector": "#notice-unsubscribe",
+      "title": "Confirm before unsubscribing",
+      "bullets": [
+        "Opening the link changes nothing."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 148.0,
+        "width": 500.0,
+        "height": 242.546875,
+        "right": 500.0,
+        "bottom": 390.546875,
+        "center_x": 250.0,
+        "center_y": 269.2734375
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 148.0,
+        "width": 500.0,
+        "height": 242.546875,
+        "right": 500.0,
+        "bottom": 390.546875,
+        "center_x": 250.0,
+        "center_y": 269.2734375
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Confirm before unsubscribing"
+        ],
+        "body_lines": [
+          "• Opening the link changes nothing."
+        ]
+      }
+    }
+  ]
+}

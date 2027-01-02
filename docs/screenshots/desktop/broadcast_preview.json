@@ -1,0 +1,56 @@
+{
+  "name": "broadcast_preview",
+  "device": "desktop",
+  "url": "/en/broadcasts/fc39a660-c801-4c01-8f95-c3ffc3e99c5f",
+  "title": "Spring clean-up on Saturday | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_preview",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#broadcast-summary",
+      "title": "Check before sending",
+      "bullets": [
+        "Status and number of recipients, then a preview for each language."
+      ],
+      "target": {
+        "x": 60.0,
+        "y": 245.59375,
+        "width": 1320.0,
+        "height": 89.0,
+        "right": 1380.0,
+        "bottom": 334.59375,
+        "center_x": 720.0,
+        "center_y": 290.09375
+      },
+      "avoid": {
+        "x": 60.0,
+        "y": 245.59375,
+        "width": 1320.0,
+        "height": 89.0,
+        "right": 1380.0,
+        "bottom": 334.59375,
+        "center_x": 720.0,
+        "center_y": 290.09375
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 118,
+        "title_lines": [
+          "Check before sending"
+        ],
+        "body_lines": [
+          "• Status and number of",
+          "recipients, then a preview for",
+          "each language."
+        ]
+      }
+    }
+  ]
+}

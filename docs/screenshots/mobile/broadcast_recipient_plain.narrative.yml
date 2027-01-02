@@ -1,0 +1,14 @@
+---
+title: Read an announcement
+audience:
+- community_organizer
+- platform_organizer
+- end_user
+journey_step: Read an announcement
+callouts:
+- :id: main
+  :title: Read an announcement
+  :description: Recipients see the message and can report it.
+accessibility_notes: Controls are labelled and reachable by keyboard.
+slug: broadcast_recipient_plain
+device: mobile

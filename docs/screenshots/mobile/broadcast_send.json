@@ -1,0 +1,55 @@
+{
+  "name": "broadcast_send",
+  "device": "mobile",
+  "url": "/en/broadcasts/fc39a660-c801-4c01-8f95-c3ffc3e99c5f",
+  "title": "Spring clean-up on Saturday | Test Host Community",
+  "locale": "en",
+  "role": "community_organizer",
+  "feature_set": "notices",
+  "flow": "broadcast_send",
+  "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb",
+  "callouts": [
+    {
+      "selector": "#broadcast-send-form",
+      "title": "Send now or later",
+      "bullets": [
+        "Nothing is sent until the box is ticked."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 544.734375,
+        "width": 461.0,
+        "height": 168.0,
+        "right": 473.0,
+        "bottom": 712.734375,
+        "center_x": 242.5,
+        "center_y": 628.734375
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 544.734375,
+        "width": 461.0,
+        "height": 168.0,
+        "right": 473.0,
+        "bottom": 712.734375,
+        "center_x": 242.5,
+        "center_y": 628.734375
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Send now or later"
+        ],
+        "body_lines": [
+          "• Nothing is sent until the box is",
+          "ticked."
+        ]
+      }
+    }
+  ]
+}

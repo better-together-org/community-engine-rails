@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant M as Member
+  participant E as Email
+  participant A as Platform
+  E->>M: Notice with signed unsubscribe link
+  M->>A: Open link (no sign-in)
+  A->>A: Verify signature, expiry, platform
+  alt invalid
+    A-->>M: Refused, nothing changed
+  else valid
+    A-->>M: Confirm page, nothing changed yet
+    M->>A: Confirm button, or one-click POST from the mail client
+    A->>A: Turn off that one toggle
+    A-->>M: Done, with link to settings
+  end

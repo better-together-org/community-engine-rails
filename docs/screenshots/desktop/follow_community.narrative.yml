@@ -1,0 +1,13 @@
+---
+title: Follow categories and mute announcements
+audience:
+- end_user
+- community_organizer
+journey_step: Follow categories and mute announcements
+callouts:
+- :id: main
+  :title: Follow categories and mute announcements
+  :description: Announcements arrive unless muted. Categories are quiet until followed.
+accessibility_notes: Controls are labelled buttons, reachable by keyboard.
+slug: follow_community
+device: desktop

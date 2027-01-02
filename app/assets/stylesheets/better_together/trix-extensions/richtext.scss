@@ -165,3 +165,8 @@ trix-toolbar {
   .attachment--file { color: var(--bs-body-color); border-color: var(--bs-border-color); }
   .attachment--preview .attachment__caption { color: var(--bs-secondary-color); }
 }
+
+// Wrap the toolbar on narrow screens: a sideways-scrolling row cannot be reached by keyboard.
+trix-toolbar .trix-button-row {
+  flex-wrap: wrap;
+}

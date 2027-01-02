@@ -1,0 +1,58 @@
+{
+  "name": "unread_replies",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-11",
+  "title": "Spring seed swap | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "forum_unread",
+  "flow": "unread_replies",
+  "source_spec": "./spec/docs_screenshots/better_together/unread_spec.rb",
+  "callouts": [
+    {
+      "selector": "#first-unread-link",
+      "title": "Picking up where you left off",
+      "bullets": [
+        "A link jumps to the first unread reply",
+        "Replies since your last visit are marked"
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 620.703125,
+        "width": 249.375,
+        "height": 16.0,
+        "right": 261.375,
+        "bottom": 636.703125,
+        "center_x": 136.6875,
+        "center_y": 628.703125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 620.703125,
+        "width": 249.375,
+        "height": 16.0,
+        "right": 261.375,
+        "bottom": 636.703125,
+        "center_x": 136.6875,
+        "center_y": 628.703125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 144,
+        "title_lines": [
+          "Picking up where you left off"
+        ],
+        "body_lines": [
+          "• A link jumps to the first unread",
+          "reply",
+          "• Replies since your last visit are",
+          "marked"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "rich_replies_form",
+  "device": "desktop",
+  "url": "/en/posts/sample-post-9?reply_to=0799a454-67f5-4990-9dc7-a8614672c33d",
+  "title": "Spring seed swap | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "rich_replies",
+  "flow": "rich_replies_form",
+  "source_spec": "./spec/docs_screenshots/better_together/rich_replies_spec.rb",
+  "callouts": [
+    {
+      "selector": "#new_comment",
+      "title": "Answering a reply",
+      "bullets": [
+        "The form says who is being answered",
+        "Formatting tools wrap on narrow screens"
+      ],
+      "target": {
+        "x": 64.5,
+        "y": 1038.984375,
+        "width": 1296.0,
+        "height": 181.59375,
+        "right": 1360.5,
+        "bottom": 1220.578125,
+        "center_x": 712.5,
+        "center_y": 1129.78125
+      },
+      "avoid": {
+        "x": 64.5,
+        "y": 1038.984375,
+        "width": 1296.0,
+        "height": 181.59375,
+        "right": 1360.5,
+        "bottom": 1220.578125,
+        "center_x": 712.5,
+        "center_y": 1129.78125
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 144,
+        "title_lines": [
+          "Answering a reply"
+        ],
+        "body_lines": [
+          "• The form says who is being",
+          "answered",
+          "• Formatting tools wrap on",
+          "narrow screens"
+        ]
+      }
+    }
+  ]
+}

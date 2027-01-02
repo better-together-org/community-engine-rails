@@ -22,6 +22,10 @@ classifications:
     label: Safety sensitive
     description: Reports, disclosures and safety case data. Reviewed only through a logged safety review path.
     standing_role_may_read: false
+  outbound_message:
+    label: Outbound message
+    description: A message a platform or community addresses to its members, and who it is for. Those who may send it read it, recipients read it once sent, and platform managers read sent announcements of public communities only; the rows enforce that. It grants no access to any other member content.
+    standing_role_may_read: true
   system:
     label: System
     description: Platform configuration and structure.

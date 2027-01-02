@@ -3,7 +3,7 @@
   <tr>
     <td align="center">
       <%= render partial: 'layouts/better_together/extra_footer_info_top' %>
-      <table id="footer-pages-nav" class="navbar" width="600" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+      <table id="footer-pages-nav" class="navbar" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 600px; margin: 0 auto;">
         <tr>
           <td class="container-fluid text-center" align="center">
             <% mailer_footer_nav_items.each_with_index do |nav_item, index| %>
@@ -13,7 +13,7 @@
         </tr>
       </table>
       <p class="navbar-text text-center my-0" style="margin: 0; margin-top: 1.5rem; text-align: center;">
-        <%= host_community.name %> &copy; <%= Time.zone.now.year %>. All rights reserved.
+        <%= t('layouts.better_together.footer.copyright', community_name: host_community.name, year: Time.zone.now.year) %>
       </p>
       <div class="text-center">
         <%= render partial: 'layouts/better_together/extra_footer_info_bottom' %>

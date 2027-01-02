@@ -26,3 +26,29 @@
 // Block picker tiles: a tile and glyph pair that inverts with the mode and keeps AA contrast.
 .bt-picker-tile { color: var(--bs-tertiary-bg); }
 .bt-picker-glyph { color: var(--bs-body-color); }
+
+// Bootstrap's outline buttons and danger text keep their light-mode colours, which fail AA on a dark page.
+[data-bs-theme='dark'] {
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  .btn-outline-danger {
+    --bs-btn-disabled-color: var(--bs-secondary-color);
+  }
+
+  @each $name in primary, secondary, danger {
+    .btn-outline-#{$name} {
+      --bs-btn-color: var(--bs-#{$name}-text-emphasis);
+      --bs-btn-border-color: var(--bs-#{$name}-text-emphasis);
+    }
+  }
+
+  .text-danger {
+    color: var(--bs-danger-text-emphasis) !important;
+  }
+}
+
+// Translated-field tabs keep the light-mode link and success colours, which fail AA on a dark page.
+[data-bs-theme='dark'] .localized-fields .nav-tabs .nav-link {
+  &:not(.active) { color: var(--bs-body-color); }
+  &.text-success { color: var(--bs-success-text-emphasis) !important; }
+}

@@ -60,6 +60,17 @@ uk:
         recipient: :activerecord.models.recipient
         recipient_type: Тип одержувача
         seen_at: Переглянуто о
+      better_together/broadcast:
+        body: Повідомлення
+        body_en: Повідомлення (EN)
+        body_es: Повідомлення (ES)
+        body_fr: Повідомлення (FR)
+        body_uk: Повідомлення (UK)
+        subject: Тема
+        subject_en: Тема (EN)
+        subject_es: Тема (ES)
+        subject_fr: Тема (FR)
+        subject_uk: Тема (UK)
       better_together/community:
         creator: :activerecord.models.creator
         host: Хост
@@ -337,6 +348,11 @@ uk:
         notifications: Сповіщення
         notify_by_email: Отримувати сповіщення електронною поштою
         notify_on_comments: Повідомляти мене про коментарі
+        notify_on_community_announcements: Оголошення спільноти
+        notify_on_followed: Те, за чим я стежу
+        notify_on_outages: Повідомлення про планові перерви
+        notify_on_platform_updates: Новини платформи
+        notify_on_security: Повідомлення про безпеку
         person_community_memberships: Членство особи в спільноті
         person_platform_memberships: Членство особи в платформі
         platform_roles: Ролі на платформі
@@ -546,16 +562,16 @@ uk:
         translatable_type: Translatable type
         value: Value
       noticed/event:
-        notifications: Notifications
-        params: Params
+        notifications: Сповіщення
+        params: Параметри
         record: :activerecord.models.record
-        record_type: Record type
+        record_type: Тип запису
       noticed/notification:
         event: :activerecord.models.event
-        read_at: Read at
+        read_at: Прочитано
         recipient: :activerecord.models.recipient
-        recipient_type: Recipient type
-        seen_at: Seen at
+        recipient_type: Тип отримувача
+        seen_at: Переглянуто
     errors:
       messages:
         file_not_found: файл не існує
@@ -647,6 +663,11 @@ uk:
       active_storage/variant_record: запис варіанта
       application_notifier: Сповіщувач програми
       application_notifier/notification: Сповіщення
+      better_together/broadcast:
+        few: Розсилки
+        many: Розсилок
+        one: Розсилка
+        other: Розсилки
       better_together/category: Категорія
       better_together/checklist: Контрольний список
       better_together/community: Спільнота
@@ -945,6 +966,76 @@ uk:
         submitted_too_quickly: Будь ласка, витратьте трохи часу на перевірку перед
           надсиланням.
       trap_label: Залиште це поле порожнім
+    broadcasts:
+      edit:
+        title: Редагувати розсилку
+      form:
+        audience: Отримувачі
+        cancel: Скасувати
+        communities: Лише ці спільноти
+        community_audience_hint: Залиште порожнім, щоб охопити всіх учасників цієї
+          спільноти.
+        kind: Тип повідомлення
+        new_announcement: Нове оголошення
+        outage_hint: Повідомлення про перерви в роботі використовуйте лише для запланованих
+          робіт.
+        people: Лише ці люди
+        people_hint: У списку лише люди, чиї профілі ви можете бачити.
+        platform_audience_hint: Залиште обидва списки порожніми, щоб охопити всіх
+          учасників платформи.
+        save: Зберегти чернетку
+        unavailable_pick: Вибрано раніше, більше недоступно (зніміть вибір, щоб прибрати)
+      index:
+        empty: Немає розсилок для показу.
+        new: Нова розсилка
+        title: Розсилки
+      manage:
+        add_address: Додати поштову адресу на вкладці контактних даних
+        body_fallback: Тексту повідомлення цією мовою ще немає. Нижче показано текст
+          іншою мовою.
+        cancel: Скасувати заплановане надсилання
+        cancel_confirm: Скасувати заплановане надсилання? Після цього цю розсилку
+          не можна буде редагувати чи надіслати.
+        confirm: Я перевірив(-ла) повідомлення та кількість отримувачів
+        edit: Редагувати розсилку
+        footer_address: 'У листах буде вказано цю поштову адресу: %{address}'
+        preview: Попередній перегляд
+        recipients: Людей в аудиторії
+        recipients_hint: Враховує тих, хто вимкнув цей тип сповіщень; вони нічого
+          не отримують.
+        schedule: Запланувати
+        schedule_heading: Надіслати пізніше
+        scheduled_at: Надіслати о
+        send_heading: Надіслати зараз
+        send_now: Надіслати зараз
+        status: Стан
+        stop: Зупинити надсилання
+        stop_confirm: Зупинити це надсилання? Після цього цю розсилку не можна буде
+          редагувати чи надіслати.
+        test: Надіслати мені пробну копію
+        time_zone: 'Часовий пояс: %{zone}'
+      nav: Розсилки
+      new:
+        title: Нова розсилка
+      notices:
+        canceled: Заплановане надсилання скасовано.
+        saved: Чернетку збережено.
+        scheduled: Розсилку заплановано.
+        sending: Розсилка надсилається.
+        test_sent: Пробну копію надіслано на вашу електронну адресу.
+      refused:
+        already_sent: Цю розсилку вже надіслано або скасовано.
+        audience: Дехто з вибраних людей або спільнот не може це отримати.
+        confirm: Спочатку підтвердьте, що ви перевірили повідомлення.
+        mailing_address: Перед надсиланням додайте спільноті публічну поштову адресу.
+        not_scheduled: Ця розсилка не запланована.
+        schedule_time: Виберіть час у майбутньому.
+      statuses:
+        canceled: Скасовано
+        draft: Чернетка
+        scheduled: Заплановано
+        sending: Надсилається
+        sent: Надіслано
     buildings:
       add: Додати
       title: Будівлі
@@ -974,7 +1065,7 @@ uk:
         time-and-place: Час і місце
       view_call_for_interest: Переглянути заклик до зацікавленості
     categories:
-      back_to_categories: Назад до категорій
+      back_to_categories: Назад до категорій порожнім, щоб не використовувати колір.'
       index:
         new_btn_text: Нова категорія
       save_category: Зберегти категорію
@@ -1015,6 +1106,22 @@ uk:
         completed_message: Чек-лист завершено
         items_title: Елементи
         no_items: Немає елементів для відображення
+    color_field:
+      help: 'Шістнадцятковий код із шести знаків, наприклад #0072B2. Залиште порожнім,
+        щоб не використовувати колір.'
+      picker: Вибрати колір
+      preview: 'Попередній перегляд:'
+      preview_name: Назва категорії
+      swatches:
+        blue: Синій
+        green: Зелений
+        grey: Сірий
+        orange: Помаранчевий
+        purple: Фіолетовий
+        red: Червоний
+        sky: Блакитний
+        yellow: Жовтий
+      use_color: Використовувати колір
     color_mode:
       announce:
         dark: 'Режим кольорів: темний.'
@@ -1041,6 +1148,8 @@ uk:
         inherit: Будь-хто, хто може це бачити
     comment_mailer:
       added:
+        answered_intro: 'Хтось відповів на ваш коментар:'
+        answered_subject: Хтось відповів на ваш коментар
         greeting: Вітаємо, %{recipient_name},
         intro: 'У вас новий коментар до вашого контенту:'
         signature_html: "— Команда %{platform}"
@@ -1048,20 +1157,43 @@ uk:
         view_link: Переглянути коментар
     comments:
       accept_agreement_link: прийняти угоду про публікацію контенту
+      answer: Відповісти
+      answer_cancel: Скасувати відповідь
+      answering: Відповідь для %{name}
       delete: Видалити коментар
       deleted_author: Колишній учасник
       denial_reasons:
         community_required: Тільки члени спільноти можуть коментувати цю публікацію.
         disabled: Коментарі вимкнені для цієї публікації.
+        locked: Це обговорення заблоковано. Нові відповіді неможливі.
+        sign_in_required: Увійдіть, щоб долучитися до обговорення.
+      edit: Редагувати відповідь
+      edited: Відредаговано
       form:
+        edit_label: Відредагуйте свою відповідь
         error_summary: Не вдалося опублікувати коментар
         label: Додати коментар
         placeholder: Напишіть коментар…
+        save: Зберегти відповідь
         submit: Опублікувати коментар
+      hidden: Цю відповідь приховано.
+      hide: Приховати відповідь
+      hide_replies: Сховати відповіді
+      in_reply_to: У відповідь %{name}
+      in_reply_to_earlier: У відповідь на попередній коментар
+      jump_to_unread:
+        few: Перейти до першої з %{count} непрочитаних відповідей
+        many: Перейти до першої з %{count} непрочитаних відповідей
+        one: Перейти до непрочитаної відповіді
+        other: Перейти до першої з %{count} непрочитаних відповідей
       publishing_agreement_required_html: Ви повинні %{link}, перш ніж зможете коментувати.
+      removed: Цю відповідь вилучено.
       report: Поскаржитися на коментар
+      restore: Відновити відповідь
       section_heading: Коментарі
+      show_replies: Показати відповіді
       sign_in_to_comment: Увійдіть, щоб долучитися до розмови.
+      unread: Нова
     communities:
       form:
         allow_membership_requests: Дозволити запити на членство
@@ -2225,6 +2357,28 @@ uk:
           description: Raise a safety concern about this section of the page.
           heading: Section feedback
           label: Section feedback
+    follows:
+      announcements:
+        start: Увімкнути оголошення
+        stop: Вимкнути оголошення
+      category:
+        start: Стежити за новими дописами в %{name}
+        stop: Не стежити за %{name}
+      community_panel:
+        heading: Стеження
+      flash:
+        failed: Не вдалося зберегти ваш вибір.
+        saved: Ваш вибір збережено.
+      notices:
+        new_post:
+          body: 'У категорії, за якою ви стежите, з’явився новий допис: %{title}'
+          subject: 'Новий допис: %{title}'
+        new_reply:
+          body: 'Є нова відповідь в обговоренні, за яким ви стежите: %{title}'
+          subject: Нова відповідь у %{title}
+      post:
+        start: Стежити за відповідями
+        stop: Не стежити за відповідями
     geography:
       boundary_credit:
         openstreetmap: 'Межа: OpenStreetMap'
@@ -3085,8 +3239,8 @@ uk:
         authenticated: Авторизовані користувачі
         permission: Користувачі з дозволом
     new_message_notifier:
-      from_html: 'From: %{sender}'
-      new_message: New Message
+      from_html: 'Від: %{sender}'
+      new_message: Нове повідомлення
     new_platform_setup_steps:
       already_completed: Цю платформу вже налаштовано.
       confirm_seed_import:
@@ -3110,91 +3264,119 @@ uk:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
       title: 404 - Page Not Found
+    notice_kinds:
+      community_announcement: оголошення спільноти
+      followed: оновлення щодо того, за чим ви стежите
+      outage: повідомлення про планові перерви
+      platform_update: новини платформи
+      security: повідомлення про безпеку
+    notice_mailer:
+      notice:
+        greeting: Вітаємо, %{recipient_name}!
+        sent_by: "%{sender_name} надсилає це повідомлення в межах розділу «%{kind}»."
+        unsubscribe: 'Відписатися: %{kind}'
+        view_link: Докладніше
+    notice_unsubscribes:
+      create:
+        done: Ви більше не отримуватимете %{kind}.
+        manage: Керувати всіма сповіщеннями
+        title: Підписку скасовано
+      invalid:
+        explanation: Можливо, посилання застаріло або скопійоване неповністю. Увійдіть,
+          щоб змінити налаштування.
+        manage: Увійти та керувати сповіщеннями
+        title: Це посилання не працює
+      show:
+        confirm: Відписатися
+        effect: Вони більше не надходитимуть поштою та в застосунку. Інші сповіщення
+          не зміняться.
+        keep: Залишити ці сповіщення
+        question: Припинити отримувати %{kind} від %{platform}?
+        title: Відписатися
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} відповідає на ваш коментар"
         body: "%{content}"
         title: "%{commenter_name} прокоментував(ла) ваш контент"
       event_invitation:
-        body: Invitation to %{event_name}
-        title: You have been invited to an event
+        body: Запрошення на %{event_name}
+        title: Вас запросили на подію
       event_reminder:
-        body_1h: "%{event_name} starts in 1 hour at %{starts_at}"
-        body_24h: "%{event_name} starts tomorrow at %{starts_at}"
-        body_generic: 'Reminder: %{event_name} starts at %{starts_at}'
-        title: 'Reminder: %{event_name}'
+        body_1h: "%{event_name} почнеться за 1 годину, о %{starts_at}"
+        body_24h: "%{event_name} почнеться завтра о %{starts_at}"
+        body_generic: 'Нагадування: %{event_name} почнеться о %{starts_at}'
+        title: 'Нагадування: %{event_name}'
       event_update:
-        body: "%{event_name} has been updated: %{changes}"
-        title: 'Event updated: %{event_name}'
+        body: 'Подію %{event_name} оновлено: %{changes}'
+        title: 'Подію оновлено: %{event_name}'
       federation_visibility_status:
         body: "«%{title}» тепер має значення %{current_visibility}"
         title: 'Налаштування федерації оновлено: %{current_visibility}'
       index:
-        no_notifications: You have no notifications.
-        notifications: Notifications
+        no_notifications: У вас немає сповіщень.
+        notifications: Сповіщення
       joatu:
         agreement_created:
-          content: An agreement between "%{offer}" and "%{request}" has been created.
-          title: Agreement created
+          content: Створено угоду між «%{offer}» та «%{request}».
+          title: Угоду створено
         agreement_status_changed:
           body: Угоду між "%{offer}" та "%{request}" переведено до статусу %{status}.
           title: Угода %{status}
-      mark_all_as_read: Mark all as read
-      mark_as_read: Mark as read
+      mark_all_as_read: Позначити все як прочитане
+      mark_as_read: Позначити як прочитане
       membership_created:
         body: Вас додано як %{role_name} до %{joinable_name}
         default_role_name: учасник
-        removed_membership: This membership is no longer available.
+        removed_membership: Це членство більше не доступне.
         title: 'Нова участь: %{role_name} у %{joinable_name}'
-        title_fallback: Membership notification
+        title_fallback: Сповіщення про членство
       membership_removed:
-        body: Your %{role_name} membership in %{joinable_name} has been removed
-        title: 'Membership removed: %{role_name} in %{joinable_name}'
+        body: Вашу роль %{role_name} у %{joinable_name} скасовано
+        title: 'Членство скасовано: %{role_name} у %{joinable_name}'
       membership_request_declined:
         body: Ваш запит на приєднання до %{community_name} відхилено
         title: Запит на членство в %{community_name} відхилено
       membership_request_digest:
-        body: "%{requestors} submitted %{count} membership requests for %{community_name}"
-        requestor_summary: "%{first_requestor} and %{additional_count} others"
-        title: "%{count} membership requests need review for %{community_name}"
-        unknown_requestors: New applicants
+        body: 'Заявки на членство у %{community_name}: %{count}. Подали: %{requestors}'
+        requestor_summary: "%{first_requestor} та ще %{additional_count}"
+        title: 'Заявки на членство у %{community_name}, що потребують розгляду: %{count}'
+        unknown_requestors: Нові заявники
       membership_request_submitted:
         body: "%{requestor_name} попросив(ла) приєднатися до %{community_name}"
         title: Новий запит на членство в %{community_name}
       membership_updated:
-        body: Your role has been changed from %{old_role_name} to %{new_role_name}
-          in %{joinable_name}
-        role_change_detail: Your role was changed from %{old_role_name} to %{new_role_name}
-        title: 'Membership updated: %{old_role_name} → %{new_role_name} in %{joinable_name}'
-        unknown_role: unknown
-      new: New
+        body: Вашу роль у %{joinable_name} змінено з %{old_role_name} на %{new_role_name}
+        role_change_detail: Вашу роль змінено з %{old_role_name} на %{new_role_name}
+        title: 'Членство оновлено: %{old_role_name} → %{new_role_name} у %{joinable_name}'
+        unknown_role: невідома
+      new: Нове
       new_message:
         content: "%{content}"
         title: "%{sender}: %{conversation}"
-      no_notifications: No notifications
+      no_notifications: Немає сповіщень
       person_platform_integration_created:
         body: Нову інтеграцію облікового запису %{provider} підключено %{created_at}
         message: Нову інтеграцію %{provider} підключено %{created_at}
         title: Підключено нову інтеграцію %{provider}
       platform_connection_digest:
-        body: "%{count} pending platform connections were added to the federation
-          review queue"
-        title: "%{count} federation connections need review"
+        body: 'До черги перегляду федерації додано очікувані з’єднання платформ: %{count}'
+        title: 'З’єднання федерації, що потребують перегляду: %{count}'
       platform_connection_status:
-        body: "%{source_name} and %{target_name} moved from %{previous_status} to
-          %{current_status}"
-        title: Federation connection %{current_status}
+        body: Статус з’єднання %{source_name} та %{target_name} змінено з %{previous_status}
+          на %{current_status}
+        title: 'З’єднання федерації: %{current_status}'
       platform_connection_submitted:
-        body: "%{source_name} requested a federation connection with %{target_name}"
-        title: New federation connection requires review
+        body: "%{source_name} надсилає запит на з’єднання федерації з %{target_name}"
+        title: Новий запит на з’єднання федерації потребує перегляду
       safety_report_digest:
-        body: "%{urgent_count} urgent reports and %{retaliation_risk_count} retaliation-risk
-          reports were added to the review queue"
-        title: "%{count} safety reports need review"
+        body: До черги перегляду додано термінові звіти (%{urgent_count}) та звіти
+          з ризиком помсти (%{retaliation_risk_count})
+        title: 'Звіти щодо безпеки, що потребують перегляду: %{count}'
       safety_report_submitted:
-        body: A %{harm_level}-priority report about %{reportable_type} is waiting
-          in the safety review queue
-        title: New safety report requires review
-      time_ago: "%{time} ago"
+        body: Звіт про %{reportable_type} з пріоритетом %{harm_level} очікує в черзі
+          перегляду безпеки
+        title: Новий звіт щодо безпеки потребує перегляду
+      time_ago: "%{time} тому"
       trusted_domain_grant:
         granted:
           body: "%{person} приєднався(-лась) як %{role} через %{domain}"
@@ -3264,10 +3446,10 @@ uk:
       trusted_yes: Так
       view: Переглянути додаток
     page_authorship_notifier:
-      added: You were added as an author on %{page_title}
-      added_by: "%{actor_name} added you as an author on %{page_title}"
-      removed: You were removed as an author on %{page_title}
-      removed_by: "%{actor_name} removed you as an author on %{page_title}"
+      added: Вас додано як автора сторінки %{page_title}
+      added_by: "%{actor_name} додає вас як автора сторінки %{page_title}"
+      removed: Вас вилучено з авторів сторінки %{page_title}
+      removed_by: "%{actor_name} вилучає вас з авторів сторінки %{page_title}"
     pages:
       form:
         create_page_before_adding_content: Create page before adding content
@@ -3297,13 +3479,13 @@ uk:
         camera: Camera
         location: Location
         microphone: Microphone
-        notifications: Notifications
+        notifications: Сповіщення
         permissions_group_label: Permissions group label
       federate_content: Дозволити цій платформі включати ваші публічні дописи, сторінки
         та події до схвалених федеративних стрічок.
       index:
         new_person: New person
-      notification_preferences: Message notification preferences
+      notification_preferences: Налаштування сповіщень про повідомлення
       preferences:
         appearance:
           color_mode:
@@ -3340,6 +3522,10 @@ uk:
             зв'язатися з вами.
           title: Обмін повідомленнями
         no_form_context: Налаштування не можуть бути відображені без контексту форми.
+        notices:
+          description: Виберіть, які сповіщення отримувати. Вимкнене більше не надходитиме
+            ні в застосунку, ні поштою.
+          title: Сповіщення
         notifications:
           description: Керуйте тим, як ви отримуєте сповіщення про розмови та повідомлення.
           title: Сповіщення
@@ -4231,11 +4417,13 @@ uk:
           many: "%{count} постів"
           one: "%{count} пост"
           other: "%{count} постів"
+        start_topic_btn_text: Створити тему
         table_headers:
           authors: Автори
           categories: Категорії
           community: Спільнота
           published: Опубліковано
+          replies: Відповіді
           title: Заголовок
         toggle_filters: Фільтри
       labels:
@@ -4258,12 +4446,39 @@ uk:
         search_button: Пошук
         search_label: Пошук
         search_placeholder: Шукати за заголовком або вмістом...
+      moderation:
+        actions:
+          lock: Заблокувати
+          pin: Закріпити
+          unlock: Розблокувати
+          unpin: Відкріпити
+        lock: Обговорення заблоковано.
+        locked: Заблоковано
+        pin: Допис закріплено.
+        unlock: Обговорення розблоковано.
+        unpin: Допис відкріплено.
       new_post: Новий пост
       none_body: Наразі немає постів для показу.
       none_title: Постів поки що немає
       published_on: Опубліковано %{date}
       robot_authors: Автори-роботи
       save_post: Зберегти пост
+      topic:
+        jump_to_unread: Перейти до першої непрочитаної відповіді
+        last_activity: Остання активність
+        new: Нове
+        pinned: Закріплено
+        posters: Учасники обговорення
+        replies:
+          few: "%{count} відповіді"
+          many: "%{count} відповідей"
+          one: "%{count} відповідь"
+          other: "%{count} відповідей"
+        unread:
+          few: "%{count} непрочитані відповіді"
+          many: "%{count} непрочитаних відповідей"
+          one: "%{count} непрочитана відповідь"
+          other: "%{count} непрочитаних відповідей"
       updated_on_short: Оновлено
       view_post: Переглянути пост
     primary: Основний
@@ -4698,6 +4913,10 @@ uk:
         add_note: Додати нотатку
         agreements: Відновні угоди
         back: Назад до черги
+        completed_at: Завершено
+        evidence: Попередні версії
+        evidence_hint: Зберігаються, коли вміст зі скаргою редагують або вилучають.
+          Бачать лише відповідальні за безпеку.
         intake: Прийом звіту
         manage: Керування справою
         notes: Внутрішні нотатки
@@ -4786,6 +5005,8 @@ uk:
           deletion:
             actions: Actions
             cancel: Cancel request
+            confirm: Надіслати запит на видалення облікового запису? Його можна скасувати,
+              доки він очікує розгляду.
             description: Deletion requests are queued for human review so safety,
               legal, and community obligations can be handled carefully.
             reason: Reason for deletion request
@@ -4926,6 +5147,7 @@ uk:
       recurring_badge_aria_label: 'Повторюється: %{summary}'
       recurring_badge_label: Повторюється
       translated_field_hints:
+        body: Напишіть повідомлення (потрібно заповнити принаймні одну мову)
         description: Короткий опис (повинна бути заповнена хоча б одна локаль)
         description_html: Опис у форматі з багатим текстом (підтримує форматування;
           має бути заповнена щонайменше одна локаль)
@@ -4934,6 +5156,7 @@ uk:
           та попередньому перегляді посилань замість назви сторінки. Після нього додається
           назва платформи.
         slug: URL‑friendly identifier (unique across locales)
+        subject: Коротка зрозуміла тема (потрібно заповнити принаймні одну мову)
       unpublished: Неопублікований
     short_links:
       edit:
@@ -5123,6 +5346,7 @@ uk:
         list: Список
         map: Мапа
         table: Таблиця
+        topics: Теми
     weather:
       panel:
         current:
@@ -6209,6 +6433,14 @@ uk:
         notify_by_email: Надсилати електронний лист, коли в розмові є непрочитане
           повідомлення.
         notify_on_comments: Надсилати електронний лист, коли хтось коментує ваш контент.
+        notify_on_community_announcements: Оголошення від організаторів спільнот,
+          до яких я належу.
+        notify_on_followed: Нові дописи та відповіді в темах і категоріях, за якими
+          я стежу.
+        notify_on_outages: Повідомляти мене перед плановим вимкненням платформи.
+        notify_on_platform_updates: Повідомляти про розвиток і зміни платформи.
+        notify_on_security: Повідомляти про питання безпеки, що можуть стосуватися
+          мого облікового запису.
         profile_image: Завантажте зображення профілю для особи.
         show_conversation_details: Показувати назву розмови та ім'я відправника в
           сповіщеннях.
@@ -6692,10 +6924,11 @@ uk:
       host_dashboard: Панель Керування Хоста
     confirm_delete: Підтвердіть видалення
     seed_export:
-      description: 'Завантажте все, чим володіє ця платформа, як пакет насіння: вміст,
-        файли, навігацію, перенаправлення, ролі, а також людей і членство. Облікові
-        дані для входу ніколи не включаються. Пакет можна імпортувати під час створення
-        платформи на іншому хості.'
+      description: 'Завантажте як насіннєвий пакет те, що ви можете переглядати на
+        цій платформі: вміст, файли, навігацію, переспрямування, ролі, людей і членства.
+        Приватний вміст, який ви не можете переглядати, не включається; повний експорт
+        може зробити оператор сервера. Облікові дані для входу ніколи не включаються.
+        Пакет можна імпортувати під час розгортання платформи на іншому сервері.'
       download: Завантажити пакет
       refresh: Оновити
       start: Підготувати експорт

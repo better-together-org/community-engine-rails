@@ -1,0 +1,18 @@
+<%# locals: (community:) %>
+<% categories = BetterTogether::Category.used_by(policy_scope(BetterTogether::Post).where(community_id: community.id)) %>
+<% member = community.person_community_memberships.current.exists?(member_id: current_person.id) %>
+<% if member || categories.any? %>
+  <section id="community-follows" class="card mb-3" aria-labelledby="community-follows-heading">
+    <div class="card-body">
+      <h2 class="h6" id="community-follows-heading"><%= t('better_together.follows.community_panel.heading') %></h2>
+      <div class="d-flex flex-wrap gap-2 follow-actions">
+        <% if member %>
+          <%= render 'better_together/follows/toggle', followable: community, kind: :announcements %>
+        <% end %>
+        <% categories.each do |category| %>
+          <%= render 'better_together/follows/toggle', followable: category, community: community, kind: :category %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>
