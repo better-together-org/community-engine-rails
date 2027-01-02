@@ -1,11 +1,11 @@
 ---
-title: Publications
+title: Issue file
 audience:
 - content_editor
 journey_step: Add an issue
 callouts:
 - :id: publication_form_issue
-  :title: Publications
+  :title: Issue file
   :description: Choose a file already added, or add a PDF.
 accessibility_notes: Every field has a visible label.
 slug: publication_form_issue

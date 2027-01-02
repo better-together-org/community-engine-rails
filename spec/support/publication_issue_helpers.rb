@@ -16,6 +16,11 @@ module PublicationIssueHelpers
     { publication:, volume:, issue:, article:, writer: }
   end
 
+  # Screenshots must not catch a tab pane part way through its fade.
+  def disable_transitions
+    page.execute_script("document.head.insertAdjacentHTML('beforeend', '<style>*{transition:none !important}</style>')")
+  end
+
   # Makes the person a content manager of the publication's community.
   def make_content_manager(person, publication)
     BetterTogether::PersonCommunityMembership.create!(

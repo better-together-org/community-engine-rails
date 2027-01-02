@@ -11,7 +11,7 @@
   "callouts": [
     {
       "selector": ".publication-issue-summary",
-      "title": "Publications",
+      "title": "Issues",
       "bullets": [
         "Each issue with its cover, date, editor, contents and file."
       ],
@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 421.71875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 608.05,
-        "width": 270.0,
-        "height": 184,
-        "score": 668.953125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Issues"
+        ],
+        "body_lines": [
+          "• Each issue with its cover, date,",
+          "editor, contents and file."
+        ]
       }
     }
   ]

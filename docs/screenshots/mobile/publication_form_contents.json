@@ -11,7 +11,7 @@
   "callouts": [
     {
       "selector": ".publication-article-row",
-      "title": "Publications",
+      "title": "Contents",
       "bullets": [
         "Each article with its pages and contributors."
       ],
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 576.8359375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 1058.95,
-        "width": 270.0,
-        "height": 158,
-        "score": 218.046875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Contents"
+        ],
+        "body_lines": [
+          "• Each article with its pages and",
+          "contributors."
+        ]
       }
     }
   ]

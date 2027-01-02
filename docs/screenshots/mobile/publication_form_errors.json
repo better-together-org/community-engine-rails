@@ -11,7 +11,7 @@
   "callouts": [
     {
       "selector": "#form_errors",
-      "title": "Publications",
+      "title": "Refused issue",
       "bullets": [
         "What is wrong is listed, and what was typed stays."
       ],
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 136.53125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 210.67,
-        "width": 270.0,
-        "height": 158,
-        "score": 1066.328125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Refused issue"
+        ],
+        "body_lines": [
+          "• What is wrong is listed, and what was",
+          "typed stays."
+        ]
       }
     }
   ]

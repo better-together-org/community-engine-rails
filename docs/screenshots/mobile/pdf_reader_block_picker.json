@@ -1,11 +1,55 @@
 {
   "name": "pdf_reader_block_picker",
   "device": "mobile",
-  "url": "/en/host/content/blocks/d83f4352-e06f-4b75-a0ab-f34a1661b557/edit",
+  "url": "/en/host/content/blocks/b19e251e-d4ff-41c0-acfa-f9a583b62875/edit",
   "title": "Test Host Community",
   "locale": "en",
   "role": "guest",
   "feature_set": "pdf_reader_block",
   "flow": "pdf_reader_block_picker",
-  "source_spec": "./spec/docs_screenshots/better_together/pdf_reader_block_spec.rb"
+  "source_spec": "./spec/docs_screenshots/better_together/pdf_reader_block_spec.rb",
+  "callouts": [
+    {
+      "selector": ".ss-content[class*=\"ss-open\"]",
+      "title": "File picker",
+      "bullets": [
+        "Files on the platform, including imported ones, can be chosen."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 668.78125,
+        "width": 461.0,
+        "height": 164.0,
+        "right": 473.0,
+        "bottom": 832.78125,
+        "center_x": 242.5,
+        "center_y": 750.78125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 668.78125,
+        "width": 461.0,
+        "height": 164.0,
+        "right": 473.0,
+        "bottom": 832.78125,
+        "center_x": 242.5,
+        "center_y": 750.78125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "File picker"
+        ],
+        "body_lines": [
+          "• Files on the platform, including",
+          "imported ones, can be chosen."
+        ]
+      }
+    }
+  ]
 }

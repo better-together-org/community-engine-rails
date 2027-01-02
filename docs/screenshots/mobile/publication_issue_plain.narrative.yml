@@ -1,12 +1,15 @@
 ---
-title: Publications
+title: The file
 audience:
 - public
 journey_step: Read an issue
 callouts:
 - :id: publication_issue
-  :title: Publications
-  :description: Read or download the file; contents link to each article.
+  :title: The file
+  :description: Read the file online or download it.
+- :id: contents
+  :title: Contents
+  :description: Each article links to its page in the file.
 accessibility_notes: Headings, breadcrumbs and links are keyboard reachable.
 slug: publication_issue_plain
 device: mobile

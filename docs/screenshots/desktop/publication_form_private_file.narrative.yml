@@ -1,11 +1,11 @@
 ---
-title: Publications
+title: Make the file public
 audience:
 - content_editor
 journey_step: Add an issue
 callouts:
 - :id: publication_form_private_file
-  :title: Publications
+  :title: Make the file public
   :description: Unticked unless the editor chooses it.
 accessibility_notes: Every field has a visible label.
 slug: publication_form_private_file

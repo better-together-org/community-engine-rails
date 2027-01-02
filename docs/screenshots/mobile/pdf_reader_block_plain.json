@@ -1,8 +1,8 @@
 {
   "name": "pdf_reader_block_plain",
   "device": "mobile",
-  "url": "/en/spring-newsletter",
-  "title": "Spring newsletter | Test Host Community",
+  "url": "/bt-pdfjs/6.5.438/web/viewer.html?file=%2Ff%2F6b385e34-ce40-4fda-8f6f-23a9550d7b58%3Flocale%3Den",
+  "title": "newsletter.pdf",
   "locale": "en",
   "role": "guest",
   "feature_set": "pdf_reader_block",

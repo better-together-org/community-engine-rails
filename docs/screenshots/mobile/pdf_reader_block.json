@@ -1,8 +1,8 @@
 {
   "name": "pdf_reader_block",
   "device": "mobile",
-  "url": "/en/spring-newsletter",
-  "title": "Spring newsletter | Test Host Community",
+  "url": "/bt-pdfjs/6.5.438/web/viewer.html?file=%2Ff%2Fa418b4e2-54e7-408a-9cb2-c755a3b9b74d%3Flocale%3Den",
+  "title": "newsletter.pdf",
   "locale": "en",
   "role": "guest",
   "feature_set": "pdf_reader_block",
@@ -10,38 +10,45 @@
   "source_spec": "./spec/docs_screenshots/better_together/pdf_reader_block_spec.rb",
   "callouts": [
     {
-      "selector": ".pdf-reader-block__actions",
+      "selector": "#viewerContainer",
       "title": "PDF reader",
       "bullets": [
-        "Read on the page, download, or go full screen."
+        "On a narrow screen the file fills the window."
       ],
       "target": {
-        "x": 24.0,
-        "y": 223.390625,
-        "width": 452.0,
-        "height": 67.0,
-        "right": 476.0,
-        "bottom": 290.390625,
+        "x": 0.0,
+        "y": 32.0,
+        "width": 500.0,
+        "height": 1225.0,
+        "right": 500.0,
+        "bottom": 1257.0,
         "center_x": 250.0,
-        "center_y": 256.890625
+        "center_y": 644.5
       },
       "avoid": {
-        "x": 24.0,
-        "y": 223.390625,
-        "width": 452.0,
-        "height": 67.0,
-        "right": 476.0,
-        "bottom": 290.390625,
+        "x": 0.0,
+        "y": 32.0,
+        "width": 500.0,
+        "height": 1225.0,
+        "right": 500.0,
+        "bottom": 1257.0,
         "center_x": 250.0,
-        "center_y": 256.890625
+        "center_y": 644.5
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 310.39,
-        "width": 270.0,
-        "height": 158,
-        "score": 966.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "PDF reader"
+        ],
+        "body_lines": [
+          "• On a narrow screen the file fills the",
+          "window."
+        ]
       }
     }
   ]
