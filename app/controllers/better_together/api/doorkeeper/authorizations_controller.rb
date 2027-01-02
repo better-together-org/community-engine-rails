@@ -50,10 +50,20 @@ module BetterTogether
         end
 
         def refuse_ineligible_identity_request
-          return if performed? || !identity_request?
+          return if performed?
 
-          reason = identity_refusal(current_resource_owner)
+          reason = identity_request? ? identity_refusal(current_resource_owner) : unregistered_refusal
           redirect_refused(reason) if reason
+        end
+
+        # A client that never registered for sign-in is refused by Doorkeeper's scope check, which raises.
+        # The person gets the refusal page instead. A silent request is still left to Doorkeeper.
+        def unregistered_refusal
+          return if params[:prompt].to_s == 'none'
+          return unless params[:scope].to_s.split.intersect?(BetterTogether::OauthApplication::IDENTITY_SCOPES)
+
+          client = BetterTogether::OauthApplication.find_by(uid: params[:client_id].to_s)
+          :not_registered if client && !client.scopes.to_a.intersect?(BetterTogether::OauthApplication::IDENTITY_SCOPES)
         end
 
         # prompt=consent renders inside authentication, so eligibility is decided before the prompt is.

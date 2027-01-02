@@ -18,7 +18,7 @@ LABEL="merge-conflict"
 MARKER="<!-- pr-conflict-sweep -->"
 # shellcheck disable=SC2034 # read by the sourced lib
 ALLOWLIST=".github/generated-conflict-paths"
-RESOLVER_MODE="${CONFLICT_RESOLVER_MODE:-off}" # off | dry-run | apply: whether to start the resolver for generated-only conflicts
+RESOLVER_MODE="${CONFLICT_RESOLVER_MODE:-off}" # off | dry-run | apply: whether to start the resolver for generated-file conflicts
 BASE=""
 PR=""
 APPLY=0
@@ -96,13 +96,17 @@ report_conflict() { # report_conflict <number> <base> <files...>
   act "label and comment on #${number}" add_label "$number"
   if [ "$APPLY" = 1 ]; then post_comment "$number" "$body"; fi
   rm -f "$body"
-  if generated_only "$@" && [ "$RESOLVER_MODE" != "off" ]; then start_resolver "$number"; fi
+  # With code conflicts too, the resolver fixes the generated files and leaves the rest for a person.
+  if any_generated "$@" && [ "$RESOLVER_MODE" != "off" ]; then start_resolver "$number"; fi
 }
 
-start_resolver() { # start_resolver <number>: hand a generated-only conflict to the resolver workflow
+start_resolver() { # start_resolver <number>: hand the generated-file conflicts to the resolver workflow
   local apply=false
   [ "$RESOLVER_MODE" = "apply" ] && apply=true
-  act "start the resolver for #${1} (apply=${apply})" "$GH" workflow run diagram-conflict-resolver.yml -f "pr=${1}" -f "apply=${apply}"
+  # The robot's token may not start workflows, so CI passes its own token for this one call.
+  act "start the resolver for #${1} (apply=${apply})" env GH_TOKEN="${DISPATCH_TOKEN:-${GH_TOKEN:-}}" \
+    "$GH" workflow run diagram-conflict-resolver.yml -f "pr=${1}" -f "apply=${apply}" ||
+    echo "::warning::Could not start the resolver for #${1}; the sweep continues."
 }
 
 clear_conflict() { # clear_conflict <number> <why>
@@ -122,6 +126,13 @@ clear_conflict() { # clear_conflict <number> <why>
   fi
 }
 
+# A mixed conflict leaves this label; once a person has merged, the resolver regenerates.
+regenerate_if_waiting() { # regenerate_if_waiting <number>
+  [ "$RESOLVER_MODE" != "off" ] || return 0
+  "$GH" pr view "$1" --json labels --jq '.labels[].name' | grep -x "needs-regeneration" >/dev/null || return 0
+  start_resolver "$1"
+}
+
 CLOSED_WHY="This pull request is no longer open, so the merge conflict label was removed."
 
 sweep_open() { # sweep_open <number> <base>
@@ -137,7 +148,10 @@ sweep_open() { # sweep_open <number> <base>
         report_conflict "$number" "$base" "${files[@]}"
       fi
       ;;
-    MERGEABLE) clear_conflict "$number" "The merge conflict is resolved." ;;
+    MERGEABLE)
+      clear_conflict "$number" "The merge conflict is resolved."
+      regenerate_if_waiting "$number"
+      ;;
     *) echo "PR #${number}: mergeable state still ${state}; will be checked on the next run." ;;
   esac
 }

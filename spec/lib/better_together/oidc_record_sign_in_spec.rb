@@ -8,7 +8,8 @@ RSpec.describe BetterTogether::Oidc, '.record_sign_in' do
   let(:session) { {} }
 
   def record(strategy)
-    described_class.record_sign_in(user, instance_double(Warden::Proxy, winning_strategy: strategy, raw_session: session))
+    auth = instance_double(Warden::Proxy, winning_strategy: strategy, raw_session: session, env: {})
+    described_class.record_sign_in(user, auth)
     session[described_class::SIGNED_IN_AT]
   end
 

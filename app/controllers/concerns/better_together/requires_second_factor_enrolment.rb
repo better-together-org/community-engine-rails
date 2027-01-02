@@ -11,15 +11,15 @@ module BetterTogether
 
     private
 
-    def require_second_factor_enrolment
-      return unless second_factor_enrolment_due?
+    def require_second_factor_enrolment(record = nil)
+      return unless second_factor_enrolment_due?(record)
 
       redirect_to BetterTogether::Engine.routes.url_helpers.second_factor_path(locale: I18n.locale),
                   status: :see_other, alert: t('better_together.second_factors.required_for_managers')
     end
 
-    def second_factor_enrolment_due?
-      SecondFactorGate.enrolment_due?(current_user, session[BetterTogether::Oidc::METHODS])
+    def second_factor_enrolment_due?(record = nil)
+      SecondFactorGate.enrolment_due?(current_user, session[BetterTogether::Oidc::METHODS], record:)
     end
   end
 end

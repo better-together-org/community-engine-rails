@@ -74,6 +74,63 @@ RSpec.describe 'Requiring a second factor of platform managers', :no_auth do
     expect(response.body).to include('second_factor_enrolment_required')
   end
 
+  context 'with a manager of another platform only' do
+    let(:tenant) { create(:better_together_platform, host: false) }
+    let(:tenant_manager) { create(:user, :confirmed, password:) }
+
+    before do
+      host.update!(require_manager_second_factor: false)
+      tenant.update!(require_manager_second_factor: true)
+      BetterTogether::PersonPlatformMembership.create!(
+        member: tenant_manager.person, joinable: tenant, status: 'active',
+        role: BetterTogether::Role.find_by!(identifier: 'platform_manager')
+      )
+      post "/#{locale}/users/sign-in", params: { user: { email: tenant_manager.email, password: } }
+    end
+
+    after { tenant.reload.update!(require_manager_second_factor: false) }
+
+    it 'does not let them turn the requirement off from another domain', :aggregate_failures do
+      patch better_together.platform_path(tenant, locale:), params: { platform: { require_manager_second_factor: '0' } }
+
+      expect(response).to redirect_to(setup_page)
+      expect(tenant.reload.require_manager_second_factor).to be(true)
+    end
+
+    it 'asks for it on the platform acted on, whatever the role there' do
+      expect(BetterTogether::SecondFactorGate.enrolment_due?(member, record: tenant)).to be(true)
+    end
+  end
+
+  it 'stops counting a code once its factor is removed' do
+    Current.platform = host
+
+    expect(BetterTogether::SecondFactorGate.enrolment_due?(manager, %w[pwd otp mfa])).to be(true)
+  end
+
+  describe 'the API with a session cookie' do
+    let(:headers) { { 'Accept' => 'application/vnd.api+json' } }
+
+    before do
+      post '/api/auth/sign-in', params: { user: { email: manager.email, password: } }, as: :json
+      allow(BetterTogether::SecondFactorGate).to receive(:enrolment_due?).and_call_original
+    end
+
+    it 'reads how the session signed in', :aggregate_failures do
+      get '/api/v1/people/me', headers: headers
+
+      expect(BetterTogether::SecondFactorGate).to have_received(:enrolment_due?).with(manager, %w[pwd])
+      expect(response).to have_http_status(:forbidden)
+    end
+
+    it 'ignores the session when a token is sent' do
+      token = response.headers['Authorization']
+      get '/api/v1/people/me', headers: headers.merge('Authorization' => token)
+
+      expect(BetterTogether::SecondFactorGate).to have_received(:enrolment_due?).with(manager, nil)
+    end
+  end
+
   context 'when an app asks the manager to sign in' do
     let(:client) do
       create(:better_together_oauth_application, owner: manager.person, platform: host,
