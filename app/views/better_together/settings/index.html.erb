@@ -328,6 +328,7 @@
             </div>
             <div class="card-body">
               <p class="text-muted small mb-3"><%= t('.developer.apps.description') %></p>
+              <p class="small mb-3"><%= link_to t('better_together.api.docs.reference_link'), api_docs_path(locale: I18n.locale), id: 'developer-api-docs-link' %></p>
               <% if @person_oauth_apps.any? %>
                 <div class="list-group list-group-flush">
                   <% @person_oauth_apps.each do |app| %>
