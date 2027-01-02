@@ -3185,6 +3185,8 @@ en:
         reveal: Show flagged text
         title: Flagged text
         upheld: Upheld. The case is resolved.
+        upheld_held: It was upheld and stays held. It cannot be released.
+        upheld_visible: It was upheld. The flag cannot be dismissed.
         uphold: Uphold the flag
       save: Save rule
       severities:

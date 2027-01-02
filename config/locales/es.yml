@@ -3228,6 +3228,9 @@ es:
         reveal: Mostrar el texto marcado
         title: Texto marcado
         upheld: Confirmado. El caso está resuelto.
+        upheld_held: La decisión fue confirmar la marca y el contenido sigue retenido.
+          No se puede publicar.
+        upheld_visible: La marca fue confirmada. No se puede descartar.
         uphold: Confirmar la marca
       save: Guardar regla
       severities:

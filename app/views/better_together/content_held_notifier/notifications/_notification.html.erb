@@ -1,1 +1,4 @@
-<%= render 'better_together/notifications/generic_notification', notification: notification %>
+<%= render layout: 'better_together/notifications/notification',
+           locals: { notification:, notification_title: notification.event.title, notification_url: notification.url } do %>
+  <p class="mb-1"><%= notification.event.body %></p>
+<% end %>

@@ -138,3 +138,13 @@
   position: relative;
   z-index: 10;
 }
+
+// Coloured outline buttons fall below contrast on the dark background; keep the border, use body text.
+[data-bs-theme='dark'] .monitoring-review {
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  .btn-outline-danger,
+  .btn-outline-success {
+    --bs-btn-color: var(--bs-body-color);
+  }
+}

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_26_144643) do
+ActiveRecord::Schema[7.2].define(version: 2027_01_02_094652) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -2476,6 +2476,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_144643) do
     t.string "monitoring_digest"
     t.datetime "held_at"
     t.string "reviewed_digest"
+    t.string "upheld_digest"
     t.index ["category"], name: "index_better_together_reports_on_category"
     t.index ["harm_level"], name: "index_better_together_reports_on_harm_level"
     t.index ["platform_id"], name: "index_better_together_reports_on_platform_id"

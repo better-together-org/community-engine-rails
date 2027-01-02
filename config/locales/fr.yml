@@ -3252,6 +3252,9 @@ fr:
         reveal: Afficher le texte signalé
         title: Texte signalé
         upheld: Maintenu. Le dossier est résolu.
+        upheld_held: Le signalement a été confirmé et le contenu reste retenu. Il
+          ne peut pas être publié.
+        upheld_visible: Le signalement a été confirmé. Il ne peut pas être rejeté.
         uphold: Maintenir le signalement
       save: Enregistrer la règle
       severities:
