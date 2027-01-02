@@ -1,9 +1,13 @@
 <% content_for :page_title, @broadcast.subject %>
 
 <div class="container my-4" id="broadcast-show">
+  <% if @manageable %>
+    <p><%= link_to t('better_together.broadcasts.nav'), broadcasts_path(locale: I18n.locale), id: 'broadcasts-back-link' %></p>
+  <% end %>
+
   <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
     <div>
-      <h1 class="h3 mb-1" id="broadcast-subject"><%= @broadcast.subject %></h1>
+      <h1 class="h3 mb-1 text-break" id="broadcast-subject"><%= @broadcast.subject %></h1>
       <p class="text-body-secondary mb-0">
         <%= t("better_together.notice_kinds.#{@broadcast.kind}").upcase_first %> &middot;
         <%= @broadcast.community&.name || @broadcast.platform.name %>

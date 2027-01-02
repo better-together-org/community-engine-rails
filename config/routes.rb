@@ -79,6 +79,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
       get 'search', to: 'search#search'
 
       # Signed unsubscribe links from notice emails work without signing in.
+      get 'notices/preferences', to: 'notice_unsubscribes#preferences', as: :notice_preferences
       get 'notices/unsubscribe/:token', to: 'notice_unsubscribes#show', as: :notice_unsubscribe
       post 'notices/unsubscribe/:token', to: 'notice_unsubscribes#create'
 

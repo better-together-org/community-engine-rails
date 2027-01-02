@@ -34,6 +34,8 @@
           <%= link_to t('better_together.broadcasts.form.new_announcement'),
                       new_broadcast_path(community_id: @resource.id, locale: I18n.locale),
                       id: 'community-announce-link', class: 'btn btn-outline-primary btn-sm mt-2' %>
+          <%= link_to t('better_together.broadcasts.nav'), broadcasts_path(locale: I18n.locale),
+                      id: 'community-broadcasts-link', class: 'btn btn-outline-secondary btn-sm mt-2' %>
         <% end %>
       </div>
     </div>

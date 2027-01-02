@@ -101,7 +101,7 @@ RSpec.describe 'Broadcasts', :accessibility, :js, :no_auth, :notices, retry: 0 d
     find('#broadcast-schedule').click
 
     expect(page).to have_css('#broadcast-status', text: 'Scheduled')
-    find('#broadcast-cancel').click
+    accept_confirm { find('#broadcast-cancel').click }
     expect(page).to have_css('#broadcast-status', text: 'Cancelled')
     travel_to(3.days.from_now) { drain_jobs }
     expect(broadcast_mails(member.email, broadcast.subject)).to be_empty
@@ -225,5 +225,21 @@ RSpec.describe 'Broadcasts', :accessibility, :js, :no_auth, :notices, retry: 0 d
       visit path
       expect(page).to be_axe_clean.according_to(*wcag)
     end
+  end
+
+  it 'AC-N9 leads an organizer from the community page back to drafts and scheduled sends' do
+    capybara_login_as_platform_manager
+    broadcast = draft
+    visit better_together.broadcast_path(broadcast, locale:)
+    find('#broadcasts-back-link').click
+
+    expect(page).to have_css('#broadcasts-list', text: broadcast.subject)
+  end
+
+  it 'AC-N5 takes a signed-out reader from the invalid link page to sign in' do
+    visit better_together.notice_unsubscribe_path(token: 'broken', locale:)
+    find('#notice-manage-preferences').click
+
+    expect(page).to have_current_path(better_together.new_user_session_path(locale:))
   end
 end

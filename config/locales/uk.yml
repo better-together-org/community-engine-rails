@@ -60,6 +60,17 @@ uk:
         recipient: :activerecord.models.recipient
         recipient_type: Тип одержувача
         seen_at: Переглянуто о
+      better_together/broadcast:
+        body: Повідомлення
+        body_en: Повідомлення (EN)
+        body_es: Повідомлення (ES)
+        body_fr: Повідомлення (FR)
+        body_uk: Повідомлення (UK)
+        subject: Тема
+        subject_en: Тема (EN)
+        subject_es: Тема (ES)
+        subject_fr: Тема (FR)
+        subject_uk: Тема (UK)
       better_together/community:
         creator: :activerecord.models.creator
         host: Хост
@@ -652,6 +663,11 @@ uk:
       active_storage/variant_record: запис варіанта
       application_notifier: Сповіщувач програми
       application_notifier/notification: Сповіщення
+      better_together/broadcast:
+        few: Розсилки
+        many: Розсилок
+        one: Розсилка
+        other: Розсилки
       better_together/category: Категорія
       better_together/checklist: Контрольний список
       better_together/community: Спільнота
@@ -974,6 +990,8 @@ uk:
         title: Розсилки
       manage:
         cancel: Скасувати заплановане надсилання
+        cancel_confirm: Скасувати заплановане надсилання? Після цього цю розсилку
+          не можна буде редагувати чи надіслати.
         confirm: Я перевірив(-ла) повідомлення та кількість отримувачів
         edit: Редагувати розсилку
         footer_address: 'У листах буде вказано цю поштову адресу: %{address}'
@@ -987,6 +1005,9 @@ uk:
         send_heading: Надіслати зараз
         send_now: Надіслати зараз
         status: Стан
+        stop: Зупинити надсилання
+        stop_confirm: Зупинити це надсилання? Після цього цю розсилку не можна буде
+          редагувати чи надіслати.
         test: Надіслати мені пробну копію
         time_zone: 'Часовий пояс: %{zone}'
       nav: Розсилки
