@@ -1,5 +1,5 @@
 <% content_for :page_title do %>
-  <%= @resource.name %> | <%= resource_class.model_name.human.pluralize %>
+  <%= @resource.name %> | <%= t('better_together.communities.plural_title') %>
 <% end %>
 
 <% set_meta_description('communities.show', community_name: @resource.name, platform_name: host_platform.name) %>

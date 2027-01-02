@@ -16,10 +16,13 @@
       <div id="seed-export-ready" class="alert alert-success" role="status">
         <p class="mb-1"><%= t('platforms.seed_export.status.completed', time: l(Time.zone.parse(state[:at]), format: :short)) %></p>
         <% (state[:counts] || {}).first(12).each do |type, count| %>
-          <span class="badge text-bg-secondary me-1"><%= type %> <%= count %></span>
+          <span class="badge text-bg-secondary me-1"><%= seed_type_label(type) %>: <%= count %></span>
+        <% end %>
+        <% (state[:omitted] || {}).each do |type, count| %>
+          <p class="small mb-0"><%= t('platforms.seed_export.omitted', type: seed_type_label(type), number: count) %></p>
         <% end %>
         <% Array(state[:warnings]).first(5).each do |warning| %>
-          <p class="small text-warning mb-0"><%= warning %></p>
+          <p class="small mb-0"><%= warning %></p>
         <% end %>
       </div>
       <%= link_to t('platforms.seed_export.download'), seed_download_platform_path(platform), id: 'seed-export-download-btn', class: 'btn btn-primary btn-sm me-2' %>

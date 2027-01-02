@@ -60,6 +60,12 @@ uk:
         recipient: :activerecord.models.recipient
         recipient_type: Тип одержувача
         seen_at: Переглянуто о
+      better_together/category:
+        color: Колір
+        icon: Значок
+        identifier: Ідентифікатор
+        position: Позиція
+        type: Тип
       better_together/community:
         creator: :activerecord.models.creator
         host: Хост
@@ -407,6 +413,8 @@ uk:
         from_path: Старий шлях
         status: Відповідь
         to_path: Новий шлях
+      better_together/report:
+        reason: Короткий опис
       better_together/resource_permission:
         action: Дія
         identifier: Ідентифікатор
@@ -974,9 +982,10 @@ uk:
         time-and-place: Час і місце
       view_call_for_interest: Переглянути заклик до зацікавленості
     categories:
-      back_to_categories: Назад до категорій порожнім, щоб не використовувати колір.'
+      back_to_categories: Назад до категорій
       index:
         new_btn_text: Нова категорія
+      plural_title: Категорії
       save_category: Зберегти категорію
       view_category: Переглянути категорію
     checklist_item:
@@ -1018,6 +1027,7 @@ uk:
     color_field:
       help: 'Шістнадцятковий код із шести знаків, наприклад #0072B2. Залиште порожнім,
         щоб не використовувати колір.'
+      invalid: 'Введіть колір як # і шість літер або цифр, наприклад #0072B2.'
       picker: Вибрати колір
       preview: 'Попередній перегляд:'
       preview_name: Назва категорії
@@ -1128,6 +1138,7 @@ uk:
       new:
         title: Спільноти
       none-yet: Поки що немає
+      plural_title: Спільноти
       quota_usage_tab:
         description: Скільки з виділеного цій спільноті обсягу зберігання використовується
           зараз.
@@ -4315,6 +4326,8 @@ uk:
       new_post: Новий пост
       none_body: Наразі немає постів для показу.
       none_title: Постів поки що немає
+      plural_title: Публікації
+      posting_in: Публікація в спільноті %{community}
       published_on: Опубліковано %{date}
       robot_authors: Автори-роботи
       save_post: Зберегти пост
@@ -4775,6 +4788,8 @@ uk:
         intake: Прийом звіту
         manage: Керування справою
         notes: Внутрішні нотатки
+        record_id: Ідентифікатор запису
+        reported_record: Запис, про який повідомлено
         title: Справа безпеки
         update_agreement: Оновити угоду
         update_case: Оновити справу
@@ -5050,6 +5065,9 @@ uk:
         short_url: Короткий URL
         status: Статус
         target_url: Цільовий URL
+    slim_select:
+      placeholder: Виберіть значення
+      search: Пошук...
     social_media_accounts:
       add: Додати акаунт соціальних мереж
       handle: Нікнейм
@@ -6772,6 +6790,8 @@ uk:
         може зробити оператор сервера. Облікові дані для входу ніколи не включаються.
         Пакет можна імпортувати під час розгортання платформи на іншому сервері.'
       download: Завантажити пакет
+      omitted: "%{type}: пропущено %{number}, оскільки того, до чого вони належать,
+        немає в пакеті."
       refresh: Оновити
       start: Підготувати експорт
       started: Експорт розпочато. Це може тривати кілька хвилин.

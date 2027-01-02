@@ -64,6 +64,12 @@
   --bs-form-select-bg-img: none;
 }
 
+// SlimSelect paints a disabled control a fixed light grey, which hides the selected value in dark mode.
+.ss-main.form-select.ss-disabled {
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-body-color);
+}
+
 /* General slider track styling */
 input[type="range"] {
   -webkit-appearance: none;

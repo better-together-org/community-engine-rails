@@ -13,7 +13,12 @@ module BetterTogether
     # Rows that point at something outside the packet (for example a person on another platform) are left out.
     # With a viewer (the web export), member content is limited to what that user's policy scopes return.
     class PlatformExport
-      Result = Data.define(:path, :counts, :warnings)
+      Result = Data.define(:path, :counts, :warnings, :omitted) do
+        # Warnings other than the left out counts, which screens word from +omitted+.
+        def other_warnings
+          warnings.grep_v(/ left out because /)
+        end
+      end
 
       # Types left out of a full export: the platform row itself is created by the target's wizard.
       SKIPPED_TYPES = %i[platform].freeze
@@ -30,6 +35,7 @@ module BetterTogether
         @viewer = viewer
         @warnings = []
         @counts = {}
+        @omitted = {}
         @keys = {}
         @record_files = []
       end
@@ -47,7 +53,7 @@ module BetterTogether
         end
         write_envelope
         write_manifest
-        Result.new(@root.to_s, @counts, @warnings)
+        Result.new(@root.to_s, @counts, @warnings, @omitted)
       end
 
       private
@@ -89,7 +95,7 @@ module BetterTogether
         kept = complete_records(definition, records)
         entries = kept.filter_map { |record| entry_for(definition, record) }
         omitted = records.size - entries.size
-        @warnings << "#{definition.name}: #{omitted} left out because something they belong to is not in the packet" if omitted.positive?
+        record_omission(definition, omitted) if omitted.positive?
         return if entries.empty?
 
         @counts[definition.name] = entries.size
@@ -186,6 +192,11 @@ module BetterTogether
 
           out[slot.to_s] = { 'type' => type.to_s, 'key' => key }
         end
+      end
+
+      def record_omission(definition, omitted)
+        @omitted[definition.name] = omitted
+        @warnings << "#{definition.name}: #{omitted} left out because something they belong to is not in the packet"
       end
 
       def warn_embeds(definition, key, translations)

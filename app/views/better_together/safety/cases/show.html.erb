@@ -14,6 +14,13 @@
         <div class="card-body">
           <h2 class="h5 mb-3"><%= t('better_together.safety_cases.show.intake') %></h2>
           <dl class="row mb-0">
+            <dt class="col-sm-4"><%= t('better_together.safety_cases.show.reported_record') %></dt>
+            <dd class="col-sm-8" id="safety-case-reported-record">
+              <div><%= safety_reported_record_link(@safety_case.report) %></div>
+              <div class="small text-body-secondary">
+                <%= t('better_together.safety_cases.show.record_id') %>: <%= @safety_case.report.reportable_id %>
+              </div>
+            </dd>
             <dt class="col-sm-4"><%= t('better_together.safety_cases.attributes.reporter') %></dt>
             <dd class="col-sm-8"><%= @safety_case.reporter.name %></dd>
             <dt class="col-sm-4"><%= t('better_together.reports.attributes.category') %></dt>
