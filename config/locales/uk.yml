@@ -5247,6 +5247,7 @@ uk:
         table_aria: Storage configurations
         test_btn: Перевірити з’єднання
         title: Storage Configurations
+      keys_required: Щоб використати іншу кінцеву точку, введіть обидва ключі ще раз.
       name_hint: A human-readable label for this storage backend.
       name_placeholder: e.g., Primary S3, Local Dev, Edge Archive
       new:

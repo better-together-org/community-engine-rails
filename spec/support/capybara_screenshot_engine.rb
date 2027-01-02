@@ -158,10 +158,17 @@ module BetterTogether # :nodoc:
       {
         selector: callout_value(callout, :selector),
         title: callout_value(callout, :title),
-        bullets: Array(callout_value(callout, :bullets)).map(&:to_s),
+        bullets: callout_text(callout),
         avoid_container_selector: callout_value(callout, :avoid_container_selector),
         avoid_selectors: Array(callout_value(callout, :avoid_selectors)).map(&:to_s)
       }
+    end
+
+    # A callout with no bullets shows its description, so its explanation is not lost.
+    def callout_text(callout)
+      bullets = Array(callout_value(callout, :bullets))
+      bullets = Array(callout_value(callout, :description)) if bullets.empty?
+      bullets.map(&:to_s)
     end
 
     def callout_value(callout, key)
