@@ -18,30 +18,37 @@
       "target": {
         "x": 72.0,
         "y": 256.0,
-        "width": 128.546875,
+        "width": 126.09375,
         "height": 48.0,
-        "right": 200.546875,
+        "right": 198.09375,
         "bottom": 304.0,
-        "center_x": 136.2734375,
+        "center_x": 135.046875,
         "center_y": 280.0
       },
       "avoid": {
         "x": 72.0,
         "y": 256.0,
-        "width": 128.546875,
+        "width": 126.09375,
         "height": 48.0,
-        "right": 200.546875,
+        "right": 198.09375,
         "bottom": 304.0,
-        "center_x": 136.2734375,
+        "center_x": 135.046875,
         "center_y": 280.0
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 220.55,
-        "y": 214.0,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1239.453125
+        "height": 92,
+        "title_lines": [
+          "Who asks"
+        ],
+        "body_lines": [
+          "• A pseudonym and generated",
+          "picture."
+        ]
       }
     }
   ]

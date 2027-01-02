@@ -1,7 +1,7 @@
 {
   "name": "profile_identity_member_comment_annotated",
   "device": "desktop",
-  "url": "/en/posts/sample-post-2",
+  "url": "/en/posts/sample-post-9",
   "title": "Community garden update | Posts | Test Host Community",
   "locale": "en",
   "role": "user",
@@ -35,13 +35,20 @@
         "center_x": 144.21875,
         "center_y": 1119.984375
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 243.94,
-        "y": 1053.98,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1216.0625
+        "height": 92,
+        "title_lines": [
+          "Members see names"
+        ],
+        "body_lines": [
+          "• Signed-in members of the",
+          "platform see who posted."
+        ]
       }
     }
   ]

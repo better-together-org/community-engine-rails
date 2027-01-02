@@ -35,13 +35,20 @@
         "center_x": 495.7890625,
         "center_y": 811.578125
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 623.58,
-        "y": 732.58,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 836.421875
+        "height": 92,
+        "title_lines": [
+          "Back to private"
+        ],
+        "body_lines": [
+          "• One click closes the profile",
+          "again, with no agreement step."
+        ]
       }
     }
   ]

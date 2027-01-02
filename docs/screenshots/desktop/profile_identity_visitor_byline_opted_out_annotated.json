@@ -1,7 +1,7 @@
 {
   "name": "profile_identity_visitor_byline_opted_out_annotated",
   "device": "desktop",
-  "url": "/en/posts/sample-post-2",
+  "url": "/en/posts/sample-post-10",
   "title": "Community garden update | Posts | Test Host Community",
   "locale": "en",
   "role": "user",
@@ -16,32 +16,40 @@
         "Authors are named unless they opt out; then visitors see the pseudonym."
       ],
       "target": {
-        "x": 571.015625,
+        "x": 551.484375,
         "y": 735.796875,
-        "width": 106.28125,
+        "width": 119.59375,
         "height": 48.0,
-        "right": 677.296875,
+        "right": 671.078125,
         "bottom": 783.796875,
-        "center_x": 624.15625,
+        "center_x": 611.28125,
         "center_y": 759.796875
       },
       "avoid": {
-        "x": 571.015625,
+        "x": 551.484375,
         "y": 735.796875,
-        "width": 106.28125,
+        "width": 119.59375,
         "height": 48.0,
-        "right": 677.296875,
+        "right": 671.078125,
         "bottom": 783.796875,
-        "center_x": 624.15625,
+        "center_x": 611.28125,
         "center_y": 759.796875
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 697.3,
-        "y": 680.8,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 762.703125
+        "height": 118,
+        "title_lines": [
+          "Credit opt-out"
+        ],
+        "body_lines": [
+          "• Authors are named unless they",
+          "opt out; then visitors see the",
+          "pseudonym."
+        ]
       }
     }
   ]

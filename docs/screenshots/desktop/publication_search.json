@@ -2,7 +2,7 @@
   "name": "publication_search",
   "device": "desktop",
   "url": "/en/search?q=Chanterelle",
-  "title": "Search Results for &quot;Chanterelle&quot; | Test Host Community",
+  "title": "Search Results for \"Chanterelle\" | Test Host Community",
   "locale": "en",
   "role": "anonymous",
   "feature_set": "publications",
@@ -35,13 +35,20 @@
         "center_x": 228.0,
         "center_y": 279.484375
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 38.0,
-        "y": 338.58,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1138.421875
+        "height": 92,
+        "title_lines": [
+          "Publications"
+        ],
+        "body_lines": [
+          "• An article found by its",
+          "title."
+        ]
       }
     }
   ]

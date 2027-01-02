@@ -1,7 +1,7 @@
 {
   "name": "profile_contribution_tabs",
   "device": "desktop",
-  "url": "/en/p/person-d11e951b2e3d40a2ee3c",
+  "url": "/en/p/person-7087e4c9d84399f7b011",
   "title": "Ann Writer | People | Test Host Community",
   "locale": "en",
   "role": "visitor",
@@ -17,31 +17,39 @@
       ],
       "target": {
         "x": 88.0,
-        "y": 641.0,
+        "y": 603.0,
         "width": 1264.0,
         "height": 40.0,
         "right": 1352.0,
-        "bottom": 681.0,
+        "bottom": 643.0,
         "center_x": 720.0,
-        "center_y": 661.0
+        "center_y": 623.0
       },
       "avoid": {
         "x": 88.0,
-        "y": 641.0,
+        "y": 603.0,
         "width": 1264.0,
         "height": 40.0,
         "right": 1352.0,
-        "bottom": 681.0,
+        "bottom": 643.0,
         "center_x": 720.0,
-        "center_y": 661.0
+        "center_y": 623.0
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 701.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 776.0
+        "height": 118,
+        "title_lines": [
+          "Contribution tabs"
+        ],
+        "body_lines": [
+          "• Each kind of contribution has",
+          "its own tab, named with its",
+          "count."
+        ]
       }
     }
   ]

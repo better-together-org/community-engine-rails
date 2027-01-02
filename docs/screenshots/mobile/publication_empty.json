@@ -35,13 +35,19 @@
         "center_x": 250.0,
         "center_y": 181.6953125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 219.39,
-        "width": 270.0,
-        "height": 132,
-        "score": 1057.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Publications"
+        ],
+        "body_lines": [
+          "• Shown before the first issue."
+        ]
       }
     }
   ]

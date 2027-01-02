@@ -18,30 +18,37 @@
       "target": {
         "x": 72.0,
         "y": 256.0,
-        "width": 134.859375,
+        "width": 128.984375,
         "height": 48.0,
-        "right": 206.859375,
+        "right": 200.984375,
         "bottom": 304.0,
-        "center_x": 139.4296875,
+        "center_x": 136.4921875,
         "center_y": 280.0
       },
       "avoid": {
         "x": 72.0,
         "y": 256.0,
-        "width": 134.859375,
+        "width": 128.984375,
         "height": 48.0,
-        "right": 206.859375,
+        "right": 200.984375,
         "bottom": 304.0,
-        "center_x": 139.4296875,
+        "center_x": 136.4921875,
         "center_y": 280.0
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 226.86,
-        "y": 214.0,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1233.140625
+        "height": 92,
+        "title_lines": [
+          "Who offers"
+        ],
+        "body_lines": [
+          "• A pseudonym and generated",
+          "picture."
+        ]
       }
     }
   ]

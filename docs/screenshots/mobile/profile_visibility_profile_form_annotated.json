@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 511.984375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 648.58,
-        "width": 270.0,
-        "height": 184,
-        "score": 628.421875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Current visibility"
+        ],
+        "body_lines": [
+          "• The profile form shows your current",
+          "level and links to the settings."
+        ]
       }
     }
   ]

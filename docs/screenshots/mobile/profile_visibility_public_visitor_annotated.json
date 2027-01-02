@@ -35,13 +35,20 @@
         "center_x": 234.0,
         "center_y": 333.6953125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 99.0,
-        "y": 371.39,
-        "width": 270.0,
-        "height": 184,
-        "score": 905.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Public profile"
+        ],
+        "body_lines": [
+          "• What anyone on the web sees once a",
+          "member chooses Public."
+        ]
       }
     }
   ]

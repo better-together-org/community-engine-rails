@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 628.03125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 699.03,
-        "width": 270.0,
-        "height": 158,
-        "score": 577.96875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Platform limit"
+        ],
+        "body_lines": [
+          "• Says when the platform would hide a",
+          "public profile."
+        ]
       }
     }
   ]

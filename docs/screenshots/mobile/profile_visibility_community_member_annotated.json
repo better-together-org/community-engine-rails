@@ -1,7 +1,7 @@
 {
   "name": "profile_visibility_community_member_annotated",
   "device": "mobile",
-  "url": "/en/p/person-2bcf94056346992cd85e",
+  "url": "/en/p/person-cf7eec458e50fabc1d4e",
   "title": "Neighbourly Member | People | Test Host Community",
   "locale": "en",
   "role": "user",
@@ -35,13 +35,20 @@
         "center_x": 216.0,
         "center_y": 339.6953125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 81.0,
-        "y": 377.39,
-        "width": 270.0,
-        "height": 210,
-        "score": 899.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Community profile"
+        ],
+        "body_lines": [
+          "• What a platform member sees when they",
+          "share no community with the person."
+        ]
       }
     }
   ]

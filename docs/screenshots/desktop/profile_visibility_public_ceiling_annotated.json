@@ -17,31 +17,38 @@
       ],
       "target": {
         "x": 384.25,
-        "y": 532.578125,
+        "y": 596.578125,
         "width": 1012.75,
         "height": 60.0,
         "right": 1397.0,
-        "bottom": 592.578125,
+        "bottom": 656.578125,
         "center_x": 890.625,
-        "center_y": 562.578125
+        "center_y": 626.578125
       },
       "avoid": {
         "x": 384.25,
-        "y": 532.578125,
+        "y": 596.578125,
         "width": 1012.75,
         "height": 60.0,
         "right": 1397.0,
-        "bottom": 592.578125,
+        "bottom": 656.578125,
         "center_x": 890.625,
-        "center_y": 562.578125
+        "center_y": 626.578125
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 700.63,
-        "y": 612.58,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 864.421875
+        "height": 92,
+        "title_lines": [
+          "Platform limit"
+        ],
+        "body_lines": [
+          "• Says when the platform would",
+          "hide a public profile."
+        ]
       }
     }
   ]
