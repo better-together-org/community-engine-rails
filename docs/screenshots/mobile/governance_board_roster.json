@@ -1,7 +1,7 @@
 {
   "name": "governance_board_roster",
   "device": "mobile",
-  "url": "/en/c/community-fd73da9a594424fa995d",
+  "url": "/en/c/community-21158ee526c9f2fd1c97",
   "title": "Board of Directors | Communities | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 628.4375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 814.44,
-        "width": 270.0,
-        "height": 158,
-        "score": 462.5625
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Current board"
+        ],
+        "body_lines": [
+          "• Who holds each seat and office, and",
+          "since when."
+        ]
       }
     }
   ]

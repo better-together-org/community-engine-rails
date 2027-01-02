@@ -38,6 +38,8 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
 
     Current.platform = host_platform
     BetterTogether::AccessControlBuilder.seed_data(platform: host_platform)
+    # Communities survive the database cleanup, so earlier examples' boards would fill the footer.
+    BetterTogether::GoverningBody.destroy_all
     seat('Ada Penney', 'governing_body_president')
     seat('Ben Osmond', 'governing_body_treasurer')
     seat('Cleo Hynes', 'governing_body_director')
@@ -51,11 +53,39 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
       source_spec: self.class.metadata[:file_path] }
   end
 
+  # Waits for fades, smooth scrolling and images to finish, so that geometry matches the screenshot.
+  def settle
+    page.document.synchronize(10, errors: [Capybara::ExpectationNotMet]) do
+      before = page.evaluate_script('window.scrollY')
+      sleep 0.2
+      still = page.evaluate_script(<<~JS, before)
+        window.scrollY === arguments[0] && document.getAnimations().length === 0 &&
+          [...document.images].every(i => i.loading === 'lazy' || i.complete)
+      JS
+      raise Capybara::ExpectationNotMet, 'page still moving or loading' unless still
+    end
+  end
+
+  def scroll_to_top_of(selector)
+    settle
+    page.execute_script("document.querySelector(arguments[0]).scrollIntoView({ block: 'start', behavior: 'instant' })",
+                        selector)
+    settle
+    top = page.evaluate_script('document.querySelector(arguments[0]).getBoundingClientRect().top', selector)
+    expect(top).to be_between(-1, page.evaluate_script('window.innerHeight') / 2)
+  end
+
+  def expect_one_board_in_footer
+    expect(page).to have_css('#footer-governing-bodies li', count: 1)
+    settle
+  end
+
   def visit_board
     capybara_login_as_platform_manager
     visit better_together.community_path(locale:, id: board.slug)
     find('#board-tab').click
-    expect(page).to have_css('#board.active.show #board-current-table')
+    expect(page).to have_css('#board.active.show #board-current-table tbody tr', count: 3)
+    expect_one_board_in_footer
   end
 
   it 'captures the roster' do
@@ -83,8 +113,9 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
     capybara_login_as_platform_manager
     visit better_together.person_path(locale:, id: person.slug)
     find('#service-tab').click
-    expect(page).to have_css('#service.active.show #person-service-table')
-    page.execute_script("document.querySelector('#profileTabs').scrollIntoView({ block: 'start' })")
+    expect(page).to have_css('#service.active.show #person-service-table', text: 'Board of Directors')
+    expect_one_board_in_footer
+    scroll_to_top_of('#profileTabs')
   end
 
   def president = BetterTogether::Governance::Roster.current(board).first.member
@@ -113,7 +144,7 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
   it 'captures the form that records a term' do
     BetterTogether::CapybaraScreenshotEngine.capture(
       'governance_board_record_term', device: :both, metadata: metadata('record_term'),
-                                      callouts: [{ id: 'form', selector: '#new-board-term-form', title: 'Record a term',
+                                      callouts: [{ id: 'form', selector: '#board-record-term', title: 'Record a term',
                                                    bullets: ['An office, how it is held and how exact the dates are.'] }],
                                       narrative: {
                                         title: 'Board tab, recording a term',
@@ -122,7 +153,12 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
                                         callouts: [{ id: 'form', title: 'Record a term', description: 'Past terms email nobody.' }],
                                         accessibility_notes: 'Every control has a visible label.'
                                       }
-    ) { visit_board }
+    ) { visit_record_term }
+  end
+
+  def visit_record_term
+    visit_board
+    scroll_to_top_of('#board-record-term')
   end
 
   # The capture block runs once per device, so the meeting is recorded only the first time.
@@ -140,7 +176,8 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
   def visit_meetings
     record_meeting
     visit_board
-    page.execute_script("document.querySelector('#board-meetings').scrollIntoView({ block: 'start' })")
+    expect(page).to have_css('#board-meetings-list .board-meeting', text: 'Annual meeting minutes')
+    scroll_to_top_of('#board-meetings')
   end
 
   def capture_meetings(name, **)
@@ -168,7 +205,8 @@ RSpec.describe 'Documentation screenshots for the Board tab', # rubocop:disable 
     record_meeting
     visit_board
     find('.board-past-year summary').click
-    page.execute_script("document.querySelector('#board-past-heading').scrollIntoView({ block: 'start' })")
+    expect(page).to have_css('.board-past-year[open] tbody tr', minimum: 1)
+    scroll_to_top_of('#board-past-heading')
   end
 
   def capture_past_boards(name, **)

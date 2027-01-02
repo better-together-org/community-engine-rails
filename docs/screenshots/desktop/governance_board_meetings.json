@@ -1,7 +1,7 @@
 {
   "name": "governance_board_meetings",
   "device": "desktop",
-  "url": "/en/c/community-4e312996a30c62588628",
+  "url": "/en/c/community-e5ae317369a97c031d23",
   "title": "Board of Directors | Communities | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,38 @@
       ],
       "target": {
         "x": 81.5,
-        "y": 615.796875,
+        "y": 529.796875,
         "width": 1262.0,
         "height": 225.1875,
         "right": 1343.5,
-        "bottom": 840.984375,
+        "bottom": 754.984375,
         "center_x": 712.5,
-        "center_y": 728.390625
+        "center_y": 642.390625
       },
       "avoid": {
         "x": 81.5,
-        "y": 615.796875,
+        "y": 529.796875,
         "width": 1262.0,
         "height": 225.1875,
         "right": 1343.5,
-        "bottom": 840.984375,
+        "bottom": 754.984375,
         "center_x": 712.5,
-        "center_y": 728.390625
+        "center_y": 642.390625
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 522.5,
-        "y": 860.98,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 616.015625
+        "height": 92,
+        "title_lines": [
+          "Meetings"
+        ],
+        "body_lines": [
+          "• Notice, head count against",
+          "quorum, and minutes."
+        ]
       }
     }
   ]

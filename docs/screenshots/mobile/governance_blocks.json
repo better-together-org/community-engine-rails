@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 626.890625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 1074.39,
-        "width": 270.0,
-        "height": 158,
-        "score": 202.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Roster"
+        ],
+        "body_lines": [
+          "• Listed holders, with office and",
+          "start."
+        ]
       }
     }
   ]

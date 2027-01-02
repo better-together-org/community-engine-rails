@@ -1,7 +1,7 @@
 {
   "name": "governance_board_record_term",
   "device": "mobile",
-  "url": "/en/c/community-b157362d8573096b36d8",
+  "url": "/en/c/community-da1678a2a2c14d4b816c",
   "title": "Board of Directors | Communities | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,38 +10,45 @@
   "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb",
   "callouts": [
     {
-      "selector": "#new-board-term-form",
+      "selector": "#board-record-term",
       "title": "Record a term",
       "bullets": [
         "An office, how it is held and how exact the dates are."
       ],
       "target": {
-        "x": 21.0,
-        "y": 206.4375,
-        "width": 443.0,
-        "height": 844.0,
-        "right": 464.0,
-        "bottom": 1050.4375,
+        "x": 29.0,
+        "y": 0.4375,
+        "width": 427.0,
+        "height": 860.0,
+        "right": 456.0,
+        "bottom": 860.4375,
         "center_x": 242.5,
-        "center_y": 628.4375
+        "center_y": 430.4375
       },
       "avoid": {
-        "x": 21.0,
-        "y": 206.4375,
-        "width": 443.0,
-        "height": 844.0,
-        "right": 464.0,
-        "bottom": 1050.4375,
+        "x": 29.0,
+        "y": 0.4375,
+        "width": 427.0,
+        "height": 860.0,
+        "right": 456.0,
+        "bottom": 860.4375,
         "center_x": 242.5,
-        "center_y": 628.4375
+        "center_y": 430.4375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 1070.44,
-        "width": 270.0,
-        "height": 158,
-        "score": 206.5625
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Record a term"
+        ],
+        "body_lines": [
+          "• An office, how it is held and how",
+          "exact the dates are."
+        ]
       }
     }
   ]

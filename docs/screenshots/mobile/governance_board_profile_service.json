@@ -1,7 +1,7 @@
 {
   "name": "governance_board_profile_service",
   "device": "mobile",
-  "url": "/en/p/person-d4ba9297ad5b3dfb024e",
+  "url": "/en/p/person-38cecc5f7156a35b596e",
   "title": "Ada Penney | People | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 689.890625
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 115.0,
-        "y": 420.89,
-        "width": 270.0,
-        "height": 184,
-        "score": 624.890625
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Board service"
+        ],
+        "body_lines": [
+          "• Each seat or office held, on which",
+          "body, and when."
+        ]
       }
     }
   ]

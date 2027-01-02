@@ -1,7 +1,7 @@
 {
   "name": "governance_board_meetings",
   "device": "mobile",
-  "url": "/en/c/community-4e312996a30c62588628",
+  "url": "/en/c/community-e5ae317369a97c031d23",
   "title": "Board of Directors | Communities | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,38 @@
       ],
       "target": {
         "x": 29.0,
-        "y": 461.4375,
+        "y": 96.4375,
         "width": 427.0,
         "height": 330.1875,
         "right": 456.0,
-        "bottom": 791.625,
+        "bottom": 426.625,
         "center_x": 242.5,
-        "center_y": 626.53125
+        "center_y": 261.53125
       },
       "avoid": {
         "x": 29.0,
-        "y": 461.4375,
+        "y": 96.4375,
         "width": 427.0,
         "height": 330.1875,
         "right": 456.0,
-        "bottom": 791.625,
+        "bottom": 426.625,
         "center_x": 242.5,
-        "center_y": 626.53125
+        "center_y": 261.53125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 811.63,
-        "width": 270.0,
-        "height": 158,
-        "score": 465.375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Meetings"
+        ],
+        "body_lines": [
+          "• Notice, head count against quorum,",
+          "and minutes."
+        ]
       }
     }
   ]
