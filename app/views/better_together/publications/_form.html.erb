@@ -14,7 +14,8 @@
     <%= render 'better_together/shared/translated_string_field', model: publication, form:, attribute: 'title' %>
   </div>
   <div class="mb-3">
-    <%= render 'better_together/shared/translated_rich_text_field', model: publication, form:, attribute: 'description' %>
+    <%= render 'better_together/shared/translated_rich_text_field', model: publication, form:, attribute: 'description',
+               hint: t('better_together.publications.form.description_hint') %>
   </div>
   <div class="mb-3">
     <%= form.label :privacy, BetterTogether::Publication.human_attribute_name(:privacy), class: 'form-label' %>

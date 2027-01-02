@@ -247,17 +247,18 @@ module BetterTogether
       render 'errors/404', status: :not_found
     end
 
+    # The model's translated name, so a refusal never shows a class path.
+    def refused_resource_name(record)
+      klass = record.is_a?(Class) ? record : record.class
+      return klass.to_s.underscore.humanize unless klass.respond_to?(:model_name)
+
+      klass.model_name.human(count: record.is_a?(Class) ? 2 : 1)
+    end
+
     # rubocop:todo-next Metrics/MethodLength
     def user_not_authorized(exception) # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
       action_name = exception.query.to_s.chomp('?')
-      resource_name = if exception.record.is_a? Class
-                        exception.record.name.underscore.pluralize
-                      else
-                        exception.record.class.to_s.underscore
-                      end
-
-      # Use I18n to build the message
-      message = I18n.t("pundit.errors.#{action_name}", resource: resource_name.humanize)
+      message = I18n.t("pundit.errors.#{action_name}", resource: refused_resource_name(exception.record))
 
       if request.format.turbo_stream?
         flash.now[:error] = message # Use flash.now for Turbo Stream requests

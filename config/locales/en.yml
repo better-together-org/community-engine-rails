@@ -403,6 +403,31 @@ en:
         type: Type
         valid_from: Valid from
         valid_until: Valid until
+      better_together/publication:
+        cover_image: Cover image
+        description: Description
+        privacy: Privacy
+        published_at: Published at
+        title: Title
+      better_together/publication_article:
+        start_page: Starting page
+        title: Article title
+      better_together/publication_issue:
+        cover_image: Cover image
+        number: Number
+        overview: Overview
+        privacy: Privacy
+        published_at: Published at
+        title: Title
+      better_together/publication_issue/articles:
+        start_page: Starting page
+        title: Article title
+      better_together/publication_volume:
+        cover_image: Cover image
+        description: Description
+        number: Number
+        title: Title
+        year: Year
       better_together/redirect:
         from_path: Old path
         status: Response
@@ -4294,6 +4319,7 @@ en:
           issues and articles?
         delete_volume: Delete volume
         delete_volume_warning: Delete this volume with all its issues and articles?
+        description_hint: Optional. Fill it in for the languages you publish in.
         edit: Edit %{name}
         edit_issue: Edit issue
         edit_publication: Edit publication
@@ -4337,6 +4363,7 @@ en:
         other: "%{count} issues"
       issue_number: Issue %{number}
       issue_roles: 'On this issue: %{roles}'
+      manage: Manage publications
       month_format: "%B %Y"
       neighbours: Before and after
       no_issues: No issues have been published yet.

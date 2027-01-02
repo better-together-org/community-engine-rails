@@ -403,6 +403,31 @@ es:
         type: Tipo
         valid_from: Válido desde
         valid_until: Válido hasta
+      better_together/publication:
+        cover_image: Imagen de portada
+        description: Descripción
+        privacy: Privacidad
+        published_at: Fecha de publicación
+        title: Título
+      better_together/publication_article:
+        start_page: Página inicial
+        title: Título del artículo
+      better_together/publication_issue:
+        cover_image: Imagen de portada
+        number: Número
+        overview: Resumen
+        privacy: Privacidad
+        published_at: Fecha de publicación
+        title: Título
+      better_together/publication_issue/articles:
+        start_page: Página inicial
+        title: Título del artículo
+      better_together/publication_volume:
+        cover_image: Imagen de portada
+        description: Descripción
+        number: Número
+        title: Título
+        year: Año
       better_together/redirect:
         from_path: Ruta antigua
         status: Respuesta
@@ -4369,6 +4394,7 @@ es:
           números y artículos?"
         delete_volume: Eliminar volumen
         delete_volume_warning: "¿Eliminar este volumen con todos sus números y artículos?"
+        description_hint: Opcional. Complétala en los idiomas en los que publicas.
         edit: Editar %{name}
         edit_issue: Editar número
         edit_publication: Editar publicación
@@ -4416,6 +4442,7 @@ es:
         other: "%{count} números"
       issue_number: Número %{number}
       issue_roles: 'En este número: %{roles}'
+      manage: Gestionar publicaciones
       month_format: "%B de %Y"
       neighbours: Anterior y siguiente
       no_issues: Todavía no se ha publicado ningún número.

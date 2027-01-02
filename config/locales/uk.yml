@@ -403,6 +403,31 @@ uk:
         type: Тип
         valid_from: Дійсний з
         valid_until: Дійсний до
+      better_together/publication:
+        cover_image: Зображення обкладинки
+        description: Опис
+        privacy: Приватність
+        published_at: Дата публікації
+        title: Назва
+      better_together/publication_article:
+        start_page: Початкова сторінка
+        title: Назва статті
+      better_together/publication_issue:
+        cover_image: Зображення обкладинки
+        number: Номер
+        overview: Огляд
+        privacy: Приватність
+        published_at: Дата публікації
+        title: Назва
+      better_together/publication_issue/articles:
+        start_page: Початкова сторінка
+        title: Назва статті
+      better_together/publication_volume:
+        cover_image: Зображення обкладинки
+        description: Опис
+        number: Номер
+        title: Назва
+        year: Рік
       better_together/redirect:
         from_path: Старий шлях
         status: Відповідь
@@ -4370,6 +4395,7 @@ uk:
           та статтями?
         delete_volume: Видалити том
         delete_volume_warning: Видалити цей том з усіма випусками та статтями?
+        description_hint: Необовʼязково. Заповніть мовами, якими ви публікуєте.
         edit: Редагувати %{name}
         edit_issue: Редагувати випуск
         edit_publication: Редагувати видання
@@ -4418,6 +4444,7 @@ uk:
         other: "%{count} випусків"
       issue_number: Випуск %{number}
       issue_roles: 'У цьому випуску: %{roles}'
+      manage: Керувати виданнями
       month_format: "%B %Y"
       neighbours: Попередній і наступний
       no_issues: Ще не опубліковано жодного випуску.
@@ -5037,17 +5064,17 @@ uk:
         flash:
           please_address_errors: Будь ласка, виправте помилки нижче.
     share_buttons:
-      aria_label: Share on %{platform}
-      bluesky: Share on Bluesky
+      aria_label: Поширити в %{platform}
+      bluesky: Поширити в Bluesky
       copy_short_link: Копіювати коротке посилання
-      default_title: Check this out!
-      facebook: Share on Facebook
+      default_title: Погляньте на це!
+      facebook: Поширити у Facebook
       get_short_link: Отримати коротке посилання
-      linkedin: Share on LinkedIn
-      pinterest: Pin
-      reddit: Share on Reddit
-      share: Share
-      whatsapp: Share on WhatsApp
+      linkedin: Поширити в LinkedIn
+      pinterest: Зберегти в Pinterest
+      reddit: Поширити в Reddit
+      share: Поширити
+      whatsapp: Поширити у WhatsApp
     shared:
       community_chip:
         label: Спільнота
