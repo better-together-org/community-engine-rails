@@ -23,6 +23,7 @@ RSpec.describe 'Hazard alerts walk: what residents see', :hazard_pages, :hazard_
     item = "#hazard-alert-#{alert.id}"
 
     sign_in_as(resident)
+    check('AC1 phone menu leads to the alerts page') { reach_alerts_page_from_phone_menu('AC1') }
     reach_settlement(settlement)
     check('AC1 fields') do
       within("#hazard-alerts #{item}") do

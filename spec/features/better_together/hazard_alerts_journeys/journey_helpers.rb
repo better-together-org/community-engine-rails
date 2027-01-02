@@ -51,6 +51,31 @@ module HazardWalkHelpers
     device(size)
   end
 
+  # Just what a 360px phone screen shows, without stretching the page.
+  def phone_shot(id, name)
+    directory = SHOTS.join('mobile', 'hazard_walk')
+    FileUtils.mkdir_p(directory)
+    page.driver.browser.save_screenshot(directory.join("#{id}_#{name}.png").to_s)
+  end
+
+  # Home > hamburger > "Official alerts" at 360px, by tapping only.
+  def reach_alerts_page_from_phone_menu(id)
+    device('mobile')
+    start_phone_home
+    find('#top-nav .navbar-toggler').click
+    expect(page).to have_css('#headerNav.show #hazard-alerts-nav-link')
+    sleep 0.5
+    phone_shot(id, 'phone_menu')
+    find('#hazard-alerts-nav-link').click
+    expect(page).to have_css('#hazard-alerts-page', wait: 20)
+    device('desktop')
+  end
+
+  def start_phone_home
+    visit '/en'
+    expect(page).to have_css('#top-nav .navbar-toggler')
+  end
+
   # A viewport as tall as the page: CDP's captureBeyondViewport hung headless Chrome here.
   def stretch_viewport(size)
     base = SIZES.fetch(size)

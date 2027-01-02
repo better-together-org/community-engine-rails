@@ -23,8 +23,17 @@ RSpec.describe 'Hazard alerts walk: what host stewards do', :hazard_pages, :haza
   def reach_weather(id)
     open_host_dashboard
     state(id, 'nav_dashboard', sizes: ['desktop'], audit: false)
+    phone_dashboard(id)
     find('#host-dashboard-weather-link').click
     expect(page).to have_css('#hazard-alerts-management', wait: 15)
+  end
+
+  def phone_dashboard(id)
+    device('mobile')
+    sleep 0.5
+    check("#{id} dashboard link shows on a phone") { expect(page).to have_css('#host-dashboard-weather-link') }
+    phone_shot(id, 'phone_dashboard')
+    device('desktop')
   end
 
   def refused(id, user, label)
