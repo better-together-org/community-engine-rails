@@ -1,7 +1,7 @@
 {
   "name": "support_guest_thread",
   "device": "desktop",
-  "url": "/en/support/guest?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMGtpS1dNeU56STRPR0prTFRneFl6RXROR1poWXkxaE9HTmhMV0ptTXpGaE5UZGxNelZpT1FZNkJrVkdTU0pGTldGaE9HUm1PVFJoTkdReU5XWXhObVE0TVRReE56QXdaakl5TldObE4yUXpNamcwWTJVellUWXpZak5rWTJRelpHUTVPREUzTVRBNVlUZ3hNVFl4WkFZN0FFWT0iLCJleHAiOiIyMDI3LTAxLTI1VDAyOjIyOjI0LjA3OFoiLCJwdXIiOiJCZXR0ZXJUb2dldGhlcjo6U3VwcG9ydFJlcXVlc3Rcbmd1ZXN0X2FjY2Vzc1xuMjU5MjAwMCJ9fQ%3D%3D--34ebebbe2e6ff19987c01fdd170b03c99bde5d2d",
+  "url": "/en/support/guest?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMGtpS1RkbFpXSTRaRGszTFdJNVkyWXROR1poWmkwNVpqRTRMV1UwTnpOaU16QTJaRFUxT0FZNkJrVkdTU0pGTldGaE9HUm1PVFJoTkdReU5XWXhObVE0TVRReE56QXdaakl5TldObE4yUXpNamcwWTJVellUWXpZak5rWTJRelpHUTVPREUzTVRBNVlUZ3hNVFl4WkFZN0FFWT0iLCJleHAiOiIyMDI3LTAyLTAxVDE0OjE4OjIyLjcyNVoiLCJwdXIiOiJCZXR0ZXJUb2dldGhlcjo6U3VwcG9ydFJlcXVlc3Rcbmd1ZXN0X2FjY2Vzc1xuMjU5MjAwMCJ9fQ%3D%3D--673131ffb7b41a4fd6bee858f36884396108de42",
   "title": "Test Host Community",
   "flow": "support_guest_thread",
   "role": "public",
@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#support-thread",
-      "title": "Support guest thread",
+      "title": "Follow the request",
       "bullets": [
-        "Signed out"
+        "The private link opens the conversation without an account."
       ],
       "target": {
         "x": 72.0,
@@ -33,13 +33,21 @@
         "center_x": 720.0,
         "center_y": 239.5
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 311.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 106,
-        "score": 1166.0
+        "height": 118,
+        "title_lines": [
+          "Follow the request"
+        ],
+        "body_lines": [
+          "• The private link opens the",
+          "conversation without an",
+          "account."
+        ]
       }
     }
   ]

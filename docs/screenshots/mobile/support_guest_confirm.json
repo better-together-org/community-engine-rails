@@ -1,7 +1,7 @@
 {
   "name": "support_guest_confirm",
   "device": "mobile",
-  "url": "/en/support/guest?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMGtpS1RnM09XUXlObVZoTFRZNE1qUXRORFpoWlMxaU56Rm1MV0kxTkdGalkyTTNNVEV5WkFZNkJrVkdTU0pGTldGaE9HUm1PVFJoTkdReU5XWXhObVE0TVRReE56QXdaakl5TldObE4yUXpNamcwWTJVellUWXpZak5rWTJRelpHUTVPREUzTVRBNVlUZ3hNVFl4WkFZN0FFWT0iLCJleHAiOiIyMDI3LTAxLTI1VDAyOjIyOjE0Ljk3MloiLCJwdXIiOiJCZXR0ZXJUb2dldGhlcjo6U3VwcG9ydFJlcXVlc3Rcbmd1ZXN0X2FjY2Vzc1xuMjU5MjAwMCJ9fQ%3D%3D--29c3cd30131e2992f46e7eb8e2a3d9c90e1b1475",
+  "url": "/en/support/guest?token=eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaGJCMGtpS1Rsak1XRmtOV1ExTFdSa01qQXROR0l5TUMwNFl6RXhMVGd3T1RBMk1XWTVOV0UxWWdZNkJrVkdTU0pGTldGaE9HUm1PVFJoTkdReU5XWXhObVE0TVRReE56QXdaakl5TldObE4yUXpNamcwWTJVellUWXpZak5rWTJRelpHUTVPREUzTVRBNVlUZ3hNVFl4WkFZN0FFWT0iLCJleHAiOiIyMDI3LTAyLTAxVDE0OjE4OjI2LjIxNloiLCJwdXIiOiJCZXR0ZXJUb2dldGhlcjo6U3VwcG9ydFJlcXVlc3Rcbmd1ZXN0X2FjY2Vzc1xuMjU5MjAwMCJ9fQ%3D%3D--ed800ddf2fff4d0a74d5ec232ff7130efa8b6ec4",
   "title": "Test Host Community",
   "flow": "support_guest_confirm",
   "role": "public",
@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#confirm-support-request-btn",
-      "title": "Support guest confirm",
+      "title": "Send the request",
       "bullets": [
-        "Signed out"
+        "Nothing reaches the support team until this is pressed."
       ],
       "target": {
         "x": 12.0,
@@ -33,13 +33,20 @@
         "center_x": 127.953125,
         "center_y": 332.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 24,
-        "y": 371.39,
-        "width": 270.0,
-        "height": 138,
-        "score": 905.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Send the request"
+        ],
+        "body_lines": [
+          "• Nothing reaches the support team",
+          "until this is pressed."
+        ]
       }
     }
   ]

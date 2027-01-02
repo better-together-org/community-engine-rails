@@ -1,7 +1,7 @@
 {
   "name": "support_escalation_button",
   "device": "desktop",
-  "url": "/en/support/queue/9206aa32-af91-400e-93c7-248877605de6",
+  "url": "/en/support/queue/7bde4bac-e423-4333-b06d-6e13c104dfd4",
   "title": "Test Host Community",
   "flow": "support_escalation_button",
   "role": "Support staff view",
@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#escalate-support-request-btn",
-      "title": "Support escalation button",
+      "title": "Ask the operator",
       "bullets": [
-        "Support staff view"
+        "Passes a problem to the people who run the platform."
       ],
       "target": {
         "x": 952.0,
@@ -33,13 +33,20 @@
         "center_x": 1160.0,
         "center_y": 291.0
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 970.0,
-        "y": 330.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 138,
-        "score": 1147.0
+        "height": 92,
+        "title_lines": [
+          "Ask the operator"
+        ],
+        "body_lines": [
+          "• Passes a problem to the",
+          "people who run the platform."
+        ]
       }
     }
   ]

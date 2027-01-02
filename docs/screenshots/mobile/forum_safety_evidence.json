@@ -1,7 +1,7 @@
 {
   "name": "forum_safety_evidence",
   "device": "mobile",
-  "url": "/en/host/safety/cases/51f952f5-8cca-4533-adb1-95f1aba43f92",
+  "url": "/en/host/safety/cases/58b8d2d8-804a-4760-bfc9-77a100b9591c",
   "title": "Safety case | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -17,31 +17,38 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 576.0,
+        "y": 530.0,
         "width": 461.0,
         "height": 197.0,
         "right": 473.0,
-        "bottom": 773.0,
+        "bottom": 727.0,
         "center_x": 242.5,
-        "center_y": 674.5
+        "center_y": 628.5
       },
       "avoid": {
         "x": 12.0,
-        "y": 576.0,
+        "y": 530.0,
         "width": 461.0,
         "height": 197.0,
         "right": 473.0,
-        "bottom": 773.0,
+        "bottom": 727.0,
         "center_x": 242.5,
-        "center_y": 674.5
+        "center_y": 628.5
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 398.0,
-        "width": 270.0,
-        "height": 158,
-        "score": 576.0
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Earlier versions"
+        ],
+        "body_lines": [
+          "• The words as reported are kept after",
+          "an edit."
+        ]
       }
     }
   ]

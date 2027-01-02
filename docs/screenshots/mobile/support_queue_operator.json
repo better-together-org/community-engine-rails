@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#support-operator-list",
-      "title": "Support queue operator",
+      "title": "Sent to the operator",
       "bullets": [
-        "Support staff view"
+        "Each request shows its status."
       ],
       "target": {
         "x": 12.0,
@@ -33,13 +33,19 @@
         "center_x": 250.0,
         "center_y": 370.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 411.39,
-        "width": 270.0,
-        "height": 138,
-        "score": 865.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Sent to the operator"
+        ],
+        "body_lines": [
+          "• Each request shows its status."
+        ]
       }
     }
   ]

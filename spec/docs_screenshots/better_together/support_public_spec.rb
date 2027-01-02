@@ -28,24 +28,35 @@ RSpec.describe 'Documentation screenshots for public support views',
   end
 
   {
-    'support_public_form' => [-> { better_together.new_support_contact_path(locale:) }, '#public-support-form'],
-    'support_public_sent' => [-> { better_together.support_contact_sent_path(locale:) }, '#support-contact-sent'],
-    'support_guest_confirm' => [-> { guest_link('unconfirmed') }, '#confirm-support-request-btn'],
-    'support_guest_thread' => [-> { guest_link('waiting_on_requester') }, '#support-thread'],
+    'support_public_form' => [-> { better_together.new_support_contact_path(locale:) }, '#public-support-form',
+                              'Ask without signing in', 'Leave your name, email address and problem.', 'Your email address'],
+    'support_public_sent' => [-> { better_together.support_contact_sent_path(locale:) }, '#support-contact-sent',
+                              'Confirm by email', 'The request waits until the link in the email is used.',
+                              'Check your email'],
+    'support_guest_confirm' => [-> { guest_link('unconfirmed') }, '#confirm-support-request-btn',
+                                'Send the request', 'Nothing reaches the support team until this is pressed.',
+                                'Waiting for confirmation'],
+    'support_guest_thread' => [-> { guest_link('waiting_on_requester') }, '#support-thread',
+                               'Follow the request', 'The private link opens the conversation without an account.',
+                               'Waiting for your reply'],
     'support_guest_expired' => [-> { better_together.support_guest_request_path(token: 'x', locale:) },
-                                '#support-link-expired'],
-    'support_sign_in_help' => [-> { better_together.new_user_session_path(locale:) }, '#trouble-signing-in-link']
-  }.each do |name, (path, selector)|
+                                '#support-link-expired', 'Link no longer works',
+                                'A new request can be started from here.', 'Ask again'],
+    'support_sign_in_help' => [-> { better_together.new_user_session_path(locale:) }, '#trouble-signing-in-link',
+                               'Help when sign-in fails', 'Opens the request form for people who cannot sign in.',
+                               'Trouble signing in?']
+  }.each do |name, (path, selector, title, note, state)|
     it "captures #{name}" do
       ['', '_plain'].each do |suffix|
         url = instance_exec(&path)
-        callouts = suffix.empty? ? [{ selector:, title: name.tr('_', ' ').capitalize, bullets: ['Signed out'] }] : []
+        callouts = suffix.empty? ? [{ selector:, title:, bullets: [note] }] : []
         result = BetterTogether::CapybaraScreenshotEngine.capture(
           "#{name}#{suffix}", device: :both, callouts:, metadata: { flow: name, role: 'public', feature: 'support' }
         ) do
           visit url
           expect(page).to have_css(selector)
-          page.execute_script("document.querySelector('#{selector}').scrollIntoView({block: 'center'})")
+          expect(page).to have_text(state)
+          page.execute_script("document.querySelector('#{selector}').scrollIntoView({block: 'center', behavior: 'instant'})")
         end
 
         expect(result[:desktop]).to end_with("#{name}#{suffix}.png")

@@ -54,45 +54,49 @@ RSpec.describe 'Documentation screenshots for asking the operator',
   def locale = I18n.default_locale
 
   # Captures the annotated and plain versions and returns their desktop file names.
-  def capture_both(name, selector, role:, login:, path:)
+  # rubocop:disable-next Metrics/ParameterLists
+  def capture_both(name, selector, title:, note:, state:, role:, login:, path:)
     ['', '_plain'].map do |suffix|
       result = BetterTogether::CapybaraScreenshotEngine.capture(
-        "#{name}#{suffix}", device: :both, callouts: callouts_for(name, selector, role, suffix),
+        "#{name}#{suffix}", device: :both, callouts: suffix.empty? ? [{ selector:, title:, bullets: [note] }] : [],
                             metadata: { flow: name, role:, feature: 'support' }
-      ) { show(login, path, selector) }
+      ) { show(login, path, selector, state) }
       File.basename(result[:desktop])
     end
   end
 
-  def callouts_for(name, selector, role, suffix)
-    suffix.empty? ? [{ selector:, title: name.tr('_', ' ').capitalize, bullets: [role] }] : []
-  end
-
   # Scrolls instantly: a smooth scroll is still moving when the highlight is measured.
-  def show(login, path, selector)
+  def show(login, path, selector, state)
     send(login)
     visit path.call
     expect(page).to have_css(selector)
+    expect(page).to have_text(state)
     page.execute_script("document.querySelector('#{selector}').scrollIntoView({block: 'center', behavior: 'instant'})")
   end
 
   def files(name) = ["#{name}.png", "#{name}_plain.png"]
 
-  def capture_staff(name, selector, path)
-    capture_both(name, selector, role: 'Support staff view', login: :capybara_login_as_platform_manager, path:)
+  # rubocop:disable-next Metrics/ParameterLists
+  def capture_staff(name, selector, path, title:, note:, state:)
+    capture_both(name, selector, title:, note:, state:, role: 'Support staff view',
+                                 login: :capybara_login_as_platform_manager, path:)
   end
 
   it 'captures the button that asks the operator' do
     add_operator
     shots = capture_staff('support_escalation_button', '#escalate-support-request-btn',
-                          -> { better_together.support_queue_item_path(support_request, locale:) })
+                          -> { better_together.support_queue_item_path(support_request, locale:) },
+                          title: 'Ask the operator', note: 'Passes a problem to the people who run the platform.',
+                          state: 'Ask the operator about this')
     expect(shots).to eq(files('support_escalation_button'))
   end
 
   it 'captures the form' do
     add_operator
     shots = capture_staff('support_escalation_form', '#support-escalation-form',
-                          -> { better_together.new_escalate_support_queue_item_path(support_request, locale:) })
+                          -> { better_together.new_escalate_support_queue_item_path(support_request, locale:) },
+                          title: 'Choose what to share', note: 'The operator reads only what is written or ticked here.',
+                          state: 'Send to the operator')
     expect(shots).to eq(files('support_escalation_form'))
   end
 
@@ -100,13 +104,17 @@ RSpec.describe 'Documentation screenshots for asking the operator',
     add_operator
     escalation
     shots = capture_staff('support_queue_operator', '#support-operator-list',
-                          -> { better_together.operator_support_queue_path(locale:) })
+                          -> { better_together.operator_support_queue_path(locale:) },
+                          title: 'Sent to the operator', note: 'Each request shows its status.',
+                          state: 'Event times are one hour late')
     expect(shots).to eq(files('support_queue_operator'))
   end
 
   it 'captures a platform with no operator' do
     shots = capture_staff('support_queue_no_operator', '#support-no-operator',
-                          -> { better_together.operator_support_queue_path(locale:) })
+                          -> { better_together.operator_support_queue_path(locale:) },
+                          title: 'No operator', note: 'Shown when this platform has nobody to ask.',
+                          state: 'No operator can be reached')
     expect(shots).to eq(files('support_queue_no_operator'))
   end
 
@@ -115,8 +123,10 @@ RSpec.describe 'Documentation screenshots for asking the operator',
     escalation
     BetterTogether::Support::StatusChange.call(request: escalation, status: 'resolved', actor: operator_staff)
     path = -> { better_together.support_request_path(support_request, locale:) }
-    shots = capture_both('support_escalation_member', '#support-thread', role: 'Member view',
-                                                                         login: :capybara_login_as_user, path:)
+    shots = capture_both('support_escalation_member', '#support-thread',
+                         title: 'What the member is told', note: 'Automatic messages report the operator request.',
+                         state: 'The platform operator has finished', role: 'Member view',
+                         login: :capybara_login_as_user, path:)
     expect(shots).to eq(files('support_escalation_member'))
   end
 end

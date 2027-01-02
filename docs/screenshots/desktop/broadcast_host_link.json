@@ -11,7 +11,7 @@
   "callouts": [
     {
       "selector": "#host-broadcasts-link",
-      "title": "Platform notices",
+      "title": "Broadcasts",
       "bullets": [
         "Opens the list of platform broadcasts."
       ],
@@ -35,13 +35,20 @@
         "center_x": 463.75,
         "center_y": 211.0
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 273.75,
-        "y": 250.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1227.0
+        "height": 92,
+        "title_lines": [
+          "Broadcasts"
+        ],
+        "body_lines": [
+          "• Opens the list of platform",
+          "broadcasts."
+        ]
       }
     }
   ]

@@ -8,37 +8,43 @@
   "callouts": [
     {
       "selector": "footer a[href$=\"/support\"]",
-      "title": "Support footer link",
+      "title": "Get support",
       "bullets": [
-        "Navigation"
+        "The footer link opens the help page."
       ],
       "target": {
-        "x": 314.890625,
+        "x": 309.328125,
         "y": 991.0,
         "width": 111.03125,
         "height": 38.0,
-        "right": 425.921875,
+        "right": 420.359375,
         "bottom": 1029.0,
-        "center_x": 370.40625,
+        "center_x": 364.84375,
         "center_y": 1010.0
       },
       "avoid": {
-        "x": 314.890625,
+        "x": 309.328125,
         "y": 991.0,
         "width": 111.03125,
         "height": 38.0,
-        "right": 425.921875,
+        "right": 420.359375,
         "bottom": 1029.0,
-        "center_x": 370.40625,
+        "center_x": 364.84375,
         "center_y": 1010.0
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 206.0,
-        "y": 833.0,
-        "width": 270.0,
-        "height": 138,
-        "score": 991.0
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Get support"
+        ],
+        "body_lines": [
+          "• The footer link opens the help page."
+        ]
       }
     }
   ]

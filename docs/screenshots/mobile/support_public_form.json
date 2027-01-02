@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#public-support-form",
-      "title": "Support public form",
+      "title": "Ask without signing in",
       "bullets": [
-        "Signed out"
+        "Leave your name, email address and problem."
       ],
       "target": {
         "x": 12.0,
@@ -33,13 +33,20 @@
         "center_x": 250.0,
         "center_y": 573.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 887.39,
-        "width": 270.0,
-        "height": 138,
-        "score": 389.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Ask without signing in"
+        ],
+        "body_lines": [
+          "• Leave your name, email address and",
+          "problem."
+        ]
       }
     }
   ]
