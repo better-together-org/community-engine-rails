@@ -12,7 +12,7 @@ classifications:
     standing_role_may_read: false
   platform_shared:
     label: Platform shared
-    description: Posts shared with every signed-in member of the platform at public or community level. A private post is visible to its creator only; that state is tracked as a deviation until managers stop reading it.
+    description: Posts shared with every signed-in member of the platform at public or community level. A private post is visible to its creator only; that state is tracked as a deviation until managers stop reading it. Published publication records at public or community level follow the same rule for platform managers; their drafts and private records do not.
     standing_role_may_read: true
   personal:
     label: Personal

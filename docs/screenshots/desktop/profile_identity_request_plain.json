@@ -1,0 +1,11 @@
+{
+  "name": "profile_identity_request_plain",
+  "device": "desktop",
+  "url": "/en/exchange/requests/looking-for-pots",
+  "title": "Looking for pots | Requests | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_surfaces_spec.rb"
+}

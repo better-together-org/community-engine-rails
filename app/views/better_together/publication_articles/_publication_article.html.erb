@@ -1,0 +1,13 @@
+<%# locals: (publication_article:) %>
+<% issue = publication_article.issue %>
+<article class="card h-100" id="<%= dom_id(publication_article) %>">
+  <div class="card-body">
+    <h3 class="h6 card-title mb-1">
+      <%= link_to publication_article.title, issue_page_path(issue, start_page: publication_article.start_page),
+                  class: 'stretched-link' %>
+    </h3>
+    <p class="card-text small text-body-secondary mb-0">
+      <%= [issue.publication.title, volume_label(issue.volume), issue_label(issue)].join(' · ') %>
+    </p>
+  </div>
+</article>

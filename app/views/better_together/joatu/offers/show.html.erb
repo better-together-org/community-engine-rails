@@ -137,7 +137,7 @@
       <div class="card border-success">
         <div class="card-body">
           <h5 class="card-title text-success"><%= t('better_together.joatu.offers.agreement_heading', default: 'Agreement') %></h5>
-          <p class="mb-2"><%= t('better_together.joatu.offers.agreement_with', default: 'Agreement with') %> <%= (linked_request&.creator&.name || linked_request&.creator&.to_s) if linked_request %></p>
+          <p class="mb-2"><%= t('better_together.joatu.offers.agreement_with', default: 'Agreement with') %> <%= identity_name(linked_request.creator) if linked_request %></p>
           <% if linked_request %>
             <h4><%= link_to linked_request.name, joatu_request_path(linked_request), class: 'text-decoration-none' %></h4>
             <p class="text-muted"><%= l(agr.created_at, format: :long) if agr.created_at %></p>

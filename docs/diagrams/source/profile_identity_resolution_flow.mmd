@@ -1,0 +1,12 @@
+flowchart TD
+  V[A view names a person] --> ON{public_profiles on?}
+  ON -->|no| NAME[Name and picture as before]
+  ON -->|yes| G{Unclaimed, remote or mirrored?}
+  G -->|yes| NAME
+  G -->|no| W{Self, platform member or conversation partner?}
+  W -->|yes| NM[Name. Picture if self, conversation, public, or community to a member]
+  W -->|no| O{Public, or chose to be named?}
+  O -->|yes| SHOW[Name. Picture only if public or a named credit]
+  O -->|no| C{Credit, and not opted out?}
+  C -->|yes| CR[Name, generated picture]
+  C -->|no| P[Pseudonym and generated picture, no profile link]

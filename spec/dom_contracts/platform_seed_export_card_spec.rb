@@ -8,6 +8,8 @@ RSpec.describe 'Platform seed export card DOM contract', :as_platform_manager, t
   let(:locale) { I18n.default_locale }
   let(:tenant) { create(:better_together_platform, type: 'BetterTogether::HostedPlatform') }
 
+  let(:host_manager) { BetterTogether.user_class.find_by!(email: 'manager@example.test') }
+
   after { FileUtils.rm_rf(BetterTogether::Seeds::ExportJob.directory(tenant)) }
 
   it 'renders the card with a start button before any export' do
@@ -17,7 +19,7 @@ RSpec.describe 'Platform seed export card DOM contract', :as_platform_manager, t
   end
 
   it 'renders the ready alert and download link after an export' do # rubocop:disable RSpec/MultipleExpectations
-    BetterTogether::Seeds::ExportJob.perform_now(tenant.id)
+    BetterTogether::Seeds::ExportJob.perform_now(tenant.id, host_manager.id)
 
     get better_together.platform_path(tenant, locale:)
 

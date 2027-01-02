@@ -39,6 +39,7 @@ module BetterTogether
         add_posts(sitemap, locale, platform:)
         add_events(sitemap, locale, platform:)
         add_pages(sitemap, locale, platform:)
+        add_publications(sitemap, locale, platform:)
       end
 
       # Add the home page to the sitemap
@@ -72,6 +73,36 @@ module BetterTogether
           sitemap.add helpers.post_path(post, locale: locale),
                       lastmod: post.updated_at
         end
+      end
+
+      # Add the publications index and every public publication and issue
+      # @param sitemap [SitemapGenerator::Builder::SitemapFile] The sitemap builder instance
+      # @param locale [Symbol, String] The locale to generate URLs for
+      # @param platform [BetterTogether::Platform] restricts to this platform's own publications
+      def add_publications(sitemap, locale = I18n.default_locale, platform: default_platform)
+        publications = public_records(BetterTogether::Publication, platform)
+        return if publications.none?
+
+        sitemap.add helpers.publications_path(locale: locale), lastmod: false
+        publications.find_each do |publication|
+          sitemap.add helpers.publication_path(publication.identifier, locale: locale), lastmod: publication.updated_at
+        end
+        add_publication_issues(sitemap, locale, publications, platform)
+      end
+
+      def add_publication_issues(sitemap, locale, publications, platform)
+        volumes = BetterTogether::PublicationVolume.where(publication_id: publications.select(:id))
+        public_records(BetterTogether::PublicationIssue, platform)
+          .where(publication_volume_id: volumes.select(:id))
+          .includes(volume: :publication).find_each do |issue|
+            path = helpers.publication_issue_path(issue.publication.identifier, issue.volume.number, issue.number,
+                                                  locale: locale)
+            sitemap.add path, lastmod: issue.updated_at
+          end
+      end
+
+      def public_records(model, platform)
+        model.where(platform_id: platform.id).published.privacy_public.within_privacy_ceiling
       end
 
       # Add events index and individual public event pages

@@ -5,9 +5,9 @@
     <div class="card-header d-flex justify-content-between align-items-center">
       <h5 class="card-title m-0">
         <% if policy(membership.member).show? %>
-          <%= link_to membership.member.name, membership.member, class: 'text-decoration-none text-primary' %>
+          <%= link_to identity_name(membership.member), membership.member, class: 'text-decoration-none text-primary' %>
         <% else %>
-          <%= membership.member.name %>
+          <%= identity_name(membership.member) %>
         <% end %>
       </h5>
       <!-- Delete button (if user has permission) -->
@@ -16,7 +16,7 @@
                     method: :delete,
                     data: { turbo_method: :delete, turbo_confirm: t('better_together.memberships.lifecycle.confirm_remove'), bs_toggle: 'tooltip', title: t('better_together.memberships.lifecycle.remove') },
                     class: "btn btn-danger btn-sm",
-                    aria: { label: t('better_together.memberships.lifecycle.remove_member', name: membership.member.name) } do %>
+                    aria: { label: t('better_together.memberships.lifecycle.remove_member', name: identity_name(membership.member)) } do %>
           <i class="fas fa-trash-alt" aria-hidden="true"></i>
         <% end %>
       <% end %>

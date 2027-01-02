@@ -1,0 +1,11 @@
+{
+  "name": "profile_identity_offer_plain",
+  "device": "desktop",
+  "url": "/en/exchange/offers/spare-seedlings",
+  "title": "Spare seedlings | Offers | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_surfaces_spec.rb"
+}

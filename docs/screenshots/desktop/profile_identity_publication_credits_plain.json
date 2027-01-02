@@ -1,0 +1,11 @@
+{
+  "name": "profile_identity_publication_credits_plain",
+  "device": "desktop",
+  "url": "/en/publications/field-notes-1",
+  "title": "Field Notes | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_surfaces_spec.rb"
+}

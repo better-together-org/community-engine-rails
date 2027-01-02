@@ -1,0 +1,18 @@
+<%# locals: (publication_issue:) %>
+<article class="card h-100" id="<%= dom_id(publication_issue) %>">
+  <% if publication_issue.cover_image.attached? %>
+    <%= cover_image_tag(publication_issue, class: 'card-img-top card-img-portrait', alt: '',
+                                           width: 600, height: 800) %>
+  <% end %>
+  <div class="card-body">
+    <h3 class="h6 card-title mb-1">
+      <%= link_to publication_issue.to_s, issue_page_path(publication_issue), class: 'stretched-link' %>
+    </h3>
+    <p class="card-text small text-body-secondary mb-0">
+      <%= [publication_issue.publication.title, volume_label(publication_issue.volume), issue_label(publication_issue)].join(' · ') %>
+    </p>
+    <% unless publication_issue.published? %>
+      <span class="badge text-bg-warning"><%= t('better_together.publications.draft') %></span>
+    <% end %>
+  </div>
+</article>

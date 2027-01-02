@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph Export
+    A{Who is exporting?} -- Server operator --> B[Every publication record]
+    A -- Platform manager on the web --> C[Only records their policy scopes return]
+    B --> D[Packet]
+    C --> D
+  end
+  subgraph Plant
+    D --> E[Communities, people, uploads]
+    E --> F[Publications]
+    F --> G[Volumes by number]
+    G --> H[Issues by number, with file]
+    H --> I[Articles]
+    I --> J[Credits, no notifications]
+  end
+  J --> K[A rerun adds nothing]

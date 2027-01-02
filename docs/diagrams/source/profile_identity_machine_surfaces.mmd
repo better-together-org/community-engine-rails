@@ -1,0 +1,11 @@
+flowchart TD
+  R[API, MCP tool, calendar file or federation export] --> WHICH{Which surface?}
+  WHICH -->|Federation export| NONE[Content only, no person names]
+  WHICH -->|API person| SCOPE{Listed by scope or relationship?}
+  WHICH -->|MCP or calendar| ID
+  SCOPE -->|Profile open to the viewer| REAL[Real name, handle and pictures]
+  SCOPE -->|Reached, profile not open| ID[PersonIdentity]
+  ID -->|Name visible| NAME[Name]
+  ID -->|Name hidden| P[Pseudonym, no handle, slug or picture]
+  NAME --> CAL[Calendar address only for its owner]
+  P --> CAL

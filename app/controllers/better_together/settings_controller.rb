@@ -9,6 +9,7 @@ module BetterTogether
   # - Messaging privacy settings
   class SettingsController < ApplicationController
     include AppearancePreferenceParams
+    include ProfileVisibilitySettings
 
     skip_third_party_tracking
     before_action :authenticate_user!

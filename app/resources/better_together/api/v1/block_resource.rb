@@ -208,6 +208,7 @@ module BetterTogether
       NavigationAreaBlockResource = BlockResource
       PeopleBlockResource         = BlockResource
       PostsBlockResource          = BlockResource
+      PublicationIssuesBlockResource = BlockResource
       QuoteBlockResource          = BlockResource
       RichTextResource            = BlockResource
       StatisticsBlockResource     = BlockResource

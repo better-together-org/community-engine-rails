@@ -120,6 +120,12 @@ trix-editor {
 }
 
 trix-toolbar {
+  // Wrap rather than scroll: a sideways-scrolling row of buttons cannot be reached by keyboard.
+  .trix-button-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
   .trix-button-group {
     border-color: var(--bs-border-color);
     border-top-color: var(--bs-border-color);

@@ -98,7 +98,11 @@ module BetterTogether
         error_class: SecurityError
       )
 
-      klass.find(reportable_id)
+      record = klass.find(reportable_id)
+      # A publication record's name is not to be read off the report form by someone who cannot open it.
+      return nil if record.is_a?(BetterTogether::PublicationPlatformConsistency) && !policy(record).show?
+
+      record
     rescue NameError, SecurityError, ActiveRecord::RecordNotFound
       nil
     end

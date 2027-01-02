@@ -13,10 +13,10 @@ module BetterTogether
 
       private
 
-      # Only credits on pages and posts this viewer can open, so a list never reveals work on a hidden one.
+      # Only credits on records this viewer can open, so a list never reveals work on a hidden one.
       def credited_person_ids
         credits = BetterTogether::Authorship.where(author_type: 'BetterTogether::Person')
-        [BetterTogether::Page, BetterTogether::Post].map do |model|
+        BetterTogether::Authorable.listable_models.map do |model|
           visible = policy_scope(model).except(:includes, :preload, :eager_load, :order).reselect(model.arel_table[:id])
           credits.where(authorable_type: model.name, authorable_id: visible)
         end.reduce(:or).select(:author_id)

@@ -11,6 +11,6 @@ flowchart TD
   F -->|yes| NO
   F -->|no| G{Public and platform open?}
   G -->|yes| ALLOW
-  G -->|no| H{Signed in, shares a community, community or public?}
+  G -->|no| H{Viewer is a platform member, profile is community or public,<br/>and the person is a member or a co-member, not barred?}
   H -->|yes| ALLOW
   H -->|no| NO

@@ -29,6 +29,18 @@ features:
     default_rollout: stable
     owner_surface: both
     category: federation
+  - key: profile_visibility
+    name: Profile Visibility
+    description: Lets members choose who can see their profile.
+    default_rollout: 'off'
+    owner_surface: both
+    category: privacy
+  - key: public_profiles
+    name: Public Profiles
+    description: Adds Public to the profile visibility choices.
+    default_rollout: 'off'
+    owner_surface: both
+    category: privacy
   - key: robot_api_access
     name: Robot API Access
     description: Allows authenticated API clients to query and invoke robot capabilities via the JSON API.

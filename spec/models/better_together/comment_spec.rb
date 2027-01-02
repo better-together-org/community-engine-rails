@@ -180,6 +180,15 @@ RSpec.describe BetterTogether::Comment do
       comment.save!
     end
 
+    it 'saves the comment when rendering the live update fails' do
+      allow(BetterTogether::PersonIdentity).to receive(:protection_on?).and_return(true)
+      allow(BetterTogether::ApplicationController).to receive(:render).and_raise(ActionView::Template::Error)
+      allow(Rails.error).to receive(:handle).and_call_original
+
+      expect { create(:comment, commentable: post) }.to change(described_class, :count).by(1)
+      expect(Rails.error).to have_received(:handle).at_least(:once)
+    end
+
     it 'removes from the commentable stream on destroy' do
       comment = create(:comment, commentable: post)
       expect(comment).to receive(:broadcast_remove_to).with(post)

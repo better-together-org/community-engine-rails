@@ -11,7 +11,7 @@ RSpec.describe 'Profile credits and contributor display', :no_auth do
   let!(:page_record) { published(:better_together_page, 'Shoreline guide') }
   let!(:post_record) { published(:better_together_post, 'Harvest notes') }
 
-  before { writer.update!(privacy: 'public') }
+  before { writer.update_columns(privacy: 'public') } # rubocop:disable Rails/SkipsModelValidations
 
   def published(factory, title)
     record = create(factory, title:, privacy: 'public', published_at: 1.day.ago)

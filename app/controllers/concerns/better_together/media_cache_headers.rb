@@ -11,7 +11,7 @@ module BetterTogether
     def note_audience(anonymously_readable)
       @anonymously_readable = anonymously_readable
       # Set before streaming starts: a byte-range response commits its headers on the first write.
-      restrict_caching unless shared_cacheable?
+      shared_cacheable? ? mark_cache_scope : restrict_caching
       anonymously_readable
     end
 
@@ -37,7 +37,18 @@ module BetterTogether
       return unless @blob.present? && !response.committed?
       return restrict_caching unless shared_cacheable?
 
-      response.set_header('X-BTS-Cache-Scope', BetterTogether::MediaCachePolicy::PUBLIC_SCOPE)
+      mark_cache_scope
+    end
+
+    def mark_cache_scope
+      response.set_header('X-BTS-Cache-Scope', media_cache_scope)
+    end
+
+    # A person's picture can be taken back, so shared caches are told to treat it as private.
+    def media_cache_scope
+      taken_back = respond_to?(:revalidate_person_media?, true) && revalidate_person_media?
+
+      taken_back ? BetterTogether::MediaCachePolicy::PRIVATE_SCOPE : BetterTogether::MediaCachePolicy::PUBLIC_SCOPE
     end
 
     def media_cache_policy_for_blob

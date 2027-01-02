@@ -1,0 +1,55 @@
+{
+  "name": "profile_contribution_tabs",
+  "device": "mobile",
+  "url": "/en/p/person-7087e4c9d84399f7b011",
+  "title": "Ann Writer | People | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "profile_contribution_tabs",
+  "flow": "contribution_tabs",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_contribution_tabs_spec.rb",
+  "callouts": [
+    {
+      "selector": ".profile-contribution-tabs",
+      "title": "Contribution tabs",
+      "bullets": [
+        "Each kind of contribution has its own tab, named with its count."
+      ],
+      "target": {
+        "x": 28.0,
+        "y": 522.390625,
+        "width": 444.0,
+        "height": 40.0,
+        "right": 472.0,
+        "bottom": 562.390625,
+        "center_x": 250.0,
+        "center_y": 542.390625
+      },
+      "avoid": {
+        "x": 28.0,
+        "y": 522.390625,
+        "width": 444.0,
+        "height": 40.0,
+        "right": 472.0,
+        "bottom": 562.390625,
+        "center_x": 250.0,
+        "center_y": 542.390625
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Contribution tabs"
+        ],
+        "body_lines": [
+          "• Each kind of contribution has its own",
+          "tab, named with its count."
+        ]
+      }
+    }
+  ]
+}

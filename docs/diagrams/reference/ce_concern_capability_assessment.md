@@ -14,9 +14,11 @@ This assessment is generated from the current live class set and the concern cap
 | `Api::Auth::RegistrationHelpers` | Registrationhelpers | `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::LocaleScoping` | Localescoping | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::OauthAuthorization` | Oauthauthorization | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Api::PublicationCredentialLimit` | Publicationcredentiallimit | `Api::V1::PublicationVolumesController`, `Api::V1::PublicationIssuesController`, `Api::V1::PublicationArticlesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Api::ToManyWriteGuard` | Tomanywriteguard | `Api::V1::WebhooksController`, `Api::V1::PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `AppearancePreferenceParams` | Appearancepreferenceparams | `PeopleController` | Review the concern source for configuration-specific coupling or visibility implications. |
-| `Attachments::Images` | Images | `Category`, `Post`, `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `AssignablePeople` | Assignablepeople | `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `Attachments::Images` | Images | `Post`, `Page`, `Category` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Author` | Author | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Authorable` | Adds author/authorship associations and creator-aware authorship workflow. | `Post`, `Page` | Author visibility and blocked-author behavior must stay aligned with policy scopes. |
 | `Base64ImageInput` | Base64imageinput | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -26,6 +28,7 @@ This assessment is generated from the current live class set and the concern cap
 | `BlockFilterable` | Blockfilterable | `Comment`, `Post` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `BotProtectedSubmissions` | Botprotectedsubmissions | `MembershipRequestsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Broadcastable` | Broadcastable | `Comment` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `CalendarFeedCaching` | Calendarfeedcaching | `CalendarsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Categorizable` | Adds category join models and category-aware filtering. | `Post`, `Page` | Cross-subsystem joins can become noisy when categories span multiple content families. |
 | `CategoryIdentifiers` | Categoryidentifiers | `Post`, `Page` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `ChecksRequiredAgreements` | Checksrequiredagreements | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -70,6 +73,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Infrastructure::BuildingConnections` | Buildingconnections | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Invitable` | Adds invitation lifecycle associations and invitee/inviter workflow hooks. | `Community` | Invitation authority is privacy-sensitive and should not piggyback on broad manager roles. |
 | `InvitationParticipant` | Invitationparticipant | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `InvitationRoleLimit` | Invitationrolelimit | `GuestAccess` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `InvitationSessionManagement` | Invitationsessionmanagement | `PersonSeedsController`, `PersonPlatformMembershipsController`, `PersonPlatformIntegrationsController`, `PersonLinksController`, `PersonLinkedSeedsController`, `PersonDeletionRequestsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `InvitationTokenAuthorization` | Invitationtokenauthorization | `CommunitiesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `InvitationTokenSession` | Invitationtokensession | `PersonSeedsController`, `PersonPlatformMembershipsController`, `PersonPlatformIntegrationsController`, `PersonLinksController`, `PersonLinkedSeedsController`, `PersonDeletionRequestsController` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -78,6 +82,7 @@ This assessment is generated from the current live class set and the concern cap
 | `Joatu::ResponseLinkable` | Responselinkable | `Joatu::Offer`, `Joatu::Request`, `Joatu::PersonLinkRequest`, `Joatu::PersonAccessGrantRequest`, `Joatu::MembershipRequest`, `Joatu::ConnectionRequest` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Joinable` | Adds membership join models and membership-request helpers. | `Platform`, `Community` | Join/membership review surfaces can expose private community/member data if not scoped tightly. |
 | `Labelable` | Labelable | `Address` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `MediaCacheHeaders` | Mediacacheheaders | `ContentSecurity::ActiveStorage::Representations::ProxyController`, `ContentSecurity::ActiveStorage::Blobs::ProxyController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Member` | Adds person/community/platform membership associations and convenience helpers. | `Person` | Membership-derived access must stay community-scoped rather than falling back to global signed-in checks. |
 | `Membership` | Membership | `PersonPlatformMembership`, `PersonCommunityMembership` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `MembershipLifecycle` | Membershiplifecycle | `PersonPlatformMembership`, `PersonCommunityMembership` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -94,6 +99,7 @@ This assessment is generated from the current live class set and the concern cap
 | `PageBlockVisibility` | Pageblockvisibility | `PagesController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PerUserThrottling` | Peruserthrottling | `PersonBlocksController`, `InvitationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Permissible` | Adds role/resource-permission linkage for policy checks and platform governance. | `Platform`, `Community` | Permission bundling can create god-mode reads unless capabilities are split carefully. |
+| `PersonMediaRules` | Personmediarules | `ContentSecurity::ActiveStorage::Representations::ProxyController`, `ContentSecurity::ActiveStorage::Blobs::ProxyController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PinnableTimestamps` | Pinnabletimestamps | `Post` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlaceScopedIndex` | Placescopedindex | `PostsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `PlatformAssociationLifecycle` | Platformassociationlifecycle | `PlatformAssociation` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -119,7 +125,14 @@ This assessment is generated from the current live class set and the concern cap
 | `PrimaryFlag` | Primaryflag | `PlatformDomain` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Privacy` | Adds privacy enum helpers and shared visibility semantics. | `Person` | Shared helpers can over-broaden access when “community” or admin semantics drift. |
 | `PrivacyCeilingValidatable` | Privacyceilingvalidatable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `ProfileVisibilitySettings` | Profilevisibilitysettings | `SettingsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Protected` | Adds protected-record safeguards for records that should resist accidental mutation/deletion. | `Role`, `ResourcePermission` | Protected status can be mistaken for an authorization model when it is only a lifecycle safeguard. |
+| `PublicationFileRetraction` | Publicationfileretraction | `PublicationIssue`, `Publication` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `PublicationIssueFile` | Publicationissuefile | `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `PublicationIssuePageFiles` | Publicationissuepagefiles | `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `PublicationNeighbours` | Publicationneighbours | `PublicationVolumesController`, `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `PublicationPages` | Publicationpages | `PublicationsController`, `PublicationVolumesController`, `PublicationIssuesController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `PublicationPlatformConsistency` | Publicationplatformconsistency | `PublicationVolume`, `PublicationIssuePage`, `PublicationIssue`, `PublicationArticle`, `Publication` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Publishable` | Adds publication timing/state helpers for user-facing publishing flows. | `Post`, `Page` | Publish state can leak intent or draft timing if query scopes ignore privacy. |
 | `Quotas::Owner` | Owner | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `RecurringSchedulable` | Recurringschedulable | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |

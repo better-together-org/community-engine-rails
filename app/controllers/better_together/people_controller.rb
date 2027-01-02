@@ -210,12 +210,15 @@ module BetterTogether
       @past_events = all_events.select(&:past?)
     end
 
+    helper BetterTogether::PublicationsHelper
+
     PROFILE_TAB_PER_PAGE = 12
 
     def load_profile_content_collections
       @authored_pages         = load_authored_pages
       @contributed_pages      = load_contributed_pages
       @contributed_posts      = load_contributed_posts
+      load_publication_credits
       @agreement_participants = load_agreement_participants
     end
 
@@ -237,6 +240,41 @@ module BetterTogether
       )
     end
 
+    def load_publication_credits
+      records = shown_credit_records
+      @contributed_issues = load_contributed_issues(records)
+      @issue_credits = BetterTogether::PublicationCredits.new(@person, @contributed_issues, pundit_user)
+      # Counts every visible credit, not only those on this page of the list.
+      @credit_totals = BetterTogether::PublicationCredits.totals(records, @person) { true }
+    end
+
+    # Credited issues and articles the viewer may read and whose contributors may be shown.
+    def shown_credit_records
+      volume = [:platform, { publication: %i[community platform] }]
+      preloads = {
+        BetterTogether::PublicationIssue => [:platform, { volume: }],
+        BetterTogether::PublicationArticle => [:platform, { issue: [:platform, { volume: }] }]
+      }
+      records = preloads.flat_map { |model, preload| policy_scope(model).where(id: credited_ids(model)).includes(preload).to_a }
+      records.select { |record| helpers.contributor_display_visible_for?(record) }
+    end
+
+    # Issues with a shown credit, on the issue or on one of its articles.
+    def load_contributed_issues(records)
+      ids = records.map { |record| record.try(:publication_issue_id) || record.id }.uniq
+
+      policy_scope(BetterTogether::PublicationIssue)
+        .where(id: ids)
+        .includes(:string_translations, :platform,
+                  volume: [:platform, { publication: %i[community platform string_translations] }])
+        .newest_first
+        .page(params[:contributed_issues_page]).per(PROFILE_TAB_PER_PAGE)
+    end
+
+    def credited_ids(model)
+      BetterTogether::Authorship.where(author: @person, authorable_type: model.name).select(:authorable_id)
+    end
+
     # Listing a record credits the person with it, so others see only records that show their contributors.
     # Filtered before paginating, so the counts match what is listed.
     def credit_shown(scope)
@@ -255,10 +293,20 @@ module BetterTogether
              .per(PROFILE_TAB_PER_PAGE)
     end
 
+    # Only for viewers who get the calendar tab: loading it can create the person's calendar.
     def load_calendar_collections
-      @person.preload_calendar_associations!
-      @all_calendar_events = @person.all_calendar_events
+      @all_calendar_events = calendar_section_visible? ? person_calendar_events : []
       categorize_person_events(@all_calendar_events)
+    end
+
+    def person_calendar_events
+      @person.preload_calendar_associations!
+      @person.all_calendar_events
+    end
+
+    def calendar_section_visible?
+      section = BetterTogether::ProfileSections.for(:person).find { |candidate| candidate.key == 'calendar' }
+      section.present? && helpers.instance_exec(@person, &section.visible)
     end
 
     def pages_for_profile(scope, page: nil)

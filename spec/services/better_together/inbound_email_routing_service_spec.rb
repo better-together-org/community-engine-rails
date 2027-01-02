@@ -286,8 +286,7 @@ RSpec.describe BetterTogether::InboundEmailRoutingService do
   it 'routes reply+ aliases into a new comment and consumes the token' do
     community = create(:better_together_community, name: 'Reply Routing Tenant')
     platform = create_tenant(community:, domain: 'tenant-reply-route.example.test')
-    person = create(:better_together_person)
-    post = create(:better_together_post)
+    person, post = replier_and_post_on(platform)
     token = BetterTogether::InboundEmailReplyToken.issue!(
       recipient: person, repliable: post, notification_type: 'comment_added', platform:
     )
@@ -314,8 +313,7 @@ RSpec.describe BetterTogether::InboundEmailRoutingService do
   it 'does not create a comment when a reply+ token is reused' do
     community = create(:better_together_community, name: 'Reply Routing Reuse Guard')
     platform = create_tenant(community:, domain: 'tenant-reply-reuse.example.test')
-    person = create(:better_together_person)
-    post = create(:better_together_post)
+    person, post = replier_and_post_on(platform)
     token = BetterTogether::InboundEmailReplyToken.issue!(
       recipient: person, repliable: post, notification_type: 'comment_added', platform:
     )
@@ -331,5 +329,36 @@ RSpec.describe BetterTogether::InboundEmailRoutingService do
 
     message = BetterTogether::InboundEmailMessage.last
     expect(message).to be_route_kind_unresolved
+  end
+
+  it 'refuses a reply the form would refuse, and leaves the token unused', :aggregate_failures do
+    community = create(:better_together_community, name: 'Reply Refusal Tenant')
+    platform = create_tenant(community:, domain: 'tenant-reply-refused.example.test')
+    person, post = replier_and_post_on(platform)
+    post.create_comment_config!(permission: 'disabled')
+    token = BetterTogether::InboundEmailReplyToken.issue!(
+      recipient: person, repliable: post, notification_type: 'comment_added', platform:
+    )
+    inbound_email = build_inbound_email(
+      raw_mail(to: token.reply_address('tenant-reply-refused.example.test'), from: person.email)
+    )
+
+    expect do
+      described_class.new(inbound_email, scanner_runner: build_scanner_runner([scanner_result])).route!
+    end.not_to change(BetterTogether::Comment, :count)
+
+    expect(BetterTogether::InboundEmailMessage.last).to be_status_rejected
+    expect(token.reload).not_to be_consumed
+  end
+
+  def replier_and_post_on(platform)
+    user = create(:better_together_user, :confirmed)
+    grant_content_publishing_agreement(user.person)
+    # A public post only counts as public on a public platform and community.
+    platform.update!(privacy: 'public')
+    platform.community.update!(privacy: 'public')
+    post = create(:better_together_post, platform:, community: platform.community, privacy: 'public',
+                                         published_at: 1.day.ago)
+    [user.person, post]
   end
 end

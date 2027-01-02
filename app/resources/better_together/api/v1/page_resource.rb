@@ -66,7 +66,8 @@ module BetterTogether
               author_type: contribution.author_type,
               role: contribution.role,
               contribution_type: contribution.contribution_type,
-              position: contribution.position
+              position: contribution.position,
+              pages: contribution.pages
             }
           end
         end

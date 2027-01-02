@@ -16,14 +16,14 @@ RSpec.describe 'Inviting a person by id', :as_user do
 
   it 'invites a person the organizer may see' do
     visible = create(:better_together_user, :confirmed).person
-    visible.update!(privacy: 'public')
+    visible.update_columns(privacy: 'public') # rubocop:disable Rails/SkipsModelValidations
 
     expect { invite(visible) }.to change(BetterTogether::Invitation.where(invitee: visible), :count).by(1)
   end
 
   it 'refuses a person the organizer may not see, without naming them', :aggregate_failures do
     hidden = create(:better_together_user, :confirmed).person
-    hidden.update!(privacy: 'private')
+    hidden.update_columns(privacy: 'private') # rubocop:disable Rails/SkipsModelValidations
 
     expect { invite(hidden) }.not_to change(BetterTogether::Invitation, :count)
     expect(response).to have_http_status(:not_found)

@@ -1,0 +1,55 @@
+{
+  "name": "profile_identity_visitor_byline_opted_out_annotated",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-10",
+  "title": "Community garden update | Posts | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_spec.rb",
+  "callouts": [
+    {
+      "selector": ".authors-list .mention",
+      "title": "Credit opt-out",
+      "bullets": [
+        "Authors are named unless they opt out; then visitors see the pseudonym."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 604.421875,
+        "width": 119.59375,
+        "height": 48.0,
+        "right": 148.59375,
+        "bottom": 652.421875,
+        "center_x": 88.796875,
+        "center_y": 628.421875
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 604.421875,
+        "width": 119.59375,
+        "height": 48.0,
+        "right": 148.59375,
+        "bottom": 652.421875,
+        "center_x": 88.796875,
+        "center_y": 628.421875
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Credit opt-out"
+        ],
+        "body_lines": [
+          "• Authors are named unless they opt",
+          "out; then visitors see the pseudonym."
+        ]
+      }
+    }
+  ]
+}

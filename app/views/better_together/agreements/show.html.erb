@@ -15,7 +15,7 @@
         </div>
         <div class="card-body">
           <p class="card-text"><strong>Description:</strong> <%= @agreement.description %></p>
-          <p class="card-text"><strong>Creator:</strong> <%= @agreement.creator %></p>
+          <p class="card-text"><strong>Creator:</strong> <%= identity_name(@agreement.creator, context: :credit) %></p>
           <p class="card-text"><strong>Privacy:</strong> <%= privacy_display_value(@agreement) %></p>
           <p class="card-text"><strong>Required In Flow:</strong> <%= @agreement.required_for_display_name %></p>
           <% if @agreement.change_summary.present? %>

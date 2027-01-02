@@ -3,6 +3,11 @@
 module BetterTogether
   # Base application controller for engine
   class ApplicationController < ActionController::Base # rubocop:todo Metrics/ClassLength
+    # A fragment may name people, and members and outsiders are not told the same things.
+    fragment_cache_key do
+      [helpers.identity_audience, BetterTogether::PersonIdentity.cache_stamp] if BetterTogether::PersonIdentity.protection_on?
+    end
+
     include ActiveStorage::SetCurrent
     include PublicActivity::StoreController
     include Pundit::Authorization

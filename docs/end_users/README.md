@@ -19,6 +19,7 @@ Welcome! This guide helps community members use Better Together platform feature
 - [Reporting Harm and Safety Concerns](reporting_harm_and_safety_concerns.md) - How to use the report flow
 - [After You Report](after_you_report.md) - What you can currently see after submitting a report
 - [Privacy and Safety Preferences](privacy_and_safety_preferences.md) - Privacy and consent choices that affect safety
+- [Who can see your profile](profile_visibility.md) - Choosing Private or Community
 - [Emergency and Urgent Situations](emergency_and_urgent_situations.md) - What to do when danger or escalation is involved
 - [Privacy Principles](../shared/privacy_principles.md) - Protecting yourself and others
 - [Escalation Matrix](../shared/escalation_matrix.md) - How serious issues are handled

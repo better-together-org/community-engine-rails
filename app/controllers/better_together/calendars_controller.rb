@@ -3,6 +3,8 @@
 module BetterTogether
   # CRUD for calendars
   class CalendarsController < FriendlyResourceController
+    include CalendarFeedCaching
+
     # GET /better_together/calendars
     def show
       @calendar = set_resource_instance
@@ -56,19 +58,7 @@ module BetterTogether
 
       events = feed_events.includes(:creator, :recurrence).order(:starts_at)
 
-      # HTTP caching for improved performance
-      # Calendar apps typically poll feeds every 15-60 minutes
-      expires_in 1.hour, public: false # Private caching only (token-based auth)
-
-      # Set ETag and Last-Modified headers for conditional GET support
-      # Include locale and format in ETag to prevent serving wrong language/format
-      last_modified_time = [@calendar.updated_at, events.maximum(:updated_at)].compact.max
-      response.last_modified = last_modified_time if last_modified_time
-
-      # Use SHA-256 for ETag generation (security best practice)
-      # Include calendar ID, last modified time, locale, and format to ensure cache correctness
-      cache_key = "#{@calendar.id}-#{last_modified_time}-#{I18n.locale}-#{request.format.symbol}-#{helpers.current_person&.id}"
-      response.etag = Digest::SHA256.hexdigest(cache_key)
+      cache_feed(events)
 
       # Return 304 Not Modified if content hasn't changed
       if request.fresh?(response)
@@ -130,6 +120,15 @@ module BetterTogether
     end
 
     private
+
+    def cache_feed(events)
+      # HTTP caching for improved performance
+      # Calendar apps typically poll feeds every 15-60 minutes; while names are protected they revalidate.
+      apply_feed_lifetime
+
+      # Set ETag and Last-Modified headers for conditional GET support
+      apply_feed_validators([@calendar.updated_at, events.maximum(:updated_at)].compact.max)
+    end
 
     # A subscription token carries no viewer, so its feed lists the whole calendar.
     def feed_events

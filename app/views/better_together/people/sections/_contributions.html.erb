@@ -1,49 +1,35 @@
 <div id="contributions" class="nav-tab-pane tab-pane fade" role="tabpanel" aria-labelledby="contributions-tab">
-  <% if @contributed_pages.any? %>
-    <div class="mb-4">
-      <h3 class="h5"><%= BetterTogether::Page.model_name.human.pluralize %></h3>
-      <% if @contributed_pages.total_pages > 1 %>
-        <nav class="d-flex justify-content-center">
-          <%= paginate @contributed_pages, param_name: :contributed_pages_page %>
-        </nav>
-      <% end %>
-      <p class="text-muted small mb-3">
-        <%= t('better_together.people.show.memberships.showing_count', shown: @contributed_pages.size, total: @contributed_pages.total_count) %>
-      </p>
-      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
-        <%= render partial: 'better_together/pages/page',
-                   collection: @contributed_pages,
-                   as: :page %>
+  <%# One block per kind of work the person has; two or more become tabs with their counts. %>
+  <% groups = [
+       [:pages, @contributed_pages, BetterTogether::Page.model_name.human.pluralize, 'contributed_pages', {}],
+       [:publications, @contributed_issues, BetterTogether::Publication.model_name.human(count: 2), 'publication_credits',
+        { issues: @contributed_issues, credits: @issue_credits, totals: @credit_totals }],
+       [:posts, @contributed_posts, BetterTogether::Post.model_name.human.pluralize, 'contributed_posts', {}]
+     ].select { |_key, records, *| records.any? } %>
+  <% if groups.size > 1 %>
+    <% chosen = groups.map(&:first).find { |key| params["contributed_#{key == :publications ? 'issues' : key}_page"] } || groups.first.first %>
+    <div data-controller="better_together--tabs">
+      <ul class="nav nav-pills mb-3 profile-contribution-tabs" role="tablist">
+        <% groups.each do |key, records, label, *| %>
+          <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link<%= ' active' if key == chosen %>" id="contribution-<%= key %>-tab"
+                    role="tab" data-bs-toggle="tab" data-bs-target="#contribution-<%= key %>"
+                    aria-controls="contribution-<%= key %>" aria-selected="<%= key == chosen %>"><%= label %> (<%= records.total_count %>)</button>
+          </li>
+        <% end %>
+      </ul>
+      <div class="tab-content">
+        <% groups.each do |key, _records, _label, partial, locals| %>
+          <div class="tab-pane<%= ' show active' if key == chosen %>" id="contribution-<%= key %>" role="tabpanel"
+               aria-labelledby="contribution-<%= key %>-tab" tabindex="0">
+            <%= render "better_together/people/sections/#{partial}", locals %>
+          </div>
+        <% end %>
       </div>
-      <% if @contributed_pages.total_pages > 1 %>
-        <nav class="d-flex justify-content-center">
-          <%= paginate @contributed_pages, param_name: :contributed_pages_page %>
-        </nav>
-      <% end %>
     </div>
-  <% end %>
-
-  <% if @contributed_posts.any? %>
-    <div class="mb-4">
-      <h3 class="h5"><%= BetterTogether::Post.model_name.human.pluralize %></h3>
-      <% if @contributed_posts.total_pages > 1 %>
-        <nav class="d-flex justify-content-center">
-          <%= paginate @contributed_posts, param_name: :contributed_posts_page %>
-        </nav>
-      <% end %>
-      <p class="text-muted small mb-3">
-        <%= t('better_together.people.show.memberships.showing_count', shown: @contributed_posts.size, total: @contributed_posts.total_count) %>
-      </p>
-      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
-        <%= render partial: 'better_together/posts/post',
-                   collection: @contributed_posts,
-                   as: :post %>
-      </div>
-      <% if @contributed_posts.total_pages > 1 %>
-        <nav class="d-flex justify-content-center">
-          <%= paginate @contributed_posts, param_name: :contributed_posts_page %>
-        </nav>
-      <% end %>
-    </div>
+  <% else %>
+    <% groups.each do |_key, _records, _label, partial, locals| %>
+      <%= render "better_together/people/sections/#{partial}", locals %>
+    <% end %>
   <% end %>
 </div>

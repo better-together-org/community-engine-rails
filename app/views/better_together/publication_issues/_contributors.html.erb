@@ -1,0 +1,37 @@
+<%# locals: (issue:, groups:, pages:, upload:, readable:) %>
+<ul class="list-unstyled publication-contributors">
+  <% groups.each do |group| %>
+    <li class="d-flex gap-3 mb-3 publication-contributor-group" id="<%= dom_id(issue, "contributors_#{group.page || group.kind}") %>">
+      <div class="publication-page-thumb-column flex-shrink-0">
+        <% if (page = pages[group.page]) %>
+          <%= image_tag storage_proxy_url_for(page.image.variant(:thumbnail)),
+                        class: 'publication-page-thumb img-fluid border rounded', alt: '', loading: 'lazy' %>
+        <% end %>
+      </div>
+      <div>
+        <h3 class="h6 mb-1">
+          <% if group.page %>
+            <%= publication_page_link(issue, upload, readable, group.page) %>
+          <% else %>
+            <%= t("better_together.publications.#{group.kind == :issue ? 'whole_issue' : 'page_unknown'}") %>
+          <% end %>
+        </h3>
+        <ul class="mb-0">
+          <% group.credited.each do |entry| %>
+            <li>
+              <%= publication_actor_link(entry.actor) %>:
+              <% if entry.article %>
+                <%= entry.article.title %>
+                <% unless entry.roles == [BetterTogether::Authorship::AUTHOR_ROLE] %>
+                  (<%= entry.roles.map { |role| publication_role_name(role) }.to_sentence %>)
+                <% end %>
+              <% else %>
+                <%= entry.roles.map { |role| publication_role_name(role) }.to_sentence %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </li>
+  <% end %>
+</ul>

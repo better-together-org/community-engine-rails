@@ -23,7 +23,7 @@
   </h4>
   <div class="text-muted small mb-1">
     <%= t('better_together.joatu.type.request', default: 'Request') %> |
-    <%= t('better_together.joatu.by', default: 'by') %> <%= request_model.creator&.name || request_model.creator&.to_s %> |
+    <%= t('better_together.joatu.by', default: 'by') %> <%= identity_name(request_model.creator) %> |
     <%= l(request_model.created_at, format: :long) if request_model.created_at %>
   </div>
   <div class="mb-1">

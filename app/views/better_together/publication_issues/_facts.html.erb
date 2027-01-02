@@ -1,0 +1,17 @@
+<%# locals: (issue:, upload:, readable:) %>
+<% editors = publication_credits(issue).to_h[BetterTogether::Authorship::EDITOR_ROLE] if contributor_display_visible_for?(issue) %>
+<% file = [publication_page_count(issue), (number_to_human_size(upload.byte_size) if readable)].compact.join(', ') %>
+<dl class="publication-issue-meta publication-issue-facts">
+  <% if issue.issue_date %>
+    <dt><%= t('better_together.publications.facts.published') %></dt>
+    <dd><%= publication_date(issue.issue_date) %></dd>
+  <% end %>
+  <% if editors.present? %>
+    <dt><%= t('better_together.publications.facts.editor', count: editors.size) %></dt>
+    <dd id="<%= dom_id(issue, :credits) %>"><%= to_sentence(editors.map { |editor| publication_actor_link(editor) }) %></dd>
+  <% end %>
+  <% if file.present? %>
+    <dt><%= t("better_together.publications.facts.#{readable ? 'pdf' : 'length'}") %></dt>
+    <dd><%= file %></dd>
+  <% end %>
+</dl>

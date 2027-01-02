@@ -108,6 +108,20 @@ export default class extends Controller {
     this.initializeSlimSelect(value || {});
   }
 
+  // SlimSelect marks the whole dropdown, search box included, as a listbox with no name.
+  // Only the list of options is one, and it takes its name from the field's label.
+  describeDropdown(options) {
+    const content = this.slimSelect?.render?.content;
+    if (!content?.list) return;
+
+    const name = this.element.labels?.[0]?.textContent.trim() ||
+                 this.element.getAttribute('aria-label') ||
+                 options.settings?.searchPlaceholder;
+    content.main.removeAttribute('role');
+    content.list.setAttribute('role', 'listbox');
+    if (name) content.list.setAttribute('aria-label', name);
+  }
+
   initializeSlimSelect(optionsData) {
     const defaultOptions = {
       settings: {
@@ -174,6 +188,9 @@ export default class extends Controller {
               clearTimeout(this.searchDebounceTimer);
             }
 
+            // A search supersedes any initial list still loading.
+            this.requestSequence = (this.requestSequence || 0) + 1;
+
             this.searchDebounceTimer = setTimeout(() => {
               const url = new URL(options.ajax.url, window.location.origin);
 
@@ -213,7 +230,11 @@ export default class extends Controller {
 
           // For single-select AJAX (not multiSelectJson), reset and reload fresh data
           // For multiSelectJson, preserve selected options and only reload to refresh the list
-          if (!isMultiSelectJson) {
+          // keepSelection: a form editing a saved choice must not lose it just by opening the list.
+          if (options.keepSelection && this.element.value === '') {
+            this.loadInitialResults(options.ajax.url);
+          }
+          if (!isMultiSelectJson && !options.keepSelection) {
             // Reset the select to empty state
             this.element.value = '';
 
@@ -360,6 +381,7 @@ export default class extends Controller {
       select: this.element,
       ...options
     });
+    this.describeDropdown(options);
 
     // Ensure SlimSelect reflects any pre-selected options rendered by the server
     // (useful when Turbo or server-side rendering supplies selected attributes)
@@ -448,6 +470,7 @@ export default class extends Controller {
     // Add timestamp to prevent caching
     fullUrl.searchParams.append('_', Date.now().toString());
     this.applyDependsOn(fullUrl, (this.currentOptions && this.currentOptions.ajax) || {});
+    const sequence = (this.requestSequence = (this.requestSequence || 0) + 1);
 
     return fetch(fullUrl.toString(), {
       method: 'GET',
@@ -460,6 +483,8 @@ export default class extends Controller {
     })
     .then(response => response.json())
     .then(data => {
+      if (sequence !== this.requestSequence) return data;
+
       // Clear existing options except the prompt
       const existingOptions = Array.from(this.element.options);
       const promptOption = existingOptions.find(opt => opt.value === '');

@@ -1,0 +1,13 @@
+---
+title: Publications
+audience:
+- community_member
+- platform_organizer
+journey_step: The latest published issues of one publication.
+callouts:
+- :id: publication_issues_block
+  :title: Publications
+  :description: The latest published issues of one publication.
+accessibility_notes: Lists and headings keep their order for screen readers.
+slug: publication_issues_block
+device: desktop

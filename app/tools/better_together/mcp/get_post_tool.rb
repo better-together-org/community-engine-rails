@@ -55,7 +55,7 @@ module BetterTogether
       def post_metadata(post)
         {
           published_at: post.published_at&.iso8601,
-          creator_name: post.creator&.name,
+          creator_name: person_name(post.creator, context: :credit),
           url: BetterTogether::Engine.routes.url_helpers.post_path(post, locale: I18n.locale)
         }
       end

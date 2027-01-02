@@ -1,0 +1,11 @@
+{
+  "name": "profile_visibility_profile_form_plain",
+  "device": "mobile",
+  "url": "/en/p/visibility-member/edit",
+  "title": "Test User | People | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "profile_visibility",
+  "flow": "profile_visibility",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_visibility_settings_spec.rb"
+}

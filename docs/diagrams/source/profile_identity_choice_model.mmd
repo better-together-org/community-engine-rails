@@ -1,0 +1,11 @@
+erDiagram
+  PERSON ||--o{ AGREEMENT_PARTICIPANT : "accepts"
+  AGREEMENT ||--o{ AGREEMENT_PARTICIPANT : "is accepted by"
+  PERSON {
+    string privacy "private, community or public"
+    string identity_disclosure "anonymous (default) or named"
+    boolean anonymous_credits "false unless opted out"
+  }
+  AGREEMENT {
+    string identifier "profile_publishing_agreement"
+  }

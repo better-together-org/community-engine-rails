@@ -1,0 +1,54 @@
+{
+  "name": "profile_identity_request_annotated",
+  "device": "mobile",
+  "url": "/en/exchange/requests/looking-for-pots",
+  "title": "Looking for pots | Requests | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_surfaces_spec.rb",
+  "callouts": [
+    {
+      "selector": "main .mention",
+      "title": "Who asks",
+      "bullets": [
+        "A pseudonym and generated picture."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 331.390625,
+        "width": 126.09375,
+        "height": 48.0,
+        "right": 138.09375,
+        "bottom": 379.390625,
+        "center_x": 75.046875,
+        "center_y": 355.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 331.390625,
+        "width": 126.09375,
+        "height": 48.0,
+        "right": 138.09375,
+        "bottom": 379.390625,
+        "center_x": 75.046875,
+        "center_y": 355.390625
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Who asks"
+        ],
+        "body_lines": [
+          "• A pseudonym and generated picture."
+        ]
+      }
+    }
+  ]
+}

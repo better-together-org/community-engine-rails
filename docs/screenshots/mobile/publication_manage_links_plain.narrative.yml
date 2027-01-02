@@ -1,0 +1,12 @@
+---
+title: Publications
+audience:
+- content_editor
+journey_step: Add an issue
+callouts:
+- :id: publication_manage_links
+  :title: Publications
+  :description: Shown to those who manage the publication.
+accessibility_notes: Every field has a visible label.
+slug: publication_manage_links_plain
+device: mobile

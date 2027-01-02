@@ -10,6 +10,10 @@ RSpec.describe 'Person show tabs DOM contract', :as_platform_manager, type: :req
 
   before { get better_together.person_path(person, locale: I18n.default_locale) }
 
+  it 'gives the profile name a stable id' do
+    expect(page_html.at_css('h1#profile-name')&.text&.strip).to eq(person.name)
+  end
+
   it 'targets every tab at the tabs controller', :aggregate_failures do
     expect(tabs).not_to be_empty
     expect(page_html.css('#profileTabs [data-better_together--tabs-target="tab"]').size).to eq(tabs.size)

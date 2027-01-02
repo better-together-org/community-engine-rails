@@ -72,14 +72,14 @@ module BetterTogether
       occurrence = @event.find_or_create_occurrence_for(@occurrence_date)
       authorize occurrence, :show?
 
-      @comment = occurrence.comments.new(comment_params)
-      @comment.creator = helpers.current_person
+      reply = ReplyCreator.new(commentable: occurrence, user: current_user, content: comment_params[:content])
+      @comment = reply.comment
       # Explicit :create? — CommentPolicy has no #comments? and the default
       # Pundit inference would otherwise look for one, since action_name
       # here is "comments", not "create".
       authorize @comment, :create?
 
-      if @comment.save
+      if reply.call.persisted?
         redirect_to @event, notice: t('better_together.events.occurrences.comment_saved')
       else
         redirect_to @event, alert: @comment.errors.full_messages.to_sentence

@@ -1,0 +1,25 @@
+<%# locals: (block:, scope: BetterTogether::Content::Block.block_name, temp_id: SecureRandom.uuid) -%>
+<%- temp_id = temp_id_for(block, temp_id:) %>
+<%- publications = [*policy_scope(BetterTogether::Publication).to_a, block.publication].compact.uniq %>
+<div class="publication-issues-block-fields">
+  <div class="mb-3">
+    <%= label_tag "#{scope}_publication_id_#{temp_id}", BetterTogether::Publication.model_name.human, class: 'form-label' %>
+    <%= select_tag "#{scope}[publication_id]",
+                   options_for_select(publications.map { |p| [p.title, p.id] }, block.publication_id),
+                   include_blank: t('better_together.content.blocks.publication_issues_block.select_prompt'),
+                   class: 'form-select', id: "#{scope}_publication_id_#{temp_id}" %>
+    <% if block.errors[:publication_id].any? %>
+      <div class="invalid-feedback d-block"><%= block.errors[:publication_id].to_sentence %></div>
+    <% end %>
+  </div>
+  <div class="mb-3">
+    <%= label_tag "#{scope}_item_limit_#{temp_id}", t('better_together.content.blocks.publication_issues_block.item_limit'),
+                  class: 'form-label' %>
+    <%= number_field_tag "#{scope}[item_limit]", block.item_limit, min: 1,
+                         max: BetterTogether::Content::PublicationIssuesBlock::MAX_ITEMS, class: 'form-control',
+                         id: "#{scope}_item_limit_#{temp_id}" %>
+    <% if block.errors[:item_limit].any? %>
+      <div class="invalid-feedback d-block"><%= block.errors[:item_limit].to_sentence %></div>
+    <% end %>
+  </div>
+</div>

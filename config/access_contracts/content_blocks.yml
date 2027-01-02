@@ -1,0 +1,41 @@
+# Access contract: content blocks subsystem. It currently covers the record pickers only; reading and
+# editing blocks is not yet contracted and is covered by spec/policies/better_together/content/block_policy_spec.rb.
+subsystem: content_blocks
+title: Content blocks
+summary: Who may call the record pickers that search for people, records and blocks while writing content.
+
+policy_pattern: ^content/block$
+deferred_policies: {}
+
+controllers: []
+controller_allowlist: {}
+
+decisions: {}
+
+opt_in_permissions: {}
+
+resources:
+  record_picker:
+    model: BetterTogether::Content::Block
+    policy: BetterTogether::Content::BlockPolicy
+    classification: system
+    title: Record picker
+    states: [any]
+    permissions: [manage_community_content, manage_platform_settings, manage_platform]
+    controllers: []
+    rules:
+      - {id: platform_manager, question: "Does the actor hold manage_platform or manage_platform_settings?", on_yes: allow}
+      - {id: content_writer, question: "May the actor create posts or pages, manage a community's content on this platform, or are they credited as author or editor here?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      resource_search:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: platform_manager, reason: "Platform managers write anywhere on their platform."}
+          - {personas: [community_organizer], outcome: allow, rule: content_writer, reason: "Content managers of any community on the platform write there."}
+          - {outcome: deny, rule: default_deny, reason: "People who write no content have no picker to use."}
+      search_blocks:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: platform_manager, reason: "Block visibility ignores the pages a block sits on, so only platform managers search blocks."}
+          - {outcome: deny, rule: default_deny, reason: "Others could read captions from pages they cannot open."}

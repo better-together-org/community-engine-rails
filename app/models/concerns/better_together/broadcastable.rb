@@ -15,6 +15,16 @@ module BetterTogether
   module Broadcastable
     extend ActiveSupport::Concern
 
+    private
+
+    def broadcast_appended(streamable, target)
+      broadcast_append_later_to streamable, target:
+    end
+
+    def broadcast_removed(streamable)
+      broadcast_remove_to streamable
+    end
+
     class_methods do
       # stream: name of the association/method returning the streamable object
       #   broadcasts are sent to, e.g. :commentable or :conversation.
@@ -27,12 +37,12 @@ module BetterTogether
       def broadcasts_async_to(stream, target:, on_destroy: false)
         after_create_commit(lambda {
           resolved_target = target.is_a?(Symbol) ? send(target) : target
-          broadcast_append_later_to send(stream), target: resolved_target
+          broadcast_appended(send(stream), resolved_target)
         })
 
         return unless on_destroy
 
-        after_destroy_commit(-> { broadcast_remove_to send(stream) })
+        after_destroy_commit(-> { broadcast_removed(send(stream)) })
       end
     end
   end

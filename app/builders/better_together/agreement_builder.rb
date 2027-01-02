@@ -12,6 +12,7 @@ module BetterTogether
         build_code_of_conduct
         build_content_publishing_agreement
         build_community_creation_agreement
+        build_profile_publishing_agreement
       end
 
       def clear_existing
@@ -177,6 +178,32 @@ module BetterTogether
             and must not expose other people or communities without authorization.
           CONTENT
         end
+      end
+
+      def build_profile_publishing_agreement
+        agreement = BetterTogether::Agreement.find_or_create_by!(identifier: 'profile_publishing_agreement') do |a|
+          a.assign_attributes(profile_publishing_attributes)
+        end
+
+        agreement.agreement_terms.find_or_create_by!(identifier: 'profile_publishing_agreement_summary') do |term|
+          term.assign_attributes(protected: true, position: 1, content: profile_publishing_summary)
+        end
+
+        agreement
+      end
+
+      def profile_publishing_attributes
+        { protected: true, title: 'Profile Publishing Agreement',
+          description: 'Consent requirement for opening your profile to other people.',
+          privacy: 'public', agreement_kind: 'policy_consent', required_for: 'none', active_for_consent: true }
+      end
+
+      def profile_publishing_summary
+        <<~CONTENT
+          Opening your profile shows your name, picture, description and the activity listed on your profile
+          to the audience you choose. You can return to private at any time. Copies others have already saved
+          or shared cannot be recalled. Contact details you have marked public are shown to the same audience.
+        CONTENT
       end
 
       def build_community_creation_agreement # rubocop:todo Metrics/AbcSize, Metrics/MethodLength

@@ -18,11 +18,7 @@ module BetterTogether
       @commentable = resolve_commentable
       return render_invalid_commentable unless @commentable
 
-      @comment = @commentable.comments.new(comment_params)
-      @comment.creator = helpers.current_person
-      authorize @comment
-
-      save_comment_and_notify
+      save_reply
 
       respond_to do |format|
         format.turbo_stream
@@ -43,12 +39,12 @@ module BetterTogether
 
     private
 
-    def save_comment_and_notify
-      if @comment.save
-        notify_commentable_owners(@comment)
-      else
-        flash[:alert] = @comment.errors.full_messages.to_sentence
-      end
+    def save_reply
+      reply = ReplyCreator.new(commentable: @commentable, user: current_user, content: comment_params[:content])
+      @comment = reply.comment
+      authorize @comment
+      reply.call
+      flash[:alert] = @comment.errors.full_messages.to_sentence if @comment.errors.any?
     end
 
     # Plain find, not policy_scope(Comment).find: the Scope's excluding_blocked_for(agent)
@@ -76,19 +72,6 @@ module BetterTogether
 
     def comment_params
       params.require(:comment).permit(:content)
-    end
-
-    # Notifies the commentable's credited authors (not just its DB-row creator) — a Post's
-    # creator and its Authorable authors can diverge (staff-assisted or co-authored posts),
-    # and the author(s) are who this feature is meant to reach.
-    def notify_commentable_owners(comment)
-      commentable = comment.commentable
-      recipients = commentable.respond_to?(:agent_authors) ? commentable.agent_authors : [commentable.try(:creator)]
-      recipients = recipients.compact.uniq - [comment.creator]
-      recipients.reject! { |recipient| comment.creator&.block_between?(recipient) }
-      return if recipients.empty?
-
-      BetterTogether::CommentAddedNotifier.with(record: comment, comment: comment).deliver_later(recipients)
     end
   end
 end

@@ -1,19 +1,20 @@
 
-<%# locals: (person:, flex_layout: 'flex-row', flex_align_items: 'left', justify_content: 'center', linked: true)%>
-<% profile_path = linked ? mention_profile_path(person) : nil %>
+<%# locals: (person:, flex_layout: 'flex-row', flex_align_items: 'left', justify_content: 'center', linked: true, identity_context: :content)%>
+<% identity = person_identity(person, context: identity_context) %>
+<% profile_path = linked && identity.name_visible? ? mention_profile_path(person) : nil %>
 
-<div class="position-relative mention py-2 me-2 d-flex justify-content-<%= justify_content %> row-gap-1 <%= flex_layout %> <%= "align-items-#{flex_align_items}" %> <%= dom_class(person, :mention) %> <%= 'me' if person == safe_current_person %>" id="<%= dom_id(person, :mention) %>">
+<div class="position-relative mention py-2 me-2 d-flex justify-content-<%= justify_content %> row-gap-1 <%= flex_layout %> <%= "align-items-#{flex_align_items}" %> <%= dom_class(person, :mention) %> <%= 'me' if person == safe_current_person %>" id="<%= identity.pseudonym_dom_id || dom_id(person, :mention) %>">
   <%# Display avatar and name inline %>
   <div class="h-50 me-2">
-    <%= profile_image_tag(person, class: 'mention', size: 50) %>
+    <%= profile_image_tag(person, class: 'mention', size: 50, context: identity_context) %>
   </div>
   <div class="h-50 align-self-top">
     <% if profile_path %>
       <a class="text-decoration-none identity-name stretched-link" href="<%= profile_path %>">
-        <%= person.name %>
+        <%= identity.name %>
       </a>
     <% else %>
-      <span class="identity-name"><%= person.name %></span>
+      <span class="identity-name"><%= identity.name %></span>
     <% end %>
   </div>
 </div>

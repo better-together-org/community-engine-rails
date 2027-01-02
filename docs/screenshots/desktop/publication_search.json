@@ -1,0 +1,55 @@
+{
+  "name": "publication_search",
+  "device": "desktop",
+  "url": "/en/search?q=Chanterelle",
+  "title": "Search Results for \"Chanterelle\" | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
+  "callouts": [
+    {
+      "selector": ".card",
+      "title": "Publications",
+      "bullets": [
+        "An article found by its title."
+      ],
+      "target": {
+        "x": 64.0,
+        "y": 240.390625,
+        "width": 328.0,
+        "height": 78.1875,
+        "right": 392.0,
+        "bottom": 318.578125,
+        "center_x": 228.0,
+        "center_y": 279.484375
+      },
+      "avoid": {
+        "x": 64.0,
+        "y": 240.390625,
+        "width": 328.0,
+        "height": 78.1875,
+        "right": 392.0,
+        "bottom": 318.578125,
+        "center_x": 228.0,
+        "center_y": 279.484375
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 92,
+        "title_lines": [
+          "Publications"
+        ],
+        "body_lines": [
+          "• An article found by its",
+          "title."
+        ]
+      }
+    }
+  ]
+}

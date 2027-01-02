@@ -9,7 +9,8 @@ RSpec.describe 'API relationship reads show only what the caller may see', :skip
   before { configure_host_platform }
 
   def person_with_privacy(privacy)
-    create(:better_together_user, :confirmed).person.tap { |person| person.update!(privacy:) }
+    # A person who already holds this level; opening it up is covered by the consent specs.
+    create(:better_together_user, :confirmed).person.tap { |person| person.update_columns(privacy:) } # rubocop:disable Rails/SkipsModelValidations
   end
 
   def join(community, person)

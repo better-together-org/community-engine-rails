@@ -168,7 +168,7 @@ module BetterTogether
             end
             concat(
               content_tag(:span, class: 'small') do
-                names = hosts.take(max_avatars).map(&:name).join(', ')
+                names = hosts.take(max_avatars).map { |host| identity_name(host) }.join(', ')
                 overflow = hosts.count > max_avatars ? " + #{hosts.count - max_avatars} more" : ''
                 "#{names}#{overflow}"
               end

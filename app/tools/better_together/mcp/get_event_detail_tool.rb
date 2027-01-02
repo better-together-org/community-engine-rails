@@ -71,7 +71,7 @@ module BetterTogether
         {
           creator: serialize_person(event.creator),
           attendee_count: event.attendees.size,
-          host_names: event.event_hosts.includes(:host).map { |eh| eh.host&.name }.compact
+          host_names: event.event_hosts.includes(:host).map { |eh| person_name(eh.host) }.compact
         }
       end
 
@@ -80,7 +80,7 @@ module BetterTogether
 
         {
           id: person.id,
-          name: person.name
+          name: person_name(person)
         }
       end
     end

@@ -17,7 +17,7 @@ RSpec.describe BetterTogether::PersonDeletionExecutor do
     platform = create(:better_together_platform, :public)
     page = create(:better_together_page, creator: person, platform:)
 
-    BetterTogether::Authorship.create!(author: person, authorable: page)
+    BetterTogether::Authorship.find_or_create_by!(author: person, authorable: page)
 
     conversation = BetterTogether::Conversation.create!(
       creator: person,

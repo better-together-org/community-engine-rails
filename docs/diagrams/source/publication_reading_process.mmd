@@ -1,0 +1,17 @@
+%% A reader finds and reads an issue
+flowchart TD
+  start([Reader]) --> way{Starts from}
+  way -->|Publication list| list[Choose a publication]
+  way -->|Search| hit[Choose an article, issue or publication]
+  way -->|Shared address| issue
+  list --> pub[Choose a volume or issue]
+  pub --> issue[Issue page]
+  hit --> issue
+  issue --> file{May download the file?}
+  file -->|No| contents[Read the overview, or contributors by page]
+  file -->|Yes| choice{Read or download}
+  choice -->|Read| reader[Reader opens in the page, at an article's page if one was chosen]
+  choice -->|Download| save[Save the PDF]
+  reader --> contents
+  contents --> tabs{Overview or Contributors}
+  tabs -->|Contributors| bypage[Whole issue, then each page with its picture]

@@ -1,0 +1,5 @@
+<%# locals: (form:, cancel_path:) %>
+<div class="d-flex flex-wrap gap-2 mb-4 publication-form-actions">
+  <%= form.submit t('better_together.publications.form.save'), class: 'btn btn-primary' %>
+  <%= link_to t('better_together.publications.form.cancel'), cancel_path, class: 'btn btn-outline-secondary' %>
+</div>

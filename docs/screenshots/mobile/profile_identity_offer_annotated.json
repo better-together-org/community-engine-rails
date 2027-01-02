@@ -1,0 +1,54 @@
+{
+  "name": "profile_identity_offer_annotated",
+  "device": "mobile",
+  "url": "/en/exchange/offers/spare-seedlings",
+  "title": "Spare seedlings | Offers | Test Host Community",
+  "locale": "en",
+  "role": "guest",
+  "feature_set": "profile_visibility",
+  "flow": "profile_identity",
+  "source_spec": "./spec/docs_screenshots/better_together/profile_identity_surfaces_spec.rb",
+  "callouts": [
+    {
+      "selector": "main .mention",
+      "title": "Who offers",
+      "bullets": [
+        "A pseudonym and generated picture."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 331.390625,
+        "width": 128.984375,
+        "height": 48.0,
+        "right": 140.984375,
+        "bottom": 379.390625,
+        "center_x": 76.4921875,
+        "center_y": 355.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 331.390625,
+        "width": 128.984375,
+        "height": 48.0,
+        "right": 140.984375,
+        "bottom": 379.390625,
+        "center_x": 76.4921875,
+        "center_y": 355.390625
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Who offers"
+        ],
+        "body_lines": [
+          "• A pseudonym and generated picture."
+        ]
+      }
+    }
+  ]
+}

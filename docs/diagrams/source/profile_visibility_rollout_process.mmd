@@ -1,0 +1,12 @@
+flowchart TD
+  start([Upgrade and migrate, both gates off]) --> report[Run the read-only report]
+  report --> stageA[Turn on profile_visibility on staging]
+  stageA --> checkA{Settings screen correct?}
+  checkA -- No --> offA[Turn the gate off and report the problem]
+  checkA -- Yes --> liveA[Turn profile_visibility on per platform]
+  liveA --> stageB[Turn on public_profiles on staging]
+  stageB --> checkB{Seen what signed-out visitors see?}
+  checkB -- No --> offB[Turn the gate off]
+  checkB -- Yes --> tell[Tell members]
+  tell --> liveB[Turn public_profiles on per platform]
+  liveB -. taking it back .-> announce[Announce first: turning it off shows names again]

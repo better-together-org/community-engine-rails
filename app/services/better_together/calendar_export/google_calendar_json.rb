@@ -54,21 +54,29 @@ module BetterTogether
       def creator_json(creator)
         return nil unless creator
 
-        {
-          email: own_email(creator),
-          displayName: creator.name
-        }.compact
+        person_json(creator)
+      end
+
+      # An address goes only to its owner; where names are protected, the name follows that rule too.
+      def person_json(person)
+        return { email: own_email(person), displayName: person.name }.compact unless BetterTogether::PersonIdentity.protection_on?
+
+        identity = BetterTogether::PersonIdentity.new(person, viewer: @viewer, member: viewer_member?)
+
+        { email: own_email(person), displayName: identity.name }.compact
+      end
+
+      def viewer_member?
+        return @viewer_member if defined?(@viewer_member)
+
+        @viewer_member = BetterTogether::PersonIdentity.member?(@viewer)
       end
 
       def attendees_json(event)
         return nil if event.event_attendances.empty?
 
-        event.event_attendances.includes(:person).map do |attendance|
-          {
-            email: own_email(attendance.person),
-            displayName: attendance.person.name,
-            responseStatus: attendance_status(attendance.status)
-          }.compact
+        event.event_attendances.includes(person: :user).map do |attendance|
+          person_json(attendance.person).merge(responseStatus: attendance_status(attendance.status))
         end
       end
 

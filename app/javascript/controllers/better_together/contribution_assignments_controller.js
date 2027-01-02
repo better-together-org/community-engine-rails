@@ -6,16 +6,13 @@ export default class extends Controller {
     "template",
     "entry",
     "contributorTypeRadio",
-    "contributorSelect",
+    "personSelect",
+    "personWrapper",
+    "robotSelect",
+    "robotWrapper",
     "authorTypeInput",
     "removeButton"
   ]
-
-  static values = {
-    personOptions: Array,
-    robotOptions: Array,
-    selectPlaceholder: String
-  }
 
   connect() {
     this.initializeEntries()
@@ -30,7 +27,7 @@ export default class extends Controller {
     const entries = this.containerTarget.querySelectorAll('[data-better_together--contribution-assignments-target="entry"]')
     const latestEntry = entries[entries.length - 1]
     if (latestEntry) {
-      this.initializeEntry(latestEntry, false)
+      this.initializeEntry(latestEntry)
 
       const firstRadio = latestEntry.querySelector('[data-better_together--contribution-assignments-target="contributorTypeRadio"]')
       firstRadio?.focus()
@@ -59,49 +56,30 @@ export default class extends Controller {
     const entry = event.target.closest('.nested-fields')
     if (!entry) return
 
-    this.initializeEntry(entry, false)
+    this.initializeEntry(entry)
   }
 
   initializeEntries() {
-    this.entryTargets.forEach((entry) => this.initializeEntry(entry, true))
+    this.entryTargets.forEach((entry) => this.initializeEntry(entry))
   }
 
-  initializeEntry(entry, preserveSelection) {
-    const checkedRadio = entry.querySelector('[data-better_together--contribution-assignments-target="contributorTypeRadio"]:checked')
-    const firstRadio = entry.querySelector('[data-better_together--contribution-assignments-target="contributorTypeRadio"]')
-    const activeRadio = checkedRadio || firstRadio
-    if (!activeRadio) return
+  // People are searched on demand and robots are a short fixed list, so each has its own select.
+  // Only the one matching the chosen type is shown and submitted.
+  initializeEntry(entry) {
+    const find = (name) => entry.querySelector(`[data-better_together--contribution-assignments-target="${name}"]`)
+    const activeRadio = entry.querySelector('[data-better_together--contribution-assignments-target="contributorTypeRadio"]:checked') || find("contributorTypeRadio")
+    const authorTypeInput = find("authorTypeInput")
+    const personSelect = find("personSelect")
+    const robotSelect = find("robotSelect")
+    if (!activeRadio || !authorTypeInput || !personSelect || !robotSelect) return
 
     activeRadio.checked = true
-
-    const authorTypeInput = entry.querySelector('[data-better_together--contribution-assignments-target="authorTypeInput"]')
-    const contributorSelect = entry.querySelector('[data-better_together--contribution-assignments-target="contributorSelect"]')
-    if (!authorTypeInput || !contributorSelect) return
-
     authorTypeInput.value = activeRadio.value
 
-    const selectedValue = preserveSelection ? contributorSelect.value : ""
-    this.populateContributorOptions(contributorSelect, activeRadio.value, selectedValue)
-  }
-
-  populateContributorOptions(select, contributorType, selectedValue) {
-    const options = contributorType === "BetterTogether::Robot" ? this.robotOptionsValue : this.personOptionsValue
-
-    select.innerHTML = ""
-
-    const placeholder = document.createElement("option")
-    placeholder.value = ""
-    placeholder.textContent = this.selectPlaceholderValue || "Select contributor"
-    select.appendChild(placeholder)
-
-    options.forEach((optionData) => {
-      const option = document.createElement("option")
-      option.value = optionData.value
-      option.textContent = optionData.text
-      select.appendChild(option)
-    })
-
-    const matchingOption = options.find((optionData) => optionData.value === selectedValue)
-    select.value = matchingOption ? selectedValue : ""
+    const robot = activeRadio.value === "BetterTogether::Robot"
+    personSelect.disabled = robot
+    robotSelect.disabled = !robot
+    find("personWrapper")?.classList.toggle("d-none", robot)
+    find("robotWrapper")?.classList.toggle("d-none", !robot)
   }
 }

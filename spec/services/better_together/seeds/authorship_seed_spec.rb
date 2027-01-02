@@ -59,6 +59,16 @@ RSpec.describe 'Authorship seed type' do # rubocop:disable RSpec/DescribeClass
     expect(credits_on(target).pluck(:role)).to contain_exactly('author', 'editor')
   end
 
+  it 'carries page numbers to another platform (AC-P11)' do
+    plant(source)
+    credits_on(source).find_by(role: 'editor').update!(pages: '12-15')
+    out = File.join(export_dir, 'out')
+    BetterTogether::Seeds::PlatformExport.call(platform: source, destination: out)
+    plant(target, path: out)
+
+    expect(credits_on(target).find_by(role: 'editor').pages).to eq('12-15')
+  end
+
   it 'leaves credits out of an export without people' do
     plant(source)
 
