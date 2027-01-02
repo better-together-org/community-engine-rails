@@ -261,7 +261,9 @@ module BetterTogether
 
     # Whether the header links the publication list: only once this reader has a published one to open.
     def publications_nav_link?
-      policy_scope(BetterTogether::Publication).published.exists?
+      # The policy scope walks the reader's memberships, so skip it while nothing is published at all.
+      BetterTogether::Publication.published.exists? &&
+        policy_scope(BetterTogether::Publication).published.exists?
     end
 
     def nav_fragment_cache_key(fragment_name, nav_areas: [])
