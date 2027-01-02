@@ -31,6 +31,8 @@ jobs:
         env:
           # The runner blocks Chromium's sandbox; the input is this repository's own diagram sources.
           MERMAID_PUPPETEER_CONFIG: ${{ runner.temp }}/puppeteer.json
+          # Ubuntu blocks the sandbox of Puppeteer's downloaded Chromium; the runner's own Chrome is allowed to use it.
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: |
           echo '{"args":["--no-sandbox"]}' > "$MERMAID_PUPPETEER_CONFIG"
           chmod +x bin/render_diagrams || true

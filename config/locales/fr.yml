@@ -5418,6 +5418,8 @@ fr:
         table_aria: Storage configurations
         test_btn: Tester la connexion
         title: Storage Configurations
+      keys_required: Saisissez à nouveau les deux clés pour utiliser un autre point
+        de terminaison.
       name_hint: A human-readable label for this storage backend.
       name_placeholder: e.g., Primary S3, Local Dev, Edge Archive
       new:
