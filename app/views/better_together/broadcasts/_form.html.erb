@@ -64,4 +64,10 @@
   </fieldset>
 
   <%= form.submit t('better_together.broadcasts.form.save'), class: 'btn btn-primary', id: 'broadcast-save' %>
+  <%= link_to t('better_together.broadcasts.form.cancel'),
+              if broadcast.persisted? then broadcast_path(broadcast, locale: I18n.locale)
+              elsif broadcast.community then community_path(broadcast.community, locale: I18n.locale)
+              else broadcasts_path(locale: I18n.locale)
+              end,
+              class: 'btn btn-link', id: 'broadcast-form-cancel' %>
 <% end %>

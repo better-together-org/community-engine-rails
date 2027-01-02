@@ -397,7 +397,9 @@ export default class extends Controller {
   // holds the search box. Name it from the field's label and give the role to the option list.
   nameFromLabel() {
     const { main, content } = this.slimSelect.render;
-    const name = this.element.getAttribute('aria-label') || this.element.labels?.[0]?.textContent.trim();
+    // Some forms render selects without ids, so their label is only a sibling.
+    const label = this.element.labels?.[0] || this.element.parentElement?.querySelector('label');
+    const name = this.element.getAttribute('aria-label') || label?.textContent.trim();
 
     content.list.id ||= `${content.main.dataset.id}-options`;
     content.list.setAttribute('role', 'listbox');

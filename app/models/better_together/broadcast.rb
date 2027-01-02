@@ -89,6 +89,9 @@ module BetterTogether
 
     def to_s = subject.to_s
 
+    # Names this record in reports and content action menus.
+    def title = subject.to_s
+
     private
 
     def community_belongs_to_platform

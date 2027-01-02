@@ -986,6 +986,7 @@ fr:
         title: Modifier la diffusion
       form:
         audience: Destinataires
+        cancel: Annuler
         communities: Seulement ces communautés
         community_audience_hint: Laissez vide pour joindre tous les membres de cette
           communauté.
@@ -1004,6 +1005,9 @@ fr:
         new: Nouvelle diffusion
         title: Diffusions
       manage:
+        add_address: Ajouter une adresse postale dans l’onglet Coordonnées
+        body_fallback: Il n’y a pas encore de message dans cette langue. Le texte
+          ci-dessous vient d’une autre langue.
         cancel: Annuler l’envoi programmé
         cancel_confirm: Annuler cet envoi programmé ? Vous ne pourrez plus modifier
           ni envoyer cette diffusion.
@@ -1180,6 +1184,7 @@ fr:
           publication.
         disabled: Les commentaires sont désactivés pour cette publication.
         locked: Cette discussion est verrouillée. Aucune nouvelle réponse.
+        sign_in_required: Connectez-vous pour participer à la discussion.
       edit: Modifier la réponse
       edited: Modifié
       form:
@@ -3295,6 +3300,7 @@ fr:
         confirm: Me désabonner
         effect: Ils cesseront par courriel et dans l’application. Les autres avis
           ne changent pas.
+        keep: Continuer à recevoir ces avis
         question: Ne plus recevoir les %{kind} de %{platform} ?
         title: Se désabonner
     notifications:
@@ -5053,6 +5059,8 @@ fr:
           deletion:
             actions: Actions
             cancel: Cancel request
+            confirm: Demander la suppression de votre compte ? Vous pouvez annuler
+              tant que la demande est en attente.
             description: Deletion requests are queued for human review so safety,
               legal, and community obligations can be handled carefully.
             reason: Reason for deletion request

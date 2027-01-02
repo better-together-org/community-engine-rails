@@ -982,6 +982,7 @@ es:
         title: Editar difusión
       form:
         audience: Destinatarios
+        cancel: Cancelar
         communities: Solo estas comunidades
         community_audience_hint: Déjelo vacío para llegar a todos los miembros de
           esta comunidad.
@@ -1000,6 +1001,9 @@ es:
         new: Nueva difusión
         title: Difusiones
       manage:
+        add_address: Añadir una dirección postal en la pestaña de datos de contacto
+        body_fallback: Todavía no hay texto del mensaje en este idioma. El texto siguiente
+          está en otro idioma.
         cancel: Cancelar el envío programado
         cancel_confirm: "¿Cancelar este envío programado? Después no podrá editar
           ni enviar este anuncio."
@@ -1175,6 +1179,7 @@ es:
           publicación.
         disabled: Los comentarios están deshabilitados para esta publicación.
         locked: Esta conversación está cerrada. No admite nuevas respuestas.
+        sign_in_required: Inicia sesión para participar en la conversación.
       edit: Editar respuesta
       edited: Editado
       form:
@@ -3273,6 +3278,7 @@ es:
         confirm: Cancelar suscripción
         effect: Dejarán de llegar por correo y en la aplicación. Los demás avisos
           no cambian.
+        keep: Seguir recibiendo estos avisos
         question: "¿Dejar de recibir %{kind} de %{platform}?"
         title: Cancelar suscripción
     notifications:
@@ -5012,6 +5018,8 @@ es:
           deletion:
             actions: Actions
             cancel: Cancel request
+            confirm: "¿Solicitar la eliminación de tu cuenta? Puedes cancelar mientras
+              la solicitud esté pendiente."
             description: Deletion requests are queued for human review so safety,
               legal, and community obligations can be handled carefully.
             reason: Reason for deletion request
