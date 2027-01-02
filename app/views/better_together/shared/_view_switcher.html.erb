@@ -1,4 +1,7 @@
 <%# locals: (view_key:, active_view:, available_views:, update_path: view_preferences_path) %>
+<%# A redirect followed by Turbo loses its #tab fragment, so a return to a tab is a full page load. %>
+<% form_data = { turbo_prefetch: false } %>
+<% form_data[:turbo] = false if update_path.include?('return_anchor=') %>
 <% view_icons = {
   'card' => 'fa-th-large',
   'table' => 'fa-table',
@@ -25,7 +28,7 @@
                       method: :post,
                       class: "dropdown-item d-flex align-items-center gap-2 #{'active' if is_active}",
                       form_class: 'm-0',
-                      form: { data: { turbo_prefetch: false } },
+                      form: { data: form_data },
                       data: { turbo_prefetch: false },
                       disabled: is_active,
                       aria: {

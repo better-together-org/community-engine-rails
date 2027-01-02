@@ -11,11 +11,13 @@
     <%= content_tag(frame_id ? :h2 : :h1, index_heading, class: 'mb-0') %>
     <div class="d-flex align-items-center gap-2">
       <% if @available_view_types.size > 1 %>
+        <%# A community tab comes back to its own tab, not to the first one. %>
         <%= render 'better_together/shared/view_switcher',
                    view_key: 'index_view',
                    active_view: @view_type,
                    available_views: @available_view_types,
-                   update_path: view_preferences_path(locale: I18n.locale) %>
+                   update_path: view_preferences_path(locale: I18n.locale,
+                                                      return_anchor: frame_id&.delete_prefix('community-')) %>
       <% end %>
 
       <% if @view_type == 'topics' %>

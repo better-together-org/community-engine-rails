@@ -18,6 +18,26 @@ RSpec.describe 'BetterTogether::ViewPreferencesController' do
       end
     end
 
+    context 'when the page names a tab to come back to', :unauthenticated do
+      let(:previous) { "http://www.example.com#{better_together.roles_path(locale:)}" }
+
+      let(:switch) { { key: 'index_view', view_type: 'table', allowed: %w[card table] } }
+
+      it 'returns to that tab' do
+        post better_together.view_preferences_path(locale:, return_anchor: 'posts'),
+             params: switch, headers: { 'HTTP_REFERER' => previous }
+
+        expect(response).to redirect_to("#{previous}#posts")
+      end
+
+      it 'ignores anything that is not a plain tab name' do
+        post better_together.view_preferences_path(locale:, return_anchor: '//evil.test'),
+             params: switch, headers: { 'HTTP_REFERER' => previous }
+
+        expect(response).to redirect_to(previous)
+      end
+    end
+
     context 'when authenticated', :as_platform_manager do
       it 'persists a valid view preference' do
         post better_together.view_preferences_path(locale:), params: {

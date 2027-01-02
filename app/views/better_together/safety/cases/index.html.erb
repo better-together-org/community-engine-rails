@@ -146,7 +146,8 @@
 
   <div class="card border-0 shadow-sm mb-4">
     <div class="card-body">
-      <%= form_with url: safety_cases_path(locale: I18n.locale), method: :get, local: true, class: 'row g-3 align-items-end' do |form| %>
+      <%= form_with url: safety_cases_path(locale: I18n.locale), method: :get, local: true, skip_default_ids: false,
+                    class: 'row g-3 align-items-end' do |form| %>
         <div class="col-md-3">
           <%= form.label :status, t('better_together.safety_cases.attributes.status'), class: 'form-label' %>
           <%= form.select :status,

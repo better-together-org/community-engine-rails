@@ -82,13 +82,15 @@ export default class extends Controller {
     return /^#[0-9a-fA-F]{6}$/.test(color);
   }
 
-  // The same rule as BetterTogether::ColorContrast: whichever of white or near-black reads better.
+  // The same rule as BetterTogether::ColorContrast: whichever of white or near-black reads better,
+  // and pure black where neither reaches 4.5:1.
   textColorFor(background) {
     const contrast = (first, second) => {
       const [light, dark] = [this.luminance(first), this.luminance(second)].sort((a, b) => b - a);
       return (light + 0.05) / (dark + 0.05);
     };
-    return contrast(background, "#ffffff") >= contrast(background, "#111111") ? "#ffffff" : "#111111";
+    const best = contrast(background, "#ffffff") >= contrast(background, "#111111") ? "#ffffff" : "#111111";
+    return contrast(background, best) >= 4.5 ? best : "#000000";
   }
 
   luminance(hex) {

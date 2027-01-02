@@ -26,3 +26,35 @@
 // Block picker tiles: a tile and glyph pair that inverts with the mode and keeps AA contrast.
 .bt-picker-tile { color: var(--bs-tertiary-bg); }
 .bt-picker-glyph { color: var(--bs-body-color); }
+
+// A long unbroken title or category name wraps instead of widening the page (WCAG 1.4.10).
+.topic-row h3,
+.post-heading,
+#posts-table td,
+#posts-list li,
+#posts .card-title {
+  overflow-wrap: anywhere;
+}
+
+.post-heading,
+.topic-row > div > div { min-width: 0; }
+
+.category-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+// Bootstrap's grey outline button is too faint on a dark page (WCAG 1.4.3).
+[data-bs-theme='dark'] .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+}
+
+// The same for the blue and red outline buttons, using the mode's readable emphasis colours.
+@each $name in primary, danger {
+  [data-bs-theme='dark'] .btn-outline-#{$name} {
+    --bs-btn-color: var(--bs-#{$name}-text-emphasis);
+    --bs-btn-border-color: var(--bs-#{$name}-text-emphasis);
+  }
+}

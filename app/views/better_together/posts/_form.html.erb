@@ -1,4 +1,4 @@
-<%= form_with(model: post, class: 'form', id: dom_id(post, 'form'), data: { controller: "better_together--form-validation" }) do |form| %>
+<%= form_with(model: post, skip_default_ids: false, class: 'form', id: dom_id(post, 'form'), data: { controller: "better_together--form-validation" }) do |form| %>
   <%= form.hidden_field :creator_id, value: current_person&.id unless form.object.creator_id %>
   <%= form.hidden_field :community_id, value: post.community_id if post.community_id.present? %>
   <% content_for :resource_toolbar do %>
@@ -54,7 +54,7 @@
         :id, :name, post.category_ids
       ),
       { include_blank: true, multiple: true },
-      class: 'form-select', data: { controller: 'better_together--slim_select' } %>
+      class: 'form-select', id: form.field_id(:categories), data: { controller: 'better_together--slim_select' } %>
     <small class="form-text text-muted"><%= t('hints.categories.select_multiple') %></small>
   </div>
 

@@ -5,6 +5,12 @@
   align-items: center;
 }
 
+// Many actions wrap on a phone instead of scrolling the page sideways.
+.resource-toolbar,
+.resource-toolbar > div {
+  flex-wrap: wrap;
+}
+
 .resource-toolbar-extra {
   display: flex;
   align-items: center;
