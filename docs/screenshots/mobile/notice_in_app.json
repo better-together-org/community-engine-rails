@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 353.671875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 545.95,
-        "width": 270.0,
-        "height": 190,
-        "score": 731.046875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "A notice in the app"
+        ],
+        "body_lines": [
+          "• Notices appear with other",
+          "notifications."
+        ]
       }
     }
   ]

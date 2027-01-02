@@ -8,7 +8,7 @@ journey_step: Read an announcement
 callouts:
 - :id: main
   :title: Read an announcement
-  :description: Recipients see the message and can report it.
+  :description: Recipients see the message in full.
 accessibility_notes: Controls are labelled and reachable by keyboard.
 slug: broadcast_recipient_plain
 device: mobile

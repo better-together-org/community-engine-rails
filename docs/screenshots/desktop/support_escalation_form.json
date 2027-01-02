@@ -1,7 +1,7 @@
 {
   "name": "support_escalation_form",
   "device": "desktop",
-  "url": "/en/support/queue/9c448097-7aa0-47fe-82be-1089d84758fb/escalate",
+  "url": "/en/support/queue/a87a8f61-8d3b-4cde-988d-d5253d43e738/escalate",
   "title": "Test Host Community",
   "flow": "support_escalation_form",
   "role": "Support staff view",
@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#support-escalation-form",
-      "title": "Support escalation form",
+      "title": "Choose what to share",
       "bullets": [
-        "Support staff view"
+        "The operator reads only what is written or ticked here."
       ],
       "target": {
         "x": 72.0,
@@ -33,13 +33,20 @@
         "center_x": 720.0,
         "center_y": 491.59375
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 731.19,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 138,
-        "score": 745.8125
+        "height": 92,
+        "title_lines": [
+          "Choose what to share"
+        ],
+        "body_lines": [
+          "• The operator reads only what",
+          "is written or ticked here."
+        ]
       }
     }
   ]

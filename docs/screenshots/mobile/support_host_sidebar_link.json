@@ -8,9 +8,9 @@
   "callouts": [
     {
       "selector": "#hostNavSidebar a[href$=\"/support/queue\"]",
-      "title": "Support host sidebar link",
+      "title": "Support queue",
       "bullets": [
-        "Navigation"
+        "Host staff open the queue from the sidebar."
       ],
       "target": {
         "x": 12.0,
@@ -32,13 +32,20 @@
         "center_x": 242.5,
         "center_y": 628.0
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 667.0,
-        "width": 270.0,
-        "height": 138,
-        "score": 610.0
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Support queue"
+        ],
+        "body_lines": [
+          "• Host staff open the queue from the",
+          "sidebar."
+        ]
       }
     }
   ]

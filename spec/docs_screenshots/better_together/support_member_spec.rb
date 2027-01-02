@@ -32,15 +32,22 @@ RSpec.describe 'Documentation screenshots for member support views',
   def locale = I18n.default_locale
 
   {
-    'support_help_page' => [-> { better_together.support_path(locale:) }, '#support-hub-actions'],
-    'support_new_request' => [-> { better_together.new_support_request_path(locale:) }, '#support-request-form'],
-    'support_my_requests' => [-> { better_together.support_requests_path(locale:) }, '#support-requests-list'],
-    'support_request_thread' => [-> { better_together.support_request_path(support_request, locale:) }, '#support-thread']
-  }.each do |name, (path, selector)|
+    'support_help_page' => [-> { better_together.support_path(locale:) }, '#support-hub-actions',
+                            'Ask for help', 'Start a request or follow the ones you already sent.', 'My requests (1 open)'],
+    'support_new_request' => [-> { better_together.new_support_request_path(locale:) }, '#support-request-form',
+                              'Describe the problem', 'Pick a category and say what you need. Files are optional.',
+                              'What do you need help with?'],
+    'support_my_requests' => [-> { better_together.support_requests_path(locale:) }, '#support-requests-list',
+                              'Your requests', 'Each request shows its status and when it last changed.',
+                              'Waiting for your reply'],
+    'support_request_thread' => [-> { better_together.support_request_path(support_request, locale:) }, '#support-thread',
+                                 'Conversation with support', 'Your message and the replies from the support team.',
+                                 'Which browser are you using?']
+  }.each do |name, (path, selector, title, note, state)|
     it "captures #{name}" do
       ['', '_plain'].each do |suffix|
         callouts = if suffix.empty?
-                     [{ selector:, title: name.tr('_', ' ').capitalize, bullets: ['Member view'] }]
+                     [{ selector:, title:, bullets: [note] }]
                    else
                      []
                    end
@@ -50,7 +57,8 @@ RSpec.describe 'Documentation screenshots for member support views',
           capybara_login_as_user
           visit instance_exec(&path)
           expect(page).to have_css(selector)
-          page.execute_script("document.querySelector('#{selector}').scrollIntoView({block: 'center'})")
+          expect(page).to have_text(state)
+          page.execute_script("document.querySelector('#{selector}').scrollIntoView({block: 'center', behavior: 'instant'})")
         end
 
         expect(result[:desktop]).to end_with("#{name}#{suffix}.png")

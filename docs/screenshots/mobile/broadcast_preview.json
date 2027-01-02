@@ -1,7 +1,7 @@
 {
   "name": "broadcast_preview",
   "device": "mobile",
-  "url": "/en/broadcasts/f30bb916-d3ae-40ad-98bf-559b89955acd",
+  "url": "/en/broadcasts/b49c1aad-80b1-46c7-9e08-c7dfce6082d3",
   "title": "Spring clean-up on Saturday | Test Host Community",
   "locale": "en",
   "role": "community_organizer",
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 281.546875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 380.55,
-        "width": 270.0,
-        "height": 216,
-        "score": 896.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Check before sending"
+        ],
+        "body_lines": [
+          "• Status and number of recipients, then",
+          "a preview for each language."
+        ]
       }
     }
   ]

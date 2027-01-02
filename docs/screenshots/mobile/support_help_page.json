@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#support-hub-actions",
-      "title": "Support help page",
+      "title": "Ask for help",
       "bullets": [
-        "Member view"
+        "Start a request or follow the ones you already sent."
       ],
       "target": {
         "x": 12.0,
@@ -33,13 +33,20 @@
         "center_x": 250.0,
         "center_y": 268.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 307.39,
-        "width": 270.0,
-        "height": 106,
-        "score": 969.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Ask for help"
+        ],
+        "body_lines": [
+          "• Start a request or follow the ones",
+          "you already sent."
+        ]
       }
     }
   ]

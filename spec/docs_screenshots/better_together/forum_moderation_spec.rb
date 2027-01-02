@@ -64,7 +64,7 @@ RSpec.describe 'Documentation screenshots for reply and topic moderation',
     visit path
     expect(page).to have_css(selector)
     page.execute_script("document.querySelectorAll('.alert').forEach((el) => el.remove())")
-    page.execute_script('document.querySelector(arguments[0]).scrollIntoView({ block: "center" })', selector)
+    page.execute_script('document.querySelector(arguments[0]).scrollIntoView({ block: "center", behavior: "instant" })', selector)
   end
 
   def expect_capture(name, path:, selector:, callouts: [])
@@ -82,8 +82,9 @@ RSpec.describe 'Documentation screenshots for reply and topic moderation',
   it 'captures a moderated thread' do # rubocop:disable RSpec/NoExpectationExample
     moderate_thread
 
-    both_captures('forum_moderation', path: better_together.post_path(topic, locale: I18n.default_locale),
-                                      selector: '.comment-hidden', title: 'Hidden reply',
+    visit_as_manager = better_together.post_path(topic, locale: I18n.default_locale)
+    both_captures('forum_moderation', path: visit_as_manager,
+                                      selector: '.comment:has(.comment-hidden)', title: 'Hidden reply',
                                       bullets: ['Its author and moderators still see the words.',
                                                 'Others see nothing of it.'])
   end

@@ -16,32 +16,39 @@
         "The name sits on the category colour, in readable text."
       ],
       "target": {
-        "x": 572.140625,
-        "y": 794.53125,
+        "x": 554.03125,
+        "y": 763.53125,
         "width": 111.03125,
         "height": 19.84375,
-        "right": 683.171875,
-        "bottom": 814.375,
-        "center_x": 627.65625,
-        "center_y": 804.453125
+        "right": 665.0625,
+        "bottom": 783.375,
+        "center_x": 609.546875,
+        "center_y": 773.453125
       },
       "avoid": {
-        "x": 572.140625,
-        "y": 794.53125,
+        "x": 554.03125,
+        "y": 763.53125,
         "width": 111.03125,
         "height": 19.84375,
-        "right": 683.171875,
-        "bottom": 814.375,
-        "center_x": 627.65625,
-        "center_y": 804.453125
+        "right": 665.0625,
+        "bottom": 783.375,
+        "center_x": 609.546875,
+        "center_y": 773.453125
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 437.66,
-        "y": 616.53,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 794.53125
+        "height": 92,
+        "title_lines": [
+          "Category"
+        ],
+        "body_lines": [
+          "• The name sits on the category",
+          "colour, in readable text."
+        ]
       }
     }
   ]

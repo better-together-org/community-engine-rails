@@ -1,7 +1,7 @@
 {
   "name": "broadcast_community_announce",
   "device": "mobile",
-  "url": "/en/c/community-6b2e824243808f33ea43",
+  "url": "/en/c/community-3a3d5f42fb8f5dffc25f",
   "title": "Harbour Neighbours | Communities | Test Host Community",
   "locale": "en",
   "role": "community_organizer",
@@ -35,13 +35,20 @@
         "center_x": 356.0078125,
         "center_y": 473.28125
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 206.0,
-        "y": 508.78,
-        "width": 270.0,
-        "height": 216,
-        "score": 768.21875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Start an announcement"
+        ],
+        "body_lines": [
+          "• Shown only to people who may announce",
+          "to this community."
+        ]
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "name": "follow_post",
   "device": "mobile",
-  "url": "/en/posts/sample-post-2",
+  "url": "/en/posts/sample-post-3",
   "title": "Garden plans | Posts | Test Host Community",
   "locale": "en",
   "role": "community_member",
@@ -16,32 +16,39 @@
         "Get told about new replies. Replying starts watching too."
       ],
       "target": {
-        "x": 263.4375,
+        "x": 238.203125,
         "y": 602.796875,
-        "width": 88.5625,
+        "width": 113.796875,
         "height": 52.0,
         "right": 352.0,
         "bottom": 654.796875,
-        "center_x": 307.71875,
+        "center_x": 295.1015625,
         "center_y": 628.796875
       },
       "avoid": {
-        "x": 263.4375,
+        "x": 238.203125,
         "y": 602.796875,
-        "width": 88.5625,
+        "width": 113.796875,
         "height": 52.0,
         "right": 352.0,
         "bottom": 654.796875,
-        "center_x": 307.71875,
+        "center_x": 295.1015625,
         "center_y": 628.796875
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 172.72,
-        "y": 424.8,
-        "width": 270.0,
-        "height": 158,
-        "score": 602.796875
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Watch a discussion"
+        ],
+        "body_lines": [
+          "• Get told about new replies. Replying",
+          "starts watching too."
+        ]
       }
     }
   ]

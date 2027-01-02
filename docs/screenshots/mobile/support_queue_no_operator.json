@@ -9,9 +9,9 @@
   "callouts": [
     {
       "selector": "#support-no-operator",
-      "title": "Support queue no operator",
+      "title": "No operator",
       "bullets": [
-        "Support staff view"
+        "Shown when this platform has nobody to ask."
       ],
       "target": {
         "x": 12.0,
@@ -33,13 +33,20 @@
         "center_x": 250.0,
         "center_y": 260.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 309.39,
-        "width": 270.0,
-        "height": 138,
-        "score": 967.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "No operator"
+        ],
+        "body_lines": [
+          "• Shown when this platform has nobody",
+          "to ask."
+        ]
       }
     }
   ]
