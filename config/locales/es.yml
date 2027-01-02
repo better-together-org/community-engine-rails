@@ -5041,23 +5041,27 @@ es:
           compartieron no se pueden retirar.
         choices:
           anonymous:
-            description: No se muestran tu nombre, usuario ni foto.
+            description: En comentarios, ofertas y solicitudes, tu seudónimo y una
+              figura genérica sustituyen tu nombre y foto. Las firmas y los créditos
+              siguen mostrando tu nombre, salvo que marques «No nombrarme en los créditos».
             name: Mostrar mi seudónimo
           named:
             description: Tu nombre aparece en lo que publicas. Tu perfil mantiene
               la visibilidad que elegiste.
             name: Mostrar mi nombre
         credits:
-          help: Los créditos de autoría y colaboración normalmente te nombran. Con
-            esto activado, quienes no han iniciado sesión también ven allí tu seudónimo.
+          help: Las firmas y los créditos normalmente muestran tu nombre a todos.
+            Con esto activado, quienes no han iniciado sesión también ven allí tu
+            seudónimo, salvo que tu perfil sea público.
           label: No nombrarme en los créditos
         errors:
           agreement_required: Acepta el acuerdo para mostrar tu nombre.
           invalid: No se pudieron guardar los ajustes de tu nombre.
           unknown_choice: Elige cómo aparece tu nombre.
         intro: Los miembros de esta plataforma que han iniciado sesión ven tu nombre.
-          Quienes no han iniciado sesión ven un seudónimo en lo que publicas, salvo
-          que tu perfil sea público o elijas aparecer con tu nombre.
+          Quienes no han iniciado sesión ven un seudónimo en tus comentarios, ofertas
+          y solicitudes, salvo que tu perfil sea público o elijas aparecer con tu
+          nombre. Las firmas y los créditos tienen su propio ajuste más abajo.
         legend: Para quienes no han iniciado sesión
         pseudonym: 'Tu seudónimo: %{name}'
         public_note: Tu perfil es público, así que tu nombre se muestra a todos elijas
@@ -5079,6 +5083,9 @@ es:
         change_link: Cambiar la visibilidad del perfil
         contact_note: Los datos de contacto que hayas marcado como públicos se muestran
           a la misma audiencia que tu perfil.
+        credits_note: Las firmas y los créditos también muestran tu nombre a quienes
+          no han iniciado sesión, salvo que marques «No nombrarme en los créditos»
+          en «Cómo aparece tu nombre».
         current: 'Configuración actual: %{level}.'
         current_badge: Actual
         errors:

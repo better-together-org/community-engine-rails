@@ -5081,23 +5081,28 @@ fr:
           ou partagées ne peuvent pas être rappelées.
         choices:
           anonymous:
-            description: Votre nom, votre identifiant et votre photo ne sont pas affichés.
+            description: Sur les commentaires, les offres et les demandes, votre pseudonyme
+              et une silhouette remplacent votre nom et votre photo. Les signatures
+              et les crédits affichent toujours votre nom, sauf si vous cochez « Ne
+              pas me nommer dans les crédits ».
             name: Afficher mon pseudonyme
           named:
             description: Votre nom apparaît sur ce que vous publiez. Votre profil
               garde la visibilité choisie.
             name: Afficher mon nom
         credits:
-          help: Les crédits d’auteur et de contribution vous nomment normalement.
-            Avec cette option, les personnes non connectées y voient aussi votre pseudonyme.
+          help: Les signatures et les crédits affichent normalement votre nom à tout
+            le monde. Avec cette option, les personnes non connectées y voient aussi
+            votre pseudonyme, sauf si votre profil est public.
           label: Ne pas me nommer dans les crédits
         errors:
           agreement_required: Acceptez l’accord pour afficher votre nom.
           invalid: Impossible d’enregistrer vos réglages de nom.
           unknown_choice: Choisissez comment votre nom apparaît.
         intro: Les membres connectés de cette plateforme voient votre nom. Les personnes
-          non connectées voient un pseudonyme sur ce que vous publiez, sauf si votre
-          profil est public ou si vous choisissez d’être nommé.
+          non connectées voient un pseudonyme sur vos commentaires, offres et demandes,
+          sauf si votre profil est public ou si vous choisissez d’être nommé. Les
+          signatures et les crédits ont leur propre réglage ci-dessous.
         legend: Pour les personnes non connectées
         pseudonym: 'Votre pseudonyme : %{name}'
         public_note: 'Votre profil est public : votre nom est visible de tous, quel
@@ -5120,6 +5125,9 @@ fr:
         change_link: Modifier la visibilité du profil
         contact_note: Les coordonnées que vous avez marquées comme publiques sont
           montrées au même public que votre profil.
+        credits_note: Les signatures et les crédits montrent aussi votre nom aux personnes
+          non connectées, sauf si vous cochez « Ne pas me nommer dans les crédits
+          » sous « Comment votre nom apparaît ».
         current: 'Réglage actuel : %{level}.'
         current_badge: Actuel
         errors:

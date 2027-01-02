@@ -4947,23 +4947,27 @@ en:
           cannot be recalled.
         choices:
           anonymous:
-            description: Your name, handle and picture are not shown.
+            description: On comments, offers and requests, your pseudonym and a plain
+              figure stand in for your name and picture. Bylines and credits still
+              show your name unless you tick "Do not name me in credits".
             name: Show my pseudonym
           named:
             description: Your name appears on the things you post. Your profile stays
               at the visibility you chose.
             name: Show my name
         credits:
-          help: Authorship and contributor credits normally name you. With this on,
-            people who are not signed in see your pseudonym there too.
+          help: Bylines and credits normally show your name to everyone. With this
+            on, people who are not signed in see your pseudonym there too, unless
+            your profile is public.
           label: Do not name me in credits
         errors:
           agreement_required: Accept the agreement to show your name.
           invalid: Your name settings could not be saved.
           unknown_choice: Choose how your name appears.
         intro: Signed-in members of this platform see your name. People who are not
-          signed in see a pseudonym on the things you post, unless your profile is
-          public or you choose to be named.
+          signed in see a pseudonym on your comments, offers and requests, unless
+          your profile is public or you choose to be named. Bylines and credits have
+          their own setting below.
         legend: For people who are not signed in
         pseudonym: 'Your pseudonym: %{name}'
         public_note: Your profile is public, so your name is shown to everyone whatever
@@ -4985,6 +4989,9 @@ en:
         change_link: Change profile visibility
         contact_note: Contact details you have marked public are shown to the same
           audience as your profile.
+        credits_note: Bylines and credits also show your name to people who are not
+          signed in, unless you tick "Do not name me in credits" under "How your name
+          appears".
         current: 'Current setting: %{level}.'
         current_badge: Current
         errors:
