@@ -45,8 +45,8 @@ RSpec.describe 'Hazard alerts page and areas', :hazard_pages do
 
   it 'serves current areas as GeoJSON, most serious last' do
     seed_hazard_area(seed_hazard_alert(source, 'red'))
-    seed_hazard_area(seed_hazard_alert(source, 'yellow'), 1)
-    seed_hazard_area(seed_hazard_alert(source, 'orange', ended_at: Time.current), 2)
+    seed_hazard_area(seed_hazard_alert(source, 'yellow'))
+    seed_hazard_area(seed_hazard_alert(source, 'orange', ended_at: Time.current))
 
     get better_together.areas_hazard_alerts_path(locale:)
 
@@ -56,7 +56,7 @@ RSpec.describe 'Hazard alerts page and areas', :hazard_pages do
 
   it 'limits areas to one settlement' do
     seed_hazard_area(seed_hazard_alert(source, 'red'))
-    seed_hazard_area(seed_hazard_alert(source, 'yellow', area_codes: ['elsewhere']), 1)
+    seed_hazard_area(seed_hazard_alert(source, 'yellow', area_codes: ['elsewhere']))
 
     get better_together.areas_hazard_alerts_path(locale:, settlement_id: settlement.id)
 

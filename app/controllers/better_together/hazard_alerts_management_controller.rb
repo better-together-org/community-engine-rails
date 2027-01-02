@@ -30,7 +30,7 @@ module BetterTogether
 
     def update_source
       authorize @source, :update?
-      toggle(@source, 'source', name: @source.identifier)
+      toggle(@source, 'source', name: @source.display_name)
     end
 
     private

@@ -19,7 +19,7 @@ RSpec.describe 'Hazard alerts walk: what residents see', :hazard_pages, :hazard_
                                          'title' => "Wind warning #{'for the whole western coast and the interior valleys ' * 4}".strip,
                                          'type_label' => 'Warning', 'area_name' => 'Supercalifragilisticexpialidocious-Baie ' * 5,
                                          'description' => "#{long}\n\n#{'x' * 120}"
-                                       } }), 0.6)
+                                       } }))
     item = "#hazard-alert-#{alert.id}"
 
     sign_in_as(resident)
@@ -102,8 +102,8 @@ RSpec.describe 'Hazard alerts walk: what residents see', :hazard_pages, :hazard_
   end
 
   it 'AC3 draws polygons in level colours with a legend, and names them when selected' do
-    %w[statement yellow orange red].each_with_index do |level, index|
-      seed_hazard_area(seed_hazard_alert(source, level), index * 0.6)
+    %w[statement yellow orange red].each do |level|
+      seed_hazard_area(seed_hazard_alert(source, level))
     end
 
     sign_in_as(resident)
@@ -169,7 +169,7 @@ RSpec.describe 'Hazard alerts walk: what residents see', :hazard_pages, :hazard_
     14.times do |index|
       level = %w[red orange yellow statement][index % 4]
       alert = seed_hazard_alert(source, level, area_codes: [index.even? ? HazardAlertPageSeed::ZONE : 'fea1-999'])
-      seed_hazard_area(alert, index * 0.3) unless index == 13
+      seed_hazard_area(alert) unless index == 13
     end
 
     sign_in_as(resident)
@@ -202,8 +202,8 @@ RSpec.describe 'Hazard alerts walk: what residents see', :hazard_pages, :hazard_
   end
 
   it 'AC5 gives the map content as text, readable without colour' do
-    %w[statement yellow orange red].each_with_index do |level, index|
-      seed_hazard_area(seed_hazard_alert(source, level), index * 0.6)
+    %w[statement yellow orange red].each do |level|
+      seed_hazard_area(seed_hazard_alert(source, level))
     end
 
     sign_in_as(resident)
@@ -220,6 +220,7 @@ RSpec.describe 'Hazard alerts walk: what residents see', :hazard_pages, :hazard_
     keyboard('AC5 view all link', '#hazard-alerts-view-all')
     press(:enter)
     check('AC5 Enter opens the alerts page') { expect(page).to have_css('#hazard-alerts-page') }
+    wait_for_shapes('AC5 region')
     keyboard('AC5 full alert', '.hazard-alert-text summary')
     press(:enter)
     check('AC5 full text by keyboard') { expect(page).to have_css('.hazard-alert-text[open]') }

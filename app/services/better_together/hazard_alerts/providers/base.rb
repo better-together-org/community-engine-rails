@@ -28,6 +28,9 @@ module BetterTogether
           raise NotImplementedError, "#{self.class} must implement #level_scheme"
         end
 
+        # Human name of the feed this config reads, for stewards.
+        def display_name; end
+
         # Credit line and links a page shows next to this provider's alerts.
         def attribution; end
         def licence_url; end

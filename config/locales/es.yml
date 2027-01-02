@@ -2279,6 +2279,8 @@ es:
         unconfirmed: No podemos confirmar qué alertas afectan a este lugar. Consulte
           directamente la fuente oficial.
         view_all: Ver todas las alertas de la región
+      provider_names:
+        environment_canada: Medio Ambiente y Cambio Climático de Canadá
       types:
         advisory: Aviso
         statement: Boletín especial

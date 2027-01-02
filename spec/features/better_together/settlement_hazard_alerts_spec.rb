@@ -8,8 +8,8 @@ RSpec.describe 'Settlement hazard alerts', :accessibility, :hazard_pages, :js, r
   before do
     configure_host_platform
     source = seed_hazard_coverage(settlement).source
-    ['red', 'orange', 'yellow', 'statement', nil].each_with_index do |level, index|
-      seed_hazard_area(seed_hazard_alert(source, level), index * 0.6)
+    ['red', 'orange', 'yellow', 'statement', nil].each do |level|
+      seed_hazard_area(seed_hazard_alert(source, level))
     end
   end
 
