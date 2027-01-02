@@ -1,6 +1,10 @@
 
 <%= render layout: 'better_together/content/blocks/block', locals: { block: rich_text } do %>
-  <%= cache rich_text.cache_key_with_version do %>
-    <%= with_heading_anchors(rich_text.content.to_s) %>
+  <%# Anchors are added outside the cache: they depend on the other blocks on the page. %>
+  <% body = capture do %>
+    <% cache rich_text.cache_key_with_version do %>
+      <%= rich_text.content.to_s %>
+    <% end %>
   <% end %>
+  <%= with_heading_anchors(body) %>
 <% end %>

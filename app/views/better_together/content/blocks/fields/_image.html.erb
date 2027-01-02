@@ -2,7 +2,7 @@
 <%- scope = local_assigns[:scope] ? local_assigns[:scope] : BetterTogether::Content::Block.block_name %>
 <% library_images = BetterTogether::Content::MediaLibrary.new(person: current_person, platform: Current.platform).entries %>
 <div class="image-fields" data-controller="better_together--image-preview better_together--image-library">
-  <%= label_tag do %>
+  <%= label_tag "#{scope}[media]" do %>
     <%= block.class.human_attribute_name('media') %>
     <% if block.media.attached? %>
       : <%= block.media.filename %>

@@ -34,7 +34,7 @@
   <p><%= t('.time_tbd') %></p>
 <% end %>
 
-<% if @event.duration_in_hours.present? %>
+<% if @event.timed? && @event.duration_in_hours.present? %>
   <p><strong><%= t('.duration') %>:</strong> <%= t('.hours', count: @event.duration_in_hours) %></p>
 <% end %>
 
