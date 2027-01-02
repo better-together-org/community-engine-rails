@@ -1,0 +1,7 @@
+# Hand-written parts of the short_links resource; the rest is read from its JSON:API resource class.
+tag: Short links
+types:
+  url: string
+read_only:
+- url
+- click_count

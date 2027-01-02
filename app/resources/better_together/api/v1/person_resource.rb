@@ -119,7 +119,7 @@ module BetterTogether
 
         # Creatable and updatable fields
         def self.creatable_fields(context)
-          super - %i[slug handle] # These are derived/system-managed
+          super - %i[slug handle user] # derived, system-managed, or the account link
         end
 
         def self.updatable_fields(context)

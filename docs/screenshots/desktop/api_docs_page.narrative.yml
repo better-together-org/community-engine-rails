@@ -1,0 +1,12 @@
+---
+title: API reference
+audience:
+- developer
+journey_step: I read the API reference without an account.
+callouts:
+- :id: heading
+  :title: Public reference
+  :description: No sign-in is needed to read it.
+accessibility_notes: Every operation is a button reachable from the keyboard.
+slug: api_docs_page
+device: desktop

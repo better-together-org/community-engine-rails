@@ -1,0 +1,55 @@
+{
+  "name": "api_docs_load_error",
+  "device": "mobile",
+  "url": "/api/docs?definition=1",
+  "title": "API reference",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "api_docs",
+  "flow": "api_docs_load_error",
+  "source_spec": "./spec/docs_screenshots/better_together/api_docs_page_spec.rb",
+  "callouts": [
+    {
+      "selector": "#api-docs-load-error a",
+      "title": "Load error",
+      "bullets": [
+        "The page says the document did not load and links to it."
+      ],
+      "target": {
+        "x": 20.0,
+        "y": 290.875,
+        "width": 394.296875,
+        "height": 38.0,
+        "right": 414.296875,
+        "bottom": 328.875,
+        "center_x": 217.1484375,
+        "center_y": 309.875
+      },
+      "avoid": {
+        "x": 20.0,
+        "y": 290.875,
+        "width": 394.296875,
+        "height": 38.0,
+        "right": 414.296875,
+        "bottom": 328.875,
+        "center_x": 217.1484375,
+        "center_y": 309.875
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Load error"
+        ],
+        "body_lines": [
+          "• The page says the document did not",
+          "load and links to it."
+        ]
+      }
+    }
+  ]
+}

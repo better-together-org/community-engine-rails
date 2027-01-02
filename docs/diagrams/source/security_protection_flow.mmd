@@ -170,7 +170,7 @@ flowchart TD
     
     API_RATE --> API_LIMITS{API Rate OK?}
     API_LIMITS -->|Exceeded| API_THROTTLE[API Throttled - 429]
-    API_LIMITS -->|OK| JSON_CSRF[JSON CSRF Handling]
+    API_LIMITS -->|OK| JSON_CSRF[API CSRF rules<br/>see api_csrf_tokenless_flow]
     
     JSON_CSRF --> API_PUNDIT[API Pundit Authorization]
     API_PUNDIT --> API_SUCCESS[API Request Success]

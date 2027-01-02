@@ -1,0 +1,9 @@
+---
+title: Try a call
+audience:
+- developer
+journey_step: I send a request to the platform I am reading.
+callouts: []
+accessibility_notes: Every operation is a button reachable from the keyboard.
+slug: api_docs_try_it_out_plain
+device: desktop

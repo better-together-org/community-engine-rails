@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-# rubocop:disable RSpec/DescribeClass
+# rubocop:disable-next RSpec/DescribeClass
 RSpec.describe 'Timezone integration' do
   let(:platform) { BetterTogether::Platform.find_by(host: true) }
   let(:community) { platform.community }
@@ -212,4 +212,3 @@ RSpec.describe 'Timezone integration' do
     end
   end
 end
-# rubocop:enable RSpec/DescribeClass

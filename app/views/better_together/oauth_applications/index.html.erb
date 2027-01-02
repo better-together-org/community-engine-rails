@@ -12,6 +12,8 @@
     <% end %>
   </div>
 
+  <p><%= link_to t('better_together.api.docs.reference_link'), api_docs_path(locale: I18n.locale), id: 'oauth-apps-api-docs-link' %></p>
+
   <% if resource_collection.any? %>
     <div class="table-responsive">
       <table class="table table-hover" aria-label="<%= t('.table_aria', default: 'OAuth applications list') %>">

@@ -1,0 +1,20 @@
+# Hand-written parts of the membership_requests resource; the rest is read from its JSON:API resource class.
+tag: Membership requests
+public:
+- create
+descriptions:
+  create: >-
+    Open to people who are not signed in, with bot protection. First get a challenge from
+    GET /bot-defense/challenges/membership_request_api, wait min_submit_seconds, then send
+    bot_defense.token (and the named trap field, empty) beside data.
+rate_limited:
+- create
+request_fields:
+  bot_defense:
+    type: object
+    description: Required unless the caller is a robot allowed to submit public forms.
+    properties:
+      token:
+        type: string
+      trap_values:
+        type: object

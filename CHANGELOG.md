@@ -15,6 +15,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Communities tab and API lists, and has no edit, member, role, invite, join or delete controls. Memberships and
   permissions are unchanged. Host apps mark their own owners with `include BetterTogether::BackgroundCommunityOwner`.
 
+### API documentation
+
+- The API reference is generated from the code and served by the engine at `/api/docs`.
+- API clients can sign up, resend a confirmation, reset a password and manage their OAuth applications without a
+  CSRF token. Send a JSON body; browser form posts and cookie sessions still need the token.
+- Registering an OAuth application now returns the usable secret instead of its stored hash.
+- The reference describes JWT sign-in: the `Authorization` header, the response body, the one-hour lifetime and the
+  `ALLOWED_ORIGINS` setting for browser apps.
+- The OAuth consent screen (`/api/oauth/authorize`) no longer errors, so third-party apps can be authorized, and
+  the API reference can sign in with OAuth.
+- **Upgrade note:** with MCP enabled, `/api/docs/mcp` publicly lists every tool's name, description and arguments,
+  including admin and host app tools that the MCP server hides from guests. Keep anything private out of them.
+- **Upgrade note:** CE no longer depends on `rswag`. A host app that mounts Rswag engines, keeps rswag initializers or
+  requires `swagger_helper` must list `rswag` in its own Gemfile or remove those references.
+
 ### Security
 
 - Access checks tightened in invitations, the API, OAuth applications and tokens, private member names, offers and

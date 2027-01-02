@@ -1,0 +1,2 @@
+# Hand-written parts of the quota_balances resource; the rest is read from its JSON:API resource class.
+tag: Quotas

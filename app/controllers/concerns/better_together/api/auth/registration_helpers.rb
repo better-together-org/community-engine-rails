@@ -9,6 +9,7 @@ module BetterTogether
 
         protected
 
+        # Attributes for the new User. invitation_code is read from the request, not set on the record.
         def sign_up_params
           user_params = params[:user] || params.dig(:registration, :user) || ActionController::Parameters.new
           user_params = ActionController::Parameters.new(user_params) unless user_params.is_a?(ActionController::Parameters)
@@ -16,7 +17,6 @@ module BetterTogether
             :email,
             :password,
             :password_confirmation,
-            :invitation_code,
             person_attributes: %i[identifier name description]
           )
         end

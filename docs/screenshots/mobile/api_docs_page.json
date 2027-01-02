@@ -1,0 +1,54 @@
+{
+  "name": "api_docs_page",
+  "device": "mobile",
+  "url": "/api/docs",
+  "title": "API reference",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "api_docs",
+  "flow": "api_docs_page",
+  "source_spec": "./spec/docs_screenshots/better_together/api_docs_page_spec.rb",
+  "callouts": [
+    {
+      "selector": ".api-docs-header",
+      "title": "Public reference",
+      "bullets": [
+        "No sign-in is needed to read it."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 485.0,
+        "height": 223.875,
+        "right": 485.0,
+        "bottom": 223.875,
+        "center_x": 242.5,
+        "center_y": 111.9375
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 485.0,
+        "height": 223.875,
+        "right": 485.0,
+        "bottom": 223.875,
+        "center_x": 242.5,
+        "center_y": 111.9375
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Public reference"
+        ],
+        "body_lines": [
+          "• No sign-in is needed to read it."
+        ]
+      }
+    }
+  ]
+}

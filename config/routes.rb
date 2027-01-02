@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 require 'sidekiq/web'
-require 'rswag/ui'
-require 'rswag/api'
 
 BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
   concern :membership_lifecycle do

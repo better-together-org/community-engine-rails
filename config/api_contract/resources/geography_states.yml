@@ -1,0 +1,2 @@
+# Hand-written parts of the geography_states resource; the rest is read from its JSON:API resource class.
+tag: Geography

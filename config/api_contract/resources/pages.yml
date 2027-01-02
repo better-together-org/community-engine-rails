@@ -1,0 +1,67 @@
+# Hand-written parts of the pages resource; the rest is read from its JSON:API resource class.
+tag: Pages
+write_only:
+- feature_image_data
+- feature_image_filename
+types:
+  show_title: boolean
+  category_identifiers:
+    type: array
+    items:
+      type: string
+  content_excerpt: string
+  contributions_attributes:
+    type: array
+    items:
+      type: object
+  feature_image_url: string
+  feature_image_data: string
+  feature_image_filename: string
+  author_ids:
+    type: array
+    items:
+      type: string
+  robot_author_ids:
+    type: array
+    items:
+      type: string
+  editor_ids:
+    type: array
+    items:
+      type: string
+  robot_editor_ids:
+    type: array
+    items:
+      type: string
+  reviewer_ids:
+    type: array
+    items:
+      type: string
+  robot_reviewer_ids:
+    type: array
+    items:
+      type: string
+  translator_ids:
+    type: array
+    items:
+      type: string
+  robot_translator_ids:
+    type: array
+    items:
+      type: string
+  idea_source_ids:
+    type: array
+    items:
+      type: string
+  robot_idea_source_ids:
+    type: array
+    items:
+      type: string
+  moderator_ids:
+    type: array
+    items:
+      type: string
+  robot_moderator_ids:
+    type: array
+    items:
+      type: string

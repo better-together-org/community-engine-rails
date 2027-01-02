@@ -1,0 +1,10 @@
+# Hand-written parts of the invitations resource; the rest is read from its JSON:API resource class.
+tag: Invitations
+read_only:
+- inviter
+- invitation_type
+- accepted_at
+- valid_from
+- valid_until
+types:
+  invitation_type: string
