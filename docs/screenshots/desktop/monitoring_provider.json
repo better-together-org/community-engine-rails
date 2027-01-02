@@ -36,13 +36,23 @@
         "center_x": 720.0,
         "center_y": 329.5
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 433.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 216,
-        "score": 1044.0
+        "height": 174,
+        "title_lines": [
+          "Stronger scanning, on",
+          "your terms"
+        ],
+        "body_lines": [
+          "• Only services the server",
+          "operator defined",
+          "• No names or account details",
+          "are sent"
+        ]
       }
     }
   ]

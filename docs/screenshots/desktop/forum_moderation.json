@@ -1,7 +1,7 @@
 {
   "name": "forum_moderation",
   "device": "desktop",
-  "url": "/en/posts/sample-post-2",
+  "url": "/en/posts/sample-post-5",
   "title": "Spring seed swap | Posts | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,7 +10,7 @@
   "source_spec": "./spec/docs_screenshots/better_together/forum_moderation_spec.rb",
   "callouts": [
     {
-      "selector": ".comment-hidden",
+      "selector": "#comment_1d599cb8-feed-41de-b6ac-79841d71ce61",
       "title": "Hidden reply",
       "bullets": [
         "Its author and moderators still see the words.",
@@ -18,31 +18,39 @@
       ],
       "target": {
         "x": 64.5,
-        "y": 1283.984375,
+        "y": 979.984375,
         "width": 1296.0,
-        "height": 24.0,
+        "height": 100.0,
         "right": 1360.5,
-        "bottom": 1307.984375,
+        "bottom": 1079.984375,
         "center_x": 712.5,
-        "center_y": 1295.984375
+        "center_y": 1029.984375
       },
       "avoid": {
         "x": 64.5,
-        "y": 1283.984375,
+        "y": 979.984375,
         "width": 1296.0,
-        "height": 24.0,
+        "height": 100.0,
         "right": 1360.5,
-        "bottom": 1307.984375,
+        "bottom": 1079.984375,
         "center_x": 712.5,
-        "center_y": 1295.984375
+        "center_y": 1029.984375
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 522.5,
-        "y": 1105.98,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 1283.984375
+        "height": 118,
+        "title_lines": [
+          "Hidden reply"
+        ],
+        "body_lines": [
+          "• Its author and moderators",
+          "still see the words.",
+          "• Others see nothing of it."
+        ]
       }
     }
   ]

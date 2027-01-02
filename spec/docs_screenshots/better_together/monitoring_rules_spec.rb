@@ -20,6 +20,8 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
   let(:password) { 'SecureTest123!@#' }
   let(:manager) { find_or_create_test_user('manager@example.test', password, :platform_manager) }
 
+  let(:writer) { find_or_create_test_user('writer@example.test', password, :user) }
+
   before do
     skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
 
@@ -35,10 +37,13 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
       source_spec: self.class.metadata[:file_path] }
   end
 
-  def expect_both_captures(name, path, selector:, title:, bullets:)
+  # rubocop:disable-next Metrics/ParameterLists
+  def expect_both_captures(name, path, selector:, title:, bullets:, viewer: manager)
     [[name, [{ id: name, selector:, title:, bullets: }]], ["#{name}_plain", []]].each do |file, callouts|
       BetterTogether::CapybaraScreenshotEngine.capture(file, device: :both, metadata: metadata_for(file), callouts:) do
-        capybara_sign_in_user(manager.email, password)
+        Capybara.reset_sessions!
+        @capybara_signed_in_user_email = nil
+        capybara_sign_in_user(viewer.email, password)
         visit path
         expect(page).to have_css(selector)
         page.execute_script("document.querySelectorAll('.alert:not(.held-notice)').forEach((el) => el.remove())")
@@ -80,13 +85,13 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
     comment = create(:comment, platform:, content: 'cheap pills')
     safety_case = BetterTogether::Report.source_monitoring.where(reportable: comment).sole.safety_case
     expect_both_captures('monitoring_case', better_together.safety_case_path(safety_case, locale: I18n.default_locale),
-                         selector: '#safety-case-reporter', title: 'Raised automatically',
+                         selector: 'dl:has(> #safety-case-reporter)', title: 'Raised automatically',
                          bullets: ['No person is named as reporter', 'The reason names the rule, not the words'])
   end
 
   it 'captures the reveal of held content and what its writer sees' do
-    held = create(:better_together_post, :published, :public, platform:, creator: manager.person,
-                                                              author: manager.person, title: 'Get cheap pills')
+    held = create(:better_together_post, :published, :public, platform:, creator: writer.person,
+                                                              author: writer.person, title: 'Get cheap pills')
     safety_case = BetterTogether::Report.holding.find_by!(reportable: held).safety_case
     case_path = better_together.safety_case_path(safety_case, locale: I18n.default_locale)
     expect_both_captures('monitoring_flagged', case_path,
@@ -94,18 +99,22 @@ RSpec.describe 'Documentation screenshots for monitoring rules',
                          bullets: ['The flagged text is not on the page', 'Each reading is noted on the case'])
 
     [['monitoring_reveal', [{ id: 'reveal', selector: '#flagged-content-text', title: 'The flagged text alone',
+                              bullets: ['Nothing around it is shown'] },
+                            { id: 'decide', selector: '#flagged-content-actions', title: 'Decide',
                               bullets: ['Release it or uphold the flag'] }]],
      ['monitoring_reveal_plain', []]].each do |file, callouts|
       BetterTogether::CapybaraScreenshotEngine.capture(file, device: :both, metadata: metadata_for(file), callouts:) do
         capybara_sign_in_user(manager.email, password)
         visit case_path
         click_button I18n.t('better_together.monitoring_rules.review.reveal')
-        expect(page).to have_css('#flagged-content-text')
+        expect(page).to have_css('#flagged-content-text', text: 'Get cheap pills')
+        expect(page).to have_button(I18n.t('better_together.monitoring_rules.review.release'))
+        expect(page).to have_button(I18n.t('better_together.monitoring_rules.review.uphold'))
       end
     end
 
     expect_both_captures('monitoring_held', better_together.post_path(held, locale: I18n.default_locale),
                          selector: '.held-notice', title: 'What the writer sees',
-                         bullets: ['Only the writer can see it until a decision'])
+                         bullets: ['Only the writer can see it until a decision'], viewer: writer)
   end
 end

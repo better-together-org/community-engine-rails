@@ -34,8 +34,9 @@ RSpec.describe 'Documentation screenshots for broadcasts',
 
   after { Current.platform = nil }
 
-  def expect_capture(slug, selector, title, bullets, role: 'community_organizer')
-    { slug => [{ id: 'main', selector:, title:, bullets: }], "#{slug}_plain" => [] }.each do |name, callouts|
+  # rubocop:disable-next Metrics/ParameterLists
+  def expect_capture(slug, selector, title, bullets, role: 'community_organizer', extra: [])
+    { slug => [{ id: 'main', selector:, title:, bullets: }, *extra], "#{slug}_plain" => [] }.each do |name, callouts|
       result = BetterTogether::CapybaraScreenshotEngine.capture(
         name, device: :both, callouts:, narrative: narrative_for(title, bullets), metadata: metadata_for(slug, role)
       ) do
@@ -75,6 +76,7 @@ RSpec.describe 'Documentation screenshots for broadcasts',
                    ['Opens the list of platform broadcasts.'], role: 'platform_manager') do
       sign_in(manager)
       visit better_together.host_dashboard_path(locale:)
+      expect(page).to have_no_css('#host-jobs-summary-loading', wait: 30)
     end
   end
 
@@ -93,7 +95,7 @@ RSpec.describe 'Documentation screenshots for broadcasts',
       sign_in(organizer)
       visit better_together.broadcast_path(draft, locale:)
     end
-    expect_capture('broadcast_send', '#broadcast-send-form', 'Send now or later',
+    expect_capture('broadcast_send', '.row:has(#broadcast-send-form)', 'Send now or later',
                    ['Nothing is sent until the box is ticked.']) do
       sign_in(organizer)
       visit better_together.broadcast_path(draft, locale:)
@@ -112,10 +114,14 @@ RSpec.describe 'Documentation screenshots for broadcasts',
     perform_enqueued_jobs { draft.notifier.deliver([member.person]) }
     Current.platform = platform
     draft.update!(status: 'sent', sent_at: Time.current)
+    menu = '#broadcast-show .bt-content-actions__trigger'
     expect_capture('broadcast_recipient', '#broadcast-body', 'Read an announcement',
-                   ['Recipients see the message and can report it.'], role: 'member') do
+                   ['Recipients see the message.'], role: 'member',
+                                                    extra: [{ id: 'report', selector: menu, title: 'Report it',
+                                                              bullets: ['This menu holds the report link.'] }]) do
       sign_in(member)
       visit better_together.broadcast_path(draft, locale:)
+      expect(page).to have_css('#broadcast-show .bt-content-actions__menu a[href*="report"]', visible: :all)
     end
   end
 end

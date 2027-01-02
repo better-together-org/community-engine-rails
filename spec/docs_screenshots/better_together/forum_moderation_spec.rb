@@ -63,29 +63,44 @@ RSpec.describe 'Documentation screenshots for reply and topic moderation',
     capybara_sign_in_user(manager.email, password)
     visit path
     expect(page).to have_css(selector)
+    wait_for_images
     page.execute_script("document.querySelectorAll('.alert').forEach((el) => el.remove())")
-    page.execute_script('document.querySelector(arguments[0]).scrollIntoView({ block: "center" })', selector)
+    page.execute_script('document.querySelector(arguments[0]).scrollIntoView({ block: "center", behavior: "instant" })', selector)
+  end
+
+  # The banner changes the layout when it arrives; callouts are placed after that.
+  def wait_for_images
+    page.document.synchronize(Capybara.default_max_wait_time, errors: [Capybara::ExpectationNotMet]) do
+      loaded = page.evaluate_script('Array.from(document.images).every((img) => img.complete)')
+      raise Capybara::ExpectationNotMet, 'images still loading' unless loaded
+    end
   end
 
   def expect_capture(name, path:, selector:, callouts: [])
     BetterTogether::CapybaraScreenshotEngine.capture(name, device: :both, metadata: metadata_for(name), callouts:) do
       open_page(path, selector)
       expect(page).to have_css(selector)
+      yield if block_given?
     end
   end
 
-  def both_captures(name, path:, selector:, title:, bullets:)
-    expect_capture(name, path:, selector:, callouts: [{ id: name, selector:, title:, bullets: }])
-    expect_capture("#{name}_plain", path:, selector:)
+  def both_captures(name, path:, selector:, title:, bullets:, &)
+    expect_capture(name, path:, selector:, callouts: [{ id: name, selector:, title:, bullets: }], &)
+    expect_capture("#{name}_plain", path:, selector:, &)
   end
 
   it 'captures a moderated thread' do # rubocop:disable RSpec/NoExpectationExample
     moderate_thread
 
     both_captures('forum_moderation', path: better_together.post_path(topic, locale: I18n.default_locale),
-                                      selector: '.comment-hidden', title: 'Hidden reply',
+                                      selector: "##{thread[:hidden].anchor_id}", title: 'Hidden reply',
                                       bullets: ['Its author and moderators still see the words.',
-                                                'Others see nothing of it.'])
+                                                'Others see nothing of it.']) do
+      within("##{thread[:hidden].anchor_id}") do
+        expect(page).to have_css('.comment-hidden')
+        expect(page).to have_css('.comment-body', text: 'Buy followers')
+      end
+    end
   end
 
   it 'captures the evidence on a safety case' do # rubocop:disable RSpec/NoExpectationExample
