@@ -5342,6 +5342,8 @@ es:
           denuncias de seguridad se tratan aparte de las solicitudes de ayuda.
         sign_in: Iniciar sesión
         sign_in_to_ask: Inicia sesión para pedir ayuda y seguir tus solicitudes.
+      staff_statuses:
+        waiting_on_requester: En espera de la persona solicitante
       statuses:
         closed: Cerrada
         in_progress: En curso
@@ -7162,6 +7164,7 @@ es:
       index: No está autorizado para ver la lista de %{resource}.
       leave_conversation: You are the final conversation participant and cannot leave
       new: No está autorizado para crear un nuevo %{resource}.
+      queue: No está autorizado para ver la cola de soporte.
       show: No está autorizado para ver este %{resource}.
       update: No está autorizado para actualizar este %{resource}.
   resource_permissions:

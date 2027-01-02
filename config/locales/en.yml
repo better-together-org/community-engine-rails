@@ -5246,6 +5246,8 @@ en:
           are handled separately from help requests.
         sign_in: Sign in
         sign_in_to_ask: Sign in to ask for help and to follow your requests.
+      staff_statuses:
+        waiting_on_requester: Waiting on the requester
       statuses:
         closed: Closed
         in_progress: In progress
@@ -7015,6 +7017,7 @@ en:
       index: You are not authorized to view the list of %{resource}.
       leave_conversation: You are the final conversation participant and cannot leave
       new: You are not authorized to create a new %{resource}.
+      queue: You are not authorized to view the support queue.
       show: You are not authorized to view this %{resource}.
       update: You are not authorized to update this %{resource}.
   resource_permissions:

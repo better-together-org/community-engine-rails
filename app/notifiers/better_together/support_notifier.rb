@@ -26,6 +26,9 @@ module BetterTogether
       I18n.t('better_together.support.notifications.body')
     end
 
+    # The notification partial asks the event for its link.
+    def url = request_path
+
     def build_message(notification)
       I18n.with_locale(locale_for_notification(notification)) { { title:, body:, url: request_path } }
     end
@@ -39,11 +42,7 @@ module BetterTogether
     end
 
     notification_methods do
-      delegate :support_request, :title, :body, :request_path, :email_params, to: :event
-
-      def url
-        event.request_path
-      end
+      delegate :support_request, :title, :body, :request_path, :url, :email_params, to: :event
     end
   end
 end
