@@ -17,8 +17,6 @@ RSpec.describe 'Documentation screenshots for hazard alerts',
   end
   let(:settlement) { create(:geography_settlement, name: 'Corner Brook') }
   let(:source) { seed_hazard_coverage(settlement).source }
-  # Room opened under the described element in annotated captures, so the callout hides nothing.
-  let(:callout_gap) { '260px' }
 
   before do
     skip 'Set RUN_DOCS_SCREENSHOTS=1 to generate documentation screenshots.' unless ENV['RUN_DOCS_SCREENSHOTS'] == '1'
@@ -33,8 +31,7 @@ RSpec.describe 'Documentation screenshots for hazard alerts',
   def capture(name, path, target, title, options = {})
     role = options.fetch(:role, 'visitor')
     anchor = options.fetch(:anchor, target)
-    # Avoiding the header too leaves the gap below the anchor as the only free space.
-    callouts = [{ id: name, selector: anchor, title:, bullets: [], avoid_selectors: ['#main-nav'] }]
+    callouts = [{ id: name, selector: anchor, title:, bullets: [] }]
     shoot("hazard_alerts_#{name}", path, target, role, callouts)
     shoot("hazard_alerts_#{name}_plain", path, target, role, [])
   end
@@ -43,7 +40,7 @@ RSpec.describe 'Documentation screenshots for hazard alerts',
     title = "Hazard alerts: #{file.delete_prefix('hazard_alerts_').tr('_', ' ')}"
     BetterTogether::CapybaraScreenshotEngine.capture(file, device: :both, metadata: metadata_for(file, role),
                                                            narrative: narrative_for(title, role, callouts), callouts:) do
-      open_page(path, target, role, callouts)
+      open_page(path, target, role)
     end
   end
 
@@ -58,12 +55,11 @@ RSpec.describe 'Documentation screenshots for hazard alerts',
       accessibility_notes: 'Each level has a text label; colour is never the only cue.' }
   end
 
-  def open_page(path, target, role, callouts)
+  def open_page(path, target, role)
     reset_window
     capybara_login_as_platform_manager unless role == 'visitor'
     visit path
     expect(page).to have_css(target, wait: 15)
-    callouts.each { |callout| open_gap(callout[:selector]) }
     show_whole_page
     wait_for_map
   end
@@ -73,12 +69,6 @@ RSpec.describe 'Documentation screenshots for hazard alerts',
     window = page.current_window
     width = window.size.first
     window.resize_to(width, width > 1000 ? 1600 : 1400)
-  end
-
-  def open_gap(selector)
-    page.execute_script(<<~JS, selector, callout_gap)
-      document.querySelector(arguments[0]).style.setProperty('margin-bottom', arguments[1], 'important');
-    JS
   end
 
   # A window as tall as the page: nothing has to scroll, so the header stays in the picture.

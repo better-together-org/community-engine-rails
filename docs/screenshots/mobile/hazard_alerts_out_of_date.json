@@ -24,20 +24,20 @@
         "center_y": 622.390625
       },
       "avoid": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 500.0,
-        "height": 675.390625,
-        "right": 500.0,
+        "x": 12.0,
+        "y": 569.390625,
+        "width": 476.0,
+        "height": 106.0,
+        "right": 488.0,
         "bottom": 675.390625,
         "center_x": 250.0,
-        "center_y": 337.6953125
+        "center_y": 622.390625
       },
       "number": 1,
       "placement": {
         "side": "below",
         "x": 20,
-        "y": 1440,
+        "y": 1277,
         "width": 460,
         "height": 40,
         "title_lines": [

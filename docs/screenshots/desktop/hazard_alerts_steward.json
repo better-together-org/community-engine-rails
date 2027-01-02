@@ -24,14 +24,14 @@
         "center_y": 796.890625
       },
       "avoid": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 1440.0,
-        "height": 870.390625,
-        "right": 1440.0,
+        "x": 431.0,
+        "y": 723.390625,
+        "width": 908.0,
+        "height": 147.0,
+        "right": 1339.0,
         "bottom": 870.390625,
-        "center_x": 720.0,
-        "center_y": 435.1953125
+        "center_x": 885.0,
+        "center_y": 796.890625
       },
       "number": 1,
       "placement": {
