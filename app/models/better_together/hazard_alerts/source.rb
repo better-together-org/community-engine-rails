@@ -30,11 +30,18 @@ module BetterTogether
         Registry.build(provider_key, config)
       end
 
-      # What stewards read instead of the seed identifier.
+      # What stewards read instead of the seed identifier. When another source reads
+      # the same, the identifier is added so the two can be told apart.
       def display_name
-        return identifier unless Registry.registered?(provider_key)
+        name = provider_name
+        return identifier if name.blank?
 
-        provider.display_name.presence || identifier
+        twin = self.class.where(provider_key:).where.not(id:).any? { |other| other.provider_name == name }
+        twin ? "#{name} · #{identifier}" : name
+      end
+
+      def provider_name
+        provider.display_name if Registry.registered?(provider_key)
       end
 
       def fresh?(now: Time.current)

@@ -42,7 +42,7 @@ RSpec.describe 'Hazard alerts walk: what host stewards do', :hazard_pages, :haza
     sleep 1
     check("#{id} #{label} is refused") do
       expect(page).to have_no_css('#hazard-alerts-management')
-      expect(page).to have_no_text('Environment and Climate Change Canada (NL)')
+      expect(page).to have_no_text(/eccc-nl|Environment and Climate Change Canada \(NL\)/)
     end
     state(id, "refused_#{label}", sizes: ['desktop'], audit: false)
     refused_confirm_step(id, label) if id == 'AC11'
