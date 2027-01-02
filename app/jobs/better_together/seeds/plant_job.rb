@@ -5,6 +5,8 @@ module BetterTogether
     # Plants a confirmed packet in the background. Planting is one transaction, so a run cut short by a restart
     # leaves nothing behind and the requeued job starts again. The archive is removed once it has been planted.
     class PlantJob < ApplicationJob
+      CHANGED_PACKET = 'the stored packet is not the one that was previewed; check it again'
+
       queue_as :default
 
       def perform(import_id)
@@ -39,7 +41,7 @@ module BetterTogether
       def ensure_previewed_packet!(import, path)
         return if import.report_data[:packet_sha256] == Digest::SHA256.file(path).hexdigest
 
-        raise PacketArchive::Rejected, 'the stored packet is not the one that was previewed; check it again'
+        raise PacketArchive::Rejected, CHANGED_PACKET
       end
 
       def record(import, report)

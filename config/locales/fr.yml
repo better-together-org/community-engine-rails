@@ -3127,6 +3127,13 @@ fr:
       storage_not_tested: Le stockage de la plateforme n’a pas réussi son test de
         connexion. Corrigez-le d’abord à l’étape du stockage.
       success_message: Votre nouvelle plateforme a été provisionnée avec succès.
+      upload_errors:
+        empty: Le paquet est vide.
+        missing_parts: Il manque des parties du téléversement.
+        no_such_part: Cette partie du téléversement n’existe pas.
+        too_large: Le paquet dépasse la taille acceptée par ce serveur.
+        unavailable: Le téléversement direct n’est pas disponible pour ce stockage.
+        wrong_type: Choisissez un paquet de semences .tar.gz.
     not_found:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
@@ -5612,6 +5619,15 @@ fr:
             upload: Téléverser et prévisualiser
           counts: "%{created} créés, %{unchanged} déjà présents, %{skipped} laissés
             intacts car modifiés."
+          failure:
+            archive_missing: Le fichier du paquet n’est plus dans le stockage. Téléversez-le
+              de nouveau.
+            packet_changed: Le paquet stocké n’est pas celui de l’aperçu. Vérifiez-le
+              de nouveau.
+            packet_oversize: Le paquet stocké est plus volumineux que celui qui a
+              été téléversé.
+            rejected: 'Le paquet a été refusé. Détail technique :'
+            unexpected: Un problème est survenu de notre côté. Réessayez.
           fields:
             packet:
               help: Un paquet de semences .tar.gz, par exemple une exportation complète

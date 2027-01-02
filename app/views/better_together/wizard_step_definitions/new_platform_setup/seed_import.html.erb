@@ -35,11 +35,15 @@
           <% if import.completed? %>
             <p class="mb-0"><%= t('.counts', created: report[:created].to_i, unchanged: report[:unchanged].to_i, skipped: report[:skipped_edited].to_i) %></p>
           <% end %>
-          <% if import.failure_reason.present? %>
-            <p id="seed-import-failure-reason" class="mb-0 small"><%= import.failure_reason %></p>
+          <% reason, detail = import.failure_explanation %>
+          <% if reason %>
+            <p id="seed-import-failure-reason" class="mb-0 small text-break">
+              <%= t(".failure.#{reason}") %>
+              <% if detail %><span lang="en"><%= detail %></span><% end %>
+            </p>
           <% end %>
           <% Array(report[:errors]).first(10).each do |error| %>
-            <p class="mb-0 small"><%= [error[:record], error[:message]].compact.join(': ') %></p>
+            <p class="mb-0 small text-break"><%= [error[:record], error[:message]].compact.join(': ') %></p>
           <% end %>
         </div>
         <% if import.completed? && BetterTogether::ContentSecurity::Configuration.enabled? %>

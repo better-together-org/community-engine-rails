@@ -118,6 +118,16 @@ RSpec.describe 'Importing a seed packet in the new platform wizard', :accessibil
     expect(page).to be_axe_clean.according_to(:wcag2a, :wcag2aa, :wcag21a, :wcag21aa)
   end
 
+  it 'keeps contrast on a failed import in dark mode' do
+    import = upload_packet
+    import.update!(status: 'failed', failure_reason: 'ActiveStorage::FileNotFoundError')
+    visit better_together.new_platform_setup_step_seed_import_path(platform_id: import.platform.to_param, locale:)
+    expect(page).to have_css('#seed-import-failure-reason', wait: 10)
+    page.execute_script("document.documentElement.setAttribute('data-bs-theme', 'dark')")
+
+    expect(page).to be_axe_clean.within('main').checking_only(:'color-contrast')
+  end
+
   it 'IMP-5 offers a retry when an interrupted import stops reporting' do
     import = upload_packet
     import.update_columns(status: 'planting', updated_at: 2.hours.ago)

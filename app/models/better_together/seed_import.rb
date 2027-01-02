@@ -9,6 +9,8 @@ module BetterTogether
     STALLED_AFTER = 1.hour
     REQUEUE_GRACE = 2.minutes
     REPORTED_PROBLEMS = 100
+    # What the jobs store for an error nobody wrote a message for.
+    CLASS_NAME = /\A(?:[A-Z]\w*::)*[A-Z]\w*(?:Error|Exception|::\w+)\z/
     LOCK_SPACE = "hashtext('better_together_seed_import')"
 
     belongs_to :confirmer, class_name: 'BetterTogether::Person', optional: true
@@ -92,6 +94,18 @@ module BetterTogether
 
     def retryable?
       (failed? || stalled?) && storage_key.present?
+    end
+
+    # The stored reason as a message key to translate, with the English detail of a rejected packet.
+    def failure_explanation
+      case failure_reason
+      when nil, '' then nil
+      when 'ActiveStorage::FileNotFoundError' then [:archive_missing, nil]
+      when CLASS_NAME then [:unexpected, nil]
+      when BetterTogether::Seeds::PacketStore::OVERSIZE then [:packet_oversize, nil]
+      when BetterTogether::Seeds::PlantJob::CHANGED_PACKET then [:packet_changed, nil]
+      else [:rejected, failure_reason]
+      end
     end
 
     def fail!(reason, report: nil)

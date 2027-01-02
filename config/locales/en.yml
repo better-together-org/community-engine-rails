@@ -3069,6 +3069,13 @@ en:
       storage_not_tested: The platform's storage has not passed its connection test.
         Fix it on the storage step first.
       success_message: Your new platform has been provisioned successfully.
+      upload_errors:
+        empty: The packet is empty.
+        missing_parts: Some parts of the upload are missing.
+        no_such_part: That part of the upload does not exist.
+        too_large: The packet is larger than this server accepts.
+        unavailable: Direct upload is not available for this storage.
+        wrong_type: Choose a .tar.gz seed packet.
     not_found:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
@@ -5452,6 +5459,13 @@ en:
             upload: Upload and preview
           counts: Created %{created}, already present %{unchanged}, left alone because
             edited %{skipped}.
+          failure:
+            archive_missing: The packet file is no longer in storage. Upload it again.
+            packet_changed: The stored packet is not the one that was previewed. Check
+              it again.
+            packet_oversize: The stored packet is larger than the one uploaded.
+            rejected: 'The packet was rejected. Technical detail:'
+            unexpected: Something went wrong on our side. Try again.
           fields:
             packet:
               help: A .tar.gz seed packet, for example a full export from another
