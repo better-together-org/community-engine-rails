@@ -12,34 +12,43 @@
     {
       "selector": ".api-docs-tool .api-docs-tier",
       "title": "Access tier",
-      "bullets": [],
+      "bullets": [
+        "Says whether sign-in is needed."
+      ],
       "target": {
         "x": 20.0,
-        "y": 249.0625,
+        "y": 284.0625,
         "width": 163.359375,
         "height": 24.1875,
         "right": 183.359375,
-        "bottom": 273.25,
+        "bottom": 308.25,
         "center_x": 101.6796875,
-        "center_y": 261.15625
+        "center_y": 296.15625
       },
       "avoid": {
         "x": 20.0,
-        "y": 249.0625,
+        "y": 284.0625,
         "width": 163.359375,
         "height": 24.1875,
         "right": 183.359375,
-        "bottom": 273.25,
+        "bottom": 308.25,
         "center_x": 101.6796875,
-        "center_y": 261.15625
+        "center_y": 296.15625
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 203.36,
-        "y": 221.16,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 80,
-        "score": 1256.640625
+        "height": 92,
+        "title_lines": [
+          "Access tier"
+        ],
+        "body_lines": [
+          "• Says whether sign-in is",
+          "needed."
+        ]
       }
     }
   ]

@@ -12,34 +12,42 @@
     {
       "selector": ".api-docs-header",
       "title": "Public reference",
-      "bullets": [],
+      "bullets": [
+        "No sign-in is needed to read it."
+      ],
       "target": {
         "x": 0.0,
         "y": 0.0,
         "width": 485.0,
-        "height": 188.875,
+        "height": 223.875,
         "right": 485.0,
-        "bottom": 188.875,
+        "bottom": 223.875,
         "center_x": 242.5,
-        "center_y": 94.4375
+        "center_y": 111.9375
       },
       "avoid": {
         "x": 0.0,
         "y": 0.0,
         "width": 485.0,
-        "height": 188.875,
+        "height": 223.875,
         "right": 485.0,
-        "bottom": 188.875,
+        "bottom": 223.875,
         "center_x": 242.5,
-        "center_y": 94.4375
+        "center_y": 111.9375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 208.88,
-        "width": 270.0,
-        "height": 80,
-        "score": 1068.125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Public reference"
+        ],
+        "body_lines": [
+          "• No sign-in is needed to read it."
+        ]
       }
     }
   ]

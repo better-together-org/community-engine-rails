@@ -6,7 +6,7 @@ journey_step: I am told what went wrong.
 callouts:
 - :id: load_error
   :title: Load error
-  :description: A link to the document is offered.
+  :description: The page says the document did not load and links to it.
 accessibility_notes: Every operation is a button reachable from the keyboard.
 slug: api_docs_load_error
 device: desktop
