@@ -6,6 +6,15 @@ require 'vips'
 
 module BetterTogether # :nodoc:
   RSpec.describe CapybaraScreenshotEngine do
+    describe '.normalize_callout' do
+      it 'shows the description when a callout has no bullets' do
+        callout = described_class.send(:normalize_callout,
+                                       selector: '#a', title: 'T', description: 'Why it matters.', bullets: [])
+
+        expect(callout[:bullets]).to eq(['Why it matters.'])
+      end
+    end
+
     describe '.capture' do
       it 'captures selector-targeted callouts into screenshot metadata without mutating the page' do
         Dir.mktmpdir do |dir|
