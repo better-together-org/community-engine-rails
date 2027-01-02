@@ -3115,6 +3115,13 @@ uk:
       storage_not_tested: Сховище платформи не пройшло перевірку з’єднання. Спочатку
         виправте це на кроці сховища.
       success_message: Вашу нову платформу успішно налаштовано.
+      upload_errors:
+        empty: Пакет порожній.
+        missing_parts: Деяких частин завантаження бракує.
+        no_such_part: Такої частини завантаження не існує.
+        too_large: Пакет більший, ніж приймає цей сервер.
+        unavailable: Пряме завантаження недоступне для цього сховища.
+        wrong_type: Виберіть насіннєвий пакет .tar.gz.
     not_found:
       description: The page you are looking for might have been removed, had its name
         changed, or is temporarily unavailable.
@@ -5530,6 +5537,14 @@ uk:
             upload: Завантажити й переглянути
           counts: Створено %{created}, уже наявні %{unchanged}, залишено без змін
             через редагування %{skipped}.
+          failure:
+            archive_missing: Файлу пакета вже немає у сховищі. Завантажте його ще
+              раз.
+            packet_changed: Збережений пакет не той, що був у попередньому перегляді.
+              Перевірте його ще раз.
+            packet_oversize: Збережений пакет більший за той, що був завантажений.
+            rejected: 'Пакет відхилено. Технічні подробиці:'
+            unexpected: Щось пішло не так з нашого боку. Спробуйте ще раз.
           fields:
             packet:
               help: Пакет насіння .tar.gz, наприклад повний експорт з іншого хоста.

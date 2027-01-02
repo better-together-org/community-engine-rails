@@ -25,10 +25,10 @@ module BetterTogether
       end
 
       def rejection_for(filename, byte_size)
-        return 'choose a .tar.gz seed packet' unless filename.to_s.match?(PacketStore::EXTENSIONS)
-        return 'the packet is empty' unless byte_size.positive?
+        return I18n.t('better_together.new_platform_setup_steps.upload_errors.wrong_type') unless filename.to_s.match?(PacketStore::EXTENSIONS)
+        return I18n.t('better_together.new_platform_setup_steps.upload_errors.empty') unless byte_size.positive?
 
-        'the packet is larger than this server accepts' if byte_size > BlobPolicy.max_archive_bytes
+        I18n.t('better_together.new_platform_setup_steps.upload_errors.too_large') if byte_size > BlobPolicy.max_archive_bytes
       end
 
       # The platform's one open upload, if it is for this same file and storage still has it.

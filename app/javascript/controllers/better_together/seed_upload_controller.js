@@ -44,7 +44,8 @@ export default class extends Controller {
 
       run.abort() // stops the parts still being sent
       this.fallbackTarget.hidden = false
-      this.errorTarget.textContent = `${this.failedValue} ${error.message}`
+      // Only the server's own message is translated; browser and HTTP errors are not shown.
+      this.errorTarget.textContent = [this.failedValue, error.reason].filter(Boolean).join(' ')
       this.errorTarget.hidden = false
       this.busy(false)
     }
@@ -97,13 +98,14 @@ export default class extends Controller {
       signal
     })
     const result = await response.json().catch(() => ({}))
-    if (!response.ok) throw this.failure(result.error || `HTTP ${response.status}`, response.status)
+    if (!response.ok) throw this.failure(result.error, response.status)
 
     return result
   }
 
-  failure (message, status) {
-    const error = new Error(message)
+  failure (reason, status) {
+    const error = new Error(reason || `HTTP ${status}`)
+    error.reason = reason
     error.refused = status >= 400 && status < 500 && status !== 408 && status !== 429
     return error
   }

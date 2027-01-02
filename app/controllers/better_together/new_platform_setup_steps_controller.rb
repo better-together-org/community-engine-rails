@@ -498,7 +498,20 @@ module BetterTogether
     end
 
     def target_platform
-      @target_platform ||= ::BetterTogether::Platform.friendly.find(params[:platform_id])
+      @target_platform ||= find_target_platform
+    end
+
+    # The address keeps the slug written when the platform was named, which may have been in another locale.
+    def find_target_platform
+      ::BetterTogether::Platform.friendly.find(params[:platform_id])
+    rescue ActiveRecord::RecordNotFound
+      ids = Mobility::Backends::ActiveRecord::KeyValue::StringTranslation
+            .where(translatable_type: ::BetterTogether::Platform.name, key: 'slug', value: params[:platform_id],
+                   locale: I18n.available_locales)
+            .distinct.pluck(:translatable_id)
+      raise unless ids.one?
+
+      ::BetterTogether::Platform.find(ids.first)
     end
 
     def wizard

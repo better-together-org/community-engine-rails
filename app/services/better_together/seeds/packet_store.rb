@@ -6,14 +6,15 @@ module BetterTogether
     # No blob or attachment is made: the key is only reachable through its SeedImport.
     module PacketStore
       EXTENSIONS = /\.(tar\.gz|tgz)\z/i
+      OVERSIZE = 'the stored packet is larger than the one uploaded'
 
       module_function
 
       def rejection_for(uploaded)
         name = uploaded.respond_to?(:original_filename) ? uploaded.original_filename.to_s : ''
-        return 'choose a .tar.gz seed packet' unless name.match?(EXTENSIONS)
+        return I18n.t('better_together.new_platform_setup_steps.upload_errors.wrong_type') unless name.match?(EXTENSIONS)
 
-        'the packet is larger than this server accepts' if uploaded.size > BlobPolicy.max_archive_bytes
+        I18n.t('better_together.new_platform_setup_steps.upload_errors.too_large') if uploaded.size > BlobPolicy.max_archive_bytes
       end
 
       def store!(platform, uploaded)
@@ -55,7 +56,7 @@ module BetterTogether
         File.open(path, 'wb') do |file|
           service(import).download(import.storage_key) do |chunk|
             received += chunk.bytesize
-            raise PacketArchive::Rejected, 'the stored packet is larger than the one uploaded' if received > limit
+            raise PacketArchive::Rejected, OVERSIZE if received > limit
 
             file.write(chunk)
           end

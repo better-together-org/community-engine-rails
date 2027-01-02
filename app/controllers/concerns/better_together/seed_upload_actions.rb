@@ -24,7 +24,9 @@ module BetterTogether
       return unless import
 
       number = params[:part_number].to_i
-      return render_upload_error('no such part') if ::BetterTogether::Seeds::DirectUpload.part_size(import, number).zero?
+      if ::BetterTogether::Seeds::DirectUpload.part_size(import, number).zero?
+        return render_upload_error(t('better_together.new_platform_setup_steps.upload_errors.no_such_part'))
+      end
 
       # An upload in progress is not expired. Parts are signed in parallel, so the row's version is left alone.
       ::BetterTogether::SeedImport.where(id: import.id).update_all(updated_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
@@ -50,7 +52,7 @@ module BetterTogether
     end
 
     def seed_upload_rejection
-      return 'direct upload is not available for this storage' unless
+      return t('better_together.new_platform_setup_steps.upload_errors.unavailable') unless
         ::BetterTogether::Seeds::DirectUpload.available_for?(@platform)
       return t('better_together.new_platform_setup_steps.seed_import_running') if current_seed_import&.live?
 
@@ -82,7 +84,7 @@ module BetterTogether
     end
 
     def render_incomplete_upload(import)
-      render_upload_error('some parts are missing', upload_state(import))
+      render_upload_error(t('better_together.new_platform_setup_steps.upload_errors.missing_parts'), upload_state(import))
     end
 
     def upload_state(import)

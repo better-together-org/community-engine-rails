@@ -3105,6 +3105,13 @@ es:
       storage_not_tested: El almacenamiento de la plataforma no ha superado la prueba
         de conexión. Corrígelo primero en el paso de almacenamiento.
       success_message: Tu nueva plataforma se ha aprovisionado correctamente.
+      upload_errors:
+        empty: El paquete está vacío.
+        missing_parts: Faltan algunas partes de la subida.
+        no_such_part: Esa parte de la subida no existe.
+        too_large: El paquete es más grande de lo que acepta este servidor.
+        unavailable: La subida directa no está disponible para este almacenamiento.
+        wrong_type: Elige un paquete de semillas .tar.gz.
     not_found:
       description: La página que buscas pudo haber sido eliminada, cambiada o está
         temporalmente no disponible.
@@ -5560,6 +5567,14 @@ es:
             upload: Subir y previsualizar
           counts: "%{created} creados, %{unchanged} ya presentes, %{skipped} sin tocar
             por haber sido editados."
+          failure:
+            archive_missing: El archivo del paquete ya no está almacenado. Vuelve
+              a subirlo.
+            packet_changed: El paquete almacenado no es el que se revisó en la vista
+              previa. Revísalo de nuevo.
+            packet_oversize: El paquete almacenado es más grande que el que se subió.
+            rejected: 'Se rechazó el paquete. Detalle técnico:'
+            unexpected: Algo falló de nuestro lado. Inténtalo de nuevo.
           fields:
             packet:
               help: Un paquete de semillas .tar.gz, por ejemplo una exportación completa

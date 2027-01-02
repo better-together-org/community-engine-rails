@@ -132,6 +132,15 @@ RSpec.describe 'New platform setup direct packet upload', :as_platform_manager d
     expect(operations(client)).not_to include(:create_multipart_upload)
   end
 
+  it 'gives its refusals in the language of the page', :aggregate_failures do
+    post better_together.new_platform_setup_step_start_seed_upload_path(platform_id: draft.to_param, locale: :fr),
+         params: { filename: 'notes.txt', byte_size:, modified: 1 }, as: :json
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(response.parsed_body['error'])
+      .to eq(I18n.t('better_together.new_platform_setup_steps.upload_errors.wrong_type', locale: :fr))
+  end
+
   it 'refuses someone who may not provision platforms', :no_auth do
     platform = create(:better_together_platform)
 
