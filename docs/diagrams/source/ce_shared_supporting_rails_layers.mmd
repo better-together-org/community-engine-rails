@@ -38,6 +38,14 @@ classDiagram
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
+    class BetterTogether__Api__V1__CategoriesController["Api::V1::CategoriesController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+    }
+    class BetterTogether__Api__V1__CommentsController["Api::V1::CommentsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard, PerUserThrottling
+    }
     class BetterTogether__Api__V1__CommunitiesController["Api::V1::CommunitiesController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
@@ -135,6 +143,10 @@ classDiagram
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
     class BetterTogether__Api__V1__PersonDeletionRequestsController["Api::V1::PersonDeletionRequestsController"] {
+      <<Controller>>
+      concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
+    }
+    class BetterTogether__Api__V1__PostReadStatesController["Api::V1::PostReadStatesController"] {
       <<Controller>>
       concerns: Api::LocaleScoping, Api::OauthAuthorization, Api::ToManyWriteGuard
     }
@@ -364,6 +376,15 @@ classDiagram
       models: PlatformTrustedDomain
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__PostModerationController["PostModerationController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__PostReadStatesController["PostReadStatesController"] {
+      <<Controller>>
+      models: PostReadState
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__QuotaGrantsController["QuotaGrantsController"] {
       <<Controller>>
       models: QuotaGrant
@@ -469,7 +490,7 @@ classDiagram
     class BetterTogether__CommentConfig["CommentConfig"] {
       <<Model>>
       table: better_together_comment_configs
-      concerns: BetterTogetherId, Seedable
+      concerns: BetterTogetherId, PlatformScoped, Seedable
       weak refs: target: commentable, owner: seeds
     }
     class BetterTogether__ContactDetail["ContactDetail"] {
@@ -651,6 +672,12 @@ classDiagram
       concerns: BetterTogetherId, Seedable
       weak refs: owner: seeds
     }
+    class BetterTogether__PostReadState["PostReadState"] {
+      <<Model>>
+      table: better_together_post_read_states
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
     class BetterTogether__Quota["Quota"] {
       <<Model>>
       table: better_together_quotas
@@ -769,6 +796,8 @@ classDiagram
   BetterTogether__Api__Oauth__ApplicationsController --|> BetterTogether__ApplicationController
   BetterTogether__Api__V1__AuthorshipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__BlocksController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CategoriesController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__CommentsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__CommunitiesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__ConversationsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__EventsController --|> BetterTogether__Api__ApplicationController
@@ -794,6 +823,7 @@ classDiagram
   BetterTogether__Api__V1__PersonCommunityMembershipsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDataExportsController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__PersonDeletionRequestsController --|> BetterTogether__Api__ApplicationController
+  BetterTogether__Api__V1__PostReadStatesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaBalancesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotaUsagesController --|> BetterTogether__Api__ApplicationController
   BetterTogether__Api__V1__QuotasController --|> BetterTogether__Api__ApplicationController
@@ -851,6 +881,9 @@ classDiagram
   BetterTogether__PlatformSnippetsController --|> BetterTogether__ApplicationController
   BetterTogether__PlatformTrustedDomainsController ..> BetterTogether__PlatformTrustedDomain : manages
   BetterTogether__PlatformTrustedDomainsController --|> BetterTogether__ApplicationController
+  BetterTogether__PostModerationController --|> BetterTogether__ApplicationController
+  BetterTogether__PostReadStatesController ..> BetterTogether__PostReadState : manages
+  BetterTogether__PostReadStatesController --|> BetterTogether__ApplicationController
   BetterTogether__QuotaGrantsController ..> BetterTogether__QuotaGrant : manages
   BetterTogether__QuotaGrantsController --|> BetterTogether__ApplicationController
   BetterTogether__RedirectsController ..> BetterTogether__Redirect : manages
@@ -875,6 +908,7 @@ classDiagram
   BetterTogether__AgentGrant --> BetterTogether__Person : granted_by
   BetterTogether__CommentAddedNotifier__Notification --> Noticed__Event : event
   BetterTogether__CommentAddedNotifier__Notification --> BetterTogether__Platform : platform
+  BetterTogether__CommentConfig --> BetterTogether__Platform : platform
   BetterTogether__ContactDetail --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__Platform : platform
   BetterTogether__ContentSecurity__Finding --> BetterTogether__ContentSecurity__Item : item
@@ -947,6 +981,9 @@ classDiagram
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Platform : platform
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Role : role
   BetterTogether__PlatformTrustedDomain --> BetterTogether__Person : created_by
+  BetterTogether__PostReadState --> BetterTogether__Platform : platform
+  BetterTogether__PostReadState --> BetterTogether__Person : person
+  BetterTogether__PostReadState --> BetterTogether__Post : post
   BetterTogether__Quota --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Platform : platform
   BetterTogether__QuotaBalance --> BetterTogether__Quota : quota

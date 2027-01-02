@@ -93,7 +93,8 @@
       <% end %>
 
       <% if policy(@report).add_followup? %>
-        <%= form_with url: report_followup_path(@report, locale: I18n.locale), scope: :report_followup, local: true do |form| %>
+        <%= form_with url: report_followup_path(@report, locale: I18n.locale), scope: :report_followup, local: true,
+                      skip_default_ids: false do |form| %>
           <div class="mb-3">
             <%= form.label :body,
                            t('better_together.reports.show.followup_label', default: 'Additional evidence or appeal note'),

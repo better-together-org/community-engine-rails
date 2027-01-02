@@ -1,0 +1,57 @@
+{
+  "name": "forum_moderation",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-3",
+  "title": "Spring seed swap | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "forum_moderation",
+  "flow": "forum_moderation",
+  "source_spec": "./spec/docs_screenshots/better_together/forum_moderation_spec.rb",
+  "callouts": [
+    {
+      "selector": ".comment-hidden",
+      "title": "Hidden reply",
+      "bullets": [
+        "Its author and moderators still see the words.",
+        "Others see nothing of it."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 741.703125,
+        "width": 461.0,
+        "height": 24.0,
+        "right": 473.0,
+        "bottom": 765.703125,
+        "center_x": 242.5,
+        "center_y": 753.703125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 741.703125,
+        "width": 461.0,
+        "height": 24.0,
+        "right": 473.0,
+        "bottom": 765.703125,
+        "center_x": 242.5,
+        "center_y": 753.703125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 118,
+        "title_lines": [
+          "Hidden reply"
+        ],
+        "body_lines": [
+          "• Its author and moderators still see",
+          "the words.",
+          "• Others see nothing of it."
+        ]
+      }
+    }
+  ]
+}

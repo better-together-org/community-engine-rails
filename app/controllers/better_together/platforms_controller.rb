@@ -36,14 +36,16 @@ module BetterTogether
     # Queues a full export; the platform page shows progress and then offers the download.
     def seed_export
       @platform.update_column(:settings, (@platform.settings || {}).merge('seed_export' => { 'status' => 'queued' })) # rubocop:disable Rails/SkipsModelValidations
-      BetterTogether::Seeds::ExportJob.perform_later(@platform.id)
+      BetterTogether::Seeds::ExportJob.perform_later(@platform.id, current_user.id)
       redirect_to platform_path(@platform, anchor: 'seed-export'), notice: t('platforms.seed_export.started'), status: :see_other
     end
 
     def seed_download
       state = BetterTogether::Seeds::ExportJob.state(@platform)
-      path = state && state[:status] == 'completed' && BetterTogether::Seeds::ExportJob.directory(@platform).join(File.basename(state[:file].to_s))
-      return render_not_found unless path&.file?
+      return render_not_found unless BetterTogether::Seeds::ExportJob.downloadable_by?(state, current_user)
+
+      path = BetterTogether::Seeds::ExportJob.directory(@platform).join(File.basename(state[:file].to_s))
+      return render_not_found unless path.file?
 
       send_file path, type: 'application/gzip', disposition: 'attachment'
     end

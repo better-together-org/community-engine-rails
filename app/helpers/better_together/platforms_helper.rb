@@ -112,6 +112,12 @@ module BetterTogether
       [[default_label, '']] + steps.map { |bytes| [quota_size_label(bytes), bytes] }
     end
 
+    # Translated model name for a seed type such as "contact_detail".
+    def seed_type_label(type)
+      definition = BetterTogether::Seeds::Registry.ordered.find { |candidate| candidate.name.to_s == type.to_s }
+      definition ? definition.model.model_name.human : type.to_s.humanize
+    end
+
     def feature_gate_catalog
       BetterTogether::FeatureRegistry.all.values
     end

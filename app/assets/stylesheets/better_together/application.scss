@@ -50,6 +50,7 @@
 @use 'resource_toolbar';
 @use 'host_jobs';
 @use 'colour_mode';
+@use 'comments';
 
 @import 'simple_calendar';
 
@@ -91,16 +92,18 @@
   --flash-gap: 0.66rem;
 }
 
+// In the page flow so a message pushes content down instead of covering it; sticky so it stays in view on scroll.
 #flash_messages {
-  position: fixed;
-  width: 100vw;
-  top: calc(var(--nav-height) + var(--flash-gap));
+  display: block;
+  position: sticky;
+  top: var(--nav-height);
   // Above the page content, below the header and its open menus (#main-nav, z-index 1020; hosts often use 1000).
   z-index: 990;
-  transition: top 0.02s ease-out;
   pointer-events: none;
 
   .alert {
+    margin-top: var(--flash-gap);
+    margin-bottom: 0;
     pointer-events: auto;
   }
 }

@@ -8,6 +8,7 @@ erDiagram
   EXT_PERSON o|--o{ AGENT_GRANTS : "granted_by / granted_by_id"
   EXT_NOTICED_EVENT ||--o{ NOTICED_NOTIFICATIONS : "event / event_id"
   EXT_PLATFORM o|--o{ NOTICED_NOTIFICATIONS : "platform / platform_id"
+  EXT_PLATFORM o|--o{ COMMENT_CONFIGS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTACT_DETAILS : "platform / platform_id"
   EXT_PLATFORM o|--o{ CONTENT_SECURITY_FINDINGS : "platform / platform_id"
   CONTENT_SECURITY_ITEMS ||--o{ CONTENT_SECURITY_FINDINGS : "item / item_id"
@@ -80,6 +81,9 @@ erDiagram
   EXT_PLATFORM ||--o{ PLATFORM_TRUSTED_DOMAINS : "platform / platform_id"
   EXT_ROLE ||--o{ PLATFORM_TRUSTED_DOMAINS : "role / role_id"
   EXT_PERSON o|--o{ PLATFORM_TRUSTED_DOMAINS : "created_by / created_by_id"
+  EXT_PLATFORM o|--o{ POST_READ_STATES : "platform / platform_id"
+  EXT_PERSON ||--o{ POST_READ_STATES : "person / person_id"
+  EXT_POST ||--o{ POST_READ_STATES : "post / post_id"
   EXT_PLATFORM o|--o{ QUOTAS : "platform / platform_id"
   EXT_PLATFORM o|--o{ QUOTA_BALANCES : "platform / platform_id"
   QUOTAS ||--o{ QUOTA_BALANCES : "quota / quota_id"
@@ -152,6 +156,7 @@ erDiagram
 
   COMMENT_CONFIGS {
     commentable_id uuid
+    platform_id uuid
     commentable_type string
     permission string
     visibility string
@@ -455,6 +460,13 @@ erDiagram
     role_ceiling_confirmed boolean
   }
 
+  POST_READ_STATES {
+    person_id uuid
+    platform_id uuid
+    post_id uuid
+    last_read_at datetime
+  }
+
   QUOTAS {
     owner_id uuid
     platform_id uuid
@@ -671,6 +683,10 @@ erDiagram
   }
 
   EXT_ROLE {
+    string export_ref
+  }
+
+  EXT_POST {
     string export_ref
   }
 

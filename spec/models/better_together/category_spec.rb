@@ -18,6 +18,15 @@ module BetterTogether # :nodoc:
     end
 
     describe 'color' do
+      it 'touches categorized records when it changes, so cached cards redraw' do
+        category = create(:category)
+        post = create(:better_together_post)
+        post.categories << category
+        post.update_column(:updated_at, 1.day.ago)
+
+        expect { category.update!(color: '#D55E00') }.to(change { post.reload.updated_at })
+      end
+
       it 'is optional' do
         expect(build(:category, color: nil)).to be_valid
       end
@@ -33,7 +42,7 @@ module BetterTogether # :nodoc:
       end
 
       it 'gives readable text for any background' do
-        %w[#ffffff #000000 #0072B2 #E69F00 #6b6b6b].each do |value|
+        %w[#ffffff #000000 #0072B2 #E69F00 #6b6b6b #777777 #7a7a7a].each do |value|
           text = build(:category, color: value).color_text
           expect(ColorContrast.contrast_ratio(value, text)).to be >= 4.5
         end

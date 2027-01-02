@@ -30,6 +30,16 @@ namespace :v1 do # rubocop:disable Metrics/BlockLength
   # Posts
   jsonapi_resources :posts
 
+  # Categories (read and write for category editors)
+  jsonapi_resources :categories, only: %i[index show create update]
+
+  # Replies
+  jsonapi_resources :comments, only: %i[index show create update destroy]
+
+  # Read marks (a person's own)
+  jsonapi_resources :post_read_states, only: %i[index show]
+  post 'post_read_states', to: 'post_read_states#create'
+
   # Conversations
   jsonapi_resources :conversations, only: %i[index show create update]
 

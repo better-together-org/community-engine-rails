@@ -3,7 +3,7 @@
 module BetterTogether
   # Persists view-type preferences in the session
   class ViewPreferencesController < ApplicationController
-    VIEW_TYPES = %w[card table list calendar map].freeze
+    VIEW_TYPES = %w[card table list calendar map topics].freeze
     ALLOWED_KEYS = %w[index_view].freeze
     MAX_PREFERENCES = 10
 
@@ -57,9 +57,18 @@ module BetterTogether
     def respond_with_view_preference
       respond_to do |format|
         format.json { head :ok }
-        format.turbo_stream { redirect_back fallback_location: main_app.root_path, status: :see_other }
-        format.html { redirect_back fallback_location: main_app.root_path, status: :see_other }
+        format.turbo_stream { redirect_to_previous_page }
+        format.html { redirect_to_previous_page }
       end
+    end
+
+    # The referrer carries no fragment, so a tabbed page names the tab to come back to.
+    def redirect_to_previous_page
+      anchor = params[:return_anchor].to_s[/\A[a-z][a-z0-9_-]*\z/]
+      previous = url_from(request.referer)
+      return redirect_to("#{previous}##{anchor}", status: :see_other) if anchor && previous
+
+      redirect_back fallback_location: main_app.root_path, status: :see_other
     end
   end
 end

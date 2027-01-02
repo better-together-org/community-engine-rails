@@ -34,6 +34,11 @@ export default class extends Controller {
     this.close({ focusSummary: true })
   }
 
+  // A chosen item may only change part of the page, so the menu must not stay over it.
+  closeAfterChoice(event) {
+    if (event.target.closest('[role="menuitem"]')) this.close()
+  }
+
   closeOnWindowClick(event) {
     if (!this.element.open || this.element.contains(event.target)) return
 

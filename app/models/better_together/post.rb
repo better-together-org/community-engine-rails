@@ -14,6 +14,7 @@ module BetterTogether
     include Creatable
     include Federatable
     include Identifier
+    include KeepsEvidence
     include Metrics::Shareable
     include Metrics::Viewable
     include Privacy
@@ -62,6 +63,9 @@ module BetterTogether
     # Identifier already enforces slug uniqueness per platform; a global check blocks two platforms
     # from using the same identifier.
     slugged :title, slug_uniqueness: false
+
+    # A refused new post must not come back with its internal id filled in as the slug.
+    after_validation { self.slug = nil if new_record? && errors.any? && slug.present? && slug == id }
 
     searchable pg_search: {
       against: [:identifier],
@@ -121,6 +125,17 @@ module BetterTogether
 
     def to_s
       title
+    end
+
+    def locked?
+      locked_at.present?
+    end
+
+    # Title and body in every language, for safety evidence.
+    def evidence_text
+      I18n.available_locales.filter_map do |locale|
+        Mobility.with_locale(locale) { [title, content&.to_plain_text].compact_blank.join("\n\n").presence }
+      end.uniq.join("\n\n")
     end
 
     def mirrored?

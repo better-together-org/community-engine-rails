@@ -14,6 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= tag.meta name: "direct-upload-token", content: direct_upload_authorization_token %>
+    <%= tag.meta name: "slim-select-placeholder", content: t('better_together.slim_select.placeholder') %>
+    <%= tag.meta name: "slim-select-search", content: t('better_together.slim_select.search') %>
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag 'better_together/application', media: 'all', 'data-turbo-track': 'reload' %>

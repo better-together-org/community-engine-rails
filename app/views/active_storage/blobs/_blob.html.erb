@@ -14,7 +14,7 @@
         through config.action_controller.asset_host. Neither of these dynamic Rails
         routes exists as an object in the CDN's S3 origin, so an asset-host-rewritten
         src 404s/403s there instead of hitting the app. %>
-    <%= tag.img src: image_src %>
+    <%= tag.img src: image_src, alt: blob.try(:caption).presence || blob.filename.to_s %>
   <% end %>
 
   <figcaption class="attachment__caption">

@@ -60,6 +60,12 @@ en:
         recipient: :activerecord.models.recipient
         recipient_type: Recipient type
         seen_at: Seen at
+      better_together/category:
+        color: Color
+        icon: Icon
+        identifier: Identifier
+        position: Position
+        type: Type
       better_together/community:
         creator: :activerecord.models.creator
         host: Host
@@ -407,6 +413,8 @@ en:
         from_path: Old path
         status: Response
         to_path: New path
+      better_together/report:
+        reason: Short summary
       better_together/resource_permission:
         action: Action
         identifier: Identifier
@@ -996,6 +1004,7 @@ en:
       back_to_categories: Back to Categories
       index:
         new_btn_text: New Category
+      plural_title: Categories
       save_category: Save Category
       view_category: View Category
     checklist_item:
@@ -1033,6 +1042,22 @@ en:
         completed_message: Checklist complete
         items_title: Items
         no_items: No items to display
+    color_field:
+      help: 'Six-digit hex code such as #0072B2. Leave empty for no colour.'
+      invalid: 'Enter a colour as # followed by six letters or digits, such as #0072B2.'
+      picker: Pick a colour
+      preview: 'Preview:'
+      preview_name: Category name
+      swatches:
+        blue: Blue
+        green: Green
+        grey: Grey
+        orange: Orange
+        purple: Purple
+        red: Red
+        sky: Sky
+        yellow: Yellow
+      use_color: Use a colour
     color_mode:
       announce:
         dark: 'Colour mode: dark.'
@@ -1059,6 +1084,8 @@ en:
         inherit: Anyone who can view this
     comment_mailer:
       added:
+        answered_intro: 'Someone replied to your comment:'
+        answered_subject: Someone replied to your comment
         greeting: Hello %{recipient_name},
         intro: 'You have a new comment on your content:'
         signature_html: "— The %{platform} team"
@@ -1066,20 +1093,40 @@ en:
         view_link: View comment
     comments:
       accept_agreement_link: accept the content publishing agreement
+      answer: Reply
+      answer_cancel: Cancel reply
+      answering: Replying to %{name}
       delete: Delete comment
       deleted_author: Former member
       denial_reasons:
         community_required: Only community members can comment on this post.
         disabled: Comments are disabled for this post.
+        locked: This discussion is locked. No new replies.
+      edit: Edit reply
+      edited: Edited
       form:
+        edit_label: Edit your reply
         error_summary: This comment could not be posted
         label: Add a comment
         placeholder: Write a comment…
+        save: Save reply
         submit: Post comment
+      hidden: This reply is hidden.
+      hide: Hide reply
+      hide_replies: Hide replies
+      in_reply_to: In reply to %{name}
+      in_reply_to_earlier: In reply to an earlier comment
+      jump_to_unread:
+        one: Jump to the unread reply
+        other: Jump to the first of %{count} unread replies
       publishing_agreement_required_html: You must %{link} before you can comment.
+      removed: This reply was removed.
       report: Report comment
+      restore: Restore reply
       section_heading: Comments
+      show_replies: Show replies
       sign_in_to_comment: Sign in to join the conversation.
+      unread: New
     communities:
       form:
         allow_membership_requests: Allow membership requests
@@ -1100,6 +1147,7 @@ en:
       new:
         title: Communities
       none-yet: None-yet
+      plural_title: Communities
       quota_usage_tab:
         description: How much of this community's storage allowance is currently in
           use.
@@ -3067,6 +3115,7 @@ en:
       title: 404 - Page Not Found
     notifications:
       comment_added:
+        answered_title: "%{commenter_name} replied to your comment"
         body: "%{content}"
         title: "%{commenter_name} commented on your content"
       event_invitation:
@@ -4166,11 +4215,13 @@ en:
         result_count:
           one: "%{count} post"
           other: "%{count} posts"
+        start_topic_btn_text: Start a topic
         table_headers:
           authors: Authors
           categories: Categories
           community: Community
           published: Published
+          replies: Replies
           title: Title
         toggle_filters: Filters
       labels:
@@ -4193,12 +4244,37 @@ en:
         search_button: Search
         search_label: Search
         search_placeholder: Search by title or content...
+      moderation:
+        actions:
+          lock: Lock
+          pin: Pin
+          unlock: Unlock
+          unpin: Unpin
+        lock: Discussion locked.
+        locked: Locked
+        pin: Post pinned.
+        unlock: Discussion unlocked.
+        unpin: Post unpinned.
       new_post: New Post
       none_body: There are no posts to show right now.
       none_title: No posts yet
+      plural_title: Posts
+      posting_in: Posting in %{community}
       published_on: Published %{date}
       robot_authors: Robot Authors
       save_post: Save Post
+      topic:
+        jump_to_unread: Go to the first unread reply
+        last_activity: Last activity
+        new: New
+        pinned: Pinned
+        posters: People in this discussion
+        replies:
+          one: "%{count} reply"
+          other: "%{count} replies"
+        unread:
+          one: "%{count} unread reply"
+          other: "%{count} unread replies"
       updated_on_short: Updated
       view_post: View Post
     primary: Primary
@@ -4629,9 +4705,15 @@ en:
         add_note: Add note
         agreements: Restorative agreements
         back: Back to queue
+        completed_at: Completed at
+        evidence: Earlier versions
+        evidence_hint: Kept when reported content is edited or removed. Visible to
+          safety reviewers only.
         intake: Report intake
         manage: Case management
         notes: Internal notes
+        record_id: Record ID
+        reported_record: Reported record
         title: Safety case
         update_agreement: Update agreement
         update_case: Update case
@@ -4902,6 +4984,9 @@ en:
         short_url: Short URL
         status: Status
         target_url: Target URL
+    slim_select:
+      placeholder: Select a value
+      search: Search...
     social_media_accounts:
       add: Add Social Media Account
       handle: Handle
@@ -5049,6 +5134,7 @@ en:
         list: List
         map: Map
         table: Table
+        topics: Topics
     weather:
       panel:
         current:
@@ -6551,11 +6637,14 @@ en:
       host_dashboard: Host Dashboard
     confirm_delete: Confirm delete
     seed_export:
-      description: 'Download everything this platform owns as a seed packet: content,
-        files, navigation, redirects, roles, and its people and memberships. Sign-in
-        credentials are never included. You can import the packet when provisioning
-        a platform on another host.'
+      description: 'Download the parts of this platform that you can view as a seed
+        packet: content, files, navigation, redirects, roles, people and memberships.
+        Private content you cannot view is left out; the server operator can make
+        a full export. Sign-in credentials are never included. You can import the
+        packet when provisioning a platform on another host.'
       download: Download packet
+      omitted: "%{type}: %{number} left out because something they belong to is not
+        in the packet."
       refresh: Refresh
       start: Prepare export
       started: Export started. This can take a few minutes.

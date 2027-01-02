@@ -1,5 +1,15 @@
 import 'trix'
 
+// Action Text's own upload delegate never dispatches "direct-upload:before-blob-request"
+// (only the file_field controller in Active Storage does), so Trix attachments would be
+// sent without the direct upload token. Dispatch it the same way.
+const attachmentUpload = window.ActionText?.AttachmentUpload
+if (attachmentUpload) {
+  attachmentUpload.prototype.directUploadWillCreateBlobWithXHR = function(xhr) {
+    this.dispatch("before-blob-request", { xhr })
+  }
+}
+
 // Run the function on initial page load
 document.addEventListener('DOMContentLoaded', initializeRichText);
 

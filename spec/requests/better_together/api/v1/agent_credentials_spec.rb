@@ -46,6 +46,24 @@ RSpec.describe 'Agent credentials on the REST API', :no_auth do
     end
   end
 
+  describe 'replies' do
+    let(:grant_scopes) { %w[read write admin] }
+    let(:app_scopes) { 'read write admin' }
+
+    it "cannot rewrite the operator's reply", :aggregate_failures do
+      topic = create(:better_together_post, platform:, privacy: 'public', published_at: 1.day.ago)
+      reply = create(:comment, commentable: topic, creator: operator, platform:, content: 'My words')
+      grant_content_publishing_agreement(operator)
+
+      patch "/api/v1/comments/#{reply.id}",
+            params: { data: { type: 'comments', id: reply.id, attributes: { content: 'Agent words' } } }.to_json,
+            headers: agent_headers(scope: 'read write admin')
+
+      expect(response).to have_http_status(:forbidden)
+      expect(reply.reload.content).to eq('My words')
+    end
+  end
+
   describe 'privilege escalation' do
     let(:grant_scopes) { %w[read] }
 

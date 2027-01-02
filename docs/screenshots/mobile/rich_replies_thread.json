@@ -1,0 +1,60 @@
+{
+  "name": "rich_replies_thread",
+  "device": "mobile",
+  "url": "/en/posts/sample-post-8",
+  "title": "Spring seed swap | Posts | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "rich_replies",
+  "flow": "rich_replies_thread",
+  "source_spec": "./spec/docs_screenshots/better_together/rich_replies_spec.rb",
+  "callouts": [
+    {
+      "selector": ".comment-in-reply-to",
+      "title": "Replying in context",
+      "bullets": [
+        "Answers sit under what they answer, joined by a line",
+        "Each thread can be hidden and shown",
+        "Replies can hold formatting and images"
+      ],
+      "target": {
+        "x": 34.0,
+        "y": 388.703125,
+        "width": 439.0,
+        "height": 21.0,
+        "right": 473.0,
+        "bottom": 409.703125,
+        "center_x": 253.5,
+        "center_y": 399.203125
+      },
+      "avoid": {
+        "x": 34.0,
+        "y": 388.703125,
+        "width": 439.0,
+        "height": 21.0,
+        "right": 473.0,
+        "bottom": 409.703125,
+        "center_x": 253.5,
+        "center_y": 399.203125
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 170,
+        "title_lines": [
+          "Replying in context"
+        ],
+        "body_lines": [
+          "• Answers sit under what they answer,",
+          "joined by a line",
+          "• Each thread can be hidden and shown",
+          "• Replies can hold formatting and",
+          "images"
+        ]
+      }
+    }
+  ]
+}

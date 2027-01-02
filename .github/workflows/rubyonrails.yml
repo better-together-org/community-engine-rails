@@ -150,6 +150,8 @@ jobs:
           - { suite: browser, shard: 2, total: 4, workers: 1 }
           - { suite: browser, shard: 3, total: 4, workers: 1 }
           - { suite: browser, shard: 4, total: 4, workers: 1 }
+          # Stakeholder journeys (spec/journeys): no retries, see docs/development/stakeholder_journeys.md.
+          - { suite: journey, shard: 1, total: 1, workers: 1 }
     # always() is required here: without it, GitHub Actions implicitly ANDs this
     # condition with success() across the whole needs chain, and pr_evidence is
     # *designed* to skip on push events -- silently skipping this job (and
@@ -257,7 +259,14 @@ jobs:
           # Spec files for this shard, balanced by recorded runtime (config/ci/spec_runtimes.json).
           SHARD_FILES=$(python3 bin/ci-spec-shards "$SHARD" "$SHARDS" --kind "$SUITE")
           echo "Suite $SUITE shard $SHARD/$SHARDS: $(wc -w <<< "$SHARD_FILES") spec files"
-          if [[ "$SUITE" == "browser" ]]; then
+          if [[ "$SUITE" == "journey" ]]; then
+            # prspec without file arguments would run the whole suite.
+            if [[ -z "$SHARD_FILES" ]]; then
+              echo "No journey specs yet."
+              exit 0
+            fi
+            TAGS=()
+          elif [[ "$SUITE" == "browser" ]]; then
             TAGS=(--tag js --tag feature --tag system)
           else
             TAGS=(--tag '~js' --tag '~feature' --tag '~system')
@@ -268,8 +277,11 @@ jobs:
             # Last resort: re-run only the failed examples (max 3 rounds, stops early when a
             # round fails the identical set). Rewrites the shard JSON, so the counting below
             # sees 0 failures when everything passed on retry.
-            python3 bin/ci-retry-failures --results "tmp/rspec_results_${SUITE}_shard${SHARD}.json" \
-              >> "$GITHUB_STEP_SUMMARY" || true
+            # Journeys are never retried.
+            if [[ "$SUITE" != "journey" ]]; then
+              python3 bin/ci-retry-failures --results "tmp/rspec_results_${SUITE}_shard${SHARD}.json" \
+                >> "$GITHUB_STEP_SUMMARY" || true
+            fi
             FAILURES=0
             EXAMPLES=0
             LOAD_ERRORS=0

@@ -1,0 +1,20 @@
+<%# locals: (post:) %>
+<% changes = [(post.pinned_at ? :unpin : :pin), (post.locked? ? :unlock : :lock)].select { |change| policy(post).public_send("#{change}?") } %>
+<% if post.pinned_at || post.locked? || changes.any? %>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3 post-moderation">
+    <% if post.pinned_at %>
+      <span class="badge text-bg-secondary post-pinned">
+        <i class="fas fa-thumbtack" aria-hidden="true"></i> <%= t('better_together.posts.topic.pinned') %>
+      </span>
+    <% end %>
+    <% if post.locked? %>
+      <span class="badge text-bg-secondary post-locked">
+        <i class="fas fa-lock" aria-hidden="true"></i> <%= t('better_together.posts.moderation.locked') %>
+      </span>
+    <% end %>
+    <% changes.each do |change| %>
+      <%= button_to t("better_together.posts.moderation.actions.#{change}"), public_send("#{change}_post_path", post.id),
+                    method: :patch, class: 'btn btn-outline-secondary btn-sm', form: { class: "post-#{change}" } %>
+    <% end %>
+  </div>
+<% end %>

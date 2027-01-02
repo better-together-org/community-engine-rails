@@ -1,8 +1,8 @@
 {
   "name": "platform_seed_export",
   "device": "mobile",
-  "url": "/en/platforms/platform-020261a6fc3f50ab0b9e",
-  "title": "Zboncak Group 77fc2c | Platforms | Test Host Community",
+  "url": "/en/platforms/platform-795d32293f17f1dfaa4c",
+  "title": "Kerluke LLC c608bb | Platforms | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "platform_seed_export",
@@ -35,13 +35,21 @@
         "center_x": 113.4609375,
         "center_y": 612.890625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 24,
-        "y": 648.39,
-        "width": 270.0,
-        "height": 210,
-        "score": 628.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 118,
+        "title_lines": [
+          "Download"
+        ],
+        "body_lines": [
+          "• The packet can be imported when",
+          "provisioning a platform on another",
+          "host."
+        ]
       }
     },
     {
@@ -70,13 +78,20 @@
         "center_x": 104.796875,
         "center_y": 643.890625
       },
+      "number": 2,
       "placement": {
-        "side": "right",
-        "x": 185.59,
-        "y": 24,
-        "width": 270.0,
-        "height": 158,
-        "score": 0
+        "side": "below",
+        "x": 20,
+        "y": 1423,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Prepare export"
+        ],
+        "body_lines": [
+          "• Builds a fresh packet. Only the",
+          "newest one is kept."
+        ]
       }
     }
   ]
