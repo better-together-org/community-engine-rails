@@ -350,6 +350,7 @@ uk:
         user: :activerecord.models.user
         user_identification: :activerecord.models.user_identification
       better_together/person_community_membership:
+        ends_at: Дата завершення
         joinable: :activerecord.models.joinable
         lock_version: Версія блокування
         member: :activerecord.models.member
@@ -2308,6 +2309,7 @@ uk:
         listed_hint: Відвідувачі бачать лише опублікованих осіб. Переконайтеся, що
           особа згодна.
         name: Ім’я
+        nav_label: Ради та комітети
         office: Посада
         past_boards: Попередні правління
         person: Особа
@@ -6069,6 +6071,7 @@ uk:
       title: 500 - Внутрішня помилка сервера
     messages:
       accepted: має бути прийнято
+      after_starts_at: має бути пізніше дати початку
       already_confirmed: вже підтверджено, будь ласка, спробуйте увійти
       blank: не може бути пустим
       confirmation: не співпадає з %{attribute}

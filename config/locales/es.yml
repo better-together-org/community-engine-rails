@@ -350,6 +350,7 @@ es:
         user: :activerecord.models.user
         user_identification: :activerecord.models.user_identification
       better_together/person_community_membership:
+        ends_at: Fecha de fin
         joinable: :activerecord.models.joinable
         lock_version: Versión de bloqueo
         member: :activerecord.models.member
@@ -2288,6 +2289,7 @@ es:
         listed_hint: Los visitantes solo ven a las personas publicadas. Confirme que
           la persona está de acuerdo.
         name: Nombre
+        nav_label: Juntas y comités
         office: Cargo
         past_boards: Juntas anteriores
         person: Persona
@@ -6081,6 +6083,7 @@ es:
       title: 500 - Error interno del servidor
     messages:
       accepted: debe ser aceptado
+      after_starts_at: debe ser posterior a la fecha de inicio
       already_confirmed: ya ha sido confirmado, por favor intenta iniciar sesión
       blank: no puede estar en blanco
       confirmation: no coincide con %{attribute}
