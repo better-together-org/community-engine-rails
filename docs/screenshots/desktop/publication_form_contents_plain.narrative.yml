@@ -1,11 +1,11 @@
 ---
-title: Publications
+title: Contents
 audience:
 - content_editor
 journey_step: Add an issue
 callouts:
 - :id: publication_form_contents
-  :title: Publications
+  :title: Contents
   :description: Each article with its pages and contributors.
 accessibility_notes: Every field has a visible label.
 slug: publication_form_contents_plain

@@ -10,38 +10,86 @@
   "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
   "callouts": [
     {
-      "selector": ".pdf-reader-block",
-      "title": "Publications",
+      "selector": ".pdf-reader-block__actions",
+      "title": "The file",
       "bullets": [
-        "Read or download the file; contents link to each article."
+        "Read the file online or download it."
       ],
       "target": {
         "x": 12.0,
-        "y": 164.0,
+        "y": 711.390625,
         "width": 461.0,
-        "height": 573.390625,
+        "height": 38.0,
         "right": 473.0,
-        "bottom": 737.390625,
+        "bottom": 749.390625,
         "center_x": 242.5,
-        "center_y": 450.6953125
+        "center_y": 730.390625
       },
       "avoid": {
         "x": 12.0,
-        "y": 164.0,
+        "y": 711.390625,
         "width": 461.0,
-        "height": 573.390625,
+        "height": 38.0,
         "right": 473.0,
-        "bottom": 737.390625,
+        "bottom": 749.390625,
         "center_x": 242.5,
-        "center_y": 450.6953125
+        "center_y": 730.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 757.39,
-        "width": 270.0,
-        "height": 184,
-        "score": 519.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "The file"
+        ],
+        "body_lines": [
+          "• Read the file online or download it."
+        ]
+      }
+    },
+    {
+      "selector": "#publication-overview",
+      "title": "Contents",
+      "bullets": [
+        "Each article links to its page in the file."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 847.390625,
+        "width": 461.0,
+        "height": 24.0,
+        "right": 473.0,
+        "bottom": 871.390625,
+        "center_x": 242.5,
+        "center_y": 859.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 847.390625,
+        "width": 461.0,
+        "height": 24.0,
+        "right": 473.0,
+        "bottom": 871.390625,
+        "center_x": 242.5,
+        "center_y": 859.390625
+      },
+      "number": 2,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1371,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Contents"
+        ],
+        "body_lines": [
+          "• Each article links to its page in the",
+          "file."
+        ]
       }
     }
   ]

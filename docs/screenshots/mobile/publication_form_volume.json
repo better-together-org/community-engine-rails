@@ -10,38 +10,44 @@
   "source_spec": "./spec/docs_screenshots/better_together/publication_forms_spec.rb",
   "callouts": [
     {
-      "selector": ".publication-form-actions",
-      "title": "Publications",
+      "selector": "#publication_volume_number",
+      "title": "Volume number",
       "bullets": [
         "The next number is filled in."
       ],
       "target": {
         "x": 12.0,
-        "y": 1043.390625,
+        "y": 205.390625,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 1081.390625,
+        "bottom": 243.390625,
         "center_x": 242.5,
-        "center_y": 1062.390625
+        "center_y": 224.390625
       },
       "avoid": {
         "x": 12.0,
-        "y": 1043.390625,
+        "y": 205.390625,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 1081.390625,
+        "bottom": 243.390625,
         "center_x": 242.5,
-        "center_y": 1062.390625
+        "center_y": 224.390625
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 891.39,
-        "width": 270.0,
-        "height": 132,
-        "score": 1043.390625
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Volume number"
+        ],
+        "body_lines": [
+          "• The next number is filled in."
+        ]
       }
     }
   ]

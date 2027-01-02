@@ -10,38 +10,45 @@
   "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
   "callouts": [
     {
-      "selector": "#publication-contributors-tab",
-      "title": "Publications",
+      "selector": "#publication-contributors",
+      "title": "Contributors",
       "bullets": [
         "Who worked on each page, with a picture of the page."
       ],
       "target": {
-        "x": 121.328125,
-        "y": 761.390625,
-        "width": 162.71875,
-        "height": 42.0,
-        "right": 284.046875,
-        "bottom": 803.390625,
-        "center_x": 202.6875,
-        "center_y": 782.390625
+        "x": 12.0,
+        "y": 847.390625,
+        "width": 461.0,
+        "height": 253.703125,
+        "right": 473.0,
+        "bottom": 1101.09375,
+        "center_x": 242.5,
+        "center_y": 974.2421875
       },
       "avoid": {
-        "x": 121.328125,
-        "y": 761.390625,
-        "width": 162.71875,
-        "height": 42.0,
-        "right": 284.046875,
-        "bottom": 803.390625,
-        "center_x": 202.6875,
-        "center_y": 782.390625
+        "x": 12.0,
+        "y": 847.390625,
+        "width": 461.0,
+        "height": 253.703125,
+        "right": 473.0,
+        "bottom": 1101.09375,
+        "center_x": 242.5,
+        "center_y": 974.2421875
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 67.69,
-        "y": 583.39,
-        "width": 270.0,
-        "height": 158,
-        "score": 761.390625
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Contributors"
+        ],
+        "body_lines": [
+          "• Who worked on each page, with a",
+          "picture of the page."
+        ]
       }
     }
   ]

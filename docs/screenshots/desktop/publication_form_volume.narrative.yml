@@ -1,11 +1,11 @@
 ---
-title: Publications
+title: Volume number
 audience:
 - content_editor
 journey_step: Add an issue
 callouts:
 - :id: publication_form_volume
-  :title: Publications
+  :title: Volume number
   :description: The next number is filled in.
 accessibility_notes: Every field has a visible label.
 slug: publication_form_volume

@@ -1,11 +1,11 @@
 ---
-title: Publications
+title: Contributors
 audience:
 - public
 journey_step: Read an issue
 callouts:
 - :id: publication_contributors
-  :title: Publications
+  :title: Contributors
   :description: Who worked on each page, with a picture of the page.
 accessibility_notes: Headings, breadcrumbs and links are keyboard reachable.
 slug: publication_contributors_plain

@@ -1,7 +1,7 @@
 {
   "name": "profile_contribution_tabs",
   "device": "mobile",
-  "url": "/en/p/person-d11e951b2e3d40a2ee3c",
+  "url": "/en/p/person-6a1cb4e360f49f1f0615",
   "title": "Ann Writer | People | Test Host Community",
   "locale": "en",
   "role": "visitor",
@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 542.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 582.39,
-        "width": 270.0,
-        "height": 184,
-        "score": 694.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Contribution tabs"
+        ],
+        "body_lines": [
+          "• Each kind of contribution has its own",
+          "tab, named with its count."
+        ]
       }
     }
   ]

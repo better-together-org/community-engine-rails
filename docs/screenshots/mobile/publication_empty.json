@@ -10,38 +10,44 @@
   "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb",
   "callouts": [
     {
-      "selector": "h1",
-      "title": "Publications",
+      "selector": ".container p.text-body-secondary",
+      "title": "No issues yet",
       "bullets": [
         "Shown before the first issue."
       ],
       "target": {
         "x": 12.0,
-        "y": 164.0,
+        "y": 223.390625,
         "width": 476.0,
-        "height": 35.390625,
+        "height": 24.0,
         "right": 488.0,
-        "bottom": 199.390625,
+        "bottom": 247.390625,
         "center_x": 250.0,
-        "center_y": 181.6953125
+        "center_y": 235.390625
       },
       "avoid": {
         "x": 12.0,
-        "y": 164.0,
+        "y": 223.390625,
         "width": 476.0,
-        "height": 35.390625,
+        "height": 24.0,
         "right": 488.0,
-        "bottom": 199.390625,
+        "bottom": 247.390625,
         "center_x": 250.0,
-        "center_y": 181.6953125
+        "center_y": 235.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 219.39,
-        "width": 270.0,
-        "height": 132,
-        "score": 1057.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "No issues yet"
+        ],
+        "body_lines": [
+          "• Shown before the first issue."
+        ]
       }
     }
   ]

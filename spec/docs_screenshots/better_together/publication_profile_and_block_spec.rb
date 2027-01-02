@@ -33,15 +33,15 @@ RSpec.describe 'Documentation screenshots for publication credits and the issues
 
   after { Current.platform = nil }
 
-  def capture(name, selector: nil, bullet: nil, &)
+  def capture(name, selector: nil, bullet: nil, title: nil, &)
     metadata = { locale:, role: 'platform_manager', feature_set: 'publications', flow: name,
                  source_spec: self.class.metadata[:file_path] }
     annotation = {}
     if selector
       annotation = {
-        callouts: [{ id: name, selector:, title: 'Publications', bullets: [bullet] }],
-        narrative: { title: 'Publications', audience: %w[community_member platform_organizer],
-                     journey_step: bullet, callouts: [{ id: name, title: 'Publications', description: bullet }],
+        callouts: [{ id: name, selector:, title:, bullets: [bullet] }],
+        narrative: { title:, audience: %w[community_member platform_organizer],
+                     journey_step: bullet, callouts: [{ id: name, title:, description: bullet }],
                      accessibility_notes: 'Lists and headings keep their order for screen readers.' }
       }
     end
@@ -57,6 +57,7 @@ RSpec.describe 'Documentation screenshots for publication credits and the issues
   def show_profile
     capybara_login_as_platform_manager
     visit better_together.person_path(records[:writer], locale:)
+    disable_transitions
     find('#contributions-tab').click
     expect(page).to have_css('.profile-publication-credit', wait: 10)
     scroll_to_css('#profileTabs')
@@ -90,16 +91,17 @@ RSpec.describe 'Documentation screenshots for publication credits and the issues
 
   {
     'publication_profile_credits' => [:show_profile, '.profile-publication-credits',
-                                      'Issues and articles the viewer may read, with the roles held.'],
+                                      'Issues and articles the viewer may read, with the roles held.',
+                                      'Publication credits'],
     'publication_issues_block' => [:show_block, '.publication-issues-block-collection',
-                                   'The latest published issues of one publication.'],
+                                   'The latest published issues of one publication.', 'Latest issues'],
     'publication_issues_block_editor' => [:show_editor, '.publication-issues-block-fields',
-                                          'Choose the publication and how many issues to show.'],
+                                          'Choose the publication and how many issues to show.', 'Block settings'],
     'publication_issues_block_picker' => [:show_picker, 'a[href*="PublicationIssuesBlock"]',
-                                          'The new block among the others.']
-  }.each do |name, (show, selector, bullet)|
+                                          'The new block among the others.', 'Publication issues block']
+  }.each do |name, (show, selector, bullet, title)|
     it "captures #{name}" do # rubocop:disable RSpec/NoExpectationExample
-      capture(name, selector:, bullet:) { send(show) }
+      capture(name, selector:, bullet:, title:) { send(show) }
     end
 
     it "captures #{name} plain" do # rubocop:disable RSpec/NoExpectationExample

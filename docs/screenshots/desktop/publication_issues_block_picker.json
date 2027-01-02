@@ -11,7 +11,7 @@
   "callouts": [
     {
       "selector": "a[href*=\"PublicationIssuesBlock\"]",
-      "title": "Publications",
+      "title": "Publication issues block",
       "bullets": [
         "The new block among the others."
       ],
@@ -35,13 +35,20 @@
         "center_x": 193.125,
         "center_y": 1001.390625
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 374.25,
-        "y": 935.39,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 1085.75
+        "height": 92,
+        "title_lines": [
+          "Publication issues block"
+        ],
+        "body_lines": [
+          "• The new block among the",
+          "others."
+        ]
       }
     }
   ]

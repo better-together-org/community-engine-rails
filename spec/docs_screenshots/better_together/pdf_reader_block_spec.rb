@@ -12,6 +12,8 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
                type: :feature do
   include BetterTogether::CapybaraFeatureHelpers
 
+  let(:open_picker_selector) { '.ss-content[class*="ss-open"]' }
+
   let(:locale) { I18n.default_locale }
   let(:host_platform) do
     configure_host_platform.tap { |platform| platform.update!(privacy: 'public', host_url: 'http://www.example.com') }
@@ -45,15 +47,15 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
 
   after { Current.platform = nil }
 
-  # Narrow screens follow the link to the full-window viewer, so only wide ones open it on the page.
+  # Wide screens open the reader on the page; narrow ones follow the link to the full-window viewer.
+  # rubocop:disable-next Metrics/AbcSize
   def show
     visit "/#{locale}/#{page_record.slug}"
     expect(page).to have_css('.pdf-reader-block[data-ready]', wait: 10)
-    open_reader if page.evaluate_script('window.innerWidth') > 700
-  end
-
-  def open_reader
+    narrow = page.evaluate_script('window.innerWidth') <= 700
     click_link 'Read online'
+    return expect(page).to have_css('#viewerContainer .textLayer span', wait: 20) if narrow
+
     within_frame(find('.pdf-reader-block__frame iframe')) { expect(page).to have_css('.textLayer span', wait: 20) }
     page.execute_script("document.querySelector('.pdf-reader-block').scrollIntoView({block: 'start', behavior: 'instant'})")
     page.execute_script("window.scrollBy({top: -60, behavior: 'instant'})")
@@ -70,27 +72,29 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
 
   def open_picker
     find('.pdf-reader-block-fields .ss-main').click
-    sleep 1
+    expect(page).to have_css(open_picker_selector, text: 'Imported newsletter, issue 1', wait: 10)
   end
 
-  def capture(name, **, &)
+  def capture(name, device: :both, **, &)
     BetterTogether::CapybaraScreenshotEngine.capture(
-      name, device: :both,
+      name, device:,
             metadata: { locale:, role: 'guest', feature_set: 'pdf_reader_block', flow: name,
                         source_spec: self.class.metadata[:file_path] },
             **, &
     )
   end
 
+  def capture_reader(device, selector, bullet)
+    callouts = [{ id: 'reader', selector:, title: 'PDF reader', bullets: [bullet] }]
+    narrative = { title: 'PDF reader block', audience: %w[community_member platform_organizer], journey_step: 'Read a PDF',
+                  callouts: [{ id: 'reader', title: 'PDF reader', description: bullet }],
+                  accessibility_notes: 'The button reports whether the reader is open and the frame is titled.' }
+    capture('pdf_reader_block', device:, callouts:, narrative:) { show }
+  end
+
   it 'captures the reader' do # rubocop:disable RSpec/NoExpectationExample
-    bullet = 'Read on the page, download, or go full screen.'
-    capture('pdf_reader_block',
-            callouts: [{ id: 'actions', selector: '.pdf-reader-block__actions', title: 'PDF reader', bullets: [bullet] }],
-            narrative: { title: 'PDF reader block', audience: %w[community_member platform_organizer],
-                         journey_step: 'Read a PDF', callouts: [{ id: 'actions', title: 'PDF reader', description: bullet }],
-                         accessibility_notes: 'The button reports whether the reader is open and the frame is titled.' }) do
-      show
-    end
+    capture_reader(:desktop, '.pdf-reader-block__actions', 'Read on the page, download, or go full screen.')
+    capture_reader(:mobile, '#viewerContainer', 'On a narrow screen the file fills the window.')
   end
 
   it 'captures the plain reader' do # rubocop:disable RSpec/NoExpectationExample
@@ -98,6 +102,8 @@ RSpec.describe 'Documentation screenshots for the PDF reader block', # rubocop:d
   end
 
   it 'captures the file picker on the block editor' do # rubocop:disable RSpec/NoExpectationExample
-    capture(ENV.fetch('PICKER_SHOT', 'pdf_reader_block_picker')) { visit_picker }
+    bullet = 'Files on the platform, including imported ones, can be chosen.'
+    capture(ENV.fetch('PICKER_SHOT', 'pdf_reader_block_picker'),
+            callouts: [{ id: 'picker', selector: open_picker_selector, title: 'File picker', bullets: [bullet] }]) { visit_picker }
   end
 end

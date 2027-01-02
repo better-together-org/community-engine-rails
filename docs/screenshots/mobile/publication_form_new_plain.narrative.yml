@@ -1,11 +1,11 @@
 ---
-title: Publications
+title: Community
 audience:
 - content_editor
 journey_step: Add an issue
 callouts:
 - :id: publication_form_new
-  :title: Publications
+  :title: Community
   :description: A publication belongs to a community.
 accessibility_notes: Every field has a visible label.
 slug: publication_form_new_plain

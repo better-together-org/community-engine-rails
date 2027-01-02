@@ -27,9 +27,9 @@ RSpec.describe 'Documentation screenshots for profile contribution tabs', # rubo
 
   def open_profile
     visit better_together.person_path(records[:writer], locale: I18n.default_locale)
+    disable_transitions
     find('#contributions-tab').click
     expect(page).to have_css('#contributions.show .profile-contribution-tabs')
-    page.execute_script("document.getElementById('contributions').classList.remove('fade')")
     page.execute_script("document.querySelector('.profile-contribution-tabs').scrollIntoView({block: 'center'})")
   end
 

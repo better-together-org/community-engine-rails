@@ -1,7 +1,7 @@
 {
   "name": "contribution_fields_post",
   "device": "desktop",
-  "url": "/en/posts/sample-post-1/edit",
+  "url": "/en/posts/sample-post-2/edit",
   "title": "Edit Post | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -35,13 +35,20 @@
         "center_x": 384.5,
         "center_y": 728.09375
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 732.5,
-        "y": 649.09,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 727.5
+        "height": 92,
+        "title_lines": [
+          "Contributor"
+        ],
+        "body_lines": [
+          "• Search for a person, choose a",
+          "role and, if useful, the pages."
+        ]
       }
     }
   ]

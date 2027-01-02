@@ -1,11 +1,11 @@
 ---
-title: Publications
+title: No publications
 audience:
 - public
 journey_step: Read an issue
 callouts:
 - :id: publications_empty
-  :title: Publications
+  :title: No publications
   :description: Shown when there is nothing to read.
 accessibility_notes: Headings, breadcrumbs and links are keyboard reachable.
 slug: publications_empty
