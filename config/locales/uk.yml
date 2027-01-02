@@ -928,6 +928,8 @@ uk:
         no_script: Для цієї сторінки потрібен JavaScript. Документ API також доступний
           у форматі YAML.
         open_document: Відкрити документ
+        platform_link: Повернутися на платформу
+        reference_link: Довідник API
         servers_label: Сервери
         skip_to_content: Перейти до вмісту
         title: Довідник API

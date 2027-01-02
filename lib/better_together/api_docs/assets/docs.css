@@ -24,6 +24,9 @@ body.api-docs { margin: 0; background: #fff; color: #212529; font-family: system
   color: #4a4a4a;
 }
 
+/* Long schema names must wrap, or the page scrolls sideways on a phone. */
+.swagger-ui .json-schema-2020-12__title { overflow-wrap: anywhere; }
+
 /* MCP tool reference */
 .api-docs-tools { max-width: 1460px; margin: 0 auto; padding: 0 20px 2rem; }
 .api-docs-tool { border-top: 1px solid #ced4da; padding: 1rem 0; }

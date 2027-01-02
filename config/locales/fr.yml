@@ -945,6 +945,8 @@ fr:
         no_script: Cette page nécessite JavaScript. Le document de l'API est aussi
           disponible au format YAML.
         open_document: Ouvrir le document
+        platform_link: Retour à la plateforme
+        reference_link: Référence de l’API
         servers_label: Serveurs
         skip_to_content: Aller au contenu
         title: Référence de l'API
