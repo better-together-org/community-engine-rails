@@ -30,7 +30,8 @@
       <% end %>
     </ul>
 
-    <% if platform_header_nav_area %>
+    <% show_alerts_link = BetterTogether::HazardAlerts.enabled? %>
+    <% if platform_header_nav_area || show_alerts_link %>
       <!-- Toggler for mobile view -->
       <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#headerNav" aria-controls="headerNav" aria-expanded="false" aria-label="<%= t('navbar.toggle_navigation') %>">
         <span class="navbar-toggler-icon"></span>
@@ -43,6 +44,16 @@
       <!-- Right-aligned nav items -->
       <%= cache nav_fragment_cache_key('platform_header_nav', nav_areas: [platform_header_nav_area]) do %>
         <%= render_platform_header_nav_items %>
+      <% end %>
+      <% if show_alerts_link %>
+        <ul class="navbar-nav text-center">
+          <li class="nav-item">
+            <% on_alerts = current_page?(better_together.hazard_alerts_path) %>
+            <%= link_to t('better_together.hazard_alerts.page.heading'), better_together.hazard_alerts_path,
+                        id: 'hazard-alerts-nav-link', class: "nav-link #{'active' if on_alerts}",
+                        aria: { current: ('page' if on_alerts) }, data: { turbo_frame: '_top' } %>
+          </li>
+        </ul>
       <% end %>
     </div>
   </nav>

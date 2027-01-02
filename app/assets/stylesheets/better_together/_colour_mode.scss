@@ -26,3 +26,16 @@
 // Block picker tiles: a tile and glyph pair that inverts with the mode and keeps AA contrast.
 .bt-picker-tile { color: var(--bs-tertiary-bg); }
 .bt-picker-glyph { color: var(--bs-body-color); }
+
+// Bootstrap's red and grey outline buttons are under 4.5:1 on the dark page; use its lighter text shades.
+[data-bs-theme='dark'] {
+  .btn-outline-danger {
+    --bs-btn-color: var(--bs-danger-text-emphasis);
+    --bs-btn-border-color: var(--bs-danger-text-emphasis);
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: var(--bs-secondary-text-emphasis);
+    --bs-btn-border-color: var(--bs-secondary-text-emphasis);
+  }
+}

@@ -257,7 +257,9 @@ module BetterTogether
                       end
 
       # Use I18n to build the message
-      message = I18n.t("pundit.errors.#{action_name}", resource: resource_name.humanize)
+      # A headless policy's record is a Symbol, which names nothing a person would recognise.
+      key = exception.record.is_a?(Symbol) ? 'headless' : action_name
+      message = I18n.t("pundit.errors.#{key}", resource: resource_name.humanize)
 
       if request.format.turbo_stream?
         flash.now[:error] = message # Use flash.now for Turbo Stream requests

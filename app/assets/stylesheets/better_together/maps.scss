@@ -57,6 +57,7 @@
 }
 
 .map.hazard-alerts-map { min-height: 320px; }
+.map.hazard-alerts-map path.leaflet-interactive:focus-visible { outline: 3px solid #0d6efd; }
 .hazard-alerts-swatch {
   display: inline-block; width: 1em; height: 1em; vertical-align: text-bottom; border: 1px solid #212529;
 }

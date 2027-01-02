@@ -23,5 +23,18 @@
     </ul>
   <% end %>
 
+  <% if @settlements.any? %>
+    <nav id="hazard-alerts-settlements" class="mb-3" aria-labelledby="hazard-alerts-settlements-heading">
+      <h2 id="hazard-alerts-settlements-heading" class="h5"><%= t('better_together.hazard_alerts.page.by_community') %></h2>
+      <ul class="list-inline mb-0">
+        <% @settlements.each do |settlement| %>
+          <li class="list-inline-item">
+            <%= link_to settlement.name, geography_settlement_path(settlement), class: 'hazard-alerts-settlement-link' %>
+          </li>
+        <% end %>
+      </ul>
+    </nav>
+  <% end %>
+
   <%= render 'better_together/hazard_alerts/sources', sources: @region.sources %>
 </div>
