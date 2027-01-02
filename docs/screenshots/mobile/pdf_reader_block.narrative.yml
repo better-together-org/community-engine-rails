@@ -5,9 +5,9 @@ audience:
 - platform_organizer
 journey_step: Read a PDF
 callouts:
-- :id: actions
+- :id: reader
   :title: PDF reader
-  :description: Read on the page, download, or go full screen.
+  :description: On a narrow screen the file fills the window.
 accessibility_notes: The button reports whether the reader is open and the frame is
   titled.
 slug: pdf_reader_block

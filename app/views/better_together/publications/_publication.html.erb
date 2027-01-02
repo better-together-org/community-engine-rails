@@ -1,0 +1,13 @@
+<%# locals: (publication:) %>
+<article class="card h-100" id="<%= dom_id(publication) %>">
+  <% if publication.cover_image.attached? %>
+    <%= cover_image_tag(publication, class: 'card-img-top', alt: '', width: 600, height: 400,
+                                     style: 'object-fit: cover; height: 12rem;') %>
+  <% end %>
+  <div class="card-body">
+    <h2 class="h5 card-title">
+      <%= link_to publication.title, publication_page_path(publication), class: 'stretched-link' %>
+    </h2>
+    <p class="card-text text-body-secondary"><%= publication_summary(publication.description) %></p>
+  </div>
+</article>

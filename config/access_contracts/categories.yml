@@ -1,0 +1,54 @@
+# Access contract: categories subsystem (the shared taxonomy and its colours).
+# Names and colours also appear as chips on posts and events; those follow the post and event contracts.
+subsystem: categories
+title: Categories
+summary: The categories posts, events and pages are filed under, and who may change them.
+
+policy_pattern: ^category$
+deferred_policies: {}
+
+controllers:
+  - better_together/categories
+  - better_together/api/v1/categories
+controller_allowlist: {}
+
+decisions: {}
+opt_in_permissions: {}
+
+resources:
+  category:
+    model: BetterTogether::Category
+    policy: BetterTogether::CategoryPolicy
+    classification: system
+    title: Category
+    states: [public]
+    permissions: [manage_platform_settings, manage_platform]
+    controllers: [better_together/categories, better_together/api/v1/categories]
+    rules:
+      - {id: taxonomy_manager, question: "Does the actor hold manage_platform or manage_platform_settings on the category's platform?", on_yes: allow}
+      - {id: default_deny, question: "Nothing above matched", on_yes: deny}
+    actions:
+      index:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: taxonomy_manager, reason: "The people who run the platform keep its taxonomy."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else edits the shared taxonomy."}
+      show:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: taxonomy_manager, reason: "The people who run the platform keep its taxonomy."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else edits the shared taxonomy."}
+      create:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: taxonomy_manager, reason: "The people who run the platform keep its taxonomy."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else edits the shared taxonomy."}
+      update:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {personas: [platform_manager, platform_steward], outcome: allow, rule: taxonomy_manager, reason: "The people who run the platform keep its taxonomy."}
+          - {outcome: deny, rule: default_deny, reason: "Nobody else edits the shared taxonomy."}
+      scope:
+        rows:
+          - {personas: [record_owner, blocked_user], outcome: na}
+          - {outcome: allow, rule: taxonomy_manager, reason: "The policy scope holds every category of the platform; screens and the API gate it with index."}

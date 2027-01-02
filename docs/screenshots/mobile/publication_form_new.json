@@ -1,0 +1,54 @@
+{
+  "name": "publication_form_new",
+  "device": "mobile",
+  "url": "/en/publications/new",
+  "title": "New publication | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "manage_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_forms_spec.rb",
+  "callouts": [
+    {
+      "selector": "#publication_community_id",
+      "title": "Community",
+      "bullets": [
+        "A publication belongs to a community."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 205.390625,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 243.390625,
+        "center_x": 242.5,
+        "center_y": 224.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 205.390625,
+        "width": 461.0,
+        "height": 38.0,
+        "right": 473.0,
+        "bottom": 243.390625,
+        "center_x": 242.5,
+        "center_y": 224.390625
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "Community"
+        ],
+        "body_lines": [
+          "• A publication belongs to a community."
+        ]
+      }
+    }
+  ]
+}

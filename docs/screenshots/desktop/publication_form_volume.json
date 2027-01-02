@@ -1,0 +1,54 @@
+{
+  "name": "publication_form_volume",
+  "device": "desktop",
+  "url": "/en/publications/field-notes/volumes/new",
+  "title": "New volume | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "publications",
+  "flow": "manage_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_forms_spec.rb",
+  "callouts": [
+    {
+      "selector": "#publication_volume_number",
+      "title": "Volume number",
+      "bullets": [
+        "The next number is filled in."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 216.0,
+        "width": 640.0,
+        "height": 38.0,
+        "right": 712.0,
+        "bottom": 254.0,
+        "center_x": 392.0,
+        "center_y": 235.0
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 216.0,
+        "width": 640.0,
+        "height": 38.0,
+        "right": 712.0,
+        "bottom": 254.0,
+        "center_x": 392.0,
+        "center_y": 235.0
+      },
+      "number": 1,
+      "placement": {
+        "side": "right",
+        "x": 1460,
+        "y": 20,
+        "width": 380,
+        "height": 66,
+        "title_lines": [
+          "Volume number"
+        ],
+        "body_lines": [
+          "• The next number is filled in."
+        ]
+      }
+    }
+  ]
+}

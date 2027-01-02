@@ -31,6 +31,6 @@ RSpec.describe 'PDF reader block DOM contract', type: :request do # rubocop:disa
                              "[aria-expanded='false'][aria-controls='#{frame}']")
     expect(root).to have_css("##{frame}[data-better_together--pdf-reader-target='frame']", visible: :all)
     expect(root).to have_css('button.pdf-reader-block__fullscreen[hidden]', visible: :all)
-    expect(root).to have_css('a.pdf-reader-block__download')
+    expect(root).to have_css('a.pdf-reader-block__download', text: /\ADownload PDF \(.+\)\z/, normalize_ws: true)
   end
 end

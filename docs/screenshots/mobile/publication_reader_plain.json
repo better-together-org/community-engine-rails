@@ -1,0 +1,11 @@
+{
+  "name": "publication_reader_plain",
+  "device": "mobile",
+  "url": "/bt-pdfjs/6.5.438/web/viewer.html?file=%2Ff%2Ff0a25edb-04f9-490a-ab4b-f81ab1e1a0b7%3Flocale%3Den",
+  "title": "issue.pdf",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb"
+}

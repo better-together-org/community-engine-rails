@@ -1,0 +1,12 @@
+---
+title: Community
+audience:
+- content_editor
+journey_step: Add an issue
+callouts:
+- :id: publication_form_new
+  :title: Community
+  :description: A publication belongs to a community.
+accessibility_notes: Every field has a visible label.
+slug: publication_form_new_plain
+device: desktop

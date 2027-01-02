@@ -1,0 +1,11 @@
+flowchart TD
+  A[Writer opens a page or post form] --> B[Adds a contributor]
+  B --> C{Person or robot?}
+  C -- Person --> D[Searches by name; only people the writer may view are offered]
+  C -- Robot --> E[Picks from this platform's robots]
+  D --> F[Chooses a role and, optionally, page numbers]
+  E --> F
+  F --> G[Saves the record]
+  G --> H{Listed twice in one role, or page text invalid?}
+  H -- Yes --> I[Form shows the error; nothing is saved]
+  H -- No --> J[Credit saved on the record's platform]

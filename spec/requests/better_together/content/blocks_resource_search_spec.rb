@@ -84,18 +84,94 @@ RSpec.describe 'Content Blocks Resource Search' do
       end
     end
 
-    context 'when not authorized', :as_user do
-      it 'returns not found status' do
-        # Same routing-layer gate as above: a signed-in non-manager also fails the
-        # `authenticated :user, ->(u) { u.permitted_to?('manage_platform') }` match,
-        # so the route 404s instead of reaching the controller's `authorize` call
-        # (which would otherwise be the source of a 403).
+    context 'when signed in without any writing role', :as_user do
+      it 'is refused' do
         get better_together.resource_search_content_blocks_path(
-          resource_class: 'BetterTogether::Community',
-          locale: I18n.default_locale
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
         )
 
-        expect(response).to have_http_status(:not_found)
+        expect(response).not_to have_http_status(:ok)
+      end
+    end
+
+    context 'when credited as an editor of a page', :as_user do
+      let(:editor) { BetterTogether::User.find_by(email: 'user@example.test').person }
+      let!(:visible_person) { create(:better_together_person, name: 'Visible Writer', privacy: 'public') }
+      let!(:hidden_person) { create(:better_together_person, name: 'Hidden Writer', privacy: 'private') }
+
+      before { BetterTogether::Authorship.create!(authorable: create(:better_together_page), author: editor, role: 'editor') }
+
+      it 'searches people, returning only those the editor may view (AC-P6, AC-P10)' do
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', search: 'Writer', locale: I18n.default_locale
+        )
+
+        expect(response).to have_http_status(:ok)
+        values = JSON.parse(response.body).pluck('value')
+        expect(values).to include(visible_person.id)
+        expect(values).not_to include(hidden_person.id)
+      end
+
+      it "lets a sub-community's content manager search for people" do
+        manager = create(:better_together_user, :confirmed)
+        community = create(:better_together_community, platform: BetterTogether::Platform.find_by(host: true))
+        BetterTogether::PersonCommunityMembership.create!(
+          joinable: community, member: manager.person, status: 'active',
+          role: BetterTogether::Role.find_default('community_organizer', platform: community.platform)
+        )
+        logout
+        login(manager.email, manager.password)
+
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
+        )
+
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "refuses someone who only manages another platform's community" do
+        other = create(:better_together_platform)
+        community = create(:better_together_community, platform: other)
+        manager = create(:better_together_user, :confirmed)
+        BetterTogether::PersonCommunityMembership.create!(
+          joinable: community, member: manager.person, status: 'active',
+          role: BetterTogether::Role.find_default('community_organizer', platform: other)
+        )
+        logout
+        login(manager.email, manager.password)
+
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
+        )
+
+        expect(response).not_to have_http_status(:ok)
+      end
+
+      it 'does not search image blocks, whose pages the editor may not be able to open' do
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Content::Image', locale: I18n.default_locale
+        )
+
+        expect(response).not_to have_http_status(:ok)
+      end
+
+      it 'lists people by name before anything is typed' do
+        create(:better_together_person, name: 'Aaron First', privacy: 'public')
+
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', locale: I18n.default_locale
+        )
+
+        names = JSON.parse(response.body).pluck('text').map { |text| text.split(' - ').first }
+        expect(names.index('Aaron First')).to be < names.index('Visible Writer')
+      end
+
+      it 'labels a person found by handle with their name' do
+        get better_together.resource_search_content_blocks_path(
+          resource_class: 'BetterTogether::Person', search: visible_person.identifier, locale: I18n.default_locale
+        )
+
+        expect(JSON.parse(response.body).pluck('text')).to include(a_string_including('Visible Writer'))
       end
     end
   end

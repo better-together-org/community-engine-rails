@@ -26,3 +26,32 @@
 // Block picker tiles: a tile and glyph pair that inverts with the mode and keeps AA contrast.
 .bt-picker-tile { color: var(--bs-tertiary-bg); }
 .bt-picker-glyph { color: var(--bs-body-color); }
+
+// Primary-coloured outline text is unreadable on a dark background.
+[data-bs-theme='dark'] .pdf-reader-block .btn-outline-primary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-secondary-color);
+}
+
+// The reader's grey outline buttons are too faint on a dark background.
+[data-bs-theme='dark'] .pdf-reader-block .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-secondary-color);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+}
+
+// The same for the grey and primary outline buttons on the publication forms.
+[data-bs-theme='dark'] form[id*='publication_'] {
+  .btn-outline-primary,
+  .btn-outline-secondary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--bs-secondary-color);
+  }
+}
+
+// On a phone the issue reader takes the full width, so the viewer's toolbar fits.
+@media (max-width: 575.98px) {
+  .publication-issue-page .pdf-reader-block__frame {
+    margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+  }
+}

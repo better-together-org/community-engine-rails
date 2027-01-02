@@ -11,6 +11,7 @@ module BetterTogether
     # blobs and a MANIFEST.json, so Seeds::Plant can rebuild the platform on another host. Only registered
     # seed types are written, only rows owned by the platform, and no credentials, tokens or secrets.
     # Rows that point at something outside the packet (for example a person on another platform) are left out.
+    # With a viewer (the web export), member content is limited to what that user's policy scopes return.
     class PlatformExport
       Result = Data.define(:path, :counts, :warnings)
 
@@ -21,11 +22,12 @@ module BetterTogether
         new(...).call
       end
 
-      def initialize(platform:, destination:, include_people: true, created_by: 'platform export')
+      def initialize(platform:, destination:, include_people: true, created_by: 'platform export', viewer: nil)
         @platform = platform
         @root = Pathname.new(destination.to_s).expand_path
         @include_people = include_people
         @created_by = created_by
+        @viewer = viewer
         @warnings = []
         @counts = {}
         @keys = {}
@@ -57,6 +59,16 @@ module BetterTogether
       end
 
       def scope_for(definition)
+        rows = owned_rows(definition)
+        return rows unless @viewer && definition.viewer_scoped
+
+        return definition.viewer_scoped.call(rows, @viewer, @platform) if definition.viewer_scoped.respond_to?(:call)
+
+        visible = Pundit.policy_scope!(@viewer, definition.model)
+        rows.where(id: visible.reorder(nil).reselect(definition.model.arel_table[:id]))
+      end
+
+      def owned_rows(definition)
         return definition.hook(:export_scope).call(@platform) if definition.hook(:export_scope)
 
         model = definition.model
@@ -73,13 +85,29 @@ module BetterTogether
       end
 
       def write_type(definition, records)
-        entries = records.filter_map { |record| entry_for(definition, record) }
+        # A record left out loses its key, so nothing written after it can point at it.
+        kept = complete_records(definition, records)
+        entries = kept.filter_map { |record| entry_for(definition, record) }
+        omitted = records.size - entries.size
+        @warnings << "#{definition.name}: #{omitted} left out because something they belong to is not in the packet" if omitted.positive?
         return if entries.empty?
 
         @counts[definition.name] = entries.size
         file = "records/#{definition.name}.yml"
         File.write(@root.join(file), { 'version' => '2.0', 'type' => definition.name.to_s, 'records' => entries }.to_yaml)
         @record_files << file
+      end
+
+      # Drops records that need something outside the packet, repeating until none that is left points at
+      # one dropped here (a navigation item's parent, for example).
+      def complete_records(definition, records)
+        loop do
+          dropped = records.select { |record| refs_for(definition, record) == :incomplete }
+          return records if dropped.empty?
+
+          dropped.each { |record| @keys.delete(record.id) }
+          records -= dropped
+        end
       end
 
       def entry_for(definition, record)
@@ -91,6 +119,7 @@ module BetterTogether
         entry['attributes']['type'] = record.class.name if definition.sti_column
         translations = translations_for(definition, record)
         entry['translations'] = translations if translations.any?
+        warn_embeds(definition, entry['key'], translations)
         entry['refs'] = refs if refs.any?
         position = definition.position_column && record.public_send(definition.position_column)
         entry['position'] = position.to_i if position
@@ -149,11 +178,20 @@ module BetterTogether
             next
           end
           key = type && @keys[target.id]
+          # With a viewer, a record in a community they cannot see is left out, never moved to another one.
+          return :incomplete if key.nil? && @viewer && type == :community
+
           next if key.nil? && ref.optional
           return :incomplete unless key
 
           out[slot.to_s] = { 'type' => type.to_s, 'key' => key }
         end
+      end
+
+      def warn_embeds(definition, key, translations)
+        return unless translations.values.any? { |fields| fields.values.any? { |v| v.include?('<action-text-attachment') } }
+
+        @warnings << "#{definition.name} #{key}: images or blocks embedded in the text are not carried"
       end
 
       def files_for(definition, record)
@@ -203,7 +241,7 @@ module BetterTogether
             'version' => '2.0',
             'seed' => { 'type' => 'BetterTogether::Seed', 'identifier' => id, 'created_by' => @created_by,
                         'created_at' => Time.current.utc.iso8601,
-                        'description' => "Full export of #{@platform.identifier}", 'origin' => { 'platforms' => [@platform.identifier] } },
+                        'description' => "#{@viewer ? 'Export' : 'Full export'} of #{@platform.identifier}", 'origin' => { 'platforms' => [@platform.identifier] } },
             'seed_pack' => { 'schema_version' => '1.0', 'pack_type' => 'platform_export', 'install_tier' => 'optional',
                              'selectable_in_setup_wizard' => false, 'dependencies' => [] },
             'packet' => { 'id' => id, 'version' => '1.0.0', 'mode' => 'add_only', 'default_locale' => I18n.default_locale.to_s,

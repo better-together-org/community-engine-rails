@@ -229,7 +229,7 @@ module BetterTogether
 
       def classify(entry, definition, existing)
         planted = history[entry.id]&.dig('snapshot')
-        proposed = Snapshot.proposed(definition.model.find(existing.id), definition, entry)
+        proposed = Snapshot.proposed(definition.model.find(existing.id), definition, entry, locate: method(:resolve_parent))
         keys = (proposed.keys + (planted&.keys || [])).uniq
         current = Snapshot.read(existing, definition, keys)
         if proposed.all? { |k, v| Snapshot.covers?(current[k], v) }

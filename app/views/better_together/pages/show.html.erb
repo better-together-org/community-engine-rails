@@ -46,15 +46,15 @@
 <% content_for :editor_status do %>
   <% if policy(@page).index? %>
     <li class="nav-item record-list" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<%= t('globals.back_to_list') %>">
-      <%= link_to pages_path, class: 'nav-link' do %>
-        <i class="fas fa-list"></i>
+      <%= link_to pages_path, class: 'nav-link', aria: { label: t('globals.back_to_list') } do %>
+        <i class="fas fa-list" aria-hidden="true"></i>
       <% end %>
     </li>
   <% end %>
   <% if policy(@page).update? %>
     <li class="nav-item edit" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<%= t('globals.edit') %>">
-      <%= link_to edit_page_path(@page, locale: I18n.locale), class: 'nav-link', target: "_#{dom_id(@page, 'edit')}" do %>
-        <i class="fas fa-pencil"></i>
+      <%= link_to edit_page_path(@page, locale: I18n.locale), class: 'nav-link', aria: { label: t('globals.edit') }, target: "_#{dom_id(@page, 'edit')}" do %>
+        <i class="fas fa-pencil" aria-hidden="true"></i>
       <% end %>
     </li>
   <% end %>

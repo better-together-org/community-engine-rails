@@ -17,7 +17,7 @@ RSpec.describe BetterTogether::PersonHardDeletionInventory do
     platform = create(:better_together_platform, :public)
     create(:better_together_person_platform_membership, member: person, joinable: platform)
     page = create(:better_together_page, creator: person, platform:)
-    BetterTogether::Authorship.create!(author: person, authorable: page)
+    BetterTogether::Authorship.find_or_create_by!(author: person, authorable: page)
 
     conversation = BetterTogether::Conversation.create!(
       creator: person,

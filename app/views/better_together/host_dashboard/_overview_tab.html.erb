@@ -6,6 +6,13 @@
 <!-- Custom section for the host app. See docs/host_dashboard_extensions.md for details. -->
 <%= render partial: 'host_app_resources' %>
 
+<% if policy(BetterTogether::Publication).create? %>
+  <p class="mt-3">
+    <%= link_to t('better_together.publications.manage'), better_together.publications_path(locale: I18n.locale),
+                class: 'btn btn-outline-primary', id: 'host-dashboard-publications-link' %>
+  </p>
+<% end %>
+
 <!-- Better Together Resources Section -->
 <div class="better-together-resources mt-4">
   <h2><%= t('host_dashboard.index.better_together') %></h2>

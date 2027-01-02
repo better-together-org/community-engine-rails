@@ -1,0 +1,11 @@
+{
+  "name": "publications_empty_plain",
+  "device": "mobile",
+  "url": "/en/publications",
+  "title": "Publications | Test Host Community",
+  "locale": "en",
+  "role": "anonymous",
+  "feature_set": "publications",
+  "flow": "read_issue",
+  "source_spec": "./spec/docs_screenshots/better_together/publication_pages_spec.rb"
+}

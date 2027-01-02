@@ -1,0 +1,13 @@
+erDiagram
+  Person ||--o{ Authorship : "credited as"
+  Robot ||--o{ Authorship : "credited as"
+  Page ||--o{ Authorship : credits
+  Post ||--o{ Authorship : credits
+  Platform ||--o{ Authorship : "same as the record"
+  Authorship {
+    string role "author editor reviewer translator idea_source moderator photographer artist cover_artist"
+    string contribution_type
+    integer position
+    jsonb details "pages"
+    uuid platform_id
+  }

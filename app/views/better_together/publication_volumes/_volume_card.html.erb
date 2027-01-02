@@ -1,0 +1,18 @@
+<%# locals: (volume:, issues:) %>
+<% cover = publication_volume_cover(volume, issues) %>
+<article class="card h-100 publication-volume-card" id="<%= dom_id(volume) %>">
+  <div class="d-flex justify-content-between gap-3">
+    <div class="card-body">
+      <h2 class="h5 card-title">
+        <%= link_to volume_label(volume), volume_page_path(volume), class: 'stretched-link' %>
+      </h2>
+      <p class="card-text text-body-secondary mb-0 publication-issue-count">
+        <%= t('better_together.publications.issue_count', count: issues.size) %>
+      </p>
+    </div>
+    <% if cover %>
+      <%= cover_image_tag(cover, class: 'publication-cover-thumb rounded-end', alt: '', title: volume_label(volume),
+                                 width: 300, height: 400) %>
+    <% end %>
+  </div>
+</article>

@@ -1,0 +1,12 @@
+---
+title: Reader
+audience:
+- public
+journey_step: Read an issue
+callouts:
+- :id: publication_reader
+  :title: Reader
+  :description: The file opens below the button, which now closes it.
+accessibility_notes: Headings, breadcrumbs and links are keyboard reachable.
+slug: publication_reader
+device: desktop

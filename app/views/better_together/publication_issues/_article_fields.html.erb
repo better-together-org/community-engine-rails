@@ -1,0 +1,30 @@
+<%# locals: (form:, article:) %>
+<% row = form.object_name.to_s.gsub(/[^a-zA-Z0-9]+/, '_').gsub(/_+\z/, '') %>
+<fieldset class="card mb-3 nested-fields publication-article-row<%= ' d-none' if article.marked_for_destruction? %>" data-new-record="<%= article.new_record? %>">
+  <div class="card-body">
+    <%= form.hidden_field :_destroy %>
+    <legend class="h6"><%= article.title.presence || t('better_together.publications.form.new_article') %></legend>
+    <div class="row g-3 mb-3">
+      <div class="col-md-8">
+        <%= form.label :title, t('better_together.publications.form.article_title'), class: 'form-label' %>
+        <%= form.text_field :title, class: "form-control#{' is-invalid' if article.errors[:title].any?}" %>
+        <% if article.errors[:title].any? %>
+          <div class="invalid-feedback d-block"><%= article.errors.full_messages_for(:title).to_sentence %></div>
+        <% end %>
+      </div>
+      <div class="col-6 col-md-2">
+        <%= form.label :start_page, t('better_together.publications.form.start_page'), class: 'form-label' %>
+        <%= form.number_field :start_page, min: 1, class: 'form-control' %>
+      </div>
+      <div class="col-6 col-md-2">
+        <%= form.label :position, t('better_together.publications.form.order'), class: 'form-label' %>
+        <%= form.number_field :position, min: 0, class: 'form-control' %>
+      </div>
+    </div>
+    <%= contributions_fieldset(form:, record: article, fieldset_id: "#{row}_contributors") %>
+    <button type="button" class="btn btn-outline-danger btn-sm publication-article-remove"
+            data-action="click->better_together--dynamic-fields#remove">
+      <%= t('better_together.publications.form.remove_article') %>
+    </button>
+  </div>
+</fieldset>

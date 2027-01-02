@@ -1,0 +1,7 @@
+flowchart TD
+  M[Platform manager, web export] --> P[Policy scope of that manager]
+  O[Server operator, full export task] --> A[Everything on the platform]
+  P --> K[Seed packet, no credentials]
+  A --> K
+  K --> T[Plant, add only, repeatable]
+  T --> Q[No notices, mail or webhooks]

@@ -8,18 +8,21 @@ module BetterTogether
     module DefaultTypes
       def self.register_all
         register_content
+        register_discussions
         register_navigation
         register_files_and_events
         register_contacts
         register_redirects
         register_rbac
         register_people
+        PublicationTypes.register
         register_authorships
       end
 
       def self.register_content
         Registry.register(:page) do
           model 'BetterTogether::Page'
+          viewer_scoped
           attributes :slug, :privacy, :meta_description, :keywords, :layout, :template, :published_at, :show_title
           protectable
           translated :title, :content, :seo_title
@@ -29,11 +32,14 @@ module BetterTogether
         end
         Registry.register(:content_block) do
           model 'BetterTogether::Content::Block'
+          # A block subclass may point at these; ordering reads only the references declared here.
+          depends_on :publication
           sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.content_block_types },
                      profile: ->(klass) { BetterTogether::Seeds::DefaultTypes.content_block_profile(klass) }
           attributes :privacy, :visible, :css_settings, :html_attributes, :content_data, :media_settings, :template_path
           translated :content
           attachment :background_image_file
+          viewer_scoped { |rows, viewer, platform| BetterTogether::Seeds::DefaultTypes.visible_blocks(rows, viewer, platform) }
         end
         Registry.register(:page_block) do
           model 'BetterTogether::Content::PageBlock'
@@ -62,6 +68,100 @@ module BetterTogether
         BetterTogether::Content::Block.descendants.map(&:name)
       end
 
+      # Categories, posts and replies. A reply has no identifier, so it is found again by its post and the
+      # moment it was written.
+      def self.register_discussions
+        Registry.register(:category) do
+          model 'BetterTogether::Category'
+          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.category_types }
+          natural_key :identifier, via_attribute: true
+          attributes :identifier, :privacy, :icon, :color
+          protectable
+          translated :name, :description
+          attachment :cover_image
+          position :position
+        end
+        Registry.register(:post) do
+          model 'BetterTogether::Post'
+          attributes :privacy, :published_at, :contributors_display_visibility
+          translated :title, :content
+          attachment :cover_image
+          # Required: a post whose community is not in the packet is left out, never moved to another community.
+          reference :community, to: :community
+          reference :creator, to: :person, optional: true
+          viewer_scoped
+        end
+        Registry.register(:categorization) do
+          model 'BetterTogether::Categorization'
+          natural_key by_refs: %i[category categorizable]
+          reference :category, to: :category
+          reference :categorizable, to: %i[post page event]
+          # A record's categories are read by the type name its class declares, not the polymorphic default.
+          before_save do |categorization, _platform|
+            owner = categorization.categorizable
+            categorization.category_type = owner.class.category_class_name if owner.class.respond_to?(:category_class_name)
+          end
+        end
+        Registry.register(:comment) do
+          model 'BetterTogether::Comment'
+          natural_key :created_at, within: :commentable, via_attribute: true
+          attributes :content, :created_at
+          reference :commentable, to: :post
+          reference :creator, to: :person, optional: true
+          viewer_scoped
+        end
+        Registry.register(:comment_config) do
+          model 'BetterTogether::CommentConfig'
+          natural_key by_refs: %i[commentable]
+          attributes :permission, :visibility
+          reference :commentable, to: :post
+        end
+      end
+
+      # The same rule as downloading one upload: public, or the viewer's own.
+      def self.downloadable(rows, viewer)
+        rows.where(privacy: 'public').or(rows.where(creator_id: viewer.person&.id))
+      end
+
+      # Blocks on pages the viewer can see, plus their own blocks that are on no page at all.
+      def self.visible_blocks(rows, viewer, platform)
+        pages = BetterTogether::Page.where(platform_id: platform.id)
+        links = BetterTogether::Content::PageBlock
+        rows.where(id: links.where(page_id: exportable_pages(pages, viewer).select(:id)).select(:block_id))
+            .or(rows.where(creator_id: viewer.person&.id)
+                    .where.not(id: links.where(page_id: pages.select(:id)).select(:block_id)))
+      end
+
+      # Pages the export keeps: visible to the viewer and in no community, or one they can see.
+      def self.exportable_pages(pages, viewer)
+        ids = lambda do |model|
+          Pundit.policy_scope!(viewer, model).reorder(nil).reselect(model.arel_table[:id])
+        end
+        kept = pages.where(id: ids.call(BetterTogether::Page))
+        communities = exportable_communities(BetterTogether::Community.all, viewer, Current.platform)
+        kept.where(community_id: nil).or(kept.where(community_id: communities.select(:id)))
+      end
+
+      # Communities the viewer can see, and the platform's own: managers already read its posts and pages.
+      def self.exportable_communities(rows, viewer, platform)
+        visible = Pundit.policy_scope!(viewer, BetterTogether::Community)
+                        .reorder(nil).reselect(BetterTogether::Community.arel_table[:id])
+        rows.where(id: visible).or(rows.where(id: platform.community_id))
+      end
+
+      # Public accounts, and private ones of a community or platform the viewer may edit.
+      def self.viewable_accounts(rows, viewer)
+        ids = rows.includes(contact_detail: :contactable).select do |account|
+          owner = account.contact_detail&.contactable
+          account.privacy == 'public' || (owner && Pundit.policy!(viewer, owner).update?)
+        end
+        rows.where(id: ids.map(&:id))
+      end
+
+      def self.category_types
+        %w[BetterTogether::Category BetterTogether::EventCategory BetterTogether::Joatu::Category]
+      end
+
       def self.register_navigation
         Registry.register(:navigation_area) do
           model 'BetterTogether::NavigationArea'
@@ -85,12 +185,14 @@ module BetterTogether
       def self.register_files_and_events
         Registry.register(:upload) do
           model 'BetterTogether::Upload'
+          viewer_scoped { |rows, viewer, _platform| BetterTogether::Seeds::DefaultTypes.downloadable(rows, viewer) }
           attributes :privacy
           translated :name, :description
           attachment :file
         end
         Registry.register(:event) do
           model 'BetterTogether::Event'
+          viewer_scoped
           attributes :privacy, :starts_at, :ends_at, :duration_minutes, :timezone, :registration_url, :status
           translated :name, :description
           attachment :cover_image
@@ -104,6 +206,7 @@ module BetterTogether
       def self.register_contacts
         Registry.register(:community) do
           model 'BetterTogether::Community'
+          viewer_scoped { |rows, viewer, platform| BetterTogether::Seeds::DefaultTypes.exportable_communities(rows, viewer, platform) }
           attributes :privacy
           translated :name, :description
           attachment :cover_image
@@ -119,6 +222,7 @@ module BetterTogether
           model 'BetterTogether::SocialMediaAccount'
           natural_key :platform_name, within: :contact_detail
           attributes :platform_name, :handle, :url, :privacy
+          viewer_scoped { |rows, viewer, _platform| BetterTogether::Seeds::DefaultTypes.viewable_accounts(rows, viewer) }
           reference :contact_detail, to: :contact_detail
         end
         Registry.register(:platform) do
@@ -169,6 +273,7 @@ module BetterTogether
       def self.register_people
         Registry.register(:person) do
           model 'BetterTogether::Person'
+          viewer_scoped
           attributes :privacy
           translated :name, :description
           attachment :profile_image
@@ -194,21 +299,21 @@ module BetterTogether
         end
       end
 
-      # Who wrote, edited or illustrated a page. A planted credit is history, not news: nobody is notified.
+      # Who wrote, edited or illustrated a page or publication record. A planted credit is history, not news: nobody is notified.
       def self.register_authorships
         Registry.register(:authorship) do
           model 'BetterTogether::Authorship'
-          natural_key by_refs: %i[author authorable], matching: %i[role]
-          attributes :role, :contribution_type
+          natural_key by_refs: %i[author authorable], matching: %i[role contribution_type]
+          attributes :role, :contribution_type, :pages
           reference :author, to: :person
-          reference :authorable, to: :page
+          reference :authorable, to: %i[page publication publication_issue publication_article]
           position :position
           before_save { |authorship, _platform| authorship.skip_notifications = true }
         end
       end
 
-      private_class_method :register_content, :register_authorships, :register_navigation, :register_files_and_events, :register_contacts,
-                           :register_redirects, :register_rbac, :register_people
+      private_class_method :register_content, :register_discussions, :register_authorships, :register_navigation,
+                           :register_files_and_events, :register_contacts, :register_redirects, :register_rbac, :register_people
     end
   end
 end

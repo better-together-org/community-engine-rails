@@ -1,0 +1,26 @@
+<%# locals: (publication_issues_block:) -%>
+<%
+  publication = publication_issues_block.publication
+  issues = publication_issues_block_collection(publication_issues_block)
+  cache_key = [publication_issues_block, dynamic_block_cache_stamp(publication_issues_block), I18n.locale]
+%>
+<%= render layout: 'better_together/content/blocks/block', locals: { block: publication_issues_block } do %>
+  <%= cache cache_key do %>
+    <div class="publication-issues-block-collection row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+      <% issues.each do |issue| %>
+        <div class="col">
+          <%= render 'better_together/publication_issues/publication_issue', publication_issue: issue %>
+        </div>
+      <% end %>
+    </div>
+
+    <% if issues.empty? %>
+      <p class="publication-issues-block-empty"><%= t('better_together.publications.no_issues') %></p>
+    <% else %>
+      <div class="text-center mt-3">
+        <%= link_to t('better_together.content.blocks.publication_issues_block.all_issues', name: publication.title),
+                    publication_page_path(publication), class: 'btn btn-outline-primary publication-issues-block-all' %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

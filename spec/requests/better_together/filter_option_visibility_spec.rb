@@ -42,7 +42,7 @@ RSpec.describe 'Filter and picker option visibility', :as_user do
     end
     let(:picker) { 'select[name*="contributions_attributes"][name$="[author_id]"]' }
 
-    it 'offers visible people and keeps those already credited' do
+    it 'keeps those already credited and names nobody else in the form' do
       public_author
       draft_author
       credited = create(:better_together_person, name: 'Already Credited', privacy: 'private')
@@ -50,8 +50,23 @@ RSpec.describe 'Filter and picker option visibility', :as_user do
 
       get better_together.edit_post_path(post, locale: I18n.default_locale)
 
-      expect(option_texts(picker)).to include('Openly Publishing', 'Already Credited')
+      expect(option_texts(picker)).to include('Already Credited')
       expect(option_texts(picker)).not_to include('Quietly Drafting')
+    end
+
+    it 'finds visible people only when searched' do
+      post # crediting the signed-in person is what allows them to search
+      public_author
+      draft_author
+
+      %w[Openly Quietly].each do |term|
+        get better_together.resource_search_content_blocks_path(locale: I18n.default_locale),
+            params: { resource_class: 'BetterTogether::Person', search: term }
+
+        names = response.parsed_body.map { |option| option['text'] }.join(' | ')
+        expect(names).not_to include('Quietly Drafting')
+        expect(names).to include('Openly Publishing') if term == 'Openly'
+      end
     end
   end
 

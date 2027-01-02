@@ -1,0 +1,12 @@
+---
+title: Refused issue
+audience:
+- content_editor
+journey_step: Add an issue
+callouts:
+- :id: publication_form_errors
+  :title: Refused issue
+  :description: What is wrong is listed, and what was typed stays.
+accessibility_notes: Every field has a visible label.
+slug: publication_form_errors
+device: desktop

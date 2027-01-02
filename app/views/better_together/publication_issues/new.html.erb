@@ -1,0 +1,9 @@
+<% content_for :page_title, t('better_together.publications.form.new_issue') %>
+
+<div class="container my-4">
+  <h1><%= t('better_together.publications.form.new_issue') %></h1>
+  <%= render 'form', issue: @issue,
+                     url: better_together.publication_issues_path(@publication.identifier, @volume.number,
+                                                                  locale: I18n.locale),
+                     cancel_path: volume_page_path(@volume) %>
+</div>
