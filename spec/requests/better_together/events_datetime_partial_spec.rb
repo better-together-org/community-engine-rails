@@ -27,7 +27,7 @@ RSpec.describe 'BetterTogether::Events datetime fields partial', :as_platform_ma
       get better_together.new_event_path(locale: locale)
 
       expect(response.body).to include('value="30"')
-      expect(response.body).to include('step="5"')
+      expect(response.body).to include('step="1"')
       expect(response.body).to include('min="5"')
       expect(response.body).to include('minutes')
     end
