@@ -1,7 +1,7 @@
 <%# The way to a board for anyone allowed to see it. Not cached: the list differs per viewer. %>
 <%# Pundit is called directly because some layouts render under controllers that do not include it. %>
 <% bodies = Pundit.policy_scope!(current_user, BetterTogether::GoverningBody)
-                  .includes(:string_translations).limit(6)
+                  .includes(:string_translations).reorder(created_at: :desc, id: :desc).limit(20)
                   .select { |body| Pundit.policy!(current_user, body).show? } %>
 <% if bodies.any? %>
   <div id="footer-governing-bodies" class="text-center">
