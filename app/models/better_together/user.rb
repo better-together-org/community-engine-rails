@@ -12,6 +12,7 @@ module BetterTogether
            :jwt_authenticatable,
            jwt_revocation_strategy: JwtDenylist,
            omniauth_providers: BetterTogether::IdentityProviders.keys
+    include ::BetterTogether::SecondFactorAccount
 
     # Accounts are per platform: the same address may exist once on each platform. Devise's :validatable
     # adds a global uniqueness check, which DeviseUser replaces with a platform scoped one. It can only

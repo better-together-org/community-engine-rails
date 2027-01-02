@@ -1,0 +1,54 @@
+{
+  "name": "second_factor_required_switch_annotated",
+  "device": "mobile",
+  "url": "/en/platforms/test-host-community/edit",
+  "title": "Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#platform-require-manager-second-factor-group",
+      "title": "Require it",
+      "bullets": [
+        "Off by default."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 939.671875,
+        "width": 406.0,
+        "height": 70.0,
+        "right": 418.0,
+        "bottom": 1009.671875,
+        "center_x": 215.0,
+        "center_y": 974.671875
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 939.671875,
+        "width": 406.0,
+        "height": 70.0,
+        "right": 418.0,
+        "bottom": 1009.671875,
+        "center_x": 215.0,
+        "center_y": 974.671875
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1796,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Require it"
+        ],
+        "body_lines": [
+          "• Off by default."
+        ]
+      }
+    }
+  ]
+}

@@ -28,6 +28,14 @@ RSpec.describe 'Several OpenID Connect issuers on one platform', :no_auth, :omni
     follow_redirect! while response.redirect? && response.location.include?('/users/auth/openid_connect')
   end
 
+  def sign_in_saying(email, amr, userinfo_amr: amr)
+    mock_identity(email:)
+    mock = OmniAuth.config.mock_auth[:openid_connect]
+    mock.credentials.id_token = JSON::JWT.new('amr' => amr).to_s
+    mock.extra = { raw_info: { 'amr' => userinfo_amr } }
+    sign_in_through(one)
+  end
+
   before do
     platform.update!(requires_invitation: false, privacy: 'public')
     domain
@@ -75,5 +83,51 @@ RSpec.describe 'Several OpenID Connect issuers on one platform', :no_auth, :omni
     sign_in_through(one)
 
     expect(existing.reload.person_platform_integrations).to be_empty
+  end
+
+  # MF-3: only an issuer marked for it, saying it asked for a second factor, stands in for the local one.
+  describe 'for someone with a second factor' do
+    let(:email) { unique_email }
+    let!(:user) do
+      create(:user, :confirmed, email:).tap do |account|
+        account.start_second_factor_enrolment!
+        account.confirm_second_factor!(ROTP::TOTP.new(account.otp_secret).at(Time.current))
+      end
+    end
+    let(:challenge) { '/users/second-factor' }
+
+    it 'asks for it when the issuer is not marked' do
+      sign_in_saying(user.email, %w[pwd otp mfa])
+
+      expect(response.location).to include(challenge)
+    end
+
+    it 'asks for it when a marked issuer does not say it asked' do
+      one.update!(trust_mfa: true)
+      sign_in_saying(user.email, %w[pwd])
+
+      expect(response.location).to include(challenge)
+    end
+
+    it 'takes no notice of userinfo, only of the ID token' do
+      one.update!(trust_mfa: true)
+      sign_in_saying(user.email, %w[pwd], userinfo_amr: %w[mfa])
+
+      expect(response.location).to include(challenge)
+    end
+
+    it 'leaves the options alone when an unmarked issuer is saved as unmarked' do
+      one.reload.trust_mfa = 'false'
+      one.valid?
+
+      expect(one.will_save_change_to_options?).to be(false)
+    end
+
+    it 'does not ask again when a marked issuer says it asked' do
+      one.update!(trust_mfa: true)
+      sign_in_saying(user.email, %w[pwd otp mfa])
+
+      expect(response.location).not_to include(challenge)
+    end
   end
 end

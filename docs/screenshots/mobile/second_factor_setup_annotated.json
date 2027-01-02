@@ -1,0 +1,95 @@
+{
+  "name": "second_factor_setup_annotated",
+  "device": "mobile",
+  "url": "/en/settings/second-factor/setup",
+  "title": "Set up two-step sign-in | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#second-factor-qr",
+      "title": "Scan",
+      "bullets": [
+        "Add the account with an app."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 316.140625,
+        "width": 224.0,
+        "height": 224.0,
+        "right": 236.0,
+        "bottom": 540.140625,
+        "center_x": 124.0,
+        "center_y": 428.140625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 316.140625,
+        "width": 224.0,
+        "height": 224.0,
+        "right": 236.0,
+        "bottom": 540.140625,
+        "center_x": 124.0,
+        "center_y": 428.140625
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Scan"
+        ],
+        "body_lines": [
+          "• Add the account with an app."
+        ]
+      }
+    },
+    {
+      "selector": "#second-factor-secret",
+      "title": "Or type the key",
+      "bullets": [
+        "For apps that cannot scan."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 593.140625,
+        "width": 327.65625,
+        "height": 16.0,
+        "right": 339.65625,
+        "bottom": 609.140625,
+        "center_x": 175.828125,
+        "center_y": 601.140625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 593.140625,
+        "width": 327.65625,
+        "height": 16.0,
+        "right": 339.65625,
+        "bottom": 609.140625,
+        "center_x": 175.828125,
+        "center_y": 601.140625
+      },
+      "number": 2,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1371,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Or type the key"
+        ],
+        "body_lines": [
+          "• For apps that cannot scan."
+        ]
+      }
+    }
+  ]
+}

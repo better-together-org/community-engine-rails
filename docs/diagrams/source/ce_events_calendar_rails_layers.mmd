@@ -6,12 +6,12 @@ classDiagram
     class BetterTogether__CalendarsController["CalendarsController"] {
       <<Controller>>
       models: Calendar
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__EventsController["EventsController"] {
       <<Controller>>
       models: Event
-      concerns: ChecksRequiredAgreements, ConsentCookieSync, EventSeriesActions, FramedIndex +8
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, EventSeriesActions, FramedIndex +9
     }
   }
 

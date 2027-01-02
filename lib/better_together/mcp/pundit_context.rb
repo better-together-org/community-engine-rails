@@ -30,13 +30,21 @@ module BetterTogether
       # @return [PunditContext] Context with authenticated user or anonymous
       def self.from_request_or_doorkeeper(request)
         context = from_request(request)
-        return context if context.authenticated?
+        return unless_factor_owed(context, request) if context.authenticated?
 
         token = doorkeeper_token_from(request)
         context = agent_context_for(token) || context_for_owner(token) || context
+        context = unless_factor_owed(context, request)
         context.sync_current!
         context
       end
+
+      # A manager who still owes a second factor is a guest here, as the API refuses them.
+      def self.unless_factor_owed(context, request)
+        methods = request.env['rack.session']&.[](BetterTogether::Oidc::METHODS)
+        BetterTogether::SecondFactorGate.enrolment_due?(context.user, methods) ? new(user: nil) : context
+      end
+      private_class_method :unless_factor_owed
 
       # Extract authenticated user from Warden session
       # @param request [Rack::Request] The HTTP request

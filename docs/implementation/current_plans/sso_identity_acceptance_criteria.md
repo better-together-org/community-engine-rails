@@ -14,9 +14,9 @@ The coverage column is filled in by the pull request that delivers the criterion
 | ST-3 | steward | Removing someone stops new sign-ins at once and revokes their tokens | `sign_in_flow_spec`, membership model specs |
 | ST-4 | steward | I rotate keys without signing anyone out | `oidc_signing_key_spec`, `signing_keys_spec`, `signing_key_maintenance_job_spec`, `identity_provider_switch_spec` |
 | ST-5 | steward | I connect a service with guided steps | |
-| MF-1 | member | I enrol with a code app using keyboard and screen reader | |
-| MF-2 | member | Backup codes work once each | |
-| MF-3 | member | No sign-in path skips my second factor | |
+| MF-1 | member | I enrol with a code app using keyboard and screen reader | `second_factors_spec`, `sso/second_factor_spec` |
+| MF-2 | member | Backup codes work once each | `second_factor_account_spec`, `second_factor_sign_in_spec`, `sso/second_factor_spec` |
+| MF-3 | member | No sign-in path skips my second factor | `second_factor_sign_in_spec`, `sso/second_factor_spec` |
 | MF-4 | member | If locked out, I get a safeguarded reset that I can cancel | |
 | MF-5 | member | I am never asked for a phone number | |
 | SV-1 | collaborator | I sign in to the code host and see only my repository | |

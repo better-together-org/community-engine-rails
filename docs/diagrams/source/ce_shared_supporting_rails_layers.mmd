@@ -9,27 +9,27 @@ classDiagram
     }
     class BetterTogether__Api__Auth__ConfirmationsController["Api::Auth::ConfirmationsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Api__Auth__PasswordsController["Api::Auth::PasswordsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Api__Auth__RegistrationsController["Api::Auth::RegistrationsController"] {
       <<Controller>>
-      concerns: Api::Auth::RegistrationHelpers, BotProtectedSubmissions, ConsentCookieSync, DeviseLocales +5
+      concerns: Api::Auth::RegistrationHelpers, BotProtectedSubmissions, ConsentCookieSync, DeviseLocales +6
     }
     class BetterTogether__Api__Auth__SessionsController["Api::Auth::SessionsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Api__Doorkeeper__AuthorizationsController["Api::Doorkeeper::AuthorizationsController"] {
       <<Controller>>
-      concerns: Oidc::SignedOutPrompt
+      concerns: Oidc::SignedOutPrompt, RequiresSecondFactorEnrolment
     }
     class BetterTogether__Api__Oauth__ApplicationsController["Api::Oauth::ApplicationsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Api__V1__AuthorshipsController["Api::V1::AuthorshipsController"] {
       <<Controller>>
@@ -173,19 +173,19 @@ classDiagram
     }
     class BetterTogether__ApplicationController["ApplicationController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__BotDefense__ChallengesController["BotDefense::ChallengesController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__CommentsController["CommentsController"] {
       <<Controller>>
-      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +5
     }
     class BetterTogether__Content__PageBlocksController["Content::PageBlocksController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__ContentSecurity__ActiveStorage__Blobs__ProxyController["ContentSecurity::ActiveStorage::Blobs::ProxyController"] {
       <<Controller>>
@@ -197,261 +197,269 @@ classDiagram
     }
     class BetterTogether__CookieConsentsController["CookieConsentsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__EventOccurrencesController["EventOccurrencesController"] {
       <<Controller>>
       models: EventOccurrence
-      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ChecksRequiredAgreements, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__FeatureAccessGrantsController["FeatureAccessGrantsController"] {
       <<Controller>>
       models: FeatureAccessGrant
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Federation__ApiController["Federation::ApiController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Federation__ContentFeedController["Federation::ContentFeedController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Federation__LinkedSeedsController["Federation::LinkedSeedsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Federation__OauthTokensController["Federation::OauthTokensController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__FederationHubController["FederationHubController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__FriendlyResourceController["FriendlyResourceController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Geography__ContinentsController["Geography::ContinentsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Geography__CountriesController["Geography::CountriesController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Geography__MapsController["Geography::MapsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Geography__RegionSettlementsController["Geography::RegionSettlementsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Geography__RegionsController["Geography::RegionsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Geography__SettlementsController["Geography::SettlementsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Geography__StatesController["Geography::StatesController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__HostJobsController["HostJobsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__InboundEmailsController["InboundEmailsController"] {
       <<Controller>>
     }
     class BetterTogether__Joatu__CategoriesController["Joatu::CategoriesController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Joatu__HubController["Joatu::HubController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Joatu__JoatuController["Joatu::JoatuController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Joatu__ResponseLinksController["Joatu::ResponseLinksController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__LocationsController["LocationsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__MessageRequestsController["MessageRequestsController"] {
       <<Controller>>
       models: MessageRequest
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Metrics__LinkCheckerReportsController["Metrics::LinkCheckerReportsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Metrics__LinkClickReportsController["Metrics::LinkClickReportsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Metrics__LinkClicksController["Metrics::LinkClicksController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Metrics__PageViewReportsController["Metrics::PageViewReportsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Metrics__PageViewsController["Metrics::PageViewsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Metrics__ReportsController["Metrics::ReportsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +5
     }
     class BetterTogether__Metrics__SearchQueriesController["Metrics::SearchQueriesController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Metrics__SharesController["Metrics::SharesController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Metrics__UserAccountReportsController["Metrics::UserAccountReportsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__NewPlatformSetupController["NewPlatformSetupController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__NewPlatformSetupStepsController["NewPlatformSetupStepsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__Oidc__EndSessionsController["Oidc::EndSessionsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Oidc__RefusalsController["Oidc::RefusalsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__OidcSigningKeysController["OidcSigningKeysController"] {
       <<Controller>>
       models: OidcSigningKey
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__OmniauthCallbacksController["OmniauthCallbacksController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PlatformDeletionRequestsController["PlatformDeletionRequestsController"] {
       <<Controller>>
       models: PlatformDeletionRequest
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PlatformDomainsController["PlatformDomainsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PlatformIdentityProvidersController["PlatformIdentityProvidersController"] {
       <<Controller>>
       models: PlatformIdentityProvider
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PlatformSnippetsController["PlatformSnippetsController"] {
       <<Controller>>
       models: PlatformSnippet
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__PlatformTrustedDomainsController["PlatformTrustedDomainsController"] {
       <<Controller>>
       models: PlatformTrustedDomain
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__QuotaGrantsController["QuotaGrantsController"] {
       <<Controller>>
       models: QuotaGrant
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__RedirectsController["RedirectsController"] {
       <<Controller>>
       models: Redirect
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__ReportFollowupsController["ReportFollowupsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__ResourceController["ResourceController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__RobotsController["RobotsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__RobotsTxtController["RobotsTxtController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Safety__ActionsController["Safety::ActionsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Safety__AgreementsController["Safety::AgreementsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+    }
+    class BetterTogether__SecondFactorsController["SecondFactorsController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__SeedCatalogController["SeedCatalogController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__ShortLinkRedirectsController["ShortLinkRedirectsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__ShortLinksController["ShortLinksController"] {
       <<Controller>>
       models: ShortLink
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Users__ConfirmationsController["Users::ConfirmationsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Users__OmniauthCallbacksController["Users::OmniauthCallbacksController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Users__PasswordsController["Users::PasswordsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Users__RegistrationsController["Users::RegistrationsController"] {
       <<Controller>>
-      concerns: BotProtectedSubmissions, ConsentCookieSync, DeviseLocales, InvitationSessionManagement +4
+      concerns: BotProtectedSubmissions, ConsentCookieSync, DeviseLocales, InvitationSessionManagement +5
+    }
+    class BetterTogether__Users__SecondFactorChallengesController["Users::SecondFactorChallengesController"] {
+      <<Controller>>
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Users__SessionsController["Users::SessionsController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__Users__UnlocksController["Users::UnlocksController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +3
+      concerns: ConsentCookieSync, DeviseLocales, InvitationSessionManagement, InvitationTokenSession +4
     }
     class BetterTogether__WeatherManagementController["WeatherManagementController"] {
       <<Controller>>
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
   }
 
@@ -891,11 +899,13 @@ classDiagram
   BetterTogether__RobotsTxtController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__ActionsController --|> BetterTogether__ApplicationController
   BetterTogether__Safety__AgreementsController --|> BetterTogether__ApplicationController
+  BetterTogether__SecondFactorsController --|> BetterTogether__ApplicationController
   BetterTogether__SeedCatalogController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinkRedirectsController --|> BetterTogether__ApplicationController
   BetterTogether__ShortLinksController ..> BetterTogether__ShortLink : manages
   BetterTogether__ShortLinksController --|> BetterTogether__ResourceController
   BetterTogether__Users__OmniauthCallbacksController --|> BetterTogether__OmniauthCallbacksController
+  BetterTogether__Users__SecondFactorChallengesController --|> BetterTogether__ApplicationController
   BetterTogether__WeatherManagementController --|> BetterTogether__ApplicationController
   BetterTogether__Activity --> BetterTogether__Platform : platform
   BetterTogether__AgentGrant --> BetterTogether__Robot : robot

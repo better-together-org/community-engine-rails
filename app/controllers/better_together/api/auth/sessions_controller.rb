@@ -13,17 +13,17 @@ module BetterTogether
 
         skip_before_action :check_platform_privacy, raise: false
         prepend_before_action :authenticate_api_user!, only: :destroy
+        # Devise's own params sign-in can run before #create, so the code is checked ahead of everything.
+        prepend_before_action :check_second_factor, only: :create
         skip_before_action :verify_signed_out_user, only: :destroy
 
         def create
           self.resource = find_resource
 
-          if valid_credentials?(resource)
-            sign_in(resource_name, resource)
-            respond_with(resource)
-          else
-            render_invalid_credentials
-          end
+          return render_invalid_credentials unless valid_credentials?(resource)
+
+          sign_in(resource_name, resource)
+          respond_with(resource)
         end
 
         def destroy
@@ -48,6 +48,25 @@ module BetterTogether
         def valid_credentials?(resource)
           password = params.dig(:user, :password)
           resource&.valid_password?(password) && resource.active_for_authentication?
+        end
+
+        # Asked only once the password is right, so the answer tells a stranger nothing.
+        def check_second_factor
+          resource = find_resource
+          return unless resource&.second_factor? && valid_credentials?(resource)
+          return request.env[SecondFactorGate::ENV_PASSED] = resource.id if second_factor_code_good?(resource)
+
+          render json: { error: I18n.t('devise.failure.second_factor_required'), code: 'second_factor_required' },
+                 status: :unauthorized
+        end
+
+        def second_factor_code_good?(resource)
+          code = params.dig(:user, :otp_attempt).presence
+          return false unless code && SecondFactorGate.attempt_allowed?(resource)
+          return false unless resource.verify_second_factor!(code)
+
+          SecondFactorGate.clear_attempts(resource)
+          true
         end
 
         def render_invalid_credentials

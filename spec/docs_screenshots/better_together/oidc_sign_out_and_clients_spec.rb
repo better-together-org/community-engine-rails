@@ -16,7 +16,10 @@ RSpec.describe 'Documentation screenshots for provider sign-out and sign-in apps
     Current.platform = configure_host_platform
   end
 
-  after { Current.platform = nil }
+  after do
+    Current.platform = nil
+    restore_docs_windows if ENV['RUN_DOCS_SCREENSHOTS'] == '1'
+  end
 
   def capture_both(name, selector:, title:, description:, &)
     metadata = { locale: I18n.default_locale, role: 'platform_manager', feature_set: 'identity_provider', flow: name,
@@ -31,12 +34,12 @@ RSpec.describe 'Documentation screenshots for provider sign-out and sign-in apps
     BetterTogether::CapybaraScreenshotEngine.capture("#{name}_plain", device: :both, metadata:, &)
   end
 
-  # Signs in as a manager and scrolls the captured part into the frame.
+  # Signs in as a manager and fits the whole page into the frame.
   def show(selector)
     capybara_login_as_platform_manager
     visit yield(oidc_logout_client)
-    execute_script('document.querySelector(arguments[0]).scrollIntoView({block: "center", behavior: "instant"})', selector)
     expect(page).to have_css(selector)
+    fit_window_to_page
   end
 
   it 'captures the sign-out confirmation' do # rubocop:disable RSpec/NoExpectationExample
@@ -47,7 +50,7 @@ RSpec.describe 'Documentation screenshots for provider sign-out and sign-in apps
   end
 
   it 'captures the signed-out page' do # rubocop:disable RSpec/NoExpectationExample
-    capture_both('oidc_signed_out', selector: '#oidc-signed-out-message', title: 'Signed out',
+    capture_both('oidc_signed_out', selector: '#oidc-signed-out', title: 'Signed out',
                                     description: 'Shown when the app gave no registered address to return to.') do
       show('#oidc-end-session') do |client|
         "#{BetterTogether.route_scope_path}/api/oauth/end_session?client_id=#{client.uid}"

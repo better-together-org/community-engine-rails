@@ -6,27 +6,27 @@ classDiagram
     class BetterTogether__ConversationsController["ConversationsController"] {
       <<Controller>>
       models: Conversation
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +5
     }
     class BetterTogether__MessagesController["MessagesController"] {
       <<Controller>>
       models: Message
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +4
     }
     class BetterTogether__ReportsController["ReportsController"] {
       <<Controller>>
       models: Report
-      concerns: BotProtectedSubmissions, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +4
+      concerns: BotProtectedSubmissions, ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession +5
     }
     class BetterTogether__Safety__CasesController["Safety::CasesController"] {
       <<Controller>>
       models: Safety::Case
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
     class BetterTogether__Safety__NotesController["Safety::NotesController"] {
       <<Controller>>
       models: Safety::Note
-      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +3
     }
   }
 

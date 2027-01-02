@@ -339,6 +339,10 @@ Devise.setup do |config| # rubocop:todo Metrics/BlockLength
   # changed. Defaults to true, so a user is signed in automatically after changing a password.
   # config.sign_in_after_change_password = true
 
+  # Second sign-in factor. Ten codes of 16 hex characters, each usable once.
+  config.otp_number_of_backup_codes = 10
+  config.otp_backup_code_length = 8
+
   config.jwt do |jwt|
     route_scope = BetterTogether.route_scope_path.to_s
     path_prefix = route_scope.present? ? "/#{route_scope}" : ''

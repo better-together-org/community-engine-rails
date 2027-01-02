@@ -44,7 +44,7 @@ This assessment is generated from the current live class set and the concern cap
 | `ContentSecurity::ScannableAttachment` | Scannableattachment | `Upload` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Creatable` | Adds creator ownership hooks and creator-aware defaults. | `PersonChecklistItem`, `Invitation` | Creator fallback behavior can accidentally widen operational visibility. |
 | `CreatedRecords` | Createdrecords | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
-| `DeviseLocales` | Deviselocales | `Users::UnlocksController`, `Users::SessionsController`, `Api::Auth::SessionsController`, `Users::RegistrationsController`, `Api::Auth::RegistrationsController`, `Users::PasswordsController` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `DeviseLocales` | Deviselocales | `Users::SecondFactorChallengesController`, `Users::UnlocksController`, `Users::SessionsController`, `Api::Auth::SessionsController`, `Users::RegistrationsController`, `Api::Auth::RegistrationsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `DeviseUser` | Deviseuser | `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventHosting` | Eventhosting | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `EventSeries` | Eventseries | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
@@ -131,9 +131,11 @@ This assessment is generated from the current live class set and the concern cap
 | `RecurringSchedulable` | Recurringschedulable | `Event` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `RemoveableAttachment` | Removeableattachment | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Reportable` | Reportable | `Person` | Review the concern source for configuration-specific coupling or visibility implications. |
+| `RequiresSecondFactorEnrolment` | Requiressecondfactorenrolment | `PersonSeedsController`, `PersonPlatformMembershipsController`, `PersonPlatformIntegrationsController`, `PersonLinksController`, `PersonLinkedSeedsController`, `PersonDeletionRequestsController` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Resourceful` | Resourceful | `ResourcePermission`, `Role` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `RevokesSignInTokens` | Revokessignintokens | `PersonPlatformMembership`, `PersonCommunityMembership` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Searchable` | Registers backend-neutral search contracts, pg_search wiring, and Elasticsearch callbacks. | `Community` | Search can become a visibility bypass if model scopes and indexed payloads drift. |
+| `SecondFactorAccount` | Secondfactoraccount | `User`, `OauthUser` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `Seedable` | Adds seed/import/export helper behavior for reusable content and onboarding flows. | `PersonPurgeAudit`, `PersonPlatformIntegration`, `PersonLinkedSeed`, `PersonLink`, `PersonAccessGrant`, `PersonPlatformMembership` | Seed portability can carry stale permissions or provenance unless metadata stays explicit. |
 | `Shortlinkable` | Shortlinkable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |
 | `SitemapRefreshable` | Sitemaprefreshable | `Community` | Review the concern source for configuration-specific coupling or visibility implications. |

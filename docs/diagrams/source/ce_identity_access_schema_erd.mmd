@@ -103,6 +103,7 @@ erDiagram
     platform_id uuid
     resource_owner_id uuid
     scopes string
+    sign_in_methods string
     token string
     redirect_uri text
     auth_time integer
@@ -117,10 +118,10 @@ erDiagram
     previous_refresh_token string
     refresh_token string
     scopes string
+    sign_in_methods string
     token string
     auth_time integer
     expires_in integer
-    revoked_at datetime
   }
 
   OAUTH_APPLICATIONS {
@@ -143,10 +144,10 @@ erDiagram
     email string
     encrypted_password string
     last_sign_in_ip string
+    otp_backup_codes string
+    otp_secret string
     reset_password_token string
     type string
-    unconfirmed_email string
-    unlock_token string
   }
 
   PEOPLE {

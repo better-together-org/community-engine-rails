@@ -13,11 +13,18 @@ module BetterTogether
     protected
 
     def find_verified_person
-      if (current_user = env['warden'].user)
+      current_user = env['warden'].user
+      if current_user && !second_factor_enrolment_due?(current_user)
         current_user.person || reject_unauthorized_connection
       else
         reject_unauthorized_connection
       end
+    end
+
+    private
+
+    def second_factor_enrolment_due?(user)
+      BetterTogether::SecondFactorGate.enrolment_due?(user, request.session[BetterTogether::Oidc::METHODS])
     end
   end
 end

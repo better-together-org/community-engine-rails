@@ -1,0 +1,21 @@
+flowchart TD
+  A[Any way of signing in] --> B{Factor turned on?}
+  B -- no --> G{Manager, on a platform that requires it?}
+  G -- no --> S[Signed in]
+  G -- yes --> E[Signed in, sent to set one up]
+  B -- yes --> C{Token request, or a remembered browser?}
+  C -- yes: a code was given when it was made --> S
+  C -- no --> M{Trusted issuer, and its ID token says mfa?}
+  M -- yes --> S
+  M -- no --> D{This browser already gave the code?}
+  D -- yes --> S
+  D -- no --> H[Signed out again, sign-in held for 5 minutes]
+  H --> P[Code page]
+  P --> V{Code good and under 10 tries in 15 minutes?}
+  V -- yes --> S
+  V -- wrong --> P
+  V -- too many or too late --> N[Back to the sign-in page]
+  API[API sign-in] --> Q{Factor turned on?}
+  Q -- no --> T[Token issued]
+  Q -- yes, good otp_attempt --> T
+  Q -- yes, missing or wrong --> R[401 second_factor_required]

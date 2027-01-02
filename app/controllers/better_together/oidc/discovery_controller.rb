@@ -9,7 +9,7 @@ module BetterTogether
       include ActionController::RequestForgeryProtection
 
       protect_from_forgery with: :exception
-      CLAIMS = %w[sub iss aud exp iat nonce auth_time email email_verified name preferred_username].freeze
+      CLAIMS = %w[sub iss aud exp iat nonce auth_time amr acr email email_verified name preferred_username].freeze
       ENDPOINTS = {
         jwks_uri: :oidc_jwks_path, authorization_endpoint: :api_oauth_authorization_path,
         token_endpoint: :api_oauth_token_path, revocation_endpoint: :api_oauth_revoke_path,

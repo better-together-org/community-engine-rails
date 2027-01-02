@@ -3884,6 +3884,9 @@ fr:
         scopes_hint: Laisser vide pour utiliser la valeur par défaut du fournisseur.
         scopes_label: Portées
         strategy_label: Fournisseur
+        trust_mfa_hint: Désactivé par défaut. Si activé, une personne que cet émetteur
+          déclare avoir utilisé un second facteur n'a pas à saisir le sien ici.
+        trust_mfa_label: Faire confiance à la seconde étape de cet émetteur
         trust_verified_email_hint: Désactivé par défaut. Si activé, une personne que
           cet émetteur déclare avoir un courriel vérifié peut se connecter au compte
           existant avec cette adresse. À activer seulement pour les émetteurs gérés
@@ -4233,6 +4236,10 @@ fr:
           ai_translation_tokens: Jetons d'utilisation de LLM IA par mois
           media_storage: Stockage
         quota_use_default: Utiliser la valeur par défaut (%{size})
+        require_manager_second_factor: Exiger la connexion en deux étapes pour les
+          gestionnaires de la plateforme
+        require_manager_second_factor_hint: Les gestionnaires qui ne l’ont pas devront
+          la configurer avant de faire quoi que ce soit d’autre.
         trusted_domains:
           after_save: Enregistrez d'abord la plateforme, puis ajoutez ici les domaines
             de courriel de confiance.
@@ -4908,6 +4915,56 @@ fr:
     search:
       all: All
       page_title: Search Results for "%{query}"
+    second_factors:
+      backup_codes:
+        done: Je les ai enregistrés
+        shown_once: Ces codes ne sont affichés que maintenant. Conservez-les en lieu
+          sûr.
+        title: Vos codes de secours
+        use: Chaque code permet de vous connecter une fois si vous ne pouvez pas utiliser
+          votre application.
+      confirm_it_is_you: Saisissez votre mot de passe, ou reconnectez-vous, pour faire
+        ce changement.
+      current_password: Votre mot de passe
+      destroy:
+        removed: La connexion en deux étapes est désactivée.
+      password_help: Nécessaire parce que votre connexion date un peu. Si vous n’avez
+        pas de mot de passe ici, déconnectez-vous puis reconnectez-vous.
+      required_for_managers: Configurez la connexion en deux étapes pour continuer.
+        Cette plateforme l’exige de ses gestionnaires.
+      settings_link: Connexion en deux étapes
+      setup:
+        cancel: Annuler
+        code: Code à six chiffres
+        code_refused: Ce code ne correspond pas. Attendez le suivant et réessayez.
+        confirm: Activer
+        qr_label: Code QR à balayer avec votre application de codes. La même clé est
+          écrite en dessous.
+        secret_help: 'Clé à saisir si vous ne pouvez pas balayer :'
+        step_app: Ouvrez une application de codes comme Aegis, FreeOTP ou votre gestionnaire
+          de mots de passe.
+        step_code: Saisissez le code à six chiffres affiché par l’application.
+        step_scan: Ajoutez un compte en balayant cette image, ou saisissez la clé
+          écrite en dessous.
+        title: Configurer la connexion en deux étapes
+      show:
+        back: Retour aux paramètres
+        codes_left: 'Codes de secours restants : %{count}'
+        introduction: Ajoutez comme deuxième étape un code provenant d’une application
+          sur votre téléphone ou ordinateur. Aucun numéro de téléphone n’est demandé.
+        new_codes: Créer de nouveaux codes de secours
+        new_codes_help: Créez une nouvelle série si vous les avez utilisés ou perdus.
+          Les anciens cessent de fonctionner.
+        new_codes_title: Codes de secours
+        start: Configurer
+        status_off: La connexion en deux étapes est désactivée.
+        status_on: La connexion en deux étapes est activée depuis le %{date}.
+        title: Connexion en deux étapes
+        turn_off: Désactiver la connexion en deux étapes
+        turn_off_help: Votre compte ne demandera plus qu’une étape à la connexion.
+        turn_off_title: Désactiver
+        unavailable: La connexion en deux étapes n’est pas encore offerte sur cette
+          plateforme.
     select: Sélectionner
     settings:
       index:
@@ -5305,6 +5362,20 @@ fr:
         review_status_heading: Statut de révision
         sort_by_aria: Trier les téléchargements par
         storage_usage: Vous utilisez %{size} de stockage
+    users:
+      second_factor_challenges:
+        create:
+          too_many: Trop de codes ont été essayés. Attendez 15 minutes, puis reconnectez-vous.
+        expired: La connexion a expiré. Reconnectez-vous.
+        show:
+          cancel: Annuler et se reconnecter
+          code: Code
+          code_refused: Ce code n'a pas fonctionné. Vérifiez l'heure de votre téléphone
+            ou utilisez un code de secours.
+          continue: Continuer
+          help: Ouvrez votre application de codes et saisissez le code à 6 chiffres
+            de ce site. Vous pouvez aussi utiliser un de vos codes de secours.
+          title: Saisissez votre code
     validators:
       safe_federation_url:
         credentials_in_url: ne doit pas contenir d'identifiants (utilisateur:motdepasse@)
@@ -5970,6 +6041,7 @@ fr:
       last_attempt: Il vous reste une chance avant que votre compte soit bloqué.
       locked: Votre compte est verrouillé.
       not_found_in_database: "%{authentication_keys} ou mot de passe incorrect."
+      second_factor_required: Saisissez un code pour terminer la connexion.
       timeout: Votre session est expirée, veuillez vous reconnecter pour continuer.
       unauthenticated: Vous devez vous connecter ou vous enregistrer pour continuer.
       unconfirmed: Vous devez confirmer votre compte par email.

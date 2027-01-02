@@ -55,7 +55,7 @@ module BetterTogether
                                                                         notice: t('.destroyed')
     end
 
-    helper_method :available_domains
+    helper_method :available_domains, :host_platform_manager?
 
     private
 
@@ -82,7 +82,7 @@ module BetterTogether
     def identity_provider_params
       permitted = params.require(:platform_identity_provider)
                         .permit(:strategy, :enabled, :client_id, :client_secret, :scopes, :issuer, :label, :trust_verified_email,
-                                platform_domain_ids: [])
+                                :trust_mfa, platform_domain_ids: [])
       permitted.delete(:client_secret) if permitted[:client_secret].blank? && @identity_provider&.persisted?
       restrict_domain_ids(drop_host_only_params(drop_immutable_params(permitted)))
     end
@@ -93,6 +93,7 @@ module BetterTogether
       return permitted if host_platform_manager?
 
       permitted.delete(:trust_verified_email)
+      permitted.delete(:trust_mfa)
       permitted.delete(:issuer)
       permitted.delete(:strategy) if issuer_strategy?(permitted[:strategy])
       permitted

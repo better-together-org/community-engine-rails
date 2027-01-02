@@ -38,6 +38,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'devise'
   spec.add_dependency 'devise-i18n'
   spec.add_dependency 'devise-jwt'
+  spec.add_dependency 'devise-two-factor', '~> 6.4'
   spec.add_dependency 'devise_zxcvbn'
   spec.add_dependency 'doorkeeper', '>= 5.9.9', '< 6.0'
   spec.add_dependency 'doorkeeper-openid_connect', '>= 2.1.1', '< 3.0'
@@ -78,6 +79,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'redcarpet', '~> 3.6'
   spec.add_dependency 'reform-rails', '>= 0.2', '< 0.4'
   spec.add_dependency 'rgeo-geojson'
+  spec.add_dependency 'rqrcode', '~> 3.2'
   spec.add_dependency 'rswag', '>= 2.3.1', '< 2.18.0'
   # Pinned to the exact 2.0.0.rc4 prerelease: CVE-2026-67991 (ReDoS) has no
   # patched 1.x release -- the fix landed only in the 2.0 line, which is still

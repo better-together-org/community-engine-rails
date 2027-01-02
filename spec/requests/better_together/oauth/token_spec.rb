@@ -27,6 +27,17 @@ RSpec.describe 'Doorkeeper OAuth Token Endpoints', :no_auth do
       expect(json['expires_in']).to be_present
     end
 
+    it 'does not let the client say how someone signed in', :aggregate_failures do
+      post '/api/oauth/token', params: {
+        grant_type: 'client_credentials', client_id: oauth_app.uid, client_secret: oauth_app.plaintext_secret,
+        scope: 'read', sign_in_methods: 'mfa', auth_time: 1
+      }, as: :json
+
+      token = BetterTogether::OauthAccessToken.where(application_id: oauth_app.id).last
+      expect(token.sign_in_methods).to be_nil
+      expect(token.auth_time).to be_nil
+    end
+
     it 'rejects invalid client credentials' do
       post '/api/oauth/token', params: {
         grant_type: 'client_credentials',

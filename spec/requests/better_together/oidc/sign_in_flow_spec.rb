@@ -153,6 +153,12 @@ RSpec.describe 'Signing in to another app', :no_auth do
     expect(BetterTogether::OauthAccessGrant.where(application_id: client.id)).to be_empty
   end
 
+  it 'says in the ID token how the person signed in' do
+    token = exchange(approve).fetch('id_token')
+
+    expect(decoded(token)).to include('amr' => ['pwd'], 'acr' => 'single')
+  end
+
   it 'keeps the nonce through the consent screen' do
     BetterTogether::PersonPlatformMembership.where(member: manager.person).destroy_all # no longer trusted
     get "#{api}/authorize", params: authorize_params

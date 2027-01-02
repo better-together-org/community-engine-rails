@@ -28,7 +28,8 @@ RSpec.describe 'Platform form tabs DOM contract', :as_platform_manager, type: :r
     doc = parsed_response
     dom_id = ActionView::RecordIdentifier.dom_id(host_platform)
 
-    %w[identifier host_url time_zone privacy requires_invitation allow_membership_requests].each do |field|
+    %w[identifier host_url time_zone privacy requires_invitation allow_membership_requests
+       require_manager_second_factor].each do |field|
       expect(doc.at_css("##{dom_id}_#{field}")).to be_present, "missing ##{dom_id}_#{field}"
     end
     %w[csp_frame_ancestors_text csp_frame_src_text csp_img_src_text csp_script_src_text

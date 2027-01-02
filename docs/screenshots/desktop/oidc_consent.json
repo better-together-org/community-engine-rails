@@ -1,7 +1,7 @@
 {
   "name": "oidc_consent",
   "device": "desktop",
-  "url": "/api/oauth/authorize?client_id=0A2KYYCX7RSzvx-x-xoRU3QH07-0eGGgtf_U2bvF8Gw&code_challenge=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&code_challenge_method=S256&locale=en&nonce=n-1&redirect_uri=https%3A%2F%2Fclient.example.test%2Fcallback&response_type=code&scope=openid+email+profile&state=st",
+  "url": "/api/oauth/authorize?client_id=OsKhzJiOZooWX8ZF7Fy5_vRySXcHF_y8XK7ZQ8_fcuw&code_challenge=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&code_challenge_method=S256&locale=en&nonce=n-1&redirect_uri=https%3A%2F%2Fclient.example.test%2Fcallback&response_type=code&scope=openid+email+profile&state=st",
   "title": "Allow access",
   "locale": "en",
   "role": "member",
@@ -35,13 +35,21 @@
         "center_x": 720.0,
         "center_y": 263.390625
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 363.39,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 1113.609375
+        "height": 118,
+        "title_lines": [
+          "What is shared"
+        ],
+        "body_lines": [
+          "• The person sees what the",
+          "other app will get before",
+          "agreeing."
+        ]
       }
     }
   ]

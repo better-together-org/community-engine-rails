@@ -81,6 +81,11 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                  },
                  defaults: { format: :html, locale: I18n.locale }
 
+      devise_scope :user do
+        resource :second_factor_challenge, only: %i[show create destroy], path: 'users/second-factor',
+                                           controller: 'users/second_factor_challenges'
+      end
+
       get 'search', to: 'search#search'
 
       # Public community viewing - must be BEFORE authenticated routes
@@ -393,6 +398,12 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
         end
 
         get 'settings', to: 'settings#index'
+
+        resource :second_factor, only: %i[show create destroy], path: 'settings/second-factor' do
+          get :setup
+          post :setup, action: :start
+          post 'backup-codes', action: :backup_codes, as: :backup_codes
+        end
         resources :person_data_exports, only: %i[create show]
         resources :person_deletion_requests, only: %i[create destroy]
         resources :platform_deletion_requests, only: %i[new create destroy]
@@ -404,7 +415,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                                                              as: :mark_integration_notifications_read
 
         # Personal OAuth application management (accessible to all authenticated users)
-        scope path: 'settings' do
+        scope path: 'settings', defaults: { personal: true } do
           resources :oauth_applications,
                     controller: 'oauth_applications',
                     as: :personal_oauth_applications,

@@ -7,8 +7,9 @@ module AccessContractProbe
   # records, and says which persona and state pairs can occur together.
   module Resources
     def self.build(world)
-      [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
-       JoatuRequestProbe, PlatformProbe, SigningKeyProbe, UploadProbe, SignInProbe, OauthApplicationProbe]
+      [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe,
+       JoatuOfferProbe, JoatuRequestProbe, PlatformProbe, SigningKeyProbe, UploadProbe, SignInProbe,
+       SecondFactorProbe, OauthApplicationProbe]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]
@@ -545,6 +546,30 @@ module AccessContractProbe
         @clients = { 'open_client' => nil, 'community_client' => community.id }.transform_values do |community_id|
           BetterTogether::OauthApplication.new(platform: world.host, community_id:, scopes: 'openid')
         end
+      end
+    end
+
+    # One person's second factor, reached by that person and by everyone else.
+    class SecondFactorProbe < Base
+      KEY = 'second_factor'
+      POLICY = 'BetterTogether::SecondFactorPolicy'
+      MODEL = 'BetterTogether::User'
+      ACTIONS = { 'manage' => %i[manage? subject] }.freeze
+
+      def record_for(_target, _state) = @owner
+
+      def owner_for(_state) = @owner
+
+      private
+
+      def build_fixtures
+        @owner = world.new_user
+      end
+
+      def applicable?(persona, state)
+        return false if persona == 'blocked_user'
+
+        (persona == 'record_owner') == (state == 'own')
       end
     end
 

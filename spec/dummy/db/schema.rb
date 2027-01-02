@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_26_070000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_27_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -1577,6 +1577,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_070000) do
     t.datetime "revoked_at"
     t.uuid "platform_id"
     t.bigint "auth_time"
+    t.string "sign_in_methods"
     t.index ["application_id"], name: "index_bt_oauth_grants_on_application_id"
     t.index ["platform_id"], name: "index_better_together_oauth_access_grants_on_platform_id"
     t.index ["resource_owner_id"], name: "index_bt_oauth_grants_on_resource_owner_id"
@@ -1597,6 +1598,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_070000) do
     t.string "previous_refresh_token", default: "", null: false
     t.uuid "platform_id"
     t.bigint "auth_time"
+    t.string "sign_in_methods"
     t.index ["application_id"], name: "index_bt_oauth_tokens_on_application_id"
     t.index ["platform_id"], name: "index_better_together_oauth_access_tokens_on_platform_id"
     t.index ["refresh_token"], name: "index_bt_oauth_tokens_on_refresh_token", unique: true
@@ -2763,6 +2765,11 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_26_070000) do
     t.datetime "locked_at"
     t.string "type"
     t.uuid "platform_id", null: false
+    t.string "otp_secret"
+    t.integer "consumed_timestep"
+    t.boolean "otp_required_for_login", default: false, null: false
+    t.datetime "otp_enabled_at"
+    t.string "otp_backup_codes", array: true
     t.index "platform_id, lower((email)::text)", name: "index_bt_users_on_platform_and_lower_email", unique: true
     t.index ["confirmation_token"], name: "index_better_together_users_on_confirmation_token", unique: true
     t.index ["platform_id"], name: "index_better_together_users_on_platform_id"

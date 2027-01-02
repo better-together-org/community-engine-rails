@@ -1,0 +1,95 @@
+{
+  "name": "second_factor_challenge_annotated",
+  "device": "mobile",
+  "url": "/en/users/second-factor",
+  "title": "Enter your code | Test Host Community",
+  "locale": "en",
+  "role": "member",
+  "feature_set": "sso",
+  "flow": "second_factor",
+  "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
+  "callouts": [
+    {
+      "selector": "#second-factor-challenge-form",
+      "title": "Enter a code",
+      "bullets": [
+        "App code or backup code."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 258.0625,
+        "width": 406.0,
+        "height": 158.0,
+        "right": 418.0,
+        "bottom": 416.0625,
+        "center_x": 215.0,
+        "center_y": 337.0625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 258.0625,
+        "width": 406.0,
+        "height": 158.0,
+        "right": 418.0,
+        "bottom": 416.0625,
+        "center_x": 215.0,
+        "center_y": 337.0625
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Enter a code"
+        ],
+        "body_lines": [
+          "• App code or backup code."
+        ]
+      }
+    },
+    {
+      "selector": "#second-factor-challenge-cancel [type=\"submit\"]",
+      "title": "Or cancel",
+      "bullets": [
+        "Cancel starts over."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 424.0625,
+        "width": 198.671875,
+        "height": 38.0,
+        "right": 210.671875,
+        "bottom": 462.0625,
+        "center_x": 111.3359375,
+        "center_y": 443.0625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 424.0625,
+        "width": 198.671875,
+        "height": 38.0,
+        "right": 210.671875,
+        "bottom": 462.0625,
+        "center_x": 111.3359375,
+        "center_y": 443.0625
+      },
+      "number": 2,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1371,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Or cancel"
+        ],
+        "body_lines": [
+          "• Cancel starts over."
+        ]
+      }
+    }
+  ]
+}

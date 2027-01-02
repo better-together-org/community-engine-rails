@@ -3794,6 +3794,9 @@ en:
         scopes_hint: Leave blank to use the provider default.
         scopes_label: Scopes
         strategy_label: Provider
+        trust_mfa_hint: Off by default. When on, a person this issuer reports as having
+          used a second factor is not asked for theirs here.
+        trust_mfa_label: Trust this issuer's second sign-in step
         trust_verified_email_hint: Off by default. When on, a person this issuer reports
           as having a verified email address can sign in to the existing account with
           that address. Turn on only for issuers your organization runs.
@@ -4119,6 +4122,9 @@ en:
           ai_translation_tokens: AI LLM usage tokens per month
           media_storage: Storage
         quota_use_default: Use default (%{size})
+        require_manager_second_factor: Require two-step sign-in for platform managers
+        require_manager_second_factor_hint: Managers without it are asked to set it
+          up before they can do anything else.
         trusted_domains:
           after_save: Save the platform first, then add trusted email domains here.
           heading: Trusted email domains
@@ -4773,6 +4779,50 @@ en:
     search:
       all: All
       page_title: Search Results for "%{query}"
+    second_factors:
+      backup_codes:
+        done: I have saved them
+        shown_once: These codes are shown only now. Save them somewhere safe.
+        title: Your backup codes
+        use: Each code signs you in once if you cannot use your code app.
+      confirm_it_is_you: Enter your password, or sign in again, to make this change.
+      current_password: Your password
+      destroy:
+        removed: Two-step sign-in is off.
+      password_help: Needed because you signed in a while ago. If you have no password
+        here, sign out and sign in again.
+      required_for_managers: Set up two-step sign-in to continue. This platform requires
+        it of its managers.
+      settings_link: Two-step sign-in
+      setup:
+        cancel: Cancel
+        code: Six-digit code
+        code_refused: That code did not match. Wait for the next one and try again.
+        confirm: Turn on
+        qr_label: QR code to scan with your code app. The same key is written below.
+        secret_help: 'Key to type if you cannot scan:'
+        step_app: Open a code app such as Aegis, FreeOTP or your password manager.
+        step_code: Enter the six-digit code the app shows.
+        step_scan: Add an account by scanning this picture, or type the key below
+          it.
+        title: Set up two-step sign-in
+      show:
+        back: Back to settings
+        codes_left: 'Backup codes left: %{count}'
+        introduction: Add a code from an app on your phone or computer as a second
+          step. No phone number is needed.
+        new_codes: Make new backup codes
+        new_codes_help: Make a new set if you have used or lost them. The old ones
+          stop working.
+        new_codes_title: Backup codes
+        start: Set up
+        status_off: Two-step sign-in is off.
+        status_on: Two-step sign-in has been on since %{date}.
+        title: Two-step sign-in
+        turn_off: Turn off two-step sign-in
+        turn_off_help: Your account will need only one step to sign in.
+        turn_off_title: Turn off
+        unavailable: Two-step sign-in is not available on this platform yet.
     select: Select
     settings:
       index:
@@ -5161,6 +5211,20 @@ en:
         review_status_heading: Review status
         sort_by_aria: Sort uploads by
         storage_usage: You're using %{size} of storage
+    users:
+      second_factor_challenges:
+        create:
+          too_many: Too many codes were tried. Wait 15 minutes, then sign in again.
+        expired: That sign-in timed out. Sign in again.
+        show:
+          cancel: Cancel and sign in again
+          code: Code
+          code_refused: That code did not work. Check the time on your phone, or use
+            a backup code.
+          continue: Continue
+          help: Open your code app and enter the 6-digit code for this site. You can
+            use one of your backup codes instead.
+          title: Enter your code
     validators:
       safe_federation_url:
         credentials_in_url: must not include credentials (user:password@)
@@ -5796,6 +5860,7 @@ en:
       last_attempt: You have one more attempt before your account is locked.
       locked: Your account is locked.
       not_found_in_database: Invalid %{authentication_keys} or password.
+      second_factor_required: Enter a code to finish signing in.
       timeout: Your session expired. Please sign in again to continue.
       unauthenticated: You need to sign in or sign up before continuing.
       unconfirmed: You have to confirm your email address before continuing.
