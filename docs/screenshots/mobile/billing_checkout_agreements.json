@@ -1,0 +1,83 @@
+{
+  "name": "billing_checkout_agreements",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?price_id=4dd13dd5-83e1-4ba5-957b-77f440993a44&payment_method=cash&billing_address_id=f4d204f0-f5bb-49f5-9180-039f9a5c339c",
+  "title": "Get Garden plot | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_checkout",
+  "flow": "billing_checkout_agreements",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-agreement-review",
+      "title": "Review and accept",
+      "bullets": [
+        "The purchase terms and the terms that come with this way of paying."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 477.390625,
+        "width": 461.0,
+        "height": 567.375,
+        "right": 473.0,
+        "bottom": 1044.765625,
+        "center_x": 242.5,
+        "center_y": 761.078125
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 477.390625,
+        "width": 461.0,
+        "height": 567.375,
+        "right": 473.0,
+        "bottom": 1044.765625,
+        "center_x": 242.5,
+        "center_y": 761.078125
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 273.39,
+        "width": 270.0,
+        "height": 184,
+        "score": 477.390625
+      }
+    },
+    {
+      "selector": "#billing-checkout-place-btn",
+      "title": "Place order",
+      "bullets": [
+        "Nothing is placed until every agreement is accepted."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 1068.765625,
+        "width": 116.296875,
+        "height": 38.0,
+        "right": 128.296875,
+        "bottom": 1106.765625,
+        "center_x": 70.1484375,
+        "center_y": 1087.765625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 1068.765625,
+        "width": 116.296875,
+        "height": 38.0,
+        "right": 128.296875,
+        "bottom": 1106.765625,
+        "center_x": 70.1484375,
+        "center_y": 1087.765625
+      },
+      "placement": {
+        "side": "right",
+        "x": 148.3,
+        "y": 24,
+        "width": 270.0,
+        "height": 184,
+        "score": 0
+      }
+    }
+  ]
+}

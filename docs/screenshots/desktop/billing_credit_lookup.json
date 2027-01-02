@@ -1,0 +1,48 @@
+{
+  "name": "billing_credit_lookup",
+  "device": "desktop",
+  "url": "/en/billing/credit_accounts",
+  "title": "Store credit accounts | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_credit_lookup",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_credit_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-credit-lookup-form",
+      "title": "Find a person",
+      "bullets": [
+        "Search by name to open their store credit."
+      ],
+      "target": {
+        "x": 68.0,
+        "y": 224.0,
+        "width": 1304.0,
+        "height": 103.0,
+        "right": 1372.0,
+        "bottom": 327.0,
+        "center_x": 720.0,
+        "center_y": 275.5
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 1265.0,
+        "width": 380,
+        "height": 132,
+        "score": 212.0
+      }
+    }
+  ]
+}

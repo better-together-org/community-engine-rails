@@ -1,0 +1,12 @@
+---
+title: Joining late
+audience:
+- end_user
+- platform_organizer
+journey_step: A buyer late in the term can take the rest of it plus the whole next
+  term, or only the rest.
+callouts: []
+accessibility_notes: Every field has a visible label; the notes are plain text beside
+  the price.
+slug: billing_fixed_date_rollover
+device: mobile

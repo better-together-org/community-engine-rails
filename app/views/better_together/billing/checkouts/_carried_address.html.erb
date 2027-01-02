@@ -1,0 +1,8 @@
+<%# locals: (prefix:) %>
+<%# The billing address chosen on the first step, carried by the forms that follow it. A new address is only saved when the order is placed. %>
+<% fields = carried_address_fields %>
+<%= hidden_field_tag :billing_address_id, fields[:billing_address_id], id: "billing-checkout-#{prefix}-address-id" %>
+<%= hidden_field_tag :make_default_billing, fields[:make_default_billing], id: "billing-checkout-#{prefix}-make-default" if fields[:make_default_billing] %>
+<% (fields[:billing_address] || {}).each do |name, value| %>
+  <%= hidden_field_tag "billing_address[#{name}]", value, id: "billing-checkout-#{prefix}-address-#{name.to_s.dasherize}" %>
+<% end %>

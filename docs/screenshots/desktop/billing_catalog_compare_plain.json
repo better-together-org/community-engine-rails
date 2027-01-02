@@ -1,0 +1,11 @@
+{
+  "name": "billing_catalog_compare_plain",
+  "device": "desktop",
+  "url": "/en/billing/catalog",
+  "title": "Plans | Test Host Community",
+  "locale": "en",
+  "role": "visitor",
+  "feature_set": "billing_catalog",
+  "flow": "billing_catalog_compare_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_catalog_spec.rb"
+}

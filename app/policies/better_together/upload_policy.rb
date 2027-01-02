@@ -11,8 +11,9 @@ module BetterTogether
       uploader?
     end
 
+    # An invoice or receipt is the platform's record of a sale: the buyer who is its creator may read it, not rewrite it.
     def update?
-      uploader?
+      uploader? && !order_document?
     end
 
     def create?
@@ -20,7 +21,19 @@ module BetterTogether
     end
 
     def download?
-      (privacy_public?(record) || uploader?) && record.attached?
+      (privacy_public?(record) || uploader? || stewards_order_document?) && record.attached?
+    end
+
+    def order_document?
+      BetterTogether::Billing::OrderDocument.exists?(upload_id: record.id)
+    end
+
+    # The invoice or receipt of a sale the platform's stewards manage can be downloaded by them too.
+    def stewards_order_document?
+      return false unless user.present?
+
+      order = BetterTogether::Billing::OrderDocument.find_by(upload_id: record.id)&.order
+      order.present? && BetterTogether::Billing::OrderPolicy.new(user, order).sale?
     end
 
     def inline?

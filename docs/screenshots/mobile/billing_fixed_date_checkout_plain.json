@@ -1,0 +1,11 @@
+{
+  "name": "billing_fixed_date_checkout_plain",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?price_id=bf670a8e-928b-42c3-80b4-fa4f0dc4712a",
+  "title": "Get Garden membership - Summer season | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_checkout_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "billing_fixed_date_checkout",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?price_id=bf670a8e-928b-42c3-80b4-fa4f0dc4712a",
+  "title": "Get Garden membership - Summer season | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_checkout",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb",
+  "callouts": [
+    {
+      "selector": "#checkout-term-note",
+      "title": "The term at checkout",
+      "bullets": [
+        "The buyer sees when the term ends and the amount due now, before paying."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 391.78125,
+        "width": 474.0,
+        "height": 80.0,
+        "right": 487.0,
+        "bottom": 471.78125,
+        "center_x": 250.0,
+        "center_y": 431.78125
+      },
+      "avoid": {
+        "x": 13.0,
+        "y": 391.78125,
+        "width": 474.0,
+        "height": 80.0,
+        "right": 487.0,
+        "bottom": 471.78125,
+        "center_x": 250.0,
+        "center_y": 431.78125
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 491.78,
+        "width": 270.0,
+        "height": 216,
+        "score": 785.21875
+      }
+    }
+  ]
+}

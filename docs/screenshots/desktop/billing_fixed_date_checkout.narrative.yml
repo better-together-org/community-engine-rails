@@ -1,0 +1,11 @@
+---
+title: The term at checkout
+audience:
+- end_user
+- platform_organizer
+journey_step: The buyer sees when the term ends and the amount due now, before paying.
+callouts: []
+accessibility_notes: Every field has a visible label; the notes are plain text beside
+  the price.
+slug: billing_fixed_date_checkout
+device: desktop

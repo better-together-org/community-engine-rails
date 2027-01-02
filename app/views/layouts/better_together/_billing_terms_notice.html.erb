@@ -1,0 +1,14 @@
+<%# Stays on every page until the signed-in payer accepts the changed terms of their subscriptions. %>
+<% person = current_user&.person if request.respond_to?(:env) && request.env['warden'] && user_signed_in? %>
+<% platform = Current.platform %>
+<% ids = person && platform && BetterTogether::Billing.enabled?(platform) ? BetterTogether::Billing::Subscriptions::OutstandingTerms.pending_ids(person, platform:) : [] %>
+<% if ids.any? %>
+  <div id="billing-terms-notice" class="container mt-3" role="region" aria-label="<%= t('better_together.billing.terms_notice.label') %>">
+    <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 mb-0">
+      <span id="billing-terms-notice-message"><%= t('better_together.billing.terms_notice.message') %></span>
+      <%= link_to t('better_together.billing.terms_notice.review'),
+                  ids.one? ? better_together.billing_subscription_path(ids.first, locale: I18n.locale) : better_together.billing_subscriptions_path(locale: I18n.locale),
+                  id: 'billing-terms-notice-link', class: 'alert-link' %>
+    </div>
+  </div>
+<% end %>

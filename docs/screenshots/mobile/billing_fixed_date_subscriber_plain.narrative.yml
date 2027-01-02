@@ -1,0 +1,11 @@
+---
+title: The steward view
+audience:
+- end_user
+- platform_organizer
+journey_step: The steward sees the same end date on the subscriber page.
+callouts: []
+accessibility_notes: Every field has a visible label; the notes are plain text beside
+  the price.
+slug: billing_fixed_date_subscriber_plain
+device: mobile

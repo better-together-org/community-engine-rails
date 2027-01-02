@@ -1,0 +1,13 @@
+---
+title: Compare plans
+audience:
+- end_user
+journey_step: As a visitor, I read the plans next to each other before choosing.
+callouts:
+- :id: compare
+  :title: Comparison table
+  :description: Each plan is a column; a row each for price, details and the button.
+accessibility_notes: A real table with a hidden caption, column headers for each plan
+  and row headers for each fact.
+slug: billing_catalog_compare
+device: desktop

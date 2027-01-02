@@ -1,0 +1,48 @@
+{
+  "name": "billing_journey_tax_registrations",
+  "device": "mobile",
+  "url": "/en/billing/tax_registrations",
+  "title": "Tax registrations | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_journey_tax_registrations",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_steward_setup_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-tax-registrations-table",
+      "title": "Tax registrations",
+      "bullets": [
+        "Where tax is collected."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 270.390625,
+        "width": 474.0,
+        "height": 130.0,
+        "right": 487.0,
+        "bottom": 400.390625,
+        "center_x": 250.0,
+        "center_y": 335.390625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 500.0,
+        "height": 761.0,
+        "right": 500.0,
+        "bottom": 867.0,
+        "center_x": 250.0,
+        "center_y": 486.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 887.0,
+        "width": 270.0,
+        "height": 132,
+        "score": 390.0
+      }
+    }
+  ]
+}

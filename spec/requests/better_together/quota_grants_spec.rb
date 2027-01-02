@@ -94,6 +94,26 @@ RSpec.describe 'BetterTogether::QuotaGrantsController', :as_platform_manager do
       expect(grant.granted_by).to eq(platform_manager_user.person)
     end
 
+    # The form has one picker per owner type and submits both, the unused one empty.
+    it 'keeps the chosen person when the unused community picker is submitted empty', :aggregate_failures do
+      post index_path,
+           params: { quota_grant: { owner_type: 'BetterTogether::Person', person_id: person.id, community_id: '',
+                                    quota_type: 'media_storage', limit: 1024 } }
+
+      expect(response).to have_http_status(:see_other)
+      expect(BetterTogether::QuotaGrant.order(created_at: :desc).first.owner).to eq(person)
+    end
+
+    it 'takes the community picker when the owner type is a community' do
+      community = create(:better_together_community)
+
+      post index_path,
+           params: { quota_grant: { owner_type: 'BetterTogether::Community', person_id: person.id, community_id: community.id,
+                                    quota_type: 'media_storage', limit: 1024 } }
+
+      expect(BetterTogether::QuotaGrant.order(created_at: :desc).first.owner).to eq(community)
+    end
+
     it 'creates a quota grant for a specific community' do
       community = create(:better_together_community)
 

@@ -1,0 +1,12 @@
+<%# locals: (prefix:, order:, order_path:) -%>
+<%# A processor renews this one, so there are no periods or renewal invoices here: only the order that bought it. %>
+<section id="<%= prefix %>-processor-renewed" class="card" aria-labelledby="<%= prefix %>-processor-renewed-title">
+  <div class="card-header"><h2 class="h5 mb-0" id="<%= prefix %>-processor-renewed-title"><%= t('better_together.billing.subscriptions.processor_renewed_title') %></h2></div>
+  <div class="card-body">
+    <p class="text-body-secondary<%= ' mb-0' unless order %>"><%= t('better_together.billing.subscriptions.processor_renewed_hint') %></p>
+    <% if order %>
+      <%= link_to t('better_together.billing.subscriptions.purchase_order', number: order.number), order_path,
+                  id: "#{prefix}-purchase-order-link", class: 'btn btn-outline-secondary btn-sm' %>
+    <% end %>
+  </div>
+</section>

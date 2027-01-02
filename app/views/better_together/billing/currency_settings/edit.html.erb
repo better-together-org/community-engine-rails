@@ -1,0 +1,51 @@
+<% content_for :page_title do %>
+  <%= t('better_together.billing.currencies.title') %>
+<% end %>
+
+<div id="billing-currencies-page" class="container my-4">
+  <nav aria-label="<%= t('breadcrumbs.label') %>" class="mb-3">
+    <%= link_to billing_processor_settings_path(locale: I18n.locale), id: 'billing-currencies-back-link', class: 'btn btn-link ps-0' do %>
+      <span aria-hidden="true">&larr;</span>
+      <%= t('better_together.billing.processor_settings.back') %>
+    <% end %>
+  </nav>
+
+  <h1 class="mb-2"><%= t('better_together.billing.currencies.title') %></h1>
+  <p class="text-body-secondary mb-4"><%= t('better_together.billing.currencies.intro') %></p>
+
+  <% if @errors.present? %>
+    <div id="billing-currencies-errors" class="alert alert-danger" role="alert">
+      <ul class="mb-0">
+        <% @errors.each do |message| %><li><%= message %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with(url: billing_currencies_path(locale: I18n.locale), method: :patch, id: 'billing-currencies-form',
+                      data: { controller: 'better-together--billing-currencies' }) do %>
+    <div class="mb-3">
+      <%= label_tag 'billing-currencies-enabled', t('better_together.billing.currencies.enabled_label'), class: 'form-label' %>
+      <%= select_tag 'enabled[]', options_for_select(@codes, @enabled), multiple: true, id: 'billing-currencies-enabled',
+                                                                       class: 'form-select',
+                                                                       data: { controller: 'better_together--slim-select',
+                                                                                'better-together--billing-currencies-target': 'enabled',
+                                                                                action: 'change->better-together--billing-currencies#sync' },
+                                                                       'aria-describedby': 'billing-currencies-enabled-hint' %>
+      <div id="billing-currencies-enabled-hint" class="form-text"><%= t('better_together.billing.currencies.enabled_hint') %></div>
+    </div>
+
+    <div class="mb-4">
+      <%= label_tag 'billing-currencies-primary', t('better_together.billing.currencies.primary_label'), class: 'form-label' %>
+      <%= select_tag :primary, options_for_select(@enabled.presence || @codes, @primary), id: 'billing-currencies-primary',
+                                                                                         class: 'form-select',
+                                                                                         'aria-describedby': 'billing-currencies-primary-hint',
+                                                                                         data: { 'better-together--billing-currencies-target': 'primary' } %>
+      <div id="billing-currencies-primary-hint" class="form-text"><%= t('better_together.billing.currencies.primary_hint') %></div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <%= submit_tag t('globals.save'), class: 'btn btn-primary', id: 'billing-currencies-save-btn' %>
+      <%= link_to t('globals.cancel'), billing_processor_settings_path(locale: I18n.locale), class: 'btn btn-outline-secondary', id: 'billing-currencies-cancel-link' %>
+    </div>
+  <% end %>
+</div>

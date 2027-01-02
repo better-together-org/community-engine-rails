@@ -9,7 +9,7 @@ module AccessContractProbe
     def self.build(world)
       [CommunityProbe, MembershipProbe, InvitationProbe, PersonProbe, BlockProbe, ContactDetailProbe, JoatuOfferProbe,
        JoatuRequestProbe, PlatformProbe, UploadProbe,
-       OauthApplicationProbe]
+       OauthApplicationProbe, *BILLING_PROBES]
         .to_h do |klass|
         probe = klass.new(world)
         [probe.key, probe]

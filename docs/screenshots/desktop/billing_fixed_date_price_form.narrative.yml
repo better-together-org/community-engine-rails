@@ -1,0 +1,12 @@
+---
+title: When the term ends
+audience:
+- end_user
+- platform_organizer
+journey_step: A steward sets an end date, whether it repeats, and what a late joiner
+  pays.
+callouts: []
+accessibility_notes: Every field has a visible label; the notes are plain text beside
+  the price.
+slug: billing_fixed_date_price_form
+device: desktop

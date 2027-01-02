@@ -1,0 +1,81 @@
+{
+  "name": "billing_offline_sale",
+  "device": "desktop",
+  "url": "/en/billing/sales/a7202e6f-ba99-4cfa-a8b3-805fc905a4b0",
+  "title": "Order BT-3L95USAM | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_offline_payments",
+  "flow": "billing_offline_sale",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_payments_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-offline-receive-form-1b51406c-4336-4644-8106-7faa65ef03e1",
+      "title": "Say it arrived",
+      "bullets": [
+        "An optional reference and date; nothing is required."
+      ],
+      "target": {
+        "x": 81.5,
+        "y": 849.0,
+        "width": 1262.0,
+        "height": 161.0,
+        "right": 1343.5,
+        "bottom": 1010.0,
+        "center_x": 712.5,
+        "center_y": 929.5
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 1425.0,
+        "height": 1457,
+        "right": 1425.0,
+        "bottom": 1457,
+        "center_x": 712.5,
+        "center_y": 728.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 132
+      }
+    },
+    {
+      "selector": "#billing-offline-reject-form-1b51406c-4336-4644-8106-7faa65ef03e1",
+      "title": "Or say it did not",
+      "bullets": [
+        "The buyer sees your reason."
+      ],
+      "target": {
+        "x": 81.5,
+        "y": 1026.0,
+        "width": 1262.0,
+        "height": 116.0,
+        "right": 1343.5,
+        "bottom": 1142.0,
+        "center_x": 712.5,
+        "center_y": 1084.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 1425.0,
+        "height": 1457,
+        "right": 1425.0,
+        "bottom": 1457,
+        "center_x": 712.5,
+        "center_y": 728.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 196,
+        "width": 380,
+        "height": 106
+      }
+    }
+  ]
+}

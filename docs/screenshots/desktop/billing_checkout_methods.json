@@ -1,0 +1,83 @@
+{
+  "name": "billing_checkout_methods",
+  "device": "desktop",
+  "url": "/en/billing/checkout/new?price_id=556984f4-961e-4c3e-ba84-38eb9a6cd2d1&billing_address_id=d42bed72-dea0-489e-9f62-11ac0f0d67aa",
+  "title": "Get Garden plot | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_checkout",
+  "flow": "billing_checkout_methods",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-checkout-methods",
+      "title": "Ways to pay",
+      "bullets": [
+        "A method that is not available says why."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 445.0,
+        "width": 1296.0,
+        "height": 301.0,
+        "right": 1368.0,
+        "bottom": 746.0,
+        "center_x": 720.0,
+        "center_y": 595.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 445.0,
+        "width": 1296.0,
+        "height": 301.0,
+        "right": 1368.0,
+        "bottom": 746.0,
+        "center_x": 720.0,
+        "center_y": 595.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 766.0,
+        "width": 380,
+        "height": 132,
+        "score": 711.0
+      }
+    },
+    {
+      "selector": "#billing-checkout-continue-hint",
+      "title": "What comes next",
+      "bullets": [
+        "Until a way is chosen, a hint says Continue leads to the agreements."
+      ],
+      "target": {
+        "x": 72.0,
+        "y": 671.0,
+        "width": 1296.0,
+        "height": 21.0,
+        "right": 1368.0,
+        "bottom": 692.0,
+        "center_x": 720.0,
+        "center_y": 681.5
+      },
+      "avoid": {
+        "x": 72.0,
+        "y": 671.0,
+        "width": 1296.0,
+        "height": 21.0,
+        "right": 1368.0,
+        "bottom": 692.0,
+        "center_x": 720.0,
+        "center_y": 681.5
+      },
+      "placement": {
+        "side": "right",
+        "x": 1036,
+        "y": 24,
+        "width": 380,
+        "height": 158,
+        "score": 0
+      }
+    }
+  ]
+}

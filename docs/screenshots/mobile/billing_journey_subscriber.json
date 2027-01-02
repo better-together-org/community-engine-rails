@@ -1,0 +1,48 @@
+{
+  "name": "billing_journey_subscriber",
+  "device": "mobile",
+  "url": "/en/billing/subscribers/e5d1b04f-a683-437b-8281-2119cb03dd34",
+  "title": "Subscribers | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_journey_subscriber",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_subscribers_events_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#subscriber-waive-btn",
+      "title": "One subscriber",
+      "bullets": [
+        "Waive, cancel or move to the current price."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 412.390625,
+        "width": 304.78125,
+        "height": 38.0,
+        "right": 316.78125,
+        "bottom": 450.390625,
+        "center_x": 164.390625,
+        "center_y": 431.390625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 500.0,
+        "height": 761.0,
+        "right": 500.0,
+        "bottom": 867.0,
+        "center_x": 250.0,
+        "center_y": 486.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 887.0,
+        "width": 270.0,
+        "height": 158,
+        "score": 390.0
+      }
+    }
+  ]
+}

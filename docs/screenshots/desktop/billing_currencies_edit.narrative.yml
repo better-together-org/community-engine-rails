@@ -1,0 +1,16 @@
+---
+title: Currencies
+audience:
+- platform_organizer
+journey_step: As a platform organizer, I choose the currencies my platform sells in
+  and which one is the default.
+callouts:
+- :id: enabled
+  :title: Currencies in use
+  :description: A multi-select of the currencies the platform uses.
+- :id: primary
+  :title: Default
+  :description: The currency new prices and store credit start with.
+accessibility_notes: Both selects have visible labels and hints.
+slug: billing_currencies_edit
+device: desktop

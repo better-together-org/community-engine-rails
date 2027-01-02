@@ -18,6 +18,8 @@ module BetterTogether
     has_many :participants, through: :agreement_participants, source: :person
 
     accepts_nested_attributes_for :agreement_terms, reject_if: :all_blank, allow_destroy: true
+    # Subscribers may have to accept the new wording (see Billing::Subscriptions::OutstandingTerms).
+    after_commit -> { BetterTogether::Billing::Subscriptions::OutstandingTerms.agreement_changed(id) }, on: %i[create update]
 
     before_validation :apply_default_consent_metadata
 
@@ -128,6 +130,12 @@ module BetterTogether
 
     def self.permitted_attributes(id: false, destroy: false)
       super + %i[page_id agreement_kind required_for active_for_consent lifecycle_state requires_reacceptance change_summary]
+    end
+
+    # The agreement with this identifier on one platform. Platform-blind lookups by identifier
+    # would pick whichever platform's copy comes first once several platforms have their own.
+    def self.billing_record(identifier, platform:)
+      for_platform(platform).find_by(identifier:)
     end
 
     def self.registration_consent_records

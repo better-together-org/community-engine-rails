@@ -1,0 +1,48 @@
+{
+  "name": "billing_subscription_terms_to_accept",
+  "device": "mobile",
+  "url": "/en/billing/subscriptions/67885c89-185b-4e7e-bdf6-14934e7e3d23",
+  "title": "Plan bb8da8 | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_subscriptions",
+  "flow": "billing_subscription_terms_to_accept",
+  "source_spec": "./spec/support/automatic_test_configuration.rb",
+  "callouts": [
+    {
+      "selector": "#subscription-agreements",
+      "title": "Accept the changed terms",
+      "bullets": [
+        "The notice above stays on every page until this is done."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 688.390625,
+        "width": 461.0,
+        "height": 249.0,
+        "right": 473.0,
+        "bottom": 937.390625,
+        "center_x": 242.5,
+        "center_y": 812.890625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 688.390625,
+        "width": 461.0,
+        "height": 249.0,
+        "right": 473.0,
+        "bottom": 937.390625,
+        "center_x": 242.5,
+        "center_y": 812.890625
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 478.39,
+        "width": 270.0,
+        "height": 190,
+        "score": 688.390625
+      }
+    }
+  ]
+}

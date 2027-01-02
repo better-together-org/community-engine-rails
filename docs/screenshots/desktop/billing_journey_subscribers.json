@@ -1,0 +1,48 @@
+{
+  "name": "billing_journey_subscribers",
+  "device": "desktop",
+  "url": "/en/billing/subscribers",
+  "title": "Subscribers | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_journey_subscribers",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_subscribers_events_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-subscribers-table",
+      "title": "Subscribers",
+      "bullets": [
+        "Everyone with a plan, and its state."
+      ],
+      "target": {
+        "x": 73.0,
+        "y": 281.0,
+        "width": 1294.0,
+        "height": 89.0,
+        "right": 1367.0,
+        "bottom": 370.0,
+        "center_x": 720.0,
+        "center_y": 325.5
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 104.0,
+        "width": 1440.0,
+        "height": 1141.0,
+        "right": 1440.0,
+        "bottom": 1245.0,
+        "center_x": 720.0,
+        "center_y": 674.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 530.0,
+        "y": 1265.0,
+        "width": 380,
+        "height": 132,
+        "score": 212.0
+      }
+    }
+  ]
+}

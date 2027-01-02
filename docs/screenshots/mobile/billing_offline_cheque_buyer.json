@@ -1,0 +1,47 @@
+{
+  "name": "billing_offline_cheque_buyer",
+  "device": "mobile",
+  "url": "/en/billing/orders/f0b203ee-7171-4783-9053-1ebca1be3a3c",
+  "title": "Order BT-RUP9TAB8 | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_offline_cheque_buyer",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-offline-instructions-94906553-e8dc-443f-8a03-698908debc66",
+      "title": "How to pay",
+      "bullets": [
+        "The instructions for this way of paying, and what the hold is."
+      ],
+      "target": {
+        "x": 17.0,
+        "y": 556.578125,
+        "width": 451.0,
+        "height": 144.0,
+        "right": 468.0,
+        "bottom": 700.578125,
+        "center_x": 242.5,
+        "center_y": 628.578125
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 485.0,
+        "height": 1257,
+        "right": 485.0,
+        "bottom": 1257,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 184
+      }
+    }
+  ]
+}

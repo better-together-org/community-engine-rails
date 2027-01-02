@@ -1,0 +1,11 @@
+{
+  "name": "billing_fixed_date_price_form_plain",
+  "device": "desktop",
+  "url": "/en/billing/products/e5dbe03a-f5df-48a4-8c21-d92c68a9568e/prices/new",
+  "title": "Add a price | Garden membership | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_price_form_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "billing_checkout_progress_agreements",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?price_id=0b0f5155-8ea4-4aac-b93f-32649b02289b&billing_address_id=8eefa8fe-7ef5-4d13-8e1a-9177c3fcb2ab&payment_method=cash",
+  "title": "Get Garden plot | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_checkout",
+  "flow": "billing_checkout_progress_agreements",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_checkout_progress_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-checkout-progress",
+      "title": "Where you are",
+      "bullets": [
+        "Accept the agreements, then place the order."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 181.390625,
+        "width": 461.0,
+        "height": 70.0,
+        "right": 473.0,
+        "bottom": 251.390625,
+        "center_x": 242.5,
+        "center_y": 216.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 181.390625,
+        "width": 461.0,
+        "height": 70.0,
+        "right": 473.0,
+        "bottom": 251.390625,
+        "center_x": 242.5,
+        "center_y": 216.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 271.39,
+        "width": 270.0,
+        "height": 158,
+        "score": 1005.609375
+      }
+    }
+  ]
+}

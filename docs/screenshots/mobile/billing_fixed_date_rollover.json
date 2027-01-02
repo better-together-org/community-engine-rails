@@ -1,0 +1,48 @@
+{
+  "name": "billing_fixed_date_rollover",
+  "device": "mobile",
+  "url": "/en/billing/checkout/new?price_id=66f06a65-e772-4949-bbf4-58ab529c5fc6",
+  "title": "Get Garden membership - Calendar year | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_rollover",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb",
+  "callouts": [
+    {
+      "selector": "#checkout-rollover-choice",
+      "title": "Joining late",
+      "bullets": [
+        "A buyer late in the term can take the rest of it plus the whole next term, or only the rest."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 491.78125,
+        "width": 427.0,
+        "height": 108.0,
+        "right": 456.0,
+        "bottom": 599.78125,
+        "center_x": 242.5,
+        "center_y": 545.78125
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 491.78125,
+        "width": 427.0,
+        "height": 108.0,
+        "right": 456.0,
+        "bottom": 599.78125,
+        "center_x": 242.5,
+        "center_y": 545.78125
+      },
+      "placement": {
+        "side": "below",
+        "x": 107.5,
+        "y": 619.78,
+        "width": 270.0,
+        "height": 210,
+        "score": 657.21875
+      }
+    }
+  ]
+}

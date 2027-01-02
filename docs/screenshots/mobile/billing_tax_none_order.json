@@ -1,0 +1,47 @@
+{
+  "name": "billing_tax_none_order",
+  "device": "mobile",
+  "url": "/en/billing/orders/6a4730d1-3284-4bf7-89cb-9587592ce843",
+  "title": "Order BT-ATNEAQAF | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_tax_none_order",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_offline_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-summary-order",
+      "title": "Order summary",
+      "bullets": [
+        "The tax rows for this place, or none, and the total."
+      ],
+      "target": {
+        "x": 13.0,
+        "y": 567.390625,
+        "width": 459.0,
+        "height": 123.0,
+        "right": 472.0,
+        "bottom": 690.390625,
+        "center_x": 242.5,
+        "center_y": 628.890625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 485.0,
+        "height": 1257,
+        "right": 485.0,
+        "bottom": 1257,
+        "center_x": 242.5,
+        "center_y": 628.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 270.0,
+        "height": 158
+      }
+    }
+  ]
+}

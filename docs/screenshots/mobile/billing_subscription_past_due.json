@@ -1,0 +1,48 @@
+{
+  "name": "billing_subscription_past_due",
+  "device": "mobile",
+  "url": "/en/billing/subscriptions/69527adb-fda3-4b52-aeec-61f062b763aa",
+  "title": "Plan cc0199 | Test Host Community",
+  "locale": "en",
+  "role": "user",
+  "feature_set": "billing_subscriptions",
+  "flow": "billing_subscription_past_due",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_past_due_subscription_spec.rb",
+  "callouts": [
+    {
+      "selector": "#subscription-through",
+      "title": "Paid through",
+      "bullets": [
+        "The end of the last paid period, not of the unpaid one."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 272.390625,
+        "width": 500.0,
+        "height": 24.0,
+        "right": 500.0,
+        "bottom": 296.390625,
+        "center_x": 250.0,
+        "center_y": 284.390625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 272.390625,
+        "width": 500.0,
+        "height": 24.0,
+        "right": 500.0,
+        "bottom": 296.390625,
+        "center_x": 250.0,
+        "center_y": 284.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 316.39,
+        "width": 270.0,
+        "height": 184,
+        "score": 960.609375
+      }
+    }
+  ]
+}

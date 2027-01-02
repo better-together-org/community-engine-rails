@@ -1,0 +1,47 @@
+{
+  "name": "billing_sale_return",
+  "device": "desktop",
+  "url": "/en/billing/sales/d9ffb648-4b1b-44d2-8896-7d0f76a34a85",
+  "title": "Order BT-V67GOK7S | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_sale_return",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_sales_journeys_spec.rb",
+  "role": "steward",
+  "callouts": [
+    {
+      "selector": "#billing-sale-return-parts",
+      "title": "Return what was paid",
+      "bullets": [
+        "Give back credit before cancelling an unfinished sale."
+      ],
+      "target": {
+        "x": 81.5,
+        "y": 1108.0,
+        "width": 1262.0,
+        "height": 42.0,
+        "right": 1343.5,
+        "bottom": 1150.0,
+        "center_x": 712.5,
+        "center_y": 1129.0
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 0,
+        "width": 1425.0,
+        "height": 1457,
+        "right": 1425.0,
+        "bottom": 1457,
+        "center_x": 712.5,
+        "center_y": 728.5
+      },
+      "placement": {
+        "side": "floating",
+        "x": 24.0,
+        "y": 44,
+        "width": 380,
+        "height": 158
+      }
+    }
+  ]
+}

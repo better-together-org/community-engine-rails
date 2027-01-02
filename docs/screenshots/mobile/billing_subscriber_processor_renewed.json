@@ -1,0 +1,48 @@
+{
+  "name": "billing_subscriber_processor_renewed",
+  "device": "mobile",
+  "url": "/en/billing/subscribers/fa67857b-d952-4ea0-bdd2-d919896cb1f6",
+  "title": "Subscribers | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_subscriptions",
+  "flow": "billing_subscriber_processor_renewed",
+  "source_spec": "./spec/support/automatic_test_configuration.rb",
+  "callouts": [
+    {
+      "selector": "#subscriber-processor-renewed",
+      "title": "Cancel only",
+      "bullets": [
+        "Waiving, more time and price moves are for subscriptions Community Engine renews."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 474.390625,
+        "width": 476.0,
+        "height": 186.0,
+        "right": 488.0,
+        "bottom": 660.390625,
+        "center_x": 250.0,
+        "center_y": 567.390625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 474.390625,
+        "width": 476.0,
+        "height": 186.0,
+        "right": 488.0,
+        "bottom": 660.390625,
+        "center_x": 250.0,
+        "center_y": 567.390625
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 680.39,
+        "width": 270.0,
+        "height": 210,
+        "score": 596.609375
+      }
+    }
+  ]
+}

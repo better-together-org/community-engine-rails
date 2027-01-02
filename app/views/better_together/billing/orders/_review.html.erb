@@ -1,0 +1,10 @@
+<%# Steward only: the processor charged something other than what was worked out for this order. %>
+<div id="<%= dom_id(order, :review) %>" class="alert alert-warning billing-order-review" role="note">
+  <h2 class="h5 alert-heading"><%= t('better_together.billing.orders.review_heading') %></h2>
+  <p class="mb-0">
+    <%= t("better_together.billing.orders.review_#{order.review_reason}",
+          charged: billing_amount(order.total_cents, order.currency), charged_tax: billing_amount(order.tax_cents, order.currency),
+          calculated: billing_amount(order.calculated_total_cents, order.currency),
+          calculated_tax: billing_amount(order.calculated_tax_cents, order.currency)) %>
+  </p>
+</div>

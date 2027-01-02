@@ -1,0 +1,11 @@
+{
+  "name": "billing_fixed_date_subscriber_plain",
+  "device": "mobile",
+  "url": "/en/billing/subscribers/cd899a93-a3c3-44a9-bcf8-8ac6303aaf94",
+  "title": "Subscribers | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_fixed_date_terms",
+  "flow": "billing_fixed_date_subscriber_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_fixed_date_journeys_spec.rb"
+}

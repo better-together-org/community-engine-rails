@@ -1,0 +1,48 @@
+{
+  "name": "billing_plans_new_create",
+  "device": "mobile",
+  "url": "/en/billing/plans/new",
+  "title": "New Billing Plan | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "billing_plans",
+  "flow": "billing_plans_new_create",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_plans_spec.rb",
+  "callouts": [
+    {
+      "selector": "#billing-plan-product-select",
+      "title": "Product",
+      "bullets": [
+        "Options come live from the processor as you type."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 577.765625,
+        "width": 427.0,
+        "height": 116.0,
+        "right": 456.0,
+        "bottom": 693.765625,
+        "center_x": 242.5,
+        "center_y": 635.765625
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 577.765625,
+        "width": 427.0,
+        "height": 233.0,
+        "right": 456.0,
+        "bottom": 810.765625,
+        "center_x": 242.5,
+        "center_y": 694.265625
+      },
+      "placement": {
+        "side": "above",
+        "x": 107.5,
+        "y": 399.77,
+        "width": 270.0,
+        "height": 158,
+        "score": 577.765625
+      }
+    }
+  ]
+}

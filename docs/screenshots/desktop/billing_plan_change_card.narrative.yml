@@ -1,0 +1,12 @@
+---
+title: Change the plan of a card subscription
+audience:
+- end_user
+journey_step: As a subscriber paying by card, I choose another plan for my next renewal.
+callouts:
+- :id: next
+  :title: When it starts
+  :description: The new plan starts when the next renewal is paid.
+accessibility_notes: The note is text beside the choice.
+slug: billing_plan_change_card
+device: desktop

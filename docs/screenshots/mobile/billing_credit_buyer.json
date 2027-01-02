@@ -1,0 +1,48 @@
+{
+  "name": "billing_credit_buyer",
+  "device": "mobile",
+  "url": "/en/billing/credit",
+  "title": "Store credit | Test Host Community",
+  "locale": "en",
+  "feature_set": "billing",
+  "flow": "billing_credit_buyer",
+  "source_spec": "./spec/docs_screenshots/better_together/billing_credit_journeys_spec.rb",
+  "role": "buyer",
+  "callouts": [
+    {
+      "selector": "#billing-credit-page",
+      "title": "Your store credit",
+      "bullets": [
+        "Lots, what is left and when each expires."
+      ],
+      "target": {
+        "x": 0.0,
+        "y": 130.0,
+        "width": 500.0,
+        "height": 532.578125,
+        "right": 500.0,
+        "bottom": 662.578125,
+        "center_x": 250.0,
+        "center_y": 396.2890625
+      },
+      "avoid": {
+        "x": 0.0,
+        "y": 106.0,
+        "width": 500.0,
+        "height": 761.0,
+        "right": 500.0,
+        "bottom": 867.0,
+        "center_x": 250.0,
+        "center_y": 486.5
+      },
+      "placement": {
+        "side": "below",
+        "x": 115.0,
+        "y": 887.0,
+        "width": 270.0,
+        "height": 158,
+        "score": 390.0
+      }
+    }
+  ]
+}

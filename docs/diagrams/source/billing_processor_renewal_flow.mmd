@@ -1,0 +1,10 @@
+flowchart TD
+  change["Tax rate, zone or registration changes, or daily run"] --> now["TaxNow: rates in force on the next billing date"]
+  now --> sync["Adapter changes the subscription, no proration"]
+  sync --> invoice["Processor makes the next invoice with tax"]
+  invoice --> paid["Invoice paid"]
+  paid --> record["RecordRenewal: one order per invoice id, payment succeeded"]
+  record --> same{"Charged as worked out?"}
+  same -- yes --> report["Paid order in the tax report"]
+  same -- no --> review["Charged amounts kept, order marked for review, operators told"]
+  review --> report

@@ -25,7 +25,7 @@ module MultiHostnameHelpers
 
   # Platforms outlive the :deletion cleanup but their domain rows do not, so put the domain back.
   def heal_platform_domain(platform)
-    platform.sync_primary_platform_domain! unless platform.platform_domains.active.exists?
+    platform.__send__(:sync_primary_platform_domain!) unless platform.platform_domains.active.exists?
     Rails.cache.clear
     platform.reload
   end
@@ -75,7 +75,15 @@ RSpec.configure do |config|
   config.after(:each, :multi_host) do
     # Platforms are never cleaned by the :deletion strategy, so remove the ones this example made.
     BetterTogether::Platform.where(host: false).find_each do |platform|
-      platform.destroy if platform.host_url.to_s.end_with?(".#{MultiHostnameHelpers::HOSTNAME_SUFFIX}")
+      next unless platform.host_url.to_s.end_with?(".#{MultiHostnameHelpers::HOSTNAME_SUFFIX}")
+
+      # Communities, memberships and roles that point at the platform would block its removal.
+      BetterTogether::Community.where(platform_id: platform.id).where.not(id: platform.community_id).delete_all
+      platform.person_platform_memberships.delete_all
+      roles = BetterTogether::Role.where(platform_id: platform.id)
+      BetterTogether::RoleResourcePermission.where(role_id: roles.select(:id)).delete_all
+      roles.delete_all
+      platform.destroy
     end
   end
 
