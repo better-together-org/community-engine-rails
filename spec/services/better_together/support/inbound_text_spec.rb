@@ -49,6 +49,16 @@ RSpec.describe BetterTogether::Support::InboundText do
     expect(described_class.written(body, reply: false)).to eq(body)
   end
 
+  it 'keeps a long message with attachments short enough to save' do
+    mail = Mail.new
+    mail.attachments['shot.png'] = 'png'
+
+    body = described_class.message_body('a' * 25_000, mail, reply: true)
+
+    expect(body.length).to eq(BetterTogether::SupportMessage::MAX_BODY)
+    expect(body).to end_with(I18n.t('better_together.support.email_attachments_dropped'))
+  end
+
   it 'says when attachments were not kept' do
     mail = Mail.new
     mail.attachments['shot.png'] = 'png'

@@ -997,6 +997,7 @@ fr:
         title: Diffusions
       manage:
         cancel: Annuler l’envoi programmé
+        cancel_confirm: Annuler cet envoi programmé ?
         confirm: J’ai vérifié le message et le nombre de destinataires
         edit: Modifier la diffusion
         footer_address: 'Les courriels indiqueront cette adresse postale : %{address}'

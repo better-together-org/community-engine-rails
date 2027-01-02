@@ -59,6 +59,25 @@ RSpec.describe 'Support without an account', :no_auth, :support_platforms do
     expect(support_notices(staff)).to eq(['BetterTogether::SupportRequestOpenedNotifier'])
   end
 
+  it 'shows markup from a guest as the text they typed' do
+    markup = '<a href="https://evil.example">reset here</a><img src="https://evil.example/pixel">'
+    submit(body: markup)
+    get better_together.support_guest_request_path(token: confirmation_token, locale:)
+
+    expect(dom.css('.support-message-body a, .support-message-body img')).to be_empty
+    expect(dom.at_css('.support-message-body').text).to include(markup)
+  end
+
+  it 'asks before a guest closes a request' do
+    submit
+    token = confirmation_token
+    post better_together.confirm_support_guest_request_path(locale:), params: { token: }
+    get better_together.support_guest_request_path(token:, locale:)
+
+    expect(dom.at_css('form:has(#close-support-request-btn)')['data-turbo-confirm'])
+      .to eq(I18n.t('better_together.support_requests.show.close_confirm'))
+  end
+
   it 'SUP-P3 reads answers and replies through the private link, never seeing notes' do
     submit
     token = confirmation_token
