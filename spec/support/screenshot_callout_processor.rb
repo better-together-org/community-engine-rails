@@ -29,11 +29,13 @@ module BetterTogether # :nodoc:
     PANEL_COLOUR = [238, 244, 255, 255].freeze
 
     def process(image_path, callouts:)
-      base = Vips::Image.new_from_file(image_path.to_s, access: :sequential)
+      # Read once into memory: the badge placement samples pixels, and a random-access load
+      # would stay in libvips' cache and serve the unprocessed file to later readers.
+      base = Vips::Image.new_from_file(image_path.to_s, access: :sequential).copy_memory
       prepared = prepare_callouts(callouts, base.width, base.height)
       return [] if prepared.empty?
 
-      write_processed_image(draw(base, prepared), image_path)
+      write_processed_image(draw(base, mark_targets(base, prepared)), image_path)
       prepared
     end
 
@@ -170,29 +172,58 @@ module BetterTogether # :nodoc:
         "viewBox=\"0 0 #{width} #{height}\">#{parts.join("\n")}</svg>"
     end
 
-    # The outline sits just outside the target, with its number on the top left corner.
+    # The outline sits just outside the target, with its number beside it.
     def target_svg(callout)
-      outline = outline_rect(callout[:target])
+      outline = callout[:outline]
 
       "<rect x=\"#{outline[:x]}\" y=\"#{outline[:y]}\" width=\"#{outline[:width]}\" " \
       "height=\"#{outline[:height]}\" rx=\"8\" fill=\"none\" stroke=\"#{ACCENT}\" stroke-width=\"4\" />" +
-        badge_svg(callout[:number], *badge_center(outline))
+        badge_svg(callout[:number], *callout[:badge])
     end
 
-    # The badge sits beside the outline, never on it, so it hides none of the target:
-    # to the left when there is room, otherwise above, otherwise below.
-    def badge_center(outline)
+    # Chooses the outline and badge position for each callout on this screenshot.
+    def mark_targets(image, callouts)
+      callouts.map do |callout|
+        outline = outline_rect(callout[:target], image.width, image.height)
+        callout.merge(outline:, badge: badge_center(image, outline))
+      end
+    end
+
+    # The badge never sits on the outline's inside. Of the places around it, take the
+    # plainest one, so the number covers as little of the neighbouring page as possible.
+    def badge_center(image, outline)
+      places = badge_places(outline).select { |x, y| badge_fits?(image, x, y) }
+      return [BADGE_RADIUS, BADGE_RADIUS] if places.empty?
+
+      places.min_by { |x, y| busyness(image, x, y) }
+    end
+
+    # Left, above, below, right and above the far end, in order of preference.
+    def badge_places(outline)
+      left, top, width, height = outline.values_at(:x, :y, :width, :height)
+      [[left - BADGE_RADIUS, top + BADGE_RADIUS],
+       [left + BADGE_RADIUS, top - BADGE_RADIUS],
+       [left + BADGE_RADIUS, top + height + BADGE_RADIUS],
+       [left + width + BADGE_RADIUS, top + BADGE_RADIUS],
+       [left + width - BADGE_RADIUS, top - BADGE_RADIUS]]
+    end
+
+    def badge_fits?(image, center_x, center_y)
+      center_x.between?(BADGE_RADIUS, image.width - BADGE_RADIUS) &&
+        center_y.between?(BADGE_RADIUS, image.height - BADGE_RADIUS)
+    end
+
+    def busyness(image, center_x, center_y)
       size = BADGE_RADIUS * 2
-      return [outline[:x] - BADGE_RADIUS, outline[:y] + BADGE_RADIUS] if outline[:x] >= size
-
-      center_y = outline[:y] >= size ? outline[:y] - BADGE_RADIUS : outline[:y] + outline[:height] + BADGE_RADIUS
-      [[outline[:x], BADGE_RADIUS].max + BADGE_RADIUS, center_y]
+      image.crop((center_x - BADGE_RADIUS).floor, (center_y - BADGE_RADIUS).floor, size, size).deviate
     end
 
-    def outline_rect(target)
+    def outline_rect(target, image_width, image_height)
       left, top = target.values_at(:x, :y).map { |edge| [edge - OUTLINE_GAP, 2].max }
+      right = [target[:right] + OUTLINE_GAP, image_width - 2].min
+      bottom = [target[:bottom] + OUTLINE_GAP, image_height - 2].min
 
-      { x: left, y: top, width: target[:right] + OUTLINE_GAP - left, height: target[:bottom] + OUTLINE_GAP - top }
+      { x: left, y: top, width: right - left, height: bottom - top }
     end
 
     def badge_svg(number, center_x, center_y)

@@ -30,6 +30,18 @@ module BetterTogether # :nodoc:
         expect(File.stat(image_path).mode & 0o777).to eq(0o644)
       end
 
+      it 'moves the number badge off neighbouring content' do
+        page = Vips::Image.black(1200, 800).new_from_image([255, 255, 255]).copy_memory
+        (100..136).step(6) { |x| page = page.draw_rect([0, 0, 0], x, 205, 3, 45, fill: true) }
+        page.write_to_file(image_path)
+
+        described_class.process(image_path, callouts: [entry])
+
+        result = Vips::Image.new_from_file(image_path)
+        expect(result.getpoint(112, 225).first(3)).to eq([0.0, 0.0, 0.0]) # a stripe, still there
+        expect(result.getpoint(110, 225).first(3)).to eq([255.0, 255.0, 255.0]) # and the gap beside it
+      end
+
       it 'puts the text below a narrow screenshot, growing it to fit every callout' do
         Vips::Image.black(390, 600).new_from_image([255, 255, 255]).write_to_file(image_path)
         second = entry.merge(bullets: ['A long explanation. ' * 20], target: { x: 20, y: 400, width: 300, height: 90 })
