@@ -40,3 +40,13 @@ There are no retries, and each example has a 120 second limit.
   - `visit better_together.home_page_path(...)`
   - `visit better_together.host_dashboard_path(...)`
   - `visit email_link...(mail)`, a method (name starting `email_link`) that reads the link from a captured email.
+
+## All browser specs
+
+The click-only rule applies to every new browser spec, not just journeys. Start at the home page or host
+dashboard and click visible links; do not `visit` a deep link. A view that no visible link reaches is a fault in
+the product. Check that a direct request is refused with a request spec.
+
+Direct visits written before this rule are counted per file in
+`spec/lint/better_together/direct_visit_baseline.yml`, and `direct_visit_contract_spec.rb` fails when a count
+goes up. Lower a count when you replace a visit with clicks. Do not raise one.

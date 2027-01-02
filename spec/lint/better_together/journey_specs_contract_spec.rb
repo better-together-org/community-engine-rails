@@ -16,6 +16,18 @@ module JourneySpecContract
       tag_violations(source) + token_violations(source)
     end
 
+    # Lines that jump to a page instead of clicking to it.
+    def direct_visits(source)
+      lines = source.lines
+      Ripper.lex(source).filter_map do |(line, column), type, token|
+        next unless type == :on_ident && token == 'visit'
+
+        next if lines[line - 1].byteslice(0, column).end_with?(':') # the symbol :visit
+
+        line unless lines[line - 1].byteslice(column..).match?(ALLOWED_VISIT)
+      end
+    end
+
     private
 
     def tag_violations(source)

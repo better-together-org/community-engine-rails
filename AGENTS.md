@@ -411,6 +411,7 @@ For every implementation plan, create acceptance criteria covering relevant stak
 
 ## Stakeholder Journeys
 New or changed user-facing behaviour or access rules need numbered criteria and journey specs in `spec/journeys`. See [docs/development/stakeholder_journeys.md](docs/development/stakeholder_journeys.md).
+- **Every new browser spec** reaches its view by clicking visible links, never by `visit`ing a deep link (enforced by `spec/lint/better_together/direct_visit_contract_spec.rb`).
 
 ## Mandatory Test Generation
 - **Every code change must include RSpec tests** covering the new or modified functionality.
