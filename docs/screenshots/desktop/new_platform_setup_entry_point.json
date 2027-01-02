@@ -13,36 +13,45 @@
       "selector": "a[href='/en/w/new_platform_setup']",
       "title": "Provision New Platform",
       "bullets": [
-        "New entry point that starts the new_platform_setup wizard.",
-        "Only rendered when PlatformPolicy#create? passes for the signed-in user."
+        "Starts the guided setup for a new platform.",
+        "Only people allowed to create platforms see this button."
       ],
       "target": {
-        "x": 1137.9375,
+        "x": 1145.4375,
         "y": 145.0,
         "width": 210.5625,
         "height": 38.0,
-        "right": 1348.5,
+        "right": 1356.0,
         "bottom": 183.0,
-        "center_x": 1243.21875,
+        "center_x": 1250.71875,
         "center_y": 164.0
       },
       "avoid": {
-        "x": 1137.9375,
+        "x": 1145.4375,
         "y": 145.0,
         "width": 210.5625,
         "height": 38.0,
-        "right": 1348.5,
+        "right": 1356.0,
         "bottom": 183.0,
-        "center_x": 1243.21875,
+        "center_x": 1250.71875,
         "center_y": 164.0
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 1036,
-        "y": 203.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 236,
-        "score": 1274.0
+        "height": 144,
+        "title_lines": [
+          "Provision New Platform"
+        ],
+        "body_lines": [
+          "• Starts the guided setup for a",
+          "new platform.",
+          "• Only people allowed to create",
+          "platforms see this button."
+        ]
       }
     }
   ]

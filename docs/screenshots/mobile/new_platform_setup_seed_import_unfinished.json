@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_seed_import_unfinished",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/tenant-platform-e74e391b/seed_import",
+  "url": "/en/w/new_platform_setup/tenant-platform-b3d73aa1/seed_import",
   "title": "Import a Seed Packet (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -13,7 +13,7 @@
       "selector": "#seed-import-unfinished",
       "title": "Resumable upload",
       "bullets": [
-        "Choosing the same file sends only the parts storage does not hold."
+        "Choose the same file again to carry on where it stopped."
       ],
       "target": {
         "x": 12.0,
@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 489.546875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 550.55,
-        "width": 270.0,
-        "height": 184,
-        "score": 726.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Resumable upload"
+        ],
+        "body_lines": [
+          "• Choose the same file again to carry",
+          "on where it stopped."
+        ]
       }
     }
   ]

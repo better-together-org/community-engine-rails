@@ -1,8 +1,8 @@
 {
   "name": "new_platform_setup_welcome",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/new-platform-c4c72d40ee05/welcome",
-  "title": "Let&#39;s Set Up a New Platform | Test Host Community",
+  "url": "/en/w/new_platform_setup/new-platform-292ffffe2880/welcome",
+  "title": "Let's Set Up a New Platform | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
   "feature_set": "new_platform_setup",
@@ -13,7 +13,7 @@
       "selector": "#new-platform-setup-progress",
       "title": "Step progress",
       "bullets": [
-        "Named step list with aria-current=\"step\", plus a percentage progress bar."
+        "Shows every step and where you are now."
       ],
       "target": {
         "x": 12.0,
@@ -35,20 +35,27 @@
         "center_x": 250.0,
         "center_y": 191.0
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 248.0,
-        "width": 270.0,
-        "height": 210,
-        "score": 1029.0
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Step progress"
+        ],
+        "body_lines": [
+          "• Shows every step and where you are",
+          "now."
+        ]
       }
     },
     {
       "selector": "#new_platform_setup_locale",
-      "title": "Locale",
+      "title": "Language",
       "bullets": [
-        "Sets the locale used for the rest of the wizard and the new platform itself."
+        "Choose the language for the rest of the setup and the new platform."
       ],
       "target": {
         "x": 12.0,
@@ -70,20 +77,27 @@
         "center_x": 250.0,
         "center_y": 643.546875
       },
+      "number": 2,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 682.55,
-        "width": 270.0,
-        "height": 184,
-        "score": 594.453125
+        "x": 20,
+        "y": 1397,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Language"
+        ],
+        "body_lines": [
+          "• Choose the language for the rest of",
+          "the setup and the new platform."
+        ]
       }
     },
     {
       "selector": "#new-platform-setup-welcome-submit-btn",
       "title": "Next",
       "bullets": [
-        "Advances to platform_identity — no data is created by this step."
+        "Goes to the next step. Nothing is saved yet."
       ],
       "target": {
         "x": 12.0,
@@ -105,13 +119,20 @@
         "center_x": 250.0,
         "center_y": 721.546875
       },
+      "number": 3,
       "placement": {
-        "side": "floating",
-        "x": 24,
-        "y": 944,
-        "width": 270.0,
-        "height": 184,
-        "score": 0
+        "side": "below",
+        "x": 20,
+        "y": 1517,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Next"
+        ],
+        "body_lines": [
+          "• Goes to the next step. Nothing is",
+          "saved yet."
+        ]
       }
     }
   ]

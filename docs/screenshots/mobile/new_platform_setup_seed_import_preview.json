@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_seed_import_preview",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/tenant-platform-7db9e83d/seed_import",
+  "url": "/en/w/new_platform_setup/tenant-platform-e6483cfb/seed_import",
   "title": "Import a Seed Packet (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -13,7 +13,7 @@
       "selector": "#seed-import-plan",
       "title": "Preview",
       "bullets": [
-        "Nothing is written until the import is confirmed."
+        "Nothing changes until you confirm the import."
       ],
       "target": {
         "x": 12.0,
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 560.046875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 691.55,
-        "width": 270.0,
-        "height": 158,
-        "score": 585.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Preview"
+        ],
+        "body_lines": [
+          "• Nothing changes until you confirm the",
+          "import."
+        ]
       }
     }
   ]

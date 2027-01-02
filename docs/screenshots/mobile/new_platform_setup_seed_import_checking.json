@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_seed_import_checking",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/tenant-platform-78d2a8ca/seed_import",
+  "url": "/en/w/new_platform_setup/tenant-platform-29c4bed9/seed_import",
   "title": "Import a Seed Packet (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -13,7 +13,7 @@
       "selector": "#seed-import-progress",
       "title": "Checking",
       "bullets": [
-        "The packet is checked in the background."
+        "The packet is being checked. You can wait here."
       ],
       "target": {
         "x": 12.0,
@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 477.546875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 526.55,
-        "width": 270.0,
-        "height": 158,
-        "score": 750.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Checking"
+        ],
+        "body_lines": [
+          "• The packet is being checked. You can",
+          "wait here."
+        ]
       }
     }
   ]

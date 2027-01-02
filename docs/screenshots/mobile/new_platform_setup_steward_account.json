@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_steward_account",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/tenant-platform-5191e725/steward_account",
+  "url": "/en/w/new_platform_setup/tenant-platform-5bb921ed/steward_account",
   "title": "Create the Steward Account | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -13,7 +13,7 @@
       "selector": "#new_platform_steward_email",
       "title": "Steward email",
       "bullets": [
-        "Creates the first User for the new platform."
+        "The first person in charge of the platform signs in with this."
       ],
       "target": {
         "x": 12.0,
@@ -35,20 +35,27 @@
         "center_x": 242.5,
         "center_y": 495.546875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 534.55,
-        "width": 270.0,
-        "height": 158,
-        "score": 742.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Steward email"
+        ],
+        "body_lines": [
+          "• The first person in charge of the",
+          "platform signs in with this."
+        ]
       }
     },
     {
       "selector": "#new_platform_steward_password",
       "title": "Password",
       "bullets": [
-        "Show/hide toggle via better_together--password-toggle Stimulus controller."
+        "Use the eye button to show or hide what you type."
       ],
       "target": {
         "x": 12.0,
@@ -70,20 +77,27 @@
         "center_x": 220.0,
         "center_y": 629.546875
       },
+      "number": 2,
       "placement": {
-        "side": "right",
-        "x": 206.0,
-        "y": 24,
-        "width": 270.0,
-        "height": 184,
-        "score": 0
+        "side": "below",
+        "x": 20,
+        "y": 1397,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Password"
+        ],
+        "body_lines": [
+          "• Use the eye button to show or hide",
+          "what you type."
+        ]
       }
     },
     {
       "selector": "#new_platform_steward_person_name",
-      "title": "Person name",
+      "title": "Full name",
       "bullets": [
-        "Creates the paired Person profile for the steward."
+        "The name shown on the steward's profile."
       ],
       "target": {
         "x": 12.0,
@@ -105,13 +119,20 @@
         "center_x": 242.5,
         "center_y": 979.546875
       },
+      "number": 3,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 782.55,
-        "width": 270.0,
-        "height": 158,
-        "score": 960.546875
+        "side": "below",
+        "x": 20,
+        "y": 1517,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Full name"
+        ],
+        "body_lines": [
+          "• The name shown on the steward's",
+          "profile."
+        ]
       }
     }
   ]
