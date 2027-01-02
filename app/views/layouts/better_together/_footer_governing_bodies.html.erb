@@ -1,0 +1,17 @@
+<%# The way to a board for anyone allowed to see it. Not cached: the list differs per viewer. %>
+<%# Pundit is called directly because some layouts render under controllers that do not include it. %>
+<% bodies = Pundit.policy_scope!(current_user, BetterTogether::GoverningBody)
+                  .includes(:string_translations).reorder(created_at: :desc, id: :desc).limit(20)
+                  .select { |body| Pundit.policy!(current_user, body).show? } %>
+<% if bodies.any? %>
+  <div id="footer-governing-bodies" class="text-center">
+    <p class="navbar-text mb-0" id="footer-governing-bodies-title"><%= t('better_together.governance.board.nav_label') %></p>
+    <ul class="navbar-nav flex-wrap justify-content-center" aria-labelledby="footer-governing-bodies-title">
+      <% bodies.each do |body| %>
+        <li class="nav-item">
+          <%= link_to body.name, better_together.community_path(body, anchor: 'board'), class: 'nav-link text-wrap' %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

@@ -350,6 +350,7 @@ fr:
         user: :activerecord.models.user
         user_identification: :activerecord.models.user_identification
       better_together/person_community_membership:
+        ends_at: La date de fin
         joinable: :activerecord.models.joinable
         lock_version: Version de verrouillage
         member: :activerecord.models.member
@@ -2304,6 +2305,7 @@ fr:
         listed_hint: Seules les personnes publiées sont visibles aux visiteurs. Vérifiez
           leur accord.
         name: Nom
+        nav_label: Conseils et comités
         office: Poste
         past_boards: Conseils précédents
         person: Personne
@@ -6133,6 +6135,7 @@ fr:
       title: 500 - Erreur interne du serveur
     messages:
       accepted: doit être accepté(e)
+      after_starts_at: doit être postérieure à la date de début
       already_confirmed: a déjà été confirmé(e)
       blank: doit être rempli(e)
       confirmation: ne concorde pas avec %{attribute}

@@ -350,6 +350,7 @@ en:
         user: :activerecord.models.user
         user_identification: :activerecord.models.user_identification
       better_together/person_community_membership:
+        ends_at: Ends at
         joinable: :activerecord.models.joinable
         lock_version: Lock version
         member: :activerecord.models.member
@@ -2272,6 +2273,7 @@ en:
         listed_hint: Only listed people appear to visitors. Check that the person
           agrees.
         name: Name
+        nav_label: Boards and committees
         office: Office
         past_boards: Past boards
         person: Person
@@ -5964,6 +5966,7 @@ en:
       title: 500 - Internal Server Error
     messages:
       accepted: must be accepted
+      after_starts_at: must be after the start date
       already_confirmed: was already confirmed, please try signing in
       blank: can't be blank
       confirmation: doesn't match %{attribute}

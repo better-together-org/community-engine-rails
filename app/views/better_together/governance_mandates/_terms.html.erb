@@ -2,7 +2,8 @@
 <%# A term can appear in more than one table on the tab, so later tables prefix their row ids. %>
 <% row_prefix = local_assigns.fetch(:row_prefix, nil) %>
 <% visible_ids = BetterTogether::PersonPolicy.visible_ids(current_user, terms.map(&:member)) %>
-<div class="table-responsive">
+<%# Positioned, so the visually hidden text stays inside the scrolling box instead of widening the page. %>
+<div class="table-responsive position-relative">
   <table class="table align-middle" id="<%= table_id %>">
     <thead>
       <tr>
