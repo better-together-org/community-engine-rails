@@ -5387,6 +5387,8 @@ fr:
           Les signalements de sécurité sont traités séparément des demandes d’aide.
         sign_in: Se connecter
         sign_in_to_ask: Connectez-vous pour demander de l’aide et suivre vos demandes.
+      staff_statuses:
+        waiting_on_requester: En attente de la personne demandeuse
       statuses:
         closed: Close
         in_progress: En cours
@@ -7216,6 +7218,7 @@ fr:
       index: Vous n'êtes pas autorisé à consulter la liste des %{resource}.
       leave_conversation: You are the final conversation participant and cannot leave
       new: Vous n'êtes pas autorisé à créer un nouveau %{resource}.
+      queue: Vous n'êtes pas autorisé à consulter la file d'assistance.
       show: Vous n'êtes pas autorisé à consulter ce %{resource}.
       update: Vous n'êtes pas autorisé à mettre à jour ce %{resource}.
   resource_permissions:

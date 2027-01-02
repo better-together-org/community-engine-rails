@@ -5,7 +5,7 @@
   <%= form_with url: better_together.support_queue_path, method: :get, id: 'support-queue-filters', class: 'row g-2 align-items-end mb-3' do %>
     <div class="col-12 col-md-auto">
       <label class="form-label" for="status"><%= t('better_together.support.fields.status') %></label>
-      <%= select_tag :status, options_for_select([[t('.waiting'), '']] + BetterTogether::SupportQueueController::STAFF_STATUSES.map { |key| [t("better_together.support.statuses.#{key}"), key] }, @filters[:status]), class: 'form-select' %>
+      <%= select_tag :status, options_for_select([[t('.waiting'), '']] + BetterTogether::SupportQueueController::STAFF_STATUSES.map { |key| [t("better_together.support.staff_statuses.#{key}", default: :"better_together.support.statuses.#{key}"), key] }, @filters[:status]), class: 'form-select' %>
     </div>
     <div class="col-12 col-md-auto">
       <label class="form-label" for="category"><%= t('better_together.support.fields.category') %></label>
@@ -33,7 +33,7 @@
             </div>
           </div>
           <span>
-            <%= render 'better_together/support_requests/status_badge', support_request: support_request %>
+            <%= render 'better_together/support_requests/status_badge', support_request: support_request, staff: true %>
             <time class="text-body-secondary small ms-2" datetime="<%= support_request.updated_at.iso8601 %>"><%= l(support_request.updated_at, format: :short) %></time>
           </span>
         </li>

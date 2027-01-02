@@ -4,7 +4,7 @@
   </nav>
   <h1 class="my-3 text-break" id="<%= dom_id(@support_request, :subject) %>"><%= @support_request.subject %></h1>
   <p>
-    <%= render 'better_together/support_requests/status_badge', support_request: @support_request %>
+    <%= render 'better_together/support_requests/status_badge', support_request: @support_request, staff: true %>
     <span class="ms-2"><%= t("better_together.support.categories.#{@support_request.category}") %></span>
     <span class="ms-2"><%= @support_request.requester&.name || @support_request.guest_name %></span>
   </p>
@@ -47,7 +47,7 @@
         <%= hidden_field_tag 'support_request[seen_status]', @support_request.status %>
         <%= hidden_field_tag 'support_request[seen_assignee_id]', @support_request.assignee_id %>
         <label class="form-label" for="support_request_status"><%= t('better_together.support.fields.status') %></label>
-        <%= select_tag 'support_request[status]', options_for_select(BetterTogether::SupportQueueController::STAFF_STATUSES.map { |key| [t("better_together.support.statuses.#{key}"), key] }, @support_request.status), id: 'support_request_status', class: 'form-select mb-3' %>
+        <%= select_tag 'support_request[status]', options_for_select(BetterTogether::SupportQueueController::STAFF_STATUSES.map { |key| [t("better_together.support.staff_statuses.#{key}", default: :"better_together.support.statuses.#{key}"), key] }, @support_request.status), id: 'support_request_status', class: 'form-select mb-3' %>
         <label class="form-label" for="support_request_assignee_id"><%= t('.assignee') %></label>
         <%= select_tag 'support_request[assignee_id]', options_for_select([[t('better_together.support_queue.index.unassigned'), '']] + (@assignees | [@support_request.assignee].compact).map { |person| [person.name, person.id] }, @support_request.assignee_id), id: 'support_request_assignee_id', class: 'form-select mb-3' %>
         <button type="submit" class="btn btn-outline-primary" id="update-support-request-btn"><%= t('.save') %></button>
