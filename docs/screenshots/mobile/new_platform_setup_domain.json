@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_domain",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/tenant-platform-ed22e940/domain",
+  "url": "/en/w/new_platform_setup/tenant-platform-0013ee5d/domain",
   "title": "Add a Domain (Optional) | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -10,108 +10,87 @@
   "source_spec": "./spec/docs_screenshots/better_together/new_platform_setup_wizard_spec.rb",
   "callouts": [
     {
-      "selector": "#new-platform-setup-domain-submit-btn",
-      "title": "Add and continue",
+      "selector": "#platform_domain_subdomain_label",
+      "title": "Subdomain",
       "bullets": [
-        "Creates a PlatformDomain for the new platform and advances."
+        "Type a short name to put in front of the host address."
       ],
       "target": {
         "x": 12.0,
-        "y": 910.546875,
-        "width": 218.75,
+        "y": 643.546875,
+        "width": 279.90625,
         "height": 38.0,
-        "right": 230.75,
-        "bottom": 948.546875,
-        "center_x": 121.375,
-        "center_y": 929.546875
+        "right": 291.90625,
+        "bottom": 681.546875,
+        "center_x": 151.953125,
+        "center_y": 662.546875
       },
       "avoid": {
         "x": 12.0,
-        "y": 910.546875,
-        "width": 218.75,
+        "y": 643.546875,
+        "width": 279.90625,
         "height": 38.0,
-        "right": 230.75,
-        "bottom": 948.546875,
-        "center_x": 121.375,
-        "center_y": 929.546875
+        "right": 291.90625,
+        "bottom": 681.546875,
+        "center_x": 151.953125,
+        "center_y": 662.546875
       },
-      "placement": {
-        "side": "above",
-        "x": 24,
-        "y": 706.55,
-        "width": 270.0,
-        "height": 184,
-        "score": 910.546875
-      }
-    },
-    {
-      "selector": "#new-platform-setup-domain-skip-btn",
-      "title": "Skip",
-      "bullets": [
-        "Advances without creating a domain — the platform keeps its placeholder host_url only."
-      ],
-      "target": {
-        "x": 238.75,
-        "y": 910.546875,
-        "width": 130.046875,
-        "height": 38.0,
-        "right": 368.796875,
-        "bottom": 948.546875,
-        "center_x": 303.7734375,
-        "center_y": 929.546875
-      },
-      "avoid": {
-        "x": 238.75,
-        "y": 910.546875,
-        "width": 130.046875,
-        "height": 38.0,
-        "right": 368.796875,
-        "bottom": 948.546875,
-        "center_x": 303.7734375,
-        "center_y": 929.546875
-      },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 168.77,
-        "y": 968.55,
-        "width": 270.0,
-        "height": 210,
-        "score": 308.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Subdomain"
+        ],
+        "body_lines": [
+          "• Type a short name to put in front of",
+          "the host address."
+        ]
       }
     },
     {
-      "selector": "#new_platform_domain_hostname",
-      "title": "Hostname",
+      "selector": "div:has(> #new-platform-setup-domain-skip-btn)",
+      "title": "Add it or skip",
       "bullets": [
-        "Subdomain-of-host-domain or a fully custom domain — same underlying field either way."
+        "Add the address and continue, or skip and add one later."
       ],
       "target": {
         "x": 12.0,
-        "y": 768.546875,
+        "y": 919.546875,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 806.546875,
+        "bottom": 957.546875,
         "center_x": 242.5,
-        "center_y": 787.546875
+        "center_y": 938.546875
       },
       "avoid": {
         "x": 12.0,
-        "y": 768.546875,
+        "y": 919.546875,
         "width": 461.0,
         "height": 38.0,
         "right": 473.0,
-        "bottom": 806.546875,
+        "bottom": 957.546875,
         "center_x": 242.5,
-        "center_y": 787.546875
+        "center_y": 938.546875
       },
+      "number": 2,
       "placement": {
-        "side": "right",
-        "x": 206.0,
-        "y": 24,
-        "width": 270.0,
-        "height": 236,
-        "score": 0
+        "side": "below",
+        "x": 20,
+        "y": 1397,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Add it or skip"
+        ],
+        "body_lines": [
+          "• Add the address and continue, or skip",
+          "and add one later."
+        ]
       }
     }
   ]

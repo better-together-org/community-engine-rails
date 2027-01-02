@@ -1,7 +1,7 @@
 {
   "name": "new_platform_setup_publishing_agreement",
   "device": "mobile",
-  "url": "/en/w/new_platform_setup/new-platform-41d8be7b7a51/platform_identity",
+  "url": "/en/w/new_platform_setup/new-platform-6b8f3d9d3a46/platform_identity",
   "title": "Platform Identity | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 497.046875
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 589.55,
-        "width": 270.0,
-        "height": 216,
-        "score": 687.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Publishing agreement"
+        ],
+        "body_lines": [
+          "• Accept it here before choosing public",
+          "or community privacy."
+        ]
       }
     }
   ]

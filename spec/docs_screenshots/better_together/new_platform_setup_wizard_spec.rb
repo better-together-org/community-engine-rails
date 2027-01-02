@@ -40,6 +40,23 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
     Current.platform = nil
   end
 
+  # Platforms are essential test tables, so drafts from earlier examples stay and fill the list.
+  def remove_leftover_platforms
+    ActiveRecord::Base.connection.disable_referential_integrity do
+      BetterTogether::Platform.where(host: false).delete_all
+    end
+  end
+
+  # The page scrolls smoothly, so a scroll still moving at capture time leaves outlines beside their fields.
+  def settle_scroll(element_id)
+    page.execute_script(<<~JS, element_id)
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      document.getElementById(arguments[0]).scrollIntoView({block: 'nearest'});
+    JS
+    page.evaluate_async_script('const done = arguments[0]; document.fonts.ready.then(() => setTimeout(done, 500));')
+  end
+
   def screenshot_metadata(flow:, role:)
     {
       locale: I18n.default_locale,
@@ -145,8 +162,8 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
           selector: "a[href='#{better_together.new_platform_setup_path(locale: I18n.default_locale)}']",
           title: 'Provision New Platform',
           bullets: [
-            'New entry point that starts the new_platform_setup wizard.',
-            'Only rendered when PlatformPolicy#create? passes for the signed-in user.'
+            'Starts the guided setup for a new platform.',
+            'Only people allowed to create platforms see this button.'
           ]
         }
       ],
@@ -164,9 +181,11 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
         accessibility_notes: 'Rendered as a standard Bootstrap btn-primary link in the page header.'
       }
     ) do
+      remove_leftover_platforms
       capybara_login_as_platform_manager
       visit better_together.platforms_path(locale: I18n.default_locale)
       expect(page).to have_link(href: better_together.new_platform_setup_path(locale: I18n.default_locale))
+      expect(page).to have_no_content('pending.invalid')
     end
   end
 
@@ -183,19 +202,19 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
           id: 'progress_nav',
           selector: '#new-platform-setup-progress',
           title: 'Step progress',
-          bullets: ['Named step list with aria-current="step", plus a percentage progress bar.']
+          bullets: ['Shows every step and where you are now.']
         },
         {
           id: 'locale_select',
           selector: '#new_platform_setup_locale',
-          title: 'Locale',
-          bullets: ['Sets the locale used for the rest of the wizard and the new platform itself.']
+          title: 'Language',
+          bullets: ['Choose the language for the rest of the setup and the new platform.']
         },
         {
           id: 'next_button',
           selector: '#new-platform-setup-welcome-submit-btn',
           title: 'Next',
-          bullets: ['Advances to platform_identity — no data is created by this step.']
+          bullets: ['Goes to the next step. Nothing is saved yet.']
         }
       ],
       narrative: {
@@ -231,25 +250,25 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
           id: 'name_field',
           selector: '#new_platform_platform_name',
           title: 'Name',
-          bullets: ['Replaces the draft platform\'s placeholder name.']
+          bullets: ['The name people will see for this platform.']
         },
         {
           id: 'host_url_field',
           selector: '#new_platform_platform_host_url',
-          title: 'Host URL',
-          bullets: ['Replaces the draft platform\'s placeholder pending.invalid host URL.']
+          title: 'Web address',
+          bullets: ['Replace the temporary address with the real one.']
         },
         {
           id: 'privacy_field',
           selector: '#new_platform_platform_privacy',
           title: 'Privacy',
-          bullets: ['Public or private — controls default visibility for the new platform.']
+          bullets: ['Choose who can visit the new platform.']
         },
         {
           id: 'time_zone_field',
           selector: '#new_platform_platform_time_zone',
           title: 'Time zone',
-          bullets: ['Pre-selects Etc/UTC — the IANA identifier the select actually renders as an option.']
+          bullets: ['Starts as UTC. Pick the time zone this community uses.']
         }
       ],
       narrative: {
@@ -273,6 +292,9 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       visit better_together.new_platform_setup_path(locale: I18n.default_locale)
       advance_past_welcome
       expect(page).to have_css('#new_platform_platform_name', wait: 10)
+      expect(page).to have_css('.ss-main', text: 'UTC', wait: 10)
+      # On narrow screens the time zone field starts below the fold.
+      settle_scroll('new_platform_platform_time_zone_help')
     end
   end
 
@@ -286,22 +308,16 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       metadata: screenshot_metadata(flow: 'new_platform_setup_domain', role: 'platform_manager'),
       callouts: [
         {
-          id: 'submit_btn',
-          selector: '#new-platform-setup-domain-submit-btn',
-          title: 'Add and continue',
-          bullets: ['Creates a PlatformDomain for the new platform and advances.']
+          id: 'subdomain_field',
+          selector: '#platform_domain_subdomain_label',
+          title: 'Subdomain',
+          bullets: ['Type a short name to put in front of the host address.']
         },
         {
-          id: 'skip_btn',
-          selector: '#new-platform-setup-domain-skip-btn',
-          title: 'Skip',
-          bullets: ['Advances without creating a domain — the platform keeps its placeholder host_url only.']
-        },
-        {
-          id: 'hostname_field',
-          selector: '#new_platform_domain_hostname',
-          title: 'Hostname',
-          bullets: ['Subdomain-of-host-domain or a fully custom domain — same underlying field either way.']
+          id: 'domain_buttons',
+          selector: 'div:has(> #new-platform-setup-domain-skip-btn)',
+          title: 'Add it or skip',
+          bullets: ['Add the address and continue, or skip and add one later.']
         }
       ],
       narrative: {
@@ -310,10 +326,9 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
         journey_step: 'As a platform manager, I optionally attach a subdomain or a client-owned custom ' \
                       'domain to the new platform, reusing the same picker introduced in PR #1677.',
         callouts: [
-          { id: 'hostname_field', title: 'Hostname', description: 'Same field backs both picker paths.' },
-          { id: 'submit_btn', title: 'Add and continue', description: 'Persists a PlatformDomain.' },
-          { id: 'skip_btn', title: 'Skip',
-            description: 'A blank required field or this button both advance the wizard without creating anything.' }
+          { id: 'subdomain_field', title: 'Subdomain', description: 'Fills in the hostname field automatically.' },
+          { id: 'domain_buttons', title: 'Add it or skip',
+            description: 'Adding persists a PlatformDomain. A blank field or Skip advances without creating anything.' }
         ],
         accessibility_notes: 'Radio buttons and labels use matching for/id pairs; toggling reveals/hides ' \
                              'fields client-side via better-together--platform-domain-form.'
@@ -323,7 +338,9 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       visit better_together.new_platform_setup_path(locale: I18n.default_locale)
       advance_past_welcome
       fill_in_platform_identity_and_submit(suffix: SecureRandom.hex(4))
-      expect(page).to have_css('#new_platform_domain_hostname', wait: 10)
+      expect(page).to have_checked_field('platform_domain_kind_subdomain')
+      expect(page).to have_field('platform_domain_subdomain_label')
+      settle_scroll('platform_domain_kind_subdomain')
     end
   end
 
@@ -340,19 +357,19 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
           id: 'email_field',
           selector: '#new_platform_steward_email',
           title: 'Steward email',
-          bullets: ['Creates the first User for the new platform.']
+          bullets: ['The first person in charge of the platform signs in with this.']
         },
         {
           id: 'password_field',
           selector: '#new_platform_steward_password',
           title: 'Password',
-          bullets: ['Show/hide toggle via better_together--password-toggle Stimulus controller.']
+          bullets: ['Use the eye button to show or hide what you type.']
         },
         {
           id: 'person_name_field',
           selector: '#new_platform_steward_person_name',
-          title: 'Person name',
-          bullets: ['Creates the paired Person profile for the steward.']
+          title: 'Full name',
+          bullets: ['The name shown on the steward\'s profile.']
         }
       ],
       narrative: {
@@ -388,16 +405,16 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       metadata: screenshot_metadata(flow: 'new_platform_setup_invite_members', role: 'platform_manager'),
       callouts: [
         {
-          id: 'skip_btn',
-          selector: '#new-platform-setup-invite-members-skip-btn',
-          title: 'Continue',
-          bullets: ['Advances to seed_import — sending zero, one, or many invitations is all valid.']
-        },
-        {
           id: 'invitee_email_field',
           selector: '#new_platform_invitation_invitee_email',
-          title: 'Invitee email',
-          bullets: ['Sends a PlatformInvitation via the existing admin invitation flow.']
+          title: 'Email address',
+          bullets: ['Each person you add here gets an email invitation.']
+        },
+        {
+          id: 'invite_buttons',
+          selector: 'div:has(> #new-platform-setup-invite-members-skip-btn)',
+          title: 'Send or continue',
+          bullets: ['Send as many invitations as you like, or continue without any.']
         }
       ],
       narrative: {
@@ -406,8 +423,8 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
         journey_step: 'As a platform manager, I optionally send initial member invitations one at a time, ' \
                       'seeing the running list of sent invitations below the form.',
         callouts: [
-          { id: 'invitee_email_field', title: 'Invitee email', description: 'Reuses the PlatformInvitation model.' },
-          { id: 'skip_btn', title: 'Continue', description: 'Same "advance without creating" pattern as domain.' }
+          { id: 'invitee_email_field', title: 'Email address', description: 'Reuses the PlatformInvitation model.' },
+          { id: 'invite_buttons', title: 'Send or continue', description: 'Same "advance without creating" pattern as domain.' }
         ],
         accessibility_notes: 'The sent-invitations list has an aria-label matching the section heading.'
       }
@@ -435,9 +452,9 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       metadata: screenshot_metadata(flow: 'new_platform_setup_storage', role: 'platform_manager'),
       callouts: [
         { id: 'default', selector: '#new-platform-setup-storage-default-btn', title: "Host's storage",
-          bullets: ['The default: files are kept with the host.'] },
-        { id: 'bucket', selector: '#new-platform-setup-storage-submit-btn', title: 'Own bucket',
-          bullets: ['Used only after a test file can be written, read and deleted.'] }
+          bullets: ['The usual choice. The host keeps the files.'] },
+        { id: 'bucket', selector: '#new-platform-setup-storage-submit-btn', title: 'Your own storage',
+          bullets: ['Used only after a test file can be saved, opened and removed.'] }
       ]
     ) do
       suffix = SecureRandom.hex(4)
@@ -466,19 +483,19 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
           id: 'packet_field',
           selector: '#seed_import_packet',
           title: 'Seed packet',
-          bullets: ['Accepts a .tar.gz seed packet, such as a full export from another host.']
+          bullets: ['Choose a packet, such as a full export from another host.']
         },
         {
           id: 'upload_btn',
           selector: '#new-platform-setup-seed-import-submit-btn',
           title: 'Upload and preview',
-          bullets: ['Stages the packet and shows a dry-run preview. Nothing is written yet.']
+          bullets: ['Shows what the packet would add. Nothing changes yet.']
         },
         {
           id: 'skip_btn',
           selector: '#new-platform-setup-seed-import-skip-btn',
           title: 'Continue',
-          bullets: ['Advances to review_and_launch without importing anything.']
+          bullets: ['Goes to the last step without importing anything.']
         }
       ],
       narrative: {
@@ -532,13 +549,14 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
   end
 
   {
-    'checking' => [{ status: 'previewing' }, '#seed-import-progress', 'Checking', 'The packet is checked in the background.'],
+    'checking' => [{ status: 'previewing' }, '#seed-import-progress', 'Checking', 'The packet is being checked. You can wait here.',
+                   'Checking the packet'],
     'preview' => [{ status: 'previewed',
                     report: { packet: 'site-content', mode: 'merge', created: 12, updated: 0, unchanged: 3, skipped_edited: 0, errors: [] } },
-                  '#seed-import-plan', 'Preview', 'Nothing is written until the import is confirmed.'],
+                  '#seed-import-plan', 'Preview', 'Nothing changes until you confirm the import.', 'Records to create'],
     'failed' => [{ status: 'failed', failure_reason: 'The stored packet could not be read.' },
-                 '#seed-import-result', 'Why it failed', 'The reason is shown and the check can be run again.']
-  }.each do |state, (attributes, selector, title, bullet)|
+                 '#seed-import-result', 'Why it failed', 'Read the reason, then try again.', 'did not complete']
+  }.each do |state, (attributes, selector, title, bullet, shown)|
     it "captures the seed_import step while #{state}" do
       BetterTogether::CapybaraScreenshotEngine.capture(
         "new_platform_setup_seed_import_#{state}",
@@ -547,7 +565,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
         callouts: [{ id: state, selector:, title:, bullets: [bullet] }]
       ) do
         visit_seed_import_with(**attributes)
-        expect(page).to have_css(selector, wait: 10)
+        expect(page).to have_css(selector, text: shown, wait: 10)
       end
     end
   end
@@ -562,7 +580,7 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       device: :both,
       metadata: screenshot_metadata(flow: 'new_platform_setup_seed_import_unfinished', role: 'platform_manager'),
       callouts: [{ id: 'unfinished', selector: '#seed-import-unfinished', title: 'Resumable upload',
-                   bullets: ['Choosing the same file sends only the parts storage does not hold.'] }]
+                   bullets: ['Choose the same file again to carry on where it stopped.'] }]
     ) do
       visit_seed_import_with(status: 'uploading', filename: 'packet.tar.gz')
       expect(page).to have_css('#seed-import-unfinished', wait: 10)
@@ -597,21 +615,21 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       callouts: [
         {
           id: 'edit_platform_identity',
-          selector: '#review-platform-identity-heading',
-          title: 'Platform Identity recap',
-          bullets: ['Each section has its own distinct "Edit <section>" link — never a bare "Edit".']
+          selector: 'section[aria-labelledby="review-platform-identity-heading"]',
+          title: 'Platform details',
+          bullets: ['Check what you entered. Each section has its own edit link.']
         },
         {
           id: 'edit_steward_account',
-          selector: '#review-steward-account-heading',
-          title: 'Steward Account recap',
-          bullets: ['Shows the steward\'s name and email.']
+          selector: 'section[aria-labelledby="review-steward-account-heading"]',
+          title: 'Steward account',
+          bullets: ['The name and email of the person in charge.']
         },
         {
           id: 'launch_btn',
           selector: '#new-platform-setup-launch-btn',
           title: 'Launch',
-          bullets: ['Final confirmation — marks the wizard/platform as launched.']
+          bullets: ['Finishes setup and launches the platform.']
         }
       ],
       narrative: {
@@ -640,6 +658,8 @@ RSpec.describe 'Documentation screenshots for the new_platform_setup wizard', # 
       skip_invite_members_step
       keep_default_storage_step
       skip_seed_import_step
+      expect(page).to have_css('section[aria-labelledby="review-platform-identity-heading"]', text: "Tenant Platform #{suffix}")
+      expect(page).to have_css('section[aria-labelledby="review-steward-account-heading"]', text: "steward-#{suffix}@example.com")
       expect(page).to have_css('#new-platform-setup-launch-btn', wait: 10)
     end
   end
