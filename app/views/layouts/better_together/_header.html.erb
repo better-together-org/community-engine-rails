@@ -30,7 +30,8 @@
       <% end %>
     </ul>
 
-    <% show_alerts_link = BetterTogether::HazardAlerts.enabled? %>
+    <% show_alerts_link = BetterTogether::HazardAlerts.enabled? &&
+                          (host_platform.privacy_public? || current_user || valid_platform_invitation_token_present?) %>
     <% if platform_header_nav_area || show_alerts_link %>
       <!-- Toggler for mobile view -->
       <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#headerNav" aria-controls="headerNav" aria-expanded="false" aria-label="<%= t('navbar.toggle_navigation') %>">
