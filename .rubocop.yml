@@ -53,6 +53,7 @@ RSpec/DescribeClass:
   Exclude:
     - 'spec/integration/**/*'
     - 'spec/features/**/*'
+    - 'spec/journeys/**/*'
     - 'spec/requests/**/*'
     - 'spec/system/**/*'
     - 'spec/views/**/*'
