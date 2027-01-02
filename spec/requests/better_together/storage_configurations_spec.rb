@@ -223,6 +223,34 @@ RSpec.describe 'BetterTogether::StorageConfigurationsController', :as_platform_m
       expect(s3_config.reload.secret_access_key).to eq('wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY')
     end
 
+    context 'when the endpoint changes' do
+      let(:s3_config) { create(:better_together_storage_configuration, :s3_compatible, platform:) }
+      let(:new_endpoint) { 'http://other.example.test:3900' }
+
+      let(:change_endpoint) do
+        lambda do |access_key_id: '', secret_access_key: ''|
+          patch platform_storage_configuration_path(platform, s3_config, locale:),
+                params: { storage_configuration: { endpoint: new_endpoint, access_key_id:, secret_access_key: } }
+        end
+      end
+
+      it 'rejects blank keys and keeps the saved endpoint', :aggregate_failures do
+        change_endpoint.call
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect_html_content(I18n.t('better_together.storage_configurations.keys_required'))
+        expect(response.body).not_to include(s3_config.access_key_id)
+        expect(s3_config.reload.endpoint).to eq('http://garage.example.test:3900')
+      end
+
+      it 'saves when both keys are entered again', :aggregate_failures do
+        change_endpoint.call(access_key_id: s3_config.access_key_id, secret_access_key: s3_config.secret_access_key)
+
+        expect(response).to have_http_status(:see_other)
+        expect(s3_config.reload.endpoint).to eq(new_endpoint)
+      end
+    end
+
     it 'rejects update with invalid params' do
       patch platform_storage_configuration_path(platform, config, locale:),
             params: { storage_configuration: { name: '', service_type: 'local' } }

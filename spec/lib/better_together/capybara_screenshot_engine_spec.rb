@@ -6,6 +6,15 @@ require 'vips'
 
 module BetterTogether # :nodoc:
   RSpec.describe CapybaraScreenshotEngine do
+    describe '.normalize_callout' do
+      it 'shows the description when a callout has no bullets' do
+        callout = described_class.send(:normalize_callout,
+                                       selector: '#a', title: 'T', description: 'Why it matters.', bullets: [])
+
+        expect(callout[:bullets]).to eq(['Why it matters.'])
+      end
+    end
+
     describe '.capture' do
       it 'captures selector-targeted callouts into screenshot metadata without mutating the page' do
         Dir.mktmpdir do |dir|
@@ -72,7 +81,7 @@ module BetterTogether # :nodoc:
             )
           )
           expect(metadata['callouts'].first['selector']).to eq('select[name="conversation[participant_ids][]"]')
-          expect(metadata['callouts'].first['placement']['side']).to be_in(%w[right left above below floating])
+          expect(metadata['callouts'].first['placement']['side']).to be_in(%w[right below])
           expect(File.stat(File.join(dir, 'desktop', 'conversation_scope.png')).mode & 0o777).to eq(0o644)
           expect(File.stat(File.join(dir, 'desktop', 'conversation_scope.json')).mode & 0o777).to eq(0o644)
         end

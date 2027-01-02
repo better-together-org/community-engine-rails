@@ -409,6 +409,10 @@ For every implementation plan, create acceptance criteria covering relevant stak
 - **Content Moderators**: Community volunteers reviewing reports and supporting platform safety
 - **Additional roles**: Include other stakeholders as relevant to specific features (Support Staff, Legal/Compliance, etc.)
 
+## Stakeholder Journeys
+New or changed user-facing behaviour or access rules need numbered criteria and journey specs in `spec/journeys`. See [docs/development/stakeholder_journeys.md](docs/development/stakeholder_journeys.md).
+- **Every new browser spec** reaches its view by clicking visible links, never by `visit`ing a deep link (enforced by `spec/lint/better_together/direct_visit_contract_spec.rb`).
+
 ## Mandatory Test Generation
 - **Every code change must include RSpec tests** covering the new or modified functionality.
 - **Generate factories for new models** using FactoryBot with realistic Faker-generated test data.
