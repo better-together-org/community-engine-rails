@@ -68,6 +68,15 @@ module BetterTogether
     after_create_commit :ensure_safety_case!
     after_create_commit :notify_safety_reviewers
 
+    # A reviewer decided these words break the rules. A held item keeps its hold, so the case form cannot
+    # undo this; rewritten words are a new matter.
+    def upheld?
+      return false unless source_monitoring? && reviewed_digest && reportable
+      return false unless held_at || safety_case&.status_resolved?
+
+      reviewed_digest == Digest::SHA256.hexdigest(reportable.monitored_text)
+    end
+
     def case_status
       safety_case&.status || 'submitted'
     end

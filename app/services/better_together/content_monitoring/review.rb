@@ -16,13 +16,17 @@ module BetterTogether
         report.reportable&.monitored_text
       end
 
-      def release
+      # False, changing nothing, once the case has been upheld.
+      def release # rubocop:disable Naming/PredicateMethod
+        return false if report.upheld?
+
         was_held = report.held_at.present?
         report.transaction do
           report.update!(held_at: nil, reviewed_digest: reviewed_words)
           close('closed_no_action', 'released')
         end
         send_what_was_held_back if was_held
+        true
       end
 
       def uphold

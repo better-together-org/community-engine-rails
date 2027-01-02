@@ -34,6 +34,25 @@ RSpec.describe BetterTogether::ContentMonitoring do
     expect(report_for(comment).safety_case).to be_status_submitted
   end
 
+  it 'never releases an upheld case, whatever the case status says', :aggregate_failures do
+    comment = create(:comment, creator: author, platform:, content: 'gardens are lovely')
+    described_class::Review.new(report_for(comment).safety_case, reviewer).uphold
+    report_for(comment).safety_case.update!(status: 'triaged')
+
+    expect(release(comment)).to be(false)
+    expect(comment.reload).to be_held
+  end
+
+  it 'links the held notice to the item only for someone who may open it', :aggregate_failures do
+    writer = create(:better_together_user, :confirmed)
+    post = create(:better_together_post, creator: writer.person, author: writer.person, platform:, title: 'gardens')
+    notifier = BetterTogether::ContentHeldNotifier.with(record: report_for(post))
+    other = create(:better_together_user, :confirmed)
+
+    expect(notifier.url_for(writer.person)).to end_with("/posts/#{post.slug}")
+    expect(notifier.url_for(other.person)).to be_nil
+  end
+
   it 'sends the message notice when a held message is released' do
     conversation = create(:better_together_conversation, creator: author)
     message = create(:better_together_message, conversation:, sender: author, content: 'gardens')

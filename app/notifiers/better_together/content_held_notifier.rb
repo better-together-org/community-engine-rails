@@ -16,16 +16,34 @@ module BetterTogether
       I18n.with_locale(locale) { I18n.t('better_together.monitoring_rules.held_notice.body') }
     end
 
-    def url
-      nil
+    # The held item's page, only when this person may already open it.
+    def url_for(person)
+      page = held_page
+      return unless page && person.user && Pundit.policy(person.user, page).show?
+
+      BetterTogether::Engine.routes.url_helpers.polymorphic_path(page, locale: I18n.locale)
     end
 
     def build_message(notification)
-      I18n.with_locale(locale_for_notification(notification)) { { title:, body:, url: } }
+      I18n.with_locale(locale_for_notification(notification)) { { title:, body:, url: url_for(notification.recipient) } }
     end
 
     notification_methods do
-      delegate :title, :body, :url, to: :event
+      delegate :title, :body, to: :event
+
+      def url = event.url_for(recipient)
+    end
+
+    private
+
+    # A reply or message is read on the page around it; an upload has none.
+    def held_page
+      case (item = record.reportable)
+      when BetterTogether::Comment then item.commentable
+      when BetterTogether::Message then item.conversation
+      when BetterTogether::Upload then nil
+      else item
+      end
     end
   end
 end

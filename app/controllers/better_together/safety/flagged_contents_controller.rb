@@ -16,8 +16,9 @@ module BetterTogether
 
       def release
         authorize @safety_case, :decide?
-        review.release
-        redirect_to_case('released')
+        return redirect_to_case('released') if review.release
+
+        redirect_to_case(@safety_case.report.held_at ? 'upheld_held' : 'upheld_visible', :alert)
       end
 
       def uphold
@@ -37,9 +38,9 @@ module BetterTogether
         BetterTogether::ContentMonitoring::Review.new(@safety_case, current_user.person)
       end
 
-      def redirect_to_case(outcome)
+      def redirect_to_case(outcome, type = :notice)
         redirect_to safety_case_path(@safety_case, locale: I18n.locale),
-                    notice: t("better_together.monitoring_rules.review.#{outcome}"), status: :see_other
+                    flash: { type => t("better_together.monitoring_rules.review.#{outcome}") }, status: :see_other
       end
     end
   end
