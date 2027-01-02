@@ -3,6 +3,9 @@
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><%= link_to t('breadcrumbs.home'), base_path_with_locale %></li>
     <% if publication %>
+      <li class="breadcrumb-item">
+        <%= link_to t('better_together.publications.title'), better_together.publications_path(locale: I18n.locale) %>
+      </li>
       <li class="breadcrumb-item"><%= link_to publication.title, publication_page_path(publication) %></li>
     <% end %>
     <% if volume %>

@@ -39,3 +39,19 @@
   --bs-btn-border-color: var(--bs-secondary-color);
   --bs-btn-disabled-color: var(--bs-secondary-color);
 }
+
+// The same for the grey and primary outline buttons on the publication forms.
+[data-bs-theme='dark'] form[id*='publication_'] {
+  .btn-outline-primary,
+  .btn-outline-secondary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--bs-secondary-color);
+  }
+}
+
+// On a phone the issue reader takes the full width, so the viewer's toolbar fits.
+@media (max-width: 575.98px) {
+  .publication-issue-page .pdf-reader-block__frame {
+    margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+  }
+}

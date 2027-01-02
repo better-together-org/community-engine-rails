@@ -3,8 +3,13 @@
 
   <div class="row g-3 mb-3">
     <div class="col-sm-4">
-      <%= form.label :number, t('better_together.publications.form.issue_number'), class: 'form-label' %>
-      <%= form.number_field :number, min: 1, required: true, class: 'form-control' %>
+      <%= required_label form, :number, label_text: t('better_together.publications.form.issue_number'), class: 'form-label' %>
+      <%= form.number_field :number, min: 1, required: true,
+                            class: ['form-control', ('is-invalid' if issue.errors[:number].any?)],
+                            aria: { describedby: ('issue-number-error' if issue.errors[:number].any?) } %>
+      <% if issue.errors[:number].any? %>
+        <div class="invalid-feedback" id="issue-number-error"><%= issue.errors.full_messages_for(:number).to_sentence %></div>
+      <% end %>
     </div>
     <div class="col-sm-4">
       <%= form.label :issue_date, t('better_together.publications.form.issue_date'), class: 'form-label' %>

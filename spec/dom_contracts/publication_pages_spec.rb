@@ -27,7 +27,7 @@ RSpec.describe 'Publication pages DOM contract', type: :request do
     page = rendered(better_together.publication_issue_path('field-notes', 4, 2, locale:))
 
     expect(page.css('nav .breadcrumb-item').map { |crumb| crumb.text.squish })
-      .to eq(['Home', records[:publication].title, 'Volume 4', 'Issue 2'])
+      .to eq(['Home', 'Publications', records[:publication].title, 'Volume 4', 'Issue 2'])
     expect(page.css('nav.publication-neighbours a.publication-all')).to be_one
     expect(page.css("##{dom_id(issue)} .pdf-reader-block a.pdf-reader-block__open[aria-controls='#{dom_id(issue, :reader)}']"))
       .to be_one

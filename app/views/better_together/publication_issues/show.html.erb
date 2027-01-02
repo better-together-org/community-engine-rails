@@ -4,7 +4,7 @@
 <% upload = @issue.upload %>
 <% readable = readable_pdf?(upload) %>
 
-<div class="container my-4" id="<%= dom_id(@issue) %>">
+<div class="container my-4 publication-issue-page" id="<%= dom_id(@issue) %>">
   <%= render 'better_together/publications/breadcrumbs',
              publication: @publication, volume: @volume, current: issue_label(@issue) %>
 

@@ -151,7 +151,7 @@ module BetterTogether
     private
 
     def build_privacy_select_options(klass, selected)
-      options = klass.privacies.keys.map { |key| [key.humanize, key] }
+      options = klass.privacies.keys.map { |key| [t("attributes.privacy_list.#{key}", default: key.humanize), key] }
       options_for_select(options, selected)
     end
 
