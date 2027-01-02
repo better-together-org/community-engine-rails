@@ -1,7 +1,7 @@
 {
   "name": "rich_replies_form",
   "device": "mobile",
-  "url": "/en/posts/sample-post-1?reply_to=f0958752-9402-40ba-a829-cfcca4f81516",
+  "url": "/en/posts/sample-post-7?reply_to=24420e03-8d3c-419d-9af8-081c17b9cb15",
   "title": "Spring seed swap | Posts | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -18,31 +18,39 @@
       ],
       "target": {
         "x": 12.0,
-        "y": 611.09375,
+        "y": 670.703125,
         "width": 461.0,
-        "height": 232.0,
+        "height": 264.0,
         "right": 473.0,
-        "bottom": 843.09375,
+        "bottom": 934.703125,
         "center_x": 242.5,
-        "center_y": 727.09375
+        "center_y": 802.703125
       },
       "avoid": {
         "x": 12.0,
-        "y": 611.09375,
+        "y": 670.703125,
         "width": 461.0,
-        "height": 232.0,
+        "height": 264.0,
         "right": 473.0,
-        "bottom": 843.09375,
+        "bottom": 934.703125,
         "center_x": 242.5,
-        "center_y": 727.09375
+        "center_y": 802.703125
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 381.09,
-        "width": 270.0,
-        "height": 210,
-        "score": 611.09375
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 118,
+        "title_lines": [
+          "Answering a reply"
+        ],
+        "body_lines": [
+          "• The form says who is being answered",
+          "• Formatting tools wrap on narrow",
+          "screens"
+        ]
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "name": "rich_replies_thread",
   "device": "desktop",
-  "url": "/en/posts/sample-post-2",
+  "url": "/en/posts/sample-post-8",
   "title": "Spring seed swap | Posts | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -19,31 +19,42 @@
       ],
       "target": {
         "x": 98.5,
-        "y": 756.984375,
+        "y": 724.984375,
         "width": 1262.0,
         "height": 21.0,
         "right": 1360.5,
-        "bottom": 777.984375,
+        "bottom": 745.984375,
         "center_x": 729.5,
-        "center_y": 767.484375
+        "center_y": 735.484375
       },
       "avoid": {
         "x": 98.5,
-        "y": 756.984375,
+        "y": 724.984375,
         "width": 1262.0,
         "height": 21.0,
         "right": 1360.5,
-        "bottom": 777.984375,
+        "bottom": 745.984375,
         "center_x": 729.5,
-        "center_y": 767.484375
+        "center_y": 735.484375
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 539.5,
-        "y": 500.98,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 236,
-        "score": 756.984375
+        "height": 196,
+        "title_lines": [
+          "Replying in context"
+        ],
+        "body_lines": [
+          "• Answers sit under what they",
+          "answer, joined by a line",
+          "• Each thread can be hidden and",
+          "shown",
+          "• Replies can hold formatting",
+          "and images"
+        ]
       }
     }
   ]
