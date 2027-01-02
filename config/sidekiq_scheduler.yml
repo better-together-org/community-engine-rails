@@ -52,6 +52,18 @@
   queue: "maintenance"
   description: "Expire held quota reservations past their TTL, matching reserve!'s default 5-minute window"
 
+"better_together:hazard_alerts:scan_5min":
+  cron: "*/5 * * * *" # every 5 minutes
+  class: "BetterTogether::HazardAlerts::ScanJob"
+  queue: "default"
+  description: "Refresh official hazard alerts for every enabled source (skipped when none is configured)"
+
+"better_together:hazard_alerts:purge_daily":
+  cron: "15 5 * * *" # daily at 05:15 UTC
+  class: "BetterTogether::HazardAlerts::PurgeJob"
+  queue: "maintenance"
+  description: "Delete hazard alerts that ended more than 90 days ago"
+
 "better_together:weather:refresh_hourly":
   cron: "*/15 * * * *" # every 15 minutes; the name is kept so host overrides still match
   class: "BetterTogether::Weather::RefreshScanJob"

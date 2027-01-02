@@ -1,0 +1,11 @@
+{
+  "name": "hazard_alerts_steward_plain",
+  "device": "desktop",
+  "url": "/en/host/weather",
+  "title": "Weather | Test Host Community",
+  "locale": "en",
+  "role": "platform_steward",
+  "feature_set": "hazard_alerts",
+  "flow": "hazard_alerts_steward_plain",
+  "source_spec": "./spec/docs_screenshots/better_together/hazard_alerts_spec.rb"
+}

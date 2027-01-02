@@ -156,6 +156,7 @@ module CeSubsystemDiagramExport
       description: 'Addresses, places, and geospatial/location support classes that other subsystems depend on.',
       model_prefixes: %w[
         BetterTogether::Geography::
+        BetterTogether::HazardAlerts::
       ],
       models: %w[
         BetterTogether::Address

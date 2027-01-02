@@ -1,3 +1,4 @@
 <%= turbo_frame_tag 'settlement-weather' do %>
+  <%= render 'better_together/hazard_alerts/settlement', settlement: @geography_settlement, id_prefix: 'weather-', map: false %>
   <%= render 'better_together/weather/settlement_panel/panel', panel: @weather_panel, settlement: @geography_settlement %>
 <% end %>

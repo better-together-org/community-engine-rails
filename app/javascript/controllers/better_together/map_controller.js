@@ -262,19 +262,72 @@ export default class extends Controller {
   addDataLayers() {
     this.dataLayers = this.layersValue.map((layer) => {
       const geoLayer = L.geoJSON(layer.geojson || null, {
-        style: layer.style,
-        interactive: false,
+        ...(layer.levels ? this.levelOptions() : { style: layer.style, interactive: false }),
         attribution: layer.attribution
       }).addTo(this.map)
-      if (layer.url) this.loadLayerData(geoLayer, layer.url)
+      if (layer.url) this.loadLayerData(geoLayer, layer.url, layer.levels)
       return geoLayer
     })
   }
 
-  loadLayerData(geoLayer, url) {
+  // Features that carry their own colour (properties.colour) and name themselves when selected.
+  levelOptions() {
+    return {
+      style: (feature) => ({ color: feature.properties.colour, weight: 2, fillOpacity: 0.3 }),
+      onEachFeature: (feature, layer) => {
+        layer.bindPopup(this.featurePopup(feature.properties))
+        layer.on('add', () => this.makeFocusable(layer, feature.properties))
+        // Leaflet opens the popup on Enter; a button also answers to Space.
+        layer.on('keypress', ({ originalEvent }) => {
+          if (originalEvent.key !== ' ') return
+          originalEvent.preventDefault()
+          layer.openPopup()
+        })
+      }
+    }
+  }
+
+  // Lets the keyboard reach a shape and gives it the name its popup shows.
+  makeFocusable(layer, { title, area, level }) {
+    const shape = layer.getElement && layer.getElement()
+    if (!shape) return
+
+    shape.setAttribute('tabindex', '0')
+    shape.setAttribute('role', 'button')
+    shape.setAttribute('aria-label', [title, level, area].filter(Boolean).join(', '))
+  }
+
+  // Keeps fitted areas, and an open popup, in view when the map changes size (a phone turned, a window resized).
+  fitLayer(geoLayer) {
+    const fit = (options) => this.map.fitBounds(geoLayer.getBounds(), { padding: [20, 20], ...options })
+    fit()
+    this.map.on('resize', () => {
+      fit({ animate: false }) // the popup pans from where the map ends up, not from mid zoom
+      geoLayer.eachLayer((layer) => { if (layer.isPopupOpen()) layer.getPopup().update() })
+    })
+  }
+
+  // Built with textContent: names come from an outside feed.
+  featurePopup({ title, area, level, lang }) {
+    const popup = document.createElement('div')
+    const heading = popup.appendChild(document.createElement('strong'))
+    heading.textContent = title
+    heading.lang = lang
+    const detail = popup.appendChild(document.createElement('div'))
+    detail.appendChild(document.createTextNode(area ? `${level} · ` : level))
+    const place = detail.appendChild(document.createElement('span'))
+    place.textContent = area || ''
+    place.lang = lang
+    return popup
+  }
+
+  loadLayerData(geoLayer, url, fit = false) {
     fetch(url, { headers: { Accept: 'application/geo+json, application/json' } })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
-      .then((data) => geoLayer.addData(data))
+      .then((data) => {
+        geoLayer.addData(data)
+        if (fit && geoLayer.getLayers().length) this.fitLayer(geoLayer)
+      })
       .catch(() => this.element.dispatchEvent(new CustomEvent('map:layererror', { bubbles: true, detail: { url } })))
   }
 

@@ -1,0 +1,12 @@
+---
+title: 'Hazard alerts: several'
+audience:
+- end_user
+journey_step: 'Hazard alerts: several'
+callouts:
+- :id: several
+  :title: The most serious level comes first.
+  :description: The most serious level comes first.
+accessibility_notes: Each level has a text label; colour is never the only cue.
+slug: hazard_alerts_several
+device: desktop

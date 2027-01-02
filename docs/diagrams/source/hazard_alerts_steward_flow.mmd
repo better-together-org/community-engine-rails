@@ -1,0 +1,9 @@
+flowchart TD
+    A[Host steward opens the Weather tab] --> B[Hazard alerts section]
+    B --> C[Each source: settlements, last check, last error]
+    B --> D[Turn alerts or one source on or off]
+    D --> E[Confirm step]
+    E --> F[Switch saved and recorded in the change trail]
+    F --> G{Off?}
+    G -- yes --> H[No polling and nothing displayed]
+    G -- no --> I[Checked again within 5 minutes]

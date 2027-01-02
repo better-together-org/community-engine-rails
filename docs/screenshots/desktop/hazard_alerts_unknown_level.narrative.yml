@@ -1,0 +1,12 @@
+---
+title: 'Hazard alerts: unknown level'
+audience:
+- end_user
+journey_step: 'Hazard alerts: unknown level'
+callouts:
+- :id: unknown_level
+  :title: A level we do not recognise is still shown.
+  :description: A level we do not recognise is still shown.
+accessibility_notes: Each level has a text label; colour is never the only cue.
+slug: hazard_alerts_unknown_level
+device: desktop

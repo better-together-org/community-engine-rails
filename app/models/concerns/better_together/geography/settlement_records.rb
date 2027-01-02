@@ -7,6 +7,7 @@ module BetterTogether
       extend ActiveSupport::Concern
 
       included do
+        has_many :hazard_alert_coverages, class_name: 'BetterTogether::HazardAlerts::Coverage', dependent: :destroy
         has_many :statuses, class_name: 'BetterTogether::Geography::SettlementStatus', inverse_of: :settlement,
                             dependent: :destroy
         has_many :identifiers, class_name: 'BetterTogether::Geography::SettlementIdentifier',

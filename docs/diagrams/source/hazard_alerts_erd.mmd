@@ -1,0 +1,26 @@
+erDiagram
+    SOURCE ||--o{ ALERT : reports
+    SOURCE ||--o{ COVERAGE : covers
+    SETTLEMENT ||--o{ COVERAGE : "is covered by"
+    SOURCE {
+        string identifier
+        string provider_key
+        jsonb config
+        boolean enabled
+        datetime last_success_at
+        datetime last_error_at
+    }
+    ALERT {
+        string external_key "unique while open"
+        string category "CAP"
+        string severity "CAP"
+        string level_key "from the provider scheme"
+        jsonb texts "per language"
+        jsonb area_codes
+        geography area
+        datetime expires_at
+        datetime ended_at
+    }
+    COVERAGE {
+        jsonb area_codes "blank means match by point"
+    }

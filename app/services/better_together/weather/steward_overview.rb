@@ -59,7 +59,7 @@ module BetterTogether
         return [] unless host_platform
 
         BetterTogether::Activity.for_platform(host_platform)
-                                .where(key: StewardToggle::KEYS.values)
+                                .where(key: StewardToggle::KEYS.values + HazardAlerts::StewardToggle::KEYS.values)
                                 .includes(:owner)
                                 .order(created_at: :desc)
                                 .limit(AUDIT_LIMIT)

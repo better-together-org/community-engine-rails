@@ -1,0 +1,6 @@
+flowchart LR
+    DB[(current alerts with areas)] --> P[Alert policy scope]
+    P --> A[AreaCollection: simplified GeoJSON with level colour and name]
+    A -->|GET hazard-alerts/areas| M[Map controller layer]
+    M --> S[Polygons, most serious on top; select for name and level]
+    P --> L[List and legend rendered with the page]

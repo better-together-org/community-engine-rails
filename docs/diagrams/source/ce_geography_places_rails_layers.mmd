@@ -101,6 +101,24 @@ classDiagram
       concerns: BetterTogetherId, FriendlySlug, Geography::Geospatial::One, Identifier +6
       weak refs: owner: seeds, owner: geospatial_space, owner: slugs, owner: rich_text_translations +6
     }
+    class BetterTogether__HazardAlerts__Alert["HazardAlerts::Alert"] {
+      <<Model>>
+      table: better_together_hazard_alerts_alerts
+      concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__HazardAlerts__Coverage["HazardAlerts::Coverage"] {
+      <<Model>>
+      table: better_together_hazard_alerts_coverages
+      concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__HazardAlerts__Source["HazardAlerts::Source"] {
+      <<Model>>
+      table: better_together_hazard_alerts_sources
+      concerns: BetterTogetherId, Seedable
+      weak refs: owner: seeds
+    }
     class BetterTogether__Place["Place"] {
       <<Model>>
       table: better_together_places
@@ -136,6 +154,9 @@ classDiagram
   BetterTogether__Geography__Space --> BetterTogether__Person : creator
   BetterTogether__Geography__State --> BetterTogether__Community : community
   BetterTogether__Geography__State --> BetterTogether__Geography__Country : country
+  BetterTogether__HazardAlerts__Alert --> BetterTogether__HazardAlerts__Source : source
+  BetterTogether__HazardAlerts__Coverage --> BetterTogether__HazardAlerts__Source : source
+  BetterTogether__HazardAlerts__Coverage --> BetterTogether__Geography__Settlement : settlement
   BetterTogether__Place --> BetterTogether__Platform : platform
   BetterTogether__Place --> BetterTogether__Person : creator
   BetterTogether__Place --> BetterTogether__Community : community

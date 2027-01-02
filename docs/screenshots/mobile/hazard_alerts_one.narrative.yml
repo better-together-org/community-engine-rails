@@ -1,0 +1,12 @@
+---
+title: 'Hazard alerts: one'
+audience:
+- end_user
+journey_step: 'Hazard alerts: one'
+callouts:
+- :id: one
+  :title: One warning with its level, area and official link.
+  :description: One warning with its level, area and official link.
+accessibility_notes: Each level has a text label; colour is never the only cue.
+slug: hazard_alerts_one
+device: mobile
