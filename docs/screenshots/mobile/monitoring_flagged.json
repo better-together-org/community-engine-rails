@@ -1,7 +1,7 @@
 {
   "name": "monitoring_flagged",
   "device": "mobile",
-  "url": "/en/host/safety/cases/98ee7df9-f183-42ed-8a95-e0c6a431a168",
+  "url": "/en/host/safety/cases/24126266-f48a-40cb-8d09-d53b7202b45c",
   "title": "Safety case | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -36,13 +36,20 @@
         "center_x": 242.5,
         "center_y": 628.0
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 726.0,
-        "width": 270.0,
-        "height": 216,
-        "score": 551.0
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Read only when asked"
+        ],
+        "body_lines": [
+          "• The flagged text is not on the page",
+          "• Each reading is noted on the case"
+        ]
       }
     }
   ]

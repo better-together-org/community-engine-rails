@@ -1,7 +1,7 @@
 {
   "name": "follow_post",
   "device": "mobile",
-  "url": "/en/posts/sample-post-2",
+  "url": "/en/posts/sample-post-3",
   "title": "Garden plans | Posts | Test Host Community",
   "locale": "en",
   "role": "community_member",
@@ -35,13 +35,20 @@
         "center_x": 103.8515625,
         "center_y": 706.703125
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 24,
-        "y": 513.2,
-        "width": 270.0,
-        "height": 158,
-        "score": 691.203125
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Watch a discussion"
+        ],
+        "body_lines": [
+          "• Get told about new replies. Replying",
+          "starts watching too."
+        ]
       }
     }
   ]

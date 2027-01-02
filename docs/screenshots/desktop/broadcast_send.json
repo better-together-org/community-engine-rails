@@ -1,7 +1,7 @@
 {
   "name": "broadcast_send",
   "device": "desktop",
-  "url": "/en/broadcasts/f30bb916-d3ae-40ad-98bf-559b89955acd",
+  "url": "/en/broadcasts/544039a1-cc0d-486d-b092-ff3dd282ebdf",
   "title": "Spring clean-up on Saturday | Test Host Community",
   "locale": "en",
   "role": "community_organizer",
@@ -10,38 +10,45 @@
   "source_spec": "./spec/docs_screenshots/better_together/broadcasts_spec.rb",
   "callouts": [
     {
-      "selector": "#broadcast-send-form",
+      "selector": ".row:has(#broadcast-send-form)",
       "title": "Send now or later",
       "bullets": [
         "Nothing is sent until the box is ticked."
       ],
       "target": {
-        "x": 72.0,
-        "y": 599.78125,
-        "width": 640.0,
-        "height": 255.0,
-        "right": 712.0,
+        "x": 64.0,
+        "y": 583.78125,
+        "width": 1312.0,
+        "height": 271.0,
+        "right": 1376.0,
         "bottom": 854.78125,
-        "center_x": 392.0,
-        "center_y": 727.28125
+        "center_x": 720.0,
+        "center_y": 719.28125
       },
       "avoid": {
-        "x": 72.0,
-        "y": 599.78125,
-        "width": 640.0,
-        "height": 255.0,
-        "right": 712.0,
+        "x": 64.0,
+        "y": 583.78125,
+        "width": 1312.0,
+        "height": 271.0,
+        "right": 1376.0,
         "bottom": 854.78125,
-        "center_x": 392.0,
-        "center_y": 727.28125
+        "center_x": 720.0,
+        "center_y": 719.28125
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 732.0,
-        "y": 661.28,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 132,
-        "score": 728.0
+        "height": 92,
+        "title_lines": [
+          "Send now or later"
+        ],
+        "body_lines": [
+          "• Nothing is sent until the box",
+          "is ticked."
+        ]
       }
     }
   ]

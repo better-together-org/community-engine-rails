@@ -36,13 +36,20 @@
         "center_x": 256.0,
         "center_y": 806.046875
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 121.0,
-        "y": 472.55,
-        "width": 270.0,
-        "height": 216,
-        "score": 708.546875
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "What this platform watches for"
+        ],
+        "body_lines": [
+          "• Matched exactly, inside the platform",
+          "• A match opens a safety case"
+        ]
       }
     }
   ]

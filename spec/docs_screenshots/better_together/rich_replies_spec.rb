@@ -97,10 +97,10 @@ RSpec.describe 'Documentation screenshots for rich replies',
   it 'captures a thread with a formatted reply and an answer' do
     thread
     expect_both_captures('rich_replies_thread', path: better_together.post_path(topic, locale: I18n.default_locale),
-                                                selector: '.comment-in-reply-to', title: 'Replying in context',
+                                                selector: '.comment-thread:has(.comment-in-reply-to)', title: 'Replying in context',
                                                 bullets: ['Answers sit under what they answer, joined by a line',
                                                           'Each thread can be hidden and shown',
-                                                          'Replies can hold formatting and images'])
+                                                          'Replies can hold formatting'])
   end
 
   it 'captures the reply form while answering someone' do

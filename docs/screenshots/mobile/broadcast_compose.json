@@ -1,7 +1,7 @@
 {
   "name": "broadcast_compose",
   "device": "mobile",
-  "url": "/en/broadcasts/new?community_id=51ed6e3e-dd7f-4642-8650-ad46d5ab1168",
+  "url": "/en/broadcasts/new?community_id=17a57ee6-84fc-46e4-a4af-878b9aa17faa",
   "title": "New announcement | Test Host Community",
   "locale": "en",
   "role": "community_organizer",
@@ -36,12 +36,21 @@
         "center_x": 242.5,
         "center_y": 628.140625
       },
+      "number": 1,
       "placement": {
-        "side": "floating",
-        "x": 24.0,
-        "y": 44,
-        "width": 270.0,
-        "height": 210
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 118,
+        "title_lines": [
+          "Compose"
+        ],
+        "body_lines": [
+          "• Write in one or more languages.",
+          "• Leave the lists empty to reach every",
+          "member."
+        ]
       }
     }
   ]

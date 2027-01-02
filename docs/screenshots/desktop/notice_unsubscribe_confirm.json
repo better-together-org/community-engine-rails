@@ -1,7 +1,7 @@
 {
   "name": "notice_unsubscribe_confirm",
   "device": "desktop",
-  "url": "/en/notices/unsubscribe/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ild5SmxOMlExTUdSbU5TMDJOREl5TFRSaFlURXRPRGMxWXkxak0ySTJNak5qTW1RMk9EY2lMQ0p2ZFhSaFoyVWlMQ0ptWmprd1pqRmpaaTFsTldKbUxUUTBORFl0WVRBek1TMDVPV014WkdGaU5EUm1NRFFpWFE9PSIsImV4cCI6IjIwMjctMTItMjRUMTE6MDU6MjIuNjkxWiIsInB1ciI6ImJldHRlcl90b2dldGhlci9ub3RpY2VfdW5zdWJzY3JpYmUifX0--abd4d806291eb38c624dab86d72e3583575b22a5",
+  "url": "/en/notices/unsubscribe/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ild5SmhOR1JsWXprM1l5MWhPVEU0TFRSaU4yTXRPV1pqWmkwMVpqSXhZek01WkdFNVpEa2lMQ0p2ZFhSaFoyVWlMQ0l5WW1FNVl6ZzRaQzAzTW1ZMkxUUm1OREF0WVdWbU1DMHlOR0kwTkRsaU0yTTFaak1pWFE9PSIsImV4cCI6IjIwMjgtMDEtMDJUMTM6NTc6NDQuNDIzWiIsInB1ciI6ImJldHRlcl90b2dldGhlci9ub3RpY2VfdW5zdWJzY3JpYmUifX0--09f15a4eac300f3cab6918035ed7f5212a0b6c4d",
   "title": "Unsubscribe | Test Host Community",
   "locale": "en",
   "role": "member",
@@ -35,13 +35,21 @@
         "center_x": 720.0,
         "center_y": 187.796875
       },
+      "number": 1,
       "placement": {
-        "side": "below",
-        "x": 530.0,
-        "y": 287.59,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 164,
-        "score": 1189.40625
+        "height": 122,
+        "title_lines": [
+          "Confirm before",
+          "unsubscribing"
+        ],
+        "body_lines": [
+          "• Opening the link changes",
+          "nothing."
+        ]
       }
     }
   ]

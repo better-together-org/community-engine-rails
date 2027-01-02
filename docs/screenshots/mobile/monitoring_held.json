@@ -1,7 +1,7 @@
 {
   "name": "monitoring_held",
   "device": "mobile",
-  "url": "/en/posts/sample-post-1",
+  "url": "/en/posts/sample-post-9",
   "title": "Get cheap pills | Posts | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -35,13 +35,20 @@
         "center_x": 242.5,
         "center_y": 163.0
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 224.0,
-        "width": 270.0,
-        "height": 190,
-        "score": 1053.0
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "What the writer sees"
+        ],
+        "body_lines": [
+          "• Only the writer can see it until a",
+          "decision"
+        ]
       }
     }
   ]

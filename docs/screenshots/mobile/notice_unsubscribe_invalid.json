@@ -35,13 +35,19 @@
         "center_x": 250.0,
         "center_y": 210.2734375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 292.55,
-        "width": 270.0,
-        "height": 164,
-        "score": 984.453125
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 66,
+        "title_lines": [
+          "A link that no longer works"
+        ],
+        "body_lines": [
+          "• Altered or expired links are refused."
+        ]
       }
     }
   ]

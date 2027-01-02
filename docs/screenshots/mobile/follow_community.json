@@ -1,7 +1,7 @@
 {
   "name": "follow_community",
   "device": "mobile",
-  "url": "/en/c/community-7ab0609db05419e6e0b0",
+  "url": "/en/c/community-6623f848804257e9ee02",
   "title": "Harbour Neighbours | Communities | Test Host Community",
   "locale": "en",
   "role": "community_member",
@@ -35,13 +35,21 @@
         "center_x": 242.5,
         "center_y": 628.359375
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 107.5,
-        "y": 713.95,
-        "width": 270.0,
-        "height": 248,
-        "score": 563.046875
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 122,
+        "title_lines": [
+          "Follow categories and mute",
+          "announcements"
+        ],
+        "body_lines": [
+          "• Announcements arrive unless muted.",
+          "Categories are quiet until followed."
+        ]
       }
     }
   ]

@@ -56,6 +56,12 @@ RSpec.describe 'Documentation screenshots for switchable notices',
       capybara_sign_in_user(user.email, 'SecureTest123!@#')
       visit better_together.settings_path(locale: I18n.default_locale)
       find('#preferences-tab').click
+      # The tab fades in; capture only once it is fully opaque.
+      expect(page).to have_css('.tab-pane.show.active #notice-preferences')
+      page.document.synchronize(Capybara.default_max_wait_time, errors: [Capybara::ExpectationNotMet]) do
+        opacity = page.evaluate_script("getComputedStyle(document.querySelector('.tab-pane.active')).opacity")
+        raise Capybara::ExpectationNotMet, 'tab still fading' unless opacity == '1'
+      end
     end
   end
 

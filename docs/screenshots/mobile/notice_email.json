@@ -1,7 +1,7 @@
 {
   "name": "notice_email",
   "device": "mobile",
-  "url": "/en/notices/unsubscribe/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ild5STBORGRoTXpRMU9TMDBOamhoTFRReU1XWXRZVGRsT0MwNU16QmpNVFEzTmprME16TWlMQ0p2ZFhSaFoyVWlMQ0ptWmprd1pqRmpaaTFsTldKbUxUUTBORFl0WVRBek1TMDVPV014WkdGaU5EUm1NRFFpWFE9PSIsImV4cCI6IjIwMjctMTItMjRUMTE6MDU6MjcuNjMyWiIsInB1ciI6ImJldHRlcl90b2dldGhlci9ub3RpY2VfdW5zdWJzY3JpYmUifX0--3bb85e16dc1754cdf4cf9d323c6afe537a3c791e",
+  "url": "/en/notices/unsubscribe/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ild5SmpNRGhpTVRabU5TMDVOalU0TFRSak9HSXRPR0ZqTlMxaVpqVTBabVF3Tm1GbFpEQWlMQ0p2ZFhSaFoyVWlMQ0l5WW1FNVl6ZzRaQzAzTW1ZMkxUUm1OREF0WVdWbU1DMHlOR0kwTkRsaU0yTTFaak1pWFE9PSIsImV4cCI6IjIwMjgtMDEtMDJUMTM6NTc6NTMuNTQ1WiIsInB1ciI6ImJldHRlcl90b2dldGhlci9ub3RpY2VfdW5zdWJzY3JpYmUifX0--0998525238f14703a69556039602eedd57f94551",
   "title": "",
   "locale": "en",
   "role": "member",
@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 322.0
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 379.0,
-        "width": 270.0,
-        "height": 184,
-        "score": 898.0
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "The notice email"
+        ],
+        "body_lines": [
+          "• Sender, mailing address and",
+          "unsubscribe link close every notice."
+        ]
       }
     }
   ]
