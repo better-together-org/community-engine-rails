@@ -20,10 +20,10 @@ RSpec.describe 'Past boards on the Board tab', :no_auth, :skip_host_setup do
     create(:better_together_governance_mandate, membership:, listed:)
   end
 
-  def meeting(year, kind: 'annual', privacy: 'public')
-    event = create(:better_together_event, platform:, privacy:, starts_at: Time.utc(year, 3, 8, 18),
+  def meeting(year, kind: 'annual', privacy: 'public', status: 'confirmed', **attributes)
+    event = create(:better_together_event, platform:, privacy:, status:, starts_at: Time.utc(year, 3, 8, 18),
                                            ends_at: Time.utc(year, 3, 8, 20))
-    create(:better_together_governance_meeting, body: board, event:, kind:, attendance_count: 41)
+    create(:better_together_governance_meeting, body: board, event:, kind:, attendance_count: 41, **attributes)
   end
 
   def show_board = get(better_together.community_path(board, locale: I18n.default_locale))
@@ -66,5 +66,33 @@ RSpec.describe 'Past boards on the Board tab', :no_auth, :skip_host_setup do
     expect(page_html.css('.board-past-year').size).to eq(1)
     expect(past(2024).text).to include('Listed Director')
     expect(past(2024).text).not_to include('Unlisted Director')
+  end
+
+  it 'reads the roster at the end of the UTC day, even far east of UTC' do
+    platform.update!(time_zone: 'Pacific/Kiritimati')
+    seat('Incoming Director', starts_at: Time.utc(2024, 3, 8, 12))
+    meeting(2024)
+
+    show_board
+
+    expect(past(2024)&.text).to include('Incoming Director')
+  end
+
+  it 'skips a meeting whose event is a draft' do
+    seat('Later Director', starts_at: Time.utc(2020, 3, 8, 12))
+    meeting(2024, status: 'draft')
+
+    show_board
+
+    expect(page_html.at_css('#board-past')).to be_nil
+  end
+
+  it "uses no date that differs from the visible event's date" do
+    seat('Later Director', starts_at: Time.utc(2020, 3, 8, 12))
+    meeting(2024, held_on: Date.new(2022, 6, 1))
+
+    show_board
+
+    expect(page_html.at_css('#board-past')).to be_nil
   end
 end

@@ -43,7 +43,8 @@ module BetterTogether
       # stays private: only its date is used, and only when this viewer can open the meeting's event.
       def past_boards
         @past_boards ||= annual_meeting_dates.filter_map do |date|
-          terms = visible.held_on(date.in_time_zone.end_of_day).where.not(starts_at: nil).to_a
+          # Term days are stored at noon UTC, so the viewer's zone must not move the end of the day.
+          terms = visible.held_on(date.to_time(:utc).end_of_day).where.not(starts_at: nil).to_a
 
           [date, terms] if terms.any?
         end
@@ -55,8 +56,16 @@ module BetterTogether
         BetterTogether::GovernanceMeeting.where(body_id: body.id, kind: 'annual', held_on: ...Date.current)
                                          .where.not(event_id: nil).includes(:event).latest_first
                                          .limit(PAST_BOARD_LIMIT)
-                                         .select { |meeting| Pundit.policy!(user, meeting.event).show? }
+                                         .select { |meeting| dated_by_visible_event?(meeting) }
                                          .map(&:held_on)
+      end
+
+      # The date shown must be the one this viewer can already read on the published event.
+      def dated_by_visible_event?(meeting)
+        event = meeting.event
+
+        !event.status_draft? && event.local_starts_at&.to_date == meeting.held_on &&
+          Pundit.policy!(user, event).show?
       end
 
       def visible
