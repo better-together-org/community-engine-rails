@@ -10,38 +10,44 @@
   "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
   "callouts": [
     {
-      "selector": "#platform_006f40f8-a0cd-4d3f-a7a4-13f289c4f344_require_manager_second_factor",
+      "selector": "#platform-require-manager-second-factor-group",
       "title": "Require it",
       "bullets": [
         "Off by default."
       ],
       "target": {
         "x": 12.0,
-        "y": 921.25,
-        "width": 16.0,
-        "height": 16.0,
-        "right": 28.0,
-        "bottom": 937.25,
-        "center_x": 20.0,
-        "center_y": 929.25
+        "y": 939.671875,
+        "width": 406.0,
+        "height": 70.0,
+        "right": 418.0,
+        "bottom": 1009.671875,
+        "center_x": 215.0,
+        "center_y": 974.671875
       },
       "avoid": {
         "x": 12.0,
-        "y": 917.25,
-        "width": 461.0,
+        "y": 939.671875,
+        "width": 406.0,
         "height": 70.0,
-        "right": 473.0,
-        "bottom": 987.25,
-        "center_x": 242.5,
-        "center_y": 952.25
+        "right": 418.0,
+        "bottom": 1009.671875,
+        "center_x": 215.0,
+        "center_y": 974.671875
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 107.5,
-        "y": 791.25,
-        "width": 270.0,
-        "height": 106,
-        "score": 917.25
+        "side": "below",
+        "x": 20,
+        "y": 1796,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Require it"
+        ],
+        "body_lines": [
+          "• Off by default."
+        ]
       }
     }
   ]

@@ -35,13 +35,20 @@
         "center_x": 250.0,
         "center_y": 248.390625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 287.39,
-        "width": 270.0,
-        "height": 184,
-        "score": 989.609375
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Rotate or replace"
+        ],
+        "body_lines": [
+          "• Rotate keeps old tokens working;",
+          "replacing a leaked key withdraws them."
+        ]
       }
     },
     {
@@ -54,29 +61,36 @@
         "x": 12.0,
         "y": 283.390625,
         "width": 476.0,
-        "height": 243.0,
+        "height": 267.0,
         "right": 488.0,
-        "bottom": 526.390625,
+        "bottom": 550.390625,
         "center_x": 250.0,
-        "center_y": 404.890625
+        "center_y": 416.890625
       },
       "avoid": {
         "x": 12.0,
         "y": 283.390625,
         "width": 476.0,
-        "height": 243.0,
+        "height": 267.0,
         "right": 488.0,
-        "bottom": 526.390625,
+        "bottom": 550.390625,
         "center_x": 250.0,
-        "center_y": 404.890625
+        "center_y": 416.890625
       },
+      "number": 2,
       "placement": {
         "side": "below",
-        "x": 115.0,
-        "y": 546.39,
-        "width": 270.0,
-        "height": 158,
-        "score": 730.609375
+        "x": 20,
+        "y": 1397,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Keys and status"
+        ],
+        "body_lines": [
+          "• Public key ids only. Private keys are",
+          "never shown."
+        ]
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "name": "oidc_client_form",
   "device": "desktop",
-  "url": "/en/settings/applications/63f4c589-6ae4-44f5-a58a-a06548bc6780/edit",
+  "url": "/en/settings/applications/5de63ce2-a431-47b2-92ed-ac48287b2600/edit",
   "title": "Edit Partner app | OAuth Application | Test Host Community",
   "locale": "en",
   "role": "platform_manager",
@@ -16,32 +16,40 @@
         "A manager limits an app to a community and lists sign-out addresses."
       ],
       "target": {
-        "x": 64.5,
-        "y": 712.0,
+        "x": 72.0,
+        "y": 801.0,
         "width": 1296.0,
         "height": 257.1875,
-        "right": 1360.5,
-        "bottom": 969.1875,
-        "center_x": 712.5,
-        "center_y": 840.59375
+        "right": 1368.0,
+        "bottom": 1058.1875,
+        "center_x": 720.0,
+        "center_y": 929.59375
       },
       "avoid": {
-        "x": 64.5,
-        "y": 712.0,
+        "x": 72.0,
+        "y": 801.0,
         "width": 1296.0,
         "height": 257.1875,
-        "right": 1360.5,
-        "bottom": 969.1875,
-        "center_x": 712.5,
-        "center_y": 840.59375
+        "right": 1368.0,
+        "bottom": 1058.1875,
+        "center_x": 720.0,
+        "center_y": 929.59375
       },
+      "number": 1,
       "placement": {
-        "side": "above",
-        "x": 522.5,
-        "y": 534.0,
+        "side": "right",
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 158,
-        "score": 712.0
+        "height": 118,
+        "title_lines": [
+          "Who can sign in"
+        ],
+        "body_lines": [
+          "• A manager limits an app to a",
+          "community and lists sign-out",
+          "addresses."
+        ]
       }
     }
   ]

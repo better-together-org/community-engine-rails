@@ -10,38 +10,44 @@
   "source_spec": "./spec/docs_screenshots/better_together/second_factor_spec.rb",
   "callouts": [
     {
-      "selector": "#second-factor-start",
+      "selector": "#flash_messages .alert",
       "title": "Set up to continue",
       "bullets": [
         "Other pages lead here."
       ],
       "target": {
         "x": 72.0,
-        "y": 264.0,
-        "width": 77.65625,
-        "height": 38.0,
-        "right": 149.65625,
-        "bottom": 302.0,
-        "center_x": 110.828125,
-        "center_y": 283.0
+        "y": 114.546875,
+        "width": 1296.0,
+        "height": 58.0,
+        "right": 1368.0,
+        "bottom": 172.546875,
+        "center_x": 720.0,
+        "center_y": 143.546875
       },
       "avoid": {
         "x": 72.0,
-        "y": 264.0,
-        "width": 77.65625,
-        "height": 38.0,
-        "right": 149.65625,
-        "bottom": 302.0,
-        "center_x": 110.828125,
-        "center_y": 283.0
+        "y": 114.546875,
+        "width": 1296.0,
+        "height": 58.0,
+        "right": 1368.0,
+        "bottom": 172.546875,
+        "center_x": 720.0,
+        "center_y": 143.546875
       },
+      "number": 1,
       "placement": {
         "side": "right",
-        "x": 169.66,
-        "y": 230.0,
+        "x": 1460,
+        "y": 20,
         "width": 380,
-        "height": 106,
-        "score": 1290.34375
+        "height": 66,
+        "title_lines": [
+          "Set up to continue"
+        ],
+        "body_lines": [
+          "• Other pages lead here."
+        ]
       }
     }
   ]

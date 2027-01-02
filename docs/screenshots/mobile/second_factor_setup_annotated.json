@@ -13,35 +13,82 @@
       "selector": "#second-factor-qr",
       "title": "Scan",
       "bullets": [
-        "Or type the key."
+        "Add the account with an app."
       ],
       "target": {
         "x": 12.0,
-        "y": 317.390625,
+        "y": 316.140625,
         "width": 224.0,
         "height": 224.0,
         "right": 236.0,
-        "bottom": 541.390625,
+        "bottom": 540.140625,
         "center_x": 124.0,
-        "center_y": 429.390625
+        "center_y": 428.140625
       },
       "avoid": {
         "x": 12.0,
-        "y": 317.390625,
+        "y": 316.140625,
         "width": 224.0,
         "height": 224.0,
         "right": 236.0,
-        "bottom": 541.390625,
+        "bottom": 540.140625,
         "center_x": 124.0,
-        "center_y": 429.390625
+        "center_y": 428.140625
       },
+      "number": 1,
       "placement": {
         "side": "below",
-        "x": 24,
-        "y": 561.39,
-        "width": 270.0,
-        "height": 106,
-        "score": 715.609375
+        "x": 20,
+        "y": 1277,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Scan"
+        ],
+        "body_lines": [
+          "• Add the account with an app."
+        ]
+      }
+    },
+    {
+      "selector": "#second-factor-secret",
+      "title": "Or type the key",
+      "bullets": [
+        "For apps that cannot scan."
+      ],
+      "target": {
+        "x": 12.0,
+        "y": 593.140625,
+        "width": 327.65625,
+        "height": 16.0,
+        "right": 339.65625,
+        "bottom": 609.140625,
+        "center_x": 175.828125,
+        "center_y": 601.140625
+      },
+      "avoid": {
+        "x": 12.0,
+        "y": 593.140625,
+        "width": 327.65625,
+        "height": 16.0,
+        "right": 339.65625,
+        "bottom": 609.140625,
+        "center_x": 175.828125,
+        "center_y": 601.140625
+      },
+      "number": 2,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1371,
+        "width": 390,
+        "height": 66,
+        "title_lines": [
+          "Or type the key"
+        ],
+        "body_lines": [
+          "• For apps that cannot scan."
+        ]
       }
     }
   ]
