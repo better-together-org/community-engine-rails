@@ -103,7 +103,10 @@ report_conflict() { # report_conflict <number> <base> <files...>
 start_resolver() { # start_resolver <number>: hand the generated-file conflicts to the resolver workflow
   local apply=false
   [ "$RESOLVER_MODE" = "apply" ] && apply=true
-  act "start the resolver for #${1} (apply=${apply})" "$GH" workflow run diagram-conflict-resolver.yml -f "pr=${1}" -f "apply=${apply}"
+  # The robot's token may not start workflows, so CI passes its own token for this one call.
+  act "start the resolver for #${1} (apply=${apply})" env GH_TOKEN="${DISPATCH_TOKEN:-${GH_TOKEN:-}}" \
+    "$GH" workflow run diagram-conflict-resolver.yml -f "pr=${1}" -f "apply=${apply}" ||
+    echo "::warning::Could not start the resolver for #${1}; the sweep continues."
 }
 
 clear_conflict() { # clear_conflict <number> <why>

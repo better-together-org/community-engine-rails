@@ -34,7 +34,8 @@ fi
 
 # CI builds this diagram from a database freshly loaded from schema.rb. The per-worktree development
 # database drifts from schema.rb (columns added or dropped on other branches), so use a scratch one.
-export CE_WORKTREE_DB_SUFFIX="${CE_WORKTREE_DB_SUFFIX:-}_diagrams"
+# Named per checkout so concurrent runs cannot drop each other's, and short enough not to be truncated.
+export CE_WORKTREE_DB_SUFFIX="_dg_$(pwd -P | sha1sum | cut -c1-8)"
 bin/dc-run-dummy bundle exec rails db:drop db:create db:schema:load >/dev/null
 trap 'bin/dc-run-dummy bundle exec rails db:drop >/dev/null 2>&1 || true' EXIT
 

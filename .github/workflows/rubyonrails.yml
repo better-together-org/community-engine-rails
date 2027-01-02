@@ -25,6 +25,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A job our overflow runner fails is re-run automatically; the fourth attempt goes to GitHub's runners.
   prepare:
     # Skip legacy compat sync PRs whose head_ref == 'main'. Current sync PRs use
     # sync/main-to-compat-* branches and run on the PR event.
@@ -34,7 +35,7 @@ jobs:
     runs-on: >-
       ${{ (vars.BTS_OVERFLOW_RUNNER != ''
       && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor) && github.run_attempt < 4)
       && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     outputs:
       rails_version: ${{ steps.branch-target.outputs.rails_version }}
@@ -91,7 +92,7 @@ jobs:
     runs-on: >-
       ${{ (vars.BTS_OVERFLOW_RUNNER != ''
       && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor) && github.run_attempt < 4)
       && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -117,7 +118,7 @@ jobs:
     runs-on: >-
       ${{ (vars.BTS_OVERFLOW_RUNNER != ''
       && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor) && github.run_attempt < 4)
       && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -165,7 +166,7 @@ jobs:
     runs-on: >-
       ${{ (vars.BTS_OVERFLOW_RUNNER != '' && matrix.shard == 1
       && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor) && github.run_attempt < 4)
       && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     environment: test
     env:
@@ -453,7 +454,7 @@ jobs:
     runs-on: >-
       ${{ (vars.BTS_OVERFLOW_RUNNER != ''
       && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor) && github.run_attempt < 4)
       && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     env:
       RAILS_VERSION: ${{ needs.prepare.outputs.rails_version }}
@@ -477,7 +478,7 @@ jobs:
     runs-on: >-
       ${{ (vars.BTS_OVERFLOW_RUNNER != ''
       && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor))
+      && contains(fromJSON('["rsmithlal","bettertogether-bts-robot"]'), github.actor) && github.run_attempt < 4)
       && vars.BTS_OVERFLOW_RUNNER || 'ubuntu-latest' }}
     env:
       RAILS_VERSION: ${{ needs.prepare.outputs.rails_version }}
