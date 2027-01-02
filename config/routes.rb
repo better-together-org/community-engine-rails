@@ -415,7 +415,7 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
                                                              as: :mark_integration_notifications_read
 
         # Personal OAuth application management (accessible to all authenticated users)
-        scope path: 'settings' do
+        scope path: 'settings', defaults: { personal: true } do
           resources :oauth_applications,
                     controller: 'oauth_applications',
                     as: :personal_oauth_applications,
