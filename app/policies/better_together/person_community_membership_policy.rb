@@ -11,7 +11,7 @@ module BetterTogether
     end
 
     def create?
-      user.present? && (can_manage_community_members? || self_service_membership_create?) && !background_joinable?
+      user.present? && ((can_manage_community_members? && may_grant_role?) || self_service_membership_create?) && !background_joinable?
     end
 
     def edit?
@@ -39,7 +39,7 @@ module BetterTogether
     end
 
     def reinstate?
-      user.present? && !me? && can_manage_community_members? && !record.current? && !background_joinable?
+      user.present? && !me? && can_manage_community_members? && may_grant_role? && !record.current? && !background_joinable?
     end
 
     def leave?
@@ -90,6 +90,13 @@ module BetterTogether
 
       permitted_to?('manage_community_members', community) ||
         permitted_to?('manage_community_roles', community)
+    end
+
+    # Handing someone the keeping of a board's records takes the right to manage roles, not only members.
+    def may_grant_role?
+      return true unless record.try(:role)&.identifier == BetterTogether::GoverningBody::RECORDS_KEEPER_ROLE
+
+      permitted_to?('manage_community_roles', record.joinable)
     end
 
     def self_service_membership_create?

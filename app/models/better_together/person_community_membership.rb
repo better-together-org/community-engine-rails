@@ -19,6 +19,9 @@ module BetterTogether
 
     include MembershipLifecycle
 
+    has_one :governance_mandate, class_name: 'BetterTogether::GovernanceMandate', foreign_key: :membership_id,
+                                 inverse_of: :membership, dependent: :destroy, autosave: true
+
     # Set for system-created memberships (creator grants, backfills) where a notice would be noise.
     attr_accessor :skip_notifications
 

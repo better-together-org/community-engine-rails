@@ -1,0 +1,13 @@
+---
+title: Board page built from the governance blocks
+audience:
+- community_member
+- developer
+journey_step: As a visitor, I see who is on the board and what each office does.
+callouts:
+- :id: roster
+  :title: Roster
+  :description: Cards or a list.
+accessibility_notes: A list of holders and a definition list of offices.
+slug: governance_blocks
+device: desktop

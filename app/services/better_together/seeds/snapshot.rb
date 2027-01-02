@@ -31,8 +31,12 @@ module BetterTogether
         values
       end
 
+      # A record keyed only by its parents (a membership) has no key of its own to compare: nil on both sides.
       def proposed_ref(ref)
-        "#{ref['type']}:#{Registry.fetch(ref['type']).stored_key(ref['key'])}"
+        definition = Registry.fetch(ref['type'])
+        return if definition.natural_key_columns.empty?
+
+        "#{ref['type']}:#{definition.stored_key(ref['key'])}"
       end
 
       # True when `current` holds everything `proposed` says. A hash-valued store (css_settings) is filled in
@@ -75,6 +79,8 @@ module BetterTogether
       def key_of(ref, target)
         type = ref.types.find { |t| target.is_a?(Registry.fetch(t).model) }
         column = type && Registry.fetch(type).natural_key_columns.first
+        return if type && column.nil?
+
         type ? "#{type}:#{target.public_send(column)}" : "#{target.class.name}:#{target.id}"
       end
 

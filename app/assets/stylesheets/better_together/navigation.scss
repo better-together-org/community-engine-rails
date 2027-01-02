@@ -192,6 +192,12 @@
   align-items: center;
 }
 
+// The board list sits in a .navbar-dark nav, whose white text vanishes on an unthemed light footer. Follow the
+// page's text colour instead; a theme's footer link colour still overrides it.
+#footer-governing-bodies .navbar-text {
+  --bs-navbar-color: var(--bs-body-color);
+}
+
 .rbac-nav {
   .nav-link {
     padding: 0.35rem 0.35rem;

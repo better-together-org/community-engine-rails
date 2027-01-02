@@ -7,6 +7,7 @@ module BetterTogether
     # keys on #dynamic_block_cache_stamp so it follows the data instead of freezing at the last page edit.
     module RecordBlocksHelper
       include PeopleBlockListingHelper
+      include GovernanceBlocksHelper
 
       include BetterTogether::MediaCacheContextHelper
 
@@ -37,7 +38,9 @@ module BetterTogether
       # records. It changes when a record is added, edited, removed, hidden from the viewer, or leaves a time
       # window such as "upcoming". Every cache that wraps such a block (the block's own, the page's) keys on it.
       def dynamic_block_cache_stamp(block)
-        parts = if (collection = record_block_collection(block))
+        parts = if block.is_a?(BetterTogether::Content::GoverningBodyBlock)
+                  governance_block_fingerprint(block)
+                elsif (collection = record_block_collection(block))
                   collection_parts(block, collection)
                 else
                   linked_record_fingerprint(block)

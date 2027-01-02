@@ -1,0 +1,6 @@
+uk:
+  activerecord:
+    models:
+      better_together/governance_mandate:
+        one: Мандат врядування
+        other: Мандати врядування

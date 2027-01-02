@@ -12,6 +12,17 @@ module BetterTogether
       me? || can_read_private_people? || visible_in_scope?
     end
 
+    # The ids among +people+ whose profile +user+ may open: #show? for a list, in one query.
+    def self.visible_ids(user, people)
+      ids = people.map(&:id).uniq
+      return ids.to_set if new(user, BetterTogether::Person).send(:can_read_private_people?)
+
+      scoped = self::Scope.new(user, BetterTogether::Person).resolve.where(id: ids)
+      own = ids & [user&.person&.id]
+
+      (scoped.except(:includes, :preload, :eager_load, :order).pluck(:id) + own).to_set
+    end
+
     # Gate for the record's attached media (ActiveStorageSecurity#enforce_download_policy!): the same
     # audience as the record itself. Without this method the gate lets any signed-in user through.
     def download?

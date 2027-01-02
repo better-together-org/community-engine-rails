@@ -53,7 +53,7 @@ module BetterTogether
       def skip?(definition)
         return true if SKIPPED_TYPES.include?(definition.name)
 
-        !@include_people && %i[person person_platform_membership person_community_membership].include?(definition.name)
+        !@include_people && %i[person person_platform_membership person_community_membership governance_mandate].include?(definition.name)
       end
 
       def scope_for(definition)

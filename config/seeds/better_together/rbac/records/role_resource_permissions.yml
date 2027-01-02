@@ -834,3 +834,7 @@ records:
   refs:
     role: role:platform_member
     resource_permission: resource_permission:read_platform
+- key: governing_body_records_keeper-manage_governance
+  refs:
+    role: role:governing_body_records_keeper
+    resource_permission: resource_permission:manage_governance

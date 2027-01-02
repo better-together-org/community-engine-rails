@@ -350,6 +350,7 @@ fr:
         user: :activerecord.models.user
         user_identification: :activerecord.models.user_identification
       better_together/person_community_membership:
+        ends_at: La date de fin
         joinable: :activerecord.models.joinable
         lock_version: Version de verrouillage
         member: :activerecord.models.member
@@ -672,6 +673,8 @@ fr:
       better_together/content/css: CSS Personnalisé
       better_together/content/events_block: Événements
       better_together/content/file_download_block: Téléchargement de fichier
+      better_together/content/governance_offices_block: Postes du conseil
+      better_together/content/governance_roster_block: Liste du conseil
       better_together/content/hero: Héros
       better_together/content/html: HTML
       better_together/content/iframe_block: Iframe
@@ -1293,6 +1296,19 @@ fr:
             Si elle est vide, la première page d’un PDF est utilisée lorsque le serveur
             peut la produire.
           select_prompt: Sélectionner un fichier
+        governance:
+          as_of: À la date du (facultatif)
+          body: Instance dirigeante
+          display_style: Présentation
+          empty: Personne n'est encore publié.
+          not_listed: Non publié
+          show_past: Afficher les mandats passés
+          since: Depuis le %{date}
+          styles:
+            grid: Cartes
+            list: Liste
+          unavailable_body: Choix actuel (non visible pour vous)
+          vacant: Vacant
         hero:
           editor:
             background: Arrière-plan
@@ -2269,7 +2285,96 @@ fr:
         details: Détails
         images: Images
     governance:
+      board:
+        actions: Actions
+        after_annual_meeting: Conseil après l’assemblée générale annuelle du %{date}
+        choose_office: Choisissez un poste
+        choose_person: Choisissez une personne
+        current: Conseil actuel
+        empty: Personne n'est encore inscrit au conseil.
+        end_precision: Précision de la fin
+        end_reason: Motif de la fin
+        end_term: Mettre fin au mandat
+        ended: Le mandat a pris fin.
+        ends_on: Dernier jour
+        ends_on_optional: Fin (mandats passés seulement)
+        former: Mandats passés
+        how_held: Mode d'accès
+        invalid_date: Ce n'est pas une date. Rien n'a été modifié.
+        listed: Afficher dans les listes publiques
+        listed_hint: Seules les personnes publiées sont visibles aux visiteurs. Vérifiez
+          leur accord.
+        name: Nom
+        nav_label: Conseils et comités
+        office: Poste
+        past_boards: Conseils précédents
+        person: Personne
+        record: Inscrire le mandat
+        record_term: Inscrire un mandat
+        recorded: Le mandat a été inscrit.
+        start_precision: Précision du début
+        starts_on: Début
+        tab: Conseil
+        term: Mandat
+        unknown_date: Date inconnue
+        unlisted: Non publié
+        vacancies: Postes vacants
+      end_reasons:
+        defeated: Non réélu
+        died: Décès
+        dissolved: Dissolution
+        removed: Révocation
+        replaced: Remplacement
+        resigned: Démission
+        retired: Retraite
+        term_ended: Fin du mandat
+      kinds:
+        acclaimed: Élu par acclamation
+        appointed: Nommé
+        elected: Élu
+        ex_officio: D'office
+        member: Membre
+      meetings:
+        agenda: Ordre du jour
+        attendance: Présence
+        edit: Modifier la réunion
+        empty: Aucune réunion enregistrée.
+        event: Événement
+        fields:
+          agenda_page_id: Page de l’ordre du jour
+          attendance_count: Nombre de présents
+          event_id: Événement
+          kind: Type de réunion
+          minutes_page_id: Page du procès-verbal
+          quorum_required: Quorum requis
+        heading: Réunions
+        hidden: Lié, mais vous ne pouvez pas le consulter
+        kinds:
+          annual: Assemblée générale annuelle
+          board: Réunion du conseil
+          special: Assemblée générale extraordinaire
+        minutes: Procès-verbal
+        not_recorded: Non consigné
+        notice_sent_on: Avis envoyé le
+        privacy: Seules les personnes qui tiennent ces registres voient cette liste.
+          La présence est un décompte, sans noms.
+        quorum_met: "%{number} présents ; quorum de %{required} atteint"
+        quorum_missed: "%{number} présents ; quorum de %{required} non atteint"
+        quorum_unknown: "%{number} présents ; aucun quorum consigné"
+        record: Enregistrer la réunion
+        recorded: Réunion enregistrée.
+        remove: Retirer la réunion
+        removed: Réunion retirée.
+        save: Sauvegarder la réunion
+        updated: Réunion mise à jour.
+      precisions:
+        day: Jour
+        month: Mois
+        year: Année
       robot_author: Auteur robot
+      service:
+        body: Conseil ou comité
+        tab: Mandats exercés
     host_nav:
       label: Navigation de l’hôte
       toggle: Navigation de l’hôte
@@ -6030,6 +6135,7 @@ fr:
       title: 500 - Erreur interne du serveur
     messages:
       accepted: doit être accepté(e)
+      after_starts_at: doit être postérieure à la date de début
       already_confirmed: a déjà été confirmé(e)
       blank: doit être rempli(e)
       confirmation: ne concorde pas avec %{attribute}

@@ -1,0 +1,6 @@
+en:
+  activerecord:
+    models:
+      better_together/governance_mandate:
+        one: Governance mandate
+        other: Governance mandates

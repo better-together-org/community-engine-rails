@@ -1,0 +1,17 @@
+en:
+  activerecord:
+    attributes:
+      better_together/governance_meeting:
+        kind: "Kind of meeting"
+        event: "Event"
+        held_on: "Date"
+        notice_sent_on: "Notice sent on"
+        attendance_count: "Number attending"
+        quorum_required: "Quorum needed"
+        agenda_page: "Agenda"
+        minutes_page: "Minutes"
+        event_id: "Event"
+    models:
+      better_together/governance_meeting:
+        one: "Governance meeting"
+        other: "Governance meetings"

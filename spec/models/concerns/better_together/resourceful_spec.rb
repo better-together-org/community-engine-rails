@@ -8,7 +8,8 @@ RSpec.describe BetterTogether::Resourceful do
   after { registered.delete('Probe::Thing') }
 
   it 'allows only the core resource classes until a host registers more', :aggregate_failures do
-    expect(described_class.allowed_resource_classes).to eq(described_class::RESOURCE_CLASSES)
+    expect(described_class.allowed_resource_classes)
+      .to eq(described_class::RESOURCE_CLASSES + described_class::CORE_SUBTYPE_CLASSES)
     expect(build(:better_together_role, resource_type: 'Probe::Thing')).not_to be_valid
   end
 

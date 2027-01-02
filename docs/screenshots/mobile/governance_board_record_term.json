@@ -1,0 +1,55 @@
+{
+  "name": "governance_board_record_term",
+  "device": "mobile",
+  "url": "/en/c/community-da1678a2a2c14d4b816c",
+  "title": "Board of Directors | Communities | Test Host Community",
+  "locale": "en",
+  "role": "platform_manager",
+  "feature_set": "governance_board",
+  "flow": "record_term",
+  "source_spec": "./spec/docs_screenshots/better_together/governance_board_spec.rb",
+  "callouts": [
+    {
+      "selector": "#board-record-term",
+      "title": "Record a term",
+      "bullets": [
+        "An office, how it is held and how exact the dates are."
+      ],
+      "target": {
+        "x": 29.0,
+        "y": 0.4375,
+        "width": 427.0,
+        "height": 860.0,
+        "right": 456.0,
+        "bottom": 860.4375,
+        "center_x": 242.5,
+        "center_y": 430.4375
+      },
+      "avoid": {
+        "x": 29.0,
+        "y": 0.4375,
+        "width": 427.0,
+        "height": 860.0,
+        "right": 456.0,
+        "bottom": 860.4375,
+        "center_x": 242.5,
+        "center_y": 430.4375
+      },
+      "number": 1,
+      "placement": {
+        "side": "below",
+        "x": 20,
+        "y": 1277,
+        "width": 460,
+        "height": 92,
+        "title_lines": [
+          "Record a term"
+        ],
+        "body_lines": [
+          "• An office, how it is held and how",
+          "exact the dates are."
+        ]
+      }
+    }
+  ]
+}

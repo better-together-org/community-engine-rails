@@ -92,6 +92,8 @@ module BetterTogether
           "#{block.parsed_stats.size} stat(s) — #{block.heading.presence || '(no heading)'}"
         when BetterTogether::Content::VideoBlock
           block.video_url.to_s.truncate(80)
+        when BetterTogether::Content::GovernanceRosterBlock, BetterTogether::Content::GovernanceOfficesBlock
+          "#{block.block_name} — body #{block.body_id.presence || '(none)'}"
         when BetterTogether::Content::CommunitiesBlock,
              BetterTogether::Content::PeopleBlock,
              BetterTogether::Content::EventsBlock,

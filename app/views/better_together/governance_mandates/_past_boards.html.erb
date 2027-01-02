@@ -1,0 +1,11 @@
+<h2 class="h5 mt-4" id="board-past-heading"><%= t('better_together.governance.board.past_boards') %></h2>
+<div id="board-past">
+  <% past_boards.each do |date, terms| %>
+    <details class="board-past-year mb-2" id="board-after-<%= date.iso8601 %>">
+      <summary><%= t('better_together.governance.board.after_annual_meeting', date: l(date, format: :long)) %></summary>
+      <%= render 'better_together/governance_mandates/terms', body:, terms:, may_record: false,
+                                                              row_prefix: "after_#{date.strftime('%Y%m%d')}",
+                                                              table_id: "board-after-#{date.iso8601}-table" %>
+    </details>
+  <% end %>
+</div>

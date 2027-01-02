@@ -260,6 +260,16 @@ classDiagram
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
     }
+    class BetterTogether__GovernanceMandatesController["GovernanceMandatesController"] {
+      <<Controller>>
+      models: GovernanceMandate
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
+    class BetterTogether__GovernanceMeetingsController["GovernanceMeetingsController"] {
+      <<Controller>>
+      models: GovernanceMeeting
+      concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
+    }
     class BetterTogether__HostJobsController["HostJobsController"] {
       <<Controller>>
       concerns: ConsentCookieSync, InvitationSessionManagement, InvitationTokenSession, InvitationUserSetup +2
@@ -539,6 +549,25 @@ classDiagram
       table: better_together_federation_content_grants
       concerns: BetterTogetherId, Seedable
       weak refs: target: federatable, owner: seeds
+    }
+    class BetterTogether__GovernanceMandate["GovernanceMandate"] {
+      <<Model>>
+      table: better_together_governance_mandates
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: target: seat, target: conferred_by, owner: seeds
+    }
+    class BetterTogether__GovernanceMeeting["GovernanceMeeting"] {
+      <<Model>>
+      table: better_together_governance_meetings
+      concerns: BetterTogetherId, PlatformScoped, Seedable
+      weak refs: owner: seeds
+    }
+    class BetterTogether__GoverningBody["GoverningBody"] {
+      <<Model>>
+      table: better_together_communities
+      translates: description, name, slug
+      concerns: Base64ImageInput, BetterTogetherId, CommunitySubtype, ContactData +29
+      weak refs: owner: seeds, owner: contact_detail, owner: contacts, owner: event_hosts +19
     }
     class BetterTogether__InboundEmailMessage["InboundEmailMessage"] {
       <<Model>>
@@ -823,6 +852,10 @@ classDiagram
   BetterTogether__Geography__RegionsController --|> BetterTogether__FriendlyResourceController
   BetterTogether__Geography__SettlementsController --|> BetterTogether__FriendlyResourceController
   BetterTogether__Geography__StatesController --|> BetterTogether__ApplicationController
+  BetterTogether__GovernanceMandatesController ..> BetterTogether__GovernanceMandate : manages
+  BetterTogether__GovernanceMandatesController --|> BetterTogether__ApplicationController
+  BetterTogether__GovernanceMeetingsController ..> BetterTogether__GovernanceMeeting : manages
+  BetterTogether__GovernanceMeetingsController --|> BetterTogether__ApplicationController
   BetterTogether__HostJobsController --|> BetterTogether__ApplicationController
   BetterTogether__Joatu__CategoriesController --|> BetterTogether__CategoriesController
   BetterTogether__Joatu__HubController --|> BetterTogether__ApplicationController
@@ -899,6 +932,16 @@ classDiagram
   BetterTogether__FederatedPlatform --> BetterTogether__Community : community
   BetterTogether__FederatedPlatform --> BetterTogether__StorageConfiguration : active_storage_configuration
   BetterTogether__FederationContentGrant --> BetterTogether__PlatformConnection : platform_connection
+  BetterTogether__GovernanceMandate --> BetterTogether__Platform : platform
+  BetterTogether__GovernanceMandate --> BetterTogether__PersonCommunityMembership : membership
+  BetterTogether__GovernanceMeeting --> BetterTogether__Platform : platform
+  BetterTogether__GovernanceMeeting --> BetterTogether__GoverningBody : body
+  BetterTogether__GovernanceMeeting --> BetterTogether__Event : event
+  BetterTogether__GovernanceMeeting --> BetterTogether__Page : agenda_page
+  BetterTogether__GovernanceMeeting --> BetterTogether__Page : minutes_page
+  BetterTogether__GoverningBody --> BetterTogether__Platform : platform
+  BetterTogether__GoverningBody --> BetterTogether__Person : creator
+  BetterTogether__GoverningBody --> BetterTogether__Community : governed_community
   BetterTogether__InboundEmailMessage --> ActionMailbox__InboundEmail : inbound_email
   BetterTogether__InboundEmailMessage --> BetterTogether__Platform : platform
   BetterTogether__InboundEmailReplyToken --> BetterTogether__Person : recipient

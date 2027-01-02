@@ -350,6 +350,7 @@ es:
         user: :activerecord.models.user
         user_identification: :activerecord.models.user_identification
       better_together/person_community_membership:
+        ends_at: Fecha de fin
         joinable: :activerecord.models.joinable
         lock_version: Versión de bloqueo
         member: :activerecord.models.member
@@ -670,6 +671,8 @@ es:
       better_together/content/css: CSS personalizado
       better_together/content/events_block: Eventos
       better_together/content/file_download_block: Descarga de archivo
+      better_together/content/governance_offices_block: Cargos del órgano de gobierno
+      better_together/content/governance_roster_block: Lista del órgano de gobierno
       better_together/content/hero: Héroe
       better_together/content/html: HTML
       better_together/content/iframe_block: Iframe
@@ -1287,6 +1290,19 @@ es:
             Si está vacía, se usa la primera página de un PDF cuando el servidor puede
             generarla.
           select_prompt: Seleccionar un archivo
+        governance:
+          as_of: A fecha de (opcional)
+          body: Órgano de gobierno
+          display_style: Diseño
+          empty: Todavía no hay nadie publicado.
+          not_listed: No publicado
+          show_past: Mostrar mandatos anteriores
+          since: Desde %{date}
+          styles:
+            grid: Tarjetas
+            list: Lista
+          unavailable_body: Selección actual (no visible para usted)
+          vacant: Vacante
         hero:
           editor:
             background: Fondo
@@ -2253,7 +2269,96 @@ es:
         details: Detalles
         images: Imágenes
     governance:
+      board:
+        actions: Acciones
+        after_annual_meeting: Junta tras la asamblea general anual del %{date}
+        choose_office: Elija un cargo
+        choose_person: Elija una persona
+        current: Junta actual
+        empty: Todavía no hay nadie registrado en la junta.
+        end_precision: Precisión del fin
+        end_reason: Motivo del fin
+        end_term: Terminar mandato
+        ended: Se terminó el mandato.
+        ends_on: Último día
+        ends_on_optional: Fin (solo mandatos pasados)
+        former: Mandatos anteriores
+        how_held: Forma de acceso
+        invalid_date: Esa no es una fecha. No se cambió nada.
+        listed: Mostrar en listas públicas
+        listed_hint: Los visitantes solo ven a las personas publicadas. Confirme que
+          la persona está de acuerdo.
+        name: Nombre
+        nav_label: Juntas y comités
+        office: Cargo
+        past_boards: Juntas anteriores
+        person: Persona
+        record: Registrar mandato
+        record_term: Registrar un mandato
+        recorded: Se registró el mandato.
+        start_precision: Precisión del inicio
+        starts_on: Inicio
+        tab: Junta
+        term: Mandato
+        unknown_date: Fecha desconocida
+        unlisted: No publicado
+        vacancies: Cargos vacantes
+      end_reasons:
+        defeated: No reelegido
+        died: Fallecimiento
+        dissolved: Disolución
+        removed: Destitución
+        replaced: Reemplazo
+        resigned: Renuncia
+        retired: Retiro
+        term_ended: Mandato cumplido
+      kinds:
+        acclaimed: Por aclamación
+        appointed: Designado
+        elected: Elegido
+        ex_officio: Por razón del cargo
+        member: Miembro
+      meetings:
+        agenda: Orden del día
+        attendance: Asistencia
+        edit: Editar reunión
+        empty: Todavía no hay reuniones registradas.
+        event: Evento
+        fields:
+          agenda_page_id: Página del orden del día
+          attendance_count: Número de asistentes
+          event_id: Evento
+          kind: Tipo de reunión
+          minutes_page_id: Página del acta
+          quorum_required: Cuórum necesario
+        heading: Reuniones
+        hidden: Vinculado, pero no puedes verlo
+        kinds:
+          annual: Asamblea general anual
+          board: Reunión de la junta
+          special: Asamblea general extraordinaria
+        minutes: Acta
+        not_recorded: Sin registrar
+        notice_sent_on: Convocatoria enviada el
+        privacy: Solo quienes llevan estos registros pueden ver esta lista. La asistencia
+          es un recuento, sin nombres.
+        quorum_met: Asistieron %{number}; se alcanzó el cuórum de %{required}
+        quorum_missed: Asistieron %{number}; no se alcanzó el cuórum de %{required}
+        quorum_unknown: Asistieron %{number}; sin cuórum registrado
+        record: Registrar reunión
+        recorded: Reunión registrada.
+        remove: Eliminar reunión
+        removed: Reunión eliminada.
+        save: Guardar reunión
+        updated: Reunión actualizada.
+      precisions:
+        day: Día
+        month: Mes
+        year: Año
       robot_author: Autor robótico
+      service:
+        body: Junta o comité
+        tab: Cargos ejercidos
     host_nav:
       label: Navegación del anfitrión
       toggle: Navegación del anfitrión
@@ -5978,6 +6083,7 @@ es:
       title: 500 - Error interno del servidor
     messages:
       accepted: debe ser aceptado
+      after_starts_at: debe ser posterior a la fecha de inicio
       already_confirmed: ya ha sido confirmado, por favor intenta iniciar sesión
       blank: no puede estar en blanco
       confirmation: no coincide con %{attribute}

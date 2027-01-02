@@ -350,6 +350,7 @@ en:
         user: :activerecord.models.user
         user_identification: :activerecord.models.user_identification
       better_together/person_community_membership:
+        ends_at: Ends at
         joinable: :activerecord.models.joinable
         lock_version: Lock version
         member: :activerecord.models.member
@@ -681,6 +682,8 @@ en:
       better_together/content/css: Custom CSS
       better_together/content/events_block: Events
       better_together/content/file_download_block: File Download
+      better_together/content/governance_offices_block: Governance offices
+      better_together/content/governance_roster_block: Governance roster
       better_together/content/hero: Hero
       better_together/content/html: HTML
       better_together/content/iframe_block: Iframe
@@ -1289,6 +1292,19 @@ en:
           preview_image_help: Shown on the card instead of the file icon. When empty,
             the first page of a PDF is used if the server can draw it.
           select_prompt: Select a file
+        governance:
+          as_of: As of date (optional)
+          body: Governing body
+          display_style: Layout
+          empty: Nobody is listed yet.
+          not_listed: Not listed
+          show_past: Show past terms
+          since: Since %{date}
+          styles:
+            grid: Cards
+            list: List
+          unavailable_body: Current choice (not visible to you)
+          vacant: Vacant
         hero:
           editor:
             background: Background
@@ -2237,7 +2253,96 @@ en:
         details: Details
         images: Images
     governance:
+      board:
+        actions: Actions
+        after_annual_meeting: Board after the annual general meeting of %{date}
+        choose_office: Choose an office
+        choose_person: Choose a person
+        current: Current board
+        empty: Nobody is recorded on the board yet.
+        end_precision: How exact is the end
+        end_reason: Why it ended
+        end_term: End term
+        ended: The term was ended.
+        ends_on: Last day
+        ends_on_optional: Ended (past terms only)
+        former: Past terms
+        how_held: How held
+        invalid_date: That is not a date. Nothing was changed.
+        listed: Show on public lists
+        listed_hint: Only listed people appear to visitors. Check that the person
+          agrees.
+        name: Name
+        nav_label: Boards and committees
+        office: Office
+        past_boards: Past boards
+        person: Person
+        record: Record term
+        record_term: Record a term
+        recorded: The term was recorded.
+        start_precision: How exact is the start
+        starts_on: Started
+        tab: Board
+        term: Term
+        unknown_date: Date unknown
+        unlisted: Not listed
+        vacancies: Vacant offices
+      end_reasons:
+        defeated: Defeated
+        died: Died
+        dissolved: Dissolved
+        removed: Removed
+        replaced: Replaced
+        resigned: Resigned
+        retired: Retired
+        term_ended: Term ended
+      kinds:
+        acclaimed: Acclaimed
+        appointed: Appointed
+        elected: Elected
+        ex_officio: Ex officio
+        member: Member
+      meetings:
+        agenda: Agenda
+        attendance: Attendance
+        edit: Edit meeting
+        empty: No meetings recorded yet.
+        event: Event
+        fields:
+          agenda_page_id: Agenda page
+          attendance_count: Number attending
+          event_id: Event
+          kind: Kind of meeting
+          minutes_page_id: Minutes page
+          quorum_required: Quorum needed
+        heading: Meetings
+        hidden: Linked, but you cannot view it
+        kinds:
+          annual: Annual general meeting
+          board: Board meeting
+          special: Special general meeting
+        minutes: Minutes
+        not_recorded: Not recorded
+        notice_sent_on: Notice sent on
+        privacy: Only the people who keep these records can see this list. Attendance
+          is a head count, without names.
+        quorum_met: "%{number} attended; quorum of %{required} met"
+        quorum_missed: "%{number} attended; quorum of %{required} not met"
+        quorum_unknown: "%{number} attended; no quorum recorded"
+        record: Record meeting
+        recorded: Meeting recorded.
+        remove: Remove meeting
+        removed: Meeting removed.
+        save: Save meeting
+        updated: Meeting updated.
+      precisions:
+        day: Day
+        month: Month
+        year: Year
       robot_author: Robot author
+      service:
+        body: Board or committee
+        tab: Board service
     host_nav:
       label: Host navigation
       toggle: Host navigation
@@ -5861,6 +5966,7 @@ en:
       title: 500 - Internal Server Error
     messages:
       accepted: must be accepted
+      after_starts_at: must be after the start date
       already_confirmed: was already confirmed, please try signing in
       blank: can't be blank
       confirmation: doesn't match %{attribute}

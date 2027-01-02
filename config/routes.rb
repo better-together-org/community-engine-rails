@@ -179,6 +179,11 @@ BetterTogether::Engine.routes.draw do # rubocop:todo Metrics/BlockLength
             delete :leave, on: :member
           end
 
+          resources :governance_mandates, only: %i[create] do
+            patch :finish, on: :member
+          end
+          resources :governance_meetings, only: %i[create update destroy]
+
           # Community-scoped integrations (accessible to community admins)
           resources :webhook_endpoints,
                     controller: 'community_webhook_endpoints',

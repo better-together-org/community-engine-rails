@@ -147,16 +147,21 @@ module BetterTogether
     end
 
     def serialize_community_memberships
-      person.person_community_memberships.includes(:joinable, :role).map do |membership|
+      person.person_community_memberships.includes(:joinable, :role, :governance_mandate).map do |membership|
         {
           id: membership.id,
           status: membership.status,
           community_id: membership.joinable_id,
           community_name: membership.joinable&.name,
           role: membership.role&.identifier,
+          governance_mandate: serialize_governance_mandate(membership.governance_mandate),
           created_at: membership.created_at&.iso8601
         }
       end
+    end
+
+    def serialize_governance_mandate(mandate)
+      mandate&.slice(:kind, :title, :end_reason, :start_precision, :end_precision, :listed)
     end
 
     def serialize_agreement_participant(participant)

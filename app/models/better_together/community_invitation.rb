@@ -5,6 +5,7 @@ module BetterTogether
   class CommunityInvitation < Invitation
     include InvitationRoleLimit
 
+    validate :role_is_given_by_invitation
     validate :invitee_uniqueness_for_community
 
     # Convenience helpers (invitable is the community)
@@ -32,6 +33,12 @@ module BetterTogether
     end
 
     private
+
+    def role_is_given_by_invitation
+      return unless role&.identifier == BetterTogether::GoverningBody::RECORDS_KEEPER_ROLE
+
+      errors.add(:role, :invalid)
+    end
 
     def invitee_uniqueness_for_community
       return unless community

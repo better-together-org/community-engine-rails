@@ -7,6 +7,9 @@ module BetterTogether
       class CommunityResource < ::BetterTogether::Api::ApplicationResource
         model_name '::BetterTogether::Community'
 
+        # A community subtype (a governing body, or a host's own) is served as a community.
+        def self.resource_klass_for_model(_model) = self
+
         # Lists omit background communities; a lookup by id still works (memberships point at them).
         def self.records(options = {})
           visible = super

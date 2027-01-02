@@ -1,0 +1,17 @@
+fr:
+  activerecord:
+    attributes:
+      better_together/governance_meeting:
+        kind: "Type de réunion"
+        event: "Événement"
+        held_on: "Date"
+        notice_sent_on: "Avis envoyé le"
+        attendance_count: "Nombre de présents"
+        quorum_required: "Quorum requis"
+        agenda_page: "Ordre du jour"
+        minutes_page: "Procès-verbal"
+        event_id: "Événement"
+    models:
+      better_together/governance_meeting:
+        one: "Réunion de gouvernance"
+        other: "Réunions de gouvernance"

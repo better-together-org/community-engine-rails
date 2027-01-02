@@ -15,6 +15,7 @@ module BetterTogether
         register_rbac
         register_people
         register_authorships
+        register_governance
       end
 
       def self.register_content
@@ -53,6 +54,18 @@ module BetterTogether
           attachments: klass.reflect_on_all_attachments.map(&:name),
           references: klass.respond_to?(:seed_references) ? klass.seed_references : {}
         }
+      end
+
+      # A host's subtype registers when its class loads, which a rake import may not have done yet.
+      def self.community_types
+        host_models = Rails.root.join('app/models')
+        Rails.autoloaders.main.eager_load_dir(host_models.to_s) if host_models.directory?
+        BetterTogether::Membership.role_resource_types('BetterTogether::Community')
+      end
+
+      # Only a governing body names a community it governs.
+      def self.community_profile(klass)
+        klass <= BetterTogether::GoverningBody ? { references: { governed_community: { to: :community } } } : {}
       end
 
       # Block subclasses are autoloaded, so load them before asking for descendants (outside eager-load
@@ -104,6 +117,8 @@ module BetterTogether
       def self.register_contacts
         Registry.register(:community) do
           model 'BetterTogether::Community'
+          sti :type, allowed: -> { BetterTogether::Seeds::DefaultTypes.community_types },
+                     profile: ->(klass) { BetterTogether::Seeds::DefaultTypes.community_profile(klass) }
           attributes :privacy
           translated :name, :description
           attachment :cover_image
@@ -183,10 +198,13 @@ module BetterTogether
           reference :role, to: :role
           export_scope { |platform| BetterTogether::PersonPlatformMembership.where(joinable_id: platform.id) }
         end
+        # A role can be held again in a later term, so the start date tells terms apart.
         Registry.register(:person_community_membership) do
           model 'BetterTogether::PersonCommunityMembership'
-          natural_key by_refs: %i[member joinable role]
-          attributes :status, :starts_at, :ends_at
+          natural_key by_refs: %i[member joinable role], matching: %i[starts_at]
+          attributes :status, :starts_at, :ends_at, :ended_reason
+          # A loaded history is not news.
+          before_save { |membership, _platform| membership.skip_notifications = true }
           reference :member, to: :person
           reference :joinable, to: :community
           reference :role, to: :role
@@ -207,8 +225,33 @@ module BetterTogether
         end
       end
 
+      # How each seat and office on a governing body is held.
+      def self.register_governance
+        Registry.register(:governance_mandate) do
+          model 'BetterTogether::GovernanceMandate'
+          natural_key by_refs: %i[membership]
+          attributes :kind, :title, :end_reason, :start_precision, :end_precision, :listed
+          reference :membership, to: :person_community_membership
+        end
+        register_governance_meetings
+      end
+
+      # A head count and links only; nobody's attendance is carried.
+      def self.register_governance_meetings
+        Registry.register(:governance_meeting) do
+          model 'BetterTogether::GovernanceMeeting'
+          natural_key by_refs: %i[body], matching: %i[kind held_on]
+          attributes :kind, :held_on, :notice_sent_on, :attendance_count, :quorum_required
+          reference :body, to: :community
+          reference :event, to: :event, optional: true
+          reference :agenda_page, to: :page, optional: true
+          reference :minutes_page, to: :page, optional: true
+        end
+      end
+
       private_class_method :register_content, :register_authorships, :register_navigation, :register_files_and_events, :register_contacts,
-                           :register_redirects, :register_rbac, :register_people
+                           :register_redirects, :register_rbac, :register_people, :register_governance,
+                           :register_governance_meetings
     end
   end
 end

@@ -25,6 +25,14 @@ module BetterTogether
       after_save :schedule_permission_cache_expiry
 
       scope :current, -> { where(current_condition) }
+      # Terms that happened or are happening: active, or ended with the end date on record.
+      scope :recorded, lambda {
+        where(arel_table[:status].eq('active')
+                .or(arel_table[:status].eq('ended').and(arel_table[:ends_at].not_eq(nil))))
+      }
+      # Who held a role at a time. Pending and suspended rows never count.
+      scope :held_on, ->(time) { recorded.where(started_before(time)).where(not_ended_by(time)) }
+      scope :former, -> { recorded.where(arel_table[:ends_at].lteq(Time.current)) }
       scope :history, -> { where(status: 'ended').or(where.not(ends_at: nil).where(arel_table[:ends_at].lteq(Time.current))) }
     end
 

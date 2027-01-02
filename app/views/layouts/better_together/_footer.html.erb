@@ -15,6 +15,7 @@
           <%= render_platform_footer_nav_items %>
         <% end %>
       </div>
+      <%= render 'layouts/better_together/footer_governing_bodies' %>
       <%= cache nav_fragment_cache_key('better_together_footer_nav', nav_areas: [better_together_nav_area]) do %>
         <%= render_better_together_nav_items %>
       <% end %>

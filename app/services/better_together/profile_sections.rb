@@ -58,6 +58,8 @@ module BetterTogether
         community_section :about, -> { t('globals.tabs.about') }
         community_section :contact, -> { t('globals.tabs.contact') }, ->(c) { c.has_contact_details? }
         community_section :members, -> { t('globals.tabs.members') }, ->(c) { policy(c).view_members? }
+        community_section :board, -> { t('better_together.governance.board.tab') },
+                          ->(c) { c.is_a?(BetterTogether::GoverningBody) && policy(c).show? }
         community_section :roles_and_permissions, -> { t('globals.tabs.roles_and_permissions') },
                           ->(c) { policy(c).manage_roles? }
         community_section :usage, -> { t('globals.tabs.usage') }, ->(c) { policy(c).view_quota_usage? }
@@ -77,11 +79,12 @@ module BetterTogether
         register_person_records
       end
 
-      def register_person_records
+      def register_person_records # rubocop:disable Metrics/AbcSize
         person_section :pages, -> { BetterTogether::Page.model_name.human.pluralize },
                        ->(_) { @authored_pages.any? }
         person_section :contributions, -> { t('better_together.people.show.contributions_tab') },
                        ->(_) { @contributed_pages.any? || @contributed_posts.any? }
+        person_section :service, -> { t('better_together.governance.service.tab') }, ->(_) { @service_terms.present? }
         register_person_private
       end
 
